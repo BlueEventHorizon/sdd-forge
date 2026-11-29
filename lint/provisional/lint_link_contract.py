@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""doc-link 契約テスト（DES-092 §9.3 doc-link 契約テスト・SKILL.md の静的検証）。
+"""doc-link 契約テスト（DES-057 §9.3 doc-link 契約テスト・SKILL.md の静的検証）。
 
 doc-link は外部 SKILL であり、`Skill` ツール起動を伴う経路はユニットテストで
 実行できないため、SKILL.md の記述を静的に検証して doc-link I/F への依拠を機械検証する。
 
 検証項目:
 
-- query が `query-docs` だけを呼び、索引の整備の手順を持たないこと（REQ-036 FNC-002）
-- 未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-092 §4.4）
-- wrapper の SKILL.md に、backend の順序・指定・可用性判定・doc-db との通信の記述が無いこと（DES-092 §2.1）
-- `update-db-*` が引数を受け付けないこと（REQ-036 NFR-002）
+- query が `query-docs` だけを呼び、索引の整備の手順を持たないこと（REQ-014 FNC-002）
+- 未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-057 §4.4）
+- wrapper の SKILL.md に、backend の順序・指定・可用性判定・doc-db との通信の記述が無いこと（DES-057 §2.1）
+- `update-db-*` が引数を受け付けないこと（REQ-014 NFR-002）
 
 **復活を防ぐ検証** — バージョン番号による可用性の判定が再導入されていないことを機械検査する
-（DES-092 §2.2）。
+（DES-057 §2.2）。
 
 実行:
   python3 -m unittest lint.provisional.lint_link_contract -v
@@ -72,7 +72,7 @@ class _ContractBase(unittest.TestCase):
 
 
 class TestQueryDoesNotWriteTheIndex(_ContractBase):
-    """query は索引の整備の手順を持たない（REQ-036 FNC-002）。
+    """query は索引の整備の手順を持たない（REQ-014 FNC-002）。
 
     整備の手順を query 側にも持つと、整備の入口が `update-db-*` と二重化する。
     """
@@ -87,7 +87,7 @@ class TestQueryDoesNotWriteTheIndex(_ContractBase):
                 self.assertNotIn(
                     skill,
                     body,
-                    f"{path.parent.name}: {skill} を直接起動している（DES-092 §4.1）",
+                    f"{path.parent.name}: {skill} を直接起動している（DES-057 §4.1）",
                 )
 
     def test_no_maintenance_wrapper_invocation(self):
@@ -101,7 +101,7 @@ class TestQueryDoesNotWriteTheIndex(_ContractBase):
 
 
 class TestUnpreparedIndexDelegation(_ContractBase):
-    """未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-092 §4.4）。"""
+    """未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-057 §4.4）。"""
 
     def test_order_is_approval_then_delegation(self):
         """整備の承認が委譲より先にあること。
@@ -132,7 +132,7 @@ class TestUnpreparedIndexDelegation(_ContractBase):
             self.assertIn(
                 "引数なしで起動",
                 scope,
-                f"{path.parent.name}: 引数を渡さずに委譲する旨の記述がない（DES-092 §4.4）",
+                f"{path.parent.name}: 引数を渡さずに委譲する旨の記述がない（DES-057 §4.4）",
             )
             self.assertNotIn(
                 "--backend",
@@ -150,11 +150,11 @@ class TestUnpreparedIndexDelegation(_ContractBase):
             self.assertIn(
                 "失敗として扱わない",
                 body,
-                f"{path.parent.name}: 見送りを失敗としない旨の記述がない（REQ-036 BL-004）",
+                f"{path.parent.name}: 見送りを失敗としない旨の記述がない（REQ-014 BL-004）",
             )
 
     def test_query_does_not_continue_after_failed_maintenance(self):
-        """整備が失敗したら検索を続行せず明示エラーで終了すること（REQ-036 BL-004）。
+        """整備が失敗したら検索を続行せず明示エラーで終了すること（REQ-014 BL-004）。
 
         整備に失敗した状態で検索を続けると、失敗前と同じ状態の索引（または不完全な索引）に
         対する結果が「検索の成功」として返り、整備の失敗が利用者から見えなくなる。
@@ -173,26 +173,26 @@ class TestUnpreparedIndexDelegation(_ContractBase):
                     " ", ""
                 ),
                 normalized.replace(" ", ""),
-                f"{path.parent.name}: 整備失敗時に検索を続行しない旨の記述がない（REQ-036 BL-004）",
+                f"{path.parent.name}: 整備失敗時に検索を続行しない旨の記述がない（REQ-014 BL-004）",
             )
 
 
 class TestIndexMaintenanceOutOfScope(_ContractBase):
-    """query 系が索引の整備を行わないこと（REQ-036 FNC-002 / BL-002）。"""
+    """query 系が索引の整備を行わないこと（REQ-014 FNC-002 / BL-002）。"""
 
     def test_declares_index_maintenance_is_out_of_scope(self):
         for _category, path, body in self.each_query_skill():
             self.assertIn(
                 "索引の作成・更新は行わない",
                 body,
-                f"{path.parent.name}: 責務境界の宣言がない（REQ-036 FNC-002）",
+                f"{path.parent.name}: 責務境界の宣言がない（REQ-014 FNC-002）",
             )
 
 
 class TestNoBackendSelection(_ContractBase):
     """wrapper の SKILL.md が、backend の選択・可用性判定・doc-db との通信を持たないこと。
 
-    検索基盤の選択は doc-link が持つ（DES-092 §2.1）。これらの記述が戻ると、forge が
+    検索基盤の選択は doc-link が持つ（DES-057 §2.1）。これらの記述が戻ると、forge が
     doc-link の切り替えと二重の選択を持つことになる。
     """
 
@@ -217,7 +217,7 @@ class TestNoBackendSelection(_ContractBase):
 
 
 class TestUpdateTakesNoArguments(unittest.TestCase):
-    """`update-db-*` は引数を受け付けない（REQ-036 NFR-002）。
+    """`update-db-*` は引数を受け付けない（REQ-014 NFR-002）。
 
     廃止した backend の指定が渡されたときは、黙って無視せず、受け付けないことを伝えて終了する。
     """
@@ -255,14 +255,14 @@ class TestNoVersionInference(unittest.TestCase):
             REPO_ROOT
             / "docs"
             / "specs"
-            / "remove-doc-backend-switching"
+            / "doc-db"
             / "design"
-            / "DES-092_doc_link_search_wrapper_design.md"
+            / "DES-057_doc_link_search_wrapper_design.md"
         ).read_text(encoding="utf-8")
         self.assertIn(
             "バージョンを推測しない",
             design,
-            "DES-092 からバージョン推測禁止の規範が消えている",
+            "DES-057 からバージョン推測禁止の規範が消えている",
         )
 
 

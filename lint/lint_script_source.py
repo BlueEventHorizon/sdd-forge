@@ -128,7 +128,7 @@ class RemovedFilesTest(unittest.TestCase):
 
 
 class RemovedDocDbPathTest(unittest.TestCase):
-    """取り除いた doc-db 経路の script が、戻っていないこと（DES-092 §2.1）。"""
+    """取り除いた doc-db 経路の script が、戻っていないこと（DES-057 §2.1）。"""
 
     def test_doc_db_scripts_are_gone(self):
         for name in (

@@ -29,15 +29,17 @@ doc-link searches in one of two ways: through doc-db (a locally running document
 - A search through the ToC splits the target documents among workers, and each worker reads its documents one by one to judge their relevance
 - forge's document search is meant to miss nothing. A search through doc-db is limited to the top results, so **we recommend pinning the project to the ToC**
 
-To pin it, create `.doc-link/config.json` at the project root:
+To pin it, run doc-link's settings skill:
 
-```json
-{ "backend": "toc" }
+```
+/doc-link:config-backend --backend toc
 ```
 
-- `backend` accepts `"toc"` or `"auto"`. Without the file, it is `"auto"`: doc-link uses doc-db when it can connect to it
-- doc-link reads this file and never silently falls back to a default: an unknown key or a value other than the two above stops the search with an error that names the file and the place
-- Commit the file together with the rest of `.doc-link/`
+Run without an argument, it only shows the current setting and whether the settings file exists.
+
+- `--backend` accepts `toc` or `auto`. Without a settings file, the setting is `auto`: doc-link uses doc-db when it can connect to it
+- doc-link never silently falls back to a default: a settings file it cannot accept stops the search with an error that names the file and the place, and the settings skill does not overwrite such a file
+- The settings skill writes `.doc-link/config.json`. Commit it together with the rest of `.doc-link/`
 - forge never writes this file. Its format belongs to doc-link
 
 ## The Old `doc_backend` Setting

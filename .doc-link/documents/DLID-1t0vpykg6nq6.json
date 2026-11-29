@@ -1,6 +1,6 @@
 {
-  "applied_hash": "965ffbcb53974b676d1923f3ea361d49b3997f48d79bcaac2b171b2c85ccce32",
-  "content_hash": "965ffbcb53974b676d1923f3ea361d49b3997f48d79bcaac2b171b2c85ccce32",
+  "applied_hash": "640b073fa6469b4dce9155bc688ed01d2f57870f6d48f622b4591b98af1abc97",
+  "content_hash": "640b073fa6469b4dce9155bc688ed01d2f57870f6d48f622b4591b98af1abc97",
   "doc_link_id": "DLID-1t0vpykg6nq6",
   "keywords": [
     "document access",
@@ -11,14 +11,14 @@
     "wrapper",
     "backend reference boundary",
     "built-in docs",
-    "CLAUDE_PLUGIN_ROOT",
-    "anti-patterns"
+    "anti-patterns",
+    "forge development rules"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/rules/forge_doc_access_principle.md",
-  "purpose": "Development rule defining how forge internals (SKILLs, agents, scripts) reach documents: only two routes, and only wrappers may reference the document search backend.",
+  "purpose": "Development rule defining how forge internals (SKILLs, agents, scripts) may reach documents, limited to two routes, and restricting document-search backend references to the wrapper layer.",
   "references": [
     {
       "check": {
@@ -36,6 +36,34 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "b34e6215e2c9",
+      "recorded_path": "../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "8864ab2be8d1",
+      "recorded_path": "../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": null
+    },
+    {
+      "check": {
         "found_path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
         "result": "match",
         "scope": "docs/specs/forge/design"
@@ -47,34 +75,6 @@
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
       "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/remove-doc-backend-switching/design/DES-092_doc_link_search_wrapper_design.md",
-        "result": "match",
-        "scope": "docs/specs/remove-doc-backend-switching/design"
-      },
-      "kind": "document",
-      "position": 1,
-      "recorded_content_hash": "fc086f7d41ea",
-      "recorded_path": "../specs/remove-doc-backend-switching/design/DES-092_doc_link_search_wrapper_design.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-gywvb5vjpvh4",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md",
-        "result": "match",
-        "scope": "docs/specs/remove-doc-backend-switching/requirements"
-      },
-      "kind": "document",
-      "position": 0,
-      "recorded_content_hash": "554982feb81f",
-      "recorded_path": "../specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-gttv963am5q4",
-      "target_section_id": null
     }
   ],
   "sections": [
@@ -85,13 +85,13 @@
       "section_id": "DLID-e7nh82xy2fe0"
     },
     {
-      "content_hash": "23b11c91877d318e0413de44449297cb08c714a67abeea4131e32ce042839513",
+      "content_hash": "2a7040a43944b4ab718b54fdabc632da172f370bcaa6442bd8cff70340bc71c8",
       "heading": "文書検索 backend を参照してよいのは wrapper だけ [MANDATORY]",
       "position": 4,
       "section_id": "DLID-mxfwahv3vq7d"
     },
     {
-      "content_hash": "7bc43ae11885956e9f3ed91615d74277b9fdc36293d1cd5846f02479ef32f6f9",
+      "content_hash": "3d7266f14320fd27dd62f71d393bf422a5a604d51512076db43df2473abede62",
       "heading": "forge ドキュメントアクセス原則",
       "position": 0,
       "section_id": "DLID-8he86zf07kes"
@@ -116,24 +116,25 @@
     }
   ],
   "summary": [
-    "Two access routes only: direct path reference for built-in docs, query skills for project specs and rules",
-    "Scope limit of direct reference: a skill may read its own docs directory only; other skills' docs are forbidden",
-    "Shared docs needed by several skills are promoted to the plugin-wide docs directory",
-    "Rationale: built-in docs update with the release so fixed paths stay valid, while project docs change often and need dynamic discovery",
-    "Anti-patterns: querying built-in docs, referencing project docs from distributed files, embedding procedures in docs, passing session_dir to agents, cross-skill docs reference",
-    "Backend naming rule: only the four query/update wrapper skills and the doc_backend scripts may reference the backend",
-    "Exemptions for values the backend writes mechanically (frontmatter ID, heading-end identifiers, reference link titles)",
-    "Table of the single place per layer where the backend may be explained",
-    "External use note: project users read built-in docs through the query-forge-rules skill"
+    "Two access routes only: direct path reference and query",
+    "Route A: direct Read of forge built-in docs via plugin root or own skill dir",
+    "Route B: project specs and rules via query-db-specs and query-db-rules skills",
+    "Rationale: built-in docs update with releases, project docs change often",
+    "Prohibition on referencing other skills docs directly; promote shared docs to plugin-level docs",
+    "Anti-patterns: querying built-in docs, session_dir file handoff, procedures as docs",
+    "Only the wrapper (query/update skills and doc_backend scripts) may reference the backend",
+    "Exemptions for machine-written index identifiers in frontmatter, headings, and link titles",
+    "Table of single places per layer where the backend may be explained",
+    "External usage note via query-forge-rules"
   ],
   "tasks": [
-    "Writing or editing SKILL.md, agents, or scripts that read documents",
-    "Deciding how a skill should reference built-in docs versus project specs and rules",
-    "Adding or moving shared documents between skill-level and plugin-level docs",
-    "Reviewing distributed files for forbidden backend names or references",
-    "Editing the wrapper skills query-db-rules, query-db-specs, update-db-rules, update-db-specs",
-    "Writing CLAUDE.md blocks or user-facing docs that mention document search",
-    "Reviewing design of agent-to-skill result passing"
+    "Writing or modifying forge SKILL.md files",
+    "Implementing forge agents or scripts that read documents",
+    "Deciding how to reference built-in docs versus project docs",
+    "Reviewing documents for backend name leakage",
+    "Editing the doc_backend wrapper scripts",
+    "Placing shared docs across skills or plugin level",
+    "Writing CLAUDE.md blocks distributed to users"
   ],
   "title": "forge ドキュメントアクセス原則"
 }

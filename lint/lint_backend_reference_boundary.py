@@ -11,7 +11,7 @@ backend の名前が wrapper 以外の SKILL・agent の文面にあると、そ
 - wrapper 以外のスキルのディレクトリにある Markdown（SKILL.md と、SKILL が読む手順文書・転記ブロック）
 - `agents/*.md`
 
-backend は doc-link の 1 本である（DES-092 §1）。
+backend は doc-link の 1 本である（DES-057 §1）。
 
 実行:
     python3 -m unittest lint.lint_backend_reference_boundary -v

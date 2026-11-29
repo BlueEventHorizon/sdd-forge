@@ -31,7 +31,7 @@ def build_required_documents(paths) -> str:
 
 
 def exists_within_root(path_text, project_root) -> bool:
-    """path が現在の worktree 内に実在するか判定する（REQ-036 BL-005）。
+    """path が現在の worktree 内に実在するか判定する（REQ-014 BL-005）。
 
     索引は doc-link 側の状態であり、応答の path は信頼境界の外にある。
     絶対パス・`../` を経由するパス・symlink 解決で root の外へ出るパスは、

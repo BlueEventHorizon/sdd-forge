@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """索引整備の入口が `update-db-*` に一本化されていることの静的検査。
 
-REQ-036 FNC-002 は query wrapper が索引の整備の手順を持たないことを定め、DES-092 §4.4 は
+REQ-014 FNC-002 は query wrapper が索引の整備の手順を持たないことを定め、DES-057 §4.4 は
 未整備時の整備を `update-db-*` への委譲で行うと定める。query 側に索引入力準備の wrapper が
 あると、索引を整備する経路が 2 つになる。エラーにならないため、ファイルの有無で構造的に検査する。
 
-また、DES-092 §4.6 は、母集団を所有しない forge が対象文書の件数を数えないことを定める。
+また、DES-057 §4.6 は、母集団を所有しない forge が対象文書の件数を数えないことを定める。
 query 側に件数を数える wrapper（`count_documents.py` 等）が置かれていないことも、ここで検査する。
 
 **本ファイルの主題は「ファイル構成」である [MANDATORY]**。SKILL.md 本文が何を書いている / 書いて
@@ -38,7 +38,7 @@ class TestQuerySkillsHaveNoMaintenanceWrappers(unittest.TestCase):
                 self.assertFalse(
                     path.is_file(),
                     f"{skill} に索引整備の wrapper が存在する: {wrapper}。"
-                    "整備は update-db-* へ委譲する（DES-092 §4.4）",
+                    "整備は update-db-* へ委譲する（DES-057 §4.4）",
                 )
 
     def test_update_skills_own_maintenance_wrappers(self):
@@ -58,7 +58,7 @@ class TestRemovedWrappersStayRemoved(unittest.TestCase):
                 path = SKILLS_ROOT / skill / "scripts" / wrapper
                 self.assertFalse(
                     path.exists(),
-                    f"{skill} に取り除いた wrapper が戻っている: {wrapper}（DES-092 §2.1・§4.6）",
+                    f"{skill} に取り除いた wrapper が戻っている: {wrapper}（DES-057 §2.1・§4.6）",
                 )
 
 

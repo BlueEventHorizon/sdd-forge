@@ -14,19 +14,19 @@
     {
       "source_doc_id": "DLID-1t0vpykg6nq6",
       "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-1t0vpykg6nq6",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": null
+    },
+    {
+      "source_doc_id": "DLID-1t0vpykg6nq6",
+      "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "DLID-1t0vpykg6nq6",
-      "source_section_id": null,
-      "target_doc_id": "DLID-gttv963am5q4",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "DLID-1t0vpykg6nq6",
-      "source_section_id": null,
-      "target_doc_id": "DLID-gywvb5vjpvh4",
       "target_section_id": null
     },
     {
@@ -94,5 +94,5 @@
     "paths": []
   },
   "toc_key": "rules",
-  "version": 10
+  "version": 11
 }

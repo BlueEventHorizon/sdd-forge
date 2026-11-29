@@ -1,31 +1,31 @@
 {
-  "applied_hash": "a90619ea16a555c6b077c3ba6a672ccd3b8e51f99872319d93aa23691d393aa9",
-  "content_hash": "a90619ea16a555c6b077c3ba6a672ccd3b8e51f99872319d93aa23691d393aa9",
+  "applied_hash": "006bbbe6529de40f95f1adf62d008626cc77f9feb5fac957eed71405bd9beb69",
+  "content_hash": "006bbbe6529de40f95f1adf62d008626cc77f9feb5fac957eed71405bd9beb69",
   "doc_link_id": "DLID-6m16v4qqxjf4",
   "keywords": [
-    "forge.yaml",
-    "forge_settings",
-    "SettingsError",
+    ".forge.yaml",
+    "forge_settings.py",
     "settings file",
+    "SettingsError",
     "YAML subset",
-    "section",
-    "load",
+    "configuration section",
+    "default behavior",
     "forward compatibility",
-    "configuration",
-    "doc_backend"
+    "load",
+    "section"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
-  "purpose": "Defines the container conventions (location, structure, reading, error handling) of the optional project settings file .claude/.forge.yaml for tuning forge behavior, not the individual setting values.",
+  "purpose": "Defines the container conventions of the optional .claude/.forge.yaml settings file: placement, structure, reading boundary, error handling, and tests. Does not define individual setting values.",
   "references": [],
   "sections": [
     {
-      "content_hash": "3b340a482b10a43772eaf9071539befcc5785c87f37cc9aa714fe5c210495986",
-      "heading": "DES-061 forge プロジェクト設定ファイル設計",
-      "position": 0,
-      "section_id": "DLID-1bdjs2zn211w"
+      "content_hash": "0d48a6480274601262a647b95b6a7a56afc75271a0a2c7de45efe28f74223684",
+      "heading": "2. 設計方針",
+      "position": 3,
+      "section_id": "DLID-4ejt5h6mzeqc"
     },
     {
       "content_hash": "3e7113594483739a2dd5a6fcb5fd02bd69b57a235c5ac68ec0d70c2a6b15b19f",
@@ -70,37 +70,36 @@
       "section_id": "DLID-f40nzy2sq944"
     },
     {
-      "content_hash": "c47f072f0e6c6a2190bc221612ceb43cb4ca38c21cb7245e44549b71e4e70f79",
+      "content_hash": "e635994a2590c7d9e84e383149591dbd22c5788660b26fd6a2be782617e99d55",
       "heading": "2.1 ファイルの規約",
       "position": 4,
       "section_id": "DLID-ygxj6xfs0h2k"
     },
     {
-      "content_hash": "e6c7f46fffe88606909329526b3c035f3a3c22bd8878b747c4808294a58749c0",
-      "heading": "2. 設計方針",
-      "position": 3,
-      "section_id": "DLID-4ejt5h6mzeqc"
+      "content_hash": "f4adcb4b591a1f4fdb16fe361c4c86b353dc9661ad9c49c0f7e00df82e274efb",
+      "heading": "DES-061 forge プロジェクト設定ファイル設計",
+      "position": 0,
+      "section_id": "DLID-1bdjs2zn211w"
     }
   ],
   "summary": [
-    "Overview of .claude/.forge.yaml and its relation to .doc_structure.yaml and .version-config.yaml",
-    "File conventions: optional file, git-managed under .claude/, top-level sections per feature area",
-    "Unknown sections are ignored for forward compatibility, within the constrained YAML subset",
-    "Schema ownership by the design document of each feature; snake_case names, defaults required",
-    "Reading centralized in forge_settings.py with load and section functions using a line-based stdlib parser",
-    "Scalar typing rules: booleans, integers, strings; list items always strings",
-    "Error handling: missing file is normal, unparsable or unreadable file raises SettingsError with line position",
-    "Section must be a mapping; value validation is the consumer responsibility",
-    "File is hand-written; an interactive setup SKILL is out of scope",
-    "Test design table for forge_settings.py under tests/forge/scripts"
+    "Overview and relation to .doc_structure.yaml and .version-config.yaml",
+    "File conventions: optional, git-managed, top-level feature sections, unknown sections ignored",
+    "Schema ownership by feature design documents and section name collision avoidance",
+    "Default behavior must be defined for any new section",
+    "Reading boundary: forge_settings.py with a restricted YAML subset parser using the standard library",
+    "Public interface: load and section functions with value type rules",
+    "Error handling: missing file is normal, unparsable or unreadable is explicit SettingsError",
+    "Value validation is the responsibility of the consuming side",
+    "File creation is manual; a setup SKILL is out of scope",
+    "Test design for forge_settings.py"
   ],
   "tasks": [
-    "Adding a new configuration section to .claude/.forge.yaml",
-    "Implementing or modifying forge_settings.py",
-    "Reading forge project settings from a script",
-    "Designing defaults for missing settings",
-    "Writing tests for the settings reader",
-    "Deciding where a new forge configuration item belongs"
+    "Adding a new section to .claude/.forge.yaml",
+    "Reading forge settings from a script",
+    "Modifying forge_settings.py",
+    "Designing feature configuration for forge",
+    "Writing tests for the settings reader"
   ],
   "title": "DES-061 forge プロジェクト設定ファイル設計"
 }

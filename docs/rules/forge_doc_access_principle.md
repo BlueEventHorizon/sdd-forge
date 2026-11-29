@@ -44,7 +44,7 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 | ---------------- | -------------------------------------------------------------------------------------------- |
 | 配布物           | wrapper の SKILL.md                                                                          |
 | 利用者向けの文書 | [doc-link の導入と設定の案内][setup-doc-link]（と、その翻訳）                                |
-| 仕様             | wrapper の要件定義書と設計書（[REQ-036][req-036] / [DES-092][des-092] / [DES-001][des-001]） |
+| 仕様             | wrapper の要件定義書と設計書（[REQ-014][req-014] / [DES-057][des-057] / [DES-001][des-001]） |
 | `CLAUDE.md`      | Project Overview の説明                                                                      |
 
 ## 外部利用 (参考) DLID-e7nh82xy2fe0
@@ -52,7 +52,7 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 プロジェクト側ユーザーが forge 内蔵 docs を読みたい場合は `/forge:query-forge-rules` を使う。これは forge 内部の使い方ではなく、forge を外から利用するための入口で本原則の対象外。
 
 [setup-doc-link]: ../readme/setup-doc-link.md
-[req-036]: ../specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md "554982feb81f DLID-gttv963am5q4"
-[des-092]: ../specs/remove-doc-backend-switching/design/DES-092_doc_link_search_wrapper_design.md "fc086f7d41ea DLID-gywvb5vjpvh4"
-[des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "3185b65d2c91 DLID-d9fpywv4txra"
+[req-014]: ../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "aeee78bbb5d9 DLID-0nfgax46wehg"
+[des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "ff1569d1f79a DLID-5k6jt9qvf60d"
+[des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "d862677dae71 DLID-d9fpywv4txra"
 [plugin-implementation-guidelines]: plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

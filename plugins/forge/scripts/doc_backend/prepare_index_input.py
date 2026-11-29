@@ -223,7 +223,7 @@ def resolve_index_inputs(
         raise PrepareIndexInputError(REASON_DOC_STRUCTURE_INVALID, str(exc)) from exc
     except (OSError, UnicodeDecodeError) as exc:
         # 権限不備・非 UTF-8 等の読取失敗も設定解決の失敗として正規化する。
-        # 未捕捉のまま漏らすと JSON + exit 20 の契約（DES-092 §5）を破って traceback になる
+        # 未捕捉のまま漏らすと JSON + exit 20 の契約（DES-057 §5）を破って traceback になる
         raise PrepareIndexInputError(
             REASON_DOC_STRUCTURE_INVALID,
             f".doc_structure.yaml を読み取れません（{type(exc).__name__}）",

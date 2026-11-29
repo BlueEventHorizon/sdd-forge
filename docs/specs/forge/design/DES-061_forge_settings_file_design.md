@@ -42,8 +42,8 @@ forge には目的特化の設定ファイルが既にある。本設計はそ�
 
 ```yaml
 # .claude/.forge.yaml — 記述例（セクション名は例示）
-doc_backend:
-  prefer: <backend 名> # 値の定義は、このセクションを所有する設計文書が持つ
+review:
+  backend: <backend 名> # 値の定義は、このセクションを所有する設計文書が持つ
 
 foo_feature:
   bar: value

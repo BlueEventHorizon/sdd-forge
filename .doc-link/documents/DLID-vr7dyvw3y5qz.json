@@ -1,24 +1,23 @@
 {
-  "applied_hash": "25b40d946c4cbf84097f4cbe67f6e0eed310c0d2bbb6bf5fa62b3fcf83a50909",
-  "content_hash": "25b40d946c4cbf84097f4cbe67f6e0eed310c0d2bbb6bf5fa62b3fcf83a50909",
+  "applied_hash": "5370df3da8b461c8184dbe3ce92d5ab4231d41cc34a7c656ac8bb393047fd601",
+  "content_hash": "5370df3da8b461c8184dbe3ce92d5ab4231d41cc34a7c656ac8bb393047fd601",
   "doc_link_id": "DLID-vr7dyvw3y5qz",
   "keywords": [
     "built-in documents",
-    "search",
     "query-forge-rules",
-    "Required documents",
     "semantic search",
-    "false negative",
-    "read-only",
-    "plugins/forge",
-    "index missing",
-    "forge"
+    "Required documents",
+    "no false negatives",
+    "forge requirements",
+    "read-only search",
+    "index missing error",
+    "doc-link independent"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-035_builtin_docs_search_spec.md",
-  "purpose": "Requirements for searching documents bundled with forge so users and skills can find needed norms without knowing their locations and without missing any.",
+  "purpose": "Requirements for searching documents bundled with forge by keyword, feature name, or natural language, so users and skills can find needed built-in docs without missing any.",
   "references": [],
   "sections": [
     {
@@ -26,12 +25,6 @@
       "heading": "FNC-001: 内蔵ドキュメントを検索する",
       "position": 4,
       "section_id": "DLID-m61wn68wf8he"
-    },
-    {
-      "content_hash": "523b79eaa469e400f57301072b47367f85bc0f5d8d28805497132eb54778b8b6",
-      "heading": "前提条件",
-      "position": 2,
-      "section_id": "DLID-g6pazmh9vqtq"
     },
     {
       "content_hash": "5a676b3c84b3766f6734eb48cee09aa5960e6c055827c4a6c6534e2ecb306122",
@@ -58,10 +51,10 @@
       "section_id": "DLID-9p8ra93kdqth"
     },
     {
-      "content_hash": "b75e80296157387cfba64fb0b3bbbc92b51d5bb5f0427a981e69061f02897e88",
-      "heading": "REQ-035 forge 内蔵ドキュメント検索 要件定義書",
-      "position": 0,
-      "section_id": "DLID-vbnhkkz19dmr"
+      "content_hash": "b6bfd7b383dcbf9d3131c51f6aa121435cafd480151a61bf48d519e25381a07a",
+      "heading": "前提条件",
+      "position": 2,
+      "section_id": "DLID-g6pazmh9vqtq"
     },
     {
       "content_hash": "ca8c2028e7e7a79955ef62332c15015a230d86c85bb09c2a9adacc9e852f0f35",
@@ -74,25 +67,32 @@
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-nc82awcareq6"
+    },
+    {
+      "content_hash": "e4830ea0357ea141e262cac64b6c3e07156719f87250be62da892e99b752eb60",
+      "heading": "REQ-035 forge 内蔵ドキュメント検索 要件定義書",
+      "position": 0,
+      "section_id": "DLID-vbnhkkz19dmr"
     }
   ],
   "summary": [
-    "Overview of built-in documents search in forge",
-    "Preconditions: works without doc-link or doc-db backends",
-    "FNC-001: query-forge-rules entry point returning a Required documents list of plugins/forge paths",
-    "Empty list instead of an error when nothing matches",
-    "FNC-002: semantic selection that includes doubtful documents and avoids omissions",
-    "FNC-003: search only, no writes, commits or Issue updates, and imperative inputs treated as search tasks",
-    "Out of scope: project rule and spec document search",
-    "Error cases: missing index or incomplete search reported with no list returned"
+    "Overview: make bundled forge documents (norms, format principles, review viewpoints) discoverable without knowing their location",
+    "Preconditions: forge installed; works without doc-link; users build no index themselves",
+    "FNC-001: search via /forge:query-forge-rules with keywords or natural-language task description",
+    "Output format: first line \"Required documents:\" followed by one plugins/forge/-relative path per line",
+    "Empty result returns only the header line, not an error",
+    "FNC-002: semantic selection, include doubtful documents, no false negatives; caller decides what to read",
+    "FNC-003: search only; no writes, commits, or Issue updates; imperative inputs treated as search tasks",
+    "Out of scope: project rule and spec search handled by query-db-rules and query-db-specs",
+    "Error cases: missing built-in index or incomplete search are unrecoverable and report without returning a list"
   ],
   "tasks": [
-    "Implementing the query-forge-rules skill",
-    "Designing built-in documents search",
-    "Writing or reviewing tests for the search behavior",
-    "Calling the search from other forge skills",
-    "Defining error handling for missing index or failed search",
-    "Reviewing requirements for built-in docs search"
+    "Implementing or modifying the query-forge-rules skill",
+    "Designing built-in docs search",
+    "Reviewing forge search requirements",
+    "Writing skills that look up forge built-in norms",
+    "Defining search result output format",
+    "Handling search error cases"
   ],
   "title": "REQ-035 forge 内蔵ドキュメント検索 要件定義書"
 }

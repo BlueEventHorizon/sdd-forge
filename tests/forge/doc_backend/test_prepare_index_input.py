@@ -228,13 +228,11 @@ class IndexInputsOutputTest(_TempProject):
         self.assertEqual(payload["exclude"], [])
 
     def test_success_payload_contract_fields(self):
-        """§4.4 の共通 JSON 契約 field と §5.2 の status を満たすこと。"""
+        """成功時の JSON 契約 field（status / operation / reason_code）を満たすこと。"""
         self.write_config()
         payload = self._prepare("rules")
         self.assertEqual(payload["status"], "success")
-        self.assertEqual(payload["backend"], "doc-link")
         self.assertEqual(payload["operation"], "prepare_index")
-        self.assertEqual(payload["startup"], "not_attempted")
         self.assertIsNone(payload["reason_code"])
         self.assertEqual(payload["category"], "rules")
         self.assertEqual(payload["project_root"], str(self.root))
@@ -404,9 +402,7 @@ class CliContractTest(_TempProject):
     def test_error_payload_keeps_common_contract_fields(self):
         result = self._run_cli("rules", "--project-root", str(self.root))
         payload = json.loads(result.stdout)
-        self.assertEqual(payload["backend"], "doc-link")
         self.assertEqual(payload["operation"], "prepare_index")
-        self.assertEqual(payload["startup"], "not_attempted")
         self.assertIn("message", payload)
 
 

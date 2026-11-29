@@ -15,7 +15,6 @@
     "evaluate_result.json"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T02:44:01+00:00",
     "result": "success"
   },
   "path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
         "result": "match",
         "scope": "docs/specs/review/design"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
         "result": "match",
         "scope": "docs/specs/review/requirements"
@@ -53,7 +50,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
         "result": "match",
         "scope": "docs/specs/review/requirements"
@@ -68,7 +64,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "plugins/forge/docs/review_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

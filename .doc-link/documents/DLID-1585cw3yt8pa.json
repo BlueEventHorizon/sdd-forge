@@ -15,7 +15,6 @@
     "additive development"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T02:44:01+00:00",
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/rules/forge_agent_data_exchange_rules.md",
         "result": "match",
         "scope": "docs/rules"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
         "result": "match",
         "scope": "docs/specs/forge/design"
@@ -53,7 +50,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/forge/design/DES-074_plan_format_design.md",
         "result": "match",
         "scope": "docs/specs/forge/design"
@@ -68,7 +64,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "plugins/forge/docs/additive_development_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -83,7 +78,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "plugins/forge/docs/plan_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -98,7 +92,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "plugins/forge/docs/strategy_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

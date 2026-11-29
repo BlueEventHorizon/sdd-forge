@@ -6,7 +6,7 @@
 
 **マーケットプレイスバージョン: 0.1.4**
 
-マーケットプレイスは **forge** プラグインを配布する。forge の検索系スキルは、外部の文書検索 backend を使う。backend の種類・導入・切り替えは [forge backend の導入と切り替え][switch-forge-backend-ja] を参照。
+マーケットプレイスは **forge** プラグインを配布する。forge の検索系スキルは、外部の文書検索プラグインを使う。導入と設定は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
 [English README (README_en.md)][readme-en]
 
@@ -16,16 +16,16 @@
 
 → 哲学と追加開発ワークフローの詳細は [仕様駆動開発ガイド][guide-sdd-ja] を参照。
 
-## 文書検索 backend の役割
+## 文書検索の役割
 
-プロジェクトが大きくなると、ルール・規約・設計文書が蓄積される。AI がそれらを見つけられなければ活用できない。文書検索 backend はこれらの文書をインデックス化し、forge の重要な場面で自動的に提供する:
+プロジェクトが大きくなると、ルール・規約・設計文書が蓄積される。AI がそれらを見つけられなければ活用できない。文書検索はこれらの文書をインデックス化し、forge の重要な場面で自動的に提供する:
 
 - **実装時** — コードを書く前にプロジェクト固有の実装ルールと関連仕様を収集する。
 - **レビュー時** — 適用すべきルールをレビュー観点として追加し、汎用的なベストプラクティスではなくプロジェクトの実際の基準で検査する。
 
-forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、順序リストに基づいて backend を選択して検索・索引更新を実行する。先位の backend を利用できない場合は理由を通知して後位の backend を利用する。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
+forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
 
-backend の種類と導入方法、切り替えの詳細 — `.claude/.forge.yaml` の書き方、索引更新スキル（`/forge:update-db-rules` / `update-db-specs`）だけが持つ `--backend` 強制指定、および別軸であるレビュー実行主体（`agent-review`）の指定 — は [switch-forge-backend_ja.md][switch-forge-backend-ja] を参照。
+文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。別軸であるレビュー実行主体（`agent-review`）の指定は [review-backend_ja.md][review-backend-ja] を参照。
 
 ## ワークフロー
 
@@ -35,7 +35,7 @@ flowchart LR
         R(["要件定義"]) --> D(["設計"]) --> P(["計画"]) --> I(["実装"]) --> RF(["レビュー / 修正"])
     end
     RF --> DL(["成果物"])
-    DA["文書検索 backend"] -. "コンテキスト収集" .-> forge
+    DA["文書検索"] -. "コンテキスト収集" .-> forge
 ```
 
 ## プラグイン一覧
@@ -44,7 +44,7 @@ flowchart LR
 | ---------- | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
 | **forge**  | 0.1.4      | AI によるドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正、品質確定に対応 |
 
-> **文書検索 backend は外部依存**: forge には含まれない。種類と導入方法は [forge backend の導入と切り替え][switch-forge-backend-ja] を参照。
+> **文書検索は外部依存**: forge には含まれない。導入と設定は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
 ## スキル一覧
 
@@ -118,9 +118,9 @@ flowchart LR
 
 > **太字** = ユーザー起動可能、_斜体_ = AI 専用（他スキルから内部的に呼び出される）
 
-### 文書検索 backend（外部）
+### 文書検索（外部）
 
-文書検索は、外部の backend が提供する。forge の `/forge:query-db-rules` 等が順序リストに基づいて選択して呼び出す。種類と導入方法は [forge backend の導入と切り替え][switch-forge-backend-ja] を参照。
+文書検索は、外部のプラグインが提供する。forge の `/forge:query-db-rules` 等が呼び出す。導入と設定は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
 ## インストール
 
@@ -133,7 +133,7 @@ Claude Code セッション内で:
 /plugin install forge@sdd-forge
 ```
 
-文書検索 backend は、forge とは別に導入する。手順は [forge backend の導入と切り替え][switch-forge-backend-ja] を参照。
+文書検索のプラグインは、forge とは別に導入する。手順は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
 `/plugin install` を実行するとインストールスコープの選択を求められます（`--scope` で直接指定することも可能）:
 
@@ -186,7 +186,7 @@ claude plugin update forge@sdd-forge --scope local    # local スコープの場
 
 ## 文書構造管理 (.doc_structure.yaml)
 
-`.doc_structure.yaml` はプロジェクトのドキュメント配置場所と種別を宣言する設定ファイル。forge が参照する（`/forge:update-db-rules` 等が対象パスを解決して、選択した文書検索 backend に渡す）。`/forge:setup-doc-structure` で生成する。
+`.doc_structure.yaml` はプロジェクトのドキュメント配置場所と種別を宣言する設定ファイル。forge が参照する（`/forge:update-db-rules` 等が対象パスを解決して、文書検索に渡す）。`/forge:setup-doc-structure` で生成する。
 → [文書構造ガイド][guide-doc-structure-ja] | [スキーマ仕様][doc-structure-format]
 
 ## Git 情報キャッシュ (.git_information.yaml)
@@ -197,13 +197,14 @@ GitHub リポジトリの情報（既定のベースブランチ等）をキャ�
 
 - [Claude Code](https://claude.ai/code) CLI
 - Python 3.14 以上（Python スクリプト実行用。Python 3.13 以下はサポート対象外）
-- 文書検索を使う場合は、文書検索 backend のいずれか（[forge backend の導入と切り替え][switch-forge-backend-ja]）
+- 文書検索を使う場合は、文書検索のプラグイン（[文書検索の導入と設定][setup-doc-link-ja]）
 
 ## ライセンス
 
 [MIT](LICENSE)
 
-[switch-forge-backend-ja]: docs/readme/switch-forge-backend_ja.md
+[setup-doc-link-ja]: docs/readme/setup-doc-link_ja.md
+[review-backend-ja]: docs/readme/review-backend_ja.md
 [readme-en]: README_en.md
 [guide-sdd-ja]: docs/readme/guide_sdd_ja.md
 [guide-doc-structure-ja]: docs/readme/guide_doc_structure_ja.md

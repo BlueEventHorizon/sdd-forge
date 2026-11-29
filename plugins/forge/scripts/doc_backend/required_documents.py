@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """検索結果の出力形式（`Required documents:`）と、パスの実在確認を持つ helper。
 
-query wrapper の出力契約は backend によらず共通である。形式の構築と、現在の
-作業ツリーに実在しないパスの除外を、backend ごとに持たずここへ集める。
+query wrapper の出力契約である形式の構築と、現在の作業ツリーに実在しない
+パスの除外を、ここへ集める。
 
 ## 依存
 
@@ -31,9 +31,9 @@ def build_required_documents(paths) -> str:
 
 
 def exists_within_root(path_text, project_root) -> bool:
-    """path が現在の worktree 内に実在するか判定する（REQ-014 BL-005）。
+    """path が現在の worktree 内に実在するか判定する（REQ-036 BL-005）。
 
-    索引はバックエンド側の状態であり、応答の path は信頼境界の外にある。
+    索引は doc-link 側の状態であり、応答の path は信頼境界の外にある。
     絶対パス・`../` を経由するパス・symlink 解決で root の外へ出るパスは、
     実在していても「現在の worktree に存在する文書」ではないため除外する。
     """

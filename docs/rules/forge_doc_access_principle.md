@@ -40,16 +40,19 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 - backend が索引のために文書へ機械的に書き込む値は、この決まりの対象外である。frontmatter の文書 ID のキーと値、見出しの行末の識別子、参照（リファレンスリンクの定義）の title がこれに当たる。配布物の内蔵文書にも書き込まれる。執筆者がこれらを本文で説明するときは、backend の名前を出さずに「文書検索のための識別子」と書く
 - 文書が backend を説明する場所は、層ごとに次の 1 箇所とする。他の文書は backend の名前を書かず、必要ならその 1 箇所を指す
 
-| 層               | backend を説明する場所                                      |
-| ---------------- | ----------------------------------------------------------- |
-| 配布物           | wrapper の SKILL.md                                         |
-| 利用者向けの文書 | [backend の切り替えの案内][switch-backend]（と、その翻訳）  |
-| 仕様             | wrapper の要件定義書と設計書（REQ-014 / DES-057 / DES-001） |
-| `CLAUDE.md`      | Project Overview の説明                                     |
+| 層               | backend を説明する場所                                                                       |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| 配布物           | wrapper の SKILL.md                                                                          |
+| 利用者向けの文書 | [doc-link の導入と設定の案内][setup-doc-link]（と、その翻訳）                                |
+| 仕様             | wrapper の要件定義書と設計書（[REQ-036][req-036] / [DES-092][des-092] / [DES-001][des-001]） |
+| `CLAUDE.md`      | Project Overview の説明                                                                      |
 
 ## 外部利用 (参考) DLID-e7nh82xy2fe0
 
 プロジェクト側ユーザーが forge 内蔵 docs を読みたい場合は `/forge:query-forge-rules` を使う。これは forge 内部の使い方ではなく、forge を外から利用するための入口で本原則の対象外。
 
-[switch-backend]: ../readme/switch-forge-backend.md
+[setup-doc-link]: ../readme/setup-doc-link.md
+[req-036]: ../specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md "554982feb81f DLID-gttv963am5q4"
+[des-092]: ../specs/remove-doc-backend-switching/design/DES-092_doc_link_search_wrapper_design.md "fc086f7d41ea DLID-gywvb5vjpvh4"
+[des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "3185b65d2c91 DLID-d9fpywv4txra"
 [plugin-implementation-guidelines]: plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

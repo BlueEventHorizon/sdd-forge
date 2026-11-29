@@ -1,0 +1,107 @@
+{
+  "applied_hash": "37a95a3ecd5b4242ec29748cc756ea34cfb9d9a64671907059bc045d00468de4",
+  "content_hash": "37a95a3ecd5b4242ec29748cc756ea34cfb9d9a64671907059bc045d00468de4",
+  "doc_link_id": "DLID-n5fcf1vc0fks",
+  "keywords": [
+    "doc-link",
+    "doc-db",
+    "ToC",
+    "backend switching",
+    "document search wrapper",
+    ".doc-link/config.json",
+    "false negative",
+    "doc_backend",
+    "ADR"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md",
+  "purpose": "Records the decision to make doc-link the single backend for forge document search wrappers, removing forge-side backend selection and doc-db handling.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/remove-doc-backend-switching/design/DES-092_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/remove-doc-backend-switching/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "fc086f7d41ea",
+      "recorded_path": "../design/DES-092_doc_link_search_wrapper_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-gywvb5vjpvh4",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/remove-doc-backend-switching/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "554982feb81f",
+      "recorded_path": "../requirements/REQ-036_doc_link_search_wrapper_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-gttv963am5q4",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "06c4951cd9f6b33e80710b36dda7db593eb5b6f6f7f22bbdc19836b985b82ba5",
+      "heading": "1.3 検討した代替案",
+      "position": 4,
+      "section_id": "DLID-cc4p747ddj1k"
+    },
+    {
+      "content_hash": "1e432990575f6dbd02b5d5175af99395085983e2efa28ebb5800779ca0955618",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "DLID-6mzgpvymsv9g"
+    },
+    {
+      "content_hash": "3fd9470d540b2cdfd6e1423442e66de89d05e8ebd207126085281056626fb92a",
+      "heading": "1. 文書検索の backend を doc-link の 1 本にする",
+      "position": 1,
+      "section_id": "DLID-hjp631sr578n"
+    },
+    {
+      "content_hash": "4162b17246887b08a704f392c5c6b00931749d6fb0428bedb4184e0349ceac70",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "DLID-t8s7mmadhnjh"
+    },
+    {
+      "content_hash": "433cb916944d568621d41ec89d2cba7d1daf494577b042af82715781a63dbd2f",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "DLID-z3ah6mf8z4bn"
+    },
+    {
+      "content_hash": "628d6d9cae5f79544ec1d19438e029572bd9e72216bb0ed8f5b78d8bf2d39454",
+      "heading": "ADR-093 remove-doc-backend-switching の決定記録",
+      "position": 0,
+      "section_id": "DLID-3b38rwcnvjbw"
+    }
+  ],
+  "summary": [
+    "Context: forge previously chose between doc-db and doc-link via an ordered list",
+    "doc-link 0.2.0 now owns switching between doc-db and ToC, making forge selection redundant",
+    "doc-db search returns only top results with fixed maybe relevance, violating the no-false-negative rule",
+    "Decision: forge wrappers use doc-link as the only backend and drop backend order, doc_backend setting and doc-db communication",
+    "Users pin the search base to ToC by placing .doc-link/config.json with backend toc",
+    "Rejected alternative: keeping the status quo with forge-side selection",
+    "Rejected alternative: forge writing .doc-link/config.json directly",
+    "Impact: manual user setup is required; a leftover doc_backend key is ignored without failing"
+  ],
+  "tasks": [
+    "Designing or changing the document search wrapper",
+    "Modifying query-db and update-db skills",
+    "Deciding whether to reintroduce backend switching in forge",
+    "Writing user guidance for pinning doc-link to ToC",
+    "Reviewing requirements and design of doc-link search"
+  ],
+  "title": "ADR-093 remove-doc-backend-switching の決定記録"
+}

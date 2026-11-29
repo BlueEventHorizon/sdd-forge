@@ -3,7 +3,7 @@
 update-db-specs/scripts/prepare_index_input.py のテスト
 
 低レベル CLI prepare_index_input.py を category=specs 固定で透過呼び出しする
-ラッパーを検証する（DES-057 §9.2: category 固定値・引数透過・
+ラッパーを検証する（DES-092 §9.2: category 固定値・引数透過・
 stdout/stderr/exit code 透過・利用者入力を要求しないこと）。
 
 実行:

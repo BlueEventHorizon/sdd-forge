@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""doc-link 契約テスト（DES-057 §9.4 doc-link 契約テスト・SKILL.md の静的検証）。
+"""doc-link 契約テスト（DES-092 §9.3 doc-link 契約テスト・SKILL.md の静的検証）。
 
 doc-link は外部 SKILL であり、`Skill` ツール起動を伴う経路はユニットテストで
 実行できないため、SKILL.md の記述を静的に検証して doc-link I/F への依拠を機械検証する。
 
 検証項目:
 
-- query が `query-docs` だけを呼び、索引の整備の手順を持たないこと（REQ-014 FNC-002）
-- 未整備時は承認 → `update-db-*` への委譲 → 再検索の順であること（DES-057 §5.3）
-- 可用性判定に必要な SKILL が `query-docs` / `index-docs` / `embed-dlid` の 3 つであること
+- query が `query-docs` だけを呼び、索引の整備の手順を持たないこと（REQ-036 FNC-002）
+- 未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-092 §4.4）
+- wrapper の SKILL.md に、backend の順序・指定・可用性判定・doc-db との通信の記述が無いこと（DES-092 §2.1）
+- `update-db-*` が引数を受け付けないこと（REQ-036 NFR-002）
 
 **復活を防ぐ検証** — バージョン番号による可用性の判定が再導入されていないことを機械検査する
-（DES-057 §2.4）。
+（DES-092 §2.2）。
 
 実行:
   python3 -m unittest lint.provisional.lint_link_contract -v
@@ -41,6 +42,9 @@ ALL_SKILLS = {
     **{f"update-{k}": v for k, v in UPDATE_SKILLS.items()},
 }
 
+#: 整備を扱う節の見出し。承認と委譲の順序は、この節以降で検査する。
+MAINTENANCE_HEADING = "### Step 3: 未整備の索引を整備する"
+
 
 def _read_body(skill_path):
     """SKILL.md の frontmatter を除いた本文を返す。"""
@@ -68,7 +72,7 @@ class _ContractBase(unittest.TestCase):
 
 
 class TestQueryDoesNotWriteTheIndex(_ContractBase):
-    """query は索引の整備の手順を持たない（REQ-014 FNC-002）。
+    """query は索引の整備の手順を持たない（REQ-036 FNC-002）。
 
     整備の手順を query 側にも持つと、整備の入口が `update-db-*` と二重化する。
     """
@@ -83,7 +87,7 @@ class TestQueryDoesNotWriteTheIndex(_ContractBase):
                 self.assertNotIn(
                     skill,
                     body,
-                    f"{path.parent.name}: {skill} を直接起動している（DES-057 §5.1）",
+                    f"{path.parent.name}: {skill} を直接起動している（DES-092 §4.1）",
                 )
 
     def test_no_maintenance_wrapper_invocation(self):
@@ -97,17 +101,16 @@ class TestQueryDoesNotWriteTheIndex(_ContractBase):
 
 
 class TestUnpreparedIndexDelegation(_ContractBase):
-    """未整備時は承認 → `update-db-*` への委譲 → 再検索の順であること（DES-057 §5.3）。"""
+    """未整備時は承認 → `update-db-*` への引数なしの委譲 → 再検索の順であること（DES-092 §4.4）。"""
 
     def test_order_is_approval_then_delegation(self):
         """整備の承認が委譲より先にあること。
 
-        探索は整備を扱う Step の見出し以降に限る。それより前にはセッション内変更を確認する
-        `AskUserQuestion` が先に現れるため、本文全体を対象にすると整備の承認が消えても
-        そちらにマッチして通ってしまう。
+        探索は整備を扱う Step の見出し以降に限る。それより前の記述にマッチして、整備の承認が
+        消えても通ってしまうのを防ぐ。
         """
         for category, path, body in self.each_query_skill():
-            section = body.find("### Step 4")
+            section = body.find(MAINTENANCE_HEADING)
             self.assertNotEqual(
                 section,
                 -1,
@@ -115,7 +118,7 @@ class TestUnpreparedIndexDelegation(_ContractBase):
             )
             scope = body[section:]
             approval = scope.find("AskUserQuestion")
-            delegation = scope.find(f"/forge:update-db-{category} --backend")
+            delegation = scope.find(f"/forge:update-db-{category}")
             self.assertNotEqual(
                 approval,
                 -1,
@@ -124,7 +127,17 @@ class TestUnpreparedIndexDelegation(_ContractBase):
             self.assertNotEqual(
                 delegation,
                 -1,
-                f"{path.parent.name}: backend を指定した委譲の記述がない",
+                f"{path.parent.name}: update-db-{category} への委譲の記述がない",
+            )
+            self.assertIn(
+                "引数なしで起動",
+                scope,
+                f"{path.parent.name}: 引数を渡さずに委譲する旨の記述がない（DES-092 §4.4）",
+            )
+            self.assertNotIn(
+                "--backend",
+                scope,
+                f"{path.parent.name}: 廃止した backend の指定を渡している",
             )
             self.assertLess(
                 approval,
@@ -137,18 +150,18 @@ class TestUnpreparedIndexDelegation(_ContractBase):
             self.assertIn(
                 "失敗として扱わない",
                 body,
-                f"{path.parent.name}: 見送りを失敗としない旨の記述がない（REQ-014 BL-004）",
+                f"{path.parent.name}: 見送りを失敗としない旨の記述がない（REQ-036 BL-004）",
             )
 
     def test_query_does_not_continue_after_failed_maintenance(self):
-        """整備が失敗したら検索を続行せず明示エラーで終了すること（REQ-014 BL-003）。
+        """整備が失敗したら検索を続行せず明示エラーで終了すること（REQ-036 BL-004）。
 
-        整備に失敗した backend で検索を続けると、失敗前と同じ状態の索引（または不完全な索引）に
+        整備に失敗した状態で検索を続けると、失敗前と同じ状態の索引（または不完全な索引）に
         対する結果が「検索の成功」として返り、整備の失敗が利用者から見えなくなる。
         改行と字下げをまたぐ文のため、空白を正規化してから照合する。
         """
         for _category, path, body in self.each_query_skill():
-            section = body.find("### Step 4")
+            section = body.find(MAINTENANCE_HEADING)
             self.assertNotEqual(
                 section,
                 -1,
@@ -160,51 +173,63 @@ class TestUnpreparedIndexDelegation(_ContractBase):
                     " ", ""
                 ),
                 normalized.replace(" ", ""),
-                f"{path.parent.name}: 整備失敗時に検索を続行しない旨の記述がない（REQ-014 BL-003）",
+                f"{path.parent.name}: 整備失敗時に検索を続行しない旨の記述がない（REQ-036 BL-004）",
             )
 
 
 class TestIndexMaintenanceOutOfScope(_ContractBase):
-    """query 系が索引の整備を行わないこと（REQ-014 FNC-002 / BL-002）。"""
+    """query 系が索引の整備を行わないこと（REQ-036 FNC-002 / BL-002）。"""
 
     def test_declares_index_maintenance_is_out_of_scope(self):
         for _category, path, body in self.each_query_skill():
             self.assertIn(
                 "索引の作成・更新は行わない",
                 body,
-                f"{path.parent.name}: 責務境界の宣言がない（REQ-014 FNC-002）",
+                f"{path.parent.name}: 責務境界の宣言がない（REQ-036 FNC-002）",
             )
 
 
-class TestAvailabilityRequiresLinkSkills(_ContractBase):
-    """可用性判定に必要な doc-link SKILL は query-docs / index-docs / embed-dlid の 3 つ。
+class TestNoBackendSelection(_ContractBase):
+    """wrapper の SKILL.md が、backend の選択・可用性判定・doc-db との通信を持たないこと。
 
-    query 自身が呼ぶのは `query-docs` だけだが、未整備時に委譲する `update-db-*` が
-    `embed-dlid` と `index-docs` を要するため、query 経路の可用性は 3 つが揃うことを条件とする。
+    検索基盤の選択は doc-link が持つ（DES-092 §2.1）。これらの記述が戻ると、forge が
+    doc-link の切り替えと二重の選択を持つことになる。
     """
 
-    def test_query_path_requires_query_index_and_embed(self):
-        for _category, path, body in self.each_query_skill():
-            for skill in ("query-docs", "index-docs", "embed-dlid"):
-                self.assertIn(
-                    f"`doc-link:{skill}`",
+    FORBIDDEN = (
+        "resolve_backend_order",
+        "doc_backend.prefer",
+        "query_documents.py",
+        "sync_documents.py",
+        "command -v uv",
+        "available-skills",
+        "--backend doc-",
+    )
+
+    def test_no_selection_or_availability_logic(self):
+        for name, _path, body in self.each_skill():
+            for forbidden in self.FORBIDDEN:
+                self.assertNotIn(
+                    forbidden,
                     body,
-                    f"{path.parent.name}: {skill} の可用性条件の記述がない",
+                    f"{name}: backend の選択・可用性判定の記述が戻っている: {forbidden}",
                 )
 
 
-class TestPinnedBackendContract(unittest.TestCase):
-    """`update-db-*` は backend の指定を受理し、指定時は切り替えないこと（REQ-014 BL-006）。"""
+class TestUpdateTakesNoArguments(unittest.TestCase):
+    """`update-db-*` は引数を受け付けない（REQ-036 NFR-002）。
 
-    def test_update_skills_accept_pin(self):
+    廃止した backend の指定が渡されたときは、黙って無視せず、受け付けないことを伝えて終了する。
+    """
+
+    def test_update_skills_reject_arguments(self):
         for name, path in UPDATE_SKILLS.items():
             body = _read_body(path)
             with self.subTest(skill=name):
-                self.assertIn("--backend", body, f"update-{name}: 指定の受理がない")
                 self.assertIn(
-                    "他方へ切り替えず明示エラー",
+                    "引数を受け付けない",
                     body,
-                    f"update-{name}: 指定時に切り替えない旨の記述がない",
+                    f"update-{name}: 引数を受け付けない旨の記述がない",
                 )
 
 
@@ -230,14 +255,14 @@ class TestNoVersionInference(unittest.TestCase):
             REPO_ROOT
             / "docs"
             / "specs"
-            / "doc-db"
+            / "remove-doc-backend-switching"
             / "design"
-            / "DES-057_doc_db_backend_selection_design.md"
+            / "DES-092_doc_link_search_wrapper_design.md"
         ).read_text(encoding="utf-8")
         self.assertIn(
             "バージョンを推測しない",
             design,
-            "DES-057 からバージョン推測禁止の規範が消えている",
+            "DES-092 からバージョン推測禁止の規範が消えている",
         )
 
 

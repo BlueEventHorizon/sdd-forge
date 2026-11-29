@@ -1,4 +1,5 @@
 {
+  "applied_hash": "7b634212b0432a1cf47528e6cc15b8c3f8a218a851b4305aeb4913e04ac25036",
   "content_hash": "7b634212b0432a1cf47528e6cc15b8c3f8a218a851b4305aeb4913e04ac25036",
   "doc_link_id": "DLID-mmxpd4dms815",
   "keywords": [
@@ -10,8 +11,32 @@
     "single source of truth",
     "forge distributables"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/forge_document_type_roles.md",
   "purpose": "Development rule defining which kind of file in forge distributables holds which content, so format, principles, procedure, and criteria documents are not mixed.",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "821faf3919c63a351ffacca43e190d72fe7f980034b7342149de49973e23ab8f",
+      "heading": "原則",
+      "position": 2,
+      "section_id": "DLID-haj9w93wa939"
+    },
+    {
+      "content_hash": "a6cfa3880c176f30e16a9166b5c9d9964d935be3365986317f4cfa911c944de9",
+      "heading": "基本形",
+      "position": 1,
+      "section_id": "DLID-f2vrcw9pczc5"
+    },
+    {
+      "content_hash": "b79215da7bf9f7954cc771354feba7d0d0259fdad431a07edb5fcdaa68d35495",
+      "heading": "forge 配布物の文書型と役割",
+      "position": 0,
+      "section_id": "DLID-k1q2nnbpqn3a"
+    }
+  ],
   "summary": [
     "Basic forms table mapping file types to what they contain and exclude",
     "*_format.md holds structures, templates, and naming schemes",

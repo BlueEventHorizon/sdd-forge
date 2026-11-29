@@ -36,7 +36,7 @@ SettingsError = forge_settings.SettingsError
 
 #: 複数セクションの併記（DES-061 §2.1 の記述例に相当）
 MULTI_SECTION = """\
-doc_backend:
+sample_section:
   prefer: doc-link
 
 foo_feature:
@@ -50,7 +50,7 @@ foo_feature:
 COMMENTED = """\
 # ファイル先頭のコメント
 
-doc_backend:
+sample_section:
   # セクション内のコメント
   prefer: doc-db  # 行内コメント
 
@@ -69,7 +69,7 @@ alpha:
 
 #: 解析不能: mapping の行として読めない行を含む（4 行目）
 BROKEN_LINE = """\
-doc_backend:
+sample_section:
   prefer: doc-db
 
 this line is not yaml at all SECRET_MARKER_BODY
@@ -77,61 +77,61 @@ this line is not yaml at all SECRET_MARKER_BODY
 
 #: 対象外構文: アンカー
 ANCHOR = """\
-doc_backend:
+sample_section:
   prefer: &anchor doc-db
 """
 
 #: 対象外構文: エイリアス
 ALIAS = """\
-doc_backend:
+sample_section:
   prefer: *anchor
 """
 
 #: 対象外構文: 複数行文字列（literal）
 MULTILINE_LITERAL = """\
-doc_backend:
+sample_section:
   prefer: |
     doc-db
 """
 
 #: 対象外構文: 複数行文字列（folded）
 MULTILINE_FOLDED = """\
-doc_backend:
+sample_section:
   prefer: >
     doc-db
 """
 
 #: 対象外構文: flow style（sequence）
 FLOW_SEQUENCE = """\
-doc_backend:
+sample_section:
   items: [one, two]
 """
 
 #: 対象外構文: flow style（mapping）
 FLOW_MAPPING = """\
-doc_backend: {prefer: doc-db}
+sample_section: {prefer: doc-db}
 """
 
 #: 対象外構文: リスト要素の mapping（文字列リストの範囲外）
 LIST_OF_MAPPINGS = """\
-doc_backend:
+sample_section:
   items:
     - name: one
 """
 
 #: インデントにタブを含む
-TAB_INDENT = "doc_backend:\n\tprefer: doc-db\n"
+TAB_INDENT = "sample_section:\n\tprefer: doc-db\n"
 
 #: インデント幅が周囲と一致しない
 BAD_INDENT = """\
-doc_backend:
+sample_section:
   prefer: doc-db
     orphan: value
 """
 
 #: リストと mapping の混在
 MIXED_LIST_MAPPING = """\
-doc_backend:
+sample_section:
   items:
     - one
     prefer: doc-db
@@ -139,12 +139,12 @@ doc_backend:
 
 #: セクションが mapping ではない（スカラー）
 SCALAR_SECTION = """\
-doc_backend: doc-db
+sample_section: doc-db
 """
 
 #: 空のセクション（キーのみ）
 EMPTY_SECTION = """\
-doc_backend:
+sample_section:
 """
 
 
@@ -175,7 +175,9 @@ class TestFileAbsent(ForgeSettingsTestBase):
         self.assertEqual(forge_settings.load(self.project_root), {})
 
     def test_section_returns_empty_dict(self):
-        self.assertEqual(forge_settings.section(self.project_root, "doc_backend"), {})
+        self.assertEqual(
+            forge_settings.section(self.project_root, "sample_section"), {}
+        )
 
     def test_no_warning_and_no_output(self):
         stdout = io.StringIO()
@@ -184,7 +186,7 @@ class TestFileAbsent(ForgeSettingsTestBase):
             warnings.simplefilter("always")
             with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
                 forge_settings.load(self.project_root)
-                forge_settings.section(self.project_root, "doc_backend")
+                forge_settings.section(self.project_root, "sample_section")
         self.assertEqual(caught, [])
         self.assertEqual(stdout.getvalue(), "")
         self.assertEqual(stderr.getvalue(), "")
@@ -202,7 +204,7 @@ class TestUnreadableFile(ForgeSettingsTestBase):
     def test_permission_denied_raises_settings_error(self):
         if os.geteuid() == 0:
             self.skipTest("root ではパーミッションが無視される")
-        self.write_settings("doc_backend:\n  prefer: doc-db\n")
+        self.write_settings("sample_section:\n  prefer: doc-db\n")
         path = self._settings_path()
         os.chmod(path, 0o000)
         self.addCleanup(os.chmod, path, 0o600)
@@ -213,7 +215,7 @@ class TestUnreadableFile(ForgeSettingsTestBase):
     def test_non_utf8_file_raises_settings_error(self):
         path = self._settings_path()
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b"doc_backend:\n  prefer: \xff\xfe\n")
+        path.write_bytes(b"sample_section:\n  prefer: \xff\xfe\n")
         with self.assertRaises(SettingsError) as ctx:
             forge_settings.load(self.project_root)
         self.assertNotIn(str(self.project_root), str(ctx.exception))
@@ -233,22 +235,22 @@ class TestSections(ForgeSettingsTestBase):
         """各セクションが独立に取り出せる。他セクションの内容が混入しない。"""
         self.write_settings(MULTI_SECTION)
 
-        doc_backend = forge_settings.section(self.project_root, "doc_backend")
+        sample_section = forge_settings.section(self.project_root, "sample_section")
         foo_feature = forge_settings.section(self.project_root, "foo_feature")
 
-        self.assertEqual(doc_backend, {"prefer": "doc-link"})
+        self.assertEqual(sample_section, {"prefer": "doc-link"})
         self.assertEqual(foo_feature, {"bar": "value", "items": ["one", "two"]})
         # 混入しないこと
-        self.assertNotIn("bar", doc_backend)
-        self.assertNotIn("items", doc_backend)
+        self.assertNotIn("bar", sample_section)
+        self.assertNotIn("items", sample_section)
         self.assertNotIn("prefer", foo_feature)
 
     def test_unknown_section_does_not_affect_known(self):
         """未知セクションが書かれていても既知セクションの読み取りは成功する。"""
         self.write_settings(MULTI_SECTION)
-        # foo_feature を「未知セクション」とみなし doc_backend だけを読む
+        # foo_feature を「未知セクション」とみなし sample_section だけを読む
         self.assertEqual(
-            forge_settings.section(self.project_root, "doc_backend"),
+            forge_settings.section(self.project_root, "sample_section"),
             {"prefer": "doc-link"},
         )
 
@@ -259,23 +261,25 @@ class TestSections(ForgeSettingsTestBase):
         )
 
     def test_empty_section_returns_empty_dict(self):
-        """キーだけのセクション（`doc_backend:`）は空 dict として読める。"""
+        """キーだけのセクション（`sample_section:`）は空 dict として読める。"""
         self.write_settings(EMPTY_SECTION)
-        self.assertEqual(forge_settings.section(self.project_root, "doc_backend"), {})
+        self.assertEqual(
+            forge_settings.section(self.project_root, "sample_section"), {}
+        )
 
     def test_non_mapping_section_raises(self):
         """mapping でないセクションは黙って空 dict へ丸めず明示エラーとする。"""
         self.write_settings(SCALAR_SECTION)
         with self.assertRaises(SettingsError) as ctx:
-            forge_settings.section(self.project_root, "doc_backend")
-        self.assertIn("doc_backend", str(ctx.exception))
+            forge_settings.section(self.project_root, "sample_section")
+        self.assertIn("sample_section", str(ctx.exception))
 
     def test_load_returns_whole_dict(self):
         self.write_settings(MULTI_SECTION)
         self.assertEqual(
             forge_settings.load(self.project_root),
             {
-                "doc_backend": {"prefer": "doc-link"},
+                "sample_section": {"prefer": "doc-link"},
                 "foo_feature": {"bar": "value", "items": ["one", "two"]},
             },
         )
@@ -289,7 +293,7 @@ class TestCommentsAndBlankLines(ForgeSettingsTestBase):
         self.write_settings(COMMENTED)
         self.assertEqual(
             forge_settings.load(self.project_root),
-            {"doc_backend": {"prefer": "doc-db"}},
+            {"sample_section": {"prefer": "doc-db"}},
         )
 
 
@@ -353,7 +357,7 @@ class TestParseErrors(ForgeSettingsTestBase):
         """解析不能なファイルでは section も SettingsError になる。"""
         self.write_settings(BROKEN_LINE)
         with self.assertRaises(SettingsError):
-            forge_settings.section(self.project_root, "doc_backend")
+            forge_settings.section(self.project_root, "sample_section")
 
     def test_tab_indent(self):
         self.assert_settings_error(TAB_INDENT, expected_lineno=2)

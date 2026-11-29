@@ -1,4 +1,5 @@
 {
+  "applied_hash": "f1c5b6752ce76e530473ed1ef1d201c5091cf8fe0f8d3899aec579d7d1aaacce",
   "content_hash": "f1c5b6752ce76e530473ed1ef1d201c5091cf8fe0f8d3899aec579d7d1aaacce",
   "doc_link_id": "DLID-fz66nns8q521",
   "keywords": [
@@ -11,8 +12,62 @@
     "module docstring",
     "plugin script"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/plugin_script_error_output_rules.md",
   "purpose": "Rules for how Claude Code plugin Python scripts return exit codes and error output so AI callers can branch on failures, covering stdout JSON, stderr, and exit code declarations.",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "2dd2e50f722b14fac258c9317748bd61333fd0907e683d1aabc55536c68f2ce0",
+      "heading": "標準出力",
+      "position": 5,
+      "section_id": "DLID-0j6etw427751"
+    },
+    {
+      "content_hash": "2e2d75731a1220130e05a1aff7f47d4e14bee6994c694d53ac5ff1e72204642a",
+      "heading": "script のエラー出力",
+      "position": 0,
+      "section_id": "DLID-gbfr9jmjz6jk"
+    },
+    {
+      "content_hash": "551319ba303ddda1560652e5c643ff1ef552a33e2eb919940522be8653d44b10",
+      "heading": "終了コードの宣言 [MANDATORY]",
+      "position": 3,
+      "section_id": "DLID-34fbpx2m37dg"
+    },
+    {
+      "content_hash": "5908497125f7370d1571140a0bb226abdf34b38d806cebd03cacc8cbfc6fa9c1",
+      "heading": "例外",
+      "position": 7,
+      "section_id": "DLID-qegvjkqb03fk"
+    },
+    {
+      "content_hash": "73595843f26917d0081e8533fcf6e2530232fe79ac12d3ed717923136b50d01e",
+      "heading": "終了コード [MANDATORY]",
+      "position": 1,
+      "section_id": "DLID-18b8vnfch38d"
+    },
+    {
+      "content_hash": "862efe998a99e40a77a9c21f0d026807c5a44793c4726fc227c3a6a661468fc4",
+      "heading": "`3` 以上に共通の意味を置かない理由",
+      "position": 2,
+      "section_id": "DLID-sj30tn9gyezy"
+    },
+    {
+      "content_hash": "8f983da9d8051e9346dff908e509a9f47c17835beafd285913613a3092de392c",
+      "heading": "標準エラー出力",
+      "position": 6,
+      "section_id": "DLID-fccksnsd0k17"
+    },
+    {
+      "content_hash": "970b32f5dce334a8eb764225fa485d8a3463ac377087233f11742717cb8e78e4",
+      "heading": "呼び出し側 [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-ktnkwrjj20n8"
+    }
+  ],
   "summary": [
     "Exit codes 0, 1, 2 have common meaning; 3 and above are defined per script",
     "Completion judgment excludes result content; zero findings still exit 0",

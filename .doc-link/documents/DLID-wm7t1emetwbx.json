@@ -15,7 +15,6 @@
     "recommendation"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_generic.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/document_style_guide.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/error_classification_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -53,7 +50,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/review_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -68,7 +64,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

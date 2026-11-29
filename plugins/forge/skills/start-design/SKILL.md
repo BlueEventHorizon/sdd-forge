@@ -50,7 +50,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。立ち止�
 3. **置き場に要件定義書が 1 件も無い場合**: 「要件定義書がありません。`/forge:start-requirements` で作成してください」と案内して終了する。要件定義書なしでは設計しない
 4. 特定した要件定義書のタイトル行（先頭の見出し）を Read で確認し、パスを次の「Feature の確定」に渡す
 
-**入力の用語集**: 特定した要件定義書の冒頭に用語集の ID（`用語集: {ID}`）があれば、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={用語集の ID}` として呼び、用語集のパスを求め、Phase 2 の入力として読む。`count` が 0 なら見つからない。2 以上なら、AskUserQuestion でどれかを尋ねる。冒頭に用語集の ID が無ければ、入力の用語集は無い
+**入力の用語集**: 特定した要件定義書の冒頭に用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名）があれば、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={用語集の ID}` として呼び、用語集のパスを求め、Phase 2 の入力として読む。`count` が 0 なら見つからない。2 以上なら、AskUserQuestion でどれかを尋ねる。冒頭に用語集の ID が無ければ、入力の用語集は無い
 
 ### Feature の確定
 

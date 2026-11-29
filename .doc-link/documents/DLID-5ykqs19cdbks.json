@@ -15,7 +15,6 @@
     "error value"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/error_classification_spec.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/scope_proportionality_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

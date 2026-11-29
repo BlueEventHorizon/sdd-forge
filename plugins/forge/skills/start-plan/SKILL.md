@@ -230,7 +230,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **実装戦略書の必読化**: すべてのタスクの `required_reading` に `{output_dir}/{feature}_strategy.md` を含める。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにするため。
 
-**用語集の必読化**: 入力の設計書・要件定義書の冒頭にある用語集の ID（`用語集: {ID}`）ごとに、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={ID}` として呼んでパスを求め、すべてのタスクの `required_reading` に含める。executor が `[用語]` を日常の意味で読まないようにするため。冒頭に用語集の ID が無い文書からは、何も加えない。
+**用語集の必読化**: 入力の設計書・要件定義書の冒頭にある用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名）ごとに、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={ID}` として呼んでパスを求め、すべてのタスクの `required_reading` に含める。executor が `[用語]` を日常の意味で読まないようにするため。冒頭に用語集の ID が無い文書からは、何も加えない。
 
 **タスクの粒度・グループ化**: タスク・グループとも「1つの Agent 実行で完結する」単位であることを基準とする。詳細な判定基準は `plan_principles_spec.md`「タスクの粒度」「タスクグループ」節に従う（事前準備で読み込み済み）。
 

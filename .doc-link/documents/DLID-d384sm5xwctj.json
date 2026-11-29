@@ -1,4 +1,5 @@
 {
+  "applied_hash": "c78f488a3ced7040680ebeb4ad8a5bbbf2688f943c7cead7ccea180a52ce9b15",
   "content_hash": "c78f488a3ced7040680ebeb4ad8a5bbbf2688f943c7cead7ccea180a52ce9b15",
   "doc_link_id": "DLID-d384sm5xwctj",
   "keywords": [
@@ -13,8 +14,65 @@
     "provenance",
     "Claude Code reference"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/plugin_claude_code_reference.md",
   "purpose": "Collects facts about Claude Code mechanisms relied on when building plugins from SKILLs and Agents, plus the vocabulary this document set defines, with provenance notes.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_authoring_guide.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "65302c63b0e1",
+      "recorded_path": "plugin_claude_code_authoring_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pvwk8en5c2rq",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "0c228a75b7c3f34189be7ea59036b40e957fe14fef3740a06964611e238caa6d",
+      "heading": "Claude Code リファレンス（SKILL / プラグイン / Agent）",
+      "position": 0,
+      "section_id": "DLID-bjrxbqt6xzmf"
+    },
+    {
+      "content_hash": "1b6e68dff491bbde032d6d547cb68473e4fc5510290f3d24943e42e9a104f28c",
+      "heading": "`context: fork` の不具合",
+      "position": 3,
+      "section_id": "DLID-5vtwm17q4g2d"
+    },
+    {
+      "content_hash": "4a6fbc45f7e1033e3c532e2a5b5424ebc2c04eba81f592bd9df6481e2f70aa0d",
+      "heading": "2. `subagent_type` の値域",
+      "position": 4,
+      "section_id": "DLID-2vdcxyfc7mcx"
+    },
+    {
+      "content_hash": "5c9feea2b77f4ec6fc5b284d0ecae86444cf93f48d66b52ec4057f5e66ef7a53",
+      "heading": "1. 起動経路 5 種と短縮名称",
+      "position": 2,
+      "section_id": "DLID-xze5hwxba0p2"
+    },
+    {
+      "content_hash": "8be75558b0c745433f4928c24e40d6b186717bef73faa3dc378ccc4b1620230f",
+      "heading": "3. Agent の起動に関する観測",
+      "position": 5,
+      "section_id": "DLID-9hyrcz7mhmxf"
+    },
+    {
+      "content_hash": "a43d8819b9f301699a13f524c965fcf2cd464dbe1dd05624fc682a5c305c52b5",
+      "heading": "出典の記し方",
+      "position": 1,
+      "section_id": "DLID-rsc5h6d2mcdy"
+    }
+  ],
   "summary": [
     "How to record sources: survey date, version, official/observed/issue",
     "Five invocation routes and their short names with context and output behavior",

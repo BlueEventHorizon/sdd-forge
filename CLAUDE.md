@@ -14,7 +14,7 @@ Claude Code プラグインのマーケットプレイスリポジトリ。forge
 
 全体像・スキル一覧・ワークフロー図は [README.md][readme] を参照。
 
-forge の文書検索は doc-link / doc-db の 2 backend 構成で、**どちらも本リポジトリの外にある**。doc-link の原本は別リポジトリ [BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)、doc-db はローカル稼働の文書検索サーバである。backend 側の不具合を本リポジトリで回避してはならない（下記 SoT 項）。
+forge の文書検索は doc-link に委ねる。doc-link は**本リポジトリの外にある**（原本は別リポジトリ [BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)）。検索基盤（doc-db か ToC）の選択も doc-link が持ち、forge は選ばない。doc-link 側の不具合を本リポジトリで回避してはならない（下記 SoT 項）。
 
 ## プロジェクト哲学
 

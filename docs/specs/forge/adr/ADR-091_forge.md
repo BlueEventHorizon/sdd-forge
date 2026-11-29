@@ -44,4 +44,4 @@ doc_link_id: DLID-9byg0qbksas5
 [des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "02eb53006efc DLID-5h7wqxcknyha"
 [des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "ef29f0fe6897 DLID-rzp2zxe38068"
 [des-090]: ../design/DES-090_builtin_docs_search_design.md "ecbe6c8ae7b1 DLID-m0zzg6nfe1sf"
-[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "25b40d946c4c DLID-vr7dyvw3y5qz"
+[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "5370df3da8b4 DLID-vr7dyvw3y5qz"

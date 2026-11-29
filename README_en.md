@@ -4,7 +4,7 @@ Claude Code plugins for **Spec-Driven Development** — write specs first, then 
 
 **Marketplace version: 0.1.4**
 
-The marketplace ships the **forge** plugin. forge's search skills use an external document-search backend. For the available backends, how to install them, and how to switch, see [Installing and switching forge backends][switch-forge-backend].
+The marketplace ships the **forge** plugin. forge's search skills use an external document-search plugin. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
 [Japanese README (README.md)][readme]
 
@@ -12,16 +12,16 @@ The marketplace ships the **forge** plugin. forge's search skills use an externa
 
 Spec-Driven Development is a workflow where every code change traces back to a written specification. **forge** guides you through five stages — requirements, design, plan, implement, and review — so that AI always works from explicit, reviewable intent rather than ad-hoc instructions. Each stage produces a document; each document feeds the next stage. The result is traceable, auditable delivery: you can always answer _why_ a piece of code exists.
 
-## The Role of the Document-Search Backends
+## The Role of Document Search
 
-Large projects accumulate rules, standards, and design documents that AI cannot use if it cannot find them. The document-search backends index these documents and automatically supply the relevant ones to forge at the moments that matter:
+Large projects accumulate rules, standards, and design documents that AI cannot use if it cannot find them. Document search indexes these documents and automatically supplies the relevant ones to forge at the moments that matter:
 
 - **During implementation** — project-specific coding rules and related specs are collected before a single line is written.
 - **During review** — applicable rules are added as review perspectives, so reviews check against your actual standards, not generic best practices.
 
-forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` select a backend from an ordered list and run search / index updates against it. If the preferred backend is unavailable, forge notifies you and uses the other one. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
+forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` have the document-search plugin run the search and the index updates. The plugin decides how it searches. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
 
-For the available backends, how to install them, and the details of switching — the `.claude/.forge.yaml` syntax, the `--backend` forcing argument that only the index-update skills (`/forge:update-db-rules` / `update-db-specs`) accept, and the separate review-executor axis (`agent-review`) — see [switch-forge-backend.md][switch-forge-backend].
+For how to install it and set it up (including how to pin the search method), see [setup-doc-link.md][setup-doc-link]. For the separate review-executor axis (`agent-review`), see [review-backend.md][review-backend].
 
 ## Workflow
 
@@ -31,7 +31,7 @@ flowchart LR
         R([Requirements]) --> D([Design]) --> P([Plan]) --> I([Implement]) --> RF([Review / Fix])
     end
     RF --> DL([Delivery])
-    DA["doc backends"] -. find context .-> forge
+    DA["document search"] -. find context .-> forge
 ```
 
 ## Plugins
@@ -40,7 +40,7 @@ flowchart LR
 | --------- | ------- | -------------------------------------------------------------------------------------------------------- |
 | **forge** | 0.1.4   | AI-powered document lifecycle tool. Create, review, and auto-fix requirements/design/plan docs and code. |
 
-> **The document-search backends are external dependencies**: they are not part of forge. For the available backends and how to install them, see [Installing and switching forge backends][switch-forge-backend].
+> **Document search is an external dependency**: it is not part of forge. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
 ## Skills
 
@@ -113,9 +113,9 @@ flowchart LR
 
 > **Bold** = user-invocable, _Italic_ = AI-only (called internally by other skills)
 
-### Document-search backends (external)
+### Document search (external)
 
-Document search is provided by external backends. forge's `/forge:query-db-rules` etc. select one from an ordered list. For the available backends and how to install them, see [Installing and switching forge backends][switch-forge-backend].
+Document search is provided by an external plugin. forge's `/forge:query-db-rules` etc. call it. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
 ## Installation
 
@@ -128,7 +128,7 @@ Inside a Claude Code session:
 /plugin install forge@sdd-forge
 ```
 
-Install a document-search backend separately from forge. For the steps, see [Installing and switching forge backends][switch-forge-backend].
+Install the document-search plugin separately from forge. For the steps, see [Document Search Setup][setup-doc-link].
 
 To re-enable a disabled plugin, from your terminal:
 
@@ -157,7 +157,7 @@ claude plugin update forge@sdd-forge --scope local
 
 ## Document Structure (.doc_structure.yaml)
 
-`.doc_structure.yaml` declares where documents live and what types they are. forge reads it (e.g. `/forge:update-db-rules` resolves the target paths and passes them to the selected document-search backend). Generate it with `/forge:setup-doc-structure`.
+`.doc_structure.yaml` declares where documents live and what types they are. forge reads it (e.g. `/forge:update-db-rules` resolves the target paths and passes them to the document-search plugin). Generate it with `/forge:setup-doc-structure`.
 → [Document Structure Guide][guide-doc-structure] | [Schema reference][doc-structure-format]
 
 ## Git Information Cache (.git_information.yaml)
@@ -168,13 +168,14 @@ Caches GitHub repository information (such as the default base branch). forge's 
 
 - [Claude Code](https://claude.ai/code) CLI
 - Python 3.14 or later (for running the Python scripts; Python 3.13 and earlier are not supported)
-- For document search, one of the document-search backends ([Installing and switching forge backends][switch-forge-backend])
+- For document search, the document-search plugin ([Document Search Setup][setup-doc-link])
 
 ## License
 
 [MIT](LICENSE)
 
-[switch-forge-backend]: docs/readme/switch-forge-backend.md
+[setup-doc-link]: docs/readme/setup-doc-link.md
+[review-backend]: docs/readme/review-backend.md
 [readme]: README.md
 [guide-doc-structure]: docs/readme/guide_doc_structure.md
 [guide-review]: docs/readme/forge/guide_review.md

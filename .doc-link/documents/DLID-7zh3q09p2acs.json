@@ -1,4 +1,5 @@
 {
+  "applied_hash": "d359747d755f0339ed0d67bf833762283ea173ef306a23901ad54ac5ec87cb3f",
   "content_hash": "d359747d755f0339ed0d67bf833762283ea173ef306a23901ad54ac5ec87cb3f",
   "doc_link_id": "DLID-7zh3q09p2acs",
   "keywords": [
@@ -12,8 +13,147 @@
     "absolute path",
     "cleanup"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/forge_agent_data_exchange_rules.md",
   "purpose": "Defines the norms for exchanging transient, per-process data (requests and results) between a calling SKILL and a custom Agent using identifiers, script-written files, and exit values.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/forge_doc_access_principle.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "965ffbcb5397",
+      "recorded_path": "forge_doc_access_principle.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-1t0vpykg6nq6",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "75383cc8c6d8",
+      "recorded_path": "../../plugins/forge/docs/deterministic_generation_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/error_classification_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_content_hash": "94496cc6d044",
+      "recorded_path": "../../plugins/forge/docs/error_classification_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5ykqs19cdbks",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "04c2353d01590d9bd1627880b9927f1a0ed17c07f43df3e6189cec4afb3fd8e5",
+      "heading": "終了の値で成否を表す",
+      "position": 10,
+      "section_id": "DLID-gp7agt11e80j"
+    },
+    {
+      "content_hash": "0572d414121c79742178b0ecb755eec51e35aa5a6b30157640a8b4a89299386d",
+      "heading": "agent とのデータ受け渡し",
+      "position": 0,
+      "section_id": "DLID-0m31tft91f3c"
+    },
+    {
+      "content_hash": "2bc418de9ff089ab668fb14a7b0ad6ae3b662ed8b9ae5587ae6d5c26a40a0d68",
+      "heading": "意味は定義が持つ [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-4r8rsk1enngh"
+    },
+    {
+      "content_hash": "302671fbfb35c6fa25ef9e206296eef7104ea7574656460baee40c2c7ffc0424",
+      "heading": "確定してから書き、上書きしない",
+      "position": 9,
+      "section_id": "DLID-hj6p6b7vq5xn"
+    },
+    {
+      "content_hash": "36e8d3b6cfea0f6fb9c200305eac7f2794fbb94b4cc952744a19af55a9bd4d7f",
+      "heading": "なぜ prompt と return value で運ばないか",
+      "position": 2,
+      "section_id": "DLID-84m6dcn7avqw"
+    },
+    {
+      "content_hash": "48090573f1d861078203005aa613b6b8b952d9c6605fe083846506a0ca5b362a",
+      "heading": "パスは絶対パスでよい",
+      "position": 12,
+      "section_id": "DLID-f43c5sgym52t"
+    },
+    {
+      "content_hash": "5b0213212a5ab977835fc8cc6a9fc95192a9686dc5c0c9728f5adc450699a755",
+      "heading": "終わったら削除する",
+      "position": 13,
+      "section_id": "DLID-r604eq13wwvf"
+    },
+    {
+      "content_hash": "62b66fd766b2c0c632d0b4cb336ada58ea2106c7947ef68cb97ab3d67e93c9e9",
+      "heading": "値は変形せずに届く",
+      "position": 7,
+      "section_id": "DLID-nnts0cbbzxcz"
+    },
+    {
+      "content_hash": "a31cf264cbec033dc1cfa2643f875a126bb356d03f217af7ffc94f19941fef92",
+      "heading": "各機能が決めること",
+      "position": 14,
+      "section_id": "DLID-vrv82e3qj8e5"
+    },
+    {
+      "content_hash": "a6d9f1f696548b04b37ddde721c3a73ea121bd3394eb581f735f3ec57861b946",
+      "heading": "適用範囲",
+      "position": 1,
+      "section_id": "DLID-t3gxsypygs95"
+    },
+    {
+      "content_hash": "d5b205af415d442d69e8bbb8585f707662d91c0034e9de5dd311ef23129d0dc9",
+      "heading": "形式の検証を置かない",
+      "position": 11,
+      "section_id": "DLID-b54vn0nbz504"
+    },
+    {
+      "content_hash": "d5e0a57d48daa7fb21563250760439c95053d0cb3c5d1e5cf7a084d73c713f77",
+      "heading": "運ぶのは識別値だけ [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-b8nmk30qzetr"
+    },
+    {
+      "content_hash": "dbe03fc579c1ba17e73e1840613883d8e1f19543890952c93bfbf8f2a8bb78c9",
+      "heading": "書くのは script [MANDATORY]",
+      "position": 5,
+      "section_id": "DLID-6r2whzns2d27"
+    },
+    {
+      "content_hash": "e0b24ee008882a774833e350db236cce85cede4b2d1e7d9ca2122118a697165a",
+      "heading": "基本原則",
+      "position": 3,
+      "section_id": "DLID-cjvev6zzedq8"
+    },
+    {
+      "content_hash": "f8a0ddb46ef280c4b168ca61f52d1cf659b9e222a000e56dc99c2ba8ead9453e",
+      "heading": "読む側はパスを得て直接読む",
+      "position": 6,
+      "section_id": "DLID-yr4m9w23wtaw"
+    }
+  ],
   "summary": [
     "Scope: transient data vs permanent documents, which are covered by the doc access principle",
     "Why prompt and return value are not used: size breakdown, AI relay corruption, unfixed shape",

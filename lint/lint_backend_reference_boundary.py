@@ -11,14 +11,12 @@ backend の名前が wrapper 以外の SKILL・agent の文面にあると、そ
 - wrapper 以外のスキルのディレクトリにある Markdown（SKILL.md と、SKILL が読む手順文書・転記ブロック）
 - `agents/*.md`
 
-backend の名前は `resolve_backend_order.py` の `DEFAULT_ORDER` から得る。backend を入れ替えても、
-本ファイルに名前を書き足す必要が無い。
+backend は doc-link の 1 本である（DES-057 §1）。
 
 実行:
     python3 -m unittest lint.lint_backend_reference_boundary -v
 """
 
-import importlib.util
 import unittest
 
 from lint import REPO_ROOT
@@ -32,14 +30,8 @@ WRAPPER_SKILLS = frozenset(
     ("query-db-rules", "query-db-specs", "update-db-rules", "update-db-specs")
 )
 
-_spec = importlib.util.spec_from_file_location(
-    "resolve_backend_order",
-    PLUGIN_ROOT / "scripts" / "doc_backend" / "resolve_backend_order.py",
-)
-_resolve_backend_order = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_resolve_backend_order)
-
-BACKEND_NAMES = tuple(_resolve_backend_order.DEFAULT_ORDER)
+#: 文書検索 backend の名前。backend を入れ替えるときは、ここを変える。
+BACKEND_NAMES = ("doc-link",)
 
 
 def _targets():

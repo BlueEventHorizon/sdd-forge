@@ -1,4 +1,5 @@
 {
+  "applied_hash": "70c36432428c14211975f920d1a5680a4a92d83e7489aeb41e9431230a765495",
   "content_hash": "70c36432428c14211975f920d1a5680a4a92d83e7489aeb41e9431230a765495",
   "doc_link_id": "DLID-33rp07ycsdym",
   "keywords": [
@@ -12,8 +13,85 @@
     "argument as data",
     "forge policy"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/forge_claude_code_authoring_policy.md",
   "purpose": "Records forge-specific policies for authoring Claude Code SKILLs and agents, beyond the generic authoring guide: verifying official specs, inheriting SKILLs, custom agents, and user questions.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_authoring_guide.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "65302c63b0e1",
+      "recorded_path": "plugin_claude_code_authoring_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pvwk8en5c2rq",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_reference.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "c78f488a3ced",
+      "recorded_path": "plugin_claude_code_reference.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d384sm5xwctj",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "7b0e1b5539a6fb3718ccadf7493bc600fda7ef4b1d5187ab6b9d18b2dafd87db",
+      "heading": "カスタム Agent",
+      "position": 4,
+      "section_id": "DLID-s1nehammbzq7"
+    },
+    {
+      "content_hash": "98953c48ef06e8499af7550a4ca033b5d6c9ec80d5d7eba4fe03ab2ed7334a4e",
+      "heading": "ユーザーへの質問・確認 [CRITICAL]",
+      "position": 5,
+      "section_id": "DLID-9htv5p202rpe"
+    },
+    {
+      "content_hash": "9a592f9549efb752784fc552910f921682aea4b428f6f1e8ccca587c086bc184",
+      "heading": "継承型 SKILL",
+      "position": 3,
+      "section_id": "DLID-9zr8t6mry206"
+    },
+    {
+      "content_hash": "a7415d970a1e5c454657785f1e2c1592e476d2f87870878ec73eded98d39d1c0",
+      "heading": "Claude Code 作成方針（forge）",
+      "position": 0,
+      "section_id": "DLID-rr0676nkzb8r"
+    },
+    {
+      "content_hash": "be709cf8d649ad3c052b7f8152c65ed057204495754da28a2a3dffd0c6c1db67",
+      "heading": "SKILL 実行モデル [MANDATORY]",
+      "position": 2,
+      "section_id": "DLID-k90j7p53dfqx"
+    },
+    {
+      "content_hash": "cb10bf3839df6cfaf4e6f1d4f0dacfe23581643dce6442765207778349e6b9f6",
+      "heading": "その他",
+      "position": 6,
+      "section_id": "DLID-m3hz6nfaz40g"
+    },
+    {
+      "content_hash": "f808559aefa42da4f88382536cb921e2fd5f3e6520dc5701833e33de000bc5cb",
+      "heading": "公式仕様の確かめ方",
+      "position": 1,
+      "section_id": "DLID-r5qyakcb0vbe"
+    }
+  ],
   "summary": [
     "How to verify official specs: meta references first, then claude-code-guide Agent",
     "All SKILLs are inheriting type; context: fork and agent are forbidden",

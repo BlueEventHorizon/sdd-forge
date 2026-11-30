@@ -15,7 +15,6 @@
     "consult"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T02:44:01+00:00",
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-066_review_body_design.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md",
         "result": "match",
         "scope": "docs/specs/consult/design"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
         "result": "match",
         "scope": "docs/specs/consult/requirements"
@@ -53,7 +50,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
         "result": "match",
         "scope": "docs/specs/review/design"
@@ -68,7 +64,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
         "result": "match",
         "scope": "docs/specs/review/design"

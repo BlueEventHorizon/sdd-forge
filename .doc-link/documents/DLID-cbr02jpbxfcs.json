@@ -15,7 +15,6 @@
     "plan exclusion"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/doc_structure_format.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/glossary_format.md",
         "result": "match",
         "scope": "plugins/forge/docs"

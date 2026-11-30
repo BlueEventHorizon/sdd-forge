@@ -15,7 +15,6 @@
     "review_id"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T02:44:01+00:00",
     "result": "success"
   },
   "path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
@@ -23,7 +22,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
         "result": "match",
         "scope": "docs/specs/forge/requirements"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T02:44:01+00:00",
         "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
         "result": "match",
         "scope": "docs/specs/review/requirements"

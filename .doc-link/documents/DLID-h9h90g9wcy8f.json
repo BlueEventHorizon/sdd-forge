@@ -13,7 +13,6 @@
     "ADR"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_design_boundary_spec.md",
@@ -21,7 +20,6 @@
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/additive_development_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -36,7 +34,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/adr_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -51,7 +48,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/adr_usage_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -66,7 +62,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/design_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -81,7 +76,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/requirement_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -96,7 +90,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

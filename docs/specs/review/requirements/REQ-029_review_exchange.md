@@ -481,4 +481,4 @@ evaluator の結果の `evaluations` の要素である（DM-305）。
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "458b42b8deb4 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "ada86705800b DLID-dcec6pr177c9"

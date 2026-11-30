@@ -15,7 +15,6 @@
     "ADR-089"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T02:44:01+00:00",
     "result": "success"
   },
   "path": "docs/specs/common/adr/ADR-089_common.md",

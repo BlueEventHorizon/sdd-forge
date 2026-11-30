@@ -1,4 +1,5 @@
 {
+  "applied_hash": "231d1a8223057f87637795d1ab1e95dcc3b4e910c12f6a15de6ce06a3c0573ea",
   "content_hash": "231d1a8223057f87637795d1ab1e95dcc3b4e910c12f6a15de6ce06a3c0573ea",
   "doc_link_id": "DLID-jzs5n6cre1jh",
   "keywords": [
@@ -13,8 +14,134 @@
     "version files",
     "distributed artifacts"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/plugin_implementation_guidelines.md",
   "purpose": "Plugin-independent implementation rules for Claude Code plugin scripts (Python/Bash) and SKILL.md: language choice, tests, placement, temp files, cross-skill dependencies, fallbacks, and version-file handling.",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "0105329b495a319280fd42f76bf48d6b5675a5db201013c38acf4df9549f2025",
+      "heading": "共通 script は、使うためにある",
+      "position": 8,
+      "section_id": "DLID-seq27njmy00y"
+    },
+    {
+      "content_hash": "114e682af37551a6ffb726bbd494fe6c12907d57475ea40bf58118691dda53d5",
+      "heading": "agent は、自分を起動したスキルの script を直接呼んでよい",
+      "position": 9,
+      "section_id": "DLID-va902tbgt7f5"
+    },
+    {
+      "content_hash": "160948584c5ed88c7f4dfe89053e578b575dafa8632ecd20f2586b02237f25ed",
+      "heading": "他のスキルへの窓口は SKILL だけ。共通 script は直接使う [MANDATORY]",
+      "position": 7,
+      "section_id": "DLID-7zrsf5gyye74"
+    },
+    {
+      "content_hash": "2c479af8a40ddb88b02682331987aa3c1134704e98135c3745a8b105e6a30445",
+      "heading": "理由",
+      "position": 19,
+      "section_id": "DLID-58xne94gck6y"
+    },
+    {
+      "content_hash": "3531bbb9d90b6559bb7e722dd58fec2333d28629b785b2b5f069ca053cffb557",
+      "heading": "例外",
+      "position": 18,
+      "section_id": "DLID-yqh8k6pz0qez"
+    },
+    {
+      "content_hash": "354590bad7f8c7bf83a0e88b5a1f700ddb20419d08e2fec2d550dbc48fef2c78",
+      "heading": "フォールバックを反射的に書かない [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-krbjqshc6tre"
+    },
+    {
+      "content_hash": "3c9879ebba911c4326b7a19845998759764d6ce80c241f0c9f8a5d4355f783cd",
+      "heading": "スクリプト言語と依存 [IMPORTANT]",
+      "position": 1,
+      "section_id": "DLID-xgn7c9370fwf"
+    },
+    {
+      "content_hash": "60a35b6b8d92ebc196d8134f2adceff7888fda080a1f60c1cec8babf96727b1a",
+      "heading": "SKILL.md にインラインスクリプトを書かない [CRITICAL]",
+      "position": 3,
+      "section_id": "DLID-hpg0f0k6p307"
+    },
+    {
+      "content_hash": "6316f949df1244b76cc880dd5752a032acd2659decbf294b40efce78f04eb8d0",
+      "heading": "編集しない対象",
+      "position": 17,
+      "section_id": "DLID-z83hbjrxnnf1"
+    },
+    {
+      "content_hash": "772812709e6ac2e43a5274c211028ea7f08027ec3664ccd1ab34c6cb80208d4a",
+      "heading": "判断の手順",
+      "position": 14,
+      "section_id": "DLID-xvdyt36kc0x1"
+    },
+    {
+      "content_hash": "7ca594774f4f5d96a3bd2cb9a8b7cb923ae46cd22ebe7c4c24f31aba89b6d1fe",
+      "heading": "テスト [CRITICAL]",
+      "position": 2,
+      "section_id": "DLID-6hdn0jentn2s"
+    },
+    {
+      "content_hash": "8b083cd9d25f2d9df9a1f90dfaa34d90808f1472960a408c961e2b98465536ec",
+      "heading": "配布物は開発用の文書を参照しない [MANDATORY]",
+      "position": 6,
+      "section_id": "DLID-66nvtksjy0gh"
+    },
+    {
+      "content_hash": "a06584e553e599acc9ecb0492e9740814933bc9d00440743a08c369f8e0e71b3",
+      "heading": "スクリプトと文書の配置 [IMPORTANT]",
+      "position": 4,
+      "section_id": "DLID-6vdb7dekh9vs"
+    },
+    {
+      "content_hash": "a30b038373ba3527fb2977dfe1d5c25545950ce9292583b4694121e08796d844",
+      "heading": "プラグイン実装ガイドライン",
+      "position": 0,
+      "section_id": "DLID-e0fmbp9ktvwm"
+    },
+    {
+      "content_hash": "a6f30381c0cf6a054bc284e6cf5297f805dbab42d18f13ca9373a41b8c136d3c",
+      "heading": "一時ファイルは `.temp/<plugin>/<skill>/` に `Write` ツールで書く [CRITICAL]",
+      "position": 5,
+      "section_id": "DLID-r3p768cq2t9v"
+    },
+    {
+      "content_hash": "bfa1ab5055d801d1617196f9c8f8c38a256c1ed552d1261b40f18b8a6a1d88db",
+      "heading": "使わないコードは削除する [IMPORTANT]",
+      "position": 10,
+      "section_id": "DLID-xhr1zyg60waz"
+    },
+    {
+      "content_hash": "c25105fe47f9516c501569d19d93ef574b407006cfd69601f44dc5961e2a2197",
+      "heading": "禁止するパターン",
+      "position": 13,
+      "section_id": "DLID-y8g6drhp2gj5"
+    },
+    {
+      "content_hash": "e46a6cbe09686d400afa7dffdc4fe93f22c7b6c6cc561a7d7197c6a5c1223529",
+      "heading": "理由",
+      "position": 15,
+      "section_id": "DLID-eeb7kzmn84z1"
+    },
+    {
+      "content_hash": "e68b120406e8d096b47ee9f96f40a31159cb6e34d581ee9d3cf7db452c6e1783",
+      "heading": "AI が解釈する入力にスクリプトのパーサーを使わない [CRITICAL]",
+      "position": 11,
+      "section_id": "DLID-g9gqtrg9m8z3"
+    },
+    {
+      "content_hash": "e759b9bc1618cebef8a54a7ae0c536b2cad46aea0d4554cc77900d49823503f2",
+      "heading": "バージョン関連ファイルは通常の作業で編集しない [CRITICAL]",
+      "position": 16,
+      "section_id": "DLID-evw0ed4xmkxb"
+    }
+  ],
   "summary": [
     "Script language and dependency choice: Python for data, Bash for commands, standard library only",
     "Tests required for distributed Python scripts; test naming and directory conventions",

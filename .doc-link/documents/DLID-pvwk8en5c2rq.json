@@ -1,4 +1,5 @@
 {
+  "applied_hash": "65302c63b0e109c2624387d3ccd75565a7423a1591edf5fc94b924ab6d0cd55d",
   "content_hash": "65302c63b0e109c2624387d3ccd75565a7423a1591edf5fc94b924ab6d0cd55d",
   "doc_link_id": "DLID-pvwk8en5c2rq",
   "keywords": [
@@ -13,8 +14,83 @@
     "ScheduleWakeup",
     "plugin authoring"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/plugin_claude_code_authoring_guide.md",
   "purpose": "Project-independent conventions for building plugins from SKILL files and custom Agents: naming, invocation route selection, defense layers, calling other skills, and waiting for Agent completion.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_claude_code_reference.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "c78f488a3ced",
+      "recorded_path": "plugin_claude_code_reference.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d384sm5xwctj",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "17a7b03e5d7c6ef4c69ae36311b39a91b1bff66db686133e7ce31b5fa9039b7e",
+      "heading": "Claude Code 作成ガイド（SKILL / カスタム Agent）",
+      "position": 0,
+      "section_id": "DLID-12jnf0mbtaj3"
+    },
+    {
+      "content_hash": "247032b2cd738b0c0aa04f3f5f639d4c7e4b3e51e77eee24e44d534c2b4b4fdc",
+      "heading": "起動経路",
+      "position": 2,
+      "section_id": "DLID-r6hmza9tpvap"
+    },
+    {
+      "content_hash": "2771623995b0c718998b7e5acb7e81c76326404df1bc3d7ef9a786d59a0743a5",
+      "heading": "別スキルの呼び出し [MANDATORY]",
+      "position": 7,
+      "section_id": "DLID-ckjrh1xesf2r"
+    },
+    {
+      "content_hash": "2e957f1b717af98ca1b1fc6a927592517a3332c8e4f7c1a53bddd38681147a98",
+      "heading": "継承型 SKILL",
+      "position": 4,
+      "section_id": "DLID-vtftgv7ffq6x"
+    },
+    {
+      "content_hash": "410ad6016e4cff8d29c1823aa89e59f206a5b2d6b369d49b17207daba2097601",
+      "heading": "Agent の完了の待ち方 [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-jg9acsvw89sa"
+    },
+    {
+      "content_hash": "4cc010fd054c32a01b74d38a58ed181fd670206880d3a3f6bc8376bade6d3cd9",
+      "heading": "名称",
+      "position": 1,
+      "section_id": "DLID-m3qce1rb8hgn"
+    },
+    {
+      "content_hash": "6146d7b82bb7db8b0d3487c594d1fb39c5d00dceae33b2aa6459f2319b157b42",
+      "heading": "起動経路の選び方",
+      "position": 3,
+      "section_id": "DLID-x4rq1dd6jqp9"
+    },
+    {
+      "content_hash": "c7c44282be3bb8341d53a53df7edd842f575d03703c90668a907c7b8b5f30cd0",
+      "heading": "カスタム Agent",
+      "position": 5,
+      "section_id": "DLID-rmjy01ztzmjx"
+    },
+    {
+      "content_hash": "d53f4d702b0cd5345454d539b587726b8f4d2d432b0b8d6a71adae424bf88298",
+      "heading": "多重防御",
+      "position": 6,
+      "section_id": "DLID-20f8s8txq2g9"
+    }
+  ],
   "summary": [
     "Naming rules: use short route names, never bare \"subagent\", valid subagent_type values",
     "Preference for custom Agents over fork-type SKILLs for isolated context",

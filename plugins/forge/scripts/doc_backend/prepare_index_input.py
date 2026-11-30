@@ -26,9 +26,8 @@ update wrapper が doc-link 経路で索引を更新するとき、索引の構�
 （`anvil:commit` の Phase 0）と索引更新時（`update-db-rules` / `update-db-specs` 経由の
 本 CLI 既定動作）に走るため、設定解決だけを行う側で重ねて行う必要がない。
 
-ファイル一覧への展開は行わない。展開は doc-link 側に委ね、doc-db sync 用の
-`project_documents.py` は使用しない。索引母集団の決定経路が backend ごとに異なる
-ことは設計上の許容事項である。
+ファイル一覧への展開は行わない。展開は doc-link 側に委ねる。索引母集団の決定は
+doc-link が所有し、forge は対象文書の件数を数えない。
 
 ## exit code / status 契約
 
@@ -44,16 +43,15 @@ SKILL は exit code だけで索引の構築へ進むかを選択し、準備失
 
 `.doc_structure.yaml` の解釈（バージョン検証・構造検証を含む）は既存の
 `scripts/doc_structure/resolve_doc_structure.py` が持つ。本 CLI は **YAML パーサを
-二重実装しない**。二重実装すると同じ設定から backend ごとに異なる母集団が導かれる。
+二重実装しない**。二重実装すると同じ設定から異なる母集団が導かれる。
 
-委譲の方式は `project_documents.py`（subprocess 委譲）と異なり **importlib による
-import** を採る。理由は次のとおり。
+委譲の方式は **importlib による import** を採る。理由は次のとおり。
 
 1. resolver の CLI（`--type`）が返すのは展開済みのファイル一覧であり、本 CLI が
    必要とする展開前の `root_dirs` / `patterns.exclude` を公開していない。
 2. import で使う `load_doc_structure()` / `validate_doc_structure()` は例外と戻り値
    だけで失敗を表現し、`sys.exit()` を呼ばない（`sys.exit()` は `main()` に閉じて
-   いる）。subprocess を選ぶ理由だった「エラー経路の歪み」がこの範囲では生じない。
+   いる）。subprocess 委譲で生じる「エラー経路の歪み」がこの範囲では生じない。
 
 ## テスト境界
 
@@ -90,11 +88,7 @@ EXIT_OPERATION_ERROR = 20
 STATUS_SUCCESS = "success"
 STATUS_OPERATION_ERROR = "operation_error"
 
-#: 本 CLI は doc-db に触れないため、`startup` は常に未試行
-STARTUP_NOT_ATTEMPTED = "not_attempted"
-
-#: JSON contract の `backend` / `operation` 値
-BACKEND = "doc-link"
+#: JSON contract の `operation` 値
 OPERATION = "prepare_index"
 
 #: 失敗の reason code
@@ -229,7 +223,7 @@ def resolve_index_inputs(
         raise PrepareIndexInputError(REASON_DOC_STRUCTURE_INVALID, str(exc)) from exc
     except (OSError, UnicodeDecodeError) as exc:
         # 権限不備・非 UTF-8 等の読取失敗も設定解決の失敗として正規化する。
-        # 未捕捉のまま漏らすと JSON + exit 20 の契約（§4.4）を破って traceback になる
+        # 未捕捉のまま漏らすと JSON + exit 20 の契約（DES-057 §5）を破って traceback になる
         raise PrepareIndexInputError(
             REASON_DOC_STRUCTURE_INVALID,
             f".doc_structure.yaml を読み取れません（{type(exc).__name__}）",
@@ -309,9 +303,7 @@ def prepare(
 
     return {
         "status": STATUS_SUCCESS,
-        "backend": BACKEND,
         "operation": OPERATION,
-        "startup": STARTUP_NOT_ATTEMPTED,
         "reason_code": None,
         "category": category,
         "project_root": str(project_root),
@@ -326,9 +318,7 @@ def prepare(
 def _error_payload(reason_code: str, message: str) -> dict:
     return {
         "status": STATUS_OPERATION_ERROR,
-        "backend": BACKEND,
         "operation": OPERATION,
-        "startup": STARTUP_NOT_ATTEMPTED,
         "reason_code": reason_code,
         "message": message,
     }

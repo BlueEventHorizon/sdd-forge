@@ -1,4 +1,5 @@
 {
+  "applied_hash": "49d90ff1451f2f1dbd15e61a547b2985a6a977cb16436a53f29cc44569a854d5",
   "content_hash": "49d90ff1451f2f1dbd15e61a547b2985a6a977cb16436a53f29cc44569a854d5",
   "doc_link_id": "DLID-f2f7m4hpyc1f",
   "keywords": [
@@ -13,8 +14,83 @@
     "lock file",
     "supply chain"
   ],
+  "last_check": {
+    "result": "success"
+  },
   "path": "docs/rules/plugin_uv_usage_rules.md",
   "purpose": "Rules for running Python scripts and managing dependencies with uv so that version numbers are chosen and written by uv rather than by people or AI.",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/plugin_implementation_guidelines.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "231d1a822305",
+      "recorded_path": "plugin_implementation_guidelines.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-jzs5n6cre1jh",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "009543e373d02c9ae420cf29604e6b9b9b9d0e55c12888ef5b2801db097330b5",
+      "heading": "uv 利用ルール",
+      "position": 0,
+      "section_id": "DLID-e1dj13qmbyww"
+    },
+    {
+      "content_hash": "16d711527cae39c7c1ec2ab435948e2e7a111ae8e745851628852c5873cedf80",
+      "heading": "実行 [MANDATORY]",
+      "position": 3,
+      "section_id": "DLID-dc3wt7ekxjnf"
+    },
+    {
+      "content_hash": "1881846e7dca2a9f3e6b45abe11e31eb9b06027d659c69ac128e29dc336f03e8",
+      "heading": "適用範囲",
+      "position": 1,
+      "section_id": "DLID-ta3tydds361a"
+    },
+    {
+      "content_hash": "3028a7b4f3cfdc446e07432d108501e59af3bfc81d1a6f19f3620a068d00e737",
+      "heading": "依存の追加と削除 [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-0e2cbd842rmw"
+    },
+    {
+      "content_hash": "44101206c186c121579a76d517b85d1c8e276e882cdc0a26ad5dc202f10a9d81",
+      "heading": "Python の版",
+      "position": 8,
+      "section_id": "DLID-nhy26h85a9vj"
+    },
+    {
+      "content_hash": "48af620e768868332ce08d447c0f5f11ca84922f942fea809f6d3f2044cff336",
+      "heading": "ロック",
+      "position": 5,
+      "section_id": "DLID-6ajbcke3avay"
+    },
+    {
+      "content_hash": "83af8c60ecfae18b393a1b67e3147ddab827377c4d68b2bedb2e03fe8b112849",
+      "heading": "公開直後の版を取り込まない",
+      "position": 7,
+      "section_id": "DLID-sebgtekbjzkq"
+    },
+    {
+      "content_hash": "99ca1b19254a2e57fb5e332ff86255910eef5d2d695d1944ee7832140362e72d",
+      "heading": "更新",
+      "position": 6,
+      "section_id": "DLID-k5haywd1wpqg"
+    },
+    {
+      "content_hash": "c7fedfa1c9df8410e1507896ad6dc3842b10d90cab5758cb6824d4dd1a54edf7",
+      "heading": "依存の宣言の置き場",
+      "position": 2,
+      "section_id": "DLID-c2z6r5b3c13j"
+    }
+  ],
   "summary": [
     "Scope: applies when project instructions mandate uv",
     "Where to declare dependencies: PEP 723 inline metadata versus pyproject.toml",

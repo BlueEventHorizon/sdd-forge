@@ -8,13 +8,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Claude Code プラグインのマーケットプレイスリポジトリ。forge を格納・配布する。
 
-- **forge** (v0.1.4) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビューは交換可能なバックエンドで実行し、現在の唯一の候補は外部依存を持たない `agent-review`（`review` / `agent-review`）
+- **forge** (v0.1.5) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビューは交換可能なバックエンドで実行し、現在の唯一の候補は外部依存を持たない `agent-review`（`review` / `agent-review`）
 
 > 上記の版数は `.version-config.yaml` が CLAUDE.md を同期対象として宣言している箇所であり、`/forge:update-version` が機械的に書き換える。手で消したり書式を変えたりしない（`lint/lint_version_sync_drift.py` が検査する）。
 
 全体像・スキル一覧・ワークフロー図は [README.md][readme] を参照。
 
-forge の文書検索は doc-link / doc-db の 2 backend 構成で、**どちらも本リポジトリの外にある**。doc-link の原本は別リポジトリ [BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)、doc-db はローカル稼働の文書検索サーバである。backend 側の不具合を本リポジトリで回避してはならない（下記 SoT 項）。
+forge の文書検索は doc-link に委ねる。doc-link は**本リポジトリの外にある**（原本は別リポジトリ [BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)）。検索基盤（doc-db か ToC）の選択も doc-link が持ち、forge は選ばない。doc-link 側の不具合を本リポジトリで回避してはならない（下記 SoT 項）。
 
 ## プロジェクト哲学
 

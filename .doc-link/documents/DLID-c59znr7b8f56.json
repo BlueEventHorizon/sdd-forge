@@ -1,29 +1,27 @@
 {
-  "applied_hash": "335c3c0eb3204a74b41569a7cbffc4f72d38b5e16679f251cb9fbca0272e6501",
-  "content_hash": "335c3c0eb3204a74b41569a7cbffc4f72d38b5e16679f251cb9fbca0272e6501",
+  "applied_hash": "06720cdd1c1d465e54d54b76409bea377e42a10d4a5d1b04cf7fc3fe4026da2b",
+  "content_hash": "06720cdd1c1d465e54d54b76409bea377e42a10d4a5d1b04cf7fc3fe4026da2b",
   "doc_link_id": "DLID-c59znr7b8f56",
   "keywords": [
     "document style guide",
     "MANDATORY tag",
     "heading levels",
     "reference link",
-    "glossary term",
     "GFM alert",
-    "long vowel JIS Z 8301",
+    "JIS Z 8301",
+    "glossary",
+    "terminology",
     "no history section",
-    "related documents section",
     "placeholder naming"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/document_style_guide.md",
-  "purpose": "General writing style guide for documents the plugin generates, updates and reviews: tags, headings, emphasis, structured elements, reference notation, example naming, no history sections, and terminology.",
+  "purpose": "Generic writing style guide for documents the plugin generates, updates, or reviews: tag usage, headings, emphasis, structured elements, reference notation, example naming, no history sections, and terminology.",
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/adr_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -38,7 +36,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/glossary_format.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -54,16 +51,16 @@
   ],
   "sections": [
     {
-      "content_hash": "122a9f122a6b183560d3558d5203956b0ef84c74c0c73cb05ff11eb786202058",
-      "heading": "5.1 パス表記",
-      "position": 15,
-      "section_id": "DLID-8e3fnkg4dw54"
-    },
-    {
       "content_hash": "259e9bbee958b2d10ccc421122fe98db589025c32ba98a5ea2ce07e409c2e2ce",
       "heading": "9.1 用語とは",
       "position": 22,
       "section_id": "DLID-6jtfwsjstsxn"
+    },
+    {
+      "content_hash": "34172af1018117221e006660581348d4db5d1f23822cb336737dab71c1525f5e",
+      "heading": "文書スタイル指針",
+      "position": 0,
+      "section_id": "DLID-k579tbm0ny8c"
     },
     {
       "content_hash": "3505aa591e3d33b4d250391598e4cea3d345f141bf1e29e91c0d298f93b27583",
@@ -120,10 +117,22 @@
       "section_id": "DLID-qd4e64cxrzqy"
     },
     {
+      "content_hash": "81d358e72f98cce57e658a33027bdfd0033d0cc8fcdfb9fab02318b0af7727ef",
+      "heading": "5.2 例",
+      "position": 16,
+      "section_id": "DLID-xtzwrbeh39b2"
+    },
+    {
       "content_hash": "82259377057f117db899615625031391fe0b9182dc3494baf34a5f70bd45ec88",
       "heading": "3.2 長音ルール",
       "position": 7,
       "section_id": "DLID-106jvm1tbc61"
+    },
+    {
+      "content_hash": "876901adaa18e22115644dce63034d1132a3e177e38742eb162f485d49533ecf",
+      "heading": "5. 文書参照記法 [MANDATORY]",
+      "position": 14,
+      "section_id": "DLID-66d72jzybx1j"
     },
     {
       "content_hash": "8e188ab327fe7a0d8a3373bbb6dde7a2526d95814850e0afce8a7669bee3e856",
@@ -138,10 +147,10 @@
       "section_id": "DLID-xqbx08m9fhrn"
     },
     {
-      "content_hash": "bfb9010175416714a03de69b07f7807d6651b0501ec35c62a0a86be6d9553783",
-      "heading": "5.2 例",
-      "position": 16,
-      "section_id": "DLID-xtzwrbeh39b2"
+      "content_hash": "a4a5866602fb4a1175f1a3b059903b8a2eb168ec4df773f94634cd395ef249bb",
+      "heading": "5.1 パス表記",
+      "position": 15,
+      "section_id": "DLID-8e3fnkg4dw54"
     },
     {
       "content_hash": "c258e9bfc711287d012dd012566a7f5c9650194104d73e138b826c55ef8f786f",
@@ -174,12 +183,6 @@
       "section_id": "DLID-k2qwddmw27yy"
     },
     {
-      "content_hash": "e8544de44776c6eb83378cd17ddbeb5f7002914546bfa10b8a5114c4fbc5bb34",
-      "heading": "5. 文書参照記法 [MANDATORY]",
-      "position": 14,
-      "section_id": "DLID-66d72jzybx1j"
-    },
-    {
       "content_hash": "ec1885bab7ac33239402392c53906e2b373a5c28e35ed00ea0988e5d78e44773",
       "heading": "4. 構造化要素",
       "position": 10,
@@ -202,33 +205,26 @@
       "heading": "9. 用語",
       "position": 21,
       "section_id": "DLID-dgkks0jxv46c"
-    },
-    {
-      "content_hash": "fb97e1027bec8fbaf743d44a6371e10913da7fe234a88dedd6f145b7d148be77",
-      "heading": "文書スタイル指針",
-      "position": 0,
-      "section_id": "DLID-k579tbm0ny8c"
     }
   ],
   "summary": [
-    "Tag usage: three tag kinds, placement at heading end, and criteria A-E for MANDATORY with demotion order",
-    "Heading levels limited to four tiers",
-    "Emphasis and notation: English emphasis phrases, long-vowel omission per JIS Z 8301, bold/code/GFM alerts, no italics",
-    "Structured elements: code block language tags, list nesting, table column limits",
-    "Document reference notation for three systems, using reference-style links only, with path rules",
-    "Abstract example naming with placeholders instead of real names or concrete domains",
-    "Ban on history sections and historical narration; history belongs in CHANGELOG, git and ADR",
-    "Ban on related-documents sections, with exceptions for external URLs",
-    "Terminology: definition of a term, naming principles, bracket notation in body text, glossary rules"
+    "Heading tag rules ([MANDATORY]/[CRITICAL]/[IMPORTANT]) with placement and criteria A-E for scarcity",
+    "Heading levels limited to four (# to ####)",
+    "Emphasis and notation: English emphasis phrases, JIS Z 8301 long-vowel omission, bold/code, GFM alerts",
+    "Structured elements: code blocks with language, list nesting, table limits",
+    "Document reference notation for three systems (docs-internal, SKILL/agents/commands, user project) using reference-style links",
+    "Abstract placeholder naming for examples (Foo/Bar) instead of real names",
+    "Prohibition of history sections and of related-documents sections, with exceptions",
+    "Terminology rules: what a term is, naming principles, [term] notation in body, glossary files"
   ],
   "tasks": [
-    "Writing or updating requirements, design documents and plans",
-    "Reviewing documents for style compliance",
-    "Deciding whether to attach MANDATORY/CRITICAL/IMPORTANT tags",
-    "Writing cross-document references and reference links",
-    "Defining and using glossary terms in documents",
-    "Writing example snippets and rule documents",
-    "Authoring SKILL.md or agent documents that reference docs"
+    "Writing or updating requirements, design, and plan documents",
+    "Reviewing documents for style and notation compliance",
+    "Deciding whether to attach a priority tag to a heading",
+    "Writing cross-document references and reference-style links",
+    "Naming and defining terms and writing glossaries",
+    "Authoring SKILL.md, agents, and commands that reference docs",
+    "Writing rules or guideline documents with example paths"
   ],
   "title": "文書スタイル指針"
 }

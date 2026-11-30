@@ -1,27 +1,26 @@
 {
-  "applied_hash": "1252d41a14b35e4ca51250cf8cc1eb373a34bd514246341ee1638381aede3caa",
-  "content_hash": "1252d41a14b35e4ca51250cf8cc1eb373a34bd514246341ee1638381aede3caa",
+  "applied_hash": "94e03ef398ba68a7e2b6df6ed147f66ba41c5e45fa1bb2bf5198109734a0bef8",
+  "content_hash": "94e03ef398ba68a7e2b6df6ed147f66ba41c5e45fa1bb2bf5198109734a0bef8",
   "doc_link_id": "DLID-z571pg6rda7f",
   "keywords": [
     "glossary",
-    "term definition",
+    "terminology",
+    "glossary format",
     "glossary ID",
     "GLS",
-    "disallowed paraphrase",
+    "forbidden paraphrase",
     "prerequisite term",
-    "naming convention",
-    "doc_type"
+    "next-spec-id",
+    "reference link"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/glossary_format.md",
-  "purpose": "Defines the structure, ID assignment, naming, and table format of glossary files used by requirements and design documents.",
+  "purpose": "Defines the structure, ID scheme, and naming of glossary files, including placement, the glossary line at the top of documents, and the body table format.",
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/doc_structure_format.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -36,7 +35,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/document_style_guide.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -51,7 +49,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/requirement_format.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -67,13 +64,7 @@
   ],
   "sections": [
     {
-      "content_hash": "4f4327d25868044e663510f4cc3bfaf0a904e4f57508f9ffaa6ac972f7dbe084",
-      "heading": "文書冒頭の用語集の行",
-      "position": 2,
-      "section_id": "DLID-e67dws213kme"
-    },
-    {
-      "content_hash": "50c3f384c7725883082973f66e1f2b8b2726d0150e6db1f75caed97782adea75",
+      "content_hash": "0a507c460d1a40a3b8fd4c6a0d5001423e1b06e34591ce707d7ba463fe0936f7",
       "heading": "用語集 デフォルトフォーマット",
       "position": 0,
       "section_id": "DLID-42d51easw9qm"
@@ -85,6 +76,12 @@
       "section_id": "DLID-wc2vmnt3a0w3"
     },
     {
+      "content_hash": "d3dd06f0ca334e139e1815f1c7ef3dbe7998cb29fb0190c064ddf0199875560d",
+      "heading": "文書冒頭の用語集の行",
+      "position": 2,
+      "section_id": "DLID-e67dws213kme"
+    },
+    {
       "content_hash": "dd41a0257e3dca98eb7c289b94a809338408ffd996792db4ba1058cdb4e3c230",
       "heading": "本体フォーマット",
       "position": 3,
@@ -92,20 +89,21 @@
     }
   ],
   "summary": [
-    "Glossary doc_type, ID numbering via next-spec-id, and file naming rule",
-    "Requirement-side and design-side glossary ID systems (GLS prefix fallback)",
-    "One-line glossary reference placed right after the title of a document",
-    "Order of glossary IDs in design documents (design first, then input requirements)",
-    "Glossary body template: heading and four-column table",
-    "Column rules: term, definition, prerequisite terms, disallowed paraphrases",
-    "Disallowed paraphrases treated as term misuse when found in body text"
+    "Glossary doc_type is glossary; requirement-side and design-side glossaries use the same ID schemes as their documents",
+    "IDs are issued via the next-spec-id skill, never by hand",
+    "File name pattern is {glossary ID}_{name}_glossary.md with a snake_case English name",
+    "Requirement and design documents declare glossary IDs on one line right after the title",
+    "Glossary IDs on that line are written as reference links with definitions at document end",
+    "Design documents list design-side glossary IDs followed by those of the input requirements",
+    "Body is a table with columns term, definition, prerequisite terms, and forbidden paraphrases",
+    "Prerequisite terms must be defined in earlier rows; empty columns are written as none"
   ],
   "tasks": [
-    "Creating a glossary file",
-    "Numbering a glossary ID",
-    "Writing requirement documents that use a glossary",
-    "Writing design documents that use a glossary",
-    "Reviewing glossary format compliance"
+    "Creating a new glossary",
+    "Writing or reviewing glossary entries",
+    "Adding a glossary line to requirement or design documents",
+    "Naming glossary files and assigning IDs",
+    "Reviewing document terminology consistency"
   ],
   "title": "用語集 デフォルトフォーマット"
 }

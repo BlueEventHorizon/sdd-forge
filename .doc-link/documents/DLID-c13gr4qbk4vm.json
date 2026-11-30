@@ -1,27 +1,26 @@
 {
-  "applied_hash": "c05edc5d1de787391f8a2a74d5e4608fc9e03afd90a4df2f3f5f13e4e8d00f39",
-  "content_hash": "c05edc5d1de787391f8a2a74d5e4608fc9e03afd90a4df2f3f5f13e4e8d00f39",
+  "applied_hash": "f4cd0d805bdde072336cff7ee7b185ce4ed5026dc4c2dd2d7a0f575a09039071",
+  "content_hash": "f4cd0d805bdde072336cff7ee7b185ce4ed5026dc4c2dd2d7a0f575a09039071",
   "doc_link_id": "DLID-c13gr4qbk4vm",
   "keywords": [
-    "requirements document",
+    "requirement document",
     "default format",
-    "requirement ID",
+    "requirement ID catalog",
     "temporary-feature",
     "frontmatter",
     "error cases",
     "severity catalog",
+    "additive feature",
     "template"
   ],
   "last_check": {
-    "checked_at": "2026-11-25T03:43:00+00:00",
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_format.md",
-  "purpose": "Default format for requirements documents when no project-specific format exists: additive-feature frontmatter, requirement ID catalog, body template, error case rules, and severity catalog.",
+  "purpose": "Default format for requirement documents, used when no project-specific format exists: additive-feature frontmatter, requirement ID catalog, body template, error-case rules, and severity catalog.",
   "references": [
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/additive_development_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -36,7 +35,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/error_classification_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -51,7 +49,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/frontmatter_format.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -66,7 +63,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -81,7 +77,6 @@
     },
     {
       "check": {
-        "checked_at": "2026-11-25T03:43:00+00:00",
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -103,28 +98,22 @@
       "section_id": "DLID-29nvbbd9e3rm"
     },
     {
+      "content_hash": "2827e4e4efdd4f53b69c7ad51ecee25a1e62fc7078767f317fdb801d4e51a1e5",
+      "heading": "本体フォーマット",
+      "position": 3,
+      "section_id": "DLID-6qbgqbk1xcw9"
+    },
+    {
       "content_hash": "4aaaf74e14610f9bf59444b96356a88b34e5e9080da6b329e897129c12c7ca09",
       "heading": "重大度カタログ",
       "position": 5,
       "section_id": "DLID-6ygh93jm4py6"
     },
     {
-      "content_hash": "6309e294ce7371643e24983ffb9ee614e946ed401f0154ce73ceab1bc26cd45d",
-      "heading": "本体フォーマット",
-      "position": 3,
-      "section_id": "DLID-6qbgqbk1xcw9"
-    },
-    {
       "content_hash": "6e539746c16ed843243601ee351debbcd190be9c079db5fd6e4c9e42b40b6b34",
       "heading": "追加 feature 用 frontmatter",
       "position": 1,
       "section_id": "DLID-zxhcbgbna01e"
-    },
-    {
-      "content_hash": "921e0747149e4d66c88e289ae80122621c12069c6a0d2ac9577afaa7d3c76af0",
-      "heading": "要件定義書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-xce107ay8m4n"
     },
     {
       "content_hash": "9c1719fb6a979d79dd44909a6de4527a1906e74ed9cb7c3ba9a09d486b7419b9",
@@ -137,22 +126,32 @@
       "heading": "要件ID カタログ",
       "position": 2,
       "section_id": "DLID-j4h05z7z0r5x"
+    },
+    {
+      "content_hash": "fea542ae9fb3acf701065a17bbc74bb20e86f545f34766d574b3e1e7bf50e2e3",
+      "heading": "要件定義書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-xce107ay8m4n"
     }
   ],
   "summary": [
-    "Additive feature frontmatter conditions (temporary-feature)",
-    "Requirement ID prefix catalog (APP, FNC, NFR, GLS, etc.)",
-    "Body template: overview, preconditions, requirements, error cases, TBD",
-    "Glossary reference line after the title",
-    "Error case table with classification and recovery or reporting",
-    "Severity catalog for missing additive feature frontmatter"
+    "Additive-feature requirement documents carry temporary-feature frontmatter with four required note points",
+    "Requirement ID catalog lists prefixes such as APP, SCR, FNC, BL, DM, API, NFR, SEC, ERR, GLS",
+    "Body template has overview, preconditions, requirement list, error cases, and open items",
+    "Optional glossary line follows the title, with reference link definitions at the end",
+    "Requirement list is split into display requirements, operation requirements, and error cases",
+    "Error cases are classified as recoverable or unrecoverable with recovery means or user reporting",
+    "Judgeable events are not errors and are excluded from the error-case section",
+    "Severity catalog is the source of truth for review severity of format violations",
+    "Missing temporary-feature frontmatter in an additive feature document is major severity"
   ],
   "tasks": [
-    "Creating a requirements document",
-    "Reviewing a requirements document",
-    "Choosing requirement ID prefixes",
+    "Creating a requirement document",
+    "Reviewing a requirement document",
+    "Deciding requirement ID prefixes",
     "Writing error cases in requirements",
-    "Deciding additive feature frontmatter"
+    "Judging severity of requirement format violations",
+    "Authoring additive feature requirements"
   ],
   "title": "要件定義書 デフォルトフォーマット"
 }

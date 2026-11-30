@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [forge 0.1.5] - 2026-11-30
+
+### forge
+
+- **feat**: 文書検索 wrapper（`query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs`）を doc-link の 1 本にした。検索基盤（doc-db か ToC）の選択は doc-link が持つ。forge が持っていた、doc-db との直接通信・backend の順序と優先指定（`.claude/.forge.yaml` の `doc_backend`。残っていても無視される）・`update-db-*` の `--backend` 引数を廃止した
+- **docs**: 検索で取りこぼしを出さないために、検索基盤を ToC に固定する手順（`/doc-link:config-backend --backend toc`）を、導入の案内（`docs/readme/setup-doc-link`）に加えた。レビュー実行主体の切り替えの案内は `docs/readme/review-backend` に分けた。要件 REQ-014・設計 DES-057 を doc-link 一本の内容に書き直し、決定の記録 ADR-093 を加えた
+- **docs**: 文書への参照（ID・ファイル名・パス）はリファレンスリンクで書くことをルール化し（文書スタイル指針・レビュー観点の重大度カタログ・用語集の書式）、doc-link 0.2.0 の管理状態へ更新した
+
+## [marketplace 0.1.5] - 2026-11-30
+
+### marketplace
+
+- **chore**: forge 0.1.5 のリリースに伴い marketplace バージョンをバンプ
+
 ## [forge 0.1.4] - 2026-11-26
 
 ### forge

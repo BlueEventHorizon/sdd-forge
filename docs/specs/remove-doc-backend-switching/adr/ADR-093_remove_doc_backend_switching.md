@@ -41,5 +41,5 @@ forge の文書検索 wrapper は、検索と索引更新の backend を doc-lin
 - 利用者は、ToC への固定のために、`doc-link:config-backend` で設定する必要がある。固定の設定が無い環境で doc-db が使われると、結果は上位の件数に限られ取りこぼしうる。この場合、forge は doc-link が返した事実を、結果とともに利用者へ伝える
 - `.claude/.forge.yaml` に `doc_backend` が残っていても、読み込みは失敗せず、指定は効果を持たない
 
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "aeee78bbb5d9 DLID-0nfgax46wehg"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "ff1569d1f79a DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c6076a267506 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "1503d0596aff DLID-5k6jt9qvf60d"

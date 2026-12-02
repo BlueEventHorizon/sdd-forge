@@ -78,13 +78,15 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/get_version_status.py
 
 `summary.needs_bump` は「`scope` に一致する変更ファイルがあり、かつまだ version が更新されていない target」の配列。各 target に `.version-config.yaml` の `scope:`（glob、例: `plugins/forge/**`）が定義されている必要がある。`scope:` / `exclude:` はリスト形式（`scope:\n  - "..."`）・単一行スカラー形式（`scope: "..."`）のどちらでも解釈される。
 
-| `needs_bump` の状態 | 挙動                                                                                                        |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 空                  | 「main 以降に変更されたプラグインがありません」と表示して終了。`summary.changed` が非空ならそれも併せて案内 |
-| 1 件                | その target を採用。version_spec が未指定なら AskUserQuestion で確認                                        |
-| 複数件              | AskUserQuestion (multiSelect, デフォルト全選択) で対象を選ばせる                                            |
+| `needs_bump` の状態 | 挙動                                                                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 空                  | 「main 以降に変更されたプラグインがありません」と表示して終了。`summary.changed` が非空ならそれも併せて案内（`summary.scope_missing` が非空のときは、「`scope` を持つ target に、main 以降の変更はありません」と表示する） |
+| 1 件                | その target を採用。version_spec が未指定なら AskUserQuestion で確認                                                                                                                                                       |
+| 複数件              | AskUserQuestion (multiSelect, デフォルト全選択) で対象を選ばせる                                                                                                                                                           |
 
 選択された target を順次 Step 3 以降に流す（複数選択時は target ごとに Step 3〜8 を繰り返す）。
+
+`summary.scope_missing` が非空のときは、`needs_bump` の件数にかかわらず、`scope` が無いために検査していない target（`summary.scope_missing`）を挙げ、「target 名を指定するか、`.version-config.yaml` にその target の `scope:` を足すと自動検出される」と伝える。
 
 > **scope を持たない target は自動検出されない**: 明示的に target 名を指定したときのみバンプ可能。安全側のデフォルト。
 

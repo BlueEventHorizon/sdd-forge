@@ -74,7 +74,11 @@ targets:
   - name: { detected_name }
     version_file: { path }
     version_path: version # JSON/TOML の version フィールドパス
+    scope: # 自動検出の対象（Step 4 で利用者に確認する）
+      - { scope の候補 }
 ```
+
+**scope の候補**: `scope` は、`/forge:update-version` を target なしで実行したとき、変更のあった target を自動検出するために使う glob である。`scope` を持たない target は自動検出されず、`update-version` が「検査していない target」として示す。候補は、`version_file` の置かれたディレクトリに `/**` を付けたものにする（`plugin.json` は `.claude-plugin/` の親ディレクトリ）。例: `plugins/forge/.claude-plugin/plugin.json` → `plugins/forge/**`。候補がプロジェクトルート全体になるとき（`version_file` がルート直下にあるとき）は、候補を示さず、Step 4 で利用者に尋ねる。
 
 **catalog_files がある場合**: 各 target の `sync_files` に追加する。
 marketplace.json のように複数のエントリを含む場合は `filter` で絞り込む。
@@ -156,6 +160,7 @@ git:
 
 1. 各 target の sync_files が正しいか（不要なファイルがあれば除外）
 2. CHANGELOG の `git_log_auto` を有効にするか（git log から自動生成するか）
+3. 各 target の `scope`（候補を示して確認する。「scope なし」も選べる。「scope なし」が選ばれた target は、自動検出されず、`/forge:update-version` で target 名を指定する必要があることを伝える）
 
 `git_log_auto: true` を選択した場合は、AskUserQuestion を使用してコミットメッセージ形式を確認する:
 
@@ -176,6 +181,7 @@ git:
 
 - 既存設定を読み込む
 - スキャン結果と差分を比較し、新規追加・変更の項目を AskUserQuestion で確認してから更新する
+- 既存の target に `scope` が無いときは、候補を示して、追加するかを AskUserQuestion で確認する（以前の版の設定は `scope` を持たない）
 - 既存の手動カスタマイズは保持する
 
 ### Step 6: 結果表示
@@ -202,6 +208,10 @@ targets:
   - name: forge # target の論理名（/forge:update-version の引数に使う）
     version_file: plugins/forge/.claude-plugin/plugin.json # バージョン値の読み取り元
     version_path: version # JSON/TOML のフィールドパス。引用符を付けず記述する（ネストは a.b.c）。CHANGELOG を canonical にする場合は changelog_header
+    scope: # 任意。自動検出（update-version を target なしで実行）の対象にする変更ファイルの glob。無い target は自動検出されない
+      - plugins/forge/**
+    exclude: # 任意。scope に一致しても、変更として数えないファイルの glob
+      - plugins/forge/**/*.md
     sync_files: # バージョンを同期するファイルリスト（version 文字列の単純置換）
       - path: .claude-plugin/marketplace.json
         pattern: '"version": "{version}"' # {version} が新バージョンに置換される

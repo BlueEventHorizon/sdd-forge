@@ -1,6 +1,6 @@
 {
-  "applied_hash": "b7f54a0eaeefd3ffedc5e1b3af5247437a7f766b4a2d6eb43ea1936ccb805138",
-  "content_hash": "b7f54a0eaeefd3ffedc5e1b3af5247437a7f766b4a2d6eb43ea1936ccb805138",
+  "applied_hash": "078291bbc5a76c84024ed8ccb998ac7765cae59e63fbeab2b3bc8dde5c11d0be",
+  "content_hash": "078291bbc5a76c84024ed8ccb998ac7765cae59e63fbeab2b3bc8dde5c11d0be",
   "doc_link_id": "DLID-hme4nqx9d5gs",
   "keywords": [
     "version management",
@@ -8,25 +8,19 @@
     "update-version",
     "setup-version-config",
     "sync_files",
-    "filter",
-    "CHANGELOG",
-    "tag_format",
-    "VersionDriftError",
-    "semver bump"
+    "scope",
+    "changelog",
+    "git tag",
+    "get_version_status",
+    "semver"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-023_version_management_workflow_design.md",
-  "purpose": "Design of the version management workflow: .version-config.yaml schema, scripts, and update-version/setup-version-config procedures for synchronizing versions across files in multi-plugin repositories.",
+  "purpose": "Design of the version management workflow: a .version-config.yaml schema, helper scripts, and the setup-version-config and update-version skill flows that bump versions consistently across files.",
   "references": [],
   "sections": [
-    {
-      "content_hash": "0f9da9db6baef085a0450d284b5f9bcebd3ceea3af98f6bf6f50cb1fd40a0583",
-      "heading": "4.2 update-version ワークフロー",
-      "position": 25,
-      "section_id": "DLID-bzpvbc1jezp4"
-    },
     {
       "content_hash": "10ec89d5c6d143954859fecfc06fd28dccca9959d98409f736e2b7ad8b82dbba",
       "heading": "設計原則",
@@ -34,28 +28,28 @@
       "section_id": "DLID-wgc08vmgm7m3"
     },
     {
-      "content_hash": "1bdb9ec4826473c49147b58d3b7775cdf1e2e5524059e20aced935e9fe525237",
+      "content_hash": "11ceb6d7119922e43698d3767154ddf2cecbd9b5e36ad03d21332b5311815538",
       "heading": "フィールド定義",
       "position": 7,
       "section_id": "DLID-n8njkq8g9dxd"
     },
     {
-      "content_hash": "1f952a935a91152541b3d66c2d26a22607be9de02f47a71a434295ea19afc668",
-      "heading": "2.2 targets",
-      "position": 6,
-      "section_id": "DLID-zr34x2m00p1w"
-    },
-    {
-      "content_hash": "1fe42c0cb84c1f23820737e1a5d52c094ae4d9cbbac93d0c31c641dee4ca0aee",
-      "heading": "DES-023 バージョン管理ワークフロー設計書",
-      "position": 0,
-      "section_id": "DLID-g3n4wfswtwa0"
+      "content_hash": "1364c7a989e8e4a030c0cdbc0a4ca72f661febe53323ddd6c7cdb1b6643fbdca",
+      "heading": "4. ワークフロー",
+      "position": 22,
+      "section_id": "DLID-92cdbh3ec6gm"
     },
     {
       "content_hash": "22f8e970248a203b87a10d092eac2a2f0774b27cd54ddbd80366d87a0081452f",
       "heading": "6. テスト",
       "position": 32,
       "section_id": "DLID-j86danyz76vr"
+    },
+    {
+      "content_hash": "27203461fb3a5a4060bb38c66e1c7a9ef8a578c45fc489e37933e33d890fdac9",
+      "heading": "DES-023 バージョン管理ワークフロー設計書",
+      "position": 0,
+      "section_id": "DLID-g3n4wfswtwa0"
     },
     {
       "content_hash": "29230f586cec736489937b1de6b3d450c01c508bef8cc73362e406b607ac5a87",
@@ -68,12 +62,6 @@
       "heading": "2.1 全体構造",
       "position": 5,
       "section_id": "DLID-cn4d07dw5yr5"
-    },
-    {
-      "content_hash": "3012e89730a499550968adbe5bae904e25fdc3a521603f38396ca2bf02d75136",
-      "heading": "3.4 get_version_status.py",
-      "position": 21,
-      "section_id": "DLID-k05wvhrfeb0k"
     },
     {
       "content_hash": "3854c99a82e5a7b3047ddc362823e9d3bc90faa450d23f2b4742cca0fb8be66e",
@@ -94,16 +82,16 @@
       "section_id": "DLID-4gjc9chzfjxc"
     },
     {
+      "content_hash": "436c0e4566d6f591dbf30b87bb43c36fbee264205c299d0ffa13f76497045126",
+      "heading": "3. スクリプト設計",
+      "position": 11,
+      "section_id": "DLID-j1abkjkv93qs"
+    },
+    {
       "content_hash": "4af5e8a1d55d9f81ce72a980ed2c09338ab31c7fe7aa058022fdb44289a7c107",
       "heading": "スキル構成",
       "position": 2,
       "section_id": "DLID-z689hqzcpf8z"
-    },
-    {
-      "content_hash": "516b10d8370f036bc2e3680327bff46575e39d87019e5682a4a67bd7bc761a05",
-      "heading": "設定草案の生成ルール",
-      "position": 24,
-      "section_id": "DLID-t79zbxctb43b"
     },
     {
       "content_hash": "6031b9d78397aa9656701bb67f76f2d57d69003b0266cbb7f87aaa20d380281d",
@@ -122,6 +110,12 @@
       "heading": "3.1.1 version_ref_files の検出アルゴリズム",
       "position": 13,
       "section_id": "DLID-9c34h25aebg5"
+    },
+    {
+      "content_hash": "68a526a6f03e596bf68433691d57062816aa738d0ea098135c8db5d26cac76f5",
+      "heading": "2.2 targets",
+      "position": 6,
+      "section_id": "DLID-zr34x2m00p1w"
     },
     {
       "content_hash": "6f9432b2944d73b5b316794900f1e55ade172d3ec6b3d0b423f18b4a2b52a3b6",
@@ -160,28 +154,22 @@
       "section_id": "DLID-555j3xdw87s9"
     },
     {
+      "content_hash": "a808305e73b86daccaf7cbb39e7c60f1c3f28cb44d8a1cdbffd8032a24194fef",
+      "heading": "設定草案の生成ルール",
+      "position": 24,
+      "section_id": "DLID-t79zbxctb43b"
+    },
+    {
       "content_hash": "ab819aa0963f0101ca27c0f8fca106b489632e8cefc5bcd066577f43a3b85717",
       "heading": "5.2 update-version",
       "position": 31,
       "section_id": "DLID-0qwcwdnx4bdm"
     },
     {
-      "content_hash": "b433aef155571d6a3eca97e9748efd0f0bb613a4508db0ead493a00613459399",
-      "heading": "2. .version-config.yaml スキーマ",
-      "position": 4,
-      "section_id": "DLID-pppvtwx5mv6e"
-    },
-    {
       "content_hash": "b66a980c7f6e1bbd5b2843ff522d646394c4b5978343b44b522c166574befb2c",
       "heading": "7. 影響範囲",
       "position": 36,
       "section_id": "DLID-bat93ynk4m49"
-    },
-    {
-      "content_hash": "b8c61d1ef5c2c5b4d8465dfa8ed5a559b0a3640e4cd84afb9b1bfcda976a0bc2",
-      "heading": "4.1 setup-version-config ワークフロー",
-      "position": 23,
-      "section_id": "DLID-k0dh70epjye1"
     },
     {
       "content_hash": "c24150aa5eee8c2841b97109a22d425e8095c93dae666650a7d62be3a8c96363",
@@ -196,16 +184,16 @@
       "section_id": "DLID-csq79ek72y16"
     },
     {
-      "content_hash": "d50ba303dbc8b05b5fa94216be475716a4e30a2c314d5cc529e18a924fe4d86e",
-      "heading": "3. スクリプト設計",
-      "position": 11,
-      "section_id": "DLID-j1abkjkv93qs"
-    },
-    {
       "content_hash": "d8782a57f97f4c67b21d4ab6de1260416e48e2926fdf6533a985c16a586fc5a0",
       "heading": "Step 6 の詳細",
       "position": 27,
       "section_id": "DLID-pq5y545fa42z"
+    },
+    {
+      "content_hash": "d8ab6674fd1b537faeffa4a0ee53a70ab1c86b3f5203452e90c27350b717047d",
+      "heading": "2. .version-config.yaml スキーマ",
+      "position": 4,
+      "section_id": "DLID-pppvtwx5mv6e"
     },
     {
       "content_hash": "d8c90f547331a3fc426a4cff7553da0c51459aaafddbaba43daa75e2907b202d",
@@ -226,43 +214,56 @@
       "section_id": "DLID-prmkhwzhx8nt"
     },
     {
+      "content_hash": "e97b2ad3b722dddfff9e14478eaffbff54389353a616494118dff61e10b40613",
+      "heading": "4.1 setup-version-config ワークフロー",
+      "position": 23,
+      "section_id": "DLID-k0dh70epjye1"
+    },
+    {
       "content_hash": "ecc5150d4b00a3d566392e8fdb22caaf71aaf21c00e4fe54e516104011ca2dce",
       "heading": "Step 5: 変更内容の収集",
       "position": 26,
       "section_id": "DLID-w7rxt7pambsd"
     },
     {
-      "content_hash": "ed0ef35f738f40d208499844a4385c4eb4d1b9355563f36a417cc35893e89315",
-      "heading": "4. ワークフロー",
-      "position": 22,
-      "section_id": "DLID-92cdbh3ec6gm"
+      "content_hash": "eeaac7e37c518fb9bc9d2b98ec86965c036531f7863658abce2ac3f65fe09935",
+      "heading": "3.4 get_version_status.py",
+      "position": 21,
+      "section_id": "DLID-k05wvhrfeb0k"
     },
     {
       "content_hash": "f0c5fe835f58ad8733499ae2f9d3ab05080e55ae6471c417a01a353d9e9c82ad",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-bqzmhp0gw1cc"
+    },
+    {
+      "content_hash": "ff9f2014ed3e748a9bddef338d6b88c6aa09de0c51fa2e9c65da1947126d58a9",
+      "heading": "4.2 update-version ワークフロー",
+      "position": 25,
+      "section_id": "DLID-bzpvbc1jezp4"
     }
   ],
   "summary": [
-    "Overview and design principles: non-destructive low-level script, text-based replacement, filter narrowing",
-    ".version-config.yaml schema: targets, sync_files, changelog, git settings",
-    "Git tag search rules: four candidates by prefix and v presence, with search order",
-    "scan_version_targets.py design and version_ref_files detection algorithm",
-    "calculate_version.py: bump specs, v prefix tolerance, warning on non-increasing versions",
-    "update_version_files.py: filter, changelog_header, path, simple modes and drift/not-found error separation",
-    "get_version_status.py: base branch comparison and version extraction",
-    "setup-version-config and update-version step-by-step workflows, CHANGELOG insertion",
+    "Overview of the two skills (setup-version-config, update-version) and design principles such as non-destructive low-level scripts and text-based replacement",
+    ".version-config.yaml schema: targets, scope/exclude, sync_files, changelog, git settings",
+    "Git tag search rules: four candidate forms, search order, and tag creation precedence",
+    "Design of scan_version_targets.py, including the version_ref_files detection algorithm",
+    "Design of calculate_version.py: bump kinds, v prefix tolerance, and warnings",
+    "Design of update_version_files.py: filter, changelog_header, path and simple modes, plus drift detection",
+    "Design of get_version_status.py: base branch comparison, version extraction, scope-based change detection, needs_bump and scope_missing",
+    "Step-by-step workflows of setup-version-config and update-version, including changelog generation and insertion",
     "Error handling tables, test file list, and affected files"
   ],
   "tasks": [
-    "Implementing or modifying update-version skill",
-    "Implementing or modifying setup-version-config skill",
-    "Editing .version-config.yaml",
-    "Changing update_version_files.py or its I/O adapters",
-    "Changing calculate_version.py or get_version_status.py",
-    "Generating CHANGELOG entries and git tags during release",
-    "Writing or reviewing tests for version scripts"
+    "Modifying the update-version skill or its scripts",
+    "Modifying the setup-version-config skill or scan_version_targets.py",
+    "Editing .version-config.yaml or adding a version target",
+    "Changing get_version_status.py scope detection or double-bump prevention",
+    "Writing or fixing tests for version management scripts",
+    "Reviewing version management design documents",
+    "Deciding git tag naming and history retrieval for changelog generation",
+    "Releasing a plugin and bumping versions"
   ],
   "title": "DES-023 バージョン管理ワークフロー設計書"
 }

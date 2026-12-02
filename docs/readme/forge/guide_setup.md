@@ -21,7 +21,7 @@ No arguments.
 
 1. Check for existing `.version-config.yaml` (update / regenerate / cancel)
 2. `scan_version_targets.py` auto-detects version files, READMEs, and CHANGELOGs
-3. Display results and interactively adjust settings
+3. Display results and interactively adjust settings (including a proposed `scope` for each target)
 4. Write `.version-config.yaml`
 
 ### Configuration Structure
@@ -31,6 +31,8 @@ targets:
   - name: forge # Target name
     version_file: plugins/forge/.claude-plugin/plugin.json # Version file
     version_path: version # JSON path
+    scope: # Files whose changes are auto-detected (targets without it are not auto-detected)
+      - plugins/forge/**
     sync_files: # Files to sync
       - path: README.md
         pattern: "| **forge** | {version} |"

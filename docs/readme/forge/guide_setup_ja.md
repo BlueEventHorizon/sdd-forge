@@ -21,7 +21,7 @@
 
 1. 既存 `.version-config.yaml` の確認（更新 / 再生成 / キャンセル）
 2. `scan_version_targets.py` でバージョンファイル・README・CHANGELOG を自動検出
-3. 検出結果を表示し、対話的に設定を調整
+3. 検出結果を表示し、対話的に設定を調整（各ターゲットの `scope` の候補も確認する）
 4. `.version-config.yaml` を書き出し
 
 ### 設定の構造
@@ -31,6 +31,8 @@ targets:
   - name: forge # ターゲット名
     version_file: plugins/forge/.claude-plugin/plugin.json # バージョンファイル
     version_path: version # JSON パス
+    scope: # 自動検出の対象（無いターゲットは自動検出されない）
+      - plugins/forge/**
     sync_files: # 同期するファイル
       - path: README.md
         pattern: "| **forge** | {version} |"

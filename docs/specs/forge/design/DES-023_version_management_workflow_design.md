@@ -46,6 +46,10 @@ targets:
   - name: forge # target の論理名
     version_file: plugins/forge/.claude-plugin/plugin.json # バージョン値の正規ソース
     version_path: version # JSON/TOML のフィールドパス（ネストは "a.b.c"）
+    scope: # 自動検出の対象にする変更ファイルの glob（任意）
+      - plugins/forge/**
+    exclude: # scope に一致しても、変更として数えないファイルの glob（任意）
+      - plugins/forge/**/*.md
     sync_files: # バージョンを同期するファイルリスト
       - path: .claude-plugin/marketplace.json
         pattern: '"version": "{version}"' # 人間向けのパターン説明（スクリプトは使用しない）
@@ -61,12 +65,14 @@ targets:
 
 #### フィールド定義 DLID-n8njkq8g9dxd
 
-| フィールド     | 型     | 必須 | 説明                                                                                    |
-| -------------- | ------ | ---- | --------------------------------------------------------------------------------------- |
-| `name`         | string | Yes  | target の論理名。`/forge:update-version` の引数に使用する                               |
-| `version_file` | string | Yes  | バージョン値の正規ソースファイルパス（プロジェクトルートからの相対パス）                |
-| `version_path` | string | Yes  | version_file 内のバージョンフィールドパス。ネストは `.` 区切り（例: `package.version`） |
-| `sync_files`   | array  | No   | バージョンを同期する追加ファイルのリスト                                                |
+| フィールド     | 型     | 必須 | 説明                                                                                                                                                                                                                                                                       |
+| -------------- | ------ | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | string | Yes  | target の論理名。`/forge:update-version` の引数に使用する                                                                                                                                                                                                                  |
+| `version_file` | string | Yes  | バージョン値の正規ソースファイルパス（プロジェクトルートからの相対パス）                                                                                                                                                                                                   |
+| `version_path` | string | Yes  | version_file 内のバージョンフィールドパス。ネストは `.` 区切り（例: `package.version`）                                                                                                                                                                                    |
+| `scope`        | array  | No   | 自動検出の対象にする変更ファイルの glob。リスト形式と単一行スカラー形式のどちらでも書ける。`/forge:update-version` を target なしで実行したとき、`scope` に一致する変更ファイルがあり、まだ version が上がっていない target を検出する。持たない target は自動検出されない |
+| `exclude`      | array  | No   | `scope` に一致しても、変更として数えないファイルの glob                                                                                                                                                                                                                    |
+| `sync_files`   | array  | No   | バージョンを同期する追加ファイルのリスト                                                                                                                                                                                                                                   |
 
 #### sync_files エントリ DLID-555j3xdw87s9
 
@@ -335,6 +341,8 @@ _update_changelog_header(content, old_version, new_version)
 - **note の出し分け**: ファイルが base に**存在しない**場合のみ「新規追加」、存在するが version を抽出できない場合は別 note（形式未対応 / version_path 不一致）を付与する。これにより base に存在する非 JSON ファイルを「新規」と誤判定しない。
 - semver 比較（`classify_bump`）も先頭 `v` を許容する。
 
+**scope による変更検出**: 各 target の `scope` に一致し、`exclude` に一致しない変更ファイル（base からの差分・未コミット・untracked）を数える。出力は、target ごとの `scope_defined`（`scope` を持つか）・`files_changed`・`changed_file_count` と、`summary` の `needs_bump`（一致する変更があり、まだ version が上がっていない target）・`scope_missing`（`scope` を持たないために検査していない target）である。`scope` を持たない target は、変更ファイルを検査せず、`needs_bump` に現れない。この「検査していない」ことは、`scope` を持つが変更の無い target と、出力の値（`files_changed: false`）では区別できないため、`scope_missing` で呼び出し側へ伝える。`marketplace` は `scope` を持たない設計（`marketplace_needs_bump` で別に判定する）なので、`scope_missing` に含めない。
+
 ---
 
 ## 4. ワークフロー DLID-92cdbh3ec6gm
@@ -365,6 +373,8 @@ Step 6: 結果表示と次のステップ案内
 2. **readme_files** → README を Read してバージョン記載パターンを確認し追加。filter で target 名の行識別子を指定
 3. **optional**: 存在しない可能性があるファイル（README_ja.md 等）には `optional: true`
 
+**scope**: 各 target の `version_file` の置かれたディレクトリ（`plugin.json` は `.claude-plugin/` の親）に `/**` を付けた glob を候補とし、Step 4 で利用者に確認する。「scope なし」も選べ、選ばれた target は自動検出されず、`update-version` で target 名の指定が要る。候補がプロジェクトルート全体になるときは、候補を示さず利用者に尋ねる。再実行時に、既存の target が `scope` を持たなければ、追加するかを確認する。
+
 **changelog**: 検出された場合に追加。`git_log_auto: false` をデフォルト。
 
 **git**: マルチターゲットの場合は `tag_format: "{target}-v{version}"`、単一の場合は `"v{version}"`。
@@ -377,6 +387,7 @@ Step 1: .version-config.yaml を Read
 Step 2: 引数解析（target_name, version_spec）
     ↓
 Step 2.5: target 未指定なら get_version_status.py の needs_bump から自動検出
+          （scope_missing が非空なら、scope が無く検査していない target を伝える）
     ↓
 Step 3: version_file から現在のバージョンを Read
     ↓

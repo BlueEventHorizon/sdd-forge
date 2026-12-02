@@ -793,6 +793,74 @@ class TestNeedsBumpDetection(unittest.TestCase):
         forge = output["targets"][0]
         self.assertFalse(forge["files_changed"])
         self.assertEqual(output["summary"]["needs_bump"], [])
+        # scope が無いために検査していないことが、出力から分かる
+        self.assertFalse(forge["scope_defined"])
+        self.assertEqual(output["summary"]["scope_missing"], ["forge"])
+
+    def test_scope_missing_lists_only_targets_without_scope(self):
+        """scope を持つ target は scope_missing に入らず、持たない target だけが入る"""
+        for name in ("forge", "anvil"):
+            p = self.tmpdir / f"plugins/{name}/.claude-plugin/plugin.json"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(json.dumps({"version": "0.1.0"}), encoding="utf-8")
+        (self.tmpdir / ".version-config.yaml").write_text(
+            "targets:\n"
+            "  - name: forge\n"
+            "    version_file: plugins/forge/.claude-plugin/plugin.json\n"
+            "    version_path: version\n"
+            "  - name: anvil\n"
+            "    version_file: plugins/anvil/.claude-plugin/plugin.json\n"
+            "    version_path: version\n"
+            "    scope:\n"
+            "      - plugins/anvil/**\n",
+            encoding="utf-8",
+        )
+        output = _run_main_with_mocks(
+            self.tmpdir,
+            lambda b, p: json.dumps({"version": "0.1.0"}),
+            mock_changed_files=[],
+        )
+        by_name = {t["name"]: t for t in output["targets"]}
+        self.assertFalse(by_name["forge"]["scope_defined"])
+        self.assertTrue(by_name["anvil"]["scope_defined"])
+        self.assertEqual(output["summary"]["scope_missing"], ["forge"])
+
+    def test_scope_missing_empty_when_all_targets_have_scope(self):
+        """すべての target が scope を持つなら scope_missing は空"""
+        self._setup_two_plugins()
+        output = _run_main_with_mocks(
+            self.tmpdir,
+            lambda b, p: json.dumps({"version": "0.1.0"}),
+            mock_changed_files=[],
+        )
+        self.assertEqual(output["summary"]["scope_missing"], [])
+
+    def test_scope_missing_excludes_marketplace(self):
+        """marketplace は scope を持たない設計（marketplace_needs_bump で別に扱う）ため、scope_missing に入れない"""
+        m = self.tmpdir / ".claude-plugin/marketplace.json"
+        m.parent.mkdir(parents=True, exist_ok=True)
+        m.write_text(json.dumps({"metadata": {"version": "0.1.0"}}), encoding="utf-8")
+        p = self.tmpdir / "plugins/forge/.claude-plugin/plugin.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"version": "0.1.0"}), encoding="utf-8")
+        (self.tmpdir / ".version-config.yaml").write_text(
+            "targets:\n"
+            "  - name: marketplace\n"
+            "    version_file: .claude-plugin/marketplace.json\n"
+            "    version_path: metadata.version\n"
+            "  - name: forge\n"
+            "    version_file: plugins/forge/.claude-plugin/plugin.json\n"
+            "    version_path: version\n"
+            "    scope:\n"
+            "      - plugins/forge/**\n",
+            encoding="utf-8",
+        )
+        output = _run_main_with_mocks(
+            self.tmpdir,
+            lambda b, p: json.dumps({"version": "0.1.0"}),
+            mock_changed_files=[],
+        )
+        self.assertEqual(output["summary"]["scope_missing"], [])
 
     def test_exclude_filters_out_matched_files(self):
         """exclude に一致したファイルは files_changed のカウントに含まれない"""

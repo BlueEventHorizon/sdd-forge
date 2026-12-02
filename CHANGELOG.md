@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [forge 0.1.6] - 2026-12-02
+
+### forge
+
+- **fix**: `update-db-rules` / `update-db-specs` が、doc-link が利用者に確認できない文脈のために確認の質問を返して終えたとき、成功として扱わず、質問と選択肢をそのまま呼び出し元へ返すようにした。これまでは、索引を更新していないのに、更新したと報告しうる状態だった。要件 REQ-014・設計 DES-057 と、検査（lint）に反映した
+- **fix**: `scope` を持たない target は `/forge:update-version` に自動検出されず、「変更されたプラグインがありません」と表示されていた (#17)。`get_version_status.py` が `scope_defined` と `summary.scope_missing` を出し、`update-version` が、`scope` が無いために検査していない target と対処を伝える。`setup-version-config` が `scope` の候補を示して確認する（「scope なし」も選べる。再実行時は、既存の target に `scope` の追加を確認する）。設計 DES-023 とガイドに `scope` と `exclude` を記載した
+- **chore**: rules の索引を、文書のリンクの title に合わせて再構築した
+
+## [marketplace 0.1.6] - 2026-12-02
+
+### marketplace
+
+- **chore**: forge 0.1.6 のリリースに伴い marketplace バージョンをバンプ
+
 ## [forge 0.1.5] - 2026-11-30
 
 ### forge

@@ -233,6 +233,23 @@ class TestUpdateTakesNoArguments(unittest.TestCase):
                 )
 
 
+class TestUpdateReturnsQuestionAsIs(unittest.TestCase):
+    """`update-db-*` は、doc-link が確認の質問を返して終えたとき、成功として扱わず、そのまま返すこと。
+
+    更新していないことを成功で代えると、索引が古いまま、更新したと報告される（REQ-014 FNC-001）。
+    """
+
+    def test_update_skills_return_the_question_as_is(self):
+        for name, path in UPDATE_SKILLS.items():
+            body = _read_body(path)
+            with self.subTest(skill=name):
+                self.assertIn(
+                    "質問と選択肢をそのまま呼び出し元へ返して終了する",
+                    body,
+                    f"update-{name}: 確認の質問をそのまま返す旨の記述がない（REQ-014 FNC-001）",
+                )
+
+
 class TestNoVersionInference(unittest.TestCase):
     """バージョンを条件にせず、成果物の有無からバージョンを推測しないこと。
 

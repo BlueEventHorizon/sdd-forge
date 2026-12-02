@@ -1,6 +1,6 @@
 {
-  "applied_hash": "aeee78bbb5d90c0e052592a134eb78118e5c413c64ee8325b5b8d2e0e15cafcd",
-  "content_hash": "aeee78bbb5d90c0e052592a134eb78118e5c413c64ee8325b5b8d2e0e15cafcd",
+  "applied_hash": "c6076a267506ebb9cdbf527ed150ccd2283086bb64d819dc190dd2ac764d1001",
+  "content_hash": "c6076a267506ebb9cdbf527ed150ccd2283086bb64d819dc190dd2ac764d1001",
   "doc_link_id": "DLID-0nfgax46wehg",
   "keywords": [
     "doc-link",
@@ -11,14 +11,14 @@
     "index freshness",
     "ToC",
     "doc-db",
-    "Required documents",
-    "error handling"
+    "false negative",
+    "requirements"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
-  "purpose": "Defines requirements for forge document search and index-update wrappers that use doc-link as the single backend, leaving search-infrastructure selection to doc-link.",
+  "purpose": "Requirements for forge query-db/update-db wrappers that delegate all document search and index updates to doc-link, covering scope, functional requirements, business rules, and error cases.",
   "references": [
     {
       "check": {
@@ -67,6 +67,12 @@
       "section_id": "DLID-0yq52qcna3hd"
     },
     {
+      "content_hash": "35f000c315a78f8563340f0c0c8bcfa6148f4306d9232db3cc7ee2c626dbc1dd",
+      "heading": "FNC-001 doc-link への一本化",
+      "position": 8,
+      "section_id": "DLID-7h6e81ef5108"
+    },
+    {
       "content_hash": "39222e15527f9f0fed168eb208d4a7c688bcf26f56680df35d08008864b48863",
       "heading": "前提条件",
       "position": 5,
@@ -91,22 +97,16 @@
       "section_id": "DLID-42pcybj3x14n"
     },
     {
-      "content_hash": "5f87510d16a15d9ddf4ee7a41f6fd2a700a4207dbd7ef6090fe211f46b6331fe",
-      "heading": "FNC-001 doc-link への一本化",
-      "position": 8,
-      "section_id": "DLID-7h6e81ef5108"
-    },
-    {
-      "content_hash": "6d02750c20ca0fc5197658274df8a08a21fc671e4e90249de7bfcf4d0728061f",
-      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
-      "position": 0,
-      "section_id": "DLID-80hnpav0rfja"
-    },
-    {
       "content_hash": "70794cce81dd85da127848e0e74fca8c9625c1f6bcd70a38d8e559e262d59cb7",
       "heading": "FNC-003 update の実行",
       "position": 10,
       "section_id": "DLID-0ahk58mz1602"
+    },
+    {
+      "content_hash": "722093f83f3fea2d0b740ba440abf97ef572f65ed9177859732d823b905b25ae",
+      "heading": "機能要件",
+      "position": 7,
+      "section_id": "DLID-jpxgz3d2895a"
     },
     {
       "content_hash": "734a3203b520c0566b66f65a56b9367555377abbbc9cff60d2d7b219684b35c5",
@@ -137,6 +137,12 @@
       "heading": "業務ルール",
       "position": 12,
       "section_id": "DLID-rxptrkj7d4r1"
+    },
+    {
+      "content_hash": "99ccc914c04363f5e75c964d1e3289345617227e55438fe637e0550ad76fc357",
+      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
+      "position": 0,
+      "section_id": "DLID-80hnpav0rfja"
     },
     {
       "content_hash": "a709bb6b77492d5602c6e2f07f551cf63d2f4e852ea73f8941b9fb9cb71bcc87",
@@ -185,31 +191,26 @@
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-fw22p0f4sy1n"
-    },
-    {
-      "content_hash": "ffabe0eca11a2a1d6934539e0d7c6b4464c667cf147d1c55c191e7adba082b77",
-      "heading": "機能要件",
-      "position": 7,
-      "section_id": "DLID-jpxgz3d2895a"
     }
   ],
   "summary": [
-    "Unifies the four query-db/update-db wrappers on doc-link, with no backend selection or doc_backend setting",
-    "Query wrapper behavior: pass task to doc-link, keep the Required documents format, exclude nonexistent paths, never use grep as a substitute",
-    "Update wrapper behavior: write DLIDs into documents, then reflect them in the doc-link index, with git tracking guidance and no commit",
-    "Notification rules: backend switches, index freshness, rebuilds, skipped documents, truncated results, and failure reasons passed on as returned",
-    "Business rules on index freshness, possible result omission, ToC pinning guidance, and index population owned by doc-link",
-    "Unbuilt index treated as unprepared, not failure: user approval is needed before the update wrapper prepares it",
-    "Failure handling, observability, backward compatibility, and availability requirements",
-    "Error case table classifying recoverable and unrecoverable conditions with the recovery or report for each"
+    "Overview: four wrappers use doc-link as the single backend; backend switching is owned by doc-link",
+    "Scope: in-scope wrappers, result relay, index preparation with approval, DLID writing; out-of-scope backend control and config writing",
+    "FNC-001 to FNC-004: doc-link unification, query execution, update with DLID assignment, execution path notification",
+    "BL-001 and BL-002: forge never selects the backend; index freshness is checked by doc-link, never guessed",
+    "BL-003: results possibly missing items are reported; users are guided to pin the backend to ToC",
+    "BL-004: unprepared index is treated as a state needing approved preparation via update-db, not as a failure",
+    "BL-005 to BL-007: nonexistent paths excluded, index population owned by doc-link, failures reported as-is without fallback",
+    "NFR: observability, backward compatibility (doc_backend removed, update-db accepts no arguments), availability",
+    "Error case table classifying recoverable and unrecoverable conditions with reporting actions"
   ],
   "tasks": [
-    "Implementing or modifying query-db-rules and query-db-specs wrappers",
-    "Implementing or modifying update-db-rules and update-db-specs wrappers",
-    "Designing doc-link integration for forge document search",
-    "Reviewing wrapper error handling and user notifications",
-    "Writing user guidance on pinning the search backend to ToC",
-    "Removing or migrating the doc_backend setting"
+    "Implementing or modifying query-db-rules and query-db-specs skills",
+    "Implementing or modifying update-db-rules and update-db-specs skills",
+    "Designing the doc-link search wrapper",
+    "Reviewing wrapper behavior against requirements",
+    "Handling doc-link errors and unprepared index cases",
+    "Writing user guidance for pinning the search backend to ToC"
   ],
   "title": "REQ-014 doc-link 文書検索 wrapper 要件定義書"
 }

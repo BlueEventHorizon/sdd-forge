@@ -1,24 +1,24 @@
 {
-  "applied_hash": "ff1569d1f79a5a54247fbdf006735d204e3491ce478f20deb774005e5025581d",
-  "content_hash": "ff1569d1f79a5a54247fbdf006735d204e3491ce478f20deb774005e5025581d",
+  "applied_hash": "1503d0596aff3fd6c51577f838b8274f5c4e926a70e9eb8f62f2b5c50f7456cd",
+  "content_hash": "1503d0596aff3fd6c51577f838b8274f5c4e926a70e9eb8f62f2b5c50f7456cd",
   "doc_link_id": "DLID-5k6jt9qvf60d",
   "keywords": [
     "doc-link",
-    "search wrapper",
     "query-db-rules",
     "update-db-specs",
+    "wrapper",
+    "DLID",
     "embed-dlid",
     "index-docs",
-    "DLID",
+    "query-docs",
     "format_link_result",
-    "prepare_index_input",
-    "backend removal"
+    "prepare_index_input"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
-  "purpose": "Design for the forge document-search wrappers that delegate all search and index updates to doc-link alone, with no backend selection, availability checks, or doc-db communication in forge.",
+  "purpose": "Design document for the forge wrappers (query-db-*, update-db-*) that delegate document search and index updates solely to doc-link, covering query flow, update flow, errors, and tests.",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "8864ab2be8d1",
+      "recorded_content_hash": "aeee78bbb5d9",
       "recorded_path": "../requirements/REQ-014_doc_link_search_wrapper_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
@@ -42,7 +42,7 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "a90619ea16a5",
+      "recorded_content_hash": "006bbbe6529d",
       "recorded_path": "../../forge/design/DES-061_forge_settings_file_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "1c02ecf4d674",
+      "recorded_content_hash": "7519ae2ffb82",
       "recorded_path": "../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md",
       "source_section_id": null,
       "target_doc_id": "DLID-n5fcf1vc0fks",
@@ -85,12 +85,6 @@
       "section_id": "DLID-z5gmqnxxa141"
     },
     {
-      "content_hash": "0dbe8a5a7e179d900811538eca1447a67f70840ca70686ac43daaf48876b5cf4",
-      "heading": "5. update 処理設計",
-      "position": 20,
-      "section_id": "DLID-k5s5ny1z97qm"
-    },
-    {
       "content_hash": "21cb3578dba65bfd58a60bd803b83f5cc6d3647bc9340af8d3e4c6ea915f0613",
       "heading": "3.2 モジュール一覧",
       "position": 10,
@@ -103,16 +97,22 @@
       "section_id": "DLID-yf6pp0pcdgsv"
     },
     {
-      "content_hash": "2f1f473ef14bc7582067729731f1d106fdb75b4d492f41e078adc8d121fbe469",
-      "heading": "4.3 応答の扱い",
-      "position": 15,
-      "section_id": "DLID-x2yyy7vdk5y6"
-    },
-    {
       "content_hash": "31decb792aed4414abe292752a4f7a40f67c7c5db0894eaee4e3e7c09b96922b",
       "heading": "9.2 wrapper テスト",
       "position": 32,
       "section_id": "DLID-ax9hcb85vf31"
+    },
+    {
+      "content_hash": "37741d6d42ca13d4155cb2e293b90e591e6e4810c566ab4f21a791ba51bc4e4b",
+      "heading": "7. エラーハンドリングと通知",
+      "position": 28,
+      "section_id": "DLID-0g8ysbjknq5p"
+    },
+    {
+      "content_hash": "380c39fcd87f9b083fbe8f1a08a58e2434aef26ef793272304f9ed8e92cb38e8",
+      "heading": "4.3 応答の扱い",
+      "position": 15,
+      "section_id": "DLID-x2yyy7vdk5y6"
     },
     {
       "content_hash": "3f8f8aa670bd7a9653df74ff8ad25d58cd119e4c585d35ee611c391c7bbf28c2",
@@ -137,6 +137,12 @@
       "heading": "バージョンを判定に使わない [CRITICAL]",
       "position": 5,
       "section_id": "DLID-v5knsbhqryrz"
+    },
+    {
+      "content_hash": "592f8d26e7fe3e62825f5fb741244280f342cff7ae2fb0179a15edd4d97a8e83",
+      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
+      "position": 0,
+      "section_id": "DLID-dc3wh98gayjp"
     },
     {
       "content_hash": "625f94a33338d916885544fae97d023e7b83ec1df231957c4d45ebee2735078f",
@@ -217,12 +223,6 @@
       "section_id": "DLID-k0jbtzckvzn7"
     },
     {
-      "content_hash": "9e6115eb370aa26261d3f1176755bfbfb4e4691f0a8918cf6b7ee663c6689de8",
-      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
-      "position": 0,
-      "section_id": "DLID-dc3wh98gayjp"
-    },
-    {
       "content_hash": "9fb2f828b1132d2adfae7e8530f75a34b7ca0d39d5b6231b4722011b01c78453",
       "heading": "8. 使用する既存コンポーネント",
       "position": 29,
@@ -233,6 +233,12 @@
       "heading": "9.1 単体テスト",
       "position": 31,
       "section_id": "DLID-4tvqnx6kzkmm"
+    },
+    {
+      "content_hash": "a5e30d6febeef5fa605c612fb8edc6ca42fe42fe81bf46f50ccd024508e88a93",
+      "heading": "5. update 処理設計",
+      "position": 20,
+      "section_id": "DLID-k5s5ny1z97qm"
     },
     {
       "content_hash": "a6aac0088123b83270dcafa6f28760e523f412080f4f0e1e66d838f580d6a40e",
@@ -247,22 +253,16 @@
       "section_id": "DLID-hnf88yv5srje"
     },
     {
+      "content_hash": "af4d1a50f97022322f4a5fd7cd06f3c0413c012d6b433ceeaea21401ef553391",
+      "heading": "4. query 処理設計",
+      "position": 11,
+      "section_id": "DLID-zgqk7b1h55he"
+    },
+    {
       "content_hash": "b752d9d3d89dca714dad362e4f7cf1d89f68fc950c018b0a34c5a5b2b66ce358",
       "heading": "6.2 update シーケンス",
       "position": 27,
       "section_id": "DLID-p34qhvk0s57r"
-    },
-    {
-      "content_hash": "b80374d327b8e5ec76c95b7314f81fadd5c03330e4a9af454dc211eff43b3ab4",
-      "heading": "7. エラーハンドリングと通知",
-      "position": 28,
-      "section_id": "DLID-0g8ysbjknq5p"
-    },
-    {
-      "content_hash": "b933d40e8b41938fcf85aca10394f14fb5719c2553032296fcee74011e6047fe",
-      "heading": "4. query 処理設計",
-      "position": 11,
-      "section_id": "DLID-zgqk7b1h55he"
     },
     {
       "content_hash": "c8cd867e6b16eb9c12d86682f0ad798a53ba503e79b0d9e215a45b5582bfc827",
@@ -290,25 +290,25 @@
     }
   ],
   "summary": [
-    "Overview: four wrappers (query/update for rules and specs) call only doc-link skills",
-    "Design policy: forge is unaware of the search backend, relays doc-link notices verbatim, and never uses doc-link version as a condition",
-    "Removal of the doc_backend settings section and guidance for pinning to ToC via doc-link config",
-    "Architecture: component diagram, dependency direction, and module list of shared scripts under scripts/doc_backend",
-    "Query flow: single query-docs call, four response classes, zero hits as valid, no freshness guessing, no counting of the document population",
-    "Unbuilt-index handling: user approval, then delegating to update-db-* with no args, then one retry",
-    "Output conversion: format_link_result.py drops nonexistent paths and builds the Required documents format",
-    "Update flow: prepare_index_input.py, embed-dlid DLID assignment, index-docs build; no args accepted; formatting before indexing",
-    "Error handling table, user notifications, existing components reused, and unit/wrapper/contract test design",
-    "Completeness check against REQ-014 and the decision record ADR-093"
+    "Overview: four wrapper skills call only doc-link skills; backend selection belongs to doc-link",
+    "Design policy: forge is unaware of search backends, availability is decided only by launchability, no version checks",
+    "Removal of the doc_backend setting and guidance to pin ToC via doc-link config",
+    "Architecture: components, dependency direction, module list and shared scripts",
+    "Query processing: single query-docs call, freshness checked by doc-link, four response kinds, notifications",
+    "Unbuilt index handling: user approval, then update-db-* launched without args, one retry of the search",
+    "Output formatting via format_link_result.py with path existence check; no counting of population",
+    "Update processing: prepare input, embed-dlid, index-docs, DLID embedding, ordering, .doc-link git tracking",
+    "Use case sequences, error handling table, and user notifications",
+    "Test design: unit tests, wrapper tests, static lint contract checks against doc-link"
   ],
   "tasks": [
     "Implementing or modifying query-db-rules and query-db-specs skills",
     "Implementing or modifying update-db-rules and update-db-specs skills",
-    "Changing format_link_result.py, prepare_index_input.py, or required_documents.py",
-    "Reviewing the doc-link integration design against REQ-014",
+    "Changing format_link_result.py or prepare_index_input.py",
+    "Reviewing wrapper designs against REQ-014",
+    "Writing lint or unit tests for doc-link contract checks",
     "Designing error handling and user notifications for document search",
-    "Writing or updating lint and unit tests for wrapper contracts",
-    "Advising users on pinning search to ToC or handling unbuilt indexes"
+    "Updating the design when the doc-link public contract changes"
   ],
   "title": "DES-057 doc-link 文書検索 wrapper 設計書"
 }

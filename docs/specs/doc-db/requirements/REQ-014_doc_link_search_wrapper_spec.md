@@ -49,7 +49,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - wrapper は、doc-link の SKILL で検索と索引更新を行う。backend の順序・優先の指定・backend を指定する引数を持たない。
 - doc-link が利用者へ確認すること（doc-db の起動の可否、索引の再構築の要否など）は、doc-link が行う。wrapper はそこへ手を加えない。
 - doc-link の SKILL を起動できない場合、wrapper は、導入状態の確認を促して明示エラーとする。他の手段で代替しない。
-- doc-link が、利用者に確認できない文脈のために、確認の質問と選択肢を呼び出し元へ返して終えた場合、wrapper はそれを検索結果として扱わず、そのまま呼び出し元へ返す。検索していないことを、空の結果で代えない。
+- doc-link が、利用者に確認できない文脈のために、確認の質問と選択肢を呼び出し元へ返して終えた場合、wrapper はそれを検索結果や更新の成功として扱わず、そのまま呼び出し元へ返す。検索していないこと、更新していないことを、空の結果や成功で代えない。
 
 ### FNC-002 query の実行 DLID-0s750xdjzg2m
 

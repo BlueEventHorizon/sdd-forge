@@ -23,14 +23,25 @@ Output (JSON):
           "changed": true,
           "bump_type": "patch"
         },
+        {
+          "name": "forge",
+          "scope_defined": true,
+          "files_changed": true,
+          "changed_file_count": 3
+        },
         ...
       ],
       "summary": {
         "changed": ["marketplace", "forge"],
         "unchanged": ["anvil"],
-        "plugins_changed_on_base": ["forge"]
+        "needs_bump": ["forge"],
+        "scope_missing": ["anvil"]
       }
     }
+
+`scope_defined` は、その target が `scope` を持つか。`scope` を持たない target は、
+変更ファイルを検査しないので、自動検出（`needs_bump`）に現れない。`summary.scope_missing` は、
+そのために検査していない target の名前（`marketplace` は `scope` を持たない設計のため含めない）。
 
 Run from: プロジェクトルート
 """
@@ -42,6 +53,10 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+# marketplace（カタログ）の target 名。プラグインの変更に連動して上げるかを
+# `marketplace_needs_bump` で判定し、`scope` による自動検出の対象にしない。
+MARKETPLACE_TARGET_NAME = "marketplace"
 
 
 def find_project_root():
@@ -543,6 +558,7 @@ def main():
             "base": base_ver,
             "current": current_ver,
             "changed": changed,
+            "scope_defined": bool(scope),
             "files_changed": bool(matched_files),
             "changed_file_count": len(matched_files),
         }
@@ -569,10 +585,20 @@ def main():
         r["name"] for r in results if r.get("files_changed") and not r["changed"]
     ]
 
+    # scope を持たない target は変更ファイルを検査しないので、needs_bump に現れない。
+    # 検査していないことを呼び出し側へ伝えるため、名前を返す（marketplace は scope を持たない設計）
+    scope_missing = [
+        r["name"]
+        for r in results
+        if not r["scope_defined"] and r["name"] != MARKETPLACE_TARGET_NAME
+    ]
+
     # marketplace 以外で変更されたプラグインのうち、marketplace バンプが必要かを判定
     # ルール: marketplace 以外の target が変更されているが marketplace が変わっていない = 要バンプ
-    non_marketplace_changed = [n for n in changed_names if n != "marketplace"]
-    marketplace_entry = next((r for r in results if r["name"] == "marketplace"), None)
+    non_marketplace_changed = [n for n in changed_names if n != MARKETPLACE_TARGET_NAME]
+    marketplace_entry = next(
+        (r for r in results if r["name"] == MARKETPLACE_TARGET_NAME), None
+    )
     marketplace_bumped = marketplace_entry["changed"] if marketplace_entry else False
     marketplace_needs_bump = bool(non_marketplace_changed) and not marketplace_bumped
 
@@ -585,6 +611,7 @@ def main():
             "changed": changed_names,
             "unchanged": unchanged_names,
             "needs_bump": needs_bump,
+            "scope_missing": scope_missing,
             "marketplace_bumped": marketplace_bumped,
             "marketplace_needs_bump": marketplace_needs_bump,
         },

@@ -127,7 +127,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 指摘が [scope_proportionality_spec.md][scope-proportionality-spec] §2 の3類型（カタストロフィックな外部要因への防御 / 発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装 / 設計・要件・ルールに根拠のない品質改善の即時修正化）のいずれかに該当する場合に限り、`fix` 採用条件の適用前に evaluator が同文書 §4 の3点チェックを確認する。いずれかを満たさない指摘は `fix` ではなく `skip` とする。
 
-**3類型に該当しない指摘（明示された要件・設計・ルール違反、具体的な実行時リスク、データ損失・セキュリティ・破壊的操作等）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
+**3類型に該当しない指摘と、[scope_proportionality_spec.md][scope-proportionality-spec] §2.1 の除外（明示された要件・設計・ルール違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
 
 ### 3.5 criteria は severity を宣言しない DLID-99g21wcqe1et
 
@@ -251,5 +251,5 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
 [document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
-[scope-proportionality-spec]: scope_proportionality_spec.md "be634f5152a6 DLID-s1dhhaprgf1r"
+[scope-proportionality-spec]: scope_proportionality_spec.md "04c6aab08e84 DLID-s1dhhaprgf1r"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"

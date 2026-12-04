@@ -49,6 +49,6 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "458b42b8deb4 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
 [document-style-guide]: ../document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"

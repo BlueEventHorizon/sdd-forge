@@ -1,24 +1,24 @@
 {
-  "applied_hash": "1ff2d8ffbf1d2daa820585b4d9e2791ee1775c6f171ef14cf11357d87a39a951",
-  "content_hash": "1ff2d8ffbf1d2daa820585b4d9e2791ee1775c6f171ef14cf11357d87a39a951",
+  "applied_hash": "db28c0a30dc5766924c0ed9d60b8fd9feb0162b3d5b94b74438afe2ced2d702a",
+  "content_hash": "db28c0a30dc5766924c0ed9d60b8fd9feb0162b3d5b94b74438afe2ced2d702a",
   "doc_link_id": "DLID-mzeyx39mfryw",
   "keywords": [
     "evaluator",
-    "evaluation",
-    "meta-perspective",
+    "評価",
+    "所見",
+    "メタ観点",
     "disposition",
     "finding_id",
-    "flawed_premise",
-    "review body",
-    "seal_result",
-    "count_actionable",
-    "round advance"
+    "evaluate_result.json",
+    "append_result.py",
+    "seal_result.py",
+    "ラウンド"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
-  "purpose": "Design for how the evaluator independently judges reviewer findings and applies meta-perspectives, and how the review body then examines evaluations, advances rounds, and cleans up.",
+  "purpose": "evaluator が所見を起点に独立評価を書き、本体が所見・評価を吟味してラウンドを進め終えるまでの設計（REQ-026・REQ-029 の実現）を定める。",
   "references": [
     {
       "check": {
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "d635cdb8307b",
+      "recorded_content_hash": "e700ce7cb455",
       "recorded_path": "../requirements/REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "faa6829aef4b",
+      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../../../../plugins/forge/docs/review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -83,6 +83,12 @@
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-wrd992367ze4"
+    },
+    {
+      "content_hash": "12bfaa30c7af798de834fb85b836106f9cad08a7057fd6b1694f6f8af9bc00b0",
+      "heading": "DES-083 evaluator の独立評価とメタ観点 設計書",
+      "position": 0,
+      "section_id": "DLID-rt77bkre5p2e"
     },
     {
       "content_hash": "182900ce1c0e723922af6a3c0e007ee5d5ac435230aa7c742e80a494a7bc5873",
@@ -139,6 +145,12 @@
       "section_id": "DLID-j96wrjmt5338"
     },
     {
+      "content_hash": "5024d9c19bdff16f58fc9757bbcfb84b154152d026319eeb88be9d69607b2feb",
+      "heading": "4. スキル・エージェント",
+      "position": 4,
+      "section_id": "DLID-fpecg9brak42"
+    },
+    {
       "content_hash": "53ad5930d2d06f9c0438ad325ae8203347adec6821e7d1c36e15e7c35ca9b23e",
       "heading": "5.1 評価の結果（`evaluate_result.json`）",
       "position": 19,
@@ -149,12 +161,6 @@
       "heading": "未対応所見の出所",
       "position": 17,
       "section_id": "DLID-7a6z3swnsr5g"
-    },
-    {
-      "content_hash": "6db897460b67d8dd6722c6c78689d15a657e5cb5dbc06e6f9a2f5d730a8933ca",
-      "heading": "4.1 evaluator",
-      "position": 5,
-      "section_id": "DLID-rt8ccytg75p2"
     },
     {
       "content_hash": "6e5820458e69e038ae4cc0adce94999d6a8807a36f9b06862e85730d4b6e32f0",
@@ -169,6 +175,12 @@
       "section_id": "DLID-30nn9x13zbcg"
     },
     {
+      "content_hash": "8032e5f10b535092e9007db956d83bbd1d644069b750d96c66bd12d01bee355a",
+      "heading": "4.1 evaluator",
+      "position": 5,
+      "section_id": "DLID-rt8ccytg75p2"
+    },
+    {
       "content_hash": "930a22d0141c77b268d4e784c55fbb9242c84a792b61b7f4ccd14840ce4345c7",
       "heading": "本体の仕事",
       "position": 12,
@@ -179,12 +191,6 @@
       "heading": "3. クラス図",
       "position": 3,
       "section_id": "DLID-ybezw5b732bv"
-    },
-    {
-      "content_hash": "9d04c54cf3df83eb8a12006e576c453aee196f6975eb35bb3b3d3ecb07d0865f",
-      "heading": "作業",
-      "position": 9,
-      "section_id": "DLID-h6n4xeth6xyk"
     },
     {
       "content_hash": "9f0a4a1b613e5b1d4ed66c71ce237e14f4b79d135f403d5536282554c715fd0f",
@@ -211,12 +217,6 @@
       "section_id": "DLID-qns12fv2jh9n"
     },
     {
-      "content_hash": "b1a056da9727340ad3503037382938cdef9da141be8501b5fe1a2d357cca18bc",
-      "heading": "DES-083 evaluator の独立評価とメタ観点 設計書",
-      "position": 0,
-      "section_id": "DLID-rt77bkre5p2e"
-    },
-    {
       "content_hash": "b4ae90a2234bf1db1079bd87409bae0b116c38553a1d66bdbf6ee02b76368855",
       "heading": "agenda を使わない",
       "position": 15,
@@ -235,6 +235,12 @@
       "section_id": "DLID-q2aynsbvajgz"
     },
     {
+      "content_hash": "d1608616da7a82fbe062b301276a0b3d2111cc7b7e1ea1ee6cf91700e106d367",
+      "heading": "作業",
+      "position": 9,
+      "section_id": "DLID-h6n4xeth6xyk"
+    },
+    {
       "content_hash": "df2aa3bfe960bc2ce3197793b6c9321edd2f4e0496ba3c1f73a5ff865407f96a",
       "heading": "状態はコンテキストに持つ",
       "position": 16,
@@ -245,12 +251,6 @@
       "heading": "2. シーケンス",
       "position": 2,
       "section_id": "DLID-k8330d17mc44"
-    },
-    {
-      "content_hash": "eb0f897c7749c90fe17945c4b829eec84bf0b1cc5bc42493fb79d3db996c2940",
-      "heading": "4. スキル・エージェント",
-      "position": 4,
-      "section_id": "DLID-fpecg9brak42"
     },
     {
       "content_hash": "ecea696786f1251575eb433766780126dbb5a7a59f48c7359762aaba07bf2a3d",
@@ -272,25 +272,28 @@
     }
   ],
   "summary": [
-    "Sequence S10-S20 covering evaluator work, body handling of findings and evaluations, round advance and deletion",
-    "Class/flow diagram of body, evaluator, shared and body-only scripts, and JSON results",
-    "Evaluator definition: findings-first reading, input resolution, target type judgment",
-    "Five meta-perspectives mapped to evaluation forms (bundling, misunderstanding, flawed_premise, new findings)",
-    "Evaluation writing rules: reason content, severity from catalog, basis, confidence, fix_confident",
-    "Body responsibilities: scrutiny of evaluations, per-evaluation presentation, termination judgment, round limit",
-    "Provisional consult handling without agenda, state kept in conversation context",
-    "evaluate_result.json structure and finding_id numbering for new findings",
-    "Script specs: evaluator wrappers, append_result, seal_result, resolve_review_path, count_actionable, advance_round, delete_review",
-    "Test design (unit, contract, lint, integration) and open item TBD-001"
+    "reviewer と同じ仕組みで動く evaluator の 3 つの違い（入力・作業・出力）",
+    "S10〜S20 のシーケンスとクラス図（本体・evaluator・JSON・script の関係）",
+    "evaluator の定義: 入力、所見を起点に読む作業、5 つのメタ観点が評価に現れる形",
+    "新規指摘（--new）の扱い、reason の書き方、severity・basis・confidence・fix_confident の付け方",
+    "本体の仕事: 吟味、評価単位の提示、終端判断、ラウンド進行、保持物の削除",
+    "consult の暫定措置（agenda を使わず状態を会話コンテキストに持つ）と未対応所見の出所",
+    "evaluate_result.json の構造と、所見・評価の関係を書く時点で保証する script",
+    "finding_id の採番規則（reviewer と evaluator が 1 本の連番を分け合う）",
+    "evaluator_* ラッパー、append_result.py・seal_result.py・count_actionable.py・advance_round.py・delete_review.py の仕様",
+    "テスト設計（単体・契約・lint・統合）と未確定事項 TBD-001"
   ],
   "tasks": [
-    "Implementing or modifying the evaluator agent definition",
-    "Implementing evaluator wrapper scripts and append_result/seal_result for evaluations",
-    "Editing review SKILL.md body steps S10-S20",
-    "Writing tests or lint for evaluator and review body contracts",
-    "Reviewing evaluator-related requirements REQ-026 and REQ-029 for design consistency",
-    "Changing finding_id numbering or evaluation JSON schema",
-    "Modifying consult presentation behavior during the provisional period"
+    "evaluator.md の作成・改訂",
+    "review SKILL（本体）の S10〜S20 の実装・改訂",
+    "append_result.py の evaluations 動作の実装・修正",
+    "seal_result.py の evaluations 動作の実装・修正",
+    "count_actionable.py・advance_round.py・delete_review.py の実装・修正",
+    "evaluator_* ラッパーと body_* ラッパーの実装・修正",
+    "評価の JSON 構造や finding_id 採番の変更",
+    "consult の暫定措置の見直し",
+    "evaluator・本体に関するテスト・lint の設計と追加",
+    "REQ-026・REQ-029・DES-084 との整合確認"
   ],
   "title": "DES-083 evaluator の独立評価とメタ観点 設計書"
 }

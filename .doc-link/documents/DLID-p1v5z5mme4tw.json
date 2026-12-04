@@ -1,23 +1,24 @@
 {
-  "applied_hash": "0e3cb74cccc60f4126f7965597aadbf04ccfb38dbb5f463c75cd85bbeb12b249",
-  "content_hash": "0e3cb74cccc60f4126f7965597aadbf04ccfb38dbb5f463c75cd85bbeb12b249",
+  "applied_hash": "674a18d1ce4537ea410efc078ef885955d97e1e2b1f578c7ce1a05b71a5b8120",
+  "content_hash": "674a18d1ce4537ea410efc078ef885955d97e1e2b1f578c7ce1a05b71a5b8120",
   "doc_link_id": "DLID-p1v5z5mme4tw",
   "keywords": [
     "evaluator",
-    "meta-perspective",
+    "メタ観点",
+    "独立評価",
     "disposition",
-    "independent evaluation",
-    "new finding",
+    "所見",
+    "新規指摘",
     "flawed_premise",
-    "review mechanism",
-    "exit value",
-    "reason"
+    "review 機構",
+    "REQ-026",
+    "終了の値"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
-  "purpose": "Requirements defining how the evaluator independently judges reviewer findings using meta-perspectives, creates new findings, and what it returns as evaluations, with no error values.",
+  "purpose": "evaluator が所見を独立に検証して誤った指摘を退け、本当の原因を示すための振る舞いを定める要件定義書。reviewer と異なる層を見るメタ観点と、評価として何を述べるかを規定する。",
   "references": [
     {
       "check": {
@@ -41,7 +42,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "d635cdb8307b",
+      "recorded_content_hash": "e700ce7cb455",
       "recorded_path": "REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -78,16 +79,10 @@
   ],
   "sections": [
     {
-      "content_hash": "0098ba4b041fc548da49d5d5ccc8b1f3684f87145dcf7d3bb5c28c61a22d63e8",
+      "content_hash": "011790bab665a84716ef66d5939d5be5b08c5709c259611b6c10ff4df0c70198",
       "heading": "0. evaluator の定義が持つもの",
       "position": 5,
       "section_id": "DLID-dtpfs3mwd46p"
-    },
-    {
-      "content_hash": "02596ec7d489650e39cae74d8c2f4defd23c39d0a4f03a96064df5b743027ed7",
-      "heading": "2. 出力",
-      "position": 10,
-      "section_id": "DLID-jbp0nefgh62m"
     },
     {
       "content_hash": "27ce22ac99184038a5c7dc1379e8997e5b5c42f1ed8e0ea0242e9a13de880305",
@@ -114,13 +109,25 @@
       "section_id": "DLID-400vabqahndv"
     },
     {
+      "content_hash": "3c7f422654f863d474754b867fdbd0bacba741129c9e19c507327fdd5bd308df",
+      "heading": "FNC-208: evaluator の定義が持つ中身",
+      "position": 6,
+      "section_id": "DLID-047nk4rzb4gn"
+    },
+    {
       "content_hash": "59f7cfecac59a4ded43632debed033f1b6e2ee83576c07a9ead41d93b498b938",
       "heading": "FNC-206: evaluator は reviewer の見落としを新規に指摘できる",
       "position": 9,
       "section_id": "DLID-ydyn01vdpd85"
     },
     {
-      "content_hash": "741231b0d3a244d0bb3fe0474995db94f3a27652658a26defef02f2f5a057cf5",
+      "content_hash": "78a354bf32f4bee7c6b885fdb2743011436181ae3f5ecbc39fbeea2817ce265e",
+      "heading": "FNC-209: evaluator が評価として返すもの",
+      "position": 11,
+      "section_id": "DLID-4cwy5kqnhnv0"
+    },
+    {
+      "content_hash": "93beb76723fe2b773984ac71c3ff559a655833b6e6f8125447bc1beae32a8427",
       "heading": "REQ-026 evaluator の独立評価とメタ観点 要件定義書",
       "position": 0,
       "section_id": "DLID-a6y12p85xfsn"
@@ -132,22 +139,10 @@
       "section_id": "DLID-p4cd48fr9qby"
     },
     {
-      "content_hash": "b211ab6670e81b5e84da06c839b36d0f50fb3c266b0a545783523827fafaabee",
-      "heading": "要件一覧",
-      "position": 4,
-      "section_id": "DLID-f2pg54enw9nt"
-    },
-    {
       "content_hash": "ce58b480d42c295ccc563237aa45885fb27067ed839c8c7f489382d9a4c1a219",
       "heading": "FNC-201: evaluator は指摘の奥にある本質・対象情報を疑う",
       "position": 8,
       "section_id": "DLID-yx9mk48pma60"
-    },
-    {
-      "content_hash": "dc194d881c226abeb01d9f023c232fb21aab93396f6b73c2df5d4519f8b788a4",
-      "heading": "FNC-208: evaluator の定義が持つ中身",
-      "position": 6,
-      "section_id": "DLID-047nk4rzb4gn"
     },
     {
       "content_hash": "e9b6463383f756098fff5bf44cc7ef28c44648080ee78561bb989ba044721ef1",
@@ -156,10 +151,16 @@
       "section_id": "DLID-wm4hb98xb73k"
     },
     {
-      "content_hash": "eb8d4af59da41a823fd5d42fd5d7c0a7acf13b5e237e7d385cb51d4551912235",
-      "heading": "FNC-209: evaluator が評価として返すもの",
-      "position": 11,
-      "section_id": "DLID-4cwy5kqnhnv0"
+      "content_hash": "f50e8e99c96306c0372223f6ca238d82e6ea04fdf398dbe494d36fb5fc188549",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-f2pg54enw9nt"
+    },
+    {
+      "content_hash": "f903c4e3a9fef8da9d4ccc56f5db571de18ab217553c78739950722dde9842c9",
+      "heading": "2. 出力",
+      "position": 10,
+      "section_id": "DLID-jbp0nefgh62m"
     },
     {
       "content_hash": "fb32b46184ee505b187e05cfb1e052808470af00f6436c062b8d8dbfc72e98e2",
@@ -175,23 +176,23 @@
     }
   ],
   "summary": [
-    "Evaluator purpose: independently verify findings, reject wrong ones, and show the true cause",
-    "Scope: evaluator-specific behavior only; exchange, numbering, exit values and data structures are delegated to the common review contract",
-    "FNC-208: contents of the evaluator definition, reading starts from the finding rather than the whole target",
-    "FNC-201: five meta-perspectives questioning root cause, source information, existing decisions, reasonable reading, and own judgment",
-    "FNC-206: evaluator may newly report reviewer oversights, always with disposition valid and explicit location",
-    "FNC-209: evaluations are written after all judgments are fixed; zero findings can still yield new findings",
-    "FNC-319: evaluator has no error values; unreadable locations are judgment material",
-    "DM-202: input is the request plus findings read separately, with no merged input file",
-    "Open item TBD-001: effectiveness of the meta-perspectives to be verified after implementation"
+    "evaluator の独立評価の目的と、共通契約（REQ-029）との責務の切り分け",
+    "用語「メタ観点」の定義と disposition を選ぶ方法の位置づけ",
+    "FNC-208: evaluator の定義が持つ中身（script の呼び方、入力の扱い、対象の読み方、target 種別、メタ観点、評価の述べ方）",
+    "所見を起点に読む対象の読み方と、reviewer と同じ target 種別の判定・読む文書の使用",
+    "FNC-201: 指摘の奥にある本質・対象情報を疑う 5 つのメタ観点と、成立しない原因を作らない規則",
+    "FNC-206: reviewer の見落としを新規指摘として valid で挙げる規則",
+    "FNC-209: 評価の返し方、確定後に書き出す規則、所見 0 件でも対象を読んでから評価を決めること",
+    "FNC-319: evaluator はエラー値を持たず \"0\" だけを渡す理由",
+    "DM-202: 依頼と所見を別々に読む入力の構成と、TBD-001（メタ観点の実効性の検証）"
   ],
   "tasks": [
-    "Writing or revising the evaluator agent definition",
-    "Reviewing the evaluator requirements document",
-    "Designing evaluator disposition judgment logic",
-    "Implementing evaluation output through the delivery script",
-    "Reviewing evaluator behavior in the review workflow",
-    "Deciding handling of flawed_premise or new findings by the evaluator"
+    "evaluator agent の定義・プロンプトの設計と実装",
+    "evaluator の disposition 判定規則の確認・変更",
+    "メタ観点の運用と実効性の検証",
+    "review 機構の evaluator に関する設計書・計画書の作成",
+    "evaluator の評価・新規指摘・所見 0 件時の挙動のレビュー",
+    "evaluator の終了の値・エラー値の扱いの確認"
   ],
   "title": "REQ-026 evaluator の独立評価とメタ観点 要件定義書"
 }

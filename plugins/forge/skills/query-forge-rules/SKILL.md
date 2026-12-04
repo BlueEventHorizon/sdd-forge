@@ -49,7 +49,7 @@ ToC（`toc/rules/rules_toc.yaml`）の全文読解・候補文書の本文確認
 
 ## Procedure
 
-1. `$ARGUMENTS` を検索クエリとして取り出す
+1. `$ARGUMENTS` を検索クエリとして取り出す。空、または空白だけのときは、worker を起動せず、検索のタスクが無いことを報告して終了する。親の文脈から検索クエリを補わない。検索していないので、一覧（`Required documents:` だけの一覧を含む）を返さない
 2. 下記「worker prompt の正規化」に従って検索依頼 prompt を組み立てる
 3. Agent ツールで `forge:rules-query-worker` を **1 回だけ foreground 起動**する（`subagent_type: forge:rules-query-worker`）
 4. worker の応答を形式検査し、`Required documents:` ブロックをそのまま返す

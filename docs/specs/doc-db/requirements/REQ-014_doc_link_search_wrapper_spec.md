@@ -54,6 +54,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 ### FNC-002 query の実行 DLID-0s750xdjzg2m
 
 - `query-db-rules` と `query-db-specs` は、検索のタスクを doc-link に渡し、返った文書の一覧を返す。
+- 検索のタスク（引数）は必須である。空、または空白だけのとき、query wrapper は、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする。検索していないので、空の結果で代えない。親の文脈から検索のタスクを補わない。
 - **query wrapper は索引を整備する手順を持たない。** 索引の維持は `update-db-*`（FNC-003）の責務である。
 - 索引が現物の文書と合っているかの検査は、doc-link が検索の前に行う。古いときに再構築するかの確認と、再構築も doc-link が行う（BL-002）。
 - 索引が未整備で検索そのものが成立しない場合、query wrapper は利用者の承認を得て、`update-db-*` に整備させ、完了後に検索を実行する（BL-004）。
@@ -160,6 +161,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 | doc-link の検索または索引の構築が失敗した               | 回復不能 | doc-link が返した内容をそのまま報告する。他の手段で代替しない              |
 | doc-link が設定ファイルを受理できない                   | 回復不能 | doc-link が返したファイルと箇所を報告する。既定へ黙って落ちない            |
 | `update-db-*` に引数が渡された                          | 回復不能 | 引数を受け付けないことを伝えて終了する。黙って無視しない                   |
+| `query-db-*` の検索のタスク（引数）が空                 | 回復不能 | doc-link を呼ばず、検索のタスクが無いことを伝える明示エラー。補わない      |
 
 ## 未確定事項 DLID-42pcybj3x14n
 

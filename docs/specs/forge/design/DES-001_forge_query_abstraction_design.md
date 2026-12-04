@@ -44,6 +44,8 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 | -------- | ---- | -------------------------------- |
 | `{task}` | 必須 | 検索クエリ（タスク記述・自然文） |
 
+`{task}` が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（[REQ-014][req-014] FNC-002）。親の文脈から補わない。検索していないので、空の結果で代えない。
+
 ### 実行フロー DLID-zz92w9m4ase9
 
 1. `doc-link:query-docs` を 1 回呼ぶ。検索基盤の選択、索引の鮮度の検査、古いときの再構築の確認は、
@@ -119,5 +121,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "1503d0596aff DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c6076a267506 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "a7a72567db93 DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "18df631b11f9 DLID-0nfgax46wehg"

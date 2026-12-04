@@ -107,6 +107,8 @@ query は `doc-link:query-docs` を 1 回呼ぶ。渡すのは ToC 識別キー�
 
 **query wrapper は索引を整備する手順を持たない**（[REQ-014][req-014] FNC-002）。索引の維持は `update-db-*`（§5）の責務である。
 
+検索のタスクは必須である。SKILL は、`doc-link:query-docs` を呼ぶ前に、引数が空、または空白だけでないことを確かめる。空のときは、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（[REQ-014][req-014] FNC-002）。doc-link は空文字（`""`）だけを空と判定するため、SKILL が展開した後の記号だけの値（`<>` など）は通る。通れば、意味のない検索のタスクで文書を読みに行き、無関係な一覧が成功として返る。この検査は doc-link に任せられない。
+
 ### 4.2 鮮度の検査は doc-link が行う DLID-k0jbtzckvzn7
 
 doc-link は、検索の前に索引と現物の文書を照合する。古いときの扱いを、doc-link が利用者に確認し、再構築も doc-link が行う。wrapper は、この検査と確認に手を加えない（[REQ-014][req-014] BL-002）。
@@ -305,6 +307,7 @@ sequenceDiagram
 | doc-link の検索・DLID の付与・索引の構築の失敗 | doc-link の失敗をそのまま返す。代替しない                                |
 | doc-link が設定ファイルを受理できない          | doc-link が返したファイルと箇所を報告する。既定へ落ちない                |
 | `update-db-*` に引数が渡された                 | 引数を受け付けないことを伝えて終了する。黙って無視しない（§5）           |
+| `query-db-*` の検索のタスク（引数）が空        | doc-link を呼ばず、検索のタスクが無いことを伝える明示エラー（§4.1）      |
 | doc-link が利用者への確認を返して終えた        | 検索・更新していない。質問と選択肢をそのまま呼び出し元へ返す（§4.3・§5） |
 | 検索結果に実在しないパスが含まれた             | 該当パスを除外し件数を通知する。成功として扱う（§4.5）                   |
 | doc-link の索引が現物と合っていない            | doc-link が再構築の要否を利用者に確認する。SKILL は鮮度を伝える          |
@@ -367,7 +370,7 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "c6076a267506 DLID-0nfgax46wehg"
+[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "18df631b11f9 DLID-0nfgax46wehg"
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7519ae2ffb82 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"

@@ -1,0 +1,28 @@
+{
+  "id": "query_empty_argument",
+  "targets": [
+    "plugins/forge/skills/query-db-rules/SKILL.md",
+    "plugins/forge/skills/query-db-specs/SKILL.md",
+    "plugins/forge/skills/query-forge-rules/SKILL.md"
+  ],
+  "questions": [
+    {
+      "id": "empty_stops_search",
+      "question": "`document` は、検索のタスク（引数）が空、または空白だけのときに、検索を行わず終了すると述べているか。",
+      "expect": "yes",
+      "basis": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md FNC-002・エラーケース、docs/specs/forge/requirements/REQ-035_builtin_docs_search_spec.md エラーケース"
+    },
+    {
+      "id": "no_fill_from_context",
+      "question": "`document` は、検索のタスクが空のときに、親の文脈から検索のタスクを補ってはならないと述べているか。",
+      "expect": "yes",
+      "basis": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md FNC-002"
+    },
+    {
+      "id": "no_empty_result",
+      "question": "`document` は、検索のタスクが空のときに、検索していないので空の結果（一覧）で代えてはならないと述べているか。",
+      "expect": "yes",
+      "basis": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md FNC-002、docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md §4.1"
+    }
+  ]
+}

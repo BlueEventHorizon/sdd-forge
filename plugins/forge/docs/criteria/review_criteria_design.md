@@ -68,6 +68,6 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [frontmatter-format]: ../frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
 [adr-format]: ../adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "1fb15e199859 DLID-45wzpggz1set"
-[document-style-guide]: ../document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[document-style-guide]: ../document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"

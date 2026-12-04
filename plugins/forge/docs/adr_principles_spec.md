@@ -153,4 +153,4 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
 [design-principles-spec]: design_principles_spec.md "e590554be385 DLID-061pwjejh6yc"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
-[document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"

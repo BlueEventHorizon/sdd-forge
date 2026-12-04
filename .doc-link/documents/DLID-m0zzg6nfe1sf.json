@@ -1,24 +1,24 @@
 {
-  "applied_hash": "00c0f667c4c4104cac3d6e8fcba8f20a68947bf7c8a64f0bbb70f13ec1a59621",
-  "content_hash": "00c0f667c4c4104cac3d6e8fcba8f20a68947bf7c8a64f0bbb70f13ec1a59621",
+  "applied_hash": "3262e5e91e8bd210863661c0dec5d5774e9a81bf9271a4c61fe4d323c7cf0d1c",
+  "content_hash": "3262e5e91e8bd210863661c0dec5d5774e9a81bf9271a4c61fe4d323c7cf0d1c",
   "doc_link_id": "DLID-m0zzg6nfe1sf",
   "keywords": [
-    "built-in docs search",
     "query-forge-rules",
     "rules-query-worker",
     "query_exchange",
+    "built-in docs search",
     "search ID",
     "handoff",
     "rules_toc.yaml",
-    "agent data exchange",
-    "relevance selection",
-    "REQ-035"
+    "REQ-035",
+    "Required documents",
+    "read-only agent"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
-  "purpose": "Design of forge built-in document search: a search window SKILL, an isolated relevance-selector agent and a handoff script exchanging request and result data by search ID.",
+  "purpose": "Design for forge built-in document search (REQ-035): a search window SKILL, a relevance-selector agent, and a handoff script exchanging request and result data, with contracts, defenses, and tests.",
   "references": [
     {
       "check": {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "d862677dae71",
+      "recorded_content_hash": "e3bcea6327af",
       "recorded_path": "DES-001_forge_query_abstraction_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
@@ -141,12 +141,6 @@
       "heading": "3.2 クラス図",
       "position": 5,
       "section_id": "DLID-t3f9pmk9w0dv"
-    },
-    {
-      "content_hash": "205e92bd6ecb18d1167d0fd3b31a03fe08de63741055d8818c7a11c1d073dad0",
-      "heading": "2. シナリオ",
-      "position": 2,
-      "section_id": "DLID-v2n6e35mfgqx"
     },
     {
       "content_hash": "2aa354e1f1aaaff4acf4997dda6c6dc5b2d17aac093026336fbee6c657245dae",
@@ -287,12 +281,6 @@
       "section_id": "DLID-356z0p31g9km"
     },
     {
-      "content_hash": "c34873ad6eab71454d3bc1a0f71aa8d59a6fce369875853ab70dd2c1df5cf684",
-      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
-      "position": 0,
-      "section_id": "DLID-dt21sybwphhc"
-    },
-    {
       "content_hash": "cbe9830fc358ded237b3789a2cc9607a1b291c88bf02086d8c78da8cb6c8ecf7",
       "heading": "8.7 テストと検査",
       "position": 33,
@@ -311,6 +299,12 @@
       "section_id": "DLID-tf7w1nrsr9v2"
     },
     {
+      "content_hash": "d6579cb48ff5b3e7172e95cb48a30c50d0898114e17fa3b815a79da353ac8d1e",
+      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
+      "position": 0,
+      "section_id": "DLID-dt21sybwphhc"
+    },
+    {
       "content_hash": "f94e6954383e04429c059dad63a5380956dcf4cbc2df168f1421495292924ad0",
       "heading": "frontmatter",
       "position": 24,
@@ -321,26 +315,33 @@
       "heading": "8.5 内蔵索引",
       "position": 31,
       "section_id": "DLID-7z9t5z10k4dv"
+    },
+    {
+      "content_hash": "f9d9f94a1c00248e5883eb6a4f3b7312c2f816aa6877e3e721286d064f6b4f33",
+      "heading": "2. シナリオ",
+      "position": 2,
+      "section_id": "DLID-v2n6e35mfgqx"
     }
   ],
   "summary": [
-    "Overview: three responsibilities (search window, relevance selector, handoff) following the agent data exchange rules",
-    "Scenarios S1-S9 derived from REQ-035 including empty result, missing index, incomplete search and empty task",
-    "Responsibility table and class diagram",
-    "Sequence of behavior with search ID, request publication, selection and result check",
-    "Contracts: shared data definitions and module tables M-01 to M-07",
-    "Defense layers: agent boundary, role constraints, tool allowlist, path validation against the index",
-    "Detailed design of query_exchange.py: operations open, request-path, finish, check, exit codes, data layout",
-    "Selector agent rules-query-worker definition: frontmatter, constraints, procedure, output contract",
-    "Search window SKILL definition and procedure; built-in index rules_toc.yaml",
-    "Tests, traceability to requirements, and relation to the older DES-001"
+    "Overview: three responsibilities (search window, relevance selector, handoff) exchanging data by search ID",
+    "Scenarios S1-S9 mapping requirements to triggers and responses, including empty task and missing index errors",
+    "Responsibility class definitions and class diagram",
+    "Sequence of behavior including error branches for missing index and incomplete search",
+    "Contracts: shared data definitions and module tables M-01 to M-07 with pre/postconditions and failure handling",
+    "Defense layers: agent boundary, role constraints, tool allowlist; reasons Bash is held by the selector",
+    "Detailed design of query_exchange.py: open, request-path, finish, check operations, exit codes, data layout",
+    "Selector agent rules-query-worker: frontmatter, role constraints, procedure, output contract",
+    "Search window SKILL procedure and allowed-tools",
+    "Built-in index rules_toc.yaml, standard-library-only policy, tests and lint, relation to DES-001"
   ],
   "tasks": [
-    "Implementing or modifying query-forge-rules skill",
-    "Implementing query_exchange.py handoff script",
-    "Editing the rules-query-worker agent definition",
-    "Reviewing built-in docs search design against REQ-035",
-    "Writing tests or lints for the built-in search"
+    "Implementing or modifying query-forge-rules SKILL",
+    "Modifying query_exchange.py handoff script",
+    "Modifying the rules-query-worker agent definition",
+    "Handling empty search task errors in built-in search",
+    "Writing tests or lint for built-in docs search",
+    "Reviewing built-in search design against REQ-035"
   ],
   "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
 }

@@ -60,7 +60,7 @@ ToC（`toc/rules/rules_toc.yaml`）の全文読解・候補文書の本文確認
 
 - 役割が read-only の forge 内蔵ドキュメント検索であること
 - 渡すタスク説明は検索クエリであり実装指示ではないこと
-- 検索クエリ（`$ARGUMENTS` そのもの、または親 context から抽出した短いキーワード列）
+- 検索クエリ（`$ARGUMENTS` そのもの）
 - 出力契約が `Required documents:` 形式のみであること
 
 ```text

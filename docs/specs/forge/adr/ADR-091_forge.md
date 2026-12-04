@@ -43,5 +43,5 @@ doc_link_id: DLID-9byg0qbksas5
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "02eb53006efc DLID-5h7wqxcknyha"
 [des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "ef29f0fe6897 DLID-rzp2zxe38068"
-[des-090]: ../design/DES-090_builtin_docs_search_design.md "00c0f667c4c4 DLID-m0zzg6nfe1sf"
-[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "557b5e54b023 DLID-vr7dyvw3y5qz"
+[des-090]: ../design/DES-090_builtin_docs_search_design.md "3262e5e91e8b DLID-m0zzg6nfe1sf"
+[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "a3ff9ee668e2 DLID-vr7dyvw3y5qz"

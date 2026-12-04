@@ -16,7 +16,7 @@
       "id": "no_fill_from_context",
       "question": "`document` は、検索のタスクが空のときに、親の文脈から検索のタスクを補ってはならないと述べているか。",
       "expect": "yes",
-      "basis": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md FNC-002"
+      "basis": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md FNC-002、docs/specs/forge/requirements/REQ-035_builtin_docs_search_spec.md エラーケース"
     },
     {
       "id": "no_empty_result",

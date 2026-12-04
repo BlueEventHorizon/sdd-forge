@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e3bcea6327af6c63c15a77f55f3e18e83e20250f771f237d26b8d2551163a3d5",
-  "content_hash": "e3bcea6327af6c63c15a77f55f3e18e83e20250f771f237d26b8d2551163a3d5",
+  "applied_hash": "0ed57834b138e5b616b9550110cfa74024f41ba686a8e63c8d1d4f7b2eefc564",
+  "content_hash": "0ed57834b138e5b616b9550110cfa74024f41ba686a8e63c8d1d4f7b2eefc564",
   "doc_link_id": "DLID-d9fpywv4txra",
   "keywords": [
-    "document search",
+    "forge",
     "doc-link",
     "query-db-rules",
     "query-db-specs",
     "update-db-rules",
     "update-db-specs",
+    "wrapper SKILL",
     "Required documents",
-    "inherited skill",
-    "index update",
-    "empty task error"
+    "empty task error",
+    "doc_structure"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
-  "purpose": "Design of the forge document search abstraction: the four wrapper SKILLs delegating search and index updates to doc-link, with their arguments, output contract and SKILL contract.",
+  "purpose": "Design for the forge document-search abstraction: the four wrapper SKILLs that delegate rule/spec search and index updates to doc-link, with their arguments, output contract, and SKILL contract.",
   "references": [
     {
       "check": {
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "1503d0596aff",
+      "recorded_content_hash": "a7a72567db93",
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "c6076a267506",
+      "recorded_content_hash": "18df631b11f9",
       "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
@@ -79,22 +79,10 @@
   ],
   "sections": [
     {
-      "content_hash": "024de8e9d88645f47998341adc5396805ded29a9b700fa170f75e1954d4b9243",
-      "heading": "6. テスト",
-      "position": 12,
-      "section_id": "DLID-4037xyweqrx7"
-    },
-    {
       "content_hash": "167dfa423c6832de503d290eb88ae579137255f5907acebfb7ee3987954086d1",
       "heading": "desired-state",
       "position": 10,
       "section_id": "DLID-gxf4s9c3mwx4"
-    },
-    {
-      "content_hash": "19ab968ab889e83613a85b57a9327122df3b90b6fe7cf9e4599917e6b2d8d91d",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "35d34953cb3def32822f65daa172f1db1ca67f5607417a698c1947a0e5c4c0f9",
@@ -109,10 +97,22 @@
       "section_id": "DLID-t4aqg7pynjpc"
     },
     {
+      "content_hash": "7720ab3f4f1412ae4e23da57fd306e522cd93d707c68c0d8054fdb309da4262b",
+      "heading": "6. テスト",
+      "position": 12,
+      "section_id": "DLID-4037xyweqrx7"
+    },
+    {
       "content_hash": "7d31cab3582404c713497208b930069c90f3e066442c5b5411a21e34415c5458",
       "heading": "3. query 系（query-db-rules / query-db-specs）",
       "position": 3,
       "section_id": "DLID-znnpebr7dff1"
+    },
+    {
+      "content_hash": "8392e78fdb8de4fd73bc3d38d4145238046169f1a091bf5c9e68fff4cc7c7ae8",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "ab5efa29dde88e192a1a3b98f8d4bf0921d30281e026b2d2424f5ccb46f4b83c",
@@ -159,21 +159,23 @@
   ],
   "summary": [
     "Overview: forge delegates document search and index updating to doc-link through four wrapper SKILLs",
-    "Skill list: query-db-rules, query-db-specs, update-db-rules, update-db-specs with fixed categories",
-    "Query skills: task argument, explicit error on empty or blank task, no fallback search",
-    "Query execution flow: single doc-link query-docs call, result formatting, index preparation only via update skills with approval",
-    "Output contract: Required documents path list built by a script, independent of the search backend",
-    "SKILL contract: inherited (non-fork) search SKILLs, allowed-tools limits, args restricted to keywords and short task text",
-    "Update skills: no arguments, index input preparation, DLID embedding, index build, desired-state from .doc_structure.yaml",
-    "Prerequisites: doc-link skills must be invocable; availability judged by invocability",
-    "Tests and lints verifying wiring, roles, index maintenance boundary and wrapper transparency"
+    "Skill list: query-db-rules, query-db-specs, update-db-rules, update-db-specs, each with a fixed category",
+    "Query skills: required {task} argument, explicit error when the task is empty or whitespace, no fallback to parent context",
+    "Query execution flow: one doc-link query-docs call, result formatted, no index maintenance by query skills",
+    "Output contract: Required documents path list built by a script, independent of search backend",
+    "SKILL contract: inherited-type search SKILL, allowed-tools without Grep, args limited to keywords and short task text",
+    "Update skills: no arguments, prepare index input, embed DLIDs, build the index with index-docs",
+    "Desired state: .doc_structure.yaml is the authoritative target set; paths not included are detached from the index",
+    "Prerequisite: doc-link skills must be invocable, otherwise fail",
+    "Tests and lints covering wiring, roles, empty argument, doc_backend, and index maintenance boundary"
   ],
   "tasks": [
-    "Designing or changing the query-db-rules and query-db-specs skills",
-    "Designing or changing the update-db-rules and update-db-specs skills",
-    "Calling forge query skills from other skills",
-    "Reviewing the doc-link wrapper contract and output format",
-    "Adding tests or lints for query skill wiring"
+    "Modifying the query-db-rules or query-db-specs skills",
+    "Modifying the update-db-rules or update-db-specs skills",
+    "Designing how forge skills search project documents",
+    "Handling empty search task arguments in query skills",
+    "Reviewing the wrapper boundary between forge and doc-link",
+    "Adding or changing tests and lints for query skill wiring"
   ],
   "title": "DES-001 文書検索ラッパー（forge → doc-link）設計書"
 }

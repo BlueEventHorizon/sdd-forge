@@ -113,6 +113,9 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
   実装指示として解釈しないこと、dispatcher は親の作業を引き継がないこと・引数を実装指示として
   解釈しないこと）を述べているかを、
   判定モデルに問うて検査する（AI-Linter。ローカルで実行する）。
+- `ai_lint/checks/query_empty_argument.json` — 3 つの query SKILL が、検索のタスクが空、または空白だけのときに
+  検索せず終了すること、親の文脈から補わないこと、空の結果で代えないことを述べているかを、判定モデルに問うて
+  検査する（AI-Linter。ローカルで実行する）。
 - `tests/forge/doc_backend/` — 索引入力の準備と、検索結果の出力形式への変換を検証する。
 - `lint/provisional/lint_link_contract.py` — wrapper の SKILL.md の記述が doc-link の契約に沿うことを検査する
   （暫定の lint。文字列の有無と順序だけを見る）。

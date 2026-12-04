@@ -42,7 +42,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
         for heading in (
             "## script の呼び方",
             "## 入力の各項目の扱い",
-            "## 所見を起点に読む",
+            "## 対象のすべてを読み、所見を判定する",
             "## target 種別ごとに読む文書",
             "## メタ観点",
             "## 評価として何を述べるか",

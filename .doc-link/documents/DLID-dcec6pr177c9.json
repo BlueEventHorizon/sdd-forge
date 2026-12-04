@@ -1,24 +1,24 @@
 {
-  "applied_hash": "ada86705800b02781f9bc2d32687ff01b617d332fed2ab863ab918ce5677996f",
-  "content_hash": "ada86705800b02781f9bc2d32687ff01b617d332fed2ab863ab918ce5677996f",
+  "applied_hash": "faa6829aef4b717f73c558192f497475d4a9b7f5f0b6eee2ce071ccb20878234",
+  "content_hash": "faa6829aef4b717f73c558192f497475d4a9b7f5f0b6eee2ce071ccb20878234",
   "doc_link_id": "DLID-dcec6pr177c9",
   "keywords": [
-    "review priorities",
+    "review priority",
     "P1 P2 P3",
     "severity",
     "review_criteria",
     "create_issue",
+    "recommendation",
     "severity catalog",
-    "gray zone",
-    "evaluator",
     "ADR rejection reason",
-    "SSOT reference"
+    "evaluator",
+    "gray zone"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/review_priorities_spec.md",
-  "purpose": "Defines the review finding priority system (P1/P2/P3), the separation of priority and severity, where severity judgments live, and the fixed structure of review_criteria files.",
+  "purpose": "Defines the review priority system (P1/P2/P3), the relation between priority and severity, where severity and gray-zone judgment live, and the fixed structure of review criteria files.",
   "references": [
     {
       "check": {
@@ -113,16 +113,16 @@
       "section_id": "DLID-z25d1bsqf8qd"
     },
     {
+      "content_hash": "4729631955e62e1a8e4bbb7e4320809a0c8a7ca4ad04c6986cb14ad28ec095ec",
+      "heading": "レビュー優先度仕様",
+      "position": 0,
+      "section_id": "DLID-93gfsh8hwgxw"
+    },
+    {
       "content_hash": "4b6ee7e28586451c9c7c394af13d41a126e857fb3eae4a1762bdba59d4639fc8",
       "heading": "5.3 複数 SoT 間の優先順位",
       "position": 23,
       "section_id": "DLID-g8682pfvd8mq"
-    },
-    {
-      "content_hash": "54a11f46a8f479c6e512415f523eec40ae1e6bd537ecea8c9756cd9c3b057d16",
-      "heading": "3. 除外規定",
-      "position": 10,
-      "section_id": "DLID-3gaw83h5yamm"
     },
     {
       "content_hash": "590173baedb0cd63ae0204451d2c16fc1f7ee99e9bac81bf1a90a82e5924b59a",
@@ -149,10 +149,10 @@
       "section_id": "DLID-rj1rrdrbnbce"
     },
     {
-      "content_hash": "83a8174bf8b0a277d7c0433a5e4793b704c6528819bc54b102b98c8850597be5",
-      "heading": "3.4 fix 判定の比例性確認",
-      "position": 14,
-      "section_id": "DLID-yk41pjxfgcd5"
+      "content_hash": "8c0ae2461f3ab3231ed072d50ff51748b245a31dede8a879d06174947cb633ab",
+      "heading": "3. 除外規定",
+      "position": 10,
+      "section_id": "DLID-3gaw83h5yamm"
     },
     {
       "content_hash": "8e029698edaaeffe2eef2256f966b3d84cdf9a70d48a36cb8f479bf2e7a98d0c",
@@ -185,10 +185,10 @@
       "section_id": "DLID-s1h8q4608gs8"
     },
     {
-      "content_hash": "b1034e387037f00833162191d927f01161a5894d3fbf17d1acdd4ee2d1092d34",
-      "heading": "レビュー優先度仕様",
-      "position": 0,
-      "section_id": "DLID-93gfsh8hwgxw"
+      "content_hash": "b400e70cb58aec7303a7a7041f7bef452c9540bb2705812c7dfa4298f96ad04d",
+      "heading": "3.4 fix 判定の比例性確認",
+      "position": 14,
+      "section_id": "DLID-yk41pjxfgcd5"
     },
     {
       "content_hash": "c0cef25d2bdc3b10672af94b4d322f08a56a2c75c0c0c9704ff377273084b5cb",
@@ -216,21 +216,22 @@
     }
   ],
   "summary": [
-    "Priority definitions: P1 rule conformance, P2 contradiction, P3 unnecessary complexity",
+    "Definitions of P1 rule conformance, P2 contradiction, and P3 unnecessary complexity",
     "Priority and severity as independent axes; severity SoT is the delegated principles severity catalog",
-    "Severity catalog for document reference violations",
-    "Severity catalog for terminology violations",
-    "Exclusion rules: P2/P3 limits, no custom perspectives, proportionality check, criteria declare no severity or gray zones",
-    "Handling of findings based on stale ADR rejection reasons, recording ADR numbers",
+    "Severity catalogs for document references and terminology violations",
+    "Exclusion rules: P2 and P3 exclusions, no custom perspectives, no severity or gray-zone judgment in criteria",
+    "Proportionality check before fix decisions, applying only to three speculative-defense types",
+    "Handling of findings based on invalidated ADR rejection reasons",
     "Three conditions for recommendation create_issue",
-    "Fixed three-section structure of review_criteria files with template and SoT priority"
+    "Fixed three-section structure and template of review_criteria files, SoT priority, deprecated sections"
   ],
   "tasks": [
-    "Writing or updating review_criteria files",
-    "Running or evaluating document and code reviews",
-    "Assigning severity to review findings",
-    "Deciding fix, create_issue, skip, or needs_review recommendations",
-    "Designing reviewer and evaluator behavior"
+    "Writing or revising review_criteria files",
+    "Running code or document reviews with the reviewer agent",
+    "Evaluating findings and choosing fix, create_issue, skip, or needs_review",
+    "Assigning severity to findings",
+    "Deciding whether to file a rule-addition issue",
+    "Editing principles that hold severity catalogs"
   ],
   "title": "レビュー優先度仕様"
 }

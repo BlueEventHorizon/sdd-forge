@@ -1,6 +1,6 @@
 {
-  "applied_hash": "be634f5152a6857cbedf3d345cf3ac28bc9cc9fdddd8ac9164c6eb8a6399b2f8",
-  "content_hash": "be634f5152a6857cbedf3d345cf3ac28bc9cc9fdddd8ac9164c6eb8a6399b2f8",
+  "applied_hash": "04c6aab08e8408f791d8c6f3420fea4a3b379b3d9550d5d5238a3e729ce83510",
+  "content_hash": "04c6aab08e8408f791d8c6f3420fea4a3b379b3d9550d5d5238a3e729ce83510",
   "doc_link_id": "DLID-s1dhhaprgf1r",
   "keywords": [
     "proportionality",
@@ -8,23 +8,30 @@
     "defensive implementation",
     "three-point check",
     "catastrophic failure",
-    "speculative",
-    "skip",
+    "speculative defense",
+    "skip decision",
     "safety net",
-    "scope"
+    "severe harm",
+    "scope limitation"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/scope_proportionality_spec.md",
-  "purpose": "General principle against over-engineering: a gate limiting when speculative or catastrophic-failure defenses, or unfounded improvements, may be adopted, using a three-point check.",
+  "purpose": "Defines the proportionality principle that restrains over-engineering: a three-point check gate applied only to three types of speculative or catastrophic-defense findings when deciding whether to adopt a fix.",
   "references": [],
   "sections": [
     {
-      "content_hash": "34b09a3260848327844e71370d22101b2dfa3b40eb933328882b35ee48bbc1b0",
-      "heading": "比例性の原則（過剰設計の抑止）",
-      "position": 0,
-      "section_id": "DLID-kt20g5g42csp"
+      "content_hash": "1ba59f39383405c846711b74af4ee37ee12794e21f321b6cd86fe3eda3b2bb34",
+      "heading": "4. 3点チェック",
+      "position": 5,
+      "section_id": "DLID-pnek4x1wd2zz"
+    },
+    {
+      "content_hash": "2c96ab2035e33a684f1e8a41ab91bc50d492ac822ba23a2ad19fad18e26159e6",
+      "heading": "5. 判定に迷う場合",
+      "position": 6,
+      "section_id": "DLID-gs9bqq4f8z4y"
     },
     {
       "content_hash": "6bae9b54eafb2136902167909bfca03c0165274712c3ba351c61996b81110c57",
@@ -39,47 +46,40 @@
       "section_id": "DLID-6e37eh3q93g4"
     },
     {
-      "content_hash": "a8b6d9afd0d4d6c5c0c9cbe2952b237e41dbf6377471582c355c77d9fd185646",
+      "content_hash": "95e097d6b2862b836290a852ab22681a19c643b682353a23fa94b5a2ad3f0bb6",
+      "heading": "比例性の原則（過剰設計の抑止）",
+      "position": 0,
+      "section_id": "DLID-kt20g5g42csp"
+    },
+    {
+      "content_hash": "99ce98c123f9ee0b0640d446bffff5e1dbe2e1949fc3efe2cda39554452755ea",
       "heading": "2.1 3点チェックを適用してはならない指摘",
       "position": 3,
       "section_id": "DLID-3j4sgqw8ts9b"
     },
     {
-      "content_hash": "c89180304f70385ef3517751723e8349b005a786d54ea24d6e079934396b2e0a",
-      "heading": "5. 判定に迷う場合",
-      "position": 6,
-      "section_id": "DLID-gs9bqq4f8z4y"
-    },
-    {
-      "content_hash": "cda5f5fe6ceb655c7dbf0e34f820e2a979b430ef663a9618ffd146c420f0e6c8",
+      "content_hash": "fa4619c319c4841e8bda7e1f665edb0279b9158e36ffc57b82f4ad4331f0a3e3",
       "heading": "2. 適用対象の限定",
       "position": 2,
       "section_id": "DLID-1aj260jem13f"
-    },
-    {
-      "content_hash": "f8ce4ef532f06170490754424820193371bd2d8bca9bf5e46c0a4f9673fe27b5",
-      "heading": "4. 3点チェック",
-      "position": 5,
-      "section_id": "DLID-pnek4x1wd2zz"
     }
   ],
   "summary": [
-    "Purpose: unbounded defensive measures bloat systems and hide real errors",
-    "Gate applies only to three types of findings, not to fix decisions in general",
-    "Three types: catastrophic external causes, speculative rare defenses, unfounded quality improvements",
-    "Findings exempt from the check: requirement or rule violations, concrete runtime risks, data loss and security",
-    "Being found in review is not grounds to skip",
-    "Out of scope: OS-level failures, filesystem corruption, disk exhaustion, hardware failure",
-    "Three-point check: other premises already broken, independent safety nets, cost versus prevented harm",
-    "When unclear whether a type applies, treat as normal fix target",
-    "When check items are unclear, skip or create_issue with rationale"
+    "Purpose: countermeasures have costs, so rare failures should not accumulate defensive code",
+    "Scope limited to three types: catastrophic external factors, speculative defenses, unfounded quality improvements",
+    "Exclusions where the check must not be used: explicit rule violations, runtime risks, test requirements, severe harm",
+    "Three conditions for severe harm exclusion: severity, ordinary-operation path, irreversibility",
+    "Out-of-scope catastrophic factors such as OS kill, filesystem corruption, disk exhaustion",
+    "Three-point check: other premises broken, independent safety net, cost versus preventable harm",
+    "Being found in review is not grounds for skip or for satisfying the safety-net condition",
+    "Ambiguity rule: treat unclear classification as ordinary fix target; unclear check goes to skip or create_issue"
   ],
   "tasks": [
     "Evaluating review findings for fix versus skip",
-    "Judging defensive implementation proposals",
-    "Deciding scope of error handling",
-    "Reviewing code for over-engineering",
-    "Writing review criteria judgment rules"
+    "Judging proposed defensive implementations",
+    "Rejecting over-engineered countermeasures",
+    "Writing evaluator or reviewer agent instructions",
+    "Designing error handling and fault tolerance scope"
   ],
   "title": "比例性の原則（過剰設計の抑止）"
 }

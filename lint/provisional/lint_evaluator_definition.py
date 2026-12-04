@@ -114,6 +114,8 @@ class EvaluatorDefinitionTest(unittest.TestCase):
         """戦略書「移し替え」のうち evaluator 側へ寄る項目。"""
         for phrase in (
             "重大度カタログの特定手順",  # severity の特定手順
+            "`--basis`",  # 転記したカタログの節を評価に残す
+            "同 §2.5",  # カタログに当たる区分が無いときの受け皿
             "失効した棄却理由",  # ADR の棄却理由の確認
             "ADR-NNN §N",
             "比例性チェックの適用条件",

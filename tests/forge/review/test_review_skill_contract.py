@@ -20,6 +20,7 @@ import unittest
 from pathlib import Path
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 SKILL_PATH = PLUGIN_ROOT / "skills" / "review" / "SKILL.md"
@@ -162,6 +163,8 @@ class ReviewSkillContractTest(unittest.TestCase):
                 "valid",
                 "--severity",
                 "major",
+                "--basis",
+                write_severity_catalog(root),
                 "--findings",
                 "1",
                 "--confidence",

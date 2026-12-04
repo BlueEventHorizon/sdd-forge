@@ -242,7 +242,7 @@ reviewer が返した所見のどれとも対応しない問題を見つけた�
 - **採番は script が行う。** `--new` を付けると、script が次の `finding_id` を採り（DES-084 §5.5、本書 §5.2）、その評価の `finding_ids` に加える。evaluator は番号を渡さない。
 - **束ねる:** `--findings` を併せて渡すと、その評価は reviewer の所見も引く。reviewer が挙げていない共通原因を新規指摘し、既存の所見をそれに束ねる場合である（FNC-201 の 1 つ目のメタ観点）。
 - **位置:** 新規指摘の番号を含む評価は、`--location` を必須とする（REQ-029 DM-201）。含まない評価は、`--location` を持てない。採番済みの新規指摘を、別の評価が `--findings` で引く場合も、その評価は `--location` を必須とする。
-- **`disposition`:** `--new` の評価は `valid` とする（REQ-026 FNC-206）。`severity`・`confidence`・`fix_confident` も渡す。
+- **`disposition`:** `--new` の評価は `valid` とする（REQ-026 FNC-206）。`severity`・`basis`・`confidence`・`fix_confident` も渡す。
 - **出自:** 当該ラウンドの所見に無い番号が、evaluator の新規指摘である。件数では判定しない。別の印は持たない。
 
 **評価の書き方**
@@ -261,13 +261,14 @@ reviewer が返した所見のどれとも対応しない問題を見つけた�
 
 **severity と確信度**
 
-`evaluator.md` は、次の 3 つの値の付け方を持つ（REQ-029 DM-201）。
+`evaluator.md` は、次の 4 つの値の付け方を持つ（REQ-029 DM-201）。
 
-| 値              | 付け方                                                                                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `severity`      | evaluator の主観で決めない。その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md][review-priorities-spec] §2.2）。推測で割り当てない。`disposition` の値によらず必須 |
-| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                       |
-| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                   |
+| 値              | 付け方                                                                                                                                                                                                                                                         |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `severity`      | evaluator の主観で決めない。その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md][review-priorities-spec] §2.2）。推測で割り当てない。`disposition` の値によらず必須                                                         |
+| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いときは、同文書 §2.5 を指して `minor` を転記する。`disposition` の値によらず必須。script が、文書・見出し・節の表の `severity` の行の実在を書く時点で確かめる（§6.2） |
+| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                                                                               |
+| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                                                                           |
 
 `confidence` と `fix_confident` は `valid` の評価だけが持つ。対象が違うので混ぜない（指摘は正しいが直し方が分からない、を表せるようにする）。
 
@@ -372,6 +373,7 @@ review 本体の要約報告は、未対応所見の一覧と理由を**会話�
       "finding_ids": [3, 7],
       "disposition": "valid",
       "severity": "major",
+      "basis": "/abs/path/to/plugin/docs/plan_principles_spec.md#重大度カタログ",
       "reason": "…",
       "confidence": "confirmed",
       "fix_confident": true
@@ -380,6 +382,7 @@ review 本体の要約報告は、未対応所見の一覧と理由を**会話�
       "finding_ids": [5, 8],
       "disposition": "valid",
       "severity": "minor",
+      "basis": "/abs/path/to/plugin/docs/review_priorities_spec.md#2.5 重大度カタログ（該当なし）",
       "reason": "…",
       "confidence": "inferred",
       "fix_confident": false,
@@ -392,11 +395,11 @@ review 本体の要約報告は、未対応所見の一覧と理由を**会話�
 
 上の 2 件目は、reviewer の所見 5 と、evaluator が新規に指摘した 8（そのラウンドの reviewer の所見に無い番号）を束ねた評価であり、新規指摘の番号を含むので `location` を持つ。1 件目は reviewer の所見だけを引くので、`location` を持たない（位置は所見の側にある）。
 
-| フィールド                                                                     | 書く script                                                  |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `finding_ids`                                                                  | `append_result.py`（`--findings…` と、`--new` で採った番号） |
-| `disposition`、`severity`、`reason`、`confidence`、`fix_confident`、`location` | `append_result.py`（各オプション、標準入力）                 |
-| `exit`                                                                         | `seal_result.py`                                             |
+| フィールド                                                                              | 書く script                                                  |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `finding_ids`                                                                           | `append_result.py`（`--findings…` と、`--new` で採った番号） |
+| `disposition`、`severity`、`basis`、`reason`、`confidence`、`fix_confident`、`location` | `append_result.py`（各オプション、標準入力）                 |
+| `exit`                                                                                  | `seal_result.py`                                             |
 
 reviewer の所見（DES-084 §5.3）との違いは 2 つである。
 
@@ -407,13 +410,14 @@ reviewer の所見（DES-084 §5.3）との違いは 2 つである。
 
 **所見と評価の関係は、評価を書く時点で script が保証する**（REQ-029 FNC-203）。
 
-| 保証                                                                              | 保証する script    |
-| --------------------------------------------------------------------------------- | ------------------ |
-| 評価が引く番号は、そのラウンドに存在する（reviewer の所見か、採番済みの新規指摘） | `append_result.py` |
-| 新規指摘の番号を含む評価は `location` を持ち、含まない評価は持たない              | `append_result.py` |
-| 正常に書き終えた評価では、そのラウンドの全所見が、いずれかの評価に引かれている    | `seal_result.py`   |
+| 保証                                                                                     | 保証する script    |
+| ---------------------------------------------------------------------------------------- | ------------------ |
+| 評価が引く番号は、そのラウンドに存在する（reviewer の所見か、採番済みの新規指摘）        | `append_result.py` |
+| 新規指摘の番号を含む評価は `location` を持ち、含まない評価は持たない                     | `append_result.py` |
+| `basis` が指す文書・見出しが実在し、その節の表に `severity` の行がある（REQ-029 DM-201） | `append_result.py` |
+| 正常に書き終えた評価では、そのラウンドの全所見が、いずれかの評価に引かれている           | `seal_result.py`   |
 
-本体は、関係を検査しない。正常に書き終えた評価には、未参照の所見も、存在しない番号も、位置の無い新規指摘も無い。
+本体は、関係を検査しない。正常に書き終えた評価には、未参照の所見も、存在しない番号も、位置の無い新規指摘も、実在しないカタログの節を指す `basis` も無い。
 
 ### 5.2 `finding_id` DLID-0nzwadmve3yg
 
@@ -431,11 +435,11 @@ reviewer の所見（DES-084 §5.3）との違いは 2 つである。
 
 evaluator は、次のラッパーを通して基本の script を呼ぶ。`--kind evaluations` を固定するので、evaluator の定義には所見を書く口が現れない。
 
-| ラッパー                      | 呼ぶもの                               | 受け取る引数                                                                                                                                                                          | S  |
-| ----------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -- |
-| `evaluator_resolve_inputs.py` | `resolve_review_path.py --kind inputs` | `<project_root> <review_id> <round_number>`                                                                                                                                           | 11 |
-| `evaluator_add_evaluation.py` | `append_result.py --kind evaluations`  | `<project_root> <review_id> <round_number> --disposition D --severity V [--findings N…] [--new] [--location L…] [--confidence C] [--fix-confident true\|false]`。標準入力: 判定の根拠 | 13 |
-| `evaluator_finish.py`         | `seal_result.py --kind evaluations`    | `<project_root> <review_id> <round_number>`                                                                                                                                           | 14 |
+| ラッパー                      | 呼ぶもの                               | 受け取る引数                                                                                                                                                                                    | S  |
+| ----------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -- |
+| `evaluator_resolve_inputs.py` | `resolve_review_path.py --kind inputs` | `<project_root> <review_id> <round_number>`                                                                                                                                                     | 11 |
+| `evaluator_add_evaluation.py` | `append_result.py --kind evaluations`  | `<project_root> <review_id> <round_number> --disposition D --severity V --basis B [--findings N…] [--new] [--location L…] [--confidence C] [--fix-confident true\|false]`。標準入力: 判定の根拠 | 13 |
+| `evaluator_finish.py`         | `seal_result.py --kind evaluations`    | `<project_root> <review_id> <round_number>`                                                                                                                                                     | 14 |
 
 - S11: 依頼と所見が読める状態かを判定し、2 つの絶対パス（`request`、`findings`）を返す（§6.4）。
 - S13: 評価を 1 件追記する。`--new` のとき新規指摘の番号を採る。書く時点の保証は §6.2 のエラーが持つ。
@@ -449,36 +453,38 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | `<project_root> <review_id> <round_number> --kind evaluations`。読む: 全ラウンドの所見と評価の結果。当該ラウンドの所見の結果。標準入力: 評価の根拠 | 書く: 評価の結果。標準出力: `--new` の評価では `{"finding_id": n}`、他は `{}` |
 
-| 引数                          | 内容                                                                                 |
-| ----------------------------- | ------------------------------------------------------------------------------------ |
-| `--disposition`               | `invalid` / `misunderstanding` / `out_of_scope` / `flawed_premise` / `valid`（必須） |
-| `--severity`                  | `critical` / `major` / `minor`（必須）                                               |
-| `--findings N…`               | 引く番号                                                                             |
-| `--new`                       | 新規指摘の番号を採り、この評価が引く番号に加える                                     |
-| `--location L…`               | 新規指摘の番号を含む評価の位置                                                       |
-| `--confidence`                | `confirmed` / `inferred` / `unverified`（`valid` のとき必須）                        |
-| `--fix-confident true\|false` | その修正を責任を持って実行できるか（`valid` のとき必須）                             |
-| 標準入力                      | 判定の根拠（`reason`）                                                               |
+| 引数                          | 内容                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--disposition`               | `invalid` / `misunderstanding` / `out_of_scope` / `flawed_premise` / `valid`（必須）                                                                          |
+| `--severity`                  | `critical` / `major` / `minor`（必須）                                                                                                                        |
+| `--basis`                     | `<絶対パス>#<節の見出し>`（必須）。`severity` を転記した重大度カタログの節。見出しは、先頭の `#`・末尾の DLID・末尾のタグ（`[MANDATORY]` 等）を除いたテキスト |
+| `--findings N…`               | 引く番号                                                                                                                                                      |
+| `--new`                       | 新規指摘の番号を採り、この評価が引く番号に加える                                                                                                              |
+| `--location L…`               | 新規指摘の番号を含む評価の位置                                                                                                                                |
+| `--confidence`                | `confirmed` / `inferred` / `unverified`（`valid` のとき必須）                                                                                                 |
+| `--fix-confident true\|false` | その修正を責任を持って実行できるか（`valid` のとき必須）                                                                                                      |
+| 標準入力                      | 判定の根拠（`reason`）                                                                                                                                        |
 
 **動作**
 
 1. `--new` のとき、次の `finding_id` を採る（§5.2）。
 2. `finding_ids` を、`--findings` の番号（渡した順）と、続けて `--new` で採った番号で作る。
-3. `{"finding_ids", "disposition", "severity", "reason"}` に、`valid` のとき `confidence` と `fix_confident`、新規指摘の番号を含むとき `location` を加えて、`evaluations` へ追記する。
+3. `{"finding_ids", "disposition", "severity", "basis", "reason"}` に、`valid` のとき `confidence` と `fix_confident`、新規指摘の番号を含むとき `location` を加えて、`evaluations` へ追記する。
 
 **エラー**（いずれも何も書かない）
 
-| 条件                                                                                                                              | 根拠                    |
-| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-| 当該ラウンドの所見の結果が、正常に封緘されていない                                                                                | REQ-026 DM-202          |
-| 評価の結果が封緘済み                                                                                                              | REQ-029 FNC-310         |
-| `--findings` も `--new` も無い                                                                                                    | DM-201（1 個以上）      |
-| `--findings` の番号が、当該ラウンドの所見にも、当該ラウンドの評価に既にある新規指摘の番号にも無い（その番号を `errors` に入れる） | REQ-029 FNC-203         |
-| 新規指摘の番号を含む（`--new`、または既にある新規指摘の番号を引く）のに `--location` が無い。含まないのに `--location` がある     | DM-201                  |
-| `--new` なのに `--disposition` が `valid` でない                                                                                  | REQ-026 FNC-206         |
-| `valid` なのに `--confidence` または `--fix-confident` が無い。`valid` 以外に、この 2 つを渡した                                  | DM-201                  |
-| `--fix-confident true` なのに `--confidence` が `confirmed` でない                                                                | DM-201                  |
-| 根拠（標準入力）が空                                                                                                              | DM-201（`reason` 必須） |
+| 条件                                                                                                                                                                                                                                                                                   | 根拠                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 当該ラウンドの所見の結果が、正常に封緘されていない                                                                                                                                                                                                                                     | REQ-026 DM-202          |
+| 評価の結果が封緘済み                                                                                                                                                                                                                                                                   | REQ-029 FNC-310         |
+| `--findings` も `--new` も無い                                                                                                                                                                                                                                                         | DM-201（1 個以上）      |
+| `--findings` の番号が、当該ラウンドの所見にも、当該ラウンドの評価に既にある新規指摘の番号にも無い（その番号を `errors` に入れる）                                                                                                                                                      | REQ-029 FNC-203         |
+| 新規指摘の番号を含む（`--new`、または既にある新規指摘の番号を引く）のに `--location` が無い。含まないのに `--location` がある                                                                                                                                                          | DM-201                  |
+| `--new` なのに `--disposition` が `valid` でない                                                                                                                                                                                                                                       | REQ-026 FNC-206         |
+| `valid` なのに `--confidence` または `--fix-confident` が無い。`valid` 以外に、この 2 つを渡した                                                                                                                                                                                       | DM-201                  |
+| `--fix-confident true` なのに `--confidence` が `confirmed` でない                                                                                                                                                                                                                     | DM-201                  |
+| 根拠（標準入力）が空                                                                                                                                                                                                                                                                   | DM-201（`reason` 必須） |
+| `--basis` の形が `<絶対パス>#<見出し>` でない。文書が読めない。見出しが文書に無い（コードブロックの中の `#` 行は見出しに数えない）。見出しの節（次の同位以上の見出しの手前まで。小節を含む）の表に、`--severity` の記号つきの表記（`🔴 critical` / `🟡 major` / `🟢 minor`）の行が無い | DM-201（`basis`）       |
 
 ### 6.3 `seal_result.py --kind evaluations` DLID-k2tbafyrt5gs
 
@@ -563,7 +569,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 **単体テスト対象**
 
-- `append_result.py` / `seal_result.py`（`evaluations`）: evaluator が前ラウンドで採った番号を含めて `finding_id` が連番になること。封緘後の追記が拒まれること。§6.2 の評価のエラーが、1 つ 1 つ拒まれること。0 件でも空配列の結果が作られること。エラー値の集合が閉じていること（`evaluations` は `"0"` だけ）。引かれていない所見が残るとき、`seal_result.py` が失敗してその番号をすべて返すこと。
+- `append_result.py` / `seal_result.py`（`evaluations`）: evaluator が前ラウンドで採った番号を含めて `finding_id` が連番になること。封緘後の追記が拒まれること。§6.2 の評価のエラーが、1 つ 1 つ拒まれること。`--basis` が必須であること、節の範囲（同位の見出しで終わる・小節を含む・コードブロックの `#` 行を見出しに数えない）、`severity` の行が無い節を拒むこと、実在する重大度カタログの節に通ること。0 件でも空配列の結果が作られること。エラー値の集合が閉じていること（`evaluations` は `"0"` だけ）。引かれていない所見が残るとき、`seal_result.py` が失敗してその番号をすべて返すこと。
 - `resolve_review_path.py`（`inputs` / `evaluations`）: 正常でない結果（エラー値、`exit` が無い、結果が無い）で失敗し、`errors` に理由が入ること。`inputs` は片方でも失敗すれば失敗すること。
 - `count_actionable.py`: `valid` と `flawed_premise` だけを数えること。評価の結果が正常に封緘されていなければ失敗すること。
 - `advance_round.py`: 所見と評価がどちらも正常に封緘されていなければ失敗すること。次のラウンドの置き場が既に存在すれば失敗すること。
@@ -598,6 +604,6 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | TBD-001 | FNC-201 の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026][req-026] TBD-001 を継承）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
 [req-026]: ../requirements/REQ-026_evaluator_perspective.md "0e3cb74cccc6 DLID-p1v5z5mme4tw"
-[req-029]: ../requirements/REQ-029_review_exchange.md "d635cdb8307b DLID-5vrs9fnet7de"
+[req-029]: ../requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
 [des-084]: DES-084_reviewer_design.md "90cd46356caa DLID-j50s0xwkwx00"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"

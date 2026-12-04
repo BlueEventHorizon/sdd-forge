@@ -1,24 +1,24 @@
 {
-  "applied_hash": "0a96a70a0d71d01ed7729e9eb502b6afb07d6eb11463264f89af54fb8c346220",
-  "content_hash": "0a96a70a0d71d01ed7729e9eb502b6afb07d6eb11463264f89af54fb8c346220",
+  "applied_hash": "eb96c6c4410658930046f4f31cb25740220a225b615e0ee54210f08f4d49dcb1",
+  "content_hash": "eb96c6c4410658930046f4f31cb25740220a225b615e0ee54210f08f4d49dcb1",
   "doc_link_id": "DLID-433459yse70c",
   "keywords": [
     "consult",
     "consult topic",
     "consult brief",
     "progress table",
-    "confidence marker",
+    "confidence marks",
     "review delegation",
-    "dialogue facilitation",
-    "user decision",
     "presentation state",
-    "requirements"
+    "user decision",
+    "requirements",
+    "dialogue facilitation"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-  "purpose": "Requirements for the consult skill: dialogue facilitation that conveys topics clearly to users, presents briefs with recommendations and confidence, tracks progress, and obtains user decisions.",
+  "purpose": "Requirements for the consult skill, which leads dialogue with users so they understand topics and give correct decisions, covering review delegation and conversational modification or creation.",
   "references": [
     {
       "check": {
@@ -65,6 +65,12 @@
       "heading": "FNC-014: consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する",
       "position": 21,
       "section_id": "DLID-kypk9cbr71yt"
+    },
+    {
+      "content_hash": "207f9c25a7328eab66ec7b5c5867d0d60cfb359a1f03749851ea7ae79eb6defa",
+      "heading": "REQ-017 consult 対話進行スキル要件定義書",
+      "position": 0,
+      "section_id": "DLID-znfqrspp37d6"
     },
     {
       "content_hash": "3596c796f7f9dd044ee70804521903a497dcfde303e55cd9309aa0303708f89c",
@@ -163,22 +169,10 @@
       "section_id": "DLID-3h0cxhatz7w5"
     },
     {
-      "content_hash": "c08ef7523e6b419c50e6e0d0350f15fcb75e47a9a530b570bada4451d42cef92",
-      "heading": "REQ-017 consult 対話進行スキル要件定義書",
-      "position": 0,
-      "section_id": "DLID-znfqrspp37d6"
-    },
-    {
       "content_hash": "c366a31243de2decb9c5545d736bc57527d6639c2a1d3a379a01354ae4a0a076",
       "heading": "FNC-008: 判断の取得 [MANDATORY]",
       "position": 16,
       "section_id": "DLID-yjhztv8cbfgk"
-    },
-    {
-      "content_hash": "c491ce9dc3803efecfdc77d7a79cba8e6d2bddf9d5a4931cedef90e807cc6359",
-      "heading": "4. 前提条件",
-      "position": 7,
-      "section_id": "DLID-hk45708dm0w8"
     },
     {
       "content_hash": "d5ce40434ab8e84944972bd90e462327a22b28d446f12caac9727b6ac3fd4888",
@@ -205,6 +199,12 @@
       "section_id": "DLID-re14qnpddq46"
     },
     {
+      "content_hash": "eafe9eccdfd121f9b0b871b66c4bc4127bc431b01139eed86d3802af2df2c70e",
+      "heading": "4. 前提条件",
+      "position": 7,
+      "section_id": "DLID-hk45708dm0w8"
+    },
+    {
       "content_hash": "f15bdbdb373433054b85fee989b1a719f6559cb84985829f5512555858d00ea1",
       "heading": "FNC-006: consult brief は簡潔にする [MANDATORY]",
       "position": 14,
@@ -218,24 +218,24 @@
     }
   ],
   "summary": [
-    "Overview of consult responsibilities and three uses: review, dialogue-based revision, new creation",
-    "Glossary: evaluation, consult topic, consult brief, presentation state",
-    "Scope and exclusions, including no execution of undecided matters",
-    "FNC-001/002: topic intake, verification, and progress list management with user-led decisions",
-    "FNC-003/006: two-column consult brief (summary and recommendation), concise, no inferior options",
-    "FNC-004/005: confidence markers and restating context",
-    "FNC-007 to 010: Q&A, decision capture, suspension, deferral, user owns settlement",
-    "FNC-012 to 014: brief authored by main Claude, built before speaking, recorded via script",
-    "BL-001/002 and NFR-001 to 005: no unauthorized execution, fidelity, state placement, secrets, failure visibility",
-    "Open items TBD-002 to TBD-010"
+    "Overview of consult responsibilities: progress table, per-topic consult brief, leading the flow, capturing decisions, recording",
+    "Three usages: review delegation, dialogue-based modification, and new creation, each with its own input and display means",
+    "Glossary: evaluation, consult topic, consult brief, presentation state, dialogue usage",
+    "Scope and exclusions, including no execution of undecided matters (BL-001) and prerequisites on review JSON",
+    "FNC-001 to 004: topic intake and verification, progress list management, two-column brief of gist and recommendation, confidence marks",
+    "FNC-005 to 010: context restatement, brevity (about 10 lines), Q&A, decision capture, suspension and out-of-scope handling, user ownership of settlement",
+    "FNC-012 to 014: main Claude authors briefs, brief completed before addressing user, brief recorded via script as JSON",
+    "BL-001/002: no unapproved actions and fidelity of presentation",
+    "NFR: single place for presentation state per usage, usage-independent core, secret non-disclosure, failure visibility",
+    "Open items TBD-002 to TBD-010 such as batch threshold, brief length, recording identifiers, resumption"
   ],
   "tasks": [
-    "Designing or implementing the consult skill",
-    "Reviewing consult requirements or design documents",
-    "Integrating review delegation to consult",
-    "Writing consult SKILL procedures per use case",
-    "Designing the HTML presentation script for dialogue use",
-    "Implementing consult brief recording"
+    "Designing or modifying the consult skill",
+    "Implementing consult scripts such as HTML generation or brief recording",
+    "Integrating review with consult delegation of finding presentation",
+    "Reviewing consult requirements and design documents",
+    "Writing consult SKILL.md and per-usage procedure documents",
+    "Running or designing dialogues with users for consultation, discussion, and sounding-board sessions"
   ],
   "title": "REQ-017 consult 対話進行スキル要件定義書"
 }

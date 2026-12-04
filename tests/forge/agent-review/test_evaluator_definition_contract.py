@@ -17,6 +17,7 @@ import unittest
 from pathlib import Path
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 SCRIPT_DIR = PLUGIN_ROOT / "scripts" / "review"
@@ -44,6 +45,8 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
         line = line.replace("<<'REASON'", "")
         line = line.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN_ROOT))
         line = line.replace("${CLAUDE_PROJECT_DIR}", str(project_root))
+        if "{basis}" in line:
+            line = line.replace("{basis}", write_severity_catalog(project_root))
         line = line.replace("{review_id}", review_id).replace("{round_number}", "1")
         for placeholder, value in (
             ("{disposition}", "valid"),

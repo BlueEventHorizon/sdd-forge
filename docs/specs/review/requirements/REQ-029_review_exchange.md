@@ -362,6 +362,7 @@ agent が書き出す結果は、**書き出した要素の配列と終了の値
       "finding_ids": [1],
       "disposition": "valid",
       "severity": "major",
+      "basis": "/abs/plugin/docs/xxx_principles_spec.md#重大度カタログ",
       "reason": "…",
       "confidence": "confirmed",
       "fix_confident": true
@@ -370,6 +371,7 @@ agent が書き出す結果は、**書き出した要素の配列と終了の値
       "finding_ids": [2],
       "disposition": "valid",
       "severity": "minor",
+      "basis": "/abs/plugin/docs/review_priorities_spec.md#2.5 重大度カタログ（該当なし）",
       "reason": "…",
       "confidence": "inferred",
       "fix_confident": false,
@@ -413,6 +415,7 @@ evaluator の結果の `evaluations` の要素である（DM-305）。
 | finding_ids   | 整数の配列   | 必須（1 個以上。空配列は不正）                                 | この評価が扱う所見の finding_id。全件を対象とする場合も省略記法を用いず列挙する                                            |
 | disposition   | enum         | 必須                                                           | 所見の当否の判定                                                                                                           |
 | severity      | enum         | 必須                                                           | 所見の重大さ                                                                                                               |
+| basis         | 文字列       | 必須                                                           | severity を転記した重大度カタログの節。文書の絶対パスと節の見出しを `#` でつなぐ（`<絶対パス>#<見出し>`）                  |
 | reason        | 文字列       | 必須                                                           | 判定の根拠                                                                                                                 |
 | confidence    | enum         | `disposition` が `valid` のとき必須                            | 指摘そのものが正しいと言えるか                                                                                             |
 | fix_confident | 真偽値       | `disposition` が `valid` のとき必須                            | その修正を責任を持って実行できるか                                                                                         |
@@ -432,6 +435,10 @@ evaluator の結果の `evaluations` の要素である（DM-305）。
 
 `critical` / `major` / `minor` の 3 つである。**どれを付けるかは書く側の主観ではなく、その所見が違反している規範文書の重大度カタログが決める**（[review_priorities_spec.md][review-priorities-spec] §2.2）。カタログから転記し、推測で割り当てない。
 
+**basis の値**
+
+severity を転記したカタログの節を指す。カタログに当たる違反区分が無いときは、その旨を受け止める共通の節（[review_priorities_spec.md][review-priorities-spec] §2.5）を指す。節の見出しは、先頭の `#`・末尾の DLID・末尾のタグ（`[MANDATORY]` 等）を除いたテキストで書く。
+
 **confidence の値**
 
 | 値           | 意味                           |
@@ -448,6 +455,7 @@ evaluator の結果の `evaluations` の要素である（DM-305）。
 - **値が無い場合は低い側として扱う**（`unverified` / 偽）。付け忘れが確信度を高く見せないよう、この向きにする
 - **severity を付けるのは evaluator だけである。** finding は severity を持たない（DM-302）。reviewer の所見は evaluator が評価する材料であり、重大さも evaluator が所見の当否とあわせて独立に判断する
 - **値そのものに他の判断（disposition の当否・修正するかどうか等）を振り回されてはいけない。** 判断の実質を持つのは reason であり、severity を取り違えても人間が reason を読めば重大さは伝わる
+- **`basis` が指す節に、付けた severity の行があることは、書く時点で保証する。** 指す文書の実在・見出しの実在・その節の表に severity の行があることを、評価を書く script が確かめ、満たさなければ何も書かずに失敗する（FNC-203 と同じ、書く時点で作る対応関係の保証である）。違反区分が所見に当たるかは意味の判定であり、検査しない。評価の根拠（reason）が、カタログのどの区分に当たるか（当たる区分が無いこと）を述べる
 - evaluation は finding と 1 対 1 の対応を持たない。同じ finding_id を複数の evaluation が参照することも許される。
 
 #### DM-304: パスと位置の表記 DLID-q588mmgw86pw
@@ -481,4 +489,4 @@ evaluator の結果の `evaluations` の要素である（DM-305）。
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"

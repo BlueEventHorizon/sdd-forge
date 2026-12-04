@@ -327,6 +327,7 @@ Agent ツールでカスタム Agent `forge:evaluator` を起動する。**promp
    | `finding_ids`   | この評価が扱う所見の番号（1 個以上）。**評価と所見は 1 対 1 ではない**。複数の所見を束ねる評価、同じ所見を引く複数の評価がある。そのラウンドの所見に無い番号は、evaluator が新規に指摘したもの |
    | `disposition`   | 所見の当否の判定（下表）                                                                                                                                                                       |
    | `severity`      | `critical` / `major` / `minor`。違反している規範文書の重大度カタログから転記されたもの。提示順の材料                                                                                           |
+   | `basis`         | `severity` を転記した重大度カタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いときは、その旨を受け止める共通の節を指す。severity の出どころを確かめる材料                    |
    | `reason`        | 判定の根拠。evaluator が確定させた問題の定義を先に述べ、続けて根拠を述べる                                                                                                                     |
    | `confidence`    | 指摘そのものが正しいかの確信度。`confirmed` / `inferred` / `unverified`。`valid` のときだけ持つ                                                                                                |
    | `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にならない。`valid` のときだけ持つ                                                                                 |

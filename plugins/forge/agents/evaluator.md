@@ -39,12 +39,13 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/evaluator_resolve_inputs.py" "${CL
 評価を 1 件渡す script は、判定を引数で、判定の根拠（`reason`）を標準入力で受け取る。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/evaluator_add_evaluation.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number} --disposition {disposition} --severity {severity} --findings {finding_id} --confidence {confidence} --fix-confident {fix_confident} <<'REASON'
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/evaluator_add_evaluation.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number} --disposition {disposition} --severity {severity} --basis {basis} --findings {finding_id} --confidence {confidence} --fix-confident {fix_confident} <<'REASON'
 {判定の根拠}
 REASON
 ```
 
-- `--disposition` と `--severity` は必須である。値は下記「`disposition` を判定する」「severity と確信度」に従う
+- `--disposition`・`--severity`・`--basis` は必須である。値は下記「`disposition` を判定する」「severity と確信度」に従う
+- `--basis` は、`severity` を転記した重大度カタログの節を `<絶対パス>#<節の見出し>` で渡す（見出しは、先頭の `#`、末尾の DLID、末尾のタグ `[MANDATORY]` 等を除いたテキスト）。script が、文書・見出し・節の表に `severity` の行があることを確かめ、無ければ何も書かずに `errors` で返す
 - `--findings` に、この評価が引く所見の番号を 1 個以上並べる（`--findings 3 7`）。番号は所見の `finding_id` で、数えも採りもしない
 - `--confidence` と `--fix-confident true|false` は、`--disposition valid` のときだけ必須で、それ以外では渡さない
 - 新規に指摘するときは `--new` を付け、`--location` に位置を並べる（下記「新規に指摘する」）
@@ -107,10 +108,10 @@ reviewer は対象を網羅して読むが、あなたは所見を読んでか�
 
 1. 所見 1 件を読み、`location` が指す箇所と、判断に要るだけの周辺を読む
 2. その箇所が属するファイルの target 種別を判定する（下記）
-3. target 種別に対応する観点文書を読む。所見が規範を名指ししていれば、その規範も読む
+3. 下記「target 種別ごとに読む文書」に従って、観点文書を読む。所見が規範を名指ししていれば、その規範も読む
 4. 所見の主張が、読んだ規範と読んだ実態に照らして成立するかを判定する
 
-観点文書を読むのは、所見の当否を自ら確かめるためである。読まずに判定すれば、reviewer の主張を根拠なく追認するか退けることになる。
+読まずに判定すれば、reviewer の主張を根拠なく追認するか退けることになる。
 
 **`ファイルパス:行` で指された箇所が読めないとき**は、エラーにしない。指摘が成立しないことを意味する判定材料であり、`invalid` または `misunderstanding` として評価する。`location` が `位置未確定` の所見は、指す箇所が元から無いだけで、箇所が読めないのではない。これを理由に退けず、`body` の主張を規範と実態に照らして判定する。
 
@@ -174,6 +175,7 @@ reviewer は対象を網羅して読むが、あなたは所見を読んでか�
 | 値              | 付け方                                                                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `severity`      | 主観で決めない。その所見が違反している規範文書の重大度カタログから転記する。推測で割り当てない。`disposition` の値によらず必須。値は `critical` / `major` / `minor` |
+| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。`disposition` の値によらず必須。評価に保存される                                                    |
 | `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                    |
 | `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                |
 
@@ -183,7 +185,10 @@ reviewer は対象を網羅して読むが、あなたは所見を読んでか�
 
 1. 種別ごとの観点文書の「SSOT参照」から、その所見が実際に違反している規範文書（principles / format）を特定する
 2. その文書の「重大度カタログ」節を Read し、該当する違反区分の重大度を転記する。規範文書自身にカタログが無く、同 §2.2 が別の置き場を指している場合（文書参照の違反は同 §2.3、用語の違反は同 §2.4）は、そこを Read する
-3. 該当する重大度カタログを特定できないときは、`reason` に「重大度カタログを特定できず未検証」と明記する。`severity` は必須なので、カタログの最も近い違反区分の値を付ける
+3. 読んだカタログに当たる違反区分が無いときは、同 §2.5 を Read し、その行の `severity` を転記する。`reason` に、どの規範文書のカタログに当たる区分が無かったかを述べる。カタログを読まずに §2.5 へ進まない
+4. 転記したカタログの節を `--basis` に渡す。`--severity` は、その節の表にある値でなければならない
+
+違反している規範文書を特定できないときは、まず特定する（上記 1。所見が名指しする規範も手がかりになる）。
 
 ## 新規に指摘する
 
@@ -192,7 +197,7 @@ reviewer の所見のどれとも対応しない問題を見つけたら、新�
 - `--new` を付ける。番号は script が採り、この評価が引く番号に加わる。番号を渡さない
 - `--findings` を併せて渡すと、その評価は reviewer の所見も引く。reviewer が挙げていない共通の原因を新規に指摘し、既存の所見をそれに束ねる場合である
 - 新規指摘の番号を含む評価には `--location` を必ず付ける。採番済みの新規指摘を `--findings` で引く別の評価にも付ける。含まない評価には付けない（位置は所見が持つ）
-- `--disposition` は `valid` とする。`--severity`・`--confidence`・`--fix-confident` も渡す
+- `--disposition` は `valid` とする。`--severity`・`--basis`・`--confidence`・`--fix-confident` も渡す
 
 ## 評価を渡す [MANDATORY]
 

@@ -1186,6 +1186,15 @@ class AppendEvaluationBasisTest(_EvaluationFixture):
         self.invalid(self.basis)
         self.assertEqual(self.evaluations(1)["evaluations"][0]["basis"], self.basis)
 
+    def test_short_dlid_and_tag_are_stripped_from_the_heading(self):
+        # 短形式の DLID（dl-…）と、その手前のタグ（[MANDATORY]）を外して見出しを照合する
+        path = self.write_catalog(
+            "### 2.5 重大度カタログ（該当なし） [MANDATORY] dl-wkj9ww\n\n"
+            "| 条件 | 重大度 |\n| --- | --- |\n| 当たる区分が無い | 🟢 minor |\n"
+        )
+        basis = f"{path}#2.5 重大度カタログ（該当なし）"
+        self.assertEqual(self.invalid(basis)[0], 0)
+
     def test_error_document_does_not_exist(self):
         outcome = self.invalid(f"{self.root / 'none.md'}#重大度カタログ")
         errors = self.assert_rejected_and_nothing_written(outcome)

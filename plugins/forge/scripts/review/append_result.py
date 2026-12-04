@@ -68,7 +68,8 @@ SEVERITY_MARKS = {
     "minor": "🟢 minor",
 }
 _HEADING_LINE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-_DLID_TAIL = re.compile(r"\s+DLID-[0-9a-z]+$")
+# DLID は長形式（DLID-…）と短形式（dl-…）のどちらも正規の見出しの末尾になる
+_DLID_TAIL = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+$")
 _TAG_TAIL = re.compile(r"\s+\[(?:MANDATORY|CRITICAL|IMPORTANT)\]$")
 _FENCE = re.compile(r"^\s*(```|~~~)")
 

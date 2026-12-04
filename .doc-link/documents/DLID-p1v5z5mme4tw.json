@@ -1,6 +1,6 @@
 {
-  "applied_hash": "d72d3dfe1db312f8ac03d78df3bdc754f1fef2612999a1633a83db3384c54251",
-  "content_hash": "d72d3dfe1db312f8ac03d78df3bdc754f1fef2612999a1633a83db3384c54251",
+  "applied_hash": "b78627a2f38d48e1a5e18fb4cc72dd4f5952a8164ecd30beda3f5f33ea93edbc",
+  "content_hash": "b78627a2f38d48e1a5e18fb4cc72dd4f5952a8164ecd30beda3f5f33ea93edbc",
   "doc_link_id": "DLID-p1v5z5mme4tw",
   "keywords": [
     "evaluator",
@@ -11,14 +11,14 @@
     "新規指摘",
     "reviewer",
     "REQ-026",
-    "エラー値",
-    "flawed_premise"
+    "flawed_premise",
+    "終了の値"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
-  "purpose": "evaluator が所見を独立に検証し、誤った指摘を退けて本質的な原因を示すための振る舞い（メタ観点・対象の読み方・評価として述べる内容・エラー値を持たないこと）を定める要件定義書。",
+  "purpose": "evaluator が所見を独立に検証して誤った指摘を退け、本当の原因を示すための振る舞い（メタ観点・対象の全文読み・評価として述べる内容）を、evaluator に固有の要件として定める。",
   "references": [
     {
       "check": {
@@ -79,12 +79,6 @@
   ],
   "sections": [
     {
-      "content_hash": "2456646c963d8092940d198c4edf58a31c0b815fd3b1ca0da60dbf80432d1db9",
-      "heading": "0. evaluator の定義が持つもの",
-      "position": 5,
-      "section_id": "DLID-dtpfs3mwd46p"
-    },
-    {
       "content_hash": "27ce22ac99184038a5c7dc1379e8997e5b5c42f1ed8e0ea0242e9a13de880305",
       "heading": "対象システムの性質",
       "position": 2,
@@ -109,6 +103,12 @@
       "section_id": "DLID-400vabqahndv"
     },
     {
+      "content_hash": "45458a2fe33f1c924f1a63912c7af2a59df1704550ccd4314e8a3b2e22a7383b",
+      "heading": "0. evaluator の定義が持つもの",
+      "position": 5,
+      "section_id": "DLID-dtpfs3mwd46p"
+    },
+    {
       "content_hash": "59f7cfecac59a4ded43632debed033f1b6e2ee83576c07a9ead41d93b498b938",
       "heading": "FNC-206: evaluator は reviewer の見落としを新規に指摘できる",
       "position": 9,
@@ -121,22 +121,16 @@
       "section_id": "DLID-jbp0nefgh62m"
     },
     {
-      "content_hash": "80991c36fbaa8079b33636dd1338a99d1c2fd72a20b271c419070512661a09c2",
-      "heading": "REQ-026 evaluator の独立評価とメタ観点 要件定義書",
-      "position": 0,
-      "section_id": "DLID-a6y12p85xfsn"
-    },
-    {
       "content_hash": "809e10a394b14c4fd8b4b5d1c45241e00cffdb615a4d25dc483769a741231aef",
       "heading": "FNC-209: evaluator が評価として返すもの",
       "position": 11,
       "section_id": "DLID-4cwy5kqnhnv0"
     },
     {
-      "content_hash": "9806b5bd95c195d140889cf8339a9483abc4936e47f0b82c70fc541629e9601d",
-      "heading": "要件一覧",
-      "position": 4,
-      "section_id": "DLID-f2pg54enw9nt"
+      "content_hash": "ad92f59c49d869e8c6ab0570e0b87a2a4e64cec7f641cf0ca2eeaecc4bb3f872",
+      "heading": "REQ-026 evaluator の独立評価とメタ観点 要件定義書",
+      "position": 0,
+      "section_id": "DLID-a6y12p85xfsn"
     },
     {
       "content_hash": "ad98a348f484c349098bff12ba5d027ae09b2d499355d7db27e9d6c0d6c78b1e",
@@ -151,16 +145,22 @@
       "section_id": "DLID-yx9mk48pma60"
     },
     {
-      "content_hash": "e4c3b69c5d3e0e0abb8bcb71dff853551b4ce4abc3c3a1aa2ad59bd2c78232b9",
-      "heading": "FNC-208: evaluator の定義が持つ中身",
-      "position": 6,
-      "section_id": "DLID-047nk4rzb4gn"
+      "content_hash": "d5bd589107c253be8c344b3e0ad6e686bed83f2500be0abd9e0890d6effa4493",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-f2pg54enw9nt"
     },
     {
       "content_hash": "e9b6463383f756098fff5bf44cc7ef28c44648080ee78561bb989ba044721ef1",
       "heading": "未確定事項",
       "position": 15,
       "section_id": "DLID-wm4hb98xb73k"
+    },
+    {
+      "content_hash": "f5684feaf18ea4283472753ab9f175887bfc223efbf8c1f4a82360ddc73228c8",
+      "heading": "FNC-208: evaluator の定義が持つ中身",
+      "position": 6,
+      "section_id": "DLID-047nk4rzb4gn"
     },
     {
       "content_hash": "fb32b46184ee505b187e05cfb1e052808470af00f6436c062b8d8dbfc72e98e2",
@@ -176,26 +176,24 @@
     }
   ],
   "summary": [
-    "概要: reviewer と同じ誤りを繰り返さないよう、evaluator が所見を独立に検証する。受け渡し・採番・終了の値は REQ-029 の共通契約に委ねる",
-    "用語: メタ観点は disposition を判定する際の手がかりで、判定そのものを疑う。disposition の値の集合は共通契約（DM-201）が定める",
-    "FNC-208: evaluator の定義が持つ中身。所見の有無によらず対象のすべてを全文読む。target 種別の判定と読む文書は REQ-027 と同じ",
-    "FNC-201: 5 つのメタ観点（本質的な原因・元情報の誤り・既存決定の扱い・最も合理的な読み方・自分の判定の誤り）。本質を作り出さない",
-    "FNC-206: reviewer の見落としを新規に指摘でき、finding_id は script が採番し、disposition は valid とする",
-    "FNC-209: 評価として返すもの。確定後に書き出す。所見が 0 件でも targets の対象を読んでから評価を決め、新規指摘が無ければ評価 0 件で終了の値を渡す",
-    "FNC-319: evaluator はエラー値を持たず、正常終了の \"0\" だけを渡す。読めない箇所は invalid か misunderstanding で評価する",
-    "DM-202: 入力は依頼と所見を別々に読み、束ねた入力ファイルを作らない。レビューが正常終了していなければ所見へ到達できず評価に入れない",
-    "対象システムの性質: 開発者の端末で使う機構で、定量目標を持たない。agenda・consult の再設計はスコープ外",
-    "TBD-001: メタ観点 5 項目の実効性は実装後に検証する"
+    "evaluator は reviewer と別の agent として所見の当否を独立に判定し、誤指摘を退け本質を示す",
+    "受け渡し・採番・書き出しと終了の値は共通契約 REQ-029 が定め、本書は evaluator に固有の事項だけを扱う",
+    "FNC-208: evaluator の定義が持つ中身。所見の有無によらず対象のすべてを全文読む",
+    "target 種別の判定基準と種別ごとに読む文書は reviewer と同じもの（REQ-027）",
+    "FNC-201: 5 つのメタ観点（本質の原因・元情報の誤り・既存決定の扱い・合理的読み・自己の誤りの疑い）",
+    "FNC-206: reviewer の見落としを新規に指摘でき、disposition は valid とする",
+    "FNC-209: 評価として返すもの。所見 0 件でも対象を読み、新規指摘が無ければ評価 0 件で終了の値 \"0\"",
+    "FNC-319: evaluator はエラー値を持たず、正常終了の \"0\" だけを渡す",
+    "DM-202: evaluator の入力は依頼と所見で、専用の入力ファイルを持たない",
+    "未確定事項 TBD-001: メタ観点の実効性は実装後に検証する"
   ],
   "tasks": [
-    "evaluator の振る舞いを設計・変更する作業",
-    "evaluator.md（agent 定義）を実装・修正する作業",
-    "evaluator の評価（disposition・reason）の判定基準を確認する作業",
-    "メタ観点に基づく独立評価の実装・検証",
-    "所見が 0 件のときの evaluator の対象の読み方を確認する作業",
-    "REQ-026 に対応する設計書（DES-083）を作成・更新する作業",
-    "evaluator が新規に指摘する処理を実装・レビューする作業",
-    "review 機構の要件の整合を確認する作業"
+    "evaluator agent の定義・振る舞いの実装や変更",
+    "evaluator の独立評価に関する設計書の作成",
+    "review 機構での所見の disposition 判定の確認",
+    "REQ-026 の要件定義書レビュー",
+    "メタ観点の運用・実効性の検証",
+    "evaluator による新規指摘の扱いの確認"
   ],
   "title": "REQ-026 evaluator の独立評価とメタ観点 要件定義書"
 }

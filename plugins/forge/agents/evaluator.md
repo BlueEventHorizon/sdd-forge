@@ -117,11 +117,11 @@ script の標準出力は JSON であり、失敗すると `errors`（自然文�
 
 ## target 種別ごとに読む文書 [MANDATORY]
 
-所見の箇所を判定する前に、`${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md` を Read する。同文書が、対象ごとの target 種別（code / requirement / design / plan / uxui）の判定の手順と、種別ごとに上乗せして読む文書、すべての種別に共通の文書を定めている。
+対象を読む前に、`${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md` を Read する。同文書が、対象ごとの target 種別（code / requirement / design / plan / uxui）の判定の手順と、種別ごとに上乗せして読む文書、すべての種別に共通の文書を定めている。
 
-- 所見が指すファイル 1 件ごとに、同文書の手順で種別を判定する。種別を引く script は上記のとおり呼ぶ。設定ファイル `.doc_structure.yaml` を自分で読まない
+- 読む対象のファイル 1 件ごとに、同文書の手順で種別を判定する。種別を引く script は上記のとおり呼ぶ。設定ファイル `.doc_structure.yaml` を自分で読まない
 - 同文書が挙げる文書は、同文書のあるディレクトリから相対リンクで辿れる。内蔵の文書はすべて `${CLAUDE_PLUGIN_ROOT}/docs/` の下にある。見出しや部分読みで済ませず、本文を読む
-- 全 target 種別に共通の文書はすべての所見に適用する。種別が決まったものには、その種別の文書を上乗せする。種別が決まらないものは共通の文書だけで見る。これは評価にもエラーにもならない
+- 全 target 種別に共通の文書はすべての対象と所見に適用する。種別が決まったものには、その種別の文書を上乗せする。種別が決まらないものは共通の文書だけで見る。これは評価にもエラーにもならない
 - プロジェクト固有の規範は、依頼の `references` のうち、その種別で用いるものを読む
 
 ## メタ観点

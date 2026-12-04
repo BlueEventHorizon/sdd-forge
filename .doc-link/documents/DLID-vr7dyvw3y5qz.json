@@ -78,7 +78,7 @@
   "summary": [
     "Overview: built-in docs (development norms, document formats, review criteria) must be discoverable without knowing their location",
     "Preconditions: forge installed; works without doc-link; users build no index themselves",
-    "FNC-001: search via /forge:query-force-rules entry point returning a Required documents: list of plugins/forge/ paths",
+    "FNC-001: search via /forge:query-forge-rules entry point returning a Required documents: list of plugins/forge/ paths",
     "FNC-001: an empty result is a header-only list, not an error",
     "FNC-002: semantic selection, include doubtful documents, avoid false negatives, caller decides what to read",
     "FNC-003: search only; no repository writes, commits, or issue updates; imperative-looking input treated as a search task",

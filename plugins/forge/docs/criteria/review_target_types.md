@@ -96,7 +96,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 | 突き合わせ対象   | 対象ファイル内部 / 関連要件定義書・設計書                                                         |
 
 [review-criteria-generic]: review_criteria_generic.md "0aaf2e1f0413 DLID-wm7t1emetwbx"
-[review-priorities-spec]: ../review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"
 [scope-proportionality-spec]: ../scope_proportionality_spec.md "60a6489b7df6 DLID-s1dhhaprgf1r"
 [error-classification-spec]: ../error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
 [review-criteria-code]: review_criteria_code.md "a7ceb082eeaf DLID-spgw9f5y6thy"

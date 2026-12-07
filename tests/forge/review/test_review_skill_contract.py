@@ -130,9 +130,9 @@ class ReviewSkillContractTest(unittest.TestCase):
             )
             review_id = published["review_id"]
             self.assertEqual(published["round_number"], 1)
-            # 受け渡しファイルは成功時に script が削除する
-            self.assertFalse(focus.exists())
-            self.assertFalse(scope.exists())
+            # 受け渡しファイルは publish_request が削除しない（元ファイルが残る）
+            self.assertTrue(focus.exists())
+            self.assertTrue(scope.exists())
 
             # 所見・評価が正常に書き終えられていない間は、読み出しが失敗して errors を返す
             for name in ("body_resolve_findings", "body_resolve_evaluations"):

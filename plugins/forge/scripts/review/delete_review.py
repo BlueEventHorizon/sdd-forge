@@ -29,20 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_common  # noqa: E402
 
 
-def _invalid_review_id(review_id):
-    """review_id がディレクトリ名 1 つでないときの理由を返す。正しければ ``None``。"""
-    if (
-        review_id in ("", ".", "..")
-        or "/" in review_id
-        or "\\" in review_id
-        or "\0" in review_id
-    ):
-        return f"review_id が不正です（ディレクトリ名 1 つでなければなりません）: review_id={review_id!r}"
-    return None
-
-
 def cmd_delete(args):
-    reason = _invalid_review_id(args.review_id)
+    reason = review_common.invalid_dir_name("review_id", args.review_id)
     if reason:
         return review_common.error(reason)
     path = review_common.review_dir(args.project_root, args.review_id)

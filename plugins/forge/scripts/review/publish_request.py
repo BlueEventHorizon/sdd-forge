@@ -12,8 +12,8 @@
 - ``1/`` — ラウンド 1 の置き場。所見の結果はここへ置かれる（本 script は空の置き場だけを作る）
 
 ``focus`` / ``scope`` は、本体が Write ツールで書いたファイル（``--focus-file`` /
-``--scope-file``）から、内容を加工せずに取り込む。成功したらこの 2 つのファイルを削除する。
-失敗したときは削除しない（作り直せるように残す）。
+``--scope-file``）から、内容を加工せずに取り込む。この 2 つのファイルは、成功時にも失敗時にも
+削除しない。
 
 本 script は REQ-029 の FNC-302・303・305・317 と DM-301・304 の実装である。
 
@@ -114,11 +114,9 @@ def cmd_publish(args):
         )
 
     request = {"targets": args.targets}
-    input_files = []
     for key, file_path in (("focus", args.focus_file), ("scope", args.scope_file)):
         if file_path is None:
             continue
-        input_files.append(file_path)
         try:
             request[key] = _read_text_as_is(file_path)
         except (OSError, ValueError) as exc:
@@ -134,23 +132,13 @@ def cmd_publish(args):
         review_common.publish_json(review_dir / review_common.REQUEST_FILE, request)
         (review_dir / str(FIRST_ROUND)).mkdir()
     except OSError as exc:
-        # 作りかけの <review_id>/ を残さない。入力ファイルは削除しない
+        # 作りかけの <review_id>/ を残す理由は無い。入力ファイルは削除しない
         if review_dir is not None:
             shutil.rmtree(review_dir, ignore_errors=True)
         return review_common.error(f"ファイルを操作できません: {exc}")
 
-    _remove_inputs(input_files)
     review_common.emit({"review_id": review_id, "round_number": FIRST_ROUND})
     return 0
-
-
-def _remove_inputs(paths):
-    """取り込み済みの入力ファイルを削除する。削除できなくても、公開済みの依頼の成否には影響させない。"""
-    for p in paths:
-        try:
-            Path(p).unlink(missing_ok=True)
-        except OSError as exc:
-            print(f"入力ファイルを削除できません: {p}: {exc}", file=sys.stderr)
 
 
 def build_parser():

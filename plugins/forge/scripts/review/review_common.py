@@ -48,6 +48,17 @@ def non_absolute(values):
     return [v for v in values if not Path(v).is_absolute()]
 
 
+def invalid_dir_name(label, value):
+    """値がディレクトリ名 1 つでないときの理由を返す。正しければ ``None``。
+
+    パス区切り・``.``・``..``・空・NUL を含む値は、``.temp/forge/review/`` の外を指しうるため拒む。
+    ``label`` は理由に載せる識別値の呼び名（例: ``review_id``）である。
+    """
+    if value in ("", ".", "..") or "/" in value or "\\" in value or "\0" in value:
+        return f"{label} が不正です（ディレクトリ名 1 つでなければなりません）: {label}={value!r}"
+    return None
+
+
 REQUEST_FILE = "review_request.json"
 RESULT_FILE = "review_result.json"
 EVALUATION_FILE = "evaluate_result.json"

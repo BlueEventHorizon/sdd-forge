@@ -14,6 +14,10 @@ prompt / return value に載せない。依頼は本 script が組み立てて�
 
 終了の値は正常時の ``"0"`` だけであり、エラー値は持たない。``"0"`` が取れないことを異常とする。
 
+``finish`` は、終了の値を記録する前に、戦略書の「調査した範囲」節が依頼のすべての文書
+（要件定義書・設計書・関連する既存の仕様書・ルール文書）と「逆引き」を記録していることを
+確かめる。欠けていれば何も記録せずに失敗する。Agent は節を直して ``finish`` を呼び直せる。
+
 ## 終了コード
 
 | code | 意味                             |
@@ -39,6 +43,12 @@ import tempfile
 from pathlib import Path
 
 EXIT_OK = "0"
+
+# 戦略書が、依頼のすべての文書と逆引きを調べたことを残す節。読んだことの記録が無いと、
+# 読んだ場合と読み飛ばした場合を区別できない
+SURVEY_HEADING = "## 調査した範囲"
+SURVEY_STATES = ("読んだ", "読めなかった")
+SURVEY_REVERSE_LOOKUP = "逆引き"
 
 
 def _emit(payload):
@@ -118,11 +128,64 @@ def cmd_request_path(args):
     return 0
 
 
+def _survey_section(text):
+    """戦略書から「調査した範囲」節の本文を取り出す。節が無ければ ``None``。"""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == SURVEY_HEADING:
+            body = []
+            for rest in lines[i + 1 :]:
+                if rest.startswith("## "):
+                    break
+                body.append(rest)
+            return body
+    return None
+
+
+def _survey_errors(strategy_text, request):
+    """「調査した範囲」節が、依頼のすべての文書と逆引きを記録しているかを検査する。
+
+    読んだことの自己申告を信じるのではなく、記録が欠けていることだけを機械的に検出する。
+    文書は、ファイル名を含み、状態（読んだ / 読めなかった）を持つ行があれば記録済みとする。
+    """
+    section = _survey_section(strategy_text)
+    if section is None:
+        return [f"戦略書に「{SURVEY_HEADING}」節がありません"]
+    errors = []
+    requested = []
+    for key in ("requirement_docs", "design_docs", "related_spec_docs", "rules_docs"):
+        requested.extend(request.get(key) or [])
+    for doc in requested:
+        name = Path(doc).name
+        recorded = any(
+            name in line and any(word in line for word in SURVEY_STATES)
+            for line in section
+        )
+        if not recorded:
+            errors.append(
+                f"「{SURVEY_HEADING}」節に、状態（{' / '.join(SURVEY_STATES)}）を添えた記録がない文書があります: {doc}"
+            )
+    if not any(SURVEY_REVERSE_LOOKUP in line for line in section):
+        errors.append(
+            f"「{SURVEY_HEADING}」節に「{SURVEY_REVERSE_LOOKUP}」の記録がありません（該当なしも記録する）"
+        )
+    return errors
+
+
 def cmd_finish(args):
     paths = _paths(args.output_dir, args.feature)
     strategy = paths["strategy"]
     if not strategy.is_file() or strategy.stat().st_size == 0:
         _emit({"status": "error", "errors": [f"戦略書が書かれていません: {strategy}"]})
+        return 1
+    try:
+        request = json.loads(paths["request"].read_text(encoding="utf-8"))
+        strategy_text = strategy.read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        return _file_error(exc)
+    errors = _survey_errors(strategy_text, request)
+    if errors:
+        _emit({"status": "error", "errors": errors})
         return 1
     if paths["result"].exists():
         _emit(

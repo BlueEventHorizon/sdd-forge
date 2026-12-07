@@ -60,7 +60,16 @@ class StrategyExchangeTest(unittest.TestCase):
             (self.plan_dir / "foo_strategy_request.json").read_text(encoding="utf-8")
         )
 
-    def _write_strategy(self, text="# foo 実装戦略\n"):
+    def _survey(self, *docs, reverse_lookup=True, state="読んだ"):
+        """「調査した範囲」節を持つ戦略書の本文を作る（docs は記録する文書のパス）。"""
+        rows = "".join(f"| {Path(d).name} | {state} |\n" for d in docs)
+        if reverse_lookup:
+            rows += "| 逆引き: foo（plugins/） | 該当なし |\n"
+        return f"# foo 実装戦略\n\n## 調査した範囲\n\n| 対象 | 状態 |\n| --- | --- |\n{rows}\n## アプローチ\n"
+
+    def _write_strategy(self, text=None):
+        if text is None:
+            text = self._survey(self.req, self.des)
         (self.plan_dir / "foo_strategy.md").write_text(text, encoding="utf-8")
 
     # --- open ---------------------------------------------------------------
@@ -263,6 +272,81 @@ class StrategyExchangeTest(unittest.TestCase):
             (self.plan_dir / "foo_strategy_result.json").read_text(encoding="utf-8")
         )
         self.assertEqual(result, {"exit": "0"})
+
+    def _finish_fails_without_recording(self):
+        code, payload = run("finish", *self.identity)
+        self.assertEqual(code, 1)
+        self.assertEqual(payload["status"], "error")
+        self.assertFalse((self.plan_dir / "foo_strategy_result.json").exists())
+        return payload
+
+    def test_finish_without_survey_section_records_nothing(self):
+        """調査した範囲を残していない戦略書は、読んだのか読み飛ばしたのか区別できない。"""
+        self._open()
+        self._write_strategy("# foo 実装戦略\n")
+        payload = self._finish_fails_without_recording()
+        self.assertIn("調査した範囲", payload["errors"][0])
+
+    def test_finish_requires_every_related_spec_doc_in_survey(self):
+        """依頼の関連する既存の仕様書が 1 件でも記録に無ければ、終了の値を記録しない。"""
+        old = self.root / "specs" / "bar" / "design" / "DES-009_bar_design.md"
+        old.parent.mkdir(parents=True, exist_ok=True)
+        old.write_text("# bar\n", encoding="utf-8")
+        self._open("--related-spec-doc", str(old))
+        self._write_strategy()
+        payload = self._finish_fails_without_recording()
+        self.assertTrue(any(str(old.resolve()) in e for e in payload["errors"]))
+
+    def test_finish_requires_every_rules_doc_in_survey(self):
+        rule = self.root / "rules" / "foo_rule.md"
+        rule.parent.mkdir(parents=True, exist_ok=True)
+        rule.write_text("# rule\n", encoding="utf-8")
+        self._open("--rules-doc", str(rule))
+        self._write_strategy()
+        payload = self._finish_fails_without_recording()
+        self.assertTrue(any(str(rule.resolve()) in e for e in payload["errors"]))
+
+    def test_finish_requires_state_on_each_survey_row(self):
+        """文書名があるだけで状態（読んだ / 読めなかった）が無い行は、記録とみなさない。"""
+        self._open()
+        self._write_strategy(self._survey(self.req, self.des, state="あとで"))
+        self._finish_fails_without_recording()
+
+    def test_finish_requires_reverse_lookup_record(self):
+        """逆引きは、該当なしも記録させる。無いと、探したのか探さなかったのか区別できない。"""
+        self._open()
+        self._write_strategy(self._survey(self.req, self.des, reverse_lookup=False))
+        payload = self._finish_fails_without_recording()
+        self.assertIn("逆引き", payload["errors"][0])
+
+    def test_finish_accepts_unreadable_doc_when_recorded(self):
+        """読めなかった文書は、読めなかったと記録すれば通る（読んだことにはしない）。"""
+        self._open()
+        self._write_strategy(self._survey(self.req, self.des, state="読めなかった"))
+        code, _ = run("finish", *self.identity)
+        self.assertEqual(code, 0)
+
+    def test_finish_succeeds_after_survey_is_completed(self):
+        """失敗しても何も記録されないので、節を直して呼び直せる。"""
+        old = self.root / "specs" / "bar" / "design" / "DES-009_bar_design.md"
+        old.parent.mkdir(parents=True, exist_ok=True)
+        old.write_text("# bar\n", encoding="utf-8")
+        self._open("--related-spec-doc", str(old))
+        self._write_strategy()
+        self._finish_fails_without_recording()
+        self._write_strategy(self._survey(self.req, self.des, old))
+        code, _ = run("finish", *self.identity)
+        self.assertEqual(code, 0)
+
+    def test_finish_ignores_survey_text_outside_the_section(self):
+        """節の外に文書名があっても、記録とみなさない。"""
+        self._open()
+        text = (
+            "# foo 実装戦略\n\n## 調査した範囲\n\n| 逆引き | 該当なし |\n\n"
+            f"## 本文\n\n{self.req.name} 読んだ {self.des.name} 読んだ\n"
+        )
+        self._write_strategy(text)
+        self._finish_fails_without_recording()
 
     def test_finish_does_not_overwrite(self):
         self._open()

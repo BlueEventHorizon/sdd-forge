@@ -1,24 +1,24 @@
 {
-  "applied_hash": "01e660f8a4edffa97f5ac6412bef8f072ec2b6c1c0c94ae8f9919d7fae0f16ff",
-  "content_hash": "01e660f8a4edffa97f5ac6412bef8f072ec2b6c1c0c94ae8f9919d7fae0f16ff",
+  "applied_hash": "020468d891631b3a1082efb30b4e508d6d8f55ac44e1faf1ef7447458e63d4ac",
+  "content_hash": "020468d891631b3a1082efb30b4e508d6d8f55ac44e1faf1ef7447458e63d4ac",
   "doc_link_id": "dl-w7qz2q",
   "keywords": [
-    "review の分割実行",
+    "review",
+    "分割実行",
     "単位",
     "持ち分",
-    "種",
-    "関連文書",
     "参照用の文書",
+    "関連文書",
     "review_id",
+    "finding_id",
     "統合",
-    "全文を読む",
-    "既知の限界"
+    "REQ-036"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-  "purpose": "review が大きな対象でも、対象のすべてを実際に読まれる状態にするため、対象を単位に分けて独立した reviewer と evaluator の往復を回し、結果を統合する仕組みの要件を定める。",
+  "purpose": "review の対象が大きくても、対象のすべてを誰かが実際に読むために、対象を単位に分けて独立した reviewer と evaluator の往復を回し、結果を統合する仕組みの要件を定める。",
   "references": [
     {
       "check": {
@@ -79,12 +79,6 @@
   ],
   "sections": [
     {
-      "content_hash": "047b2291671ec000798a694270f895d810d0ccef81c399bb5cd2ad1885baf694",
-      "heading": "FNC-403: 関連は、文書は意味の検索で、コードは構造で求める",
-      "position": 9,
-      "section_id": "dl-93m0ze"
-    },
-    {
       "content_hash": "04a94e964752e01f836160d2f30cebcb79a41021721c5f60f53ff1ae170f3f13",
       "heading": "エラーケース",
       "position": 23,
@@ -103,22 +97,28 @@
       "section_id": "dl-ct8w4n"
     },
     {
+      "content_hash": "163ccc9e2dcbd1b9f5532856ed4377ca591d2e731cd8ad6909d13954bf43eecc",
+      "heading": "FNC-412: 残る見落としを既知の限界として記録する",
+      "position": 21,
+      "section_id": "dl-sa28vs"
+    },
+    {
       "content_hash": "197286881f0c2cebac36e3239eaeed2861c80df663efbe13fb417bd64ea5ec09",
       "heading": "FNC-406: 分割・検索・統合は本体の責務である",
       "position": 13,
       "section_id": "dl-vhs56v"
     },
     {
+      "content_hash": "1c38d244caf40db1eb8267dba922883a6eceb44d26f11f9cdd685c03bca5f592",
+      "heading": "2. 単位の作り方",
+      "position": 7,
+      "section_id": "dl-angt4t"
+    },
+    {
       "content_hash": "2449b148a362296282c49e0cf1d59e81eaeae7992a44255c4337bd0ed6b43ecd",
       "heading": "検証",
       "position": 22,
       "section_id": "dl-xrzsfb"
-    },
-    {
-      "content_hash": "249c6ae3d9de03ac821f8d2b085bf3560d5ece6f48511cd32134a1139f7abc04",
-      "heading": "REQ-036 review の分割実行 要件定義書",
-      "position": 0,
-      "section_id": "dl-t30pzm"
     },
     {
       "content_hash": "2771050786c631ea2223a58c4ed905387d55f1e6bde6851ac8ce4b7f7e81eb30",
@@ -145,34 +145,22 @@
       "section_id": "dl-rs2kae"
     },
     {
-      "content_hash": "47d18dc7c40a85bd6550769cb6203203a6e6e981dfe0eeed38633550e5aba6e6",
-      "heading": "FNC-412: 残る見落としを既知の限界として記録する",
-      "position": 21,
-      "section_id": "dl-sa28vs"
-    },
-    {
-      "content_hash": "48fa3f3016524b90ce0c295a952c3b5f319c5dd573e550081128135c737012ba",
-      "heading": "2. 単位の作り方",
-      "position": 7,
-      "section_id": "dl-angt4t"
-    },
-    {
       "content_hash": "4cf7fb78b780f8ecec7993a80031154442fcdfd511058b23da5b5492d5234548",
       "heading": "用語",
       "position": 3,
       "section_id": "dl-hpfxe4"
     },
     {
-      "content_hash": "5d84a53c02434c10ff138aea55cf663e52d82eb31c6a828d9ad1836e5c0b0616",
-      "heading": "5. 限界",
-      "position": 20,
-      "section_id": "dl-4en3tm"
-    },
-    {
       "content_hash": "656adf0bad8100f4d9c741732b006cfcae4d154a32509f5eb88e9dc9944fb545",
       "heading": "FNC-408: 全対象がどこかの単位の持ち分になることを、script が検証する",
       "position": 15,
       "section_id": "dl-hbz8zs"
+    },
+    {
+      "content_hash": "6f8eb3fab102eda2d8caf0a465c87fc5efb3d69da8977e7159122becd07ccf95",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "dl-r5rfhb"
     },
     {
       "content_hash": "7622bbc169d41ccf33b747107ec9904c8ca7fbb68227936947b8ef99745d3eaa",
@@ -193,16 +181,16 @@
       "section_id": "dl-s8hc7m"
     },
     {
-      "content_hash": "97f17e8e9735eaf580bdb448e748ccf23b782e8d3a56454a9b311dce6fd0c7e1",
-      "heading": "要件一覧",
-      "position": 4,
-      "section_id": "dl-r5rfhb"
-    },
-    {
       "content_hash": "9f587e0525531040aecbdc0cca4a75430632b34939761ddbf2a01d342ca38137",
       "heading": "FNC-409: 統合後の所見と評価は、単位の `review_id` との組で識別する",
       "position": 17,
       "section_id": "dl-paxpqs"
+    },
+    {
+      "content_hash": "a5d5f7a69ed63cea6e893e971a723397a063d65a7d31b5a429b31c6939a54c67",
+      "heading": "5. 限界",
+      "position": 20,
+      "section_id": "dl-4en3tm"
     },
     {
       "content_hash": "d02112888c7bc0729106da7bdd22aff1c0121ef6163a2aa688c95e7d46d9a902",
@@ -217,10 +205,22 @@
       "section_id": "dl-s5saa4"
     },
     {
+      "content_hash": "d659a609e3a31a818582844309517cd1725de13de7318f6b3ffe1ad553c5bb52",
+      "heading": "REQ-036 review の分割実行 要件定義書",
+      "position": 0,
+      "section_id": "dl-t30pzm"
+    },
+    {
       "content_hash": "d8a1adc0ce26e25af7bf106f3eef1d8cfcad72201b2fb58a74b9c5d7e883aac6",
       "heading": "対象システムの性質",
       "position": 2,
       "section_id": "dl-fvrbf6"
+    },
+    {
+      "content_hash": "df5078b47e2f79e2ab261ef9356f323b8d3853cacd8f9aca28a10fdac2642c6d",
+      "heading": "FNC-403: 関連は、文書は意味の検索で、コードは構造で求める",
+      "position": 9,
+      "section_id": "dl-93m0ze"
     },
     {
       "content_hash": "ec978ece273860a1a12e119ca6074b4deac0f27c4beb3c7bc2e32249c7cc1a3a",
@@ -230,25 +230,24 @@
     }
   ],
   "summary": [
-    "概要: 対象が大きいと持ち分を全文読まない問題と、分割実行による解決、既存条項（REQ-029 など）の意味が変わる点",
-    "対象システムの性質: 開発者の端末で使う機構で、品質を費用より優先する",
+    "概要: 大きな対象で持ち分が全文読まれない問題と、分割実行による解決、差分開発として意味が変わる REQ-029 の条項",
     "用語: 単位・持ち分・参照用の文書・単独の検査・関係の検査・種・関連文書の定義",
     "FNC-401: 判断を単独の検査と関係の検査に分け、関係の検査は分けずに網羅する",
-    "FNC-402〜404: 対象のファイルごとに種と関連文書の単位を作る。持ち分の目安は 6 ファイル前後。関連は検索（query-db-specs / query-db-rules）か構造で求め、大きい単位は種を残して関連文書を割る",
-    "FNC-405〜407: 単位ごとに固有の review_id を持つ独立した往復として回す。分割・検索・統合は本体の責務で、持ち分はすべて全文読む",
-    "FNC-408: 全対象がどこかの単位の持ち分になることを script が検証し、漏れがあれば止める。削除されたファイルは対象外",
-    "FNC-409〜411: 統合後の所見と評価を review_id と finding_id の組で識別し、吟味・提示・修正・終端を全単位を合わせて行う。1 単位の失敗で全体が止まる",
-    "FNC-412: 検索の見落としや 3 つ以上の文書にまたがる矛盾など、残る見落としを既知の限界として記録する",
-    "検証・エラーケース: 読まれたかと見つかったかの確認方法、漏れ・検索失敗・単位の失敗の扱い"
+    "FNC-402〜404: 対象のファイルごとに種と関連文書の単位を作る。持ち分は 6 ファイル前後が目安で、関連はセマンティック検索（文書）とディレクトリ構造（コード）で求め、大きい単位は種を残して関連文書を割る",
+    "FNC-405〜407: 単位ごとに固有の review_id で往復を回し、契約は変えない。分割・検索・統合は本体の責務で、持ち分はすべて全文読む",
+    "FNC-408: 全対象がいずれかの単位の持ち分になることを script が検証し、漏れがあれば止まる",
+    "FNC-409〜411: 統合後の所見を review_id と finding_id の組で識別し、吟味・提示・修正を全単位の集合で行い、終端と失敗を全単位を合わせて判断する",
+    "FNC-412: 検索の見落とし、3 つ以上の文書の組み合わせなど、既知の限界の記録",
+    "検証方法（subagent の記録で読まれたかを確認、仕込んだ欠陥の再現率）とエラーケース"
   ],
   "tasks": [
-    "review の分割実行の設計・実装",
-    "review SKILL（本体）の変更",
-    "レビュー対象を単位に分割する処理の実装",
-    "単位ごとの結果の統合・提示・終端判断の設計",
-    "全対象が持ち分に入ることを検証する script の実装",
-    "REQ-029 や REQ-026・REQ-027 との整合確認",
-    "大きな変更や文書群のレビュー"
+    "review の分割実行の設計",
+    "review SKILL（本体）の実装・改修",
+    "reviewer・evaluator の依頼（paths・references）の組み立て",
+    "対象の列挙と持ち分の網羅を検証する script の実装",
+    "複数単位の所見・評価の統合と終端判断の実装",
+    "REQ-029 の条項の差分開発の merge",
+    "分割実行の効果の検証"
   ],
   "title": "REQ-036 review の分割実行 要件定義書"
 }

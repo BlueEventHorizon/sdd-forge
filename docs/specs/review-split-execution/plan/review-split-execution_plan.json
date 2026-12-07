@@ -116,7 +116,7 @@
       "task_id": "TASK-001",
       "title": "文章量の基準（TBD-001・TBD-002）を実測で決める",
       "priority": 95,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [],
       "group_id": null,

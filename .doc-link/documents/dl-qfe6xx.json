@@ -1,0 +1,112 @@
+{
+  "applied_hash": "60f68f9b576a74ac6a42687d147be1fb1e7fe32eca74476b6cc15176b50759bc",
+  "content_hash": "60f68f9b576a74ac6a42687d147be1fb1e7fe32eca74476b6cc15176b50759bc",
+  "doc_link_id": "dl-qfe6xx",
+  "keywords": [
+    "分割実行",
+    "review",
+    "持ち分",
+    "reviewer",
+    "evaluator",
+    "全文読破",
+    "パスとディレクトリ",
+    "代替案の棄却",
+    "ADR-095",
+    "関連文書の検索"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md",
+  "purpose": "大きな対象の review を、パスとディレクトリで割った持ち分に分けて独立に実行し結果を統合する決定（分割実行）の、背景・決定内容・棄却した代替案・影響を記録する ADR。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "60a94a0a30de",
+      "recorded_path": "../design/DES-094_review_split_execution_design.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-7b21gs",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "020468d89163",
+      "recorded_path": "../requirements/REQ-036_review_split_execution.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-w7qz2q",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "1dc591b95717525f12031c1ad84c87ac4b3bd10ad502f277e02144fb750cf9b9",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-796wh7"
+    },
+    {
+      "content_hash": "56062dd717d0046b10d872f92d7ebc02f616450d8196828fea7983b29cec04eb",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "dl-qqnjew"
+    },
+    {
+      "content_hash": "65498d0bc0c277b013c3b2cd14d45e5572d202b8df1418301e5aaf9002d24637",
+      "heading": "ADR-095 review-split-execution の決定記録",
+      "position": 0,
+      "section_id": "dl-k80f54"
+    },
+    {
+      "content_hash": "a6c32e48dfea949c48f9e4a98b7223a724adaae2b4dd03b596d81f8ca2d420ff",
+      "heading": "1. 大きな対象の review を、パスとディレクトリで割った持ち分に分けて実行する",
+      "position": 1,
+      "section_id": "dl-eptaeh"
+    },
+    {
+      "content_hash": "b4711eb824a84015f5c792f79cf73c8d7081557c54ca8439b979df4adb97bbe1",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-x51eg7"
+    },
+    {
+      "content_hash": "f9bdc36254336e0fcef7d5d270c5e7f76aa66340a2f3b86b5494fb18aa0bea60",
+      "heading": "1.3 検討した代替案",
+      "position": 4,
+      "section_id": "dl-axfgpx"
+    }
+  ],
+  "summary": [
+    "コンテキスト: 対象が大きいと reviewer と evaluator が持ち分を全文読まないことを実験で確認した",
+    "93 ファイルの差分では evaluator が 1 ファイルしか全文を読まなかった",
+    "47 文書の縮小版では分割しない実行の読んだ量は持ち分の 0.03〜0.18、分割すると 11 単位中 10 単位が 1.77〜4.13 だった",
+    "決定: 対象を 6 ファイル前後の持ち分に分け、持ち分ごとに独立した reviewer と evaluator を起動して統合する",
+    "持ち分の割り方はパスとディレクトリの構造が基本で、関連や観点では割らない",
+    "6 ファイルは指針であり上限ではなく、対象を切り捨てない",
+    "関連文書の検索は持ち分ごとに行い、結果は参照用として単位に添える",
+    "棄却した代替案: 1 体に全文読破を指示する案、差分と検索で足りるとする案、観点で割る案、関連だけで束を作る案",
+    "実行コストの増加は棄却理由にせず、品質を費用より優先すると定めている",
+    "影響: 読み切りの保証は得られず、持ち分をまたぐ欠陥の再現率は検索に依存し、evaluator は分割単位で未実験"
+  ],
+  "tasks": [
+    "review の分割実行の設計・実装",
+    "大きな対象の review の持ち分の割り方の検討",
+    "reviewer と evaluator の起動単位の設計",
+    "review 対象の分割方針に関する提案の可否判断",
+    "ADR を根拠にした提案見送りの前提確認",
+    "REQ-036 と DES-094 の根拠の確認",
+    "分割実行における関連文書検索の設計"
+  ],
+  "title": "ADR-095 review-split-execution の決定記録"
+}

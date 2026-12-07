@@ -481,7 +481,7 @@ reviewer・evaluator の指示（10.6）の変更は、既存の契約テスト�
 - 契約を変えない既存の部品（M-01・M-60・M-61）は、9 に列挙してある
 - 未確定は TBD-001・TBD-002 の 2 つで、どちらも文章量の基準であり、実測で決める（8）。実装の最初の作業になる
 
-[req-036]: ../requirements/REQ-036_review_split_execution.md "020468d89163 dl-w7qz2q"
+[req-036]: ../requirements/REQ-036_review_split_execution.md "9834657d3a22 dl-w7qz2q"
 [req-016]: ../../agent-review/requirements/REQ-016_agent_review_backend.md "f157e5df4b97 DLID-3bmft1apetsm"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [des-047]: ../../forge/design/DES-047_fix_safety_guardrails_design.md "dacd34651643 DLID-fpfqhpad552k"

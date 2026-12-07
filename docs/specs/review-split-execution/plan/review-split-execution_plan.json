@@ -197,7 +197,7 @@
       "task_id": "TASK-004",
       "title": "全保持物の削除（delete_units.py）を作る",
       "priority": 91,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-003"
@@ -227,7 +227,7 @@
       "task_id": "TASK-005",
       "title": "網羅の検証と単位の一括公開（publish_units.py）を作る",
       "priority": 90,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-002",
@@ -349,7 +349,7 @@
       "task_id": "TASK-009",
       "title": "文章量の計測（measure_files.py）を作る",
       "priority": 75,
-      "status": "in_progress",
+      "status": "pending",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-001"

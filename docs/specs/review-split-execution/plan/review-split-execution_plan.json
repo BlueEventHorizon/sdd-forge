@@ -261,7 +261,7 @@
       "task_id": "TASK-006",
       "title": "全単位の結果の読み出し（resolve_units.py）を作る",
       "priority": 89,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-003",
@@ -294,7 +294,7 @@
       "task_id": "TASK-007",
       "title": "全単位のラウンドの前進（advance_units.py）を作る",
       "priority": 88,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-003",

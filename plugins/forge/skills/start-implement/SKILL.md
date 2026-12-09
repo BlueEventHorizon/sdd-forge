@@ -135,7 +135,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/select_tasks.py" --plan-path "{計画書パ
 
 選ばれるのは、実行可能なタスクだけである（待つタスクは枠を占めず、実行中・実装済み・失敗・完了は選ばれない）。この判定を自分でやり直さない。
 
-- **`units` が空**: 実行可能なタスクが無い事実を利用者に知らせて終了する
+- **`units` が空**: 実行可能なタスクが無い事実を利用者に知らせる。そのうえで、計画書を Read し、すべてのタスクが完了かを確かめる（読むだけで、書き換えない）。すべて完了なら、7.3 へ進む（実装が完成した状態であり、完了にした実行が本起動かどうかによらない）。完了でないタスク（実行中・失敗・先行の未完了）が残るときは、7.3 へ進まず終了する。状態を読めないときは、7.3 へ進まず、その旨を報告して終了する
 - **`units` が空でない**: 選択結果（各タスク実行単位の `kind`・`group_key`・`task_ids`・`done_task_ids`）を、実行の前に利用者へ提示する。承認は求めず、提示したうえでそのまま次へ進む
 
 完了したタスクに依存するタスクは、実行可能になった後の、次の起動の選択で選ばれる。完了を本スキルの中で覚えておく必要は無い。
@@ -479,10 +479,11 @@ commit の確認フローを担うスキルが available-skills にあるとき�
 
 ### 7.3 差分開発の merge 案内
 
-7.2 で「すべて完了した」ときだけ行う。2.4 で `design_docs` と `requirement_docs` に分類した文書が、差分 feature の一時マーカー（`feature_type: temporary-feature`）を持つかを、次の script で判定する。
+7.2 で「すべて完了した」とき、または 1.3 で `units` が空かつすべてのタスクが完了だったときだけ行う。後者では 2.4 を経ていないため、`doc-structure` を、`args` を `dir-of doc_type=design feature={feature}` と `dir-of doc_type=requirement feature={feature}` として呼び、feature の設計書と要件定義書の置き場を求めて、判定の対象にする。2.4 で `design_docs` と `requirement_docs` に分類した文書（後者では上記の置き場）が、差分 feature の一時マーカー（`feature_type: temporary-feature`）を持つかを、次の script で判定する。
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths {設計書・要件定義書のパス}...
+# 1.3 から進んだときは --paths の代わりに --dirs {設計書の置き場} {要件定義書の置き場}
 ```
 
 - **終了コード 0 かつ `any_marker` が `true`** → 差分開発である。実装を経て新旧の仕様を 1 つへ統合する段階に入ったため、報告に merge の案内を含める（`${CLAUDE_PLUGIN_ROOT}/docs/additive_development_spec.md` §4。merge は自動で実行しない）

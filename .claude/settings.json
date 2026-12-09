@@ -38,6 +38,7 @@
       "Bash(git config *)",
       "Bash(git rebase *)",
 
+      "Bash(cd *)",
       "Bash(chown *)",
       "Bash(sudo *)",
       "Bash(kill *)",

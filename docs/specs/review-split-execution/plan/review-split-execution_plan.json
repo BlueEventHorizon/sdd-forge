@@ -408,7 +408,7 @@
       "task_id": "TASK-011",
       "title": "SKILL.md を書き換える（前半）: 引数の説明・対象の列挙・編成・依頼の公開",
       "priority": 72,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-003",
@@ -442,7 +442,7 @@
       "task_id": "TASK-012",
       "title": "SKILL.md を書き換える（後半）: 起動・読み出し・統合・修正・終端と、契約テストの修正",
       "priority": 71,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-011",

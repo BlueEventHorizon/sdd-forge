@@ -3,12 +3,13 @@
 
 ``roster.json`` の各単位（``unit_index`` の昇順）について、既存の ``body_resolve_findings.py``・
 ``body_resolve_evaluations.py``・``count_actionable.py`` を ``<project_root> <review_id> <round_number>``
-で呼ぶ。1 つの単位・1 つの側が失敗しても残りを続けて判定し、失敗を全部集める。3 つとも成功した
-単位だけを ``units`` に載せる。何も書かない。所見・評価の本文は標準出力に載せず、パスと件数だけを返す。
+で呼ぶ。1 つの単位・1 つの側が失敗しても残りを続けて判定し、失敗を全部集める。全単位を ``units``
+に載せ、失敗した単位は読めた側（所見のパス等）だけを持つ。何も書かない。所見・評価の本文は標準出力に載せず、
+パスと件数だけを返す。
 
 失敗した側は ``errors`` に ``unit_index=n review_id=<id> <findings|evaluations|actionable>: <理由>``
 で並べる。既存 script の終了コードが 1 以外（2 を含む）のときは、script の不具合として、その旨を書く。
-1 つでも失敗があれば、標準出力は ``{"errors": [...], "units": [...]}``（``units`` は読めた単位）で、
+1 つでも失敗があれば、標準出力は ``{"errors": [...], "units": [...]}``（``units`` は全単位。失敗した側のキーは持たない）で、
 ``actionable_total`` は返さない（一部の合計を全体の合計に見せない）。
 
 標準出力（成功）は ``{"roster": "<roster.json の絶対パス>", "units": [{"unit_index": n,
@@ -96,7 +97,7 @@ def _path_of(payload):
 
 
 def _resolve_unit(project_root, index, review_id, round_number):
-    """単位 1 つの 3 つの側を判定する。``(読めた単位の dict か None, 失敗の理由の配列)`` を返す。"""
+    """単位 1 つの 3 つの側を判定する。``(読めた側だけを持つ単位の dict, 失敗の理由の配列)`` を返す。"""
     prefix = f"unit_index={index} review_id={review_id}"
     argv = (str(project_root), review_id, str(round_number))
     errors = []
@@ -131,7 +132,7 @@ def _resolve_unit(project_root, index, review_id, round_number):
         else:
             unit["actionable"] = count
 
-    return (None if errors else unit), errors
+    return unit, errors
 
 
 def cmd_resolve(args):
@@ -155,8 +156,7 @@ def cmd_resolve(args):
             args.project_root, index, review_id, args.round_number
         )
         errors.extend(unit_errors)
-        if unit is not None:
-            resolved.append(unit)
+        resolved.append(unit)
 
     if errors:
         review_common.emit({"errors": errors, "units": resolved})

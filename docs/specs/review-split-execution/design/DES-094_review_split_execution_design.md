@@ -391,9 +391,9 @@ M-10 は `project_root` だけを受け取り、M-02 は `project_root` を持�
 
 `roster.json` の各単位について、`body_resolve_findings.py`・`body_resolve_evaluations.py`・`count_actionable.py` を `<project_root> <review_id> <round_number>` で呼ぶ。1 つの単位で失敗しても、残りの単位を続けて判定する（失敗を全部集めるため）。
 
-- 3 つとも成功した単位だけ、`units` に載せる
+- すべての単位を `units` に載せる。失敗した単位は、読めた側（所見のパス等）だけを持ち、失敗した側のキーを持たない。evaluator だけが失敗した単位の所見を、評価を経ていない未評価の所見として報告に載せるため（REQ-036 FNC-411）
 - 失敗した単位は、`errors` に `unit_index=n review_id=<id> <findings|evaluations|actionable>: <既存の script が返した errors を連結した文>` を足す。既存の script の終了コードが 1 以外（2 を含む）のときは、script の不具合として、その旨を `errors` に書く
-- 1 つでも失敗があれば、標準出力を `{"errors": […], "units": […]}`（`units` は読めた単位）にして exit 1 とする。`actionable_total` は成功したときだけ返す（一部の合計を全体の合計に見せない）
+- 1 つでも失敗があれば、標準出力を `{"errors": […], "units": […]}`（`units` は全単位）にして exit 1 とする。`actionable_total` は成功したときだけ返す（一部の合計を全体の合計に見せない）
 
 #### 10.4.3 ラウンドを進める（M-30） dl-9bjg7y
 

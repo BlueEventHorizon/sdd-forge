@@ -2,7 +2,7 @@
 """resolve_units.py の契約テスト（DES-094 §10.3・§10.4.2・§10.7）。
 
 - 全単位の所見・評価が揃っているとき、単位ごとのパスと件数、actionable_total を返して exit 0
-- 1 単位の所見が未完了のとき、残りを判定し、全失敗を errors に並べ、読めた単位を units に添えて exit 1。
+- 1 単位の所見が未完了のとき、残りを判定し、全失敗を errors に並べ、全単位を（読めた側だけ持たせて）units に添えて exit 1。
   actionable_total は返さない
 - roster.json が無い・壊れているとき exit 1
 - 既存 script が終了コード 1 以外で終えたとき、script の不具合として errors に書く
@@ -127,13 +127,31 @@ class ResolveUnitsTest(unittest.TestCase):
         code, payload, stdout = self.resolve()
         self.assertEqual(code, 1)
         self.assertNotIn("actionable_total", payload)
-        self.assertEqual([u["review_id"] for u in payload["units"]], ["rev-a", "rev-c"])
+        self.assertEqual(
+            [u["review_id"] for u in payload["units"]], ["rev-a", "rev-b", "rev-c"]
+        )
+        by_id = {u["review_id"]: u for u in payload["units"]}
+        self.assertNotIn("findings", by_id["rev-b"])
+        self.assertIn("evaluations", by_id["rev-b"])
         # 所見が無い単位 rev-b: findings の失敗だけ（評価・件数は読める）
         joined = "\n".join(payload["errors"])
         self.assertIn("unit_index=2 review_id=rev-b findings:", joined)
         self.assertNotIn("review_id=rev-a", joined)
         self.assertNotIn("review_id=rev-c", joined)
         self.assertNotIn(SECRET, stdout)
+
+    def test_evaluator_failure_keeps_findings_path_of_that_unit(self):
+        # 評価だけが失敗した単位は、評価を経ていない未評価の所見として載せるため、所見のパスを残す
+        self.complete_all()
+        (self.base / "rev-b" / "1" / "evaluate_result.json").unlink()
+        code, payload, _ = self.resolve()
+        self.assertEqual(code, 1)
+        self.assertNotIn("actionable_total", payload)
+        unit = {u["review_id"]: u for u in payload["units"]}["rev-b"]
+        self.assertEqual(
+            unit["findings"], str(self.base / "rev-b" / "1" / "review_result.json")
+        )
+        self.assertNotIn("evaluations", unit)
 
     def test_lists_failures_of_every_unit(self):
         self.write_roster()
@@ -142,7 +160,11 @@ class ResolveUnitsTest(unittest.TestCase):
         code, payload, _ = self.resolve()
         self.assertEqual(code, 1)
         self.assertNotIn("actionable_total", payload)
-        self.assertEqual([u["review_id"] for u in payload["units"]], ["rev-a"])
+        self.assertEqual(
+            [u["review_id"] for u in payload["units"]], ["rev-a", "rev-b", "rev-c"]
+        )
+        for unit in payload["units"][1:]:
+            self.assertEqual(set(unit), {"unit_index", "review_id"})
         errors = payload["errors"]
         for index, rid in ((2, "rev-b"), (3, "rev-c")):
             for side in ("findings", "evaluations", "actionable"):
@@ -188,7 +210,10 @@ class ResolveUnitsTest(unittest.TestCase):
         payload = json.loads(buf.getvalue())
         self.assertEqual(code, 1)
         self.assertNotIn("actionable_total", payload)
-        self.assertEqual([u["review_id"] for u in payload["units"]], ["rev-a", "rev-c"])
+        self.assertEqual(
+            [u["review_id"] for u in payload["units"]], ["rev-a", "rev-b", "rev-c"]
+        )
+        self.assertNotIn("actionable", payload["units"][1])
         self.assertEqual(len(payload["errors"]), 1)
         error = payload["errors"][0]
         self.assertIn("unit_index=2 review_id=rev-b actionable:", error)

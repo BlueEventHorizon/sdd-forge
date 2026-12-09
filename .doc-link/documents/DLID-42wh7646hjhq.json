@@ -1,6 +1,6 @@
 {
-  "applied_hash": "0774e4dfac69ff3a65a83112db5746c9d17d910876824d0f821160e99ee656a4",
-  "content_hash": "0774e4dfac69ff3a65a83112db5746c9d17d910876824d0f821160e99ee656a4",
+  "applied_hash": "dacc44e3b7dfb5af297553166f4dbe34535594f71372537a7cddef56b2bf15d2",
+  "content_hash": "dacc44e3b7dfb5af297553166f4dbe34535594f71372537a7cddef56b2bf15d2",
   "doc_link_id": "DLID-42wh7646hjhq",
   "keywords": [
     "計画書",
@@ -11,14 +11,14 @@
     "temporary-feature",
     "frontmatter",
     "並行状態",
-    "優先度",
-    "requirements_traceability"
+    "requirements_traceability",
+    "priority"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-074_plan_format_design.md",
-  "purpose": "計画書のデフォルトフォーマット（JSON スキーマ・フィールド定義・優先度）と、複数スキルが共有する feature_marker.py の並行状態判定、add_feature_marker.py の一時マーカー書き込みの契約を定める。",
+  "purpose": "計画書の JSON 形式（スキーマ・フィールド・優先度）と、feature_marker.py の並行状態判定・add_feature_marker.py の一時マーカー書き込みの契約を定める設計文書。",
   "references": [
     {
       "check": {
@@ -113,12 +113,6 @@
       "section_id": "DLID-zfmpsg19gvba"
     },
     {
-      "content_hash": "393eea285d5b83ab29877f5eded2bf2781ee12333541332b85a4badc10ffb980",
-      "heading": "計画書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-89nwcbbnh6wz"
-    },
-    {
       "content_hash": "44953c62b90a449147c1de21b1114eeffcb1e10c2c8c8784bb1a5c0bb669faa2",
       "heading": "追加 feature の計画書（frontmatter を付与しない）",
       "position": 2,
@@ -135,6 +129,12 @@
       "heading": "frontmatter の解析",
       "position": 11,
       "section_id": "DLID-5yq8gcm2pq9m"
+    },
+    {
+      "content_hash": "b89feff1ed47692917291a7f8a552cbde7fe5ebd4feff34829efe209638b0830",
+      "heading": "計画書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-89nwcbbnh6wz"
     },
     {
       "content_hash": "bedc596b216cea4852fc031dbe8aec0d395f5d3dba51afb2bca27fa399f39abb",
@@ -186,25 +186,24 @@
     }
   ],
   "summary": [
-    "計画書に JSON を採用する理由（構造化データ・機械的なパース・更新）",
+    "計画書に JSON を採用する理由（機械的パース・更新、script への一元化）",
     "追加 feature の計画書には frontmatter を付与せず、要件定義書の feature_type で判定する",
-    "トップレベルキーは requirements_traceability / design_traceability / tasks のみ許容",
-    "{feature}_plan.json の JSON スキーマ例",
-    "requirements_traceability・design_traceability・tasks のフィールド定義表",
-    "status の値と遷移の参照先（REQ-024・DES-088）",
-    "優先度 1-99 の目安（高・中・低）",
+    "{feature}_plan.json のスキーマ（requirements_traceability / design_traceability / tasks）",
+    "tasks の各フィールド定義（task_id・priority・status・depends_on・group_id・build_check 等）",
+    "status の値と遷移の参照先（REQ-024 FNC-002、DES-088 6.3）",
+    "優先度の目安（70-99 高、40-69 中、1-39 低）",
     "feature_marker.py の frontmatter 解析と 3 値判定（並行状態にある・ない・解析失敗）",
-    "解析失敗の列挙と、キー順序で結果が変わってはならない規則",
-    "add_feature_marker.py による一時マーカーの書き込み契約（冪等・検証・失敗時の扱い）"
+    "解析失敗として扱う条件と、キーの順序で結果が変わってはならない要件",
+    "add_feature_marker.py による一時マーカーの冪等な書き込みと検証"
   ],
   "tasks": [
     "計画書（plan.json）の作成・検証",
-    "start-plan での計画書フォーマットの確認",
-    "start-implement での計画書の読み取り・ステータス更新",
+    "start-implement の計画書消費処理の実装・レビュー",
     "feature_marker.py の実装・修正",
     "add_feature_marker.py の実装・修正",
-    "差分開発の一時マーカー付与・並行状態の判定",
-    "計画書フォーマットのレビュー"
+    "start-requirements・start-design での一時マーカー付与",
+    "計画書フォーマットの変更・レビュー",
+    "差分 feature の並行状態判定の呼び出し側の実装"
   ],
   "title": "計画書 デフォルトフォーマット"
 }

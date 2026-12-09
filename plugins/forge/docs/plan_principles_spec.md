@@ -46,7 +46,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 2. `design_traceability` — 設計トレーサビリティマトリクス
 3. `tasks` — タスク一覧
 
-**上記以外のキーは追加しないこと。** タスク実行に不要な情報（依存関係図、概要説明等）は記載しない。必要な情報はすべてタスクの各フィールドに含める。計画書には追加 feature 用の frontmatter も付与しない（[frontmatter_format.md][frontmatter-format] §1.3）。
+**上記以外のキーは追加しないこと。** タスク実行に不要な情報（依存関係図、概要説明等）は記載しない。必要な情報はすべてタスクの各フィールドに含める。計画書には追加 feature 用の frontmatter も付与しない。
 
 ### トレーサビリティの 2 つの配列 DLID-ses1djywd1s3
 
@@ -354,8 +354,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 ### 追加 feature の計画書 DLID-ec9yzsk5466p
 
-計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する（[frontmatter_format.md][frontmatter-format] §1.3）。
+計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。
 
 [document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
 [additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"

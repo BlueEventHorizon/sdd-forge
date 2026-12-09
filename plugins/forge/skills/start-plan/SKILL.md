@@ -248,7 +248,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **候補 JSON の組み立てと書き込み**:
 
-1. **候補 JSON を組み立てる**: `requirements_traceability` / `design_traceability` / `tasks` の 3 キーを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` を辿って判定できる。`frontmatter_format.md` §1.3 参照）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
+1. **候補 JSON を組み立てる**: `requirements_traceability` / `design_traceability` / `tasks` の 3 キーを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
 2. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
 3. **生成 script を 1 回実行する**。script が構造検証（3 キーのみ・`tasks[]` 必須フィールド・enum 値等）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 

@@ -84,7 +84,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths 
 
 - **持つ（差分開発）**: 以下を Read し、旧仕様の置き換え・merge 手順を把握したうえで後続に進む。設計書にも同じ一時マーカーを付ける（2.2）
   - `${CLAUDE_PLUGIN_ROOT}/docs/additive_development_spec.md` — 追加開発ワークフロー仕様（§2「設計は要件から組み立てる」を含む）
-  - `${CLAUDE_PLUGIN_ROOT}/docs/frontmatter_format.md` の §1.2 — `feature_type: temporary-feature` 定義
+  - `${CLAUDE_PLUGIN_ROOT}/docs/frontmatter_format.md` の §1.1 — `feature_type: temporary-feature` 定義
 - **持たない**: ここでは設計書に一時マーカーを付けない。Phase 3 で設計が差分開発と分かった場合に付ける
 
 ### 設計の完全新規の判定
@@ -181,7 +181,15 @@ Step 1 の承認後、設計書ファイルを作り、以降の成果物はこ�
 - **作成場所**: 事前準備「出力先の解決」で確定した出力先ディレクトリ
 - **フォーマット**: Markdown (.md) ファイル
 - **ファイル名**: `{設計ID}_{対象名}_design.md`（例: `DES-001_session_expiry_design.md`）。`{対象名}` は英語のスネークケースで、**その設計が扱う対象を表す名前**とする。一覧を見た人が中身を推測できること。`impl` `detail` 等の内容を示さない名前を使わない
-- **差分開発の場合（事前準備「差分開発かどうかの確認」で要件定義書が一時マーカーを持つ、または Phase 3 で設計が差分開発と分かった）**: `${CLAUDE_PLUGIN_ROOT}/docs/frontmatter_format.md` §1.2 が定義する `feature_type: temporary-feature` frontmatter を文書先頭（`# {設計ID} ...` 見出しより前）に付与する。feature_note は本設計書が対象範囲における現在の設計であることを述べ、対応する要件定義書（REQ-xxx。差分 feature のものがあればそれ）と食い違う場合は要件定義書に従うと添える。どちらにも当たらない場合は付与しない。
+- **差分開発の場合（事前準備「差分開発かどうかの確認」で要件定義書が一時マーカーを持つ、または Phase 3 で設計が差分開発と分かった）**: 設計書ファイルを作った後、次の script で、一時マーカー（`feature_type: temporary-feature` と `feature_note`。文言は `${CLAUDE_PLUGIN_ROOT}/docs/frontmatter_format.md` §1.1）を設計書の frontmatter へ書き込む。Edit で自分で書かない。どちらにも当たらない場合は付与しない。
+
+  ```bash
+  python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {設計書のパス}
+  ```
+
+  - **終了コード 0**: マーカーが付いている（書き込んだ後に読み取れることを script が検証済み）
+  - **終了コード 1**: 付与できていない。JSON の `errors` をそのまま利用者へ伝える。原因が文書の frontmatter なら直してやり直す。それ以外（付与する文言の定義側の不具合、書き込みの取り消し等）は直さず、報告して止まる。推測で「付いた」としない
+  - **終了コード 2**: 引数を受理できていない。呼び出しの誤りなので、パスを直してやり直す
 
 **禁止事項・よくある失敗パターン**: `design_principles_spec.md`「記載してはいけない内容」「よくある失敗パターン」節に従う（事前準備で読み込み済み）。
 

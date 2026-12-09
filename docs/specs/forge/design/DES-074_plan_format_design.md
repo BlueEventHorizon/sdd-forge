@@ -8,7 +8,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 作成原則: [plan_principles_spec.md][plan-principles-spec]
 
-本文書は、計画書の形式と、複数のスキルが共有する `feature_marker.py` の並行状態判定の契約を定義する開発文書である（配布物ではない）。AI はランタイムでこの文書を読まない。計画書を消費する `start-implement` の script の契約は、[DES-088][des-088] が定める。
+本文書は、計画書の形式と、複数のスキルが共有する `feature_marker.py` の並行状態判定の契約・`add_feature_marker.py` の一時マーカーの書き込みの契約を定義する開発文書である（配布物ではない）。AI はランタイムでこの文書を読まない。計画書を消費する `start-implement` の script の契約は、[DES-088][des-088] が定める。
 
 要件: [REQ-024 実装計画書 要件定義書][req-024]
 
@@ -31,7 +31,6 @@ doc_link_id: DLID-42wh7646hjhq
 
 トップレベルキーは `requirements_traceability` / `design_traceability` / `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
 
-frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md][additive-development-spec] §1 適用条件
 
 ---
@@ -158,6 +157,15 @@ frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 **キーの順序で判定結果が変わってはならない。** `frontmatter_format.md` §2.3 は `feature_type` と `doc_status` の併記を許可し、キーの順序を制約していない。`feature_note` はリスト値を持つため後続行がインデントされるが、これも `feature_type` の抽出に影響してはならない。規約が許可している書式のいずれかで解析が失敗する実装は、この契約に違反する。
 
 解析失敗は「並行状態にない」と区別する（REQ-025 FNC-005）。並行状態にあるかを判定できないまま実装へ進むと、実装者は旧仕様に従って実装しうる。呼び出し側は、判定できないとき、先へ進まずに、対象のパスと理由を伝える。
+
+### 一時マーカーの書き込み dl-ke96gq
+
+マーカーを書く側は、AI の Edit に任せない。位置・綴り・重複・既存の frontmatter（`doc_link_id` 等）との共存は決定論的に決まるため、共有 script（`plugins/forge/scripts/doc_structure/add_feature_marker.py`）が書く。`/forge:start-requirements`（要件定義書）と `/forge:start-design`（設計書）が、マーカーを付ける箇所でこの script を呼ぶ。
+
+- 付与する文言の正本は [frontmatter_format.md][frontmatter-format] §1.1 である。要件定義書と設計書で同じ文言を使うので、script は文書の種別を受け取らない。§1.1 の yaml ブロックを読んで書き込み、文言を複製しない
+- 既存の frontmatter があればその内側へ足し、無ければ先頭に新設する。付与済みの文書には何もしない（冪等）
+- 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
+- 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "33e1e8046cdc DLID-t8jcg5jkb5mj"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "59241ebe17cb DLID-f8gem0wa3ac4"

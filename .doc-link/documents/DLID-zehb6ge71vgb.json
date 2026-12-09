@@ -1,15 +1,15 @@
 {
-  "applied_hash": "f1c15e9bfe0dfb26ceaaf03f1d027222638fcc1b0cfe11dd89701f0f20e4e83b",
-  "content_hash": "f1c15e9bfe0dfb26ceaaf03f1d027222638fcc1b0cfe11dd89701f0f20e4e83b",
+  "applied_hash": "2de3137136cbeba39da23e724ea2572a3e8822c814974fc161cd405c0490c96f",
+  "content_hash": "2de3137136cbeba39da23e724ea2572a3e8822c814974fc161cd405c0490c96f",
   "doc_link_id": "DLID-zehb6ge71vgb",
   "keywords": [
-    "implementation plan",
-    "task",
-    "dependency",
-    "priority",
-    "task group",
-    "traceability",
-    "progress state",
+    "実装計画書",
+    "タスク",
+    "依存関係",
+    "優先度",
+    "進行状態",
+    "トレーサビリティ",
+    "タスクグループ",
     "executor agent",
     "start-plan",
     "start-implement"
@@ -18,7 +18,7 @@
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-  "purpose": "Defines what an implementation plan must hold: tasks, dependencies, deterministic next-task selection, traceability, task granularity, document paths, transience, and task groups.",
+  "purpose": "実装計画書が保持すべき情報（タスク・依存・進行状態・トレーサビリティ・タスクグループ等）を定め、start-plan が作り start-implement が消費する計画書の要件を示す。",
   "references": [
     {
       "check": {
@@ -71,12 +71,6 @@
       "section_id": "DLID-nm82ax96h21w"
     },
     {
-      "content_hash": "17a05137b7b2794ba39504cdb2e1933258d43358d1bc35960e6a9c244d85810d",
-      "heading": "REQ-024 実装計画書 要件定義書",
-      "position": 0,
-      "section_id": "DLID-d7vyj47j9crf"
-    },
-    {
       "content_hash": "2abfff5f12587b0aa525564646e37e5a630965b2a1017ad74edd077e7d1af794",
       "heading": "FNC-006: 計画書の一時性",
       "position": 10,
@@ -101,10 +95,22 @@
       "section_id": "DLID-5b46t1ygzs7b"
     },
     {
+      "content_hash": "5ebbca3f179db1967f9dc54277c62c99a211907c756507442526a9c63b7f9f25",
+      "heading": "REQ-024 実装計画書 要件定義書",
+      "position": 0,
+      "section_id": "DLID-d7vyj47j9crf"
+    },
+    {
       "content_hash": "648a3f422b76c4f662ee7236efa0f866267287d9d86721c788ce836d02ff4868",
       "heading": "FNC-008: タスクグループ",
       "position": 12,
       "section_id": "DLID-xbe5cg11v3b0"
+    },
+    {
+      "content_hash": "69a869ec4d2144f645326627e50aaffa5ead1138170413ca67f764ac6019c1d7",
+      "heading": "3. 機能要件",
+      "position": 4,
+      "section_id": "DLID-e576kkv3zcpq"
     },
     {
       "content_hash": "6b73514b1835608395cf0437a3e9fa5a52da8c53d6a6ec020091fa8f5726d762",
@@ -113,10 +119,10 @@
       "section_id": "DLID-pe4jmfx4589a"
     },
     {
-      "content_hash": "6f954a2fc8bbd8c7c855eb9bf3a1480f155c682f7f88bbe2f8ce6844b4052525",
-      "heading": "3. 機能要件",
-      "position": 4,
-      "section_id": "DLID-e576kkv3zcpq"
+      "content_hash": "9b2a408d9fc1658e29ee241d183cea8ee54f65ca113bfd1b89dc2dd5539bf52e",
+      "heading": "FNC-007: 差分 feature の識別子を持たない",
+      "position": 11,
+      "section_id": "DLID-38kgmvzsazpq"
     },
     {
       "content_hash": "a6ebe0f1a575fe5cfb64fa13394054cece3688a8d6afe1c13d4fe190dec6085a",
@@ -129,12 +135,6 @@
       "heading": "FNC-005: 実装に必要な文書の指定",
       "position": 9,
       "section_id": "DLID-kzaq593wnrbw"
-    },
-    {
-      "content_hash": "dc22576c1fc9b7649b901a8140d525ec7ee3360226d26e9c92015e6826f33c95",
-      "heading": "FNC-007: 差分 feature の識別子を持たない",
-      "position": 11,
-      "section_id": "DLID-38kgmvzsazpq"
     },
     {
       "content_hash": "e6c89ec08559ea258f2eaaec72e5c159aeedc6c78fb710667d0f62876b2f8542",
@@ -150,23 +150,26 @@
     }
   ],
   "summary": [
-    "Overview: plan created by start-plan and consumed by start-implement; JSON format; scope of the target system",
-    "FNC-001: tasks have unique identifiers, priorities, and dependencies",
-    "FNC-002: next executable task is uniquely determined; progress states including implemented and failed",
-    "FNC-003: traceability among requirements, designs, and tasks, with detection of missing tasks",
-    "FNC-004: task granularity executable by a single executor agent",
-    "FNC-005: each task holds paths of documents needed for implementation",
-    "FNC-006: plan is a transient working file that may be discarded",
-    "FNC-007: plan holds no differential feature identifier",
-    "FNC-008: task groups as units of selection, build check, and review"
+    "計画書の位置づけ（start-plan が作成、start-implement が消費）",
+    "前提条件：計画書のファイル形式は JSON",
+    "FNC-001 タスクの識別子・優先度・依存タスク",
+    "FNC-002 進行状態（未着手・実行中・実装済み・完了・失敗）と実行可能タスクの一意な決定",
+    "FNC-003 要件・設計・タスクのトレーサビリティと欠落検出",
+    "FNC-004 タスクの粒度（単一の executor agent で完結）",
+    "FNC-005 タスクごとの必要文書パスの保持",
+    "FNC-006 計画書の一時性（破棄するか残すかは利用者が選ぶ）",
+    "FNC-007 差分 feature の識別子を持たない",
+    "FNC-008 タスクグループ（ビルドが通る単位、選択・確認・レビューの単位）"
   ],
   "tasks": [
-    "Creating an implementation plan with start-plan",
-    "Implementing tasks with start-implement",
-    "Designing the plan JSON schema",
-    "Reviewing an implementation plan",
-    "Selecting the next executable task",
-    "Checking traceability of requirements to tasks"
+    "実装計画書の作成（start-plan）",
+    "計画書に基づく実装の実行（start-implement）",
+    "計画書の設計・フォーマットの検討",
+    "実行可能タスクの決定ロジックの実装",
+    "トレーサビリティ検査の実装",
+    "タスクグループ単位のレビュー・ビルド確認",
+    "計画書と差分 feature の関係の判定",
+    "計画書の要件レビュー"
   ],
   "title": "REQ-024 実装計画書 要件定義書"
 }

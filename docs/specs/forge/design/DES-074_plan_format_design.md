@@ -27,7 +27,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 追加 feature の計画書（frontmatter を付与しない） DLID-bj51jfdsfh51
 
-計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、`requirements_traceability` が参照する要件定義書の `feature_type: temporary-feature` frontmatter で辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` frontmatter を辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
 
 トップレベルキーは `requirements_traceability` / `design_traceability` / `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
 

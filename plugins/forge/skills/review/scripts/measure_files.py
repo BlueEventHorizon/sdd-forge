@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""持ち分と参照用の文書の文章量を数え、基準の超過を返す（DES-094 M-02）。
+
+各ファイルを UTF-8 で読み、文字数（``len`` の値。改行も 1 文字として数え、変換しない）を数える。
+``owned_chars``・``references_chars`` はそれぞれのグループの合計で、同じパスが両方に現れても
+それぞれに数える。何も書かない（読み取りだけ）。
+
+読めない（存在しない・ファイルでない・権限が無い）・UTF-8 でない・絶対パスでないものがあれば、
+すべてを ``errors`` に並べて失敗する（部分的な結果は返さない）。
+
+## 終了コード
+
+| code | 意味                                                             |
+| ---- | ---------------------------------------------------------------- |
+| 0    | 数えた（標準出力に files・owned_chars・references_chars・超過）  |
+| 1    | 区別のないエラー（標準出力の ``errors`` に理由）                 |
+| 2    | 引数を受理できない（``argparse``。``--owned`` の指定が無い場合） |
+
+Usage:
+    python3 measure_files.py --owned P [P ...] [--references R [R ...]]
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roster_store  # noqa: E402
+
+review_common = roster_store.review_common
+
+# 基準（文字数）。値の出どころは DES-094 §8 の TBD-001・TBD-002 の決定。
+# 140,749 字は、大きな対象で数えた「持ち分が全文読まれた単位の最大」であり、確かめられた最大である。
+# 読まれなくなる上限ではない（超えたら割る向きの、安全側の値）。
+OWNED_LIMIT_CHARS = 140749
+# TBD-002 は暫定: 参照用の文書の基準は TBD-001 と同じ値を文字数で使う。数と文字数のどちらが適切かは実測していない。
+REFERENCES_LIMIT_CHARS = 140749
+
+
+def _count(path, errors):
+    """ファイルの文字数を返す。読めなければ errors へ理由を足して ``None``。"""
+    try:
+        return len(Path(path).read_bytes().decode("utf-8"))
+    except UnicodeDecodeError:
+        errors.append(f"UTF-8 として読めません: {path}")
+    except OSError as exc:
+        errors.append(f"読めません: {path} ({exc.strerror or exc})")
+    return None
+
+
+def cmd_measure(args):
+    owned = args.owned
+    references = args.references
+    errors = []
+    for label, values in (("owned", owned), ("references", references)):
+        for value in roster_store.non_absolute(values):
+            errors.append(f"{label} のパスが絶対パスではありません: {value}")
+    if errors:
+        return review_common.error(*errors)
+
+    files = []
+    totals = {}
+    for label, values in (("owned", owned), ("references", references)):
+        total = 0
+        for value in values:
+            chars = _count(value, errors)
+            if chars is None:
+                continue
+            files.append({"path": value, "chars": chars})
+            total += chars
+        totals[label] = total
+    if errors:
+        return review_common.error(*errors)
+
+    review_common.emit(
+        {
+            "files": files,
+            "owned_chars": totals["owned"],
+            "references_chars": totals["references"],
+            "owned_over": totals["owned"] > OWNED_LIMIT_CHARS,
+            "references_over": totals["references"] > REFERENCES_LIMIT_CHARS,
+        }
+    )
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser()
+    # nargs="*": 値なしのときも引数の誤り（2）にせず、空として扱う
+    parser.add_argument("--owned", nargs="*", action="extend", required=True)
+    parser.add_argument("--references", nargs="*", action="extend", default=[])
+    return parser
+
+
+def run_cli(argv=None):
+    return cmd_measure(build_parser().parse_args(argv))
+
+
+if __name__ == "__main__":
+    raise SystemExit(run_cli())

@@ -325,7 +325,7 @@
       "task_id": "TASK-008",
       "title": ".temp/ を無視していない git リポジトリでの網羅検証の誤検出を確かめる",
       "priority": 87,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-005"
@@ -349,7 +349,7 @@
       "task_id": "TASK-009",
       "title": "文章量の計測（measure_files.py）を作る",
       "priority": 75,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-001"

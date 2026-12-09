@@ -478,7 +478,7 @@
       "task_id": "TASK-013",
       "title": "単位 1 つの流れの実行検証（S-03・A-01・A-02）",
       "priority": 70,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-012",

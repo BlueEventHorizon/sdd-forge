@@ -1,24 +1,23 @@
 {
-  "applied_hash": "867507803b4ad33a2c99cdb8b07550bd5bf4bb63a6f03fb3afa878a5f47bb9a7",
-  "content_hash": "867507803b4ad33a2c99cdb8b07550bd5bf4bb63a6f03fb3afa878a5f47bb9a7",
+  "applied_hash": "75fe6e82b5364124aeea24423933bd9c6b9a690c40405a209e4e54822a01a041",
+  "content_hash": "75fe6e82b5364124aeea24423933bd9c6b9a690c40405a209e4e54822a01a041",
   "doc_link_id": "DLID-jtc4qnjwbdxf",
   "keywords": [
-    "frontmatter",
     "feature_type",
-    "temporary-feature",
     "feature_note",
+    "temporary-feature",
     "doc_status",
     "draft",
     "not_implemented",
-    "additive feature",
-    "merge",
-    "key collision"
+    "frontmatter",
+    "差分 feature",
+    "一時マーカー"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/frontmatter_format.md",
-  "purpose": "Single source of truth for frontmatter keys attached to requirement and design documents in additive feature development: feature_type, feature_note, and doc_status.",
+  "purpose": "差分 feature 運用で要件定義書・設計書に付与する frontmatter キー（feature_type・feature_note・doc_status）の定義を一箇所に集約し、記法・値域・付与対象・解除条件を定める。",
   "references": [
     {
       "check": {
@@ -37,89 +36,81 @@
   ],
   "sections": [
     {
-      "content_hash": "0a35bbcae78b3bf07fdad970c2231f6e82006b8f05dd3fd0abc4f05a10a013c1",
-      "heading": "追加 feature frontmatter 定義",
-      "position": 0,
-      "section_id": "DLID-mtbb2d3xdgax"
-    },
-    {
-      "content_hash": "1b694a810b3999e4e63da138e90c0aed14cae1a5b63978ac48bd4a18f7700add",
-      "heading": "2. doc_status（文書のライフサイクル状態マーカー）",
-      "position": 5,
-      "section_id": "DLID-t8x7fvx8m2b7"
-    },
-    {
-      "content_hash": "42b8926f1b3445be339a7b424e82626e142fb7dbd4dad21b1fc96b243c678fb9",
-      "heading": "2.4 解除条件",
-      "position": 9,
-      "section_id": "DLID-s3yffrn5eq6p"
-    },
-    {
-      "content_hash": "51402d71ea29d93742c1936c6375d2d2804e556285083c5151d9813365140c66",
-      "heading": "1.2 設計書（Markdown）",
-      "position": 3,
-      "section_id": "DLID-xs2z21epncd1"
-    },
-    {
-      "content_hash": "54eb22b1614929390dbafff2b6afe1c903afdebc4fa1fae9fb7f7e2d1a74662e",
+      "content_hash": "4148413aff6528a13dff71f552fa1479554d18f72909a039804eb35febadbce3",
       "heading": "1. feature_type（差分 feature の一時マーカー）",
       "position": 1,
       "section_id": "DLID-64qm6d9a3mg5"
     },
     {
-      "content_hash": "594d3cdb147971279b3022c3f5a54ebaecb778d815a1b0f67c59d33164694bca",
-      "heading": "2.2 付与対象",
-      "position": 7,
-      "section_id": "DLID-gw3nypssq7t1"
+      "content_hash": "42b8926f1b3445be339a7b424e82626e142fb7dbd4dad21b1fc96b243c678fb9",
+      "heading": "2.4 解除条件",
+      "position": 8,
+      "section_id": "DLID-s3yffrn5eq6p"
     },
     {
-      "content_hash": "aaae920fa6acb956a5da1c5a8d9189baf285f31cebfe5b27f67e25bba8fbd7aa",
-      "heading": "2.1 値域",
-      "position": 6,
-      "section_id": "DLID-qj8xpwt6jyhb"
+      "content_hash": "57491e78478ae086193c42bbc3d68ad3b0526ca2f52f46f1e43628a1eb528bad",
+      "heading": "2. doc_status（文書のライフサイクル状態マーカー）",
+      "position": 4,
+      "section_id": "DLID-t8x7fvx8m2b7"
     },
     {
-      "content_hash": "b697fb074dbf74b2d61a16aaea665c92e73650503b57dbfbc5653bf7a0e7096f",
-      "heading": "1.1 要件定義書（Markdown）",
+      "content_hash": "a250b8bc490935507054190ec4899f392e933be3aed1a620c017444b37aa7325",
+      "heading": "1.1 要件定義書・設計書（Markdown）",
       "position": 2,
       "section_id": "DLID-k0zm5s43evq4"
     },
     {
+      "content_hash": "aaae920fa6acb956a5da1c5a8d9189baf285f31cebfe5b27f67e25bba8fbd7aa",
+      "heading": "2.1 値域",
+      "position": 5,
+      "section_id": "DLID-qj8xpwt6jyhb"
+    },
+    {
+      "content_hash": "b1d309ba2fcc727c3d743a8a5e8015d942ab0c9e6b67cab0ea3a1ebde4e4b6bd",
+      "heading": "2.2 付与対象",
+      "position": 6,
+      "section_id": "DLID-gw3nypssq7t1"
+    },
+    {
+      "content_hash": "b330ff412814d3e14275e5c47ce5ee50cf237103f784cdebc0f3264412560013",
+      "heading": "1.2 計画書（frontmatter を付与しない）",
+      "position": 3,
+      "section_id": "DLID-zbs6pkr4ph7r"
+    },
+    {
+      "content_hash": "d14e7df4f1e28ebaebf20226a4edd60bae3f0ddd76e51ce8823b5be2cab8c36a",
+      "heading": "追加 feature frontmatter 定義",
+      "position": 0,
+      "section_id": "DLID-mtbb2d3xdgax"
+    },
+    {
       "content_hash": "dcf11553e0947d14a528c1a64b5f092fb36ccb9e80ef2f0dae8a51621c60d5a7",
       "heading": "2.3 記法",
-      "position": 8,
+      "position": 7,
       "section_id": "DLID-syzf2fybw615"
     },
     {
       "content_hash": "e2c9c582cc615875ca174be30caca392220d254f883f5bba67b34d87a72d9aa0",
       "heading": "3. 他のツールのキーとの衝突回避",
-      "position": 10,
+      "position": 9,
       "section_id": "DLID-bj3cgenw0m2f"
-    },
-    {
-      "content_hash": "e2fc1d86e4880319c37011286a7fa7bc8d3fa5e0245fbb7e7296f4ff60308879",
-      "heading": "1.3 計画書（frontmatter を付与しない）",
-      "position": 4,
-      "section_id": "DLID-zbs6pkr4ph7r"
     }
   ],
   "summary": [
-    "Scope: key definitions only; criteria and merge procedure live elsewhere",
-    "feature_type temporary-feature marker and its judgment principle",
-    "feature_note templates for requirement documents",
-    "feature_note templates for design documents",
-    "Plans carry no frontmatter; their feature status is traced via requirement or design documents",
-    "doc_status key as an independent lifecycle marker",
-    "doc_status value domain: draft and not_implemented, omission meaning complete",
-    "doc_status targets, notation and removal conditions",
-    "Key naming to avoid collisions with other tools frontmatter keys"
+    "feature_type: temporary-feature による差分 feature の一時マーカーの定義",
+    "要件定義書と設計書で共通の feature_note の文言と記法",
+    "計画書には frontmatter を付与せず、紐づく要件定義書・設計書から追加 feature かを辿って判定する",
+    "doc_status の値域（draft / not_implemented）と、キー省略時は完了とみなす扱い",
+    "doc_status の付与対象（要件定義書・設計書）と feature_type との併記記法",
+    "doc_status の解除条件（キーの除去のみで本文は書き換えない）",
+    "他ツールのキーとの衝突を避けるための命名理由"
   ],
   "tasks": [
-    "Creating or updating additive feature requirement documents",
-    "Creating or updating additive feature design documents",
-    "Setting or removing doc_status on documents",
-    "Judging whether a plan belongs to an additive feature",
-    "Reviewing document frontmatter"
+    "差分 feature の要件定義書・設計書の作成",
+    "frontmatter への feature_type・feature_note の付与",
+    "doc_status の付与・解除",
+    "差分 feature の判定結果のレビュー",
+    "計画書が追加 feature のものかの判定"
   ],
   "title": "追加 feature frontmatter 定義"
 }

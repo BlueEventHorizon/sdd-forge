@@ -1,6 +1,6 @@
 {
-  "applied_hash": "776f3c99a799ed4ae4e251af404916659dc9da62b38581262ac05849faf71567",
-  "content_hash": "776f3c99a799ed4ae4e251af404916659dc9da62b38581262ac05849faf71567",
+  "applied_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
+  "content_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
   "doc_link_id": "DLID-cbr02jpbxfcs",
   "keywords": [
     ".doc_structure.yaml",
@@ -9,16 +9,16 @@
     "doc_type",
     "patterns.exclude",
     "target_glob",
-    "glob pattern",
     "resolve_doc_structure.py",
-    "feature-based structure",
-    "plan exclusion"
+    "doc_structure_version",
+    "Feature-Based",
+    "plan の除外"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/doc_structure_format.md",
-  "purpose": "Specifies the .doc_structure.yaml format that declares document locations and types, used by forge to resolve paths for creation, review, feature detection, and search index targets.",
+  "purpose": ".doc_structure.yaml の配置・スキーマ・doc_type の宣言規則と、forge が置き場や検索対象パスをそこから解決する方法を定める仕様。",
   "references": [
     {
       "check": {
@@ -37,18 +37,6 @@
   ],
   "sections": [
     {
-      "content_hash": "06c03c26baa9f43698c94e8f55091231b4b64edfe46c4cdc2eff427d0f9409a9",
-      "heading": "doc_types_map",
-      "position": 6,
-      "section_id": "DLID-t5ty8qa46p6f"
-    },
-    {
-      "content_hash": "1285509177b0af2d475e4564a9b212eaf6aff8ed02004a01de90ab9d9845d538",
-      "heading": ".doc_structure.yaml フォーマット仕様",
-      "position": 0,
-      "section_id": "DLID-y0y5cv8m4p0g"
-    },
-    {
       "content_hash": "1b0fdfa5cfafe4d64313ec00fccf61db1c33030fc5ab9ac7dcdb50574261b6f4",
       "heading": "Feature-Based Structure（複数 Feature）",
       "position": 16,
@@ -59,6 +47,12 @@
       "heading": "サンプル",
       "position": 14,
       "section_id": "DLID-nc92gm4esv2r"
+    },
+    {
+      "content_hash": "2f0fc1334128ca3fccc0cef735fa587604d03d241b4f6f4193beaccb4ce22f34",
+      "heading": "doc_types_map",
+      "position": 6,
+      "section_id": "DLID-t5ty8qa46p6f"
     },
     {
       "content_hash": "34e2cc9be8d2ac971e69d469d7a7797a847e191f1a7fdc5a7fc30d1882cbd6ff",
@@ -91,12 +85,6 @@
       "section_id": "DLID-gkkecvdp3q2q"
     },
     {
-      "content_hash": "64b05bee4e299cc7b325d4b1df1bb7e85e19bfc3ce67dc205d6230570013be7a",
-      "heading": "specs カテゴリ",
-      "position": 8,
-      "section_id": "DLID-ma7jpmd3d3xd"
-    },
-    {
       "content_hash": "67e780ecf26c9245313bf58f9aa6b8e6d7d3fe93c4cbbfe32411f4fc2ec089a6",
       "heading": "root_dirs",
       "position": 5,
@@ -127,10 +115,22 @@
       "section_id": "DLID-q9wb655581st"
     },
     {
+      "content_hash": "a6b395d44490749ae3c090b0d879a20f77bcad484914a5c5349c441d8410003b",
+      "heading": "specs カテゴリ",
+      "position": 8,
+      "section_id": "DLID-ma7jpmd3d3xd"
+    },
+    {
       "content_hash": "a7371968bd263d4ec994c021576f09b31fc698dae28343a4ca642305d0b88b48",
       "heading": "Nested Feature-Based Structure（サブ Feature あり）",
       "position": 17,
       "section_id": "DLID-74md712p1wwt"
+    },
+    {
+      "content_hash": "b1f7939dd9f016fb96dd9afb4e14ee776a371620265d6414a45de68f531bd871",
+      "heading": ".doc_structure.yaml フォーマット仕様",
+      "position": 0,
+      "section_id": "DLID-y0y5cv8m4p0g"
     },
     {
       "content_hash": "b5f9eb9bc88fe2a99dda4f19775a713ab3bb7e89c32d8275560557897c215ebe",
@@ -163,36 +163,37 @@
       "section_id": "DLID-b5t2hmm6gsgs"
     },
     {
+      "content_hash": "f426756f01a1d3d8706efd59842607d4bc41ae9b3d6d414849cbcd33a36d7af2",
+      "heading": "推奨 doc_type 名",
+      "position": 7,
+      "section_id": "DLID-xc43eza03rkn"
+    },
+    {
       "content_hash": "f699c9b6370a7fccc261a9036b07883386d0fac7a57163ab2b5cb879fafdacea",
       "heading": "Python スクリプトから（同一プラグイン内）",
       "position": 21,
       "section_id": "DLID-kdg37p8d3cxj"
-    },
-    {
-      "content_hash": "f84467f7bd2ec022b630e18fdb2795151407661df70086cb7dcb0a46879cf9b4",
-      "heading": "推奨 doc_type 名",
-      "position": 7,
-      "section_id": "DLID-xc43eza03rkn"
     }
   ],
   "summary": [
-    "Overview and file placement at the project root",
-    "Schema with rules and specs categories and fields forge uses",
-    "root_dirs with glob patterns for directories",
-    "doc_types_map and recommended doc_type names for specs and rules",
-    "How forge resolves placement per doc_type and behavior when undeclared or duplicated",
-    "patterns.exclude semantics and excluding plan from the index",
-    "Version management via comment line",
-    "Samples: flat, feature-based, nested, with exclude",
-    "Consumer guide: resolve_doc_structure.py and passing paths to the search index"
+    ".doc_structure.yaml の概要とプロジェクトルートへの配置",
+    "rules / specs カテゴリのスキーマと forge が使用するフィールド",
+    "root_dirs の書き方と glob パターン（*, **）",
+    "doc_types_map と推奨 doc_type 名（requirement, design, plan, adr, glossary, rule など）",
+    "forge が置き場を解決する doc_type と、宣言が無い・重複する場合の扱い",
+    "patterns.exclude の規則と plan を索引から除外する理由",
+    "doc_structure_version によるバージョン管理",
+    "Flat / Feature-Based / Nested / Exclude 付きの構成サンプル",
+    "resolve_doc_structure.py と Python からの利用方法（Consumer Guide）",
+    "文書検索の索引へのパス受け渡し"
   ],
   "tasks": [
-    "Creating or editing .doc_structure.yaml",
-    "Configuring document locations for a project",
-    "Resolving document paths in forge skills",
-    "Setting index targets and exclusions for document search",
-    "Writing scripts that use resolve_doc_structure",
-    "Declaring doc_type for requirement, design, plan, ADR"
+    ".doc_structure.yaml の作成・編集",
+    "文書の配置場所・doc_type の設計",
+    "resolve_doc_structure.py の利用・改修",
+    "文書検索の索引対象パス・除外設定の確認",
+    "Feature 構成（flat / feature-based / nested）の選定",
+    "update-db-rules / update-db-specs の挙動確認"
   ],
   "title": ".doc_structure.yaml フォーマット仕様"
 }

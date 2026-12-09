@@ -186,12 +186,6 @@
     {
       "source_doc_id": "DLID-31c3mp46a5p2",
       "source_section_id": null,
-      "target_doc_id": "DLID-jtc4qnjwbdxf",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "DLID-31c3mp46a5p2",
-      "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
       "target_section_id": null
     },
@@ -640,12 +634,6 @@
       "target_section_id": null
     },
     {
-      "source_doc_id": "DLID-t8jcg5jkb5mj",
-      "source_section_id": null,
-      "target_doc_id": "DLID-jtc4qnjwbdxf",
-      "target_section_id": null
-    },
-    {
       "source_doc_id": "DLID-wm7t1emetwbx",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -699,5 +687,5 @@
     "paths": []
   },
   "toc_key": "forge-rules",
-  "version": 17
+  "version": 19
 }

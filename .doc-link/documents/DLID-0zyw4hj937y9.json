@@ -1,24 +1,23 @@
 {
-  "applied_hash": "0b7187e6bfc6c8dae89442228afcc5830f70a26dd362b7bf41b4a00c6642db2f",
-  "content_hash": "0b7187e6bfc6c8dae89442228afcc5830f70a26dd362b7bf41b4a00c6642db2f",
+  "applied_hash": "c861c8d68055566c560dfe5f07676742b5fb340ed4965e5467286f892b20bc0a",
+  "content_hash": "c861c8d68055566c560dfe5f07676742b5fb340ed4965e5467286f892b20bc0a",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "design review",
-    "review criteria",
-    "SSOT reference",
-    "ADR",
+    "設計レビュー",
+    "review_criteria_design",
+    "SSOT 参照",
+    "P1 P2 P3",
     "temporary-feature",
     "doc_status",
-    "frontmatter",
-    "additive development",
+    "ADR",
     "create_issue",
-    "What/How boundary"
+    "recommendation"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "Defines the design review criteria: delegated SSOT documents by priority, the check order including frontmatter, ADR and exclusion rules, and the rules for fix, create_issue or skip recommendations.",
+  "purpose": "設計書をレビューする際に、どの委譲先文書をどの順で照合し、どう判定するかを定める。重大度判断は持たず、委譲先 principles の重大度カタログへ委ねる。",
   "references": [
     {
       "check": {
@@ -140,7 +139,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "faa6829aef4b",
+      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -189,42 +188,42 @@
       "section_id": "DLID-e7ps4egzqzbe"
     },
     {
-      "content_hash": "3edd1d83e35721b2af7574a4cd145b11f8e6ab3e7d037643d85de8ba84b792be",
+      "content_hash": "3e9aac6a4231fcf755ab2d23e4653e3b09abb8c92d1e88774decf6f8ecfaaa38",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-m1g06w2rhhgp"
-    },
-    {
-      "content_hash": "480e6ba29ab8c69c3feeff5d1c8c04c05fac183ae3027d55e1b79c0b03ef1c85",
-      "heading": "design レビュー基準",
-      "position": 0,
-      "section_id": "DLID-nn6q8w6wjj17"
     },
     {
       "content_hash": "d0b0d8116187f70310b33f2a1da9aa96b48f93edb28d56c004c8d55ab9ae5792",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-ewtb84tz9xk9"
+    },
+    {
+      "content_hash": "edcc08d237ce70bf2233a77d74f170639135546597ee0e1b54c3b8dddcb797b6",
+      "heading": "design レビュー基準",
+      "position": 0,
+      "section_id": "DLID-nn6q8w6wjj17"
     }
   ],
   "summary": [
-    "Header stating the SoT is the review priorities spec and that severity comes from delegated principles",
-    "SSOT reference table of P1/P2/P3 delegated documents for design review",
-    "P1 sources: requirement/design boundary, design principles, design method, additive development, frontmatter, ADR, style guide",
-    "Check for temporary-feature frontmatter on additive feature design documents",
-    "Document reference notation and ADR format and operation checks",
-    "P2 contradiction check within the target and against requirements",
-    "Exclusion rules for temporary-feature documents and doc_status values",
-    "P3 unnecessary complexity check via the spec priorities spec",
-    "Judgment rules table and three conditions for create_issue"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "SSOT 参照表: P1 の委譲先文書（spec_design_boundary_spec.md、design_principles_spec.md、design_method.md など）と役割",
+    "優先順位は プロジェクト固有 > 内蔵。委譲先が未整備なら内蔵ルールへフォールバック",
+    "チェック順 P1: ルール合致（What/How 境界、設計原則、成果物、プロジェクト固有規約）",
+    "追加 feature の設計書は feature_type: temporary-feature の frontmatter を照合する",
+    "文書参照（document_style_guide.md §5/§8）と ADR 運用（adr_format.md、adr_principles_spec.md）の照合観点",
+    "チェック順 P2: 矛盾・齟齬の検出。追加 feature 除外規定と doc_status 除外規定",
+    "チェック順 P3: 不要な複雑化を spec_priorities_spec.md で Yes/No 判定",
+    "判定ルール: recommendation の fix / create_issue / skip の採用条件",
+    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
   ],
   "tasks": [
-    "Reviewing design documents",
-    "Reviewing ADR files for format and operation",
-    "Checking temporary-feature frontmatter on additive design documents",
-    "Judging contradictions against requirements while honoring doc_status exclusions",
-    "Deciding the recommendation (fix, create_issue, skip) for a design review finding",
-    "Editing or maintaining the design review criteria"
+    "設計書のレビュー",
+    "設計書レビューの指摘の重大度・recommendation の判定",
+    "ADR のレビュー",
+    "追加 feature 設計書の矛盾検出",
+    "設計レビュー基準の改訂"
   ],
   "title": "design レビュー基準"
 }

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e590554be385d6bade0cafea28481a6c548a8f9c89017c9232bad31368ba163b",
-  "content_hash": "e590554be385d6bade0cafea28481a6c548a8f9c89017c9232bad31368ba163b",
+  "applied_hash": "d692a9f5d4e7b77774e54aed4d3e132f469761e7ef4001aeecb19e176d008c98",
+  "content_hash": "d692a9f5d4e7b77774e54aed4d3e132f469761e7ef4001aeecb19e176d008c98",
   "doc_link_id": "DLID-061pwjejh6yc",
   "keywords": [
-    "design document",
-    "design principles",
-    "quantitative goals",
-    "dependency direction",
-    "cohesion",
+    "設計書",
+    "作成原則",
+    "重大度",
+    "依存方向",
+    "責務分割",
     "SPOF",
-    "severity catalog",
+    "定量目標",
+    "YAGNI",
     "Mermaid",
-    "additive development",
-    "deliverables"
+    "追加 feature"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_principles_spec.md",
-  "purpose": "General principles for writing design documents when no project rules exist: definition, prohibited content, quantitative goals, judgment criteria, hierarchy, architecture norms, maintenance, and a severity catalog.",
+  "purpose": "プロジェクト固有のルールがない場合に参照する、設計書の汎用的な作成原則。設計書の責務、記載してはいけない内容、判断基準、各規範と違反時の重大度を定める。",
   "references": [
     {
       "check": {
@@ -173,19 +173,13 @@
       "section_id": "DLID-zvkde77pz34a"
     },
     {
-      "content_hash": "0df2d23ac6eb694883f193267d3d6caf9b7ed0301ee3b94cfcf1cd6a7e5d3f57",
-      "heading": "追加 feature 用 frontmatter",
-      "position": 26,
-      "section_id": "DLID-tg0r1w833qbz"
-    },
-    {
       "content_hash": "1b831e000baa35391821e1090cb9228c3fb48a17a7ffd8a2c2eb6cb79f26c1e1",
       "heading": "よくある失敗パターン",
       "position": 11,
       "section_id": "DLID-w01ytcecskaa"
     },
     {
-      "content_hash": "228be5760a11af68bec4a19517f44bdb8cd2b2b0f0b4fda3f15a0f7e36201981",
+      "content_hash": "331904111db6a33c30364a6cbfb636cd910e5fe169e141747d82f4d66e0d1286",
       "heading": "重大度カタログ",
       "position": 21,
       "section_id": "DLID-9khqhrkz2vrt"
@@ -227,6 +221,12 @@
       "section_id": "DLID-qgewqb6xv0ag"
     },
     {
+      "content_hash": "6698c66787ce117f8c8c3b8f6cca710c3b521fe1ff94e272678a67f8097b3fcb",
+      "heading": "追加 feature 用 frontmatter",
+      "position": 26,
+      "section_id": "DLID-tg0r1w833qbz"
+    },
+    {
       "content_hash": "7eebd5daeb9f67ae2b10e2982f95ca768702ec77c99fd5ceb5796ab58c499bcd",
       "heading": "アーキテクチャ依存方向規範 (Appendix A.7 由来)",
       "position": 12,
@@ -257,6 +257,12 @@
       "section_id": "DLID-8j1czzj3eg8v"
     },
     {
+      "content_hash": "b5f7ba575e8a0efc740142cb82bec939e8a326c2f2f3e20f5dc0966c8cb570fb",
+      "heading": "設計書 作成原則",
+      "position": 0,
+      "section_id": "DLID-mvjghckvewxj"
+    },
+    {
       "content_hash": "bb5b2a735d46d1acb2ab8f0d1500fa2a62b6b6cfda17ef40549459c6a0eceabd",
       "heading": "グレーゾーン許容範囲",
       "position": 17,
@@ -267,12 +273,6 @@
       "heading": "設計書の定義",
       "position": 1,
       "section_id": "DLID-bcjhepy60vkb"
-    },
-    {
-      "content_hash": "c68965ea50020650b0f935de2d14b79ada3e2c78b09eaaa65966ea123fd19776",
-      "heading": "設計書 作成原則",
-      "position": 0,
-      "section_id": "DLID-mvjghckvewxj"
     },
     {
       "content_hash": "d07c2a3f419001da9cb70de3a630e570fd3d26c0c3dd5bc18c63472c65e1c2e7",
@@ -312,22 +312,25 @@
     }
   ],
   "summary": [
-    "Definition of a design document: responsibility (How), what it excludes, lifetime, revision",
-    "Prohibited content: bulk source code, unjustified tech choices, unrequired features, guaranteed numeric goals",
-    "Handling of quantitative goals in design documents",
-    "Judgment criterion: can an implementer implement from this",
-    "Hierarchical splitting, optional sections, and Mermaid diagram guidelines",
-    "No history sections; design maintenance and update rules",
-    "Norms for dependency direction, cohesion, and SPOF/availability with gray zones",
-    "Severity catalog for violations including deliverables and frontmatter"
+    "設計書の定義（責務・書かないもの・存在期間・差分開発による改訂）",
+    "記載してはいけない内容（多量のソースコード、要件にない機能、定量目標の保証表現など）",
+    "定量目標の扱い（構造・方針までを書き、達成の保証や推測した目標は書かない）",
+    "判断基準「実装者がこれで実装できるか」と階層構造・オプションセクション・Mermaid 図表のガイドライン",
+    "履歴セクションを置かない原則と、設計書の保守（食い違いは報告して確認）",
+    "アーキテクチャ依存方向規範と責務分割・凝集度規範",
+    "可用性・SPOF 規範（冗長化・リトライ・異常系の定義）",
+    "違反パターンごとの重大度カタログ（critical・major・minor）",
+    "成果物（追跡表・モジュール表・共有データ定義など）に関する違反と重大度",
+    "追加 feature 設計書の frontmatter 欠如を major とする規定"
   ],
   "tasks": [
-    "Writing a design document",
-    "Reviewing a design document",
-    "Updating a design after implementation changes",
-    "Splitting a large design into hierarchy",
-    "Judging design severity of violations",
-    "Choosing architecture and dependency direction"
+    "設計書の作成",
+    "設計書のレビュー",
+    "設計書の修正",
+    "設計と要件の境界の判断",
+    "アーキテクチャ・責務分割の設計判断",
+    "設計書レビューでの重大度判定",
+    "追加 feature 設計書の frontmatter 確認"
   ],
   "title": "設計書 作成原則"
 }

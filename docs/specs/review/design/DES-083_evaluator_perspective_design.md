@@ -40,7 +40,7 @@ sequenceDiagram
     E->>Sc: S11 evaluator_resolve_inputs
     Sc-->>E: 依頼と所見のパス
     E->>E: S11 依頼と所見を直接読む
-    E->>Sc: S12 resolve_doc_structure.py
+    E->>Sc: S12 resolve_review_docs.py
     Sc-->>E: 種別
     E->>E: S12 対象のすべてを読み、所見を判定する
     E->>Sc: S13 evaluator_add_evaluation ×n
@@ -91,7 +91,7 @@ flowchart LR
         Ap["append_result.py"]
         Sl["seal_result.py"]
         Rs["resolve_review_path.py"]
-        Dt["resolve_doc_structure.py"]
+        Dt["resolve_review_docs.py"]
     end
 
     subgraph J["JSON"]
@@ -147,7 +147,7 @@ flowchart LR
 | target 種別を判定する                                | DES-084 §4.2            |
 | target 種別ごとに読む文書                            | DES-084 §4.2            |
 
-対象の読み方は同じである（対象のすべてを読む。下記「対象のすべてを読み、所見を判定する」）。`evaluator.md` が持つ項目は REQ-026 FNC-208 が定め、`reviewer.md` と並びは対応するが、中身が異なるのは「評価として何を述べるか」とメタ観点である。target 種別の判定と読む文書は、reviewer と同じ `criteria/review_target_types.md` を読む。`resolve_doc_structure.py` には、reviewer と同じく `--project-root ${CLAUDE_PROJECT_DIR}` を渡す。evaluator のラッパーは、第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。
+対象の読み方は同じである（対象のすべてを読む。下記「対象のすべてを読み、所見を判定する」）。`evaluator.md` が持つ項目は REQ-026 FNC-208 が定め、`reviewer.md` と並びは対応するが、中身が異なるのは「評価として何を述べるか」とメタ観点である。target 種別の判定と読む文書は、reviewer と同じ構成（共通の規範の写しを定義が持ち、種別ごとの文書は `resolve_review_docs.py` が返す一覧を、所見の有無によらずすべて読む。DES-084 §4.2・§6.9）で得る。`resolve_review_docs.py` へは、対象の全件のパスを 1 回で渡す。evaluator のラッパーは、第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。
 
 **2 つの主体を別の仕組みで動かさない。** 分ければ、同じ問題への答えが 2 つになり、片方だけが直される。
 
@@ -155,10 +155,10 @@ flowchart LR
 
 | 持つもの                                    | 内容                                                                         |
 | ------------------------------------------- | ---------------------------------------------------------------------------- |
-| script の呼び方                             | `evaluator_*` のラッパー 3 本と `resolve_doc_structure.py`（§6）             |
+| script の呼び方                             | `evaluator_*` のラッパー 3 本と `resolve_review_docs.py`（DES-084 §6.9）     |
 | 入力の各項目の扱い                          | 依頼の項目が何であり、どう扱うか。所見をどう読むか（下記）                   |
 | 対象の読み方                                | 所見の有無によらず、対象のすべてを読む（下記）                               |
-| target 種別の判定基準と、種別ごとに読む文書 | reviewer と同じ `criteria/review_target_types.md`（REQ-027 FNC-307・308）    |
+| target 種別の判定基準と、種別ごとに読む文書 | reviewer と同じ構成（共通の規範の写し＋一覧 script。REQ-027 FNC-307・308）   |
 | メタ観点                                    | FNC-201 の 5 つ（下記）                                                      |
 | 評価として何を述べるか                      | `disposition` の判定、`reason` の書き方、`severity` と確信度の付け方（下記） |
 
@@ -576,13 +576,13 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 **契約テスト対象**（定義に書かれた呼び方を、実際の script で実行して確かめる）
 
-- `evaluator.md` が持つ script の呼び方が、§6 の `evaluator_*` のラッパーと `resolve_doc_structure.py` の実際の引数と一致すること。第 1 引数に `${CLAUDE_PROJECT_DIR}` を置き、`resolve_doc_structure.py` に `--project-root ${CLAUDE_PROJECT_DIR}` を渡すこと。
+- `evaluator.md` が持つ script の呼び方が、§6 の `evaluator_*` のラッパーと `resolve_review_docs.py` の実際の引数と一致すること。第 1 引数に `${CLAUDE_PROJECT_DIR}` を置くこと。
 
 **lint 対象**（定義の文面を見る。script は実行しない）
 
 - 本体の定義（`SKILL.md`）が、`disposition` などの値にそのまま従わず、内容を吟味してから修正・ドロップ・終端を決める指示を持つこと。
 - `evaluator.md` に `reviewer_*` と `body_*` が現れないこと。
-- `evaluator.md` が、`criteria/review_target_types.md`（DES-084 §4.2）を読む指示を持つこと。
+- `evaluator.md` が、対象の全件を `resolve_review_docs.py` に渡し、一覧の文書を所見 0 件でもすべて読む指示を持つこと。共通の規範の写しが原本と一致すること（DES-084 §7）。
 - `evaluator.md` が REQ-026 FNC-208 の項目をすべて持つこと。
 - `evaluator.md` が FNC-201 の 5 つのメタ観点すべてと、`disposition` の 5 値を持つこと。
 - `evaluator.md` が、`reason` の書き方（§4.1 の各場面）を持つこと。

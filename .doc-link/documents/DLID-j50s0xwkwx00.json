@@ -1,24 +1,24 @@
 {
-  "applied_hash": "90cd46356caa8e60e529e7e0a167cc764d9c44cec6fc131f05347ef00f4f2259",
-  "content_hash": "90cd46356caa8e60e529e7e0a167cc764d9c44cec6fc131f05347ef00f4f2259",
+  "applied_hash": "daa875077d4556783d7075109b443ab90710030d34f392ef0ddb42da5f2701b0",
+  "content_hash": "daa875077d4556783d7075109b443ab90710030d34f392ef0ddb42da5f2701b0",
   "doc_link_id": "DLID-j50s0xwkwx00",
   "keywords": [
     "reviewer",
     "review_request.json",
     "review_result.json",
-    "publish_request",
     "finding_id",
     "retains_context",
-    "target type",
-    "wrapper script",
-    "seal_result",
-    "exit value"
+    "target 種別",
+    "resolve_review_docs.py",
+    "publish_request.py",
+    "reviewer_add_finding",
+    "target_unreadable"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/design/DES-084_reviewer_design.md",
-  "purpose": "Design for the review exchange mechanism from review start to the reviewer interval: request publishing, JSON results, finding_id numbering, exit values, scripts and wrappers.",
+  "purpose": "レビューの開始から reviewer の区間までの受け渡し・採番・書き出し・終了の値と、reviewer の定義、関連 script の設計を定める。",
   "references": [
     {
       "check": {
@@ -121,24 +121,6 @@
   ],
   "sections": [
     {
-      "content_hash": "0cd5f0165d354055997b284c7366e5297a3a97999593cdda6b8a97088f72ddcc",
-      "heading": "target 種別を判定する",
-      "position": 13,
-      "section_id": "DLID-yzxr4kaexdtj"
-    },
-    {
-      "content_hash": "18437741e076965a836eafe5dcd382832b1fc2da840fea14ad6d2da3f64bd496",
-      "heading": "6.8 `resolve_doc_structure.py`（改修）",
-      "position": 31,
-      "section_id": "DLID-skkwxaxav9q2"
-    },
-    {
-      "content_hash": "1b998cd495ae4176c46a92e3b45df22a1921d6f730f059a4f77cea71cd02af8a",
-      "heading": "3. クラス図",
-      "position": 3,
-      "section_id": "DLID-wvq7y3ksxx2n"
-    },
-    {
       "content_hash": "1fea14da7f5f3b0109a7c9002b099bfce99db7a0c5d8568e443acde4e3a62d4a",
       "heading": "1. 概要",
       "position": 1,
@@ -151,16 +133,58 @@
       "section_id": "DLID-dvrryerg0thv"
     },
     {
-      "content_hash": "508260634d3b5d040d216c3c3fbce579fc3949e267417fb787b6eb941b834512",
-      "heading": "7. テスト設計",
+      "content_hash": "42cbed2c6b5b404f76c97dcdb65128459eb2374e199fcb29c2cc3855b03abad6",
+      "heading": "3. クラス図",
+      "position": 3,
+      "section_id": "DLID-wvq7y3ksxx2n"
+    },
+    {
+      "content_hash": "450f55d5ccef2a6af00f263b6f4cce80130823a0f04fb1a9f7d09d930fa4548d",
+      "heading": "6. script",
+      "position": 22,
+      "section_id": "DLID-674fb63dr76c"
+    },
+    {
+      "content_hash": "46be560bb32d8dc35965e85d4dcf27963202299600a293d5dd76aca8f7983dfe",
+      "heading": "6.9 `resolve_review_docs.py`",
       "position": 32,
+      "section_id": "dl-bjp7y5"
+    },
+    {
+      "content_hash": "4b372e0ee4506be52244e9692d68851b0f586af68d963c9c8b8fb283fa5da19f",
+      "heading": "7. テスト設計",
+      "position": 33,
       "section_id": "DLID-hbc58a2a8q8a"
+    },
+    {
+      "content_hash": "52aa8678b266b84fdd23c0d409747da22db6db696efd380fc61c765869edf4e7",
+      "heading": "target 種別を判定する",
+      "position": 13,
+      "section_id": "DLID-yzxr4kaexdtj"
+    },
+    {
+      "content_hash": "56aba0a32290f44ebf6eb3ed062c12d43c95ebfa760db78db8ee481d3b666346",
+      "heading": "4. スキル・エージェント",
+      "position": 4,
+      "section_id": "DLID-yek9bknzdtzy"
     },
     {
       "content_hash": "60a9511ec959efbc44d4a75fa86caeade9651ca6c23ae90cc4b519bdac64f45d",
       "heading": "所見を渡す",
       "position": 15,
       "section_id": "DLID-6jbtz4bz8ax6"
+    },
+    {
+      "content_hash": "67d93776ec1721315978b1f965784921c1fc2a0891f278c3bd98b4bf07e969b9",
+      "heading": "6.8 `resolve_doc_structure.py`（改修）",
+      "position": 31,
+      "section_id": "DLID-skkwxaxav9q2"
+    },
+    {
+      "content_hash": "69ebced2c64479c3531de269808616cd50b4a5f69ebf98ff1cfcd9440e3c7d97",
+      "heading": "定義が持つもの",
+      "position": 11,
+      "section_id": "DLID-vxv75vnn4nmj"
     },
     {
       "content_hash": "6e150d208fd1975702ae7ad1dfa22aabb69071982bc708ebb149a48932b5a6bc",
@@ -187,10 +211,22 @@
       "section_id": "DLID-a41tadb2jvsq"
     },
     {
+      "content_hash": "91fa28a23e6527df87e0e2d3657dca31ef6ce84e9ac0f665d43547359806eb5b",
+      "heading": "target 種別ごとに読む文書",
+      "position": 14,
+      "section_id": "DLID-jwh82yyg7928"
+    },
+    {
       "content_hash": "9d00ee1d969d5cec048c7e52462eb7e057e3a20f2054cbc79665b9447ace369b",
       "heading": "5. JSON",
       "position": 16,
       "section_id": "DLID-ek3k12wtpgcr"
+    },
+    {
+      "content_hash": "a433eef0f5fd08ff24d813bf19dc099332412ab9ee3d73fd4a6a2125a7451b1a",
+      "heading": "2. シーケンス",
+      "position": 2,
+      "section_id": "DLID-0vngzm7zyfx6"
     },
     {
       "content_hash": "a49ab45854bbba7e32ff9c52d55ea61f63de67ca496aa50fc5e65de7fd2200ea",
@@ -217,12 +253,6 @@
       "section_id": "DLID-jmxtvwpmaq9a"
     },
     {
-      "content_hash": "c4a124d2e971792acd33cbc69825da1cbde60ed313054ed54264953f72df60ab",
-      "heading": "2. シーケンス",
-      "position": 2,
-      "section_id": "DLID-0vngzm7zyfx6"
-    },
-    {
       "content_hash": "c85850a821c4806baf474d2435dfa82890e72cfa548295a2ea0a5826e89a1136",
       "heading": "5.3 所見の結果（`review_result.json`）",
       "position": 19,
@@ -241,28 +271,10 @@
       "section_id": "DLID-0fqp5q41k524"
     },
     {
-      "content_hash": "deb97d2f3c6cbc474703ba57d06953f6d8b21f250b31e88d41b41e4e87451250",
-      "heading": "定義が持つもの",
-      "position": 11,
-      "section_id": "DLID-vxv75vnn4nmj"
-    },
-    {
       "content_hash": "df309af5baa8a4868fd3cf7c0dd727bdd49c682fd9ca8c52a5d0334250e1a740",
       "heading": "6.7 `resolve_review_backend.py`（改修）",
       "position": 30,
       "section_id": "DLID-07a0g1j2wgwg"
-    },
-    {
-      "content_hash": "e05d6820ce02615bfbc4cc836437e694650766f1bbd05757fc98cc13a38711ad",
-      "heading": "4. スキル・エージェント",
-      "position": 4,
-      "section_id": "DLID-yek9bknzdtzy"
-    },
-    {
-      "content_hash": "e94131b0e7efc7223c74823fc8604201fa4db7800d6f69da318ad809a148529a",
-      "heading": "4.2 reviewer",
-      "position": 10,
-      "section_id": "DLID-9g02qf2eewvf"
     },
     {
       "content_hash": "ea055d0be28561ed42743fdb758497da44a0972937b613ff713d375f4832a068",
@@ -283,16 +295,10 @@
       "section_id": "DLID-fdcms6sasprr"
     },
     {
-      "content_hash": "f7fde5bc8616d2b267141a3d82f26b3291d407225b838a22b4274019088d474e",
-      "heading": "target 種別ごとに読む文書",
-      "position": 14,
-      "section_id": "DLID-jwh82yyg7928"
-    },
-    {
-      "content_hash": "f94845485ddcb4d05725022b9d33604400b9db753ff918538079f4799de57c30",
-      "heading": "DES-084 reviewer と受け渡し機構 設計書",
-      "position": 0,
-      "section_id": "DLID-6e1dbyw7qqz4"
+      "content_hash": "f51eca800fa24e3e5e8bac853f4ad79f5f20b2329ba3087ce4657014e4fb18f5",
+      "heading": "4.2 reviewer",
+      "position": 10,
+      "section_id": "DLID-9g02qf2eewvf"
     },
     {
       "content_hash": "fb261f8d5629c429e036061d6e12d95a62368c07da27a96d0a7c7d648b401f44",
@@ -307,37 +313,40 @@
       "section_id": "DLID-8nn47g2ahr2y"
     },
     {
+      "content_hash": "fdac72079175631f2a65755d5826ade9957151f26b8248b1367640a2a0550be1",
+      "heading": "DES-084 reviewer と受け渡し機構 設計書",
+      "position": 0,
+      "section_id": "DLID-6e1dbyw7qqz4"
+    },
+    {
       "content_hash": "ffc420775089372df70e9fd41d5c8aae775bd576d42c48d3096b3c5ce85cc0f5",
       "heading": "4.1 review 本体",
       "position": 5,
       "section_id": "DLID-2kbjb8vdva8t"
-    },
-    {
-      "content_hash": "ffeb1c6e1138f20969f544e6dc3a382684f225504594a8d7bd47c9c84945ec33",
-      "heading": "6. script",
-      "position": 22,
-      "section_id": "DLID-674fb63dr76c"
     }
   ],
   "summary": [
-    "Sequence from backend resolution to reviewer writing findings (S1-S9)",
-    "Class diagram of main body, reviewer, shared scripts and JSON files",
-    "Main body duties until reviewer launch, request assembly, and retains_context handling",
-    "Reviewer definition: reading targets by key, determining target type, reading criteria documents",
-    "JSON layout: storage, review_request.json, review_result.json, exit values and success judgment",
-    "finding_id numbering by script across all rounds",
-    "Script specs: publish_request, append_result, seal_result, resolve_review_path, wrappers",
-    "Modifications to resolve_review_backend.py and resolve_doc_structure.py --match-path",
-    "Test design: unit, contract, lint and integration cases"
+    "使う reviewer の決定から reviewer の区間までのシーケンスとクラス図",
+    "review 本体が reviewer を起こすまでの仕事（S1〜S5）と retains_context",
+    "reviewer の定義: targets のキーごとの読み方、target 種別の判定、種別ごとの観点文書",
+    "JSON の置き場、依頼 review_request.json、所見の結果 review_result.json",
+    "終了の値と成否の判定、finding_id の採番",
+    "script の共通の約束（引数、標準出力、書き込み、絶対パス）",
+    "publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の責務と動作",
+    "reviewer_* ラッパーの考え方",
+    "resolve_review_backend.py・resolve_doc_structure.py の改修と resolve_review_docs.py の仕様",
+    "単体・契約・lint・統合のテスト設計"
   ],
   "tasks": [
-    "Implementing publish_request, append_result, seal_result and resolve_review_path",
-    "Implementing reviewer.md and reviewer wrapper scripts",
-    "Implementing the review SKILL start-up steps",
-    "Modifying resolve_doc_structure.py or resolve_review_backend.py",
-    "Writing criteria/review_target_types.md",
-    "Reviewing or revising the reviewer design",
-    "Designing tests and lint for reviewer definitions"
+    "reviewer.md の設計・実装・修正",
+    "review SKILL 本体の S1〜S5 の実装・修正",
+    "publish_request.py の実装",
+    "append_result.py・seal_result.py の所見系の実装",
+    "resolve_review_path.py の実装",
+    "resolve_review_docs.py・resolve_doc_structure.py の改修",
+    "resolve_review_backend.py の改修",
+    "reviewer の契約テスト・lint の作成",
+    "REQ-027・REQ-029 に対する設計レビュー"
   ],
   "title": "DES-084 reviewer と受け渡し機構 設計書"
 }

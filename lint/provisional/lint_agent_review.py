@@ -23,12 +23,27 @@ PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 TARGET_TYPES_PATH = PLUGIN_ROOT / "docs" / "criteria" / "review_target_types.md"
 
 
+GENERATED_BLOCK = re.compile(
+    r"<!-- BEGIN GENERATED: common-norms -->.*?<!-- END GENERATED: common-norms -->",
+    re.DOTALL,
+)
+
+
+def definition_text(path):
+    """定義の本文から、原本の写し（生成区間）を除いたものを返す。
+
+    定義自身の記述（指示・禁止・マーカーの不在）を検査するために使う。写しは原本の内容であり、
+    原本の語彙（重大度のマーカー等）を含む。写しと原本の一致は lint_agent_norms_freshness.py が検査する。
+    """
+    return GENERATED_BLOCK.sub("", path.read_text(encoding="utf-8"))
+
+
 class AgentReviewTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.skill = SKILL_PATH.read_text(encoding="utf-8")
-        cls.agent = AGENT_PATH.read_text(encoding="utf-8")
-        cls.evaluator = EVALUATOR_PATH.read_text(encoding="utf-8")
+        cls.agent = definition_text(AGENT_PATH)
+        cls.evaluator = definition_text(EVALUATOR_PATH)
 
     def test_backend_is_not_user_invocable(self):
         self.assertIn("user-invocable: false", self.skill)
@@ -83,7 +98,7 @@ class AgentReviewTest(unittest.TestCase):
             "scripts/review/reviewer_add_finding.py",
             "scripts/review/reviewer_finish.py",
             "scripts/review/reviewer_abort.py",
-            "scripts/doc_structure/resolve_doc_structure.py",
+            "scripts/review/resolve_review_docs.py",
             "docs/criteria/review_target_types.md",
         }
         self.assertEqual(set(paths), expected)
@@ -233,7 +248,7 @@ class ReviewerDefinitionTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.agent = AGENT_PATH.read_text(encoding="utf-8")
+        cls.agent = definition_text(AGENT_PATH)
         cls.target_types = TARGET_TYPES_PATH.read_text(encoding="utf-8")
 
     def test_reviewer_does_not_mention_other_actors_wrappers(self):
@@ -246,6 +261,20 @@ class ReviewerDefinitionTest(unittest.TestCase):
             any(path in line and "Read" in line for line in self.agent.splitlines()),
             "review_target_types.md を Read する指示が無い",
         )
+
+    def test_reviewer_reads_every_listed_document_even_without_findings(self):
+        """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""
+        self.assertIn("scripts/review/resolve_review_docs.py", self.agent)
+        self.assertIn(
+            "対象の全件のパスを `resolve_review_docs.py` に 1 回で渡す", self.agent
+        )
+        self.assertIn("所見が 0 件になりそうなときも省かない", self.agent)
+        self.assertNotIn("resolve_doc_structure", self.agent)
+
+    def test_reviewer_has_the_generated_common_norms_section(self):
+        text = AGENT_PATH.read_text(encoding="utf-8")
+        self.assertIn("## 共通の規範", text)
+        self.assertEqual(text.count("<!-- BEGIN GENERATED: common-norms -->"), 1)
 
     def test_review_target_types_has_all_target_types_and_documents(self):
         """読むべき文書が、リファレンスリンクの定義のリンク先として挙がっていること。"""

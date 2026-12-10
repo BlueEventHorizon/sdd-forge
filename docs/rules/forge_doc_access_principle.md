@@ -6,12 +6,18 @@ doc_link_id: DLID-1t0vpykg6nq6
 
 forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scripts) からドキュメントに**どう到達するか**を定める。配布物ではなく、この repo の開発者が遵守する設計原則。
 
-## 2 つの経路のみ DLID-929mb459h5rq
+## 3 つの経路のみ DLID-929mb459h5rq
 
-| 経路            | 対象                                                                                                         | 方式                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| **A. 直接参照** | forge 内蔵 docs (`plugins/forge/docs/*`、または参照元スキル自身の `plugins/forge/skills/{同一skill}/docs/*`) | パスを直接書く: `${CLAUDE_PLUGIN_ROOT}/docs/xxx.md` を Read |
-| **B. クエリ**   | プロジェクト固有 spec / rules (`docs/specs/`, `docs/rules/`)                                                 | `/forge:query-db-specs` / `/forge:query-db-rules` を呼ぶ    |
+| 経路                | 対象                                                                                                         | 方式                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| **A. 直接参照**     | forge 内蔵 docs (`plugins/forge/docs/*`、または参照元スキル自身の `plugins/forge/skills/{同一skill}/docs/*`) | パスを直接書く: `${CLAUDE_PLUGIN_ROOT}/docs/xxx.md` を Read                             |
+| **B. クエリ**       | プロジェクト固有 spec / rules (`docs/specs/`, `docs/rules/`)                                                 | `/forge:query-db-specs` / `/forge:query-db-rules` を呼ぶ                                |
+| **C. 生成した写し** | agent が必ず適用すべき forge 内蔵 docs（全対象に共通の規範など）                                             | 原本から機械生成した写しを agent 定義に埋め込む。原本との一致を lint が検査する（下記） |
+
+**Route C は、読むかどうかを agent の判断に任せられない規範に限る。** agent は、読む動機がある場面（評価を書くときなど）にしか規範を読まないことが、実測で確かめられている。定義に書いた「読め」の指示では、読み飛ばしを防げない。写しは起動時の文脈に入るので、読み飛ばせない。
+
+- 写しは原本から生成する（手で書かない・編集しない）。真実源は原本のままであり、写しと原本の一致を lint が検査する。決定論的な処理は script が担う（[deterministic_generation_spec.md][deterministic-generation-spec]）
+- 写しの量は定義の文脈を占めるので、全対象に共通で、読み飛ばしが害になる規範に絞る。種別ごとに変わる文書は写さず、対象ごとの一覧を script が返し、agent が読む（Route A）
 
 **Route A の範囲に注意**: `plugins/forge/skills/{skill}/docs/*` を直接参照してよいのは、**その skill 自身** から `${CLAUDE_SKILL_DIR}/docs/xxx.md` で参照する場合のみ。**別の skill から他 skill の `docs/*` を直接参照してはならない**（`docs/rules/plugin_implementation_guidelines.md`「スクリプトと文書の配置」参照）。複数 skill が必要とする文書は `plugins/forge/docs/*`（プラグイン共有）へ昇格する。
 
@@ -56,3 +62,4 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 [des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "ff1569d1f79a DLID-5k6jt9qvf60d"
 [des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "d862677dae71 DLID-d9fpywv4txra"
 [plugin-implementation-guidelines]: plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
+[deterministic-generation-spec]: ../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"

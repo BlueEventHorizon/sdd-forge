@@ -1,24 +1,24 @@
 {
-  "applied_hash": "640b073fa6469b4dce9155bc688ed01d2f57870f6d48f622b4591b98af1abc97",
-  "content_hash": "640b073fa6469b4dce9155bc688ed01d2f57870f6d48f622b4591b98af1abc97",
+  "applied_hash": "fd07e30067c66e2899d77f4950a08dd0d8362ea6e3c19f595f63339c26271637",
+  "content_hash": "fd07e30067c66e2899d77f4950a08dd0d8362ea6e3c19f595f63339c26271637",
   "doc_link_id": "DLID-1t0vpykg6nq6",
   "keywords": [
-    "document access",
-    "route A direct reference",
-    "route B query",
+    "ドキュメントアクセス原則",
+    "直接参照",
+    "クエリ",
+    "生成した写し",
+    "Route C",
+    "wrapper",
+    "backend",
     "query-db-rules",
     "query-db-specs",
-    "wrapper",
-    "backend reference boundary",
-    "built-in docs",
-    "anti-patterns",
-    "forge development rules"
+    "plugins/forge/docs"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/rules/forge_doc_access_principle.md",
-  "purpose": "Development rule defining how forge internals (SKILLs, agents, scripts) may reach documents, limited to two routes, and restricting document-search backend references to the wrapper layer.",
+  "purpose": "forge 内部（SKILL / agent / scripts）からドキュメントへ到達する経路を定める開発ルール。直接参照・クエリ・生成した写しの 3 経路と、文書検索 backend を参照してよいのは wrapper だけという制約を規定する。",
   "references": [
     {
       "check": {
@@ -75,6 +75,20 @@
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 4,
+      "recorded_content_hash": "75383cc8c6d8",
+      "recorded_path": "../../plugins/forge/docs/deterministic_generation_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
+      "target_section_id": null
     }
   ],
   "sections": [
@@ -91,16 +105,10 @@
       "section_id": "DLID-mxfwahv3vq7d"
     },
     {
-      "content_hash": "3d7266f14320fd27dd62f71d393bf422a5a604d51512076db43df2473abede62",
+      "content_hash": "8307af31c6d49bffda70db4a67411d63566431be3e27256e09715f7d7b78311f",
       "heading": "forge ドキュメントアクセス原則",
       "position": 0,
       "section_id": "DLID-8he86zf07kes"
-    },
-    {
-      "content_hash": "902d515d014aa81e077d206376fc908d024e97e74126caa62eb7cce576a17bc4",
-      "heading": "2 つの経路のみ",
-      "position": 1,
-      "section_id": "DLID-929mb459h5rq"
     },
     {
       "content_hash": "cd28ee3a57365ce6d74db701bb09e6b2c7b94fb341b8e10566ae1809391770ce",
@@ -113,28 +121,31 @@
       "heading": "なぜこの 2 経路だけか",
       "position": 2,
       "section_id": "DLID-pr0xgvwqs1d2"
+    },
+    {
+      "content_hash": "faaa13b176b566ae1c568d12ab1123657083605a8f4d30f9dfba6a6abd1898c3",
+      "heading": "3 つの経路のみ",
+      "position": 1,
+      "section_id": "DLID-929mb459h5rq"
     }
   ],
   "summary": [
-    "Two access routes only: direct path reference and query",
-    "Route A: direct Read of forge built-in docs via plugin root or own skill dir",
-    "Route B: project specs and rules via query-db-specs and query-db-rules skills",
-    "Rationale: built-in docs update with releases, project docs change often",
-    "Prohibition on referencing other skills docs directly; promote shared docs to plugin-level docs",
-    "Anti-patterns: querying built-in docs, session_dir file handoff, procedures as docs",
-    "Only the wrapper (query/update skills and doc_backend scripts) may reference the backend",
-    "Exemptions for machine-written index identifiers in frontmatter, headings, and link titles",
-    "Table of single places per layer where the backend may be explained",
-    "External usage note via query-forge-rules"
+    "3 つの経路（A 直接参照、B クエリ、C 生成した写し）の対象と方式の表",
+    "Route C は読み飛ばしを任せられない規範に限り、原本から機械生成して lint が一致を検査する",
+    "Route A の範囲は、参照元 skill 自身の docs か plugins/forge/docs/* のみ",
+    "他 skill の docs/* の直接参照は禁止で、共有が必要なら plugins/forge/docs/* へ昇格する",
+    "forge 内蔵 docs は固定パス、プロジェクト spec/rules はクエリで動的発見する理由",
+    "アンチパターン（内蔵 docs のクエリ検索、配布物からのプロジェクト文書参照、session_dir 経由の受け渡し等）",
+    "文書検索 backend を参照してよいのは wrapper（query-db-*・update-db-* と doc_backend/）だけ",
+    "backend の名前を書かず、説明する場所を層ごとに 1 箇所へ限定する",
+    "外部利用では /forge:query-forge-rules を入口とする"
   ],
   "tasks": [
-    "Writing or modifying forge SKILL.md files",
-    "Implementing forge agents or scripts that read documents",
-    "Deciding how to reference built-in docs versus project docs",
-    "Reviewing documents for backend name leakage",
-    "Editing the doc_backend wrapper scripts",
-    "Placing shared docs across skills or plugin level",
-    "Writing CLAUDE.md blocks distributed to users"
+    "forge の SKILL.md・agent・scripts でドキュメントを参照する処理を書く作業",
+    "agent 定義へ規範の写しを埋め込む作業",
+    "配布物の文書参照の適否をレビューする作業",
+    "文書検索 backend に関わる記述を書く・直す作業",
+    "複数 skill が使う文書の配置を決める作業"
   ],
   "title": "forge ドキュメントアクセス原則"
 }

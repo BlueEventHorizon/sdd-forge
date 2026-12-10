@@ -1,24 +1,24 @@
 {
-  "applied_hash": "ef29f0fe68973f0743326f44d09e6375761a76cf96833a499f05fabb210a218c",
-  "content_hash": "ef29f0fe68973f0743326f44d09e6375761a76cf96833a499f05fabb210a218c",
+  "applied_hash": "639237e60ed56bbdc551de94acffadac23bf23a52332cffb3bec644478af8905",
+  "content_hash": "639237e60ed56bbdc551de94acffadac23bf23a52332cffb3bec644478af8905",
   "doc_link_id": "DLID-rzp2zxe38068",
   "keywords": [
     "agent-review",
-    "reviewer agent",
-    "availability check",
-    "read-only",
+    "reviewer",
+    "可用性検査",
     "retains_context",
-    "review backend",
-    "permission mode plan",
-    "git read-only operations",
-    "stateless",
-    "resolve_review_backend"
+    "read-only",
+    "permissionMode",
+    "resolve_review_backend.py",
+    "カスタム Agent",
+    "/forge:review",
+    "バックエンド"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
-  "purpose": "Design of the agent-review backend: a read-only reviewer custom Agent, an availability-check-only SKILL, its constraints, stateless operation, and test design.",
+  "purpose": "agent-review バックエンド SKILL の設計を定める。read-only の reviewer Agent を実行主体とし、SKILL は可用性検査だけを担う構成、Agent 定義の制約、状態を持たない方針、テスト設計を示す。",
   "references": [
     {
       "check": {
@@ -51,6 +51,18 @@
   ],
   "sections": [
     {
+      "content_hash": "03fa0db5ae0b2bbbd978bf659f6d99d2ec78ab41e007ce0c74a46f501c5810a2",
+      "heading": "3. 可用性検査",
+      "position": 5,
+      "section_id": "DLID-4cx7ghbfm5vh"
+    },
+    {
+      "content_hash": "095fe3305f0df919e4d3346f398a2706015aa59f46f6105d1de26ab3f2a47baf",
+      "heading": "DES-072 agent-review バックエンド設計",
+      "position": 0,
+      "section_id": "DLID-rzvsae6xtwn4"
+    },
+    {
       "content_hash": "104a4f9acde26839ed27781c069c2c725d8fc879b97951cf30a5117713b5cddc",
       "heading": "2.2 Agent 定義",
       "position": 4,
@@ -69,22 +81,10 @@
       "section_id": "DLID-x7dezwckz2wf"
     },
     {
-      "content_hash": "26753161d302f6fffe9433a60dc9543e6e46a228c8c1d2fafa122e3ad42a3893",
-      "heading": "DES-072 agent-review バックエンド設計",
-      "position": 0,
-      "section_id": "DLID-rzvsae6xtwn4"
-    },
-    {
       "content_hash": "2ff45e4e8a5a38643740b2555909dea90d42a3bc930d372697b1a2dffec04077",
       "heading": "2. アーキテクチャ",
       "position": 2,
       "section_id": "DLID-t6ybwc54kjbd"
-    },
-    {
-      "content_hash": "4c1b2d61b328caf88cb920e14fceaf7617f89d98156e481524feb015359c4959",
-      "heading": "3. 可用性検査",
-      "position": 5,
-      "section_id": "DLID-4cx7ghbfm5vh"
     },
     {
       "content_hash": "572212c5a48d89efa1053863de425d9357d1c08c94477f9debe7928b08ff5013",
@@ -106,22 +106,23 @@
     }
   ],
   "summary": [
-    "Overview: agent-review SKILL only performs availability checks; /forge:review launches reviewer directly",
-    "Architecture and component responsibilities of the SKILL, reviewer Agent, and review body",
-    "Reviewer Agent definition constraints: no Write/Edit/Agent/Skill tools, plan permission mode, advisor forbidden",
-    "Read-only git query allowlist and forbidden mutating operations",
-    "Five availability-check conditions covering definition, tools, model, role text, and scripts/documents",
-    "Result format with available, missing items (axis, detail, remedy), and retains_context",
-    "retains_context is always false, matching the resolve_review_backend.py declaration",
-    "State and resource policy: no sessions, transcripts, history, DB records, or daemons",
-    "Test design: lint checks and a contract test for the declaration match"
+    "agent-review は reviewer を実行主体とするレビューバックエンドで、SKILL が担うのは可用性検査だけ",
+    "reviewer の起動と所見の受け渡しは /forge:review 本体が直接行う",
+    "コンポーネントの責務分担: agent-review SKILL、reviewer Agent、/forge:review 本体",
+    "Agent 定義の制約: Write・Edit・Agent 起動・Skill 起動を許可せず、Read・Grep・Glob・Bash を許可し、permission mode は plan",
+    "Bash で許可する read-only git 照会と、禁止する変更操作の列挙、advisor ツールの禁止",
+    "可用性検査の条件 1〜5 と、不足を axis・detail・remedy で条件ごとに並べる missing の返し方",
+    "retains_context は常に false で、resolve_review_backend.py の宣言と一致させる",
+    "Agent セッション・履歴・DB レコード・常駐プロセスを保持しない状態と資源の方針",
+    "テスト設計: lint と契約テストによる検証の対象"
   ],
   "tasks": [
-    "Designing or modifying the agent-review backend",
-    "Editing the reviewer custom Agent definition or its tool constraints",
-    "Implementing or changing the availability check",
-    "Reviewing backend selection and retains_context behavior",
-    "Writing lint and contract tests for the review backend"
+    "agent-review バックエンドの実装・修正",
+    "reviewer Agent の定義やツール制約の変更",
+    "可用性検査の条件の追加・変更",
+    "/forge:review 本体とバックエンドの連携の設計",
+    "agent-review 関連の lint・契約テストの作成",
+    "agent-review 設計のレビュー"
   ],
   "title": "DES-072 agent-review バックエンド設計"
 }

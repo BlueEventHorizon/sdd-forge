@@ -31,7 +31,7 @@ Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read し�
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_add_finding.py`
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_finish.py`
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_abort.py`
-   - `${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/resolve_doc_structure.py`
+   - `${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py`
    - `${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md`
 
 **条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、reviewer が差分・ブランチ対象を自分で確定し、所見を書き出す script を呼ぶために必要だからです（これを外すと差分・ブランチ対象のレビューも所見の書き出しも成立しません）。

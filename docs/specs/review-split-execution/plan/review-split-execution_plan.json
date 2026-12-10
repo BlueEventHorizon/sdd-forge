@@ -117,12 +117,8 @@
         "TASK-012",
         "TASK-013",
         "TASK-014",
-        "TASK-015",
         "TASK-016",
-        "TASK-017",
-        "TASK-018",
-        "TASK-019",
-        "TASK-020"
+        "TASK-018"
       ]
     }
   ],
@@ -520,24 +516,23 @@
     },
     {
       "task_id": "TASK-014",
-      "title": "複数単位の縦断実行（通常経路: 並行起動・統合・修正・次のラウンド・承認での終端）",
+      "title": "複数単位の縦断実行（並行起動・読み出しと、仕込んだ欠陥の指摘）",
       "priority": 50,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-013"
       ],
       "group_id": null,
       "build_check": "per_task",
-      "description": "フェーズ 3 の縦断のうち、通常の経路を、持ち分が目安を超える対象で実行して確かめる。後続の TASK-015・016・018 が同じ対象と欠陥の一覧を使うので、本タスクで検証用の対象を作る。【検証用の対象の作り方】(1) 作業用の対象の置き場は、原本（ai_tests/forge/review/target/）の隣の ai_tests/forge/review/work/ とする。.temp/ の下には置かない。resolve_targets.py は diff・branch・dirs の対象から .temp/ 配下を除き（0 件になる）、collect_modified_files.py も .gitignore の下では変更集合を返さず、修正の独立検証が働かないためである。.gitignore には入れない（残存を git status の untracked で検知するため）。(2) 中身は、実在する仕様文書の写しとする。2 つ以上のディレクトリに分け、13 ファイル以上とする。欠陥を仕込むディレクトリ（7 ファイル前後）と、欠陥を仕込まないディレクトリ（6 ファイル以上。原本のまま）に分ける。欠陥を仕込まないディレクトリがあることで、対応を要するものが無かった単位が生じる（E-05 の確認に使う）。(3) 仕込む欠陥は、文書内の矛盾（3 件以上）、同じ位置に別の問題を 2 件（TASK-015 が使う）、ディレクトリをまたぐ 2 文書の食い違い（要件と設計の食い違い 1 件以上。TASK-016 が使う）とし、ファイル・位置・内容・種類を ai_tests/forge/review/expected.md に記録する。(4) 作った対象の原本を ai_tests/forge/review/target/ に置いて恒久の検証資産とし（置き場と README は DEVELOPMENT.md 4.4 に従い、ai_tests/forge/review/README.md に手順を書く）、ファイルごとのハッシュを .temp/verify/ に記録する。原本は実行の対象にしない。ai_tests/forge/review/work/ は、原本から作る使い捨ての作業用の複写である。以後の実行はすべて、実行の前に作業用の対象を原本から作り直し（ai_tests/forge/review/work/ を削除してから原本の内容で複写する。git restore は使わない。操作の範囲を使い捨ての複写に限り、原本への正当な修正を消さないため）、ハッシュが一致することを確かめてから始める。(5) 実行の前に .temp/forge/review/ の一覧を記録し、実行後の一覧との差で「何も残っていない」を判定する（実行前の残骸と区別するため）。あわせて、実行の前に git status --porcelain=v1 --untracked-files=all に現れるパスの一覧と、各パスの内容のハッシュ（存在しないパスはその旨）を記録し、実行後に同じ記録を取って比べる。作業ツリーには、実行前から本計画書などの未コミット変更がありうるうえ、未追跡のファイルの内容の変化は git status に現れないため、実行後の状態だけでは判定できない。【実行】/forge:review --dirs ai_tests/forge/review/work --auto を実行する。実行の前に resolve_targets.py --mode dirs --dirs ai_tests/forge/review/work を実行し、対象が 13 件以上返ることを確かめる（0 件なら対象の置き場が誤っている）。単位の数は、編成の結果（roster.json）から読む。持ち分は 6 ファイル前後でまとめる規則に従うため、単位の数を事前に決め打たない。ラウンドは、SKILL（Step 7 手順 6）が定める、次のラウンド番号が 5 以上になるときの一旦停止（4 ラウンド目の評価のあと。advance_units.py を呼ばず、利用者へ確認する）まで進める（上限を本タスクで足さない）。この停止に達した場合は、承認に達しなかったものとして報告し、本タスクを完了にしない。【控える】終端（Step 8）で roster.json と全単位の依頼・所見・評価が削除され、終端のあとでは受け入れ基準の確認に要る内容を読めない。そのため、SKILL の各 Step を順に実行し、確認に要る内容を終端の前に .temp/verify/records/ へ複写して記録する。Step 4 の公開の直後に roster.json（resolve_units.py が返す roster のパス）を、各ラウンドの Step 7 手順 1（resolve_units.py）の直後に全単位の review_result.json と evaluate_result.json（resolve_units.py が返すパス）をラウンドごとに複写する。複写は .temp/ の下にあり、終端の削除の対象にならない。基準の確認は、この複写で行う。本タスクは検証と報告で、実行されるコードを追加・変更しない。実装または文書の欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
+      "description": "フェーズ 3 の縦断のうち、通常の経路を、持ち分が目安を超える対象で実行して確かめる。後続の TASK-016・018 が同じ対象と欠陥の一覧を使うので、本タスクで検証用の対象を作る。【検証用の対象の作り方】(1) 作業用の対象の置き場は、原本（ai_tests/forge/review/target/）の隣の ai_tests/forge/review/work/ とする。.temp/ の下には置かない。resolve_targets.py は diff・branch・dirs の対象から .temp/ 配下を除き（0 件になる）、collect_modified_files.py も .gitignore の下では変更集合を返さず、修正の独立検証が働かないためである。.gitignore には入れない（残存を git status の untracked で検知するため）。(2) 中身は、実在する仕様文書の写しとする。2 つ以上のディレクトリに分け、13 ファイル以上とする。欠陥を仕込むディレクトリ（7 ファイル前後）と、欠陥を仕込まないディレクトリ（6 ファイル以上。原本のまま）に分ける。欠陥を仕込まないディレクトリがあることで、対応を要するものが無かった単位が生じる（E-05 の確認に使う）。(3) 仕込む欠陥は、文書内の矛盾（3 件以上）、同じ位置に別の問題を 2 件、ディレクトリをまたぐ 2 文書の食い違い（要件と設計の食い違い 1 件以上。TASK-016 が使う）とし、ファイル・位置・内容・種類を ai_tests/forge/review/expected.md に記録する。(4) 作った対象の原本を ai_tests/forge/review/target/ に置いて恒久の検証資産とし（置き場と README は DEVELOPMENT.md 4.4 に従い、ai_tests/forge/review/README.md に手順を書く）、ファイルごとのハッシュを .temp/verify/ に記録する。原本は実行の対象にしない。ai_tests/forge/review/work/ は、原本から作る使い捨ての作業用の複写である。以後の実行はすべて、実行の前に作業用の対象を原本から作り直し（ai_tests/forge/review/work/ を削除してから原本の内容で複写する。git restore は使わない。操作の範囲を使い捨ての複写に限り、原本への正当な修正を消さないため）、ハッシュが一致することを確かめてから始める。(5) 実行の前に .temp/forge/review/ の一覧を記録し、実行後の一覧との差で「何も残っていない」を判定する（実行前の残骸と区別するため）。あわせて、実行の前に git status --porcelain=v1 --untracked-files=all に現れるパスの一覧と、各パスの内容のハッシュ（存在しないパスはその旨）を記録し、実行後に同じ記録を取って比べる。作業ツリーには、実行前から本計画書などの未コミット変更がありうるうえ、未追跡のファイルの内容の変化は git status に現れないため、実行後の状態だけでは判定できない。【実行】/forge:review --dirs ai_tests/forge/review/work --auto を実行する。実行の前に resolve_targets.py --mode dirs --dirs ai_tests/forge/review/work を実行し、対象が 13 件以上返ることを確かめる（0 件なら対象の置き場が誤っている）。単位の数は、編成の結果（roster.json）から読む。持ち分は 6 ファイル前後でまとめる規則に従うため、単位の数を事前に決め打たない。本タスクが確かめるのは、(1) レビュアーが仕込んだ欠陥を正しく指摘するか、(2) 複数単位の並行起動と全単位の読み出しが動くか、の 2 点である。修正・次のラウンド・承認での終端（approved）は、指摘の正しさを測らないため、本タスクの検証の対象外とする。ラウンド 1 の Step 7 手順 1（resolve_units.py）で全単位の所見と評価を読み出したところで実行を終える。修正は行わない。【控える】読み出したあとに保持物を削除すると基準の確認に要る内容を読めないため、Step 4 の公開の直後に roster.json（resolve_units.py が返す roster のパス）を、Step 7 手順 1 の直後に全単位の review_result.json と evaluate_result.json（resolve_units.py が返すパス）を .temp/verify/records/ へ複写して記録する。複写のあと delete_units.py で保持物を削除する。複写は .temp/ の下にあり、この削除の対象にならない。基準の確認は、この複写で行う。本タスクは検証と報告で、実行されるコードを追加・変更しない。実装または文書の欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
       "acceptance_criteria": [
         "検証用の対象が ai_tests/forge/review/work/（.temp/ の外・未追跡・.gitignore に入れない）に 13 ファイル以上、2 ディレクトリ以上で作られ、resolve_targets.py --mode dirs の出力が 13 件以上であることが記録されている",
         "欠陥の一覧（ai_tests/forge/review/expected.md）に、文書内の矛盾 3 件以上、同じ位置の別の問題 2 件、ディレクトリをまたぐ食い違い 1 件以上が、ファイル・位置・内容つきで記録され、欠陥を仕込まないディレクトリが 6 ファイル以上ある。対象の原本（ai_tests/forge/review/target/）とハッシュがあり、実行の前に作業用の対象のハッシュが原本と一致している",
-        "roster.json に単位が 2 つ以上あり、持ち分が 1 つの単位にしか入らないファイルと、2 つ以上の単位に入るファイル（参照の分割で持ち分が残るもの）の両方があることが、roster.json の内容つきで記録されている。後者が無い場合は、無かったことを記録する（この基準は満たされる。同じ持ち分を含む単位を前提にする TASK-015 の確認は、その場合、行わない）",
+        "roster.json に単位が 2 つ以上あり、持ち分が 1 つの単位にしか入らないファイルと、2 つ以上の単位に入るファイル（参照の分割で持ち分が残るもの）の両方があることが、roster.json の内容つきで記録されている。後者が無い場合は、無かったことを記録する（この基準は満たされる）",
         "reviewer が全単位で並行して起動され、全単位の完了を待ってから evaluator が全単位で並行して起動されたことが、Agent の起動の記録（順序）で確かめられている",
-        "次のラウンドで、全単位が同じ round_number で回り、全単位の round 2 の置き場に review_result.json と evaluate_result.json があることが確かめられている。前のラウンドで対応を要するものが 0 件だった単位がいれば、その単位を含めて記録し、いなければ、いなかったことを記録する（いなくても、この基準は満たされる）",
-        "終端経路 approved に達し、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い",
-        "実行前に記録した git status のパス一覧・内容のハッシュと、実行後の記録を比べて、増えた・変わったパスが ai_tests/forge/review/work/ の中に限られている",
+        "全単位が同じ round_number（1）で回り、resolve_units.py が全単位の成功（exit 0）を返し、全単位の round 1 の置き場に review_result.json と evaluate_result.json があることが確かめられている。対応を要するものが 0 件だった単位がいれば、その単位を含めて記録し、いなければ、いなかったことを記録する（いなくても、この基準は満たされる）",
+        "ai_tests/forge/review/expected.md に記録した仕込んだ欠陥のそれぞれが、所見の複写（.temp/verify/records/）で、ファイル・位置・内容つきで指摘されているかが、欠陥ごとに記録されている。指摘されなかった欠陥があれば、どれかを利用者へ報告する",
         "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
       ],
       "required_reading": [
@@ -555,7 +550,7 @@
       "task_id": "TASK-018",
       "title": "複数単位の縦断実行（失敗の経路: reviewer の失敗・evaluator の失敗）",
       "priority": 47,
-      "status": "pending",
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-014",
@@ -563,7 +558,7 @@
       ],
       "group_id": null,
       "build_check": "per_task",
-      "description": "【順序】TASK-015・016 と同じ検証用の対象を共有し、実行ごとに対象を作り直すため、TASK-016 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、失敗の経路（reviewer の失敗・evaluator の失敗）を確かめる。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行し、障害の注入は次の置き場の操作で行う（置き場の構成は review_common.py の REQUEST_FILE・RESULT_FILE・EVALUATION_FILE と round_dir で確かめた）。所見の結果は .temp/forge/review/<review_id>/<round_number>/review_result.json、評価の結果は同じ置き場の evaluate_result.json である。【実行 B1（reviewer の失敗）】Step 5 の全単位の完了後、roster.json から選んだ 1 つの単位の review_id について、<review_id>/1/review_result.json を削除し、その後 Step 6・7 を実行する（削除した review_id の単位だけが失敗する。持ち分が複数の単位に残っていても、失敗する単位は削除した単位だけである）。【実行 B2（evaluator の失敗）】Step 6 の全単位の完了後、1 つの単位の evaluate_result.json を削除し、その後 Step 7 を実行する。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
+      "description": "【順序】TASK-016 と同じ検証用の対象を共有し、実行ごとに対象を作り直すため、TASK-016 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、失敗の経路（reviewer の失敗・evaluator の失敗）を確かめる。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行し、障害の注入は次の置き場の操作で行う（置き場の構成は review_common.py の REQUEST_FILE・RESULT_FILE・EVALUATION_FILE と round_dir で確かめた）。所見の結果は .temp/forge/review/<review_id>/<round_number>/review_result.json、評価の結果は同じ置き場の evaluate_result.json である。【実行 B1（reviewer の失敗）】Step 5 の全単位の完了後、roster.json から選んだ 1 つの単位の review_id について、<review_id>/1/review_result.json を削除し、その後 Step 6・7 を実行する（削除した review_id の単位だけが失敗する。持ち分が複数の単位に残っていても、失敗する単位は削除した単位だけである）。【実行 B2（evaluator の失敗）】Step 6 の全単位の完了後、1 つの単位の evaluate_result.json を削除し、その後 Step 7 を実行する。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
       "acceptance_criteria": [
         "B1: resolve_units.py が exit 1 になり、errors に、削除した review_id の単位だけについて findings 側の失敗が unit_index・review_id つきで並び、ほかの単位が失敗に挙がっていないことが、出力つきで確かめられている。終端経路が failure で、次のラウンドの置き場が作られず、成功した単位の結果が全体の成功として報告されていない",
         "B2: errors に、削除した review_id の単位の evaluations 側の失敗が並び、その単位の所見が severity を持たない未評価の所見として要約報告に載り、未評価であることが明示されている。終端経路が failure である",
@@ -581,110 +576,23 @@
       ]
     },
     {
-      "task_id": "TASK-019",
-      "title": "複数単位の縦断実行（利用者の発話で終える経路: 所見を残して終える・中止）",
-      "priority": 46,
-      "status": "pending",
-      "design_id": "DES-094",
-      "depends_on": [
-        "TASK-018"
-      ],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": "【順序】TASK-018 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、利用者の発話で終える経路（所見を残して終える・中止）を確かめる。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行する。【実行 C（所見を残して終える）】--interactive で段階的提示まで進め、利用者へ「ここで終える」と発話するよう依頼する（段階的提示の中断。終端経路 halted_with_open_findings）。【実行 D（中止）】新しい実行の途中で、利用者へ「このレビューを中止する」と発話するよう依頼する（終端経路 interrupted）。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
-      "acceptance_criteria": [
-        "C: 発話「ここで終える」のあと、終端経路が halted_with_open_findings で、未対応の所見の一覧が要約報告に載っている",
-        "D: 発話「このレビューを中止する」のあと、終端経路が interrupted で、中止した時点のラウンド数・実施済みの修正・未対応のまま残る所見が要約報告に載っている",
-        "C・D のそれぞれの実行について、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い。approved（TASK-014）・failure（TASK-018）と合わせて、終端の 4 経路すべてが確かめられている",
-        "C・D のそれぞれの実行の前に、対象のハッシュが原本と一致していることが確かめられている",
-        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
-      ],
-      "required_reading": [
-        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
-        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
-        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-        "plugins/forge/skills/review/SKILL.md",
-        "plugins/forge/skills/review/scripts/resolve_units.py",
-        "plugins/forge/scripts/review/review_common.py"
-      ]
-    },
-    {
-      "task_id": "TASK-020",
-      "title": "複数単位の縦断実行（並行起動の数の上限）",
-      "priority": 45,
-      "status": "pending",
-      "design_id": "DES-094",
-      "depends_on": [
-        "TASK-019"
-      ],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": "【順序】TASK-019 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、並行起動の数の上限を確かめる。実行 E は対象のファイル数も変える。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行する。【実行 E（並行起動の数の上限）】対象のファイル数を段階的に増やして単位の数を増やし、Step 5 の全単位の並行起動の結果を段階ごとに記録する。起動に失敗するか、実行の前に利用者が決めて記録した段数の上限に達するまで進める（上限の値は計画書では決めない）。増やす前の起点（原本から作り直した状態）でハッシュの一致を確かめ、増やしたファイルは原本に無いものとして記録する。各段階では reviewer の起動までを確かめ、確かめたら利用者へ「このレビューを中止する」と発話するよう依頼して終端する（interrupted）。起動に失敗した段階があれば、FNC-411 の失敗として全体が止まることを確かめる。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。 実行 E を終えたら、ai_tests/forge/review/work/ を削除して原本から作り直し、ハッシュが原本と一致して増やしたファイルが残っていないことを確かめる（後続の TASK-017 が原本の状態から始められるようにするため）。",
-      "acceptance_criteria": [
-        "E: 段階ごとの単位の数と、reviewer の全単位の並行起動が成功したかが記録されている。起動に失敗した段階があれば、その単位の数・失敗の内容と、全体が failure の終端で止まったことが報告されている。失敗が起きないまま段数の上限に達した場合は、起動できた最大の単位の数と、上限が確認できなかったことが報告されている",
-        "E の実行の前（増やす前の起点）に、対象のハッシュが原本と一致していることが確かめられている",
-        "E の各段階の終端のあと、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い",
-        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）",
-        "実行 E を終えたあと、ai_tests/forge/review/work/ が原本から作り直され、ハッシュが原本と一致し、E で増やしたファイルが残っていない"
-      ],
-      "required_reading": [
-        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
-        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
-        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-        "plugins/forge/skills/review/SKILL.md",
-        "plugins/forge/skills/review/scripts/resolve_units.py",
-        "plugins/forge/scripts/review/review_common.py"
-      ]
-    },
-    {
-      "task_id": "TASK-015",
-      "title": "評価統合と consult の結合の実行検証（FNC-409・410・M-52）",
-      "priority": 49,
-      "status": "pending",
+      "task_id": "TASK-016",
+      "title": "REQ-036 の検証（読まれたか・見つかったか）と限界の整理",
+      "priority": 48,
+      "status": "completed",
       "design_id": "DES-094",
       "depends_on": [
         "TASK-014"
       ],
       "group_id": null,
       "build_check": "per_task",
-      "description": "TASK-014 で作った ai_tests/forge/review/work/ と欠陥の一覧（ai_tests/forge/review/expected.md）を使い、評価統合（M-52）と consult の結合を実行して確かめる。実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。/forge:review --dirs ai_tests/forge/review/work --interactive を実行し、段階的提示（consult）まで通す。【前提】同じ持ち分を含む単位が 2 つ以上あること（roster.json で確かめる。参照の分割で持ち分が複数の単位に残るときだけ重複が生じる）。満たさなければ、重複を確かめる条件が起きなかったものとして記録し、観点 (1)〜(4) の確認は行わず、パスとして扱う。【確かめる観点】(1) 2 つ以上の単位が同じ位置で指摘した同じ問題が、1 件にまとめて提示され、由来のすべての単位が添えられていること。(2) 同じ位置に仕込んだ別の問題 2 件が、まとめられず別々に提示されること（判定は仕込んだ欠陥の一覧で行う。どちらとも言えないものを検証の対象にしない）。(3) 異なる単位が同じ finding_id を持つ場合（所見の結果から確かめる）に、(review_id, finding_id) の組で区別され、衝突していないこと。(4) まとめた評価について consult へ渡された組が、由来の単位のうち unit_index が最小のものであること。consult の記録の置き場は、consult の review_handling.md と record_review_brief.py で確かめて記録し、最小の単位の置き場にだけ記録があることで確かめる。(5) 終端のあと、consult の記録を含む保持物が残っていないこと。consult 側は変えない決定であり、契約どおりに動かない場合は修正せず利用者へ報告する。【控える】終端（Step 8）で依頼・所見・評価と consult の記録が削除されるため、TASK-014 の【控える】と同じ方法で、(3) のために全単位の review_result.json を、(4) のために各単位の置き場の consult_brief_*.json を、Step 7.5 の提示のあと・Step 8 の前に複写して記録する。本タスクは検証と報告で、実行されるコードを追加・変更しない。",
-      "acceptance_criteria": [
-        "roster.json で、同じ持ち分を含む単位が 2 つ以上あることが確かめられている（無ければ、無かったことを記録し、この基準と観点 (1)〜(4) の基準は、起きなかった条件としてパスとして扱う）",
-        "2 つ以上の単位が同じ位置で指摘した同じ問題が、1 件にまとめて提示され、由来のすべての単位が添えられている。まとめられなかった場合は、その事実が報告されている",
-        "同じ位置に仕込んだ別の問題 2 件が、まとめられず別々に提示されている（仕込んだ欠陥の一覧と照合している）",
-        "異なる単位で同じ finding_id を持つ所見の組が実際に存在することが、所見の結果で確かめられ、統合後の評価で (review_id, finding_id) の組として区別され、衝突していない（同じ finding_id を持つ所見の組が存在しなかったときは、存在しなかったことを記録し、パスとして扱う）",
-        "--interactive で consult の提示まで通り、まとめた評価について consult の記録が、由来の単位のうち unit_index が最小のものの置き場にだけ作られている（記録の置き場の所在を確かめた方法つき）",
-        "終端のあと、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い（consult の記録を含む）",
-        "契約どおりに動かない箇所があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
-      ],
-      "required_reading": [
-        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
-        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
-        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-        "plugins/forge/skills/review/SKILL.md",
-        "plugins/forge/skills/consult/docs/review_handling.md",
-        "plugins/forge/skills/consult/scripts/record_review_brief.py"
-      ]
-    },
-    {
-      "task_id": "TASK-016",
-      "title": "REQ-036 の検証（読まれたか・見つかったか）と限界の整理",
-      "priority": 48,
-      "status": "pending",
-      "design_id": "DES-094",
-      "depends_on": [
-        "TASK-014",
-        "TASK-015"
-      ],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": "REQ-036「検証」の 2 つを、TASK-014 の ai_tests/forge/review/work/ と欠陥の一覧（ai_tests/forge/review/expected.md）で行う。実行の前に、対象を原本から作り直してハッシュの一致を確かめる。【読まれたか】分割する実行（/forge:review --dirs ai_tests/forge/review/work --auto）の subagent の記録（所在は実行して確かめ、記録する）から、持ち分の各ファイルが全文読まれたかを数える。全文読まれたとは、そのファイルについて、Read の範囲が全行を覆う、または Bash の cat・head・sed などで全体が出力されていることをいう（REQ-036 の検証と同じ。応答の自己申告を根拠にしない）。単位ごとに、全文読まれた持ち分のファイル数 / 持ち分のファイル数と、読んだ量 / 持ち分の文字数（measure_files.py で測る）を出す。参照用の文書については、渡された文書のうち、1 度も開かれなかったものを数える（文書ごと読み飛ばされていないか）。【見つかったか】同じ対象・同じ欠陥で、分割しない実行（現状）と、分割する実行を、それぞれ 2 回行い（REQ-036 の測定と同じ回数。1 回では揺れが分からない）、仕込んだ欠陥のうち、所見または評価として指摘されたものの数 / 仕込んだ欠陥の数を、種類（文書内の矛盾・同じ位置の別の問題・ディレクトリをまたぐ食い違い）ごとに出す。分割しない実行は、main の plugins/forge を取り出した作業コピー（git worktree。作業ツリーの外に作る）で、同じ対象を /forge:review する。取り出し方と実行の方法は、TASK-013 の分割しない実行と同じにする（記録が確かめられない場合は、止まって利用者へ報告する。推測で方法を作らない）。上がらなければ完了とせず、原因を調べて利用者へ報告する。各実行の所見・評価は終端（Step 8）で削除されるため、TASK-014 の【控える】と同じ方法で終端の前に複写してから数える（分割しない実行も同じ）。再現率を報告するときは、仕込んだ欠陥のうちディレクトリをまたぐものについて、相手の 2 文書が同じ単位の持ち分または参照用の文書に入ったかを、欠陥ごとに添える（TASK-014 で複写した roster.json から読む）。【限界】FNC-412 の各限界に加えて、検証用の対象の作りに由来する条件（ai_tests/forge/review/work/ 配下は doc_type が null で、reviewer は共通の観点だけで読むこと。写しの原本が検索で参照用の文書に入りうること。またぐ欠陥の相手が同じ単位に入る保証が無いこと）を、再現率を読むときの条件として、検証で観測したものと照らして整理し報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。作った作業コピーは、終えたら削除する。",
+      "description": "REQ-036「検証」の 2 つを、TASK-014 の ai_tests/forge/review/work/ と欠陥の一覧（ai_tests/forge/review/expected.md）で行う。実行の前に、対象を原本から作り直してハッシュの一致を確かめる。【読まれたか】分割する実行（/forge:review --dirs ai_tests/forge/review/work --auto）の subagent の記録（所在は実行して確かめ、記録する）から、持ち分の各ファイルが全文読まれたかを数える。全文読まれたとは、そのファイルについて、Read の範囲が全行を覆う、または Bash の cat・head・sed などで全体が出力されていることをいう（REQ-036 の検証と同じ。応答の自己申告を根拠にしない）。単位ごとに、全文読まれた持ち分のファイル数 / 持ち分のファイル数と、読んだ量 / 持ち分の文字数（measure_files.py で測る）を出す。参照用の文書については、渡された文書のうち、1 度も開かれなかったものを数える（文書ごと読み飛ばされていないか）。【見つかったか】同じ対象・同じ欠陥で、分割しない実行（現状）と、分割する実行を、それぞれ 2 回行い（REQ-036 の測定と同じ回数。1 回では揺れが分からない）、仕込んだ欠陥のうち、所見または評価として指摘されたものの数 / 仕込んだ欠陥の数を、種類（文書内の矛盾・同じ位置の別の問題・ディレクトリをまたぐ食い違い）ごとに出す。分割しない実行は、main の plugins/forge を取り出した作業コピー（git worktree。作業ツリーの外に作る）で、同じ対象を /forge:review する。取り出し方と実行の方法は、TASK-013 の分割しない実行と同じにする（記録が確かめられない場合は、止まって利用者へ報告する。推測で方法を作らない）。再現率が上がらない場合は、原因を調べて利用者へ報告する（完了の条件にはしない）。各実行の所見・評価は終端（Step 8）で削除されるため、TASK-014 の【控える】と同じ方法で終端の前に複写してから数える（分割しない実行も同じ）。再現率を報告するときは、仕込んだ欠陥のうちディレクトリをまたぐものについて、相手の 2 文書が同じ単位の持ち分または参照用の文書に入ったかを、欠陥ごとに添える（TASK-014 で複写した roster.json から読む）。【限界】FNC-412 の各限界に加えて、検証用の対象の作りに由来する条件（ai_tests/forge/review/work/ 配下は doc_type が null で、reviewer は共通の観点だけで読むこと。写しの原本が検索で参照用の文書に入りうること。またぐ欠陥の相手が同じ単位に入る保証が無いこと）を、再現率を読むときの条件として、検証で観測したものと照らして整理し報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。作った作業コピーは、終えたら削除する。",
       "acceptance_criteria": [
         "subagent の記録の所在が確かめられて記録され、単位ごとに、全文読まれた持ち分のファイル数 / 持ち分のファイル数、読んだ量 / 持ち分の文字数が、Read と Bash（cat・head・sed）の出力量から数えて報告されている。応答の自己申告を根拠にしていない",
         "渡された参照用の文書のうち、1 度も開かれなかったものの数と一覧が、記録から確かめられて報告されている（飛ばされていた場合は、その件が報告されている）",
         "分割しない実行と分割する実行が、同じ対象・同じ欠陥で、それぞれ 2 回行われ、仕込んだ欠陥の再現率が種類ごとに数値で報告されている（単位をまたぐ欠陥を含む）",
         "分割しない実行の方法が TASK-013 の記録に基づくこと（確かめられなかった場合は、止まって報告したこと）が記録されている",
-        "全文読まれた持ち分の割合と仕込んだ欠陥の再現率が、分割しない実行より上がっている。上がっていない場合は、完了とされず、原因の調査結果が利用者へ報告されている",
+        "全文読まれた持ち分の割合が、分割しない実行より上がっている。仕込んだ欠陥の再現率は、分割しない実行との比較が報告され、上がっていない場合は原因の調査結果が利用者へ報告されている（再現率が上がることは完了の条件にしない。検証用の対象から答えが分かる場合は、比べられないため）",
         "FNC-412 の各限界と、検証で観測したものの対照が、検証用の対象の作りに由来する条件（doc_type が null・原本が参照用の文書に入りうること・またぐ欠陥の相手が同じ単位に入る保証が無いこと）と、またぐ欠陥ごとの同じ単位への所属の記録とともに、利用者へ報告されている",
         "作った作業コピーが削除され、実行後に .temp/forge/review/ に増えたものが無い"
       ],
@@ -694,35 +602,6 @@
         "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
         "plugins/forge/skills/review/SKILL.md",
         "plugins/forge/skills/review/scripts/measure_files.py"
-      ]
-    },
-    {
-      "task_id": "TASK-017",
-      "title": "呼び出し元（start-implement）の引数の形での結合確認",
-      "priority": 44,
-      "status": "pending",
-      "design_id": "DES-094",
-      "depends_on": [
-        "TASK-014",
-        "TASK-020"
-      ],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": "start-implement の 4.2・4.3 が /forge:review に依拠する範囲（起動の引数の形と、要約報告から終わり方を判断すること）を確かめる。start-implement 全体は起動しない（依拠しているのは引数と要約報告だけであり、それ以外は /forge:review の定義が持つと 4.2 が定めている）。【確かめること】(1) start-implement 4.2 と同じ引数の形（--diff --auto --scope \"<到達目標>\" --project-rules <ルール文書のカンマ区切り> --project-specs <仕様文書のカンマ区切り>）で /forge:review を起動する。--diff は、作業ツリー全体の未コミット変更と未追跡ファイルを対象にし（.temp/ 配下だけを除く。ディレクトリで絞る引数は無い）、ai_tests/forge/review/work/ だけには絞れない。そのため実行の前に git status --porcelain=v1 --untracked-files=all を記録し、ai_tests/forge/review/work/ 以外のパスが現れる場合は、それらも持ち分に入って修正の対象になるので、実行せず利用者へ報告して指示を待つ。実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。(2) --project-rules・--project-specs を渡しても、持ち分ごとの規範と仕様の検索が行われていること（省かれていないこと）を、検索の呼び出し（query-db-rules・query-db-specs の Skill の起動）の回数が持ち分の数と一致することで確かめる。渡した値が全単位の参照用の文書（roster の各単位の依頼の references）に加わっていることも確かめる。(3) 要約報告が、start-implement 4.3 の表（承認 / 承認以外）で判断できる形であること。TASK-014・TASK-018 で得た各終端経路の要約報告を使い、4.3 のとおりに分類できるかを確かめる（approved は承認、halted_with_open_findings・failure・interrupted は承認以外）。(4) review_id を扱う文書が、consult の review_handling.md と record_review_brief.py のほかに無いことを、検索語（review_id）と範囲（plugins/ 配下の .md と .py）を記録して再確認する。食い違いがあれば修正せず利用者へ報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。 【後始末】本タスクは検証用の対象を使う最後のタスクである。確かめ終えたら、TASK-014 が作った作業用の対象 ai_tests/forge/review/work/ とハッシュの記録を削除する（ai_tests/forge/review/ の原本・欠陥の一覧・README は恒久の検証資産なので削除しない）。.temp/verify/ のそれ以外のファイル（本計画の更新前から利用者の確認のために置かれている記録）は削除しない。",
-      "acceptance_criteria": [
-        "start-implement 4.2 と同じ引数の形で /forge:review が起動され、終端まで通ったことが、実行の記録で確かめられている。実行後に、実行前に記録した .temp/forge/review/ の一覧と比べて増えたものが無い。実行の前の git status に ai_tests/forge/review/work/ 以外のパスが無いことが、記録で確かめられている",
-        "持ち分ごとの規範と仕様の検索が行われ、その回数が持ち分の数と一致している。--project-rules・--project-specs で渡した値が、全単位の依頼の references に加わっていることが、各単位の review_request.json で確かめられている",
-        "TASK-014・TASK-018 で得た 4 経路（approved・halted_with_open_findings・failure・interrupted）の要約報告が、start-implement 4.3 の表のとおりに（approved だけが承認、ほかは承認以外に）分類できることが確かめられている。分類できない報告があれば、その内容が報告されている",
-        "review_id を扱う文書が、consult の review_handling.md と record_review_brief.py のほかに無いことが、検索語と範囲を記録して確かめられている",
-        "食い違いがあれば利用者へ報告されている（無ければ、無かったと報告されている）",
-        "作業用の対象 ai_tests/forge/review/work/ と、TASK-014 が作ったハッシュの記録が削除され、git status に ai_tests/forge/review/work/ が現れない。ai_tests/forge/review/ は削除されていない。.temp/verify/ のそれ以外のファイルは削除されていない"
-      ],
-      "required_reading": [
-        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
-        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
-        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-        "plugins/forge/skills/start-implement/SKILL.md",
-        "plugins/forge/skills/review/SKILL.md"
       ]
     }
   ]

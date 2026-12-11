@@ -4,7 +4,7 @@ doc_link_id: DLID-jtc4qnjwbdxf
 
 # 追加 feature frontmatter 定義 DLID-mtbb2d3xdgax
 
-本文書は、差分 feature 運用で要件定義書・設計書に付与する frontmatter キーの集約 SoT（単一の真実源）である。判定基準（いつ feature を使うか）・旧仕様の置き換え・merge 手順は [additive_development_spec.md][additive-development-spec] を参照。本文書は frontmatter のキー定義そのものに専念する。
+本文書は、forge が要件定義書・設計書に付与する frontmatter キーの集約 SoT（単一の真実源）である。差分 feature 運用のキー（§1・§2）と、文書の種別のキー（§4）を定める。判定基準（いつ feature を使うか）・旧仕様の置き換え・merge 手順は [additive_development_spec.md][additive-development-spec] を参照。本文書は frontmatter のキー定義そのものに専念する。
 
 ---
 
@@ -29,7 +29,7 @@ feature_note:
 
 ### 1.2 計画書（frontmatter を付与しない） DLID-zbs6pkr4ph7r
 
-計画書には frontmatter を付与しない。計画書は `requirements_traceability` で対応する要件定義書の要件（要件の単位の、文書検索のための識別子）を、`design_traceability` で対応する設計書（DES-xxx）を既に参照しており、その要件定義書または設計書の**いずれか**が §1.1 の `feature_type: temporary-feature` を持つかどうかで、当該計画書が追加 feature のものかを辿って判定できる（型は文書ごとに判定され、設計だけが差分開発型のこともある）。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。計画書のタスクは、実現する設計の節を文書検索の識別子で指している。その節を持つ設計書、またはその設計書がリンクする要件定義書の**いずれか**が §1.1 の `feature_type: temporary-feature` を持つかどうかで、当該計画書が追加 feature のものかを辿って判定できる（型は文書ごとに判定され、設計だけが差分開発型のこともある）。計画書自体に重複してマーカーを持たせる必要はない。
 
 ---
 
@@ -71,7 +71,49 @@ doc_status: not_implemented
 
 ## 3. 他のツールのキーとの衝突回避 DLID-bj3cgenw0m2f
 
-frontmatter は、forge 以外のツール（文書検索など）も自分のキーを書き込む。キー名を `feature_type` / `feature_note` とするのは、`type` / `notes` のような汎用の名前が、他のツールのキーと衝突するためである。
+frontmatter は、forge 以外のツール（文書検索など）も自分のキーを書き込む。キー名を `feature_type` / `feature_note` / `spec_type` とするのは、`type` / `notes` のような汎用の名前が、他のツールのキーと衝突するためである。
 
-[additive-development-spec]: additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
+---
+
+## 4. spec_type（文書の種別） dl-rr8076
+
+要件定義書と設計書は、それぞれ「全体」と「個別」の 2 つの文書に分ける。`spec_type` は、文書全体がどちらに当たるかを示す。1 つの文書に、2 つの種別の内容を混ぜない。
+
+全体と個別を文書で分けるのは、読む単位と、対応を数える単位を、文書の単位で決めるためである。
+
+- **全体の文書（`_basic`）:** 実装のどのタスクも全部読む。その中の節ごとの対応は数えない。
+- **個別の文書（`_detail`）:** 計画書のタスクやリンクが節を指し、指された節だけが読まれる。対応は、子を持たない見出しの節ごとに数える。
+
+### 4.1 値域 dl-re1ee3
+
+| 値                   | 文書の内容                                                 |
+| -------------------- | ---------------------------------------------------------- |
+| `requirement_basic`  | 要件の全体（概要・スコープ・前提条件・用語など）           |
+| `requirement_detail` | 個々の要件                                                 |
+| `design_basic`       | 基本設計（シナリオ表・クラス定義・シーケンス図・契約など） |
+| `design_detail`      | 詳細設計                                                   |
+
+全体と個別の分け方は、要件定義書は [requirement_format.md][requirement-format]、設計書は [design_method.md][design-method] が定める。
+
+### 4.2 付与対象と書く時点 dl-5tms2d
+
+- 要件定義書と設計書のすべてに付ける。計画書・ADR・用語集には付けない
+- 文書を作る時点で、作る側（文書を作る SKILL）が書く。後から推測で付けない
+- 値は 1 つだけである
+
+```yaml
+---
+spec_type: design_detail
+---
+```
+
+### 4.3 組の対応 dl-vdnfsc
+
+個別の文書と組になる全体の文書は、同じ feature のディレクトリ（`/forge:doc-structure` で解決する）にある、同じ種類（要件定義書か設計書か）の全体の文書である。個別の文書を読むときは、組になる全体の文書も全部読む。
+
+`spec_type` を持たない要件定義書・設計書（2 つの種別を混ぜた、移行前の文書）は、どちらとも扱わない。対応を数える処理は、こうした文書を「数えられない文書」として報告し、黙って漏れに数えたり、黙って対象から外したりしない。
+
+[additive-development-spec]: additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
+[requirement-format]: requirement_format.md "9c6aa131893b DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "ad3e67256dba DLID-pdvdjb49qpr4"

@@ -18,7 +18,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | [design_principles_spec.md][design-principles-spec]                                  | principles | 設計原則 (定量目標の扱い / よくある失敗パターン / 記載してはいけない内容、規範本体 + 重大度カタログ)                                                            |
 | P1       | [design_method.md][design-method]                                                    | method     | 設計の手順と成果物 (成果物の定義。severity は `design_principles_spec.md` 重大度カタログを参照)                                                                 |
 | P1       | [additive_development_spec.md][additive-development-spec]                            | principles | 追加開発ワークフロー (`feature_type: temporary-feature` 文書の判定基準 §1 / 旧仕様の置き換え §2 / P2 矛盾除外規定の前提を提供)                                  |
-| P1       | [frontmatter_format.md][frontmatter-format]                                          | format     | frontmatter キー定義 (`feature_type`/`doc_status` の値域・付与対象・解除条件)                                                                                   |
+| P1       | [frontmatter_format.md][frontmatter-format]                                          | format     | frontmatter キー定義 (`feature_type`/`doc_status`/`spec_type` の値域・付与対象・解除条件)                                                                       |
 | P1       | [adr_format.md][adr-format]                                                          | format     | ADR 書式 (ファイルの構成・決定の節の構成・否決の書き方。severity は宣言しない)                                                                                  |
 | P1       | [adr_principles_spec.md][adr-principles-spec]                                        | principles | ADR 運用 (書く対象・吟味の基準・可変性・否決の書き方、規範本体 + 重大度カタログ)                                                                                |
 | P1       | [document_style_guide.md][document-style-guide]                                      | format     | 文書スタイル規約 (§5 文書参照記法 / §8 関連文書セクション / §9 用語。規範本体。severity は [review_priorities_spec.md §2.3][review-priorities-spec-2-3] / §2.4) |
@@ -65,12 +65,12 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596 DLID-dg3kght5a0w7"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
-[design-principles-spec]: ../design_principles_spec.md "12402c5fcd26 DLID-061pwjejh6yc"
-[design-method]: ../design_method.md "23cda8eb2c68 DLID-pdvdjb49qpr4"
-[additive-development-spec]: ../additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
+[design-principles-spec]: ../design_principles_spec.md "beefc3cee2cc DLID-061pwjejh6yc"
+[design-method]: ../design_method.md "ad3e67256dba DLID-pdvdjb49qpr4"
+[additive-development-spec]: ../additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
 [additive-development-spec-2]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[additive-development-spec-1]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
-[frontmatter-format]: ../frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
+[additive-development-spec-1]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
+[frontmatter-format]: ../frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
 [frontmatter-format-2]: ../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7 "57491e78478a DLID-t8x7fvx8m2b7"
 [adr-format]: ../adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"

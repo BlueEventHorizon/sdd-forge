@@ -51,11 +51,26 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ---
 
+## 全体と個別の文書 dl-2y5e5p
+
+要件定義書は、全体の文書と個別の文書の 2 つに分ける。種別は frontmatter の `spec_type` で示す（[frontmatter_format.md §4][dl-rr8076]）。1 つの文書に両方を混ぜない。
+
+| 文書 | `spec_type`          | 書くもの                                                                   | 読まれ方                               |
+| ---- | -------------------- | -------------------------------------------------------------------------- | -------------------------------------- |
+| 全体 | `requirement_basic`  | 概要・スコープ・前提条件・用語・未確定事項など、個々の要件を読むための前提 | 実装のどのタスクも全部読む             |
+| 個別 | `requirement_detail` | 個々の要件（機能要件・業務ルール・非機能要件・エラーケースなど）           | 設計書のリンクが指した節だけが読まれる |
+
+- 個別の文書の、子を持たない見出しの節が、要件の単位である。設計書のどの節からもリンクされていない要件の節は、設計に落ちていない（要件漏れ）
+- 個別の文書に、要件でない節（概要・用語など）を置かない。置くと、要件漏れとして数えられる
+- 2 つの文書は、同じ feature のディレクトリに置く（[frontmatter_format.md §4.3][dl-vdnfsc]）
+
+---
+
 ## 要件の単位と ID dl-te8hw0
 
 設計書・計画書は、要件を見出しの節で指す（[文書スタイル指針 §5.3][document-style-guide-5-3]）。どの単位で参照されるかを考えて、見出しを切る。
 
-- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書・計画書から 1 件として参照される要件は、1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る {見出しの識別子}`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
+- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書・計画書から 1 件として参照される要件は、個別の文書の、子を持たない 1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る {見出しの識別子}`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
 - 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。項目を個別に参照される見込みがあるときは、各項目に、その節の中で一意な項目の ID を付ける（例: `R-1`）。表にすると、項目と ID の対応が読みやすい。項目は、節へのリンクと項目の ID の組で参照される
 - 項目の ID は、その節の中で一意にする。文書をまたいで一意である必要は無い
 
@@ -63,11 +78,17 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 本体フォーマット DLID-6qbgqbk1xcw9
 
+全体の文書:
+
 ```markdown
-<!-- 追加 feature の場合、ここに上記 frontmatter を挿入する -->
+---
+spec_type: requirement_basic
+---
+
+<!-- 追加 feature の場合、上の frontmatter に追加 feature 用のキーを加える -->
 <!-- すべての見出しの行末に、書く時点で文書検索の識別子を付ける（文書スタイル指針「見出しの書き方」）。下の見出しでは省略している -->
 
-# {要件ID} {機能名} 要件定義書
+# {要件ID} {機能名} 要件定義書（全体）
 
 用語集: [{用語集の ID}][{ラベル}]{用語集がある場合のみ。複数あるときは `、` で区切る。リンクの定義は文書末尾に置く}
 
@@ -79,7 +100,23 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 - {この機能が利用可能になる条件}
 
-## 要件一覧
+## 未確定事項
+
+| ID      | 内容 | 期限 |
+| ------- | ---- | ---- |
+| TBD-001 |      |      |
+```
+
+個別の文書:
+
+```markdown
+---
+spec_type: requirement_detail
+---
+
+# {要件ID} {機能名} 要件定義書（要件）
+
+## {要件のまとまりの名前}
 
 ### {要件の名前}
 
@@ -90,16 +127,10 @@ doc_link_id: DLID-c13gr4qbk4vm
 - 入力: {入力値の制約}
 - 出力/遷移先: {結果や画面遷移}
 
-### エラーケース
+## エラーケース
 
 | 条件 | 分類（回復可能 / 回復不能） | 回復の手段 / 利用者への報告 |
 | ---- | --------------------------- | --------------------------- |
-
-## 未確定事項
-
-| ID      | 内容 | 期限 |
-| ------- | ---- | ---- |
-| TBD-001 |      |      |
 ```
 
 ### エラーケースの書き方 DLID-pzsvndgxcyfb
@@ -120,11 +151,20 @@ doc_link_id: DLID-c13gr4qbk4vm
 | ---------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 要件定義書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の仕様であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
+### 文書の種別 dl-4s29tq
+
+| 違反パターン                                                          | 違反時の重大度 | 理由                                                                       |
+| --------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------- |
+| `spec_type` が無い、または全体と個別の内容が 1 つの文書に混ざっている | 🔴 critical    | 要件の単位が決まらず、要件漏れを数えられない。全体の前提がタスクに渡らない |
+| 個別の文書に、要件でない節を置いた                                    | 🟡 major       | 要件でない節が要件漏れとして数えられ、本物の漏れが埋もれる                 |
+
 [spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
-[frontmatter-format]: frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
+[frontmatter-format]: frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
 [document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "2dd66ba1b421 dl-81erxw"
 [dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"
+[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "88cafed866b1 dl-rr8076"
+[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "d5ded87c7941 dl-vdnfsc"

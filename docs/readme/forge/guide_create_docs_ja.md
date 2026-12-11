@@ -180,42 +180,26 @@ start-requirements → start-design → start-plan → start-implement
 ### 計画書の構造（最小完全 JSON）
 
 計画書は JSON 形式の `{feature}_plan.json`。**Markdown ではない**。
-top-level は `requirements_traceability` / `design_traceability` / `tasks` の 3 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
+top-level は `tasks` の 1 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、タスクの `design_section_ids` が指す節を持つ設計書、またはその設計書がリンクする要件定義書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
 
-要件は、要件の単位（その要件の見出しの節。要件定義書が要件を 1 件しか持たないときは文書）の DLID で指す。`REQ-001` / `FNC-001` のような文書 ID・要件 ID は文書をまたいで重複するため使わない。`label` は報告に使う、人が読む要件の名前である。実装のときに `/forge:start-implement` が、各 DLID を現在のファイルと行の範囲へ解決する。
+各タスクは、実現する設計の節を DLID で指す（`design_section_ids`）。`DES-001` のような文書 ID やパスは、文書の統合・改名で黙って外れるため使わない。計画書は要件の一覧も要件の状態も持たない。どの要件を実現するかは設計書のリンクが持ち、要件は、それへリンクする設計の節を実現するタスクがすべて `completed` になったとき完了とみなす。実装のときに `/forge:start-implement` が、各 DLID を現在のファイルと行の範囲へ解決する。
 
 ```json
 {
-  "requirements_traceability": [
-    {
-      "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 計画書を作る",
-      "title": "要件のタイトル",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "設計書のタイトル",
-      "requirement_ids": ["dl-a1b2c3"],
-      "task_ids": ["TASK-001"]
-    }
-  ],
   "tasks": [
     {
       "task_id": "TASK-001",
       "title": "タスク名",
       "priority": 90,
       "status": "pending",
-      "design_id": "DES-001",
+      "design_section_ids": ["dl-a1b2c3"],
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
       "description": ["やるべきこと 1", "やるべきこと 2"],
       "acceptance_criteria": "受け入れ基準の記述",
-      "required_reading": ["specs/{feature}/design/DES-001_xxx.md"]
+      "required_documents": [],
+      "required_files": ["specs/{feature}/plan/{feature}_strategy.md"]
     }
   ]
 }
@@ -223,21 +207,21 @@ top-level は `requirements_traceability` / `design_traceability` / `tasks` の 
 
 **フィールドの値域**:
 
-- `status`（要件）: `pending` / `completed`
 - `priority`: 高 70-99・中 40-69・低 1-39
-- `status`（タスク）: `pending` / `in_progress` / `completed`
-- `design_id`: 設計書なしは `null`（`-` ではない）
+- `status`: `pending` / `in_progress` / `implemented` / `completed` / `failed`
+- `design_section_ids`: タスクが実現する設計の節の DLID の配列。1 個以上
 - `depends_on`: 依存タスク ID 配列。なければ `[]`
 - `group_id`: 独立タスクは `null`、`"GROUP-001 (1/3)"` 等
 - `build_check`: `per_task` / `skip` / `on_group_complete`
 - `acceptance_criteria`: なければ `null`
-- `required_reading`: 必読文書パスの配列。なければ `[]`
+- `required_documents`: そのほかに読む、索引される文書（用語集・ルール等）の文書の DLID の配列。なければ `[]`
+- `required_files`: DLID を持たない必読のもの（実装戦略書・コード等）のパスの配列。なければ `[]`
 
 ### 重要な原則
 
 - `description` は設計書の該当セクションを特定できるレベルにとどめる（実装詳細は書かない）
 - 依存関係に循環がないか確認
-- トレーサビリティマトリクスで全要件・全設計が反映されていることを検証
+- すべての要件の節が設計の節を経てタスクに届き、詳細設計のすべての節がいずれかのタスクに実現されていることを確かめる
 
 ### 出力
 

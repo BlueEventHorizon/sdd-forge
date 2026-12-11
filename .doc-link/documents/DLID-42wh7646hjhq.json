@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e1d430a2e2e58cf0cef6f686e31b2814d6b9d47b774f6c46bf0c8d85832378cb",
-  "content_hash": "e1d430a2e2e58cf0cef6f686e31b2814d6b9d47b774f6c46bf0c8d85832378cb",
+  "applied_hash": "56bcd55fdc239c07286c4e88528935ca8446818eed09255bfd324d6c9f029b5d",
+  "content_hash": "56bcd55fdc239c07286c4e88528935ca8446818eed09255bfd324d6c9f029b5d",
   "doc_link_id": "DLID-42wh7646hjhq",
   "keywords": [
     "計画書",
     "plan.json",
     "JSON スキーマ",
-    "requirements_traceability",
-    "design_traceability",
-    "tasks",
+    "task_id",
+    "design_section_ids",
     "feature_marker.py",
     "add_feature_marker.py",
     "temporary-feature",
-    "frontmatter"
+    "frontmatter",
+    "required_files"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-074_plan_format_design.md",
-  "purpose": "計画書の汎用デフォルトフォーマット（JSON スキーマとフィールド定義）と、feature_marker.py の並行状態判定・add_feature_marker.py の一時マーカー書き込みの契約を定める開発文書。",
+  "purpose": "計画書（JSON）の形式と、feature_marker.py の並行状態判定・add_feature_marker.py の一時マーカー書き込みの契約を定める開発文書。",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "f1c15e9bfe0d",
+      "recorded_content_hash": "2de3137136cb",
       "recorded_path": "../requirements/REQ-024_implementation_plan_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
@@ -42,7 +42,7 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "a78dcb08e87b",
+      "recorded_content_hash": "42dfdd57d5cb",
       "recorded_path": "../requirements/REQ-025_additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-8aaxgj88j28q",
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "3be39e634c1c",
+      "recorded_content_hash": "64247bb954f5",
       "recorded_path": "../../../../plugins/forge/docs/additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -107,63 +107,51 @@
   ],
   "sections": [
     {
-      "content_hash": "2b693a4102111df64feea5aa71e02a01340dd4edad0c8b36e5650d768cd7c969",
-      "heading": "JSON スキーマ",
-      "position": 3,
-      "section_id": "DLID-wpnav2v7qbqd"
-    },
-    {
-      "content_hash": "4bfcb85cde593492946d3fe38af3bf0508624db83c88dab05cfc910742ca6dc7",
-      "heading": "フィールド定義",
-      "position": 4,
-      "section_id": "DLID-azv7wrdbxj39"
-    },
-    {
-      "content_hash": "6a18a2db801581039ec843f893e59c9db818b6b96c2ba1d977fa2caad6b7afb4",
-      "heading": "requirements_traceability",
-      "position": 5,
-      "section_id": "DLID-c0a320cz03de"
-    },
-    {
-      "content_hash": "98d7ef269c6371e3249f381f7add649520a63f595aaf4ae0f6843bfbdb79d239",
-      "heading": "design_traceability",
-      "position": 6,
-      "section_id": "DLID-zfmpsg19gvba"
-    },
-    {
-      "content_hash": "b133f43bb3a3db77ec014c9fa4eace17a02d6944b4db73b00f0ee441a38bb55a",
-      "heading": "frontmatter の解析",
-      "position": 11,
-      "section_id": "DLID-5yq8gcm2pq9m"
-    },
-    {
-      "content_hash": "b36cca29a81877995f6e348ef52cff7772b6d427737ae160b39960fc3606b29e",
-      "heading": "追加 feature の計画書（frontmatter を付与しない）",
-      "position": 2,
-      "section_id": "DLID-bj51jfdsfh51"
-    },
-    {
-      "content_hash": "c04baf6cedf4f0afcfb9fdaf1ba6132c8eb8200ebfe306b4158b04bd10488a91",
+      "content_hash": "096d292fd61be32fafd29d01ae0ed6a2d73d2c0892c71bcdfc5175a4ebee5ffb",
       "heading": "計画書 デフォルトフォーマット",
       "position": 0,
       "section_id": "DLID-89nwcbbnh6wz"
     },
     {
+      "content_hash": "48e25fb7004f6fbaa5a949836f78b1e16e12c769194f2afc851528320f43ccc6",
+      "heading": "tasks",
+      "position": 5,
+      "section_id": "DLID-90ptpxe2910n"
+    },
+    {
+      "content_hash": "9bac71f1080c9312fe18702e15a1505788547e091ae521cfca7389fc995f5eb6",
+      "heading": "JSON スキーマ",
+      "position": 3,
+      "section_id": "DLID-wpnav2v7qbqd"
+    },
+    {
+      "content_hash": "b133f43bb3a3db77ec014c9fa4eace17a02d6944b4db73b00f0ee441a38bb55a",
+      "heading": "frontmatter の解析",
+      "position": 9,
+      "section_id": "DLID-5yq8gcm2pq9m"
+    },
+    {
+      "content_hash": "bdaf82f40c533c573fdb40b4e99c0a575244a2780874d2a790a32b4b66dd0f0b",
+      "heading": "フィールド定義",
+      "position": 4,
+      "section_id": "DLID-azv7wrdbxj39"
+    },
+    {
       "content_hash": "c1424a49bd4c3a391748b06bcb354d8cb78bd50e02e3138075caf6f6f086bc32",
       "heading": "一時マーカーの書き込み",
-      "position": 12,
+      "position": 10,
       "section_id": "dl-ke96gq"
     },
     {
       "content_hash": "c779a4d821c470fd6806b1866fada256d087253980d0ba9a802ed607587277ca",
       "heading": "優先度の目安",
-      "position": 9,
+      "position": 7,
       "section_id": "DLID-h1xnfsnj4tvj"
     },
     {
       "content_hash": "cee74774714081bc4dc0502479bb7d0e372790b8ac2bee392e9fbc1246e9f3c9",
       "heading": "`feature_marker.py` の並行状態判定の契約",
-      "position": 10,
+      "position": 8,
       "section_id": "DLID-59s7z6h118sr"
     },
     {
@@ -173,36 +161,36 @@
       "section_id": "DLID-24jey4ez4zdd"
     },
     {
-      "content_hash": "dbdbf879258d3b1d75e13b942450d5f4ef76d6d2b15744514819fd6de9adefc9",
-      "heading": "tasks",
-      "position": 7,
-      "section_id": "DLID-90ptpxe2910n"
-    },
-    {
       "content_hash": "f6bcdf5e91283af0dba791725c2248be3202a8c9ca075a5222a55f7fc8713c83",
       "heading": "status の遷移",
-      "position": 8,
+      "position": 6,
       "section_id": "DLID-42csqzcr792e"
+    },
+    {
+      "content_hash": "fbe71c83c29ed4d642082f9b1e0cea73f32ef236cf38fa591abca893d2c6ee5a",
+      "heading": "追加 feature の計画書（frontmatter を付与しない）",
+      "position": 2,
+      "section_id": "DLID-bj51jfdsfh51"
     }
   ],
   "summary": [
     "計画書に JSON を採用する理由",
-    "追加 feature の計画書には frontmatter を付与せず、トップレベルキーを 3 つに限る規則",
+    "追加 feature の計画書に frontmatter を付与しない方針とトップレベルキー tasks のみの制約",
     "{feature}_plan.json の JSON スキーマ例",
-    "requirements_traceability・design_traceability・tasks のフィールド定義表",
+    "tasks の各フィールド定義（型・必須・説明）",
+    "design_section_ids・required_documents・required_files の扱い",
     "status の値と遷移の参照先",
-    "優先度の目安（70-99 / 40-69 / 1-39）",
-    "feature_marker.py の frontmatter 解析と 3 値の判定（並行状態にある・ない・解析失敗）",
-    "解析失敗として扱う条件と、キー順序に依存しない契約",
-    "add_feature_marker.py による一時マーカー書き込みの契約（冪等・検証・失敗時の扱い）"
+    "優先度の目安",
+    "feature_marker.py の frontmatter 解析と 3 値の判定、解析失敗の扱い",
+    "add_feature_marker.py による一時マーカーの書き込み契約（冪等・検証・取り消し）"
   ],
   "tasks": [
-    "計画書の作成・フォーマット設計",
-    "計画書のレビュー・検証",
-    "start-implement の計画書パース処理の実装・保守",
-    "feature_marker.py の実装・修正",
-    "add_feature_marker.py の実装・修正",
-    "差分開発の一時マーカー付与・判定の設計"
+    "計画書の形式の変更・検査",
+    "write_plan.py の実装",
+    "start-implement が計画書を読む処理の実装",
+    "feature_marker.py の実装・変更",
+    "add_feature_marker.py の実装・変更",
+    "計画書のレビュー"
   ],
   "title": "計画書 デフォルトフォーマット"
 }

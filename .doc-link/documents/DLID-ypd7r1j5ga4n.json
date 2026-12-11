@@ -1,24 +1,24 @@
 {
-  "applied_hash": "b92159ab3b6d8ff4bfee1a5fee56031e8faff34de88908e506a135d65fdd7d46",
-  "content_hash": "b92159ab3b6d8ff4bfee1a5fee56031e8faff34de88908e506a135d65fdd7d46",
+  "applied_hash": "9d0695363b14283c7c6c9e44b07829d4bcb973aad513fa5e0b97ce5099c6d9c6",
+  "content_hash": "9d0695363b14283c7c6c9e44b07829d4bcb973aad513fa5e0b97ce5099c6d9c6",
   "doc_link_id": "DLID-ypd7r1j5ga4n",
   "keywords": [
     "start-implement",
     "実装計画書",
     "タスク選択",
-    "オーケストレータ",
-    "executor agent",
     "タスクグループ",
+    "executor agent",
+    "オーケストレータ",
+    "最終確認",
     "TaskContext",
     "TaskResult",
-    "最終確認",
-    "差分 feature の merge"
+    "進行状態"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
-  "purpose": "/forge:start-implement が、計画書のタスクを選び、実装・レビュー・完了確認・計画書の更新まで行う際の振る舞いを定める要件定義書。中断やエラーでも状態を失わず再開できることを目指す。",
+  "purpose": "/forge:start-implement が、実装計画書のタスクを選び、実装・レビュー・計画書の更新・完了までを、中断やエラーでも状態を失わず実行するための振る舞いを定める要件定義書。",
   "references": [
     {
       "check": {
@@ -127,16 +127,16 @@
       "section_id": "DLID-ge6xpw86prqk"
     },
     {
-      "content_hash": "0772e966052fb13f622271f8f519d009856f0f1a33da2d5f6f01e066a7d43351",
-      "heading": "REQ-034 start-implement 要件定義書",
-      "position": 0,
-      "section_id": "DLID-7s1g5943d217"
-    },
-    {
       "content_hash": "0b54a857f16f6d68156d96cf654fc95a0bf99da158afb59ee78209adb4c47c28",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-6xdw83pqqqba"
+    },
+    {
+      "content_hash": "12eb59ca561fa6b43ab5db849ce11a5d5332c9020c2903074c24796ba9abb712",
+      "heading": "REQ-034 start-implement 要件定義書",
+      "position": 0,
+      "section_id": "DLID-7s1g5943d217"
     },
     {
       "content_hash": "1e3c257a871c0428f92c4cf5970df38c11641b6c14d73607dc5660cb6c7e8258",
@@ -149,12 +149,6 @@
       "heading": "FNC-002: 進行状態の保持と再開",
       "position": 7,
       "section_id": "DLID-mp22ejtsg74g"
-    },
-    {
-      "content_hash": "369e9ad722bb8e249f908dc8d5d91068b6f9a84988e5b6c7d46829709391fa03",
-      "heading": "5. データ形式",
-      "position": 19,
-      "section_id": "DLID-0h9b5bkkypqv"
     },
     {
       "content_hash": "3aeecaeccfb12f556f51e6ee5e60e8933b10a34906aee43e2b0b83c57afaf796",
@@ -181,16 +175,10 @@
       "section_id": "DLID-53fx3y9qg52y"
     },
     {
-      "content_hash": "52204797a770cc70a4236eb8ee1f1f4d69527eef32d302598b01982fab8daa1d",
-      "heading": "FNC-008: 計画書の形式と更新",
-      "position": 13,
-      "section_id": "DLID-8qjc3qxbgw1e"
-    },
-    {
-      "content_hash": "52b6dcad98e3e4c588ba2f260d94f93323a7a6953242641a116930d2210701a6",
-      "heading": "4. 機能要件",
-      "position": 5,
-      "section_id": "DLID-z2xm2exxq50j"
+      "content_hash": "58b2042c0ff3e7973d0f43227096c9b26b0176e02ff45a7def0f3bc0db1fdc17",
+      "heading": "5.1 計画書",
+      "position": 20,
+      "section_id": "DLID-ppp5y146x3t9"
     },
     {
       "content_hash": "66bf69765b2716a353704874dc169cff7f8732806b627f060d1cdd0a51727708",
@@ -199,16 +187,28 @@
       "section_id": "DLID-0k4wtqqzmj04"
     },
     {
-      "content_hash": "6c62d44937f775860f0c416b89d886353b329d132cea7eebecbc6f14e65b9561",
-      "heading": "5.1 計画書",
-      "position": 20,
-      "section_id": "DLID-ppp5y146x3t9"
+      "content_hash": "80a4355d717bd22dba49138af0a17d69cfaa9cca9b22908557fdef0bb039c1ee",
+      "heading": "4. 機能要件",
+      "position": 5,
+      "section_id": "DLID-z2xm2exxq50j"
+    },
+    {
+      "content_hash": "834a367b9637572f3fdded40d01f0dc7b7a21658a00f0d57e354cd1754af7792",
+      "heading": "FNC-008: 計画書の形式と更新",
+      "position": 13,
+      "section_id": "DLID-8qjc3qxbgw1e"
     },
     {
       "content_hash": "96ac7ffd6550a398c75e80cfc78fbede7b4bf604fdae65d6b0a4d5b6da1ba5f5",
       "heading": "FNC-001: タスクの選択と提示",
       "position": 6,
       "section_id": "DLID-nmdgxxj3d192"
+    },
+    {
+      "content_hash": "a24b46531d158a289e1c27940d74d3b1c2c425bc196ebe4f4155354ef3469e43",
+      "heading": "FNC-004: 任せる前の把握と準備",
+      "position": 9,
+      "section_id": "DLID-427vdzxqknre"
     },
     {
       "content_hash": "a4c1bf3cbe0a2f330b041844b34ab618b3e2e7987d795d4ef18a5ccd8d7075d3",
@@ -229,6 +229,12 @@
       "section_id": "DLID-6xkaj3sq0qhv"
     },
     {
+      "content_hash": "c1a5825bc9295566d0fc06926460e2e50f39b206619090e4184136c9c4b2809d",
+      "heading": "5. データ形式",
+      "position": 19,
+      "section_id": "DLID-0h9b5bkkypqv"
+    },
+    {
       "content_hash": "c71020e28e3a321b251d8185f83290a7aad10a7e79ec6302d34b1522f4fe7939",
       "heading": "FNC-003: エラーの扱いと再実行",
       "position": 8,
@@ -247,7 +253,7 @@
       "section_id": "DLID-76nggm5bpkce"
     },
     {
-      "content_hash": "e18f7c0db79fc81f2c31cc82e27dfaa3395345620c8f38072abc8f689d37de44",
+      "content_hash": "de2bdbb1c1380e7bd7a4c23ce66007ddb73ee7786438e99b6f4f015029e81c61",
       "heading": "5.2 タスクコンテキスト",
       "position": 21,
       "section_id": "DLID-7wdbxtr8ge9j"
@@ -263,35 +269,28 @@
       "heading": "3. 用語",
       "position": 4,
       "section_id": "DLID-6ha5026bf0h3"
-    },
-    {
-      "content_hash": "f384d29e9ea631064babd42edfa6638df9e19dff98359ffef9bdca226ec69097",
-      "heading": "FNC-004: 任せる前の把握と準備",
-      "position": 9,
-      "section_id": "DLID-427vdzxqknre"
     }
   ],
   "summary": [
-    "概要と課題: 中断時の再開不能、任せた成果の判断不能、実装とレビューの往復過多を解決する",
-    "タスクの選択と提示（FNC-001）: 実行可能なタスクを優先度順に選び、タスクグループのメンバーを一緒に選ぶ",
-    "進行状態の保持と再開（FNC-002）: 状態は計画書に持ち、書くのはオーケストレータだけ。残った実行中タスクは利用者に確認する",
-    "エラーの扱いと再実行（FNC-003）: 失敗の状態、依存する実装済みタスクの未着手への差し戻し、再実行は 1 回まで",
-    "任せる前の把握と最終確認（FNC-004・FNC-005）: オーケストレータが内容を把握し、受け入れ基準と設計・要件に照らして完了を決める",
-    "タスクグループ（FNC-006）とレビューの依頼・結果の扱い（FNC-007）: 全メンバー実装後に 1 回レビューし、まとめて完了にする",
-    "計画書の形式（FNC-008）と構造化データの受け渡し（FNC-009）: {feature}_plan.json の JSON 形式、TaskContext と TaskResult の検査",
-    "並列実行（FNC-010）と executor agent の制約（FNC-011）、実装中の設計書・要件定義書の変更禁止（FNC-012）",
-    "完了後の流れ（FNC-013）: commit の確認フロー、継続の確認、差分 feature の merge 案内",
-    "データ形式（5 章）と非機能要件 NFR-001: TaskContext・TaskResult の型定義、契約に反する結果を成功として扱わない"
+    "解決する課題と対象。途中再開、任せる側の把握、実装とレビューの往復の削減",
+    "FNC-001 タスクの選択と提示。優先度順、実行可能なタスクのみ、タスクグループのメンバーを一緒に選ぶ",
+    "FNC-002/003 進行状態の保持と再開、エラー時の失敗状態、依存する実装済みタスクの未着手への戻し、再実行は 1 回まで",
+    "FNC-004/005 任せる前の把握と必読文書の集め方、オーケストレータによる最終確認と完了の条件",
+    "FNC-006 タスクグループ。意味や目的が共通する範囲でまとめ、全メンバーの実装後に 1 回でレビューし、まとめて完了にする",
+    "FNC-007 レビューへの到達目標・規範・並行状態の文書の受け渡しと、承認以外で終わったときの扱い",
+    "FNC-008/009 計画書 `{feature}_plan.json` の形式と更新、TaskContext・TaskResult の構造化データの受け渡し",
+    "FNC-010/011/012 並列実行、executor agent の制約、実装中の設計書・要件定義書の不変",
+    "FNC-013 完了後の commit の確認フロー、継続確認、差分 feature の merge の案内",
+    "データ形式 TaskContext・TaskResult・VerificationPlan と、NFR-001 契約に反する結果を成功として扱わない"
   ],
   "tasks": [
-    "/forge:start-implement の実装・改修",
-    "実装計画書のタスク選択ロジックの設計・実装",
-    "タスクの進行状態の更新と中断後の再開の実装",
-    "executor agent の指示・結果検査の設計・実装",
-    "TaskContext・TaskResult の契約の確認",
-    "タスクグループのレビュー・完了処理の設計",
-    "差分 feature の merge 案内の実装",
-    "start-implement の設計書・計画書のレビュー"
+    "/forge:start-implement の設計・実装",
+    "実装計画書のタスク選択ロジックの実装・レビュー",
+    "タスクの進行状態の更新と中断後の再開処理の実装",
+    "executor agent への TaskContext の組み立てと TaskResult の検査",
+    "タスクグループのレビューと最終確認の実装",
+    "start-implement の設計書・計画書のレビュー",
+    "完了後の commit・merge 案内フローの実装"
   ],
   "title": "REQ-034 start-implement 要件定義書"
 }

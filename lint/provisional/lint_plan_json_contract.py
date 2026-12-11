@@ -32,18 +32,17 @@ REQUIRED_TASK_FIELDS = [
     "title",
     "priority",
     "status",
-    "design_id",
+    "design_section_ids",
     "depends_on",
     "group_id",
     "build_check",
     "description",
     "acceptance_criteria",
-    "required_reading",
+    "required_documents",
+    "required_files",
 ]
 
 REQUIRED_TOP_LEVEL_KEYS = [
-    "requirements_traceability",
-    "design_traceability",
     "tasks",
 ]
 
@@ -69,7 +68,7 @@ class TestGuideJsonExamplesHaveRequiredFields(unittest.TestCase):
                 plan_block = self._find_plan_block(blocks)
                 self.assertIsNotNone(
                     plan_block,
-                    "計画書 JSON 例 (tasks/requirements_traceability を含むブロック) が見当たらない: "
+                    "計画書 JSON 例 (tasks と task_id を含むブロック) が見当たらない: "
                     + str(path),
                 )
 
@@ -92,7 +91,7 @@ class TestGuideJsonExamplesHaveRequiredFields(unittest.TestCase):
     @staticmethod
     def _find_plan_block(blocks: list[str]) -> str | None:
         for block in blocks:
-            if '"tasks"' in block and '"requirements_traceability"' in block:
+            if '"tasks"' in block and '"task_id"' in block:
                 return block
         return None
 

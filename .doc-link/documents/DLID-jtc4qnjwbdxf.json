@@ -1,23 +1,24 @@
 {
-  "applied_hash": "3ff3ec251d66573fa688bea61128f77cc17541688e4b715409f88900469332d5",
-  "content_hash": "3ff3ec251d66573fa688bea61128f77cc17541688e4b715409f88900469332d5",
+  "applied_hash": "561a196109516f8979fed81f5f4a2fd162ec63830d6be56f2dc2c52bb88623c0",
+  "content_hash": "561a196109516f8979fed81f5f4a2fd162ec63830d6be56f2dc2c52bb88623c0",
   "doc_link_id": "DLID-jtc4qnjwbdxf",
   "keywords": [
     "frontmatter",
     "feature_type",
-    "temporary-feature",
     "feature_note",
     "doc_status",
-    "draft",
+    "spec_type",
+    "temporary-feature",
     "not_implemented",
-    "差分 feature",
-    "merge"
+    "requirement_detail",
+    "design_basic",
+    "組の対応"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/frontmatter_format.md",
-  "purpose": "差分 feature 運用で要件定義書・設計書に付与する frontmatter キー（feature_type・feature_note・doc_status）の定義を集約し、値域・付与対象・記法・解除条件を示す。",
+  "purpose": "forge が要件定義書・設計書に付与する frontmatter のキー（feature_type・doc_status・spec_type）の値域・付与対象・記法を定める、集約された単一の真実源。",
   "references": [
     {
       "check": {
@@ -27,7 +28,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "64247bb954f5",
+      "recorded_content_hash": "ec570f333c5d",
       "recorded_path": "additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -41,14 +42,48 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_content_hash": "ce26fe1673d7",
+      "recorded_content_hash": "8d635118f9e8",
       "recorded_path": "additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
       "target_section_id": "DLID-7mman45bq4r2"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_content_hash": "ad3e67256dba",
+      "recorded_path": "design_method.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pdvdjb49qpr4",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/requirement_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_content_hash": "9c6aa131893b",
+      "recorded_path": "requirement_format.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c13gr4qbk4vm",
+      "target_section_id": null
     }
   ],
   "sections": [
+    {
+      "content_hash": "1cb973a20bedfd2efded802078f1e45b49ed22687e16e5fbace96ef24bae4ba3",
+      "heading": "1. feature_type（差分 feature の一時マーカー）",
+      "position": 1,
+      "section_id": "DLID-64qm6d9a3mg5"
+    },
     {
       "content_hash": "42b8926f1b3445be339a7b424e82626e142fb7dbd4dad21b1fc96b243c678fb9",
       "heading": "2.4 解除条件",
@@ -62,16 +97,34 @@
       "section_id": "DLID-t8x7fvx8m2b7"
     },
     {
-      "content_hash": "9ebead3a0bad5267ceab2ba2ff6a725d3f279f5ba43d8264e784ea16007d3ee2",
-      "heading": "1.2 計画書（frontmatter を付与しない）",
-      "position": 3,
-      "section_id": "DLID-zbs6pkr4ph7r"
+      "content_hash": "780aea17ac9259889d9bd57ce1b4d8479b1f1bc3a50eef5360ed9294fe69a14b",
+      "heading": "4.2 付与対象と書く時点",
+      "position": 12,
+      "section_id": "dl-5tms2d"
+    },
+    {
+      "content_hash": "88cafed866b10e36b49ab4f1bc5ca3e70cd97b219ca019abc3575d772d891e4b",
+      "heading": "4. spec_type（文書の種別）",
+      "position": 10,
+      "section_id": "dl-rr8076"
+    },
+    {
+      "content_hash": "9d0b8ec380ca643fd5bdd622ae2491ea870e838ae5d6d81f56fb66c801c0916f",
+      "heading": "追加 feature frontmatter 定義",
+      "position": 0,
+      "section_id": "DLID-mtbb2d3xdgax"
     },
     {
       "content_hash": "a250b8bc490935507054190ec4899f392e933be3aed1a620c017444b37aa7325",
       "heading": "1.1 要件定義書・設計書（Markdown）",
       "position": 2,
       "section_id": "DLID-k0zm5s43evq4"
+    },
+    {
+      "content_hash": "a502e83d88a4183b568be55c28fb2e8ebc3b0742c9d14dc1810ca7a837e9eb39",
+      "heading": "3. 他のツールのキーとの衝突回避",
+      "position": 9,
+      "section_id": "DLID-bj3cgenw0m2f"
     },
     {
       "content_hash": "aaae920fa6acb956a5da1c5a8d9189baf285f31cebfe5b27f67e25bba8fbd7aa",
@@ -86,10 +139,16 @@
       "section_id": "DLID-gw3nypssq7t1"
     },
     {
-      "content_hash": "db5409ad811a1c352f009938a4dec4acb4523819aac812d76ddd161c5c4f09b9",
-      "heading": "追加 feature frontmatter 定義",
-      "position": 0,
-      "section_id": "DLID-mtbb2d3xdgax"
+      "content_hash": "ba5463d8a02e5d808f71c1f6d525183a354974bdf96eab67768443e6c6698034",
+      "heading": "4.1 値域",
+      "position": 11,
+      "section_id": "dl-re1ee3"
+    },
+    {
+      "content_hash": "d5ded87c7941e1084b2a83a92b86152ccfff7fe901008a48b3200c655182e52f",
+      "heading": "4.3 組の対応",
+      "position": 13,
+      "section_id": "dl-vdnfsc"
     },
     {
       "content_hash": "dcf11553e0947d14a528c1a64b5f092fb36ccb9e80ef2f0dae8a51621c60d5a7",
@@ -98,36 +157,30 @@
       "section_id": "DLID-syzf2fybw615"
     },
     {
-      "content_hash": "e2c9c582cc615875ca174be30caca392220d254f883f5bba67b34d87a72d9aa0",
-      "heading": "3. 他のツールのキーとの衝突回避",
-      "position": 9,
-      "section_id": "DLID-bj3cgenw0m2f"
-    },
-    {
-      "content_hash": "e6030e0e65cbb602e0562b1bc00784ee791649f411d428398feb433643698cdb",
-      "heading": "1. feature_type（差分 feature の一時マーカー）",
-      "position": 1,
-      "section_id": "DLID-64qm6d9a3mg5"
+      "content_hash": "f6316ac6ea5bb80ac8179a2ea65bd62f1a6bbc19fd606635b9fa0d91449e36ba",
+      "heading": "1.2 計画書（frontmatter を付与しない）",
+      "position": 3,
+      "section_id": "DLID-zbs6pkr4ph7r"
     }
   ],
   "summary": [
-    "feature_type: temporary-feature と feature_note の定義",
-    "追加 feature の判定は additive_development_spec.md に従う",
-    "要件定義書・設計書は同じ文言を使う",
-    "計画書には frontmatter を付与せず、辿って判定する",
-    "doc_status は feature_type と独立した別軸のキー",
-    "doc_status の値域は draft と not_implemented",
-    "doc_status の付与対象は要件定義書・設計書",
-    "doc_status の記法とキー順序は問わないこと",
-    "draft・not_implemented の解除条件はキーの削除",
-    "他ツールのキーとの衝突回避"
+    "feature_type: 差分 feature の一時マーカーと、要件定義書・設計書への記法（feature_note の文言）",
+    "計画書には frontmatter を付与せず、設計書・要件定義書の feature_type から追加 feature かを辿って判定する",
+    "doc_status: draft と not_implemented の値域、付与対象、記法、解除条件",
+    "他のツールのキーとの衝突を避けるためのキー名の選び方",
+    "spec_type: 全体（_basic）と個別（_detail）に文書を分ける理由と読み方",
+    "spec_type の値域 requirement_basic / requirement_detail / design_basic / design_detail",
+    "spec_type の付与対象と、文書を作る SKILL が作成時に書く規則",
+    "個別の文書と組になる全体の文書の対応（組の対応）",
+    "spec_type を持たない移行前の文書は、数えられない文書として報告する"
   ],
   "tasks": [
-    "要件定義書・設計書への frontmatter 付与",
-    "差分 feature の一時マーカー付与",
+    "要件定義書・設計書の frontmatter を書く",
+    "追加 feature（差分開発）の文書を作る",
     "doc_status の付与・解除",
-    "追加 feature の計画書判定",
-    "frontmatter の文書レビュー"
+    "spec_type を付けて要件定義書・設計書を作る",
+    "計画書のトレーサビリティ（対応の数え上げ）の実装・レビュー",
+    "個別の文書を読むときに組になる全体の文書を求める"
   ],
   "title": "追加 feature frontmatter 定義"
 }

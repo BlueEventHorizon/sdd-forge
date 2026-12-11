@@ -43,4 +43,4 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（REQ-001 FNC-003）。
 
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "e56703bbf534 DLID-f8gem0wa3ac4"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "6cf9664bd3e5 DLID-f8gem0wa3ac4"

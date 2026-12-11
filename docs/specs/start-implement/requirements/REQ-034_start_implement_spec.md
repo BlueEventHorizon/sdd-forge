@@ -78,7 +78,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 オーケストレータは、executor agent にタスクを任せる前に、そのタスクの内容と、何を作らせるかを把握していること。把握しないまま任せてはならない。
 
 - 把握するのは、タスクの説明、受け入れ基準、今回の範囲と範囲外、根拠の設計書と要件定義書である
-- 必読文書は、計画書のタスクの必読文書と、設計の識別子の設計書と、その設計に対応する要件定義書を土台にすること。要件定義書は、計画書のタスクの必読文書に書かれていなくても、土台に入ること。実行時に、既存コードと、タスクに応じた実装ルールを補うこと。オーケストレータは、集めた文書を読むこと
+- 必読文書は、計画書のタスクの必読文書と、タスクが実現する設計の節（識別子で指された節）を持つ設計書と、その節がリンクする要件の節を持つ要件定義書と、それらの設計書・要件定義書の全体の文書を土台にすること。設計書・要件定義書は、計画書のタスクの必読文書に書かれていなくても、土台に入ること。識別子を解決できないときは、タスクを任せずに止まること。実行時に、既存コードと、タスクに応じた実装ルールを補うこと。オーケストレータは、集めた文書を読むこと
 - 今回の到達点と範囲外を導出し、executor agent とレビューに同じ内容を渡すこと（[REQ-013 レビューポリシー要件][req-013] FNC-1319）
 - 実装の指示は、オーケストレータが把握した内容から作ること
 - 検証（ビルド・テスト）の要否は、ビルドは計画書の `build_check` から、テストはタスクの内容から決めること（5.2）
@@ -128,8 +128,8 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 - 形式は JSON とし、構造は [DES-074][des-074] のとおりとすること（5.1）。そこに無いキーとフィールドを持たないこと
 - 次を持たないこと。これらは、計画書を作る時点で検出されること
   - 自己依存、存在しないタスクへの依存、依存の循環
-  - 設計の識別子が、計画書の設計の対応関係に存在しないタスク（設計に対応しないタスクは、識別子を持たなくてよい）
-  - タスクに辿れない要件（要件から、設計を経由して、タスクに辿れないもの。設計が無い、または設計にタスクが 1 件も無い）。実装しない要件は、利用者が要件定義書の側で決める。計画書の作成者は、計画書の中で要件を外さない
+  - 実現する設計の節の識別子を持たないタスク
+  - 要件漏れ・設計漏れ・計画漏れ（[REQ-024][req-024] FNC-003）。実装しない要件は、利用者が要件定義書の側で決める。計画書の作成者は、計画書の中で要件を外さない
 - 計画書を書き換えるのは、オーケストレータだけとすること（FNC-002）。書き換えは決定論的な処理が行い、AI が計画書を手で編集しないこと
 
 理由: 機械的に読み取り・更新する文書は JSON とする（REQ-001 FNC-005）。計画書の形が揺れると、タスクの選択と状態の更新が、同じ計画書から異なる結果を生む。依存の構造の誤りは、実行可能なタスクが 0 件になるなど、原因の分からない停止を生む。タスクに辿れない要件は、全タスクが完了しても、その要件が実装されないまま終わる（[REQ-024][req-024] FNC-003）。実装するかどうかは要件定義書の決定であり、計画は、決まった要件を実装へ分解するだけだからである。
@@ -185,32 +185,33 @@ executor agent は、次を守ること。
 | 型名                 | 意味                                         | 定義           |
 | -------------------- | -------------------------------------------- | -------------- |
 | `Plan`               | 計画書。`{feature}_plan.json` に JSON で保存 | 5.1（DES-074） |
-| `RequirementTrace`   | 要件と設計の対応と、要件の状態               | 5.1（DES-074） |
-| `DesignTrace`        | 設計と、要件・タスクの対応                   | 5.1（DES-074） |
 | `Task`               | 計画書のタスク 1 件                          | 5.1（DES-074） |
 | `TaskContext`        | executor agent に渡す、そのタスク専用の指示  | 5.2            |
 | `ScopeOutItem`       | 範囲外の項目 1 件                            | 5.2            |
 | `RequiredReading`    | 種別ごとに分けた必読文書                     | 5.2            |
+| `SectionLocation`    | 文書の中の節 1 つの位置                      | 5.2            |
 | `VerificationPlan`   | 検証（ビルド・テスト）の要否                 | 5.2            |
 | `TaskResult`         | executor agent が返す結果                    | 5.3            |
 | `VerificationResult` | 検証（ビルド・テスト）の結果                 | 5.3            |
 
 ### 5.1 計画書 DLID-ppp5y146x3t9
 
-`Plan`・`RequirementTrace`・`DesignTrace`・`Task` の構造（キー・フィールド・型・列挙値）は、[DES-074][des-074] が定める。進行状態の値の意味は、[REQ-024][req-024] FNC-002 が定める。
+`Plan`・`Task` の構造（キー・フィールド・型・列挙値）は、[DES-074][des-074] が定める。進行状態の値の意味は、[REQ-024][req-024] FNC-002 が定める。
 
 ### 5.2 タスクコンテキスト DLID-7wdbxtr8ge9j
 
-`TaskContext` は、executor agent に渡す、そのタスク専用の JSON である。`Task` の全フィールドに、次を加えたものとする（`required_reading` は、型が置き換わる）。他のタスクの情報を含めない。
+`TaskContext` は、executor agent に渡す、そのタスク専用の JSON である。`Task` の全フィールドに、次を加えたものとする（`Task` の `required_documents`・`required_files` は、`required_reading` に置き換わる）。他のタスクの情報を含めない。
 
-| フィールド                  | 型                    | 内容                                                                                   |
-| --------------------------- | --------------------- | -------------------------------------------------------------------------------------- |
-| scope_in                    | 文字列                | 今回到達すべき範囲を 1 行に要約したもの                                                |
-| scope_out                   | `ScopeOutItem` の配列 | 範囲外の項目                                                                           |
-| required_reading            | `RequiredReading`     | `Task` の `required_reading`（パス文字列の配列）を置き換える。種別ごとに分けた必読文書 |
-| implementation_instructions | 文字列                | タスク固有の実装の指示                                                                 |
-| verification                | `VerificationPlan`    | 検証の要否。決め方は、この節の末尾に示す                                               |
-| spec_authority              | パス文字列の配列      | 並行状態にある文書のパス。該当が無ければ `[]`（REQ-025 FNC-003）                       |
+| フィールド                  | 型                       | 内容                                                                                    |
+| --------------------------- | ------------------------ | --------------------------------------------------------------------------------------- |
+| scope_in                    | 文字列                   | 今回到達すべき範囲を 1 行に要約したもの                                                 |
+| scope_out                   | `ScopeOutItem` の配列    | 範囲外の項目                                                                            |
+| required_reading            | `RequiredReading`        | `Task` の `required_documents`・`required_files` を置き換える。種別ごとに分けた必読文書 |
+| design_sections             | `SectionLocation` の配列 | タスクが実現する設計の節（`Task` の `design_section_ids` を解決したもの）               |
+| requirement_sections        | `SectionLocation` の配列 | `design_sections` がリンクする要件の節。リンクが無ければ `[]`                           |
+| implementation_instructions | 文字列                   | タスク固有の実装の指示                                                                  |
+| verification                | `VerificationPlan`       | 検証の要否。決め方は、この節の末尾に示す                                                |
+| spec_authority              | パス文字列の配列         | 並行状態にある文書のパス。該当が無ければ `[]`（REQ-025 FNC-003）                        |
 
 `ScopeOutItem`（各値は単一行）:
 
@@ -230,6 +231,18 @@ executor agent は、次を守ること。
 | rule_docs        | パス文字列の配列      | 実装ルール                     |
 | reference_code   | パス文字列の配列      | 参照する既存コード             |
 | additional       | パス文字列の配列      | 上のどれにも当たらない必読文書 |
+
+`SectionLocation`:
+
+| フィールド | 型         | 内容                                                             |
+| ---------- | ---------- | ---------------------------------------------------------------- |
+| id         | 文字列     | 節の、文書検索の識別子                                           |
+| path       | パス文字列 | 節を持つ文書のパス。`RequiredReading` のいずれかの種別に含まれる |
+| heading    | 文字列     | 節の見出し                                                       |
+| start_line | 整数       | 節の最初の行（1 始まり）                                         |
+| end_line   | 整数       | 節の最後の行（その行を含む）                                     |
+
+節の位置は、どの記述がこのタスクの根拠かを示す。範囲だけを読めばよいという意味ではない。
 
 `VerificationPlan`:
 
@@ -278,10 +291,10 @@ executor agent は、次を守ること。
 
 理由: 成功として扱われた結果は、完了の根拠になる。契約に反する結果が通ると、検査が無いのと同じになる。
 
-[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "2de3137136cb DLID-zehb6ge71vgb"
+[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "f965838949f7 DLID-zehb6ge71vgb"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
 [req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "e1d430a2e2e5 DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "56bcd55fdc23 DLID-42wh7646hjhq"

@@ -1,23 +1,24 @@
 {
-  "applied_hash": "795f858caa34597b377a94512e81d79ba6feb66551ec4e43105a654062899d16",
-  "content_hash": "795f858caa34597b377a94512e81d79ba6feb66551ec4e43105a654062899d16",
+  "applied_hash": "e959b577e300d1105abc98062f1dd1f9ff4b14ad291facbe24c6a646b5bb3218",
+  "content_hash": "e959b577e300d1105abc98062f1dd1f9ff4b14ad291facbe24c6a646b5bb3218",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "design レビュー基準",
-    "SSOT参照",
-    "チェック順",
-    "temporary-feature",
+    "設計レビュー",
+    "レビュー基準",
+    "SSOT",
+    "P1 P2 P3",
+    "recommendation",
+    "create_issue",
+    "feature_type: temporary-feature",
     "doc_status",
     "ADR",
-    "What/How 境界",
-    "recommendation",
-    "create_issue"
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "設計書レビューで照合する委譲先文書の一覧、チェック順、追加 feature・ADR・doc_status の扱い、recommendation の判定ルールを定める基準文書。判断は持たない。",
+  "purpose": "設計書をレビューする際の基準を定める。照合すべき委譲先文書（SSOT）の一覧、P1〜P3 のチェック順、recommendation の判定ルールを示し、重大度の判断は委譲先に任せる。",
   "references": [
     {
       "check": {
@@ -27,7 +28,7 @@
       },
       "kind": "document",
       "position": 7,
-      "recorded_content_hash": "64247bb954f5",
+      "recorded_content_hash": "ec570f333c5d",
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -55,7 +56,7 @@
       },
       "kind": "section",
       "position": 9,
-      "recorded_content_hash": "ce26fe1673d7",
+      "recorded_content_hash": "8d635118f9e8",
       "recorded_path": "../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -83,7 +84,7 @@
       },
       "kind": "document",
       "position": 13,
-      "recorded_content_hash": "c77d10157901",
+      "recorded_content_hash": "4ac3a4e2682f",
       "recorded_path": "../adr_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-45wzpggz1set",
@@ -97,7 +98,7 @@
       },
       "kind": "document",
       "position": 6,
-      "recorded_content_hash": "23cda8eb2c68",
+      "recorded_content_hash": "ad3e67256dba",
       "recorded_path": "../design_method.md",
       "source_section_id": null,
       "target_doc_id": "DLID-pdvdjb49qpr4",
@@ -111,7 +112,7 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "12402c5fcd26",
+      "recorded_content_hash": "beefc3cee2cc",
       "recorded_path": "../design_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
@@ -167,7 +168,7 @@
       },
       "kind": "document",
       "position": 10,
-      "recorded_content_hash": "3ff3ec251d66",
+      "recorded_content_hash": "561a19610951",
       "recorded_path": "../frontmatter_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -288,16 +289,16 @@
   ],
   "sections": [
     {
+      "content_hash": "0edefa521a188d4f8f208350f33eb31d3b0a8a7cfc776d5d3c323c7ca4c1e143",
+      "heading": "design レビュー基準",
+      "position": 0,
+      "section_id": "DLID-nn6q8w6wjj17"
+    },
+    {
       "content_hash": "1d02057ee35f0c785a1128d528b13d4a94206eaaf8154f57c162f4020b24522d",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-e7ps4egzqzbe"
-    },
-    {
-      "content_hash": "1e2a2a4a653bdac5fc4fb9edebad6679d07b14cdf9d7482af25feef372cd40aa",
-      "heading": "design レビュー基準",
-      "position": 0,
-      "section_id": "DLID-nn6q8w6wjj17"
     },
     {
       "content_hash": "249e7e4d462929a281fd0cd3c41ef06067cd3777f034211fa3e179a9e548fb53",
@@ -306,7 +307,7 @@
       "section_id": "DLID-4zngvb3407g1"
     },
     {
-      "content_hash": "9f51b69582d1626ee6e4f68e10d602c4924af0bf961bcc30ca0fc313f26fe566",
+      "content_hash": "3ce526cda1acf716c02ad3d65bbdd5270781432ab54ea9f43482171fe5004a11",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-ewtb84tz9xk9"
@@ -319,23 +320,24 @@
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
-    "P1 の委譲先は spec_design_boundary_spec.md、design_principles_spec.md、design_method.md、adr_format.md など",
-    "追加 feature の設計書は frontmatter の feature_type: temporary-feature 付与を照合する",
-    "文書参照は document_style_guide.md の §5 と §8 に照らして確認する",
-    "ADR は adr_format.md の構成と adr_principles_spec.md の運用で確認し、設計判断の転換には ADR を伴わせる",
-    "P2 は target 内部と関連要件定義書の矛盾検出で、追加 feature と doc_status の除外規定を持つ",
-    "P3 は spec_priorities_spec.md の §3.4 と §4 による不要な複雑化判定",
-    "recommendation は fix / create_issue / skip で、create_issue は 3 条件を満たす場合に限る"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（優先度・種別・役割の表）",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "P1 ルール合致のチェック順（要件と設計の境界、設計原則、設計の手順と成果物、プロジェクト固有規約）",
+    "追加 feature 設計書の feature_type: temporary-feature frontmatter 照合",
+    "文書参照の記法と ADR 運用（adr_format.md の構成）の確認",
+    "P2 矛盾・齟齬の検出と、追加 feature・doc_status の除外規定",
+    "P3 不要な複雑化の Yes/No 判定",
+    "recommendation（fix / create_issue / skip）の採用条件",
+    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
   ],
   "tasks": [
     "設計書のレビュー",
-    "設計レビューの review_packet 構築",
+    "設計書レビューの所見に対する recommendation の判定",
     "追加 feature 設計書の frontmatter 確認",
+    "設計書内の相反記述の検出",
     "ADR のレビュー",
-    "設計書と要件定義書の整合性確認",
-    "レビュー指摘の recommendation 判定",
-    "レビュー基準文書の改訂"
+    "レビュー基準の保守"
   ],
   "title": "design レビュー基準"
 }

@@ -181,4 +181,4 @@ stateDiagram-v2
 
 [des-075]: DES-075_agenda_mechanism_design.md "4d29f17e5566 DLID-vyz6fzhdfk3a"
 [req-017]: ../../requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
-[design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "12402c5fcd26 DLID-061pwjejh6yc"
+[design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "beefc3cee2cc DLID-061pwjejh6yc"

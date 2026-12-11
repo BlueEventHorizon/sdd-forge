@@ -155,9 +155,9 @@ flowchart TD
 | 4.3  | 候補 JSON を組み立て、`write_plan.py` へ渡して計画書へ書き出す（構造検証とタスクID の一意性は script が検査する） |
 | 4.4  | 完全性チェック [MANDATORY]                                                                                        |
 
-各タスクの `required_reading` には `{feature}_strategy.md` を必ず含める。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにする。
+各タスクの `required_files` には `{feature}_strategy.md` を必ず含める（戦略書は索引の対象外で、文書の識別子を持たない）。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにする。
 
-入力の設計書・要件定義書の冒頭に用語集の ID があれば、その用語集のパスも、すべてのタスクの `required_reading` に含める。executor が、`[用語]` と書かれた語を日常の意味で読まないようにするためである。
+入力の設計書・要件定義書の冒頭に用語集の ID があれば、その用語集の文書の識別子も、すべてのタスクの `required_documents` に含める。executor が、`[用語]` と書かれた語を日常の意味で読まないようにするためである。
 
 **タスク粒度 [MANDATORY]:**
 
@@ -230,10 +230,10 @@ flowchart TD
 | [plan_principles_spec.md][plan-principles-spec]                                     | 計画書作成原則ガイド                         |
 
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "11a4b696029a DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "f96751069bc7 DLID-t8jcg5jkb5mj"
 [start-plan-skill]: ../../../../plugins/forge/skills/start-plan/SKILL.md
 [plan-strategist]: ../../../../plugins/forge/agents/plan-strategist.md
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
-[des-074]: DES-074_plan_format_design.md "e1d430a2e2e5 DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "56bcd55fdc23 DLID-42wh7646hjhq"

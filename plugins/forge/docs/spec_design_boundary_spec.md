@@ -189,9 +189,9 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 要件へのリンクの置き場と書き方は [design_method.md 2.4][design-method-2-4] が定める。詳細なトレーサビリティ規約 (要件とタスクの対応等) は計画書側 (`plan_principles_spec.md`) で扱う。
 
 [requirement-principles-spec]: requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
-[design-principles-spec]: design_principles_spec.md "12402c5fcd26 DLID-061pwjejh6yc"
+[design-principles-spec]: design_principles_spec.md "beefc3cee2cc DLID-061pwjejh6yc"
 [adr-principles-spec]: adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
 [spec-priorities-spec-3]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "bc03512bfdd2 dl-yrgrx8"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "e776f67d289f dl-yrgrx8"

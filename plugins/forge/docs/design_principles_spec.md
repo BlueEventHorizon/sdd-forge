@@ -229,7 +229,9 @@ Mermaid 構文リファレンス:
 
 | 違反パターン                                                                                                                           | 違反時の重大度 | 理由                                                                                                 |
 | -------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| 詳細設計のどの節からもリンクされていない要件がある                                                                                     | 🔴 critical    | 要件が設計に落ちていない                                                                             |
+| 要件定義書の個別の文書の要件の節のうち、設計書のどの節からもリンクされていないものがある                                               | 🔴 critical    | 要件が設計に落ちていない                                                                             |
+| 基本設計と詳細設計が 1 つの文書に混ざっている、または frontmatter に `spec_type` が無い                                                | 🔴 critical    | タスクが受ける単位が決まらず、設計漏れを数えられない。基本設計がタスクに渡らない                     |
+| 詳細設計の節で受ける要件へ、基本設計の節からリンクしている                                                                             | 🟡 major       | 基本設計だけで受ける要件と区別できず、対応が二重になる                                               |
 | モジュール表の契約の行（他のアクターから受け取るメッセージの行）に、入力・出力・事前条件・事後条件・失敗時の意味が言葉で書かれていない | 🔴 critical    | アクター間の約束が定まらず、協調が壊れる                                                             |
 | モジュール表の取得元・保存先、またはクラス定義の保持データに、複数のアクターが読み書きするデータが現れているのに、共有データ定義にない | 🔴 critical    | データの定義が分散し、食い違いが起きる                                                               |
 | 共有データ定義の行に、正本または書き手が書かれていない                                                                                 | 🔴 critical    | データの責任者が定まらない                                                                           |
@@ -277,11 +279,11 @@ Mermaid 構文リファレンス:
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
 [document-style-guide]: document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
-[design-method]: design_method.md "23cda8eb2c68 DLID-pdvdjb49qpr4"
+[design-method]: design_method.md "ad3e67256dba DLID-pdvdjb49qpr4"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
 [spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"

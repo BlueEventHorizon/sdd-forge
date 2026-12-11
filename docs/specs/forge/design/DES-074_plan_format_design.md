@@ -27,9 +27,9 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 追加 feature の計画書（frontmatter を付与しない） DLID-bj51jfdsfh51
 
-計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` frontmatter を辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す節を持つ設計書、またはその設計書がリンクする要件定義書の、いずれかの `feature_type: temporary-feature` frontmatter を辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
 
-トップレベルキーは `requirements_traceability` / `design_traceability` / `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
+トップレベルキーは `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
 
 判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md][additive-development-spec] §1 適用条件
 
@@ -41,63 +41,30 @@ doc_link_id: DLID-42wh7646hjhq
 
 ```json
 {
-  "requirements_traceability": [
-    {
-      "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 計画書を作る",
-      "title": "要件のタイトル",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "設計書のタイトル",
-      "requirement_ids": ["dl-a1b2c3"],
-      "task_ids": ["TASK-001", "TASK-002"]
-    }
-  ],
   "tasks": [
     {
       "task_id": "TASK-001",
       "title": "タスクのタイトル",
       "priority": 90,
       "status": "pending",
-      "design_id": "DES-001",
+      "design_section_ids": ["dl-a1b2c3", "dl-d4e5f6"],
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
       "description": ["やるべきこと 1", "やるべきこと 2", "やるべきこと 3"],
       "acceptance_criteria": "受け入れ基準の記述",
-      "required_reading": ["path/to/design.md", "path/to/rule.md"]
+      "required_documents": ["DLID-0123456789ab"],
+      "required_files": ["path/to/feature_strategy.md", "src/foo.py"]
     }
   ]
 }
 ```
 
+計画書は、要件との対応も、要件の状態も持たない。要件と設計の対応の正本は設計書のリンク、設計とタスクの対応の正本は `design_section_ids` である。要件の状態は、要件の節へリンクしている設計の節を受けるタスクの状態から、必要なときに求める（[plan_principles_spec.md][plan-principles-spec]「対応の持ち方」）。
+
 ---
 
 ## フィールド定義 DLID-azv7wrdbxj39
-
-### requirements_traceability DLID-c0a320cz03de
-
-| フィールド     | 型     | 必須 | 説明                                                                                                                                 |
-| -------------- | ------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| requirement_id | string | Yes  | 要件の単位（要件の見出しの節。要件が 1 件だけの要件定義書は文書）の、文書検索のための識別子。文書 ID・要件 ID は重複するため使わない |
-| label          | string | Yes  | 人が読む要件の名前（文書 ID と要件の見出しのタイトル。例: `REQ-001 計画書を作る`）。報告に使い、照合には使わない                     |
-| title          | string | Yes  | 要件のタイトル                                                                                                                       |
-| design_id      | string | Yes  | 対応する設計ID                                                                                                                       |
-| status         | enum   | Yes  | `pending` / `completed`                                                                                                              |
-
-### design_traceability DLID-zfmpsg19gvba
-
-| フィールド      | 型       | 必須 | 説明                                                    |
-| --------------- | -------- | ---- | ------------------------------------------------------- |
-| design_id       | string   | Yes  | 設計ID                                                  |
-| title           | string   | Yes  | 設計書のタイトル                                        |
-| requirement_ids | string[] | Yes  | 対応する要件の識別子（`requirement_id` と同じ値）の配列 |
-| task_ids        | string[] | Yes  | 対応するタスクID の配列                                 |
 
 ### tasks DLID-90ptpxe2910n
 
@@ -107,13 +74,16 @@ doc_link_id: DLID-42wh7646hjhq
 | title               | string      | Yes  | タスクのタイトル                                                                                                    |
 | priority            | integer     | Yes  | 優先度 1-99                                                                                                         |
 | status              | enum        | Yes  | `pending` / `in_progress` / `implemented` / `completed` / `failed`                                                  |
-| design_id           | string/null | Yes  | 対応する設計ID。なければ `null`                                                                                     |
+| design_section_ids  | string[]    | Yes  | このタスクが実現する設計の節の、文書検索の識別子の配列。1 個以上。文書 ID・パス・見出しの名前は使わない             |
 | depends_on          | string[]    | Yes  | 依存するタスクID の配列。なければ `[]`                                                                              |
 | group_id            | string/null | Yes  | タスクグループの ID と通し番号（`GROUP-001 (1/3)`）。独立したタスクは `null`                                        |
 | build_check         | enum        | Yes  | `per_task`（完了時にビルドを確認）/ `skip`（確認しない）/ `on_group_complete`（タスクグループの最後のタスクで確認） |
 | description         | string[]    | Yes  | やるべき内容の配列（1項目 = 1行）                                                                                   |
 | acceptance_criteria | string/null | Yes  | 受け入れ基準。なければ `null`                                                                                       |
-| required_reading    | string[]    | Yes  | 必読文書パスの配列。なければ `[]`                                                                                   |
+| required_documents  | string[]    | Yes  | `design_section_ids` から求められない必読の文書（用語集・ルール等）の、文書の識別子の配列。なければ `[]`            |
+| required_files      | string[]    | Yes  | 文書の識別子を持たない必読のもの（実装戦略書・コード等）の、プロジェクトルートからの相対パスの配列。なければ `[]`   |
+
+識別子の形式（`DLID-` か `dl-` で始まるか等）は、計画書の検査では確かめない。形式は文書検索の側が決めるものであり、解決できるかは実装のときに識別子を解決して確かめる。
 
 ---
 
@@ -169,9 +139,9 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "11a4b696029a DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "e56703bbf534 DLID-f8gem0wa3ac4"
-[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "2de3137136cb DLID-zehb6ge71vgb"
-[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "f96751069bc7 DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "6cf9664bd3e5 DLID-f8gem0wa3ac4"
+[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f965838949f7 DLID-zehb6ge71vgb"
+[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
 [req-025]: ../requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"

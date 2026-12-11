@@ -16,10 +16,10 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | -------- | ---------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | P1       | [requirement_principles_spec.md][requirement-principles-spec]                      | principles | 要件定義書の定義 (責務 / 書かないもの / 存在期間 / 改訂)                                                                                                        |
 | P1       | [spec_design_boundary_spec.md][spec-design-boundary-spec]                          | principles | 要件と設計の境界 (What/How 境界、§2 判断基準 / §3 カテゴリ別ガイド / §5 グレーゾーン許容範囲、規範本体 + 重大度カタログ)                                        |
-| P1       | [requirement_format.md][requirement-format]                                        | format     | 要件定義書フォーマット ( 未確定事項表・必須項目等の規範本体 + 重大度カタログ)                                                                                   |
+| P1       | [requirement_format.md][requirement-format]                                        | format     | 要件定義書フォーマット ( 全体と個別の文書・未確定事項表・必須項目等の規範本体 + 重大度カタログ)                                                                 |
 | P1       | [spec_priorities_spec.md][spec-priorities-spec]                                    | principles | 仕様優先度・非機能要件カテゴリ網羅性・主目的禁止・倒錯パターン (規範本体 + 重大度カタログ)                                                                      |
 | P1       | [additive_development_spec.md][additive-development-spec]                          | principles | 追加開発ワークフロー (`feature_type: temporary-feature` 文書の判定基準 §1 / 旧仕様の置き換え §2 / P2 矛盾除外規定の前提を提供)                                  |
-| P1       | [frontmatter_format.md][frontmatter-format]                                        | format     | frontmatter キー定義 (`feature_type`/`doc_status` の値域・付与対象・解除条件)                                                                                   |
+| P1       | [frontmatter_format.md][frontmatter-format]                                        | format     | frontmatter キー定義 (`feature_type`/`doc_status`/`spec_type` の値域・付与対象・解除条件)                                                                       |
 | P1       | [document_style_guide.md][document-style-guide]                                    | format     | 文書スタイル規約 (§5 文書参照記法 / §8 関連文書セクション / §9 用語。規範本体。severity は [review_priorities_spec.md §2.3][review-priorities-spec-2-3] / §2.4) |
 | P1       | `(query-db-rules: "要件レビューに関するプロジェクト固有の文書記述・仕様記述規約")` | rules      | プロジェクト固有の文書記述・仕様記述規約 (規範本体 + 重大度カタログ、query-db-rules で動的解決)                                                                 |
 | P2       | target ファイル内部 + 関連設計書との整合性チェック対象                             | specs      | 矛盾検出 (要件間の相反記述 / 関連設計書と target_files 間の相反記述を突合。追加 feature 除外規定は §2 P2 節を参照)                                              |
@@ -63,13 +63,13 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
 [requirement-principles-spec]: ../requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
-[requirement-format]: ../requirement_format.md "0820b4133209 DLID-c13gr4qbk4vm"
+[requirement-format]: ../requirement_format.md "9c6aa131893b DLID-c13gr4qbk4vm"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [spec-priorities-spec-3-4]: ../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th "5e58546ca873 DLID-54wtgy4v71th"
-[additive-development-spec]: ../additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
+[additive-development-spec]: ../additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
 [additive-development-spec-2]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[additive-development-spec-1]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
-[frontmatter-format]: ../frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
+[additive-development-spec-1]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
+[frontmatter-format]: ../frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
 [frontmatter-format-2]: ../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7 "57491e78478a DLID-t8x7fvx8m2b7"
 [document-style-guide]: ../document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
 [document-style-guide-5]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "3d2b74debb08 DLID-66d72jzybx1j"

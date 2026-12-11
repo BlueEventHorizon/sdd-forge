@@ -1,24 +1,24 @@
 {
-  "applied_hash": "8ca25ab3675813f93859c9bcf772f5587de4cfba6da12f061313bf245f60dab3",
-  "content_hash": "8ca25ab3675813f93859c9bcf772f5587de4cfba6da12f061313bf245f60dab3",
+  "applied_hash": "8585a6c8f0ef5da5afa8d98e03e5a77f0ad9d87a8f23ad96ff184c2f0b513281",
+  "content_hash": "8585a6c8f0ef5da5afa8d98e03e5a77f0ad9d87a8f23ad96ff184c2f0b513281",
   "doc_link_id": "DLID-4zxqtf2m3x6t",
   "keywords": [
-    "requirement レビュー基準",
-    "要件定義書",
-    "SSOT参照",
-    "チェック順",
+    "要件レビュー",
+    "レビュー基準",
+    "SSOT",
     "P1 P2 P3",
-    "追加 feature",
-    "temporary-feature",
-    "doc_status",
+    "recommendation",
     "create_issue",
-    "What/How 境界"
+    "feature_type: temporary-feature",
+    "doc_status",
+    "requirement_format.md",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_requirement.md",
-  "purpose": "要件定義書のレビューで、どの委譲先文書をどの順序で照合し、どう判定するかを定める基準。規範本体は持たず、SSOT参照・チェック順・判定ルールだけを示す。",
+  "purpose": "要件定義書をレビューする際の基準を定める。照合すべき委譲先文書（SSOT）の一覧、P1〜P3 のチェック順、recommendation の判定ルールを示し、重大度の判断は委譲先に任せる。",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "document",
       "position": 9,
-      "recorded_content_hash": "64247bb954f5",
+      "recorded_content_hash": "ec570f333c5d",
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -56,7 +56,7 @@
       },
       "kind": "section",
       "position": 11,
-      "recorded_content_hash": "ce26fe1673d7",
+      "recorded_content_hash": "8d635118f9e8",
       "recorded_path": "../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -98,7 +98,7 @@
       },
       "kind": "document",
       "position": 12,
-      "recorded_content_hash": "3ff3ec251d66",
+      "recorded_content_hash": "561a19610951",
       "recorded_path": "../frontmatter_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -126,7 +126,7 @@
       },
       "kind": "document",
       "position": 6,
-      "recorded_content_hash": "0820b4133209",
+      "recorded_content_hash": "9c6aa131893b",
       "recorded_path": "../requirement_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c13gr4qbk4vm",
@@ -253,47 +253,48 @@
       "section_id": "DLID-psxtsf0zwksq"
     },
     {
-      "content_hash": "41ad46026f2a6afa385cea0c39192f4c258c7343251f0226881002fbdf2509eb",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-9m3kxp12y06x"
-    },
-    {
       "content_hash": "5d154dd7237cd0419562c0ac55334c99d602cdff589d21930156da858496bf35",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-ng6dkkh60wr1"
     },
     {
-      "content_hash": "641b45c544db4126e80193c9e0ef212de55b8bd3e1661e26a93001f9af8a6c19",
+      "content_hash": "83849de2cb97da54320d0a7c6695adae4702793f987d14cfca527d30de8197a1",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-rq073b3srn5w"
+    },
+    {
+      "content_hash": "b8174500a4e61a925769e2e8ee261bc15782b9835319836de9eea5b47102120e",
       "heading": "requirement レビュー基準",
       "position": 0,
       "section_id": "DLID-xc41w976xdae"
     },
     {
-      "content_hash": "83849de2cb97da54320d0a7c6695adae4702793f987d14cfca527d30de8197a1",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-rq073b3srn5w"
+      "content_hash": "cac7e713b073f15dbd2849ddebf307c5b08bec32ee607138f854e03ea4b72446",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-9m3kxp12y06x"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
-    "SSOT参照表: requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、spec_priorities_spec.md、additive_development_spec.md、frontmatter_format.md、document_style_guide.md、プロジェクト固有 rules",
-    "P1 ルール合致のチェック順: 責務逸脱、What/How 境界、フォーマット、優先度、プロジェクト固有 rules",
-    "追加 feature の要件定義書には feature_type: temporary-feature の frontmatter が必要。初回立ち上げや軽微な追記は対象外",
-    "文書参照は document_style_guide.md の §5 と §8 で照合する",
-    "P2 矛盾・齟齬: 要件間や関連設計書との相反記述を突き合わせる",
-    "追加 feature 除外規定と doc_status 除外規定(not_implemented / draft の扱い)",
-    "P3 不要な複雑化: 構造品質の直接数値化や倒錯パターン、より少ない要件での代替案を Yes/No で判定する",
-    "判定ルールと create_issue の 3 条件(該当規定なし、再発性または客観性、明文化可能粒度)"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（優先度・種別・役割の表）",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "P1 ルール合致のチェック順（責務、要件と設計の境界、フォーマット、仕様優先度、プロジェクト固有規約）",
+    "追加 feature 要件定義書の feature_type: temporary-feature frontmatter 照合",
+    "文書参照の記法の確認",
+    "P2 矛盾・齟齬の検出と、追加 feature・doc_status の除外規定",
+    "P3 不要な複雑化の Yes/No 判定",
+    "recommendation（fix / create_issue / skip）の採用条件",
+    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
   ],
   "tasks": [
     "要件定義書のレビュー",
-    "要件レビューの指摘の severity と recommendation の判定",
-    "レビュー基準文書の保守・改訂",
-    "追加 feature の要件定義書の frontmatter と矛盾の判定",
-    "doc_status を持つ要件定義書のレビュー"
+    "要件レビューの所見に対する recommendation の判定",
+    "追加 feature 要件定義書の frontmatter 確認",
+    "要件間の相反記述の検出",
+    "レビュー基準の保守"
   ],
   "title": "requirement レビュー基準"
 }

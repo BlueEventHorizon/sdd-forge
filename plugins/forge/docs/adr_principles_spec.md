@@ -151,7 +151,7 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
-[design-principles-spec]: design_principles_spec.md "12402c5fcd26 DLID-061pwjejh6yc"
+[design-principles-spec]: design_principles_spec.md "beefc3cee2cc DLID-061pwjejh6yc"
 [spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
 [document-style-guide-7]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
 [document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "3d2b74debb08 DLID-66d72jzybx1j"

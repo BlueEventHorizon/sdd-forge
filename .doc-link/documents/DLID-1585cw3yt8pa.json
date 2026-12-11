@@ -1,24 +1,24 @@
 {
-  "applied_hash": "dcf01b441a6b777a7e36909bf2036de43e696a4fae4786dc222d4606a60d97bd",
-  "content_hash": "dcf01b441a6b777a7e36909bf2036de43e696a4fae4786dc222d4606a60d97bd",
+  "applied_hash": "60f6e3a16838bd08fc030f38048d4219d70314327008b49a1dd3245f55f7b709",
+  "content_hash": "60f6e3a16838bd08fc030f38048d4219d70314327008b49a1dd3245f55f7b709",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
+    "計画書",
+    "実装戦略",
     "plan-strategist",
-    "implementation strategy",
     "strategy_exchange",
-    "plan document",
-    "orchestrator",
-    "task extraction",
-    "traceability matrix",
-    "write_plan",
-    "additive development"
+    "オーケストレータ",
+    "タスク抽出",
+    "完全性チェック",
+    "write_plan.py",
+    "差分開発"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
-  "purpose": "Design of the start-plan orchestrator workflow that derives an implementation strategy from design docs, extracts tasks, and creates a plan document, including the agent data exchange.",
+  "purpose": "/forge:start-plan が設計書から実装戦略を策定し、タスクを抽出して計画書を作成するまでのワークフローと、Agent への委譲・受け渡しの設計を定める。",
   "references": [
     {
       "check": {
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "3be39e634c1c",
+      "recorded_content_hash": "64247bb954f5",
       "recorded_path": "../../../../plugins/forge/docs/additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -119,10 +119,10 @@
       "section_id": "DLID-97wpyk7t2vmk"
     },
     {
-      "content_hash": "2df93af7a1b0fa16f934bd44f5bf8161694e721f6a6c811b1ac145a3d404b99e",
-      "heading": "3. フェーズ詳細",
-      "position": 5,
-      "section_id": "DLID-ak08wk3hkraz"
+      "content_hash": "1d27b43e5e397210dc5323f8a66da59563bf0be66dddd948a52ad7ddf86ecdeb",
+      "heading": "Phase 4: 計画書の作成・更新",
+      "position": 10,
+      "section_id": "DLID-9gebcqqx39a4"
     },
     {
       "content_hash": "3f0d098ca3429e847a5a1d93f0a934a1bb7c908a1abe9412a067c7cdb0d81473",
@@ -143,12 +143,6 @@
       "section_id": "DLID-fpja9extqv6d"
     },
     {
-      "content_hash": "57ca57a40fcc5a8237f91d3135ddfddf86218468bb20fe6e4d2777bb9a396f52",
-      "heading": "Phase 4: 計画書の作成・更新",
-      "position": 10,
-      "section_id": "DLID-9gebcqqx39a4"
-    },
-    {
       "content_hash": "5874e67b0187cc10fe79e3b10f4bb7dda98b1b1738275cc482f03a18104c0447",
       "heading": "6. 関連ファイル",
       "position": 18,
@@ -159,6 +153,12 @@
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-10n4ke3bkt22"
+    },
+    {
+      "content_hash": "95d9e8021b116e2f1a316608db1a0b20ff6a2d18952741b8e4a0577cc0badda9",
+      "heading": "3. フェーズ詳細",
+      "position": 5,
+      "section_id": "DLID-ak08wk3hkraz"
     },
     {
       "content_hash": "9edc5d6fa60952bd525a2fac8aed041c4c846ef4a9ba7a7ea945545bf340a005",
@@ -191,12 +191,6 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
-      "content_hash": "bd3f55ef9b272fe1aa897f276ec75a29ecc2257fb8085deeccae370bd802f5e0",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
-    },
-    {
       "content_hash": "ea7efe0932c91f3663a7419c87533b16efc854f5fc398a754be9dcb4b791e2a3",
       "heading": "Phase 1: コンテキスト収集 [MANDATORY]",
       "position": 7,
@@ -219,27 +213,33 @@
       "heading": "5. 次ステップの案内",
       "position": 17,
       "section_id": "DLID-5w7dw564h4ar"
+    },
+    {
+      "content_hash": "fdf8b0f7f8a6ad40f34623d59fe8cdef13353fe2cf7b89726ef56b742918197f",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
     }
   ],
   "summary": [
-    "Orchestrator overview and delegation of strategy drafting to the plan-strategist custom Agent",
-    "Agent data exchange via request JSON, strategy file and exit value, with identifiers output_dir and feature",
-    "The four strategy_exchange.py subcommands: open, request-path, finish, check",
-    "Flowchart from prerequisites through context collection, document reading, strategy, plan creation, review and commit",
-    "Phase 1 context collection with query-db-specs and query-db-rules; design doc required, requirements optional",
-    "Phase 2 document reading, temporary-feature marker detection and related existing spec search",
-    "Phase 3 strategy drafting, user approval, and handling of additive development differences",
-    "Phase 4 plan creation via write_plan.py, task granularity, required_reading and completeness checks",
-    "Phase 5 AI review and completion steps (update-db-specs, commit)",
-    "Design principles: task per Agent, traceability matrix, existing asset check in update mode"
+    "start-plan の概要と、plan-strategist への委譲理由",
+    "strategy_exchange.py の 4 つのサブコマンド（open / request-path / finish / check）と受け渡しの識別値・依頼・結果・片付け",
+    "全体フローチャート（Phase 1 から完了処理まで）",
+    "前提確認フェーズと defaults の読み込み",
+    "Phase 1 のコンテキスト収集（仕様書・ルールの検索）",
+    "Phase 2 の文書読み込み、一時マーカー判定、関連する既存仕様書の検索",
+    "Phase 3 の実装戦略の策定と承認",
+    "Phase 4 の計画書作成、タスク粒度、完全性チェック",
+    "Phase 5 の AI レビューと完了処理",
+    "設計原則（Agent 実行単位の分割・トレーサビリティ・更新モード）と関連ファイル"
   ],
   "tasks": [
-    "Modifying the start-plan skill",
-    "Designing or changing plan-strategist agent behavior",
-    "Changing strategy_exchange.py or the request/result exchange",
-    "Creating or updating plan documents",
-    "Reviewing plan creation workflow design",
-    "Defining task granularity and required_reading for plans"
+    "start-plan スキルの修正・保守",
+    "plan-strategist Agent の変更",
+    "strategy_exchange.py の実装・変更",
+    "計画書作成ワークフローの設計",
+    "計画書のタスク抽出・粒度の判断",
+    "実装戦略書の受け渡し仕様の確認"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

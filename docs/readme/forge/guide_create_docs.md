@@ -180,42 +180,26 @@ Extract tasks from design documents and create a JSON plan.
 ### Plan Structure (Minimal Complete JSON)
 
 The plan is a JSON file named `{feature}_plan.json`. **It is not Markdown.**
-The top level has exactly three keys: `requirements_traceability` / `design_traceability` / `tasks`. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined by following `requirements_traceability` to the requirement document, or `design_traceability` to the design document: either one carrying `feature_type: temporary-feature` makes it an additive feature's plan. A script (`write_plan.py`, etc.) writes and validates the file, so the AI does not need to know the file format itself.
+The top level has exactly one key: `tasks`. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined by following each task's `design_section_ids` to the design document, and from its links to the requirement document: either one carrying `feature_type: temporary-feature` makes it an additive feature's plan. A script (`write_plan.py`, etc.) writes and validates the file, so the AI does not need to know the file format itself.
 
-A requirement is referenced by the DLID of the requirement's own unit — the section of that requirement's heading (or the document, when the requirement document holds a single requirement) — not by a document ID or requirement ID such as `REQ-001` / `FNC-001`, which repeat across documents. `label` is the human-readable name used in reports. At implementation time `/forge:start-implement` resolves each DLID to the current file and line range.
+Each task points at the design sections it implements by their DLIDs (`design_section_ids`), not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds no list of requirements and no requirement status: which requirements a design section realizes is held by the design document's links, and a requirement is complete when every task that implements a design section linking to it is `completed`. At implementation time `/forge:start-implement` resolves each DLID to the current file and line range.
 
 ```json
 {
-  "requirements_traceability": [
-    {
-      "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 Create the plan",
-      "title": "Requirement title",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "Design title",
-      "requirement_ids": ["dl-a1b2c3"],
-      "task_ids": ["TASK-001"]
-    }
-  ],
   "tasks": [
     {
       "task_id": "TASK-001",
       "title": "Task name",
       "priority": 90,
       "status": "pending",
-      "design_id": "DES-001",
+      "design_section_ids": ["dl-a1b2c3"],
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
       "description": ["Action item 1", "Action item 2"],
       "acceptance_criteria": "Yes/No-judgable acceptance criteria",
-      "required_reading": ["specs/{feature}/design/DES-001_xxx.md"]
+      "required_documents": [],
+      "required_files": ["specs/{feature}/plan/{feature}_strategy.md"]
     }
   ]
 }
@@ -223,21 +207,21 @@ A requirement is referenced by the DLID of the requirement's own unit — the se
 
 **Field value ranges**:
 
-- `status` (requirement): `pending` / `completed`
 - `priority`: High 70-99 / Mid 40-69 / Low 1-39
-- `status` (task): `pending` / `in_progress` / `completed`
-- `design_id`: `null` when absent (never `-`)
+- `status`: `pending` / `in_progress` / `implemented` / `completed` / `failed`
+- `design_section_ids`: DLIDs of the design sections the task implements. At least one
 - `depends_on`: array of dependency task IDs. Use `[]` when none
 - `group_id`: `null` for independent tasks, e.g. `"GROUP-001 (1/3)"`
 - `build_check`: `per_task` / `skip` / `on_group_complete`
 - `acceptance_criteria`: `null` when none
-- `required_reading`: array of required reading paths. Use `[]` when none
+- `required_documents`: document DLIDs of other indexed documents to read (glossaries, rules). Use `[]` when none
+- `required_files`: paths of things without a DLID to read (the implementation strategy, code). Use `[]` when none
 
 ### Key Principles
 
 - `description` should reference the design doc section, not contain implementation details
 - Dependencies must not form cycles
-- The traceability matrix must verify all requirements and designs are covered
+- Every requirement section must reach a task through a design section, and every detailed-design section must be implemented by some task
 
 ### Output
 

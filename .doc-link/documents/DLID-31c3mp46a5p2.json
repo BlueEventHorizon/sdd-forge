@@ -1,24 +1,24 @@
 {
-  "applied_hash": "1c672473f103f62a499f532118418baf8a06ebbdb8747ba18d12f262ac6cbcbc",
-  "content_hash": "1c672473f103f62a499f532118418baf8a06ebbdb8747ba18d12f262ac6cbcbc",
+  "applied_hash": "4abc4bc9a599689c685b67344d7226efe6745b76a21fe6b97b5a63e2aa064ab5",
+  "content_hash": "4abc4bc9a599689c685b67344d7226efe6745b76a21fe6b97b5a63e2aa064ab5",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
     "plan レビュー基準",
-    "計画書",
     "plan.json",
-    "SSOT参照",
+    "委譲先 principles",
+    "SSOT 参照",
     "チェック順",
-    "P1 P2 P3",
     "追加 feature",
     "temporary-feature",
+    "recommendation",
     "create_issue",
-    "recommendation"
+    "不要な複雑化"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_plan.md",
-  "purpose": "計画書(plan.json)のレビューで、どの委譲先文書をどの順序で照合し、どう判定するかを定める基準。規範本体は持たず、SSOT参照・チェック順・判定ルールだけを示す。",
+  "purpose": "plan.json を対象にした計画書レビューで、照合する委譲先文書の一覧、種別ごとのチェック順、recommendation の判定ルールを定める基準。判断は持たず委譲先 principles に従う。",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "64247bb954f5",
+      "recorded_content_hash": "ec570f333c5d",
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "11a4b696029a",
+      "recorded_content_hash": "f96751069bc7",
       "recorded_path": "../plan_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
@@ -135,53 +135,53 @@
   ],
   "sections": [
     {
-      "content_hash": "01d188c2fe7f919aaa01117ee2a83fc1e379b0e6600302a676e30e394e36bd7d",
-      "heading": "plan レビュー基準",
-      "position": 0,
-      "section_id": "DLID-yk277h9z9t3b"
-    },
-    {
       "content_hash": "2676bc28ddaf91de8ca29bd7bd1094b3819e9e2721961bb51d9584dceac38b35",
       "heading": "`recommendation: create_issue` の 3 条件",
       "position": 4,
       "section_id": "DLID-8ey9p7zpj0m8"
     },
     {
-      "content_hash": "2f229cc754e352946684eed7036706807ada494e128f2eb95e3e947d1a5dab97",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-n3jvsdm4v0j1"
-    },
-    {
-      "content_hash": "37d600b2493a95fdf60ea279a12a70f70f034d5cc0572ee05203c0d4dde720ae",
+      "content_hash": "3262860466316ac70b9d3822497a4d7f87d25a6020663e0ffb82ba9991a96f38",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-a05t66c2p4ec"
+    },
+    {
+      "content_hash": "48f6d2a774956c0aef26c07be6203cfe4b165a1aa3c62ef6e70bf5944ca2a36b",
+      "heading": "plan レビュー基準",
+      "position": 0,
+      "section_id": "DLID-yk277h9z9t3b"
     },
     {
       "content_hash": "5002998db5d9ae6b2ed5109960b23deb35896021a88a5d2c78dcb071daf4a59f",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-8yw9833k97tn"
+    },
+    {
+      "content_hash": "89f250bf793e65b6d07ca73301b80de6d051ad6cff865eff54683599361a6483",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-n3jvsdm4v0j1"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
-    "SSOT参照表: plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書、spec_priorities_spec.md",
-    "P1 ルール合致のチェック順: タスク内容の原則、要件・設計との対応、プロジェクト固有 rules の順",
-    "追加 feature 判定は要件定義書または設計書の feature_type: temporary-feature で行い、計画書に frontmatter は付けない",
-    "P2 矛盾・齟齬: タスク間の依存順序矛盾や、要件・設計との相反記述を突き合わせる",
-    "追加 feature 除外規定: 旧仕様との相反は差分宣言として P2 矛盾扱いしない",
-    "P3 不要な複雑化: より少ないタスク・依存・フェーズで同じ目的を達成できるかを Yes/No で判定する",
-    "判定ルール: recommendation は fix / create_issue / skip の採用条件で決める",
+    "SoT は review_priorities_spec.md で、重大度判定とグレーゾーン許容範囲は委譲先 principles を参照する",
+    "SSOT 参照の表: P1 の plan_principles_spec.md、additive_development_spec.md、query-db-rules の規約、関連設計書・要件定義書と、P2・P3 の対象",
+    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
+    "P1 ルール合致のチェック順と、追加 feature 判定を feature_type: temporary-feature で行う方法",
+    "計画書には frontmatter を付与しないため、その欠如を指摘しない",
+    "P2 矛盾・齟齬の突合範囲と、追加 feature の旧仕様との相反を矛盾扱いしない除外規定",
+    "P3 不要な複雑化: より少ない要素で同じ目的を達成できる代替案と倒錯パターンを Yes/No で判定する",
+    "recommendation の判定ルール: fix / create_issue / skip の採用条件",
     "create_issue の 3 条件: 該当規定なし、再発性または客観性、明文化可能粒度"
   ],
   "tasks": [
     "計画書(plan.json)のレビュー",
-    "計画書レビューの指摘の severity と recommendation の判定",
-    "レビュー基準文書の保守・改訂",
+    "計画書レビューの指摘の重大度・recommendation の判定",
+    "計画書レビュー基準の保守",
     "追加 feature の計画書の矛盾判定",
-    "計画書レビューで create_issue にするかの判断"
+    "レビュー指摘からの Issue 起票の可否判断"
   ],
   "title": "plan レビュー基準"
 }

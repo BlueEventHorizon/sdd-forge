@@ -23,8 +23,8 @@ ADR_SECTION_REF_RE = re.compile(r"ADR-(\d{3})\s*§(\d+(?:\.\d+)*)")
 HEADING_NUM_RE = re.compile(r"^#{2,6}\s+(\d+(?:\.\d+)*)\.?\s")
 INVALIDATION_RE = re.compile(r"⚠️失効")
 # 見出しの行末に機械的に付与される文書検索用の識別子。見出しの名前には含めない
-# （document_style_guide.md §1.1）。
-HEADING_ID_RE = re.compile(r"\s+DLID-[0-9a-z]+\s*$")
+# （document_style_guide.md §1.1）。長形式（DLID-…）と短形式（dl-…）のどちらも付く。
+HEADING_ID_RE = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+\s*$")
 
 #: 決定の節が持つ 4 つの小節（番号の下 1 桁と名前）。
 DECISION_SUBSECTIONS = (

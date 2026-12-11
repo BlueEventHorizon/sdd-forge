@@ -20,21 +20,26 @@ import unittest
 from pathlib import Path
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 SKILL_PATH = PLUGIN_ROOT / "skills" / "review" / "SKILL.md"
 SCRIPT_DIR = PLUGIN_ROOT / "scripts" / "review"
 
+SKILL_DIR_SCRIPT_DIR = PLUGIN_ROOT / "skills" / "review" / "scripts"
+
 # 本体が本書の仕組みで呼ぶ script（`${CLAUDE_PLUGIN_ROOT}` 起点のもの）
-EXPECTED_PLUGIN_ROOT_SCRIPTS = {
-    "resolve_review_backend",
-    "publish_request",
-    "body_resolve_findings",
-    "body_resolve_evaluations",
-    "count_actionable",
-    "advance_round",
-    "delete_review",
-}
+EXPECTED_PLUGIN_ROOT_SCRIPTS = {"resolve_review_backend"}
+
+# 単位の編成から終端までを担う script（`${CLAUDE_SKILL_DIR}` 起点のもの）。本体が呼ぶ順に並べる
+UNIT_SCRIPTS_IN_ORDER = (
+    "begin_units",
+    "add_unit",
+    "publish_units",
+    "resolve_units",
+    "advance_units",
+    "delete_units",
+)
 
 
 def _between(text, start, end=None):
@@ -53,31 +58,46 @@ class ReviewSkillContractTest(unittest.TestCase):
 
     # --- script の呼び方 ---
 
-    def _documented_commands(self):
-        """``${CLAUDE_PLUGIN_ROOT}`` 起点の ``python3`` の呼び方を、script 名 → 1 行 の対応で返す。"""
+    def _documented_commands(self, prefix='python3 "${CLAUDE_PLUGIN_ROOT}/'):
+        """``prefix`` で始まる ``python3`` の呼び方を、script 名 → 1 行 の対応で返す。
+
+        同じ script を複数の箇所で呼ぶときは、同じ呼び方でなければならない。
+        """
         commands = {}
         lines = self.text.splitlines()
         i = 0
         while i < len(lines):
             line = lines[i].strip()
-            if line.startswith('python3 "${CLAUDE_PLUGIN_ROOT}/'):
+            if line.startswith(prefix):
                 joined = line
                 while joined.endswith("\\"):
                     i += 1
                     joined = joined[:-1].rstrip() + " " + lines[i].strip()
                 name = re.search(r"/([A-Za-z0-9_]+)\.py\"", joined).group(1)
-                self.assertNotIn(name, commands, f"{name} の呼び方が複数ある")
+                if name in commands:
+                    self.assertEqual(
+                        commands[name], joined, f"{name} の呼び方が複数ある"
+                    )
                 commands[name] = joined
             i += 1
         return commands
 
-    def _materialize(self, line, project_root, review_id, round_number, extra):
+    def _unit_commands(self):
+        return self._documented_commands('python3 "${CLAUDE_SKILL_DIR}/scripts/')
+
+    def _materialize(self, line, project_root, extra, keep=()):
+        """呼び方を実行できる argv にする。``keep`` に挙げた任意の引数だけを残し、他は取り除く。"""
         line = re.sub(r"\[--backend <name>\]\s*", "", line)
+
+        def optional(match):
+            return match.group(0)[1:-1] if match.group(1) in keep else ""
+
+        line = re.sub(r"\[(--[a-z-]+)[^\]]*\]", optional, line)
         line = line.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN_ROOT))
-        line = line.replace("${CLAUDE_PROJECT_DIR}", str(project_root))
-        line = line.replace("{review_id}", review_id).replace(
-            "{round_number}", str(round_number)
+        line = line.replace(
+            "${CLAUDE_SKILL_DIR}", str(PLUGIN_ROOT / "skills" / "review")
         )
+        line = line.replace("${CLAUDE_PROJECT_DIR}", str(project_root))
         for placeholder, value in extra.items():
             line = line.replace(placeholder, value)
         argv = shlex.split(line)
@@ -87,9 +107,21 @@ class ReviewSkillContractTest(unittest.TestCase):
     def test_documented_plugin_root_scripts_are_exactly_the_expected_ones(self):
         self.assertEqual(set(self._documented_commands()), EXPECTED_PLUGIN_ROOT_SCRIPTS)
 
+    def test_documented_unit_scripts_include_all_of_the_unit_scripts_in_order(self):
+        """単位の編成から終端までの script を、すべて、この順で初めて挙げている。"""
+        commands = self._unit_commands()
+        self.assertTrue(set(UNIT_SCRIPTS_IN_ORDER) <= set(commands))
+        # 削除は止まる経路（検索の失敗・網羅漏れ）でも呼ばれるため、最後の呼び出しの位置で見る
+        positions = [
+            self.text.index(f"/scripts/{name}.py")
+            for name in UNIT_SCRIPTS_IN_ORDER[:-1]
+        ]
+        positions.append(self.text.rindex(f"/scripts/{UNIT_SCRIPTS_IN_ORDER[-1]}.py"))
+        self.assertEqual(positions, sorted(positions))
+
     def test_documented_script_calls_match_the_actual_arguments(self):
         """定義に書かれた呼び方を実際に実行して、引数が実際の script と一致することを確かめる。"""
-        commands = self._documented_commands()
+        commands = {**self._documented_commands(), **self._unit_commands()}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             target = root / "a.md"
@@ -100,10 +132,18 @@ class ReviewSkillContractTest(unittest.TestCase):
             focus.write_text("重点観点\n複数行\n", encoding="utf-8")
             scope = root / "scope.txt"
             scope.write_text("到達目標\n", encoding="utf-8")
+            extra = {
+                "{持ち分の絶対パス…}": str(target),
+                "{参照用の文書の絶対パス…}": str(reference),
+                "<diff|branch|files|dirs>": "files",
+                "a,b,...": "a.md",
+                "{focus_file}": str(focus),
+                "{scope_file}": str(scope),
+            }
 
-            def run(name, review_id="unused", round_number=1, extra=None, expect=0):
+            def run(name, extra_values=None, keep=(), expect=0):
                 argv = self._materialize(
-                    commands[name], root, review_id, round_number, extra or {}
+                    commands[name], root, {**extra, **(extra_values or {})}, keep
                 )
                 completed = subprocess.run(argv, capture_output=True, text=True)
                 self.assertEqual(
@@ -117,25 +157,26 @@ class ReviewSkillContractTest(unittest.TestCase):
             self.assertEqual(backend["status"], "success")
             self.assertEqual(set(backend["retains_context"]), set(backend["order"]))
 
-            published = run(
-                "publish_request",
-                extra={
-                    "{target_path}": str(target),
-                    "{base_branch}": "main",
-                    "{reference_path}": str(reference),
-                    "{focus_file}": str(focus),
-                    "{scope_file}": str(scope),
-                },
+            roster_id = run("begin_units")["roster_id"]
+            ids = {"{roster_id}": roster_id}
+            self.assertEqual(
+                run("add_unit", ids, keep=("--references",)), {"unit_index": 1}
             )
-            review_id = published["review_id"]
+            published = run(
+                "publish_units",
+                ids,
+                keep=("--files", "--focus-file", "--scope-file"),
+            )
             self.assertEqual(published["round_number"], 1)
-            # 受け渡しファイルは成功時に script が削除する
+            self.assertEqual([u["unit_index"] for u in published["units"]], [1])
+            review_id = published["units"][0]["review_id"]
+            # 受け渡しファイルは、公開に成功したときに publish_units が削除する
             self.assertFalse(focus.exists())
             self.assertFalse(scope.exists())
 
+            round_ids = {**ids, "{round_number}": "1"}
             # 所見・評価が正常に書き終えられていない間は、読み出しが失敗して errors を返す
-            for name in ("body_resolve_findings", "body_resolve_evaluations"):
-                self.assertIn("errors", run(name, review_id, expect=1))
+            self.assertIn("errors", run("resolve_units", round_ids, expect=1))
 
             def call(script, *args, stdin=""):
                 completed = subprocess.run(
@@ -162,6 +203,8 @@ class ReviewSkillContractTest(unittest.TestCase):
                 "valid",
                 "--severity",
                 "major",
+                "--basis",
+                write_severity_catalog(root),
                 "--findings",
                 "1",
                 "--confidence",
@@ -172,35 +215,33 @@ class ReviewSkillContractTest(unittest.TestCase):
             )
             call("evaluator_finish.py")
 
-            for name in ("body_resolve_findings", "body_resolve_evaluations"):
-                self.assertTrue(Path(run(name, review_id)["path"]).is_file())
-            self.assertEqual(run("count_actionable", review_id), {"actionable": 1})
-            self.assertEqual(run("advance_round", review_id), {"round_number": 2})
+            resolved = run("resolve_units", round_ids)
+            self.assertEqual(resolved["actionable_total"], 1)
+            unit = resolved["units"][0]
+            self.assertEqual(unit["review_id"], review_id)
+            self.assertTrue(Path(unit["findings"]).is_file())
+            self.assertTrue(Path(unit["evaluations"]).is_file())
+            self.assertEqual(run("advance_units", round_ids), {"round_number": 2})
             self.assertTrue(
                 (root / ".temp" / "forge" / "review" / review_id / "2").is_dir()
             )
-            self.assertEqual(run("delete_review", review_id), {})
+            self.assertEqual(run("delete_units", ids), {})
             self.assertFalse((root / ".temp" / "forge" / "review" / review_id).exists())
+            self.assertFalse((root / ".temp" / "forge" / "review" / roster_id).exists())
 
-    def test_publish_request_documents_every_option_it_has(self):
-        """本文が挙げる ``--xxx`` が publish_request.py の実際の引数に存在し、逆も欠けていない。"""
-        helps = subprocess.run(
-            [sys.executable, str(SCRIPT_DIR / "publish_request.py"), "--help"],
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout
-        step4 = _between(self.text, "### Step 4:", "### Step 5:")
-        for option in (
-            "--paths",
-            "--base-branch",
-            "--diff",
-            "--references",
-            "--focus-file",
-            "--scope-file",
-        ):
-            self.assertIn(option, helps)
-            self.assertIn(f"`{option}", step4)
+    def test_unit_scripts_document_every_option_they_have(self):
+        """呼び方が挙げる ``--xxx`` が各 script の実際の引数に存在し、逆も欠けていない。"""
+        commands = self._unit_commands()
+        for name in UNIT_SCRIPTS_IN_ORDER:
+            helps = subprocess.run(
+                [sys.executable, str(SKILL_DIR_SCRIPT_DIR / f"{name}.py"), "--help"],
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+            actual = set(re.findall(r"--[a-z][a-z-]*", helps)) - {"--help"}
+            documented = set(re.findall(r"--[a-z][a-z-]*", commands[name]))
+            self.assertEqual(documented, actual, name)
 
     def test_split_by_location_call_matches_the_actual_arguments(self):
         """位置の振り分けは script に任せ、所見の結果のパスを渡す（JSON を引数へ埋め込まない）。"""

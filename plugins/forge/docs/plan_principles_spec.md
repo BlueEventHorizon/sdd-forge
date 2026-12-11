@@ -46,18 +46,27 @@ doc_link_id: DLID-t8jcg5jkb5mj
 2. `design_traceability` — 設計トレーサビリティマトリクス
 3. `tasks` — タスク一覧
 
-**上記以外のキーは追加しないこと。** タスク実行に不要な情報（依存関係図、概要説明等）は記載しない。必要な情報はすべてタスクの各フィールドに含める。計画書には追加 feature 用の frontmatter も付与しない（[frontmatter_format.md][frontmatter-format] §1.3）。
+**上記以外のキーは追加しないこと。** タスク実行に不要な情報（依存関係図、概要説明等）は記載しない。必要な情報はすべてタスクの各フィールドに含める。計画書には追加 feature 用の frontmatter も付与しない。
 
 ### トレーサビリティの 2 つの配列 DLID-ses1djywd1s3
 
-| 配列                        | 要素が持つ必須フィールド                            | 用途                                             |
-| --------------------------- | --------------------------------------------------- | ------------------------------------------------ |
-| `requirements_traceability` | `requirement_id` / `title` / `design_id` / `status` | 要件と設計の対応と、要件の状態                   |
-| `design_traceability`       | `design_id` / `requirement_ids` / `task_ids`        | **要件のステータス更新が辿る唯一の経路**（下記） |
+| 配列                        | 要素が持つ必須フィールド                                      | 用途                                             |
+| --------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
+| `requirements_traceability` | `requirement_id` / `label` / `title` / `design_id` / `status` | 要件と設計の対応と、要件の状態                   |
+| `design_traceability`       | `design_id` / `requirement_ids` / `task_ids`                  | **要件のステータス更新が辿る唯一の経路**（下記） |
 
 **`design_traceability[].requirement_ids` を省略してはならない [MANDATORY]。** 要件の `status` は、設計 → `requirement_ids` → `task_ids` の順に辿り、紐づく全タスクが `completed` になった時点で更新される。このフィールドが無いと辿る経路が途切れ、**全タスクを完了しても要件は `pending` のまま残る**。エラーにはならず、更新件数も正常値を返すため気づけない。
 
 `requirements_traceability[]` は `task_ids` を持たない。要件とタスクの対応は、`design_id` が指す設計の `design_traceability[].task_ids` を辿って得る。同じ対応を 2 か所に持つと、一方だけが更新された状態が生まれる。
+
+### 要件の指し方 [CRITICAL] dl-xr4kcg
+
+**要件は、要件の単位の、文書検索のための識別子で指す。** `requirements_traceability[].requirement_id` と `design_traceability[].requirement_ids` の値は、この識別子である。
+
+- 要件の単位は、要件定義書の要件 1 件の見出しの節である。要件定義書が要件を 1 件しか持たないときは、文書である。節の識別子は見出しの行末に、文書の識別子は frontmatter にある
+- 文書 ID・要件 ID（`REQ-001`・`FNC-001` 等）では指さない。要件 ID は要件定義書ごとの番号であり、プロジェクト全体では重複する。ファイル名の照合では、どの文書のどの要件かを一意に決められない
+- 識別子は、実装のときに現在の文書のパスと、文書の中の位置へ解決される。文書の移動・改名に追従するのは識別子であり、パスは計画書に書かない
+- `requirements_traceability[].label` には、人が読む要件の名前（文書 ID と要件 ID。例: `REQ-001 FNC-001`）を書く。利用者への報告に使う。指し先の照合には使わない
 
 ファイル名: `{feature}_plan.json`（拡張子は `.json`）
 
@@ -108,7 +117,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 **実装戦略書**: `/forge:start-plan` が `{feature}_strategy.md` を作成した場合、すべてのタスクの `required_reading` にその戦略書パスを含める。戦略書は executor が全体戦略・フェーズ意図・リスク対策を理解するための必読文書である。
 
-**用語集**: 入力の設計書・要件定義書が冒頭に書く用語集の ID（[document_style_guide.md][document-style-guide] §9.3）ごとに、その用語集のパスをすべてのタスクの `required_reading` に含める。用語集は、文書が `[用語]` と書く語の定義であり、executor が用語を日常の意味で読まないための必読文書である。入力の文書に用語集の ID が無ければ、加えるものは無い。
+**用語集**: 入力の設計書・要件定義書が冒頭に書く用語集の ID（[document_style_guide.md §9.3][document-style-guide-9-3]）ごとに、その用語集のパスをすべてのタスクの `required_reading` に含める。用語集は、文書が `[用語]` と書く語の定義であり、executor が用語を日常の意味で読まないための必読文書である。入力の文書に用語集の ID が無ければ、加えるものは無い。
 
 **誤った例**:
 
@@ -165,7 +174,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 **同時に壊れるものは同じグループに入れる。** 契約を変えるタスクと、その契約を使う側を直すタスクが分かれているなら、両方を 1 つのグループにして `build_check: skip` を置き、最終タスクでまとめて検証する。互換コードは、この構成を取らなかったことの穴埋めとして現れる。
 
-例外は [additive_development_spec.md][additive-development-spec] §3.1 が定める場合——**本 feature の外**が旧実装に依存しており同時に壊せないとき——に限る。feature の内側で辻褄を合わせるために書くものはこれに当たらない。
+例外は [additive_development_spec.md §3.1][additive-development-spec-3-1] が定める場合——**本 feature の外**が旧実装に依存しており同時に壊せないとき——に限る。feature の内側で辻褄を合わせるために書くものはこれに当たらない。
 
 ### 早期検証の妥当性（判断の観点） DLID-rxnxt07saxea
 
@@ -264,16 +273,16 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 ### 規範 DLID-nd1nmnd49a3w
 
-1. 計画書の `requirements_traceability` に全要件 ID を載せ、対応する設計 ID を必ず付与する。要件に対応するタスクは、その設計の `design_traceability[].task_ids` から辿れること
-2. 設計を経由してもタスクに辿れない要件 ID は、欠落であり、免除しない。実装するかどうかは要件定義書が決めることで、計画書の作成者は、計画書の中で要件を外さない。実装しない要件があるときは、計画書を作る前に、利用者が要件定義書の側で決める
+1. 計画書の `requirements_traceability` に全要件を載せ、対応する設計 ID を必ず付与する。要件は「要件の指し方」に従って指す。要件に対応するタスクは、その設計の `design_traceability[].task_ids` から辿れること
+2. 設計を経由してもタスクに辿れない要件は、欠落であり、免除しない。実装するかどうかは要件定義書が決めることで、計画書の作成者は、計画書の中で要件を外さない。実装しない要件があるときは、計画書を作る前に、利用者が要件定義書の側で決める
 3. タスクの内容が要件・設計と矛盾しないこと
 
 ### グレーゾーン許容範囲 DLID-8nhae3530kns
 
-| 論点                           | ✅ 許容                                       | ❌ 不許容                            |
-| ------------------------------ | --------------------------------------------- | ------------------------------------ |
-| 要件 ID に対応タスクが無い     | なし（欠落であり、理由を付けても免除しない）  | 「次フェーズで実装」等の理由での免除 |
-| 1 タスクが複数要件 ID をカバー | 各要件 ID への対応関係を明示 (主従関係を記載) | 「複数要件をまとめて実装」のみの記述 |
+| 論点                         | ✅ 許容                                      | ❌ 不許容                            |
+| ---------------------------- | -------------------------------------------- | ------------------------------------ |
+| 要件に対応タスクが無い       | なし（欠落であり、理由を付けても免除しない） | 「次フェーズで実装」等の理由での免除 |
+| 1 タスクが複数の要件をカバー | 各要件への対応関係を明示 (主従関係を記載)    | 「複数要件をまとめて実装」のみの記述 |
 
 ---
 
@@ -283,13 +292,14 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 ### 構成ルール (本文書既存) DLID-553pp1vr9avw
 
-| 違反パターン                                                                 | 違反時の重大度 | 理由                                            |
-| ---------------------------------------------------------------------------- | -------------- | ----------------------------------------------- |
-| `requirements_traceability` / `design_traceability` / `tasks` 以外のキー追加 | 🟡 major       | 計画書の目的逸脱 (タスク実行に不要な情報の追加) |
-| JSON 形式以外で記述                                                          | 🔴 critical    | ツールチェーンが解釈不能                        |
-| ファイル名が `{feature}_plan.json` 規約から逸脱                              | 🟡 major       | 自動解決経路が機能しない                        |
-| `design_traceability[]` に `requirement_ids` が無い                          | 🟡 major       | 要件のステータスが更新されず、静かに残る        |
-| `requirements_traceability[]` が `task_ids` を持つ                           | 🟡 major       | 対応を 2 か所に持ち、一方だけが更新される       |
+| 違反パターン                                                                 | 違反時の重大度 | 理由                                               |
+| ---------------------------------------------------------------------------- | -------------- | -------------------------------------------------- |
+| `requirements_traceability` / `design_traceability` / `tasks` 以外のキー追加 | 🟡 major       | 計画書の目的逸脱 (タスク実行に不要な情報の追加)    |
+| JSON 形式以外で記述                                                          | 🔴 critical    | ツールチェーンが解釈不能                           |
+| ファイル名が `{feature}_plan.json` 規約から逸脱                              | 🟡 major       | 自動解決経路が機能しない                           |
+| `design_traceability[]` に `requirement_ids` が無い                          | 🟡 major       | 要件のステータスが更新されず、静かに残る           |
+| `requirements_traceability[]` が `task_ids` を持つ                           | 🟡 major       | 対応を 2 か所に持ち、一方だけが更新される          |
+| 要件を、文書検索のための識別子ではなく、文書 ID・要件 ID・パスで指している   | 🔴 critical    | 実装のときに要件定義書を解決できず、タスクが止まる |
 
 ### タスクの粒度 (本文書既存) DLID-y8exynwkks9q
 
@@ -346,16 +356,16 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 ### トレーサビリティ DLID-46hanxbahxpq
 
-| 違反パターン                                         | 違反時の重大度 |
-| ---------------------------------------------------- | -------------- |
-| `requirements_traceability` に未掲載の要件 ID がある | 🔴 critical    |
-| 設計を経由してもタスクに辿れない要件 ID がある       | 🔴 critical    |
-| タスクが対応要件と矛盾する内容                       | 🔴 critical    |
+| 違反パターン                                     | 違反時の重大度 |
+| ------------------------------------------------ | -------------- |
+| `requirements_traceability` に未掲載の要件がある | 🔴 critical    |
+| 設計を経由してもタスクに辿れない要件がある       | 🔴 critical    |
+| タスクが対応要件と矛盾する内容                   | 🔴 critical    |
 
 ### 追加 feature の計画書 DLID-ec9yzsk5466p
 
-計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する（[frontmatter_format.md][frontmatter-format] §1.3）。
+計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。
 
-[document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
+[document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "7705d489685e DLID-0gzkyaxt9ppf"
+[additive-development-spec-3-1]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"

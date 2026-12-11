@@ -61,7 +61,7 @@ read-only git 照会は、`status`、`diff`、`show`、`log`、`merge-base`、`r
 2. `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール・Agent 起動・Skill 起動を含まない
 3. `model: inherit` と `permissionMode: plan` がある
 4. 役割が read-only の禁止列挙と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
-5. reviewer が呼ぶ script（依頼のパスを得る・所見を渡す・書き出しを終える・異常を伝える `reviewer_*` の 4 本と `resolve_doc_structure.py`）と、読む文書（`criteria/review_target_types.md`）が、プラグイン内に存在する
+5. reviewer が呼ぶ script（依頼のパスを得る・所見を渡す・書き出しを終える・異常を伝える `reviewer_*` の 4 本と `resolve_review_docs.py`）と、読む文書（`criteria/review_target_types.md`）が、プラグイン内に存在する
 
 汎用コマンド実行を許可していること自体は不足として扱わない（§2.2 のとおり対象の確定と書き出しに必要である）。検査は Agent 定義が意図どおりに書かれていることを確認する。
 
@@ -101,4 +101,4 @@ reviewer が書く依頼・所見・評価は、本体が管理する保持物�
 なし。
 
 [des-084]: ../../review/design/DES-084_reviewer_design.md "90cd46356caa DLID-j50s0xwkwx00"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "d635cdb8307b DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"

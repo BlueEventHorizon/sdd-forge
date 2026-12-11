@@ -1,0 +1,729 @@
+{
+  "requirements_traceability": [
+    {
+      "requirement_id": "dl-g62bej",
+      "label": "REQ-036 FNC-401",
+      "title": "判断を単独の検査と関係の検査に分ける",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-ct8w4n",
+      "label": "REQ-036 FNC-402",
+      "title": "対象のファイルごとに、種と関連文書の単位を作る",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-93m0ze",
+      "label": "REQ-036 FNC-403",
+      "title": "関連は、文書は意味の検索で、コードは構造で求める",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-s8hc7m",
+      "label": "REQ-036 FNC-404",
+      "title": "大きい単位は、種を毎回残して関連文書を割る",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-mrtbfa",
+      "label": "REQ-036 FNC-405",
+      "title": "単位ごとに、独立した reviewer と evaluator の往復として回す",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-vhs56v",
+      "label": "REQ-036 FNC-406",
+      "title": "分割・検索・統合は本体の責務である",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-ddsypr",
+      "label": "REQ-036 FNC-407",
+      "title": "持ち分は、すべて全文読む",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-hbz8zs",
+      "label": "REQ-036 FNC-408",
+      "title": "全対象がどこかの単位の持ち分になることを、script が検証する",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-paxpqs",
+      "label": "REQ-036 FNC-409",
+      "title": "統合後の所見と評価は、単位の review_id との組で識別する",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-4fy8kc",
+      "label": "REQ-036 FNC-410",
+      "title": "吟味・提示・修正は、全単位を合わせた集合に対して現行どおり行う",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-enh29s",
+      "label": "REQ-036 FNC-411",
+      "title": "終端と失敗は、全単位を合わせて判断する",
+      "design_id": "DES-094",
+      "status": "pending"
+    },
+    {
+      "requirement_id": "dl-sa28vs",
+      "label": "REQ-036 FNC-412",
+      "title": "残る見落としを既知の限界として記録する",
+      "design_id": "DES-094",
+      "status": "pending"
+    }
+  ],
+  "design_traceability": [
+    {
+      "design_id": "DES-094",
+      "requirement_ids": [
+        "dl-g62bej",
+        "dl-ct8w4n",
+        "dl-93m0ze",
+        "dl-s8hc7m",
+        "dl-mrtbfa",
+        "dl-vhs56v",
+        "dl-ddsypr",
+        "dl-hbz8zs",
+        "dl-paxpqs",
+        "dl-4fy8kc",
+        "dl-enh29s",
+        "dl-sa28vs"
+      ],
+      "task_ids": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008",
+        "TASK-009",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "文章量の基準（TBD-001・TBD-002）を実測で決める",
+      "priority": 95,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §8（TBD-001・TBD-002）と §7 D-4 に従い、持ち分の文章量の基準と、参照用の文書の量の基準を実測で決める。大きな対象で、現行の publish_request.py を手で複数回呼んで単位を作り、subagent の記録から、持ち分が全文読まれた単位の最大の文字数を測る（Read に加え、Bash の cat・head・sed の出力量も数える。REQ-036「検証」の「読まれたか」と同じ手順）。参照用の文書は部分読みを許すため、数と文字数のどちらで測るかも決める。値が決まらないときは、決まらないことと理由を利用者へ報告し、根拠のない値を置かない。決めた値と根拠を DES-094 §8 へ書き戻すかは設計書の改訂なので、利用者の承認を得てから行う（承認が無ければ書き戻さない）。本タスクは測定と報告で、実行されるコードを追加・変更しない。",
+      "acceptance_criteria": [
+        "測定の対象（何を対象に、何単位を作ったか）と、subagent の記録から数えた「持ち分が全文読まれた単位の最大の文字数」が、Read と Bash（cat・head・sed）の出力量を合わせた根拠つきで、利用者へ報告されている",
+        "参照用の文書の基準を、数と文字数のどちらで測るかが、実測の根拠つきで決まっている",
+        "TBD-001・TBD-002 の値が、根拠とともに利用者へ提示されている。値が決まらなかった場合は、決まらなかったことと理由が報告され、値が置かれていない",
+        "DES-094 §8 への書き戻しは、利用者の承認を得るまで行われていない（承認を得た場合は、承認後に書き戻され、書き戻した内容が報告されている）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/scripts/review/publish_request.py"
+      ]
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "publish_request.py が入力ファイルを削除しないようにする（D-7）",
+      "priority": 93,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §7 D-7・§9 に従い、plugins/forge/scripts/review/publish_request.py が、取り込んだ入力ファイル（--focus-file・--scope-file）を成功時にも失敗時にも削除しないようにする。削除処理と、docstring の削除の記述を除く。依頼の組み立て・公開の契約は変えない。tests/forge/scripts/test_publish_request.py の docstring と、成功時の入力ファイル削除を確かめるテストを、反対の期待（削除しない）へ改める。tests/forge/review/test_review_skill_contract.py は、SKILL の順に publish_request を実行したあと「受け渡しファイルは成功時に script が削除する」として元ファイルが存在しないことを確かめている（133〜135 行付近）。この期待は本タスクの変更と同時に壊れるので、同じ作業で反対の期待（元ファイルが残る）へ改める。同テストのそれ以外の箇所（SKILL が挙げる script・実行順・引数の突き合わせ）は SKILL.md の書き換えと同時に直すため TASK-012 が担い、本タスクでは触らない。そのほかのテスト（test_body_wrappers・test_reviewer_wrappers・test_evaluator_wrappers・test_resolve_review_path・test_review_common）は publish_request を準備に使うだけなので、削除に依拠していないことを確かめる。入力ファイルの削除は、後続の publish_units.py（TASK-005）が全単位の公開に成功したときだけ行う。注意: 本タスクから SKILL.md の書き換え（TASK-011・012）までの間、現行の SKILL.md Step 4 の「受け渡しファイルは script が成功時に削除する」という記述は実体と食い違う。これを通すための暫定の記述は書かない（TASK-011 で Step 4 ごと置き換わる）。",
+      "acceptance_criteria": [
+        "publish_request.py が、成功したとき --focus-file・--scope-file の元ファイルを削除せず、失敗したときも削除しないことを、単体テストで確かめている",
+        "publish_request.py に入力ファイルを削除する処理（_remove_inputs とその呼び出し）と、削除を述べる docstring・コメントが残っていない（検索語 _remove_inputs・削除 で確かめ、結果を記録している）",
+        "test_publish_request.py の docstring と、成功時の入力ファイル削除を確かめていたテストが「削除しない」期待に改められ、通る",
+        "test_review_skill_contract.py の、公開の成功後に focus・scope の元ファイルが存在しないことを確かめる期待（133〜135 行付近）が、元ファイルが残る期待に改められ、同テストの全体が通る。それ以外の箇所は変更されていない",
+        "tests/forge/scripts/ の他 5 テスト（test_body_wrappers・test_reviewer_wrappers・test_evaluator_wrappers・test_resolve_review_path・test_review_common）が変更なしで通る",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "plugins/forge/scripts/review/publish_request.py",
+        "tests/forge/scripts/test_publish_request.py",
+        "tests/forge/review/test_review_skill_contract.py"
+      ]
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "単位の一覧の開始と単位の受け付け（begin_units.py・add_unit.py）を作る",
+      "priority": 92,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.1〜§10.3 の M-10（begin_units.py）・M-11（add_unit.py）を plugins/forge/skills/review/scripts/ に新設し、tests/forge/review/ に各 script のテストを書く。単位の一覧（roster_draft.json・roster.json）の置き場の解決・読み書き・roster_id と review_id のディレクトリ名検査・パスの絶対化と正規化の共通部品は、本タスクで 1 か所に置き、TASK-004・005・006・007 はそれを使う（複製しない）。review_common.py の emit・error・publish_json・review_dir を使い、同じ役割の部品を並べない。契約（引数・標準出力・終了コード・失敗時に何も変わらないこと）は §10.3 に従う。テストの観点は §10.7（begin_units・add_unit の行）に従い、実装をなぞらず設計の事前条件・事後条件から導く。",
+      "acceptance_criteria": [
+        "begin_units.py が roster_id を採番して標準出力へ返し、単位が 0 個の下書きを作ること、置き場を作れないとき作りかけを残さず exit 1 になることを、単体テストで確かめている",
+        "add_unit.py が unit_index を 1 から連番で振り、下書きの末尾へ単位を足し、既存の単位を変えないことを、単体テストで確かめている",
+        "add_unit.py が、公開済み・下書きが無い・相対パス・実在しないファイル・owned が空・owned と references の重なりを exit 1 で拒み、拒んだとき下書きが変わらないことを、ケースごとの単体テストで確かめている",
+        "roster_id が、パス区切り・.・..・空を含むとき拒まれることを、単体テストで確かめている",
+        "roster の置き場・読み書きの共通部品が 1 か所にあり、begin_units.py と add_unit.py の双方がそれを使っている",
+        "終了コードが 0・1・2 だけである。単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "docs/rules/forge_agent_data_exchange_rules.md",
+        "plugins/forge/scripts/review/review_common.py",
+        "plugins/forge/scripts/review/delete_review.py"
+      ]
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "全保持物の削除（delete_units.py）を作る",
+      "priority": 91,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-003"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.4.4 の M-40（delete_units.py）を新設し、テストを書く。単位の一覧に載った全単位の保持物を、既存の delete_review.py を単位ごとに呼んで削除し、失敗が無かったときだけ roster_id の置き場を削除する。置き場が無ければ成功する。下書きだけのときも削除できる。壊れた一覧では何も消さず失敗する。部分失敗のあとの再実行で残りが消える。一覧の読み書きは TASK-003 の共通部品を使う。テストの観点は §10.7（delete_units の行）に従う。",
+      "acceptance_criteria": [
+        "全単位の保持物と単位の一覧が消えることを、単体テストで確かめている",
+        "roster_id の置き場が無いとき、成功する（空の JSON を返し exit 0）ことを、単体テストで確かめている",
+        "下書きだけ（roster.json が無い）のとき、成功して置き場が消えることを、単体テストで確かめている",
+        "一部の単位の削除に失敗したとき、残りの単位を続けて削除し、roster_id の置き場を残して exit 1 になり、errors に残ったものが並ぶことを、単体テストで確かめている",
+        "上の失敗のあとの再実行で、残りが消えて exit 0 になることを、単体テストで確かめている",
+        "roster.json・roster_draft.json が壊れている（読めない）とき、何も削除せずに exit 1 になることを、単体テストで確かめている",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "plugins/forge/scripts/review/delete_review.py"
+      ]
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "網羅の検証と単位の一括公開（publish_units.py）を作る",
+      "priority": 90,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-002",
+        "TASK-003"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.4.1 の M-12・M-13・M-14（publish_units.py）を新設し、テストを書く。resolve_targets.resolve_targets を import して対象を再列挙し、全持ち分との照合（漏れ・余りの検出。重複は許す）を行い、単位ごとに既存の publish_request.py を呼んで依頼を公開し、最後に roster.json を公開する。全か無かである。途中で失敗したら、公開済みの単位を delete_review.py で削除し、元の入力ファイルは削除せず、下書きと置き場は残す。成功したときだけ、元の --focus-file・--scope-file を削除する（D-7）。全単位に同じ重点観点・到達目標の内容を載せる。引数は §10.3 の M-12 の行に従う。テストの観点は §10.7（publish_units の行）に従う。",
+      "acceptance_criteria": [
+        "持ち分に漏れた対象、または対象でない持ち分があるとき、依頼が 1 つも公開されず、errors に両方の一覧が並んで exit 1 になることを、単体テストで確かめている",
+        "全対象を覆うとき、全単位の依頼とラウンド 1 の置き場と roster.json が公開され、round_number と各単位の review_id が標準出力へ返ることを、単体テストで確かめている",
+        "同じファイルが複数の単位の持ち分に入っても失敗しないことを、単体テストで確かめている",
+        "全単位の依頼の重点観点・到達目標の内容が同じであることを、単体テストで確かめている",
+        "単位の公開の途中で失敗したとき、公開済みの単位が削除され、元の入力ファイルが残ることを、単体テストで確かめている",
+        "成功したとき元の --focus-file・--scope-file が削除され、失敗したときは削除されないことを、単体テストで確かめている",
+        "公開済み・下書きに単位が無い・対象を列挙できない各場合に exit 1 になることを、単体テストで確かめている",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "docs/rules/forge_agent_data_exchange_rules.md",
+        "plugins/forge/skills/review/scripts/resolve_targets.py",
+        "plugins/forge/scripts/review/publish_request.py"
+      ]
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "全単位の結果の読み出し（resolve_units.py）を作る",
+      "priority": 89,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-003",
+        "TASK-005"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.4.2 の M-20・M-21（resolve_units.py）を新設し、テストを書く。roster.json の各単位について、既存の body_resolve_findings.py・body_resolve_evaluations.py・count_actionable.py を呼び、読み出せる状態か・パス・対応を要する件数を返す。1 つの単位で失敗しても残りを判定し、失敗を全部集める。読めた単位だけを units に載せ、actionable_total は全単位が成功したときだけ返す。既存 script の終了コードが 1 以外のときは script の不具合として errors に書く。テストの観点は §10.7（resolve_units の行）に従う。",
+      "acceptance_criteria": [
+        "全単位の所見・評価が揃っているとき、単位ごとのパスと件数、actionable_total を返して exit 0 になることを、単体テストで確かめている",
+        "1 単位の所見が未完了のとき、残りの単位を判定し、失敗を unit_index・review_id・側（findings / evaluations / actionable）・理由の形で全単位分 errors に並べ、読めた単位を units に添えて exit 1 になることを、単体テストで確かめている",
+        "失敗があるとき actionable_total を返さないことを、単体テストで確かめている",
+        "roster.json が無いとき exit 1 になることを、単体テストで確かめている",
+        "既存 script が終了コード 1 以外で終わったとき、script の不具合として errors に書かれることを、単体テストで確かめている",
+        "本文を標準出力に載せないことを、単体テストで確かめている",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "plugins/forge/scripts/review/body_resolve_findings.py",
+        "plugins/forge/scripts/review/body_resolve_evaluations.py",
+        "plugins/forge/scripts/review/count_actionable.py"
+      ]
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "全単位のラウンドの前進（advance_units.py）を作る",
+      "priority": 88,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-003",
+        "TASK-005"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.4.3 の M-30（advance_units.py）を新設し、テストを書く。全か無かで行う。先に全単位の所見・評価が正常に封緘されていることと次のラウンドの置き場が無いことを確かめ、問題があれば全部を errors に並べて何も作らずに失敗する。次に既存の advance_round.py を全単位に呼び、1 つが失敗したらこの呼び出しで作った次のラウンドの置き場を削除して失敗する。返る round_number が全単位で同じでなければ失敗する。テストの観点は §10.7（advance_units の行）に従う。",
+      "acceptance_criteria": [
+        "全単位が揃っているとき、全単位に同じ次のラウンドの置き場ができ、次の round_number が返ることを、単体テストで確かめている",
+        "1 単位の所見・評価が正常に封緘されていないとき、何も進まず（どの単位にも次のラウンドの置き場ができず）、問題が errors に全部並んで exit 1 になることを、単体テストで確かめている",
+        "次のラウンドの置き場が既にある単位があるとき、何も進まないことを、単体テストで確かめている",
+        "advance_round.py の呼び出しが途中で失敗したとき、この呼び出しで作った置き場が削除されることを、単体テストで確かめている",
+        "単位の間で round_number が異なる場合に失敗し、作った置き場が削除されることを、単体テストで確かめている",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md",
+        "plugins/forge/scripts/review/advance_round.py",
+        "plugins/forge/scripts/review/review_common.py"
+      ]
+    },
+    {
+      "task_id": "TASK-008",
+      "title": ".temp/ を無視していない git リポジトリでの網羅検証の誤検出を確かめる",
+      "priority": 87,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-005"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "戦略書のリスク表（--diff / --branch モードで、本体が置く下書き・受け渡しファイルが対象の再列挙に混ざる）を、実体で確かめる。.temp/ を .gitignore に入れていない一時の git リポジトリ（作業ツリーの外に作る）で、--diff モードの publish_units.py を実行し、.temp/forge/review/ の下書き・受け渡しファイルが対象の再列挙（resolve_targets.py は未追跡ファイルを含む）に混ざって、正常な編成が漏れ・余りで止められないかを確かめる。混ざって誤検出が起きた場合は、実装で回避せず、事実を利用者へ報告して設計の見直し（DES-094 D-6 と FNC-408 の再列挙の定義に関わる）の判断を求める。本タスクは検証と報告で、実行されるコードを追加・変更しない。",
+      "acceptance_criteria": [
+        ".temp/ を無視していない一時 git リポジトリで、--diff モードの publish_units.py を実行した結果（成功したか、漏れ・余りで失敗したか）が、実行の出力つきで利用者へ報告されている",
+        "誤検出が起きた場合、実装での回避を行わず、起きたことと影響が利用者へ報告され、設計の見直しの判断が求められている。起きなかった場合は、起きなかったことの根拠（再列挙の結果に .temp/ 配下が含まれない事実）が報告されている",
+        "検証に使った一時リポジトリが削除されている"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/scripts/resolve_targets.py"
+      ]
+    },
+    {
+      "task_id": "TASK-009",
+      "title": "文章量の計測（measure_files.py）を作る",
+      "priority": 75,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-001"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.4.5 の M-02（measure_files.py）を plugins/forge/skills/review/scripts/ に新設し、テストを書く。各ファイルを UTF-8 で読んで文字数を数え、持ち分と参照用の文書それぞれの合計と、基準を超えたかを返す。基準は script の冒頭に定数として置き、値は TASK-001 で決まった値を使う（TASK-001 で値が決まらなかった場合は、本タスクを止めて利用者へ報告する。根拠のない値を置かない）。引数・出力・失敗は §10.3 の M-02 の行に従う（project_root は持たない）。テストの観点は §10.7（measure_files の行）に従う。",
+      "acceptance_criteria": [
+        "基準の定数の値が、TASK-001 の報告の値と一致し、根拠が同報告から辿れる",
+        "文字数（owned_chars・references_chars）と、owned_over・references_over の判定を、基準の境界（超えない・ちょうど・超える）を含む単体テストで確かめている",
+        "references を渡さないとき、references_chars が 0 で references_over が false になることを、単体テストで確かめている",
+        "読めない・UTF-8 でないファイルがあるとき、読めなかったものを errors に並べて exit 1 になることを、単体テストで確かめている",
+        "何も書かないこと（読み取りだけ）を、単体テストで確かめている",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "docs/rules/plugin_script_error_output_rules.md"
+      ]
+    },
+    {
+      "task_id": "TASK-010",
+      "title": "reviewer・evaluator の references の読み方を改め、契約テストを直す",
+      "priority": 74,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "DES-094 §10.6 の reviewer.md・evaluator.md の行に従い、plugins/forge/agents/reviewer.md の依頼の項目表 references 行を、規範に加えて持ち分に関連する文書も載ることと、読み方（いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。所見の位置は持ち分の中に限る）に改める。「対象を読む」節末尾の「プロジェクト固有の規範は references のうち用いるものを読む」の項目は、この行へ統合し、重複させず残さない。evaluator.md は references 行に同じ読み方を書き、「所見の有無によらず targets が指す対象のすべてを全文読む」の対象を持ち分にする。契約（受け取る値・書き出す値・終了の値）は変えない。配布物の規則を守り、プロジェクト文書（パス・仕様の ID）を参照しない。tests/forge/agent-review/test_agent_review_contract.py・test_evaluator_definition_contract.py の、references の読み方の記述に依拠している箇所を、文言に合わせて直す。",
+      "acceptance_criteria": [
+        "reviewer.md の references 行に、規範と関連文書の両方が載ること・文書ごと読み飛ばさないこと・所見の位置が持ち分に限ることが書かれている",
+        "reviewer.md に、統合前の「references のうち用いるものを読む」旨の項目が残っていない（検索語と結果を記録している）。references の読み方を述べる箇所が 1 つだけである",
+        "evaluator.md の references 行に同じ読み方が書かれ、全文を読む対象の語が「持ち分」になっている",
+        "reviewer.md・evaluator.md に、内部文書の ID（DES-・REQ- 等）と docs/specs・docs/rules のパスが含まれない（検索して 0 件）",
+        "reviewer.md・evaluator.md の frontmatter と、受け取る値・書き出す値・終了の値の記述が変わっていない（差分で確かめている）",
+        "test_agent_review_contract.py・test_evaluator_definition_contract.py が新しい文言で通る",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/forge_claude_code_authoring_policy.md",
+        "docs/rules/plugin_claude_code_authoring_guide.md",
+        "plugins/forge/agents/reviewer.md",
+        "plugins/forge/agents/evaluator.md",
+        "tests/forge/agent-review/test_agent_review_contract.py",
+        "tests/forge/agent-review/test_evaluator_definition_contract.py"
+      ]
+    },
+    {
+      "task_id": "TASK-011",
+      "title": "SKILL.md を書き換える（前半）: 引数の説明・対象の列挙・編成・依頼の公開",
+      "priority": 72,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-003",
+        "TASK-004",
+        "TASK-005",
+        "TASK-009"
+      ],
+      "group_id": "GROUP-001 (1/2)",
+      "build_check": "skip",
+      "description": "plugins/forge/skills/review/SKILL.md の前半を DES-094 §4.1・§10.5・§10.6 の流れに置き換える。対象は、コマンド構文の引数表の「規範の持ち込み」行と --dirs の節、Step 1、Step 2（範囲指定を展開せず依頼へ載せる旨の記述と理由を、resolve_targets.py で列挙して持ち分とする手順へ）、Step 3（持ち分ごとに直列で規範と仕様を検索し、参照用の文書へ割る。渡された規範は参照用の文書へ加え、検索は省かない。検索できなければ delete_units.py を呼んで止まる。measure_files.py で文章量を測って割る）、Step 4（begin_units・add_unit・publish_units の呼び出し。受け渡しファイルの削除は publish_units が行う。漏れは公開せず報告して止まる）。--project-rules・--project-specs の「指定時は検索しない」旨の記述（引数表・Step 1・Step 3 末尾の 3 箇所）を改める。ロジックは書かず、script の呼び出しと AI の判断（編成）の手順だけを書く。単位が 1 つのときの特別な分岐を持たない。配布物の規則（プロジェクト文書を参照しない・同じ指示を近接する 2 箇所に置かない）を守る。本タスクは GROUP-001 の前半であり、Step 5 以降は旧い記述のままなので、この時点では契約テストが通らなくてよい（TASK-012 で通す）。",
+      "acceptance_criteria": [
+        "Step 2〜4 が、resolve_targets.py・begin_units.py・add_unit.py・measure_files.py・publish_units.py・delete_units.py の呼び出しと、編成の手順（DES-094 §10.5 の順序）で書かれている",
+        "範囲指定を展開せず依頼へ載せる旨の記述と、その理由の記述が SKILL.md に残っていない（検索語と結果を記録している）",
+        "--project-rules・--project-specs について「指定時は検索しない」旨の記述が、引数表・Step 1・Step 3 のいずれにも残っておらず、「渡された規範は参照用の文書へ加え、検索は省かない」旨が書かれている",
+        "単位が 1 つのときを特別扱いする分岐の記述が無い。検索できないとき（A-02）と持ち分に漏れがあるとき（A-01）に、公開せず報告して止まり、delete_units.py で保持物を削除する手順が書かれている",
+        "SKILL.md に script の処理ロジックがインラインで書かれていない",
+        "SKILL.md に、内部文書の ID（DES-・REQ- 等）と docs/specs・docs/rules のパスが含まれない（検索して 0 件）",
+        "本タスクだけではビルド・テストの成否を求めない（GROUP-001 の最終タスク TASK-012 で確かめる）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/forge_claude_code_authoring_policy.md",
+        "docs/rules/plugin_claude_code_authoring_guide.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "plugins/forge/skills/review/SKILL.md"
+      ]
+    },
+    {
+      "task_id": "TASK-012",
+      "title": "SKILL.md を書き換える（後半）: 起動・読み出し・統合・修正・終端と、契約テストの修正",
+      "priority": 71,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-011",
+        "TASK-004",
+        "TASK-006",
+        "TASK-007"
+      ],
+      "group_id": "GROUP-001 (2/2)",
+      "build_check": "on_group_complete",
+      "description": "plugins/forge/skills/review/SKILL.md の後半を DES-094 §4.1〜§4.3・§10.4.2〜§10.4.4・§10.6 の流れに置き換える。Step 5・6（単位の数だけ reviewer を並行に起動し、全単位の完了を待ってから evaluator を並行に起動する。review_id・round_number だけを渡す）、Step 7（resolve_units.py で全単位を読み出す。1 単位の失敗で全体を failure の終端へ。評価統合: (review_id, finding_id) の組で識別し、同じ位置の同じ問題は 1 件にまとめて由来の単位を添える。まとめるか迷うものはまとめない。consult へ渡す組はまとめた評価では unit_index 最小の単位のもの。split_by_location.py は単位ごとに呼ぶ。吟味・提示・修正・安全検証の記述は変えない。次のラウンドは advance_units.py で全単位を進め、対応を要するものが無かった単位も回す）、Step 8（delete_units.py で全保持物を削除）、エラーフロー表（失敗・網羅漏れ・検索不能の行を足す）。旧い単数前提の呼び出し（delete_review.py・advance_round.py・body_resolve_findings・publish_request.py・単数の review_id の記述）を SKILL.md に残さない。あわせて tests/forge/review/test_review_skill_contract.py の、SKILL が publish_request・advance_round・delete_review を挙げることの期待（32〜37 行付近）、それらを SKILL の順に実行する検証（122〜185 行付近。ただし公開後の元ファイルの有無を確かめる 133〜135 行付近は TASK-002 で改め済みで、新しい流れでの入力ファイルの削除は publish_units.py のテストが確かめる）、SKILL 本文の --xxx と publish_request.py の実引数の突き合わせ（188 行付近〜）を、新 script 群（begin_units・add_unit・publish_units・resolve_units・advance_units・delete_units）に置き換える。配布物の規則を守る。本タスクで GROUP-001 を完結させ、ビルドとテストを確かめる。",
+      "acceptance_criteria": [
+        "Step 5〜8 が、resolve_units.py・advance_units.py・delete_units.py の呼び出しと、全単位の並行起動・評価統合・全単位のラウンドの前進・終端での全保持物の削除の手順で書かれている",
+        "SKILL.md に、旧い単数前提の呼び出し（検索語: delete_review.py・advance_round.py・body_resolve_findings・body_resolve_evaluations・count_actionable・publish_request.py）が残っていない。検索語と範囲と結果が記録されている",
+        "評価統合が、(review_id, finding_id) の組での識別、同じ位置の同じ問題を 1 件にまとめること、由来の単位を添えること、迷うものはまとめないこと、consult へ unit_index 最小の組を渡すことを述べている",
+        "1 単位の失敗で全体が止まり、成功した単位を全体の成功として扱わないこと、評価を経ていない所見が severity を持たない未評価として報告されることが書かれている",
+        "エラーフロー表に、単位の失敗・網羅漏れ・検索不能の各行がある",
+        "test_review_skill_contract.py の 3 箇所の期待が新 script 群に置き換わり、通る",
+        "SKILL.md に、script の処理ロジックのインラインの記述と、内部文書の ID・docs/specs・docs/rules のパスが無い（検索して 0 件）",
+        "GROUP-001 の完了時点で、単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "docs/rules/forge_claude_code_authoring_policy.md",
+        "docs/rules/plugin_claude_code_authoring_guide.md",
+        "docs/rules/plugin_implementation_guidelines.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "tests/forge/review/test_review_skill_contract.py"
+      ]
+    },
+    {
+      "task_id": "TASK-013",
+      "title": "単位 1 つの流れの実行検証（S-03・A-01・A-02）",
+      "priority": 70,
+      "status": "completed",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-012",
+        "TASK-010",
+        "TASK-008"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "フェーズ 2 の検証ポイントを、実体で確かめる。持ち分が目安に収まる小さな対象で /forge:review を実行し、公開から終端・保持物の削除まで通ることと、単位が 1 つのときの吟味・提示・修正・終端が変更前と同じ流れであること（S-03）を、変更前の SKILL（main 上）で同じ対象を実行した記録と比べて確かめる。関連文書の検索ができない場合（A-02）と、持ち分に漏れがある場合（A-01）に、公開せず報告して止まり、止まったあとに保持物が残らないことを確かめる。TASK-008 の結果（誤検出の有無）を踏まえる。確かめた結果と、食い違いがあればその内容を利用者へ報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。",
+      "acceptance_criteria": [
+        "小さな対象で /forge:review が、依頼の公開から終端まで通り、終端のあと .temp/forge/review/ に何も残っていない",
+        "単位が 1 つのときの吟味・提示・修正・終端の流れが、変更前の SKILL（main 上）で同じ対象を実行した記録と比べて同じである（食い違いがあれば、その内容が報告されている）",
+        "関連文書の検索ができない場合（A-02）に、依頼が公開されず、検索できなかった事実が報告され、保持物が残らない",
+        "持ち分に漏れがある場合（A-01）に、依頼が公開されず、漏れた対象が報告され、保持物が残らない",
+        "SKILL.md の Step 2〜8 に、旧い単数前提の呼び出しが残っていないことを、検索語と範囲を記録して再確認している",
+        "単体テスト・lint・dprint check が通る"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md"
+      ]
+    },
+    {
+      "task_id": "TASK-014",
+      "title": "複数単位の縦断実行（通常経路: 並行起動・統合・修正・次のラウンド・承認での終端）",
+      "priority": 50,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-013"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "フェーズ 3 の縦断のうち、通常の経路を、持ち分が目安を超える対象で実行して確かめる。後続の TASK-015・016・018 が同じ対象と欠陥の一覧を使うので、本タスクで検証用の対象を作る。【検証用の対象の作り方】(1) 作業用の対象の置き場は、原本（ai_tests/forge/review/target/）の隣の ai_tests/forge/review/work/ とする。.temp/ の下には置かない。resolve_targets.py は diff・branch・dirs の対象から .temp/ 配下を除き（0 件になる）、collect_modified_files.py も .gitignore の下では変更集合を返さず、修正の独立検証が働かないためである。.gitignore には入れない（残存を git status の untracked で検知するため）。(2) 中身は、実在する仕様文書の写しとする。2 つ以上のディレクトリに分け、13 ファイル以上とする。欠陥を仕込むディレクトリ（7 ファイル前後）と、欠陥を仕込まないディレクトリ（6 ファイル以上。原本のまま）に分ける。欠陥を仕込まないディレクトリがあることで、対応を要するものが無かった単位が生じる（E-05 の確認に使う）。(3) 仕込む欠陥は、文書内の矛盾（3 件以上）、同じ位置に別の問題を 2 件（TASK-015 が使う）、ディレクトリをまたぐ 2 文書の食い違い（要件と設計の食い違い 1 件以上。TASK-016 が使う）とし、ファイル・位置・内容・種類を ai_tests/forge/review/expected.md に記録する。(4) 作った対象の原本を ai_tests/forge/review/target/ に置いて恒久の検証資産とし（置き場と README は DEVELOPMENT.md 4.4 に従い、ai_tests/forge/review/README.md に手順を書く）、ファイルごとのハッシュを .temp/verify/ に記録する。原本は実行の対象にしない。ai_tests/forge/review/work/ は、原本から作る使い捨ての作業用の複写である。以後の実行はすべて、実行の前に作業用の対象を原本から作り直し（ai_tests/forge/review/work/ を削除してから原本の内容で複写する。git restore は使わない。操作の範囲を使い捨ての複写に限り、原本への正当な修正を消さないため）、ハッシュが一致することを確かめてから始める。(5) 実行の前に .temp/forge/review/ の一覧を記録し、実行後の一覧との差で「何も残っていない」を判定する（実行前の残骸と区別するため）。あわせて、実行の前に git status --porcelain=v1 --untracked-files=all に現れるパスの一覧と、各パスの内容のハッシュ（存在しないパスはその旨）を記録し、実行後に同じ記録を取って比べる。作業ツリーには、実行前から本計画書などの未コミット変更がありうるうえ、未追跡のファイルの内容の変化は git status に現れないため、実行後の状態だけでは判定できない。【実行】/forge:review --dirs ai_tests/forge/review/work --auto を実行する。実行の前に resolve_targets.py --mode dirs --dirs ai_tests/forge/review/work を実行し、対象が 13 件以上返ることを確かめる（0 件なら対象の置き場が誤っている）。単位の数は、編成の結果（roster.json）から読む。持ち分は 6 ファイル前後でまとめる規則に従うため、単位の数を事前に決め打たない。ラウンドは、SKILL（Step 7 手順 6）が定める、次のラウンド番号が 5 以上になるときの一旦停止（4 ラウンド目の評価のあと。advance_units.py を呼ばず、利用者へ確認する）まで進める（上限を本タスクで足さない）。この停止に達した場合は、承認に達しなかったものとして報告し、本タスクを完了にしない。【控える】終端（Step 8）で roster.json と全単位の依頼・所見・評価が削除され、終端のあとでは受け入れ基準の確認に要る内容を読めない。そのため、SKILL の各 Step を順に実行し、確認に要る内容を終端の前に .temp/verify/records/ へ複写して記録する。Step 4 の公開の直後に roster.json（resolve_units.py が返す roster のパス）を、各ラウンドの Step 7 手順 1（resolve_units.py）の直後に全単位の review_result.json と evaluate_result.json（resolve_units.py が返すパス）をラウンドごとに複写する。複写は .temp/ の下にあり、終端の削除の対象にならない。基準の確認は、この複写で行う。本タスクは検証と報告で、実行されるコードを追加・変更しない。実装または文書の欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
+      "acceptance_criteria": [
+        "検証用の対象が ai_tests/forge/review/work/（.temp/ の外・未追跡・.gitignore に入れない）に 13 ファイル以上、2 ディレクトリ以上で作られ、resolve_targets.py --mode dirs の出力が 13 件以上であることが記録されている",
+        "欠陥の一覧（ai_tests/forge/review/expected.md）に、文書内の矛盾 3 件以上、同じ位置の別の問題 2 件、ディレクトリをまたぐ食い違い 1 件以上が、ファイル・位置・内容つきで記録され、欠陥を仕込まないディレクトリが 6 ファイル以上ある。対象の原本（ai_tests/forge/review/target/）とハッシュがあり、実行の前に作業用の対象のハッシュが原本と一致している",
+        "roster.json に単位が 2 つ以上あり、持ち分が 1 つの単位にしか入らないファイルと、2 つ以上の単位に入るファイル（参照の分割で持ち分が残るもの）の両方があることが、roster.json の内容つきで記録されている。後者が無い場合は、無かったことを記録する（この基準は満たされる。同じ持ち分を含む単位を前提にする TASK-015 の確認は、その場合、行わない）",
+        "reviewer が全単位で並行して起動され、全単位の完了を待ってから evaluator が全単位で並行して起動されたことが、Agent の起動の記録（順序）で確かめられている",
+        "次のラウンドで、全単位が同じ round_number で回り、全単位の round 2 の置き場に review_result.json と evaluate_result.json があることが確かめられている。前のラウンドで対応を要するものが 0 件だった単位がいれば、その単位を含めて記録し、いなければ、いなかったことを記録する（いなくても、この基準は満たされる）",
+        "終端経路 approved に達し、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い",
+        "実行前に記録した git status のパス一覧・内容のハッシュと、実行後の記録を比べて、増えた・変わったパスが ai_tests/forge/review/work/ の中に限られている",
+        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/review/scripts/resolve_targets.py",
+        "plugins/forge/skills/review/scripts/resolve_units.py",
+        "plugins/forge/skills/review/scripts/collect_modified_files.py",
+        "plugins/forge/scripts/review/review_common.py"
+      ]
+    },
+    {
+      "task_id": "TASK-018",
+      "title": "複数単位の縦断実行（失敗の経路: reviewer の失敗・evaluator の失敗）",
+      "priority": 47,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-014",
+        "TASK-016"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "【順序】TASK-015・016 と同じ検証用の対象を共有し、実行ごとに対象を作り直すため、TASK-016 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、失敗の経路（reviewer の失敗・evaluator の失敗）を確かめる。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行し、障害の注入は次の置き場の操作で行う（置き場の構成は review_common.py の REQUEST_FILE・RESULT_FILE・EVALUATION_FILE と round_dir で確かめた）。所見の結果は .temp/forge/review/<review_id>/<round_number>/review_result.json、評価の結果は同じ置き場の evaluate_result.json である。【実行 B1（reviewer の失敗）】Step 5 の全単位の完了後、roster.json から選んだ 1 つの単位の review_id について、<review_id>/1/review_result.json を削除し、その後 Step 6・7 を実行する（削除した review_id の単位だけが失敗する。持ち分が複数の単位に残っていても、失敗する単位は削除した単位だけである）。【実行 B2（evaluator の失敗）】Step 6 の全単位の完了後、1 つの単位の evaluate_result.json を削除し、その後 Step 7 を実行する。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
+      "acceptance_criteria": [
+        "B1: resolve_units.py が exit 1 になり、errors に、削除した review_id の単位だけについて findings 側の失敗が unit_index・review_id つきで並び、ほかの単位が失敗に挙がっていないことが、出力つきで確かめられている。終端経路が failure で、次のラウンドの置き場が作られず、成功した単位の結果が全体の成功として報告されていない",
+        "B2: errors に、削除した review_id の単位の evaluations 側の失敗が並び、その単位の所見が severity を持たない未評価の所見として要約報告に載り、未評価であることが明示されている。終端経路が failure である",
+        "B1・B2 のそれぞれの実行について、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い",
+        "B1・B2 のそれぞれの実行の前に、対象のハッシュが原本と一致していることが確かめられている",
+        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/review/scripts/resolve_units.py",
+        "plugins/forge/scripts/review/review_common.py"
+      ]
+    },
+    {
+      "task_id": "TASK-019",
+      "title": "複数単位の縦断実行（利用者の発話で終える経路: 所見を残して終える・中止）",
+      "priority": 46,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-018"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "【順序】TASK-018 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、利用者の発話で終える経路（所見を残して終える・中止）を確かめる。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行する。【実行 C（所見を残して終える）】--interactive で段階的提示まで進め、利用者へ「ここで終える」と発話するよう依頼する（段階的提示の中断。終端経路 halted_with_open_findings）。【実行 D（中止）】新しい実行の途中で、利用者へ「このレビューを中止する」と発話するよう依頼する（終端経路 interrupted）。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。",
+      "acceptance_criteria": [
+        "C: 発話「ここで終える」のあと、終端経路が halted_with_open_findings で、未対応の所見の一覧が要約報告に載っている",
+        "D: 発話「このレビューを中止する」のあと、終端経路が interrupted で、中止した時点のラウンド数・実施済みの修正・未対応のまま残る所見が要約報告に載っている",
+        "C・D のそれぞれの実行について、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い。approved（TASK-014）・failure（TASK-018）と合わせて、終端の 4 経路すべてが確かめられている",
+        "C・D のそれぞれの実行の前に、対象のハッシュが原本と一致していることが確かめられている",
+        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/review/scripts/resolve_units.py",
+        "plugins/forge/scripts/review/review_common.py"
+      ]
+    },
+    {
+      "task_id": "TASK-020",
+      "title": "複数単位の縦断実行（並行起動の数の上限）",
+      "priority": 45,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-019"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "【順序】TASK-019 の完了後に行う。他の検証タスクと並行して実行しない。 フェーズ 3 の縦断のうち、並行起動の数の上限を確かめる。実行 E は対象のファイル数も変える。TASK-014 で作った ai_tests/forge/review/work/ と、ai_tests/forge/review/ の原本・.temp/verify/ のハッシュを使う。実行ごとに、前の実行の影響を持ち越さないため、実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。実行の後は、実行前の一覧との差で残りが無いことを確かめる。本タスクは SKILL の各 Step を順に実行する。【実行 E（並行起動の数の上限）】対象のファイル数を段階的に増やして単位の数を増やし、Step 5 の全単位の並行起動の結果を段階ごとに記録する。起動に失敗するか、実行の前に利用者が決めて記録した段数の上限に達するまで進める（上限の値は計画書では決めない）。増やす前の起点（原本から作り直した状態）でハッシュの一致を確かめ、増やしたファイルは原本に無いものとして記録する。各段階では reviewer の起動までを確かめ、確かめたら利用者へ「このレビューを中止する」と発話するよう依頼して終端する（interrupted）。起動に失敗した段階があれば、FNC-411 の失敗として全体が止まることを確かめる。本タスクは検証と報告で、実行されるコードを追加・変更しない。欠陥が見つかった場合は、修正せず利用者へ報告し、承認を得て修正タスクを起こす。 実行 E を終えたら、ai_tests/forge/review/work/ を削除して原本から作り直し、ハッシュが原本と一致して増やしたファイルが残っていないことを確かめる（後続の TASK-017 が原本の状態から始められるようにするため）。",
+      "acceptance_criteria": [
+        "E: 段階ごとの単位の数と、reviewer の全単位の並行起動が成功したかが記録されている。起動に失敗した段階があれば、その単位の数・失敗の内容と、全体が failure の終端で止まったことが報告されている。失敗が起きないまま段数の上限に達した場合は、起動できた最大の単位の数と、上限が確認できなかったことが報告されている",
+        "E の実行の前（増やす前の起点）に、対象のハッシュが原本と一致していることが確かめられている",
+        "E の各段階の終端のあと、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い",
+        "検証で見つかった欠陥があれば、利用者へ報告されている（無ければ、無かったと報告されている）",
+        "実行 E を終えたあと、ai_tests/forge/review/work/ が原本から作り直され、ハッシュが原本と一致し、E で増やしたファイルが残っていない"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/review/scripts/resolve_units.py",
+        "plugins/forge/scripts/review/review_common.py"
+      ]
+    },
+    {
+      "task_id": "TASK-015",
+      "title": "評価統合と consult の結合の実行検証（FNC-409・410・M-52）",
+      "priority": 49,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-014"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "TASK-014 で作った ai_tests/forge/review/work/ と欠陥の一覧（ai_tests/forge/review/expected.md）を使い、評価統合（M-52）と consult の結合を実行して確かめる。実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。/forge:review --dirs ai_tests/forge/review/work --interactive を実行し、段階的提示（consult）まで通す。【前提】同じ持ち分を含む単位が 2 つ以上あること（roster.json で確かめる。参照の分割で持ち分が複数の単位に残るときだけ重複が生じる）。満たさなければ、重複を確かめる条件が起きなかったものとして記録し、観点 (1)〜(4) の確認は行わず、パスとして扱う。【確かめる観点】(1) 2 つ以上の単位が同じ位置で指摘した同じ問題が、1 件にまとめて提示され、由来のすべての単位が添えられていること。(2) 同じ位置に仕込んだ別の問題 2 件が、まとめられず別々に提示されること（判定は仕込んだ欠陥の一覧で行う。どちらとも言えないものを検証の対象にしない）。(3) 異なる単位が同じ finding_id を持つ場合（所見の結果から確かめる）に、(review_id, finding_id) の組で区別され、衝突していないこと。(4) まとめた評価について consult へ渡された組が、由来の単位のうち unit_index が最小のものであること。consult の記録の置き場は、consult の review_handling.md と record_review_brief.py で確かめて記録し、最小の単位の置き場にだけ記録があることで確かめる。(5) 終端のあと、consult の記録を含む保持物が残っていないこと。consult 側は変えない決定であり、契約どおりに動かない場合は修正せず利用者へ報告する。【控える】終端（Step 8）で依頼・所見・評価と consult の記録が削除されるため、TASK-014 の【控える】と同じ方法で、(3) のために全単位の review_result.json を、(4) のために各単位の置き場の consult_brief_*.json を、Step 7.5 の提示のあと・Step 8 の前に複写して記録する。本タスクは検証と報告で、実行されるコードを追加・変更しない。",
+      "acceptance_criteria": [
+        "roster.json で、同じ持ち分を含む単位が 2 つ以上あることが確かめられている（無ければ、無かったことを記録し、この基準と観点 (1)〜(4) の基準は、起きなかった条件としてパスとして扱う）",
+        "2 つ以上の単位が同じ位置で指摘した同じ問題が、1 件にまとめて提示され、由来のすべての単位が添えられている。まとめられなかった場合は、その事実が報告されている",
+        "同じ位置に仕込んだ別の問題 2 件が、まとめられず別々に提示されている（仕込んだ欠陥の一覧と照合している）",
+        "異なる単位で同じ finding_id を持つ所見の組が実際に存在することが、所見の結果で確かめられ、統合後の評価で (review_id, finding_id) の組として区別され、衝突していない（同じ finding_id を持つ所見の組が存在しなかったときは、存在しなかったことを記録し、パスとして扱う）",
+        "--interactive で consult の提示まで通り、まとめた評価について consult の記録が、由来の単位のうち unit_index が最小のものの置き場にだけ作られている（記録の置き場の所在を確かめた方法つき）",
+        "終端のあと、実行前に記録した .temp/forge/review/ の一覧と比べて、実行後に増えたものが無い（consult の記録を含む）",
+        "契約どおりに動かない箇所があれば、利用者へ報告されている（無ければ、無かったと報告されている）"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/consult/docs/review_handling.md",
+        "plugins/forge/skills/consult/scripts/record_review_brief.py"
+      ]
+    },
+    {
+      "task_id": "TASK-016",
+      "title": "REQ-036 の検証（読まれたか・見つかったか）と限界の整理",
+      "priority": 48,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-014",
+        "TASK-015"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "REQ-036「検証」の 2 つを、TASK-014 の ai_tests/forge/review/work/ と欠陥の一覧（ai_tests/forge/review/expected.md）で行う。実行の前に、対象を原本から作り直してハッシュの一致を確かめる。【読まれたか】分割する実行（/forge:review --dirs ai_tests/forge/review/work --auto）の subagent の記録（所在は実行して確かめ、記録する）から、持ち分の各ファイルが全文読まれたかを数える。全文読まれたとは、そのファイルについて、Read の範囲が全行を覆う、または Bash の cat・head・sed などで全体が出力されていることをいう（REQ-036 の検証と同じ。応答の自己申告を根拠にしない）。単位ごとに、全文読まれた持ち分のファイル数 / 持ち分のファイル数と、読んだ量 / 持ち分の文字数（measure_files.py で測る）を出す。参照用の文書については、渡された文書のうち、1 度も開かれなかったものを数える（文書ごと読み飛ばされていないか）。【見つかったか】同じ対象・同じ欠陥で、分割しない実行（現状）と、分割する実行を、それぞれ 2 回行い（REQ-036 の測定と同じ回数。1 回では揺れが分からない）、仕込んだ欠陥のうち、所見または評価として指摘されたものの数 / 仕込んだ欠陥の数を、種類（文書内の矛盾・同じ位置の別の問題・ディレクトリをまたぐ食い違い）ごとに出す。分割しない実行は、main の plugins/forge を取り出した作業コピー（git worktree。作業ツリーの外に作る）で、同じ対象を /forge:review する。取り出し方と実行の方法は、TASK-013 の分割しない実行と同じにする（記録が確かめられない場合は、止まって利用者へ報告する。推測で方法を作らない）。上がらなければ完了とせず、原因を調べて利用者へ報告する。各実行の所見・評価は終端（Step 8）で削除されるため、TASK-014 の【控える】と同じ方法で終端の前に複写してから数える（分割しない実行も同じ）。再現率を報告するときは、仕込んだ欠陥のうちディレクトリをまたぐものについて、相手の 2 文書が同じ単位の持ち分または参照用の文書に入ったかを、欠陥ごとに添える（TASK-014 で複写した roster.json から読む）。【限界】FNC-412 の各限界に加えて、検証用の対象の作りに由来する条件（ai_tests/forge/review/work/ 配下は doc_type が null で、reviewer は共通の観点だけで読むこと。写しの原本が検索で参照用の文書に入りうること。またぐ欠陥の相手が同じ単位に入る保証が無いこと）を、再現率を読むときの条件として、検証で観測したものと照らして整理し報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。作った作業コピーは、終えたら削除する。",
+      "acceptance_criteria": [
+        "subagent の記録の所在が確かめられて記録され、単位ごとに、全文読まれた持ち分のファイル数 / 持ち分のファイル数、読んだ量 / 持ち分の文字数が、Read と Bash（cat・head・sed）の出力量から数えて報告されている。応答の自己申告を根拠にしていない",
+        "渡された参照用の文書のうち、1 度も開かれなかったものの数と一覧が、記録から確かめられて報告されている（飛ばされていた場合は、その件が報告されている）",
+        "分割しない実行と分割する実行が、同じ対象・同じ欠陥で、それぞれ 2 回行われ、仕込んだ欠陥の再現率が種類ごとに数値で報告されている（単位をまたぐ欠陥を含む）",
+        "分割しない実行の方法が TASK-013 の記録に基づくこと（確かめられなかった場合は、止まって報告したこと）が記録されている",
+        "全文読まれた持ち分の割合と仕込んだ欠陥の再現率が、分割しない実行より上がっている。上がっていない場合は、完了とされず、原因の調査結果が利用者へ報告されている",
+        "FNC-412 の各限界と、検証で観測したものの対照が、検証用の対象の作りに由来する条件（doc_type が null・原本が参照用の文書に入りうること・またぐ欠陥の相手が同じ単位に入る保証が無いこと）と、またぐ欠陥ごとの同じ単位への所属の記録とともに、利用者へ報告されている",
+        "作った作業コピーが削除され、実行後に .temp/forge/review/ に増えたものが無い"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/review/scripts/measure_files.py"
+      ]
+    },
+    {
+      "task_id": "TASK-017",
+      "title": "呼び出し元（start-implement）の引数の形での結合確認",
+      "priority": 44,
+      "status": "pending",
+      "design_id": "DES-094",
+      "depends_on": [
+        "TASK-014",
+        "TASK-020"
+      ],
+      "group_id": null,
+      "build_check": "per_task",
+      "description": "start-implement の 4.2・4.3 が /forge:review に依拠する範囲（起動の引数の形と、要約報告から終わり方を判断すること）を確かめる。start-implement 全体は起動しない（依拠しているのは引数と要約報告だけであり、それ以外は /forge:review の定義が持つと 4.2 が定めている）。【確かめること】(1) start-implement 4.2 と同じ引数の形（--diff --auto --scope \"<到達目標>\" --project-rules <ルール文書のカンマ区切り> --project-specs <仕様文書のカンマ区切り>）で /forge:review を起動する。--diff は、作業ツリー全体の未コミット変更と未追跡ファイルを対象にし（.temp/ 配下だけを除く。ディレクトリで絞る引数は無い）、ai_tests/forge/review/work/ だけには絞れない。そのため実行の前に git status --porcelain=v1 --untracked-files=all を記録し、ai_tests/forge/review/work/ 以外のパスが現れる場合は、それらも持ち分に入って修正の対象になるので、実行せず利用者へ報告して指示を待つ。実行の前に、対象を原本から作り直してハッシュの一致を確かめ、.temp/forge/review/ の一覧を記録する。(2) --project-rules・--project-specs を渡しても、持ち分ごとの規範と仕様の検索が行われていること（省かれていないこと）を、検索の呼び出し（query-db-rules・query-db-specs の Skill の起動）の回数が持ち分の数と一致することで確かめる。渡した値が全単位の参照用の文書（roster の各単位の依頼の references）に加わっていることも確かめる。(3) 要約報告が、start-implement 4.3 の表（承認 / 承認以外）で判断できる形であること。TASK-014・TASK-018 で得た各終端経路の要約報告を使い、4.3 のとおりに分類できるかを確かめる（approved は承認、halted_with_open_findings・failure・interrupted は承認以外）。(4) review_id を扱う文書が、consult の review_handling.md と record_review_brief.py のほかに無いことを、検索語（review_id）と範囲（plugins/ 配下の .md と .py）を記録して再確認する。食い違いがあれば修正せず利用者へ報告する。本タスクは検証と報告で、実行されるコードを追加・変更しない。 【後始末】本タスクは検証用の対象を使う最後のタスクである。確かめ終えたら、TASK-014 が作った作業用の対象 ai_tests/forge/review/work/ とハッシュの記録を削除する（ai_tests/forge/review/ の原本・欠陥の一覧・README は恒久の検証資産なので削除しない）。.temp/verify/ のそれ以外のファイル（本計画の更新前から利用者の確認のために置かれている記録）は削除しない。",
+      "acceptance_criteria": [
+        "start-implement 4.2 と同じ引数の形で /forge:review が起動され、終端まで通ったことが、実行の記録で確かめられている。実行後に、実行前に記録した .temp/forge/review/ の一覧と比べて増えたものが無い。実行の前の git status に ai_tests/forge/review/work/ 以外のパスが無いことが、記録で確かめられている",
+        "持ち分ごとの規範と仕様の検索が行われ、その回数が持ち分の数と一致している。--project-rules・--project-specs で渡した値が、全単位の依頼の references に加わっていることが、各単位の review_request.json で確かめられている",
+        "TASK-014・TASK-018 で得た 4 経路（approved・halted_with_open_findings・failure・interrupted）の要約報告が、start-implement 4.3 の表のとおりに（approved だけが承認、ほかは承認以外に）分類できることが確かめられている。分類できない報告があれば、その内容が報告されている",
+        "review_id を扱う文書が、consult の review_handling.md と record_review_brief.py のほかに無いことが、検索語と範囲を記録して確かめられている",
+        "食い違いがあれば利用者へ報告されている（無ければ、無かったと報告されている）",
+        "作業用の対象 ai_tests/forge/review/work/ と、TASK-014 が作ったハッシュの記録が削除され、git status に ai_tests/forge/review/work/ が現れない。ai_tests/forge/review/ は削除されていない。.temp/verify/ のそれ以外のファイルは削除されていない"
+      ],
+      "required_reading": [
+        "docs/specs/review-split-execution/plan/review-split-execution_strategy.md",
+        "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "plugins/forge/skills/start-implement/SKILL.md",
+        "plugins/forge/skills/review/SKILL.md"
+      ]
+    }
+  ]
+}

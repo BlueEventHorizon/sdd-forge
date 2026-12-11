@@ -10,6 +10,7 @@ reason の書き方を持つこと、frontmatter が保たれていることを�
   python3 -m unittest lint.provisional.lint_evaluator_definition -v
 """
 
+import re
 import unittest
 
 from lint import REPO_ROOT
@@ -17,11 +18,18 @@ from lint import REPO_ROOT
 PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 EVALUATOR_PATH = PLUGIN_ROOT / "agents" / "evaluator.md"
 
+# 原本の写し（生成区間）。定義自身の記述の検査から除く。写しと原本の一致は
+# lint_agent_norms_freshness.py が検査する
+GENERATED_BLOCK = re.compile(
+    r"<!-- BEGIN GENERATED: common-norms -->.*?<!-- END GENERATED: common-norms -->",
+    re.DOTALL,
+)
+
 
 class EvaluatorDefinitionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.text = EVALUATOR_PATH.read_text(encoding="utf-8")
+        cls.text = GENERATED_BLOCK.sub("", EVALUATOR_PATH.read_text(encoding="utf-8"))
 
     def test_does_not_mention_other_actors_wrappers(self):
         """他の主体のラッパー（reviewer_* と body_*）が現れない。"""
@@ -36,13 +44,27 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             "review_target_types.md を Read する指示が無い",
         )
 
+    def test_reads_every_listed_document_even_without_findings(self):
+        """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""
+        self.assertIn("scripts/review/resolve_review_docs.py", self.text)
+        self.assertIn(
+            "対象の全件のパスを `resolve_review_docs.py` に 1 回で渡す", self.text
+        )
+        self.assertIn("所見が 0 件のときも省かない", self.text)
+        self.assertNotIn("resolve_doc_structure", self.text)
+
+    def test_has_the_generated_common_norms_section(self):
+        text = EVALUATOR_PATH.read_text(encoding="utf-8")
+        self.assertIn("## 共通の規範", text)
+        self.assertEqual(text.count("<!-- BEGIN GENERATED: common-norms -->"), 1)
+
     # --- REQ-026 FNC-208 の項目 ---
 
     def test_has_every_item_of_fnc_208(self):
         for heading in (
             "## script の呼び方",
             "## 入力の各項目の扱い",
-            "## 所見を起点に読む",
+            "## 対象のすべてを読み、所見を判定する",
             "## target 種別ごとに読む文書",
             "## メタ観点",
             "## 評価として何を述べるか",
@@ -114,6 +136,8 @@ class EvaluatorDefinitionTest(unittest.TestCase):
         """戦略書「移し替え」のうち evaluator 側へ寄る項目。"""
         for phrase in (
             "重大度カタログの特定手順",  # severity の特定手順
+            "`--basis`",  # 転記したカタログの節を評価に残す
+            "同 §2.5",  # カタログに当たる区分が無いときの受け皿
             "失効した棄却理由",  # ADR の棄却理由の確認
             "ADR-NNN §N",
             "比例性チェックの適用条件",

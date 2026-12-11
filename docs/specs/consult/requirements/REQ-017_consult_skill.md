@@ -85,7 +85,7 @@ consult brief の要旨と推奨案は、evaluator が書く判定の根拠（`r
 
 ## 4. 前提条件 DLID-hk45708dm0w8
 
-- review は、依頼・所見・評価を JSON で受け渡す（REQ-029）。所見は `finding_id`・`location`・`body` を持つ（DM-302）。evaluation は `finding_ids`・`disposition`・`severity`・`reason` を持ち、`valid` のときは `confidence` と `fix_confident` を持つ（DM-201）。
+- review は、依頼・所見・評価を JSON で受け渡す（REQ-029）。所見は `finding_id`・`location`・`body` を持つ（DM-302）。evaluation は `finding_ids`・`disposition`・`severity`・`basis`・`reason` を持ち、`valid` のときは `confidence` と `fix_confident` を持つ（DM-201）。
 - review から委譲されたとき、consult は、review 本体が段階的提示へ回す evaluation を、consult topic として受け取る。
 - 対話の用途では、入力は会話の文脈にある。review の評価のような入力のファイルは無い。
 - consult は、どちらの用途でも、その会話がそのまま振る舞いを切り替える形で動く。
@@ -308,4 +308,4 @@ consult brief を作れないとき（原文へ到達できない）、および
 [three-talk]: https://wlv.openrepository.com/items/a439e902-fdde-4b52-adab-de3b3bbcc267
 [steyvers]: https://arxiv.org/abs/2401.13835
 [bansal]: https://arxiv.org/abs/2006.14779
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"

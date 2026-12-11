@@ -1,23 +1,21 @@
 {
-  "applied_hash": "3f63be26ad5cc2477082172edfe79bb25c5a8f96577f20aae3acaee2c28e091a",
-  "content_hash": "3f63be26ad5cc2477082172edfe79bb25c5a8f96577f20aae3acaee2c28e091a",
+  "applied_hash": "83877aa6a3b5250c6a1b872f4514602c0fdd8a9515ceb9f545fdeaa83dab4e47",
+  "content_hash": "83877aa6a3b5250c6a1b872f4514602c0fdd8a9515ceb9f545fdeaa83dab4e47",
   "doc_link_id": "DLID-540ak6kxrsxp",
   "keywords": [
-    "implementation strategy",
+    "実装戦略書",
+    "差分開発",
+    "計画書",
+    "フェーズ",
+    "既存実装",
     "plan-strategist",
-    "additive development",
-    "phase order",
-    "existing implementation",
-    "plan boundary",
-    "old specification",
-    "temporary document",
-    "strategy principles"
+    "additive_development_spec"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/strategy_principles_spec.md",
-  "purpose": "Defines the implementation strategy document and its general principles, for use when no project-specific rules exist, covering its responsibility, boundary with plans, and handling of additive development.",
+  "purpose": "実装戦略書の定義・責務と、計画書との線引き、差分開発で既存実装をどう扱うかの原則を定める汎用原則。",
   "references": [
     {
       "check": {
@@ -32,11 +30,39 @@
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "5750cbe3b027",
+      "recorded_path": "additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-hx0y9yd753zt"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_content_hash": "08b33a8f9bf9",
+      "recorded_path": "additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-p13gsmchs01j"
     }
   ],
   "sections": [
     {
-      "content_hash": "08c5fb6657f1f22fabee23258ca43cf1d79468d9ad9c59749a4af23bf61d9ae7",
+      "content_hash": "0432eb012fe2bcd38ffbbeff0a8ad3718fc7c7ebfd0e342abf4b01191141b8d8",
       "heading": "差分開発で最も難しいこと",
       "position": 3,
       "section_id": "DLID-jzfkn19jkack"
@@ -60,7 +86,13 @@
       "section_id": "DLID-xqv8kaw9twzn"
     },
     {
-      "content_hash": "dd51c573e0588d5c91c6c96ced07751c1307098d54ba3f91ea9fdabdadaeb5f1",
+      "content_hash": "d857a8176def70f2a4154344ac7e5548d71fc59dd2cbbf1b1ca79ef9b22fc235",
+      "heading": "対象は実装であって旧仕様の文書ではない",
+      "position": 5,
+      "section_id": "DLID-0g84f9zw6dkw"
+    },
+    {
+      "content_hash": "dc2c823f6eabc27a7ca703056074798c2e64f0b10b1cd489652a992fe1408149",
       "heading": "実装戦略書 作成原則",
       "position": 0,
       "section_id": "DLID-fwyy5a0yrjzb"
@@ -70,31 +102,21 @@
       "heading": "計画書との線引き",
       "position": 2,
       "section_id": "DLID-9vrrxypvrb4q"
-    },
-    {
-      "content_hash": "edab2f4d801b8617966be25345e0475e83a5463fd975af5279d5e82dcef18bb3",
-      "heading": "対象は実装であって旧仕様の文書ではない",
-      "position": 5,
-      "section_id": "DLID-0g84f9zw6dkw"
     }
   ],
   "summary": [
-    "Definition of the implementation strategy document: responsibility, lifespan, file name",
-    "Dependence of strategy on design: existing-code handling follows from the design",
-    "What the strategy does not write: structure design and individual task units",
-    "Boundary with the plan: phase-order versus task executability",
-    "Phase order is converted to task priority in the plan",
-    "Additive development difficulty: conflicting, newly added, subtly changed existing items",
-    "No rule table for choosing modify versus rewrite; avoid inertia",
-    "Strategy is checked against existing code, not old specification documents",
-    "Constraints received from the additive development specification sections"
+    "実装戦略書の定義: 責務・設計への依存・書かないもの・存在期間",
+    "計画書との線引き: フェーズ単位の順序とタスク単位の実行可能性",
+    "差分開発で最も難しいこと: 既存と反する・新規に加わる・微妙に変わるもの",
+    "手順で縛らず、惰性で修正で済ませず設計に従う",
+    "戦略の突き合わせ対象は既存の実装であり旧仕様の文書ではない",
+    "追加開発ワークフローから受ける制約"
   ],
   "tasks": [
-    "Writing an implementation strategy document",
-    "Planning additive development",
-    "Deciding how to treat existing code against a new design",
-    "Reviewing an implementation strategy",
-    "Splitting work between strategy and plan"
+    "実装戦略書の作成",
+    "差分開発の実装方針の策定",
+    "計画書作成前の戦略確認",
+    "実装戦略書のレビュー"
   ],
   "title": "実装戦略書 作成原則"
 }

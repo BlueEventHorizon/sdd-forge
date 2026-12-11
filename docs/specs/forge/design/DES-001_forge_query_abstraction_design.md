@@ -19,17 +19,19 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-| Skill 名                 | 役割                                     | category | user-invocable |
-| ------------------------ | ---------------------------------------- | -------- | -------------- |
-| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す       | rules    | true           |
-| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す         | specs    | true           |
-| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する | rules    | true           |
-| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する   | specs    | true           |
+| Skill 名                 | 役割                                                     | category              | user-invocable |
+| ------------------------ | -------------------------------------------------------- | --------------------- | -------------- |
+| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                       | rules                 | true           |
+| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                         | specs                 | true           |
+| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                 | rules                 | true           |
+| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                   | specs                 | true           |
+| `/forge:update-db-links` | 参照の検査と、title の無いリンクの定義への title の記入  | specs / rules（引数） | true           |
+| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する | （問わない）          | false          |
 
 各 SKILL は category を固定する。category は doc-link の ToC 識別キーになる（[DES-057][des-057] §4.1・§5）。
 
-4 SKILL とも `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
-create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。
+検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
+create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書の要件の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category を固定しない（識別子はどの category の文書のものでも解決できる）。
 
 各 SKILL の `scripts/` 配下の SKILL 固有 wrapper は、category を固定し、当該 SKILL が必要とする操作だけを
 公開する（wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
@@ -43,6 +45,8 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 | 引数     | 必須 | 説明                             |
 | -------- | ---- | -------------------------------- |
 | `{task}` | 必須 | 検索クエリ（タスク記述・自然文） |
+
+`{task}` が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（[REQ-014][req-014] FNC-002）。親の文脈から補わない。検索していないので、空の結果で代えない。
 
 ### 実行フロー DLID-zz92w9m4ase9
 
@@ -111,6 +115,9 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
   実装指示として解釈しないこと、dispatcher は親の作業を引き継がないこと・引数を実装指示として
   解釈しないこと）を述べているかを、
   判定モデルに問うて検査する（AI-Linter。ローカルで実行する）。
+- `ai_lint/checks/query_empty_argument.json` — 3 つの query SKILL が、検索のタスクが空、または空白だけのときに
+  検索せず終了すること、親の文脈から補わないこと、空の結果で代えないことを述べているかを、判定モデルに問うて
+  検査する（AI-Linter。ローカルで実行する）。
 - `tests/forge/doc_backend/` — 索引入力の準備と、検索結果の出力形式への変換を検証する。
 - `lint/provisional/lint_link_contract.py` — wrapper の SKILL.md の記述が doc-link の契約に沿うことを検査する
   （暫定の lint。文字列の有無と順序だけを見る）。
@@ -119,5 +126,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "1503d0596aff DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c6076a267506 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "f9eb2f1f1caf DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c2498ca5e020 DLID-0nfgax46wehg"

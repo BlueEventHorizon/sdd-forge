@@ -19,7 +19,7 @@ Large projects accumulate rules, standards, and design documents that AI cannot 
 - **During implementation** — project-specific coding rules and related specs are collected before a single line is written.
 - **During review** — applicable rules are added as review perspectives, so reviews check against your actual standards, not generic best practices.
 
-forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` have the document-search plugin run the search and the index updates. The plugin decides how it searches. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
+forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` have the document-search plugin run the search and the index updates. `/forge:update-db-links` checks document references (links) and writes the target's record into links that have no title (the index updates also call it). The plugin decides how it searches. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
 
 For how to install it and set it up (including how to pin the search method), see [setup-doc-link.md][setup-doc-link]. For the separate review-executor axis (`agent-review`), see [review-backend.md][review-backend].
 

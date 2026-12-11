@@ -1,23 +1,22 @@
 {
-  "applied_hash": "94e03ef398ba68a7e2b6df6ed147f66ba41c5e45fa1bb2bf5198109734a0bef8",
-  "content_hash": "94e03ef398ba68a7e2b6df6ed147f66ba41c5e45fa1bb2bf5198109734a0bef8",
+  "applied_hash": "8d59a0beec289a2715ccf989608b5373f8ced1668766c2ea81e0ae7cdefdc931",
+  "content_hash": "8d59a0beec289a2715ccf989608b5373f8ced1668766c2ea81e0ae7cdefdc931",
   "doc_link_id": "DLID-z571pg6rda7f",
   "keywords": [
+    "用語集",
     "glossary",
-    "terminology",
-    "glossary format",
-    "glossary ID",
     "GLS",
-    "forbidden paraphrase",
-    "prerequisite term",
     "next-spec-id",
-    "reference link"
+    "前提の用語",
+    "使わない言い換え",
+    "doc_type",
+    "リファレンスリンク"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/glossary_format.md",
-  "purpose": "Defines the structure, ID scheme, and naming of glossary files, including placement, the glossary line at the top of documents, and the body table format.",
+  "purpose": "用語集ファイルの構造・ID・命名・文書冒頭の用語集の行・本体表のフォーマットを定める。",
   "references": [
     {
       "check": {
@@ -26,7 +25,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
+      "position": 2,
       "recorded_content_hash": "776f3c99a799",
       "recorded_path": "doc_structure_format.md",
       "source_section_id": null,
@@ -39,13 +38,27 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_content_hash": "335c3c0eb320",
-      "recorded_path": "document_style_guide.md",
+      "recorded_content_hash": "a4a5866602fb",
+      "recorded_path": "document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
-      "target_section_id": null
+      "target_section_id": "DLID-8e3fnkg4dw54"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "fa61d0714f9e",
+      "recorded_path": "document_style_guide.md#9-用語-dlid-dgkks0jxv46c",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-dgkks0jxv46c"
     },
     {
       "check": {
@@ -54,8 +67,8 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
-      "recorded_content_hash": "c05edc5d1de7",
+      "position": 3,
+      "recorded_content_hash": "f4cd0d805bdd",
       "recorded_path": "requirement_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c13gr4qbk4vm",
@@ -64,7 +77,7 @@
   ],
   "sections": [
     {
-      "content_hash": "0a507c460d1a40a3b8fd4c6a0d5001423e1b06e34591ce707d7ba463fe0936f7",
+      "content_hash": "3e337b77626fba1fa8cb3ab046a1c02830cf385db3816c882b8f60536af60299",
       "heading": "用語集 デフォルトフォーマット",
       "position": 0,
       "section_id": "DLID-42d51easw9qm"
@@ -76,7 +89,7 @@
       "section_id": "DLID-wc2vmnt3a0w3"
     },
     {
-      "content_hash": "d3dd06f0ca334e139e1815f1c7ef3dbe7998cb29fb0190c064ddf0199875560d",
+      "content_hash": "d34a158fda3daf8bfbbaf1b4f2907edf05698655cf504aedd651371b0659d23c",
       "heading": "文書冒頭の用語集の行",
       "position": 2,
       "section_id": "DLID-e67dws213kme"
@@ -89,21 +102,21 @@
     }
   ],
   "summary": [
-    "Glossary doc_type is glossary; requirement-side and design-side glossaries use the same ID schemes as their documents",
-    "IDs are issued via the next-spec-id skill, never by hand",
-    "File name pattern is {glossary ID}_{name}_glossary.md with a snake_case English name",
-    "Requirement and design documents declare glossary IDs on one line right after the title",
-    "Glossary IDs on that line are written as reference links with definitions at document end",
-    "Design documents list design-side glossary IDs followed by those of the input requirements",
-    "Body is a table with columns term, definition, prerequisite terms, and forbidden paraphrases",
-    "Prerequisite terms must be defined in earlier rows; empty columns are written as none"
+    "doc_type は glossary とする",
+    "要件側・設計側の用語集の ID 体系と採番",
+    "採番は next-spec-id スキルで行う",
+    "ファイル名は {用語集 ID}_{name}_glossary.md",
+    "文書冒頭に用語集の ID を 1 行で書く",
+    "設計書は要件定義書の用語集の ID も続けて書く",
+    "用語集の ID はリファレンスリンクで書く",
+    "本体は用語・定義・前提の用語・使わない言い換えの表",
+    "前提の用語は先の行に定義する"
   ],
   "tasks": [
-    "Creating a new glossary",
-    "Writing or reviewing glossary entries",
-    "Adding a glossary line to requirement or design documents",
-    "Naming glossary files and assigning IDs",
-    "Reviewing document terminology consistency"
+    "用語集の新規作成",
+    "用語集の採番とファイル命名",
+    "要件定義書・設計書の冒頭に用語集の行を書く",
+    "用語集のレビュー"
   ],
   "title": "用語集 デフォルトフォーマット"
 }

@@ -40,6 +40,20 @@ RULE = "docs/rules/plugin_implementation_guidelines.md"
 CODE = "src/foo.py"
 
 
+def valid_section(**overrides):
+    section = {
+        "requirement_id": "dl-fnc001",
+        "label": "REQ-001 FNC-001",
+        "kind": "section",
+        "path": REQ,
+        "heading": "FNC-001: Foo dl-fnc001",
+        "start_line": 3,
+        "end_line": 9,
+    }
+    section.update(overrides)
+    return section
+
+
 def valid_candidate(**overrides):
     candidate = {
         "task_id": "TASK-001",
@@ -59,6 +73,7 @@ def valid_candidate(**overrides):
             "reference_code": [CODE],
             "additional": [],
         },
+        "requirement_sections": [valid_section()],
         "collected_paths": [DES, REQ, STRATEGY, RULE, CODE],
         "implementation_instructions": "fm_to_pending.py を新規作成し、\n既存パターンに倣う",
         "verification": {"tests": "required", "tests_reason": None},
@@ -311,6 +326,41 @@ class ValidateCandidateTest(unittest.TestCase):
             "implementation_instructions",
         )
 
+    def test_requirement_sections_shape(self):
+        document = valid_section(
+            kind="document", heading=None, start_line=1, end_line=40
+        )
+        self.assertEqual(
+            validate_candidate(
+                valid_candidate(requirement_sections=[document]), "TASK-001"
+            ),
+            [],
+        )
+        self.assertEqual(
+            validate_candidate(
+                valid_candidate(requirement_sections=[valid_section(label=None)]),
+                "TASK-001",
+            ),
+            [],
+        )
+        for bad, fragment in (
+            ("x", "requirement_sections は配列"),
+            ([{"requirement_id": "dl-a"}], "必須フィールド"),
+            ([valid_section(extra=1)], "未知フィールド"),
+            ([valid_section(requirement_id="")], "requirement_id"),
+            ([valid_section(kind="file")], "kind"),
+            ([valid_section(heading=None)], "heading"),
+            ([valid_section(kind="document")], "heading"),
+            ([valid_section(start_line=0)], "start_line"),
+            ([valid_section(start_line=10, end_line=9)], "start_line"),
+            ([valid_section(end_line=True)], "start_line"),
+            ([valid_section(label=1)], "label"),
+        ):
+            with self.subTest(bad=bad):
+                self.assert_rejected(
+                    valid_candidate(requirement_sections=bad), fragment
+                )
+
 
 class CreateContextTest(ProjectCase):
     def test_builds_task_context_shape(self):
@@ -323,7 +373,7 @@ class CreateContextTest(ProjectCase):
         )
         context, errors = self.build()
         self.assertEqual(errors, [])
-        # Task の全フィールド + 加えた 6 つ（required_reading は型が置き換わる）
+        # Task の全フィールド + 加えた 7 つ（required_reading は型が置き換わる）
         self.assertEqual(
             list(context),
             [
@@ -340,6 +390,7 @@ class CreateContextTest(ProjectCase):
                 "required_reading",
                 "scope_in",
                 "scope_out",
+                "requirement_sections",
                 "implementation_instructions",
                 "verification",
                 "spec_authority",
@@ -359,6 +410,22 @@ class CreateContextTest(ProjectCase):
             },
         )
         self.assertNotIn("collected_paths", context)
+        self.assertEqual(context["requirement_sections"], [valid_section()])
+
+    def test_requirement_sections_may_be_empty(self):
+        context, errors = self.build(valid_candidate(requirement_sections=[]))
+        self.assertEqual(errors, [])
+        self.assertEqual(context["requirement_sections"], [])
+
+    def test_requirement_section_must_be_in_requirement_docs(self):
+        candidate = valid_candidate(
+            requirement_sections=[valid_section(path="docs/requirements/REQ-999.md")]
+        )
+        context, errors = self.build(candidate)
+        self.assertIsNone(context)
+        self.assertTrue(
+            any("requirement_docs にありません" in e for e in errors), errors
+        )
 
     def test_values_are_not_transformed(self):
         """渡された値は、空白・改行を含めて、そのまま置く。"""

@@ -92,7 +92,7 @@ start-requirements → start-design → start-plan → start-implement
 
 ## start-design
 
-要件定義書から設計書を作成する。要件定義書だけから上流の設計を組み立て、その後に既存の実装・設計パターンと照合して、修正せずに使える既存の実装を再利用する。
+要件定義書から設計書を作成する。要件定義書だけから基本設計を組み立て、その後に既存の実装・設計パターンと照合して、修正せずに使える既存の実装を再利用する。
 
 ```
 /forge:start-design [feature] [--requirement <path|ID|name>]
@@ -114,16 +114,16 @@ start-requirements → start-design → start-plan → start-implement
 2. Feature 名の確定（特定した要件定義書のパスから決める。引数と食い違えば確認する）
 3. **状態の表の提示**: 型（完全新規・純粋追加型・差分開発型）・出力先の設計書の有無・feature・要件定義書（一時マーカーの有無）を表で示す。型が未定なら「未定」と示し、照合の後に確定したら表を更新する。「出力先に設計書なし（新規作成モード）」は出力先ディレクトリの状態であり、完全新規を意味しない
 4. プロジェクト設計ルールの収集（`/forge:query-db-rules`）
-5. **上流の設計**（要件だけで）: シナリオ表と上流の設計でユーザーが承認する
+5. **基本設計**（要件だけで）: シナリオ表と基本設計でユーザーが承認する
 6. **既存の実装・設計パターンとの照合と再設計**
-7. **詳細設計**と整合性の確認（追跡表）
+7. **詳細設計**と整合性の確認（詳細設計の要件へのリンク）
 8. **レビュー**（自己レビュー → `/forge:review --auto` → ユーザーレビュー）
 9. 完了処理（検索インデックス更新 → commit）
 
 ### 設計原則
 
-- **要件から組み立てる**: 既存の実装・設計パターンを出発点にせず、要件定義書とプロジェクトのルールだけから上流の設計を作る
-- **既存資産の活用**: 上流の設計の後に既存を読み、修正せずに使える既存コンポーネントがあれば新規作成せず活用する
+- **要件から組み立てる**: 既存の実装・設計パターンを出発点にせず、要件定義書とプロジェクトのルールだけから基本設計を作る
+- **既存資産の活用**: 基本設計の後に既存を読み、修正せずに使える既存コンポーネントがあれば新規作成せず活用する
 - **What/How の境界**: 要件（何を作るか）と設計（どう作るか）を明確に分離する
 - **トレーサビリティ**: 全要件が設計のどこに反映されているかを追跡可能にする
 
@@ -182,11 +182,14 @@ start-requirements → start-design → start-plan → start-implement
 計画書は JSON 形式の `{feature}_plan.json`。**Markdown ではない**。
 top-level は `requirements_traceability` / `design_traceability` / `tasks` の 3 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
 
+要件は、要件の単位（その要件の見出しの節。要件定義書が要件を 1 件しか持たないときは文書）の DLID で指す。`REQ-001` / `FNC-001` のような文書 ID・要件 ID は文書をまたいで重複するため使わない。`label` は報告に使う、人が読む要件の名前である。実装のときに `/forge:start-implement` が、各 DLID を現在のファイルと行の範囲へ解決する。
+
 ```json
 {
   "requirements_traceability": [
     {
-      "requirement_id": "REQ-001",
+      "requirement_id": "dl-a1b2c3",
+      "label": "REQ-001 FNC-001",
       "title": "要件のタイトル",
       "design_id": "DES-001",
       "status": "pending"
@@ -196,7 +199,7 @@ top-level は `requirements_traceability` / `design_traceability` / `tasks` の 
     {
       "design_id": "DES-001",
       "title": "設計書のタイトル",
-      "requirement_ids": ["REQ-001"],
+      "requirement_ids": ["dl-a1b2c3"],
       "task_ids": ["TASK-001"]
     }
   ],

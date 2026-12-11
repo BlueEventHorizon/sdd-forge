@@ -4,7 +4,7 @@ doc_link_id: DLID-4wshmhbcgynm
 
 # レビュー対象の種別と読む文書 DLID-a3nc5ac2jq91
 
-reviewer が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
+reviewer と evaluator が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
 
 target 種別は **code / requirement / design / plan / uxui** の 5 つである。ADR は design として扱う。
 
@@ -14,9 +14,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ### 1.1 設定を引く DLID-fd8jqdv4tr8y
 
-対象 1 件につき、`resolve_doc_structure.py` にパスを 1 つ渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は reviewer の定義が持つ）。
-
-標準出力は JSON であり、`doc_type` に、宣言された doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）が入る。`status` が `ok` でないときは設定を引けていないので、種別を決めずに、レビューを続けず止まる（値で区別しないエラーとして終える）。
+対象の全件のパスを、`resolve_review_docs.py` に 1 回で渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は reviewer・evaluator の定義が持つ）。script は対象ごとに、設定が宣言する doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）を引き、下記 1.2 の表のとおりに種別と読む文書を返す。標準出力の JSON の `errors` があるときは設定を引けていないので、種別を決めずに、レビューを続けず止まる（値で区別しないエラーとして終える）。
 
 ### 1.2 返った値から種別を決める DLID-ntdb48nbbkf3
 
@@ -27,7 +25,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 | `requirement` / `design` / `adr` | ファイルを読み、UI を扱う文書か（下記）を見分ける | UI を扱う文書なら uxui。そうでなければ返った種別       |
 | `null`                           | ファイルを読み、ソースコードか否かを見分ける      | ソースコードなら code。そうでなければ決まらない（1.3） |
 
-- `adr` は design として扱う。この読み替えは reviewer が行う。script は返さない
+- `adr` は design として扱う。この読み替えは `resolve_review_docs.py` が行い、`kind` に design を返す
 - UI を扱う文書とは、デザイントークン・UI コンポーネント・画面・UX 評価を扱う文書、および設計書の UI 設計である。UI を扱う requirement / design も、設定の上では requirement / design の置き場にある
 - 名前（ファイル名・ディレクトリ名）だけで種別を当てない。設定が宣言している対応を使うことは、これに当たらない
 
@@ -96,20 +94,20 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 | 突き合わせ対象   | 対象ファイル内部 / 関連要件定義書・設計書                                                         |
 
 [review-criteria-generic]: review_criteria_generic.md "0aaf2e1f0413 DLID-wm7t1emetwbx"
-[review-priorities-spec]: ../review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
-[scope-proportionality-spec]: ../scope_proportionality_spec.md "04c6aab08e84 DLID-s1dhhaprgf1r"
+[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"
+[scope-proportionality-spec]: ../scope_proportionality_spec.md "60a6489b7df6 DLID-s1dhhaprgf1r"
 [error-classification-spec]: ../error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
 [review-criteria-code]: review_criteria_code.md "a7ceb082eeaf DLID-spgw9f5y6thy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [forge-anti-patterns]: ../forge_anti_patterns.md "0e4a099e332f DLID-wkh7nt1wrds7"
 [review-criteria-requirement]: review_criteria_requirement.md "90aabf3f4899 DLID-4zxqtf2m3x6t"
 [requirement-principles-spec]: ../requirement_principles_spec.md "8c5971b68aaf DLID-8y2jh2y06761"
-[requirement-format]: ../requirement_format.md "c05edc5d1de7 DLID-c13gr4qbk4vm"
+[requirement-format]: ../requirement_format.md "f4cd0d805bdd DLID-c13gr4qbk4vm"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [additive-development-spec]: ../additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [frontmatter-format]: ../frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
-[document-style-guide]: ../document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[document-style-guide]: ../document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
 [review-criteria-design]: review_criteria_design.md "0b7187e6bfc6 DLID-0zyw4hj937y9"
 [design-principles-spec]: ../design_principles_spec.md "e590554be385 DLID-061pwjejh6yc"
 [design-method]: ../design_method.md "157820b1afb7 DLID-pdvdjb49qpr4"

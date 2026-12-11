@@ -1,24 +1,22 @@
 {
-  "applied_hash": "0aaf2e1f04138042c759918ea0fefbb57e2a85ca5bece38fa7235b45c7c59c5d",
-  "content_hash": "0aaf2e1f04138042c759918ea0fefbb57e2a85ca5bece38fa7235b45c7c59c5d",
+  "applied_hash": "352542a9c50f9202e20ba48806661e95298e94379fc760d2a5499d152664f769",
+  "content_hash": "352542a9c50f9202e20ba48806661e95298e94379fc760d2a5499d152664f769",
   "doc_link_id": "DLID-wm7t1emetwbx",
   "keywords": [
-    "generic review",
-    "document review",
-    "review criteria",
-    "style guide",
-    "error classification",
-    "SSOT reference",
+    "generic レビュー基準",
+    "SSOT参照",
+    "チェック順",
+    "document_style_guide.md",
+    "error_classification_spec.md",
+    "recommendation",
     "create_issue",
-    "term consistency",
-    "query-db-rules",
-    "recommendation"
+    "review_packet"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_generic.md",
-  "purpose": "Defines the generic document review criteria: delegated SSOT documents by priority, the check order for style, project rules and error handling, and the rules for choosing fix, create_issue or skip.",
+  "purpose": "要件・設計・コード以外の文書全般のレビューで照合する委譲先文書の一覧、チェック順、recommendation の判定ルールを定め、判断は委譲先へ任せる基準文書。",
   "references": [
     {
       "check": {
@@ -27,8 +25,8 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
-      "recorded_content_hash": "335c3c0eb320",
+      "position": 4,
+      "recorded_content_hash": "06720cdd1c1d",
       "recorded_path": "../document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -41,7 +39,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
+      "position": 5,
       "recorded_content_hash": "94496cc6d044",
       "recorded_path": "../error_classification_spec.md",
       "source_section_id": null,
@@ -56,11 +54,53 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "458b42b8deb4",
+      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "590173baedb0",
+      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_content_hash": "ffae88aa9596",
+      "recorded_path": "../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-dg3kght5a0w7"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_content_hash": "f21dcf51e21d",
+      "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-f90s4ys839cy"
     },
     {
       "check": {
@@ -69,15 +109,41 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 3,
+      "position": 6,
       "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_content_hash": "5e58546ca873",
+      "recorded_path": "../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-54wtgy4v71th"
     }
   ],
   "sections": [
+    {
+      "content_hash": "0fefa4959c5398f450397223d5ff5fd8ddb7eb9a32cbc1e40f8886f09644d141",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-ygkp2zrfehc0"
+    },
+    {
+      "content_hash": "441ba0123d755e80f1e81e4204ce366a52d0e6ecc581a9bc04e18b0033fb2edd",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-63wpw8s262ay"
+    },
     {
       "content_hash": "45d31bd0228b872585dec2a15c4941fdba6253be4ba67e2cde963e45e3d7698a",
       "heading": "`recommendation: create_issue` の 3 条件",
@@ -85,47 +151,34 @@
       "section_id": "DLID-f92ap1mvdegp"
     },
     {
-      "content_hash": "6c4ad77ee63e14fc6774ca3299867758b41aa5dc3f34ff7f5abc6752b6d538ce",
+      "content_hash": "5f8df773561afd1c98ed1933463140fc6f0e6addb50a4a3432d4ba060f45481b",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-wn2atcngzmcv"
     },
     {
-      "content_hash": "c08f04837a921aa52c8dc3d4ff2e5c0abc8ffc8b9f2dd5f8c61240d612fc8dd8",
+      "content_hash": "faa402edffd884b8e9563d7d473fa483dffc11eeaa0c445a62856c6312a6425f",
       "heading": "generic レビュー基準",
       "position": 0,
       "section_id": "DLID-1d22mabn3k7z"
-    },
-    {
-      "content_hash": "d44c9c8ff975eed07d921db09852ecb0dec7aece24c49ac08d6de97ccd7fa6c4",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-ygkp2zrfehc0"
-    },
-    {
-      "content_hash": "e99112ef89e7084cc0eab7ede0c304cb684fac2f150e51cfaf6e39756c09f157",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-63wpw8s262ay"
     }
   ],
   "summary": [
-    "Header stating the SoT is the review priorities spec and that severity comes from delegated principles",
-    "SSOT reference table of P1/P2/P3 delegated documents for generic document review",
-    "P1 sources: document style guide, project document rules via query-db-rules, error classification spec",
-    "Check order: style, project rules, error handling, contradictions, complexity",
-    "P2 contradiction check for term mismatches and duplicated descriptions",
-    "P3 unnecessary complexity check via the spec priorities spec",
-    "Fallback to the built-in style guide when no project rules exist",
-    "Judgment rules table for fix, create_issue and skip recommendations",
-    "Three conditions required for create_issue"
+    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
+    "P1 の委譲先は document_style_guide.md、プロジェクト固有の文書記述 rules、error_classification_spec.md",
+    "P2 は target 内部と関連文書間の用語不一致・重複記述などの矛盾検出",
+    "P3 は spec_priorities_spec.md の §3.4 と §4 による不要な複雑化判定",
+    "プロジェクト固有 rules が 0 件でも内蔵 document_style_guide.md だけで review_packet を構築できる",
+    "チェック順は文書スタイル、プロジェクト固有 rules、エラーの扱い、矛盾、複雑化の順",
+    "recommendation は fix / create_issue / skip の 3 種で採用条件を定める",
+    "create_issue の 3 条件は、該当規定なし・再発性または客観性・明文化可能粒度"
   ],
   "tasks": [
-    "Reviewing general documents",
-    "Checking documents against the style guide and project writing rules",
-    "Reviewing how a document defines error handling",
-    "Deciding the recommendation (fix, create_issue, skip) for a document review finding",
-    "Editing or maintaining the generic review criteria"
+    "文書全般のレビュー",
+    "generic レビューの review_packet 構築",
+    "エラーの扱いを定める文書のレビュー",
+    "レビュー指摘の recommendation 判定",
+    "レビュー基準文書の改訂"
   ],
   "title": "generic レビュー基準"
 }

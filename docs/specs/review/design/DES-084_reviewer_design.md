@@ -49,7 +49,7 @@ sequenceDiagram
         R->>Sc: S6 reviewer_resolve_request
         Sc-->>R: 依頼のパス
         R->>R: S6 依頼を直接読む
-        R->>Sc: S7 resolve_doc_structure.py
+        R->>Sc: S7 resolve_review_docs.py
         Sc-->>R: 種別
         R->>R: S7 対象を読み、所見を確定させる
         R->>Sc: S8 reviewer_add_finding ×n
@@ -82,7 +82,7 @@ flowchart LR
         Ap["append_result.py"]
         Sl["seal_result.py"]
         Rs["resolve_review_path.py"]
-        Dt["resolve_doc_structure.py"]
+        Dt["resolve_review_docs.py"]
     end
 
     subgraph J["JSON"]
@@ -156,13 +156,13 @@ flowchart LR
 
 #### 定義が持つもの DLID-vxv75vnn4nmj
 
-| 持つもの                  | 内容                                                                                                                                                                                                                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| script の呼び方           | `reviewer_*` のラッパー 4 本と `resolve_doc_structure.py`。第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。`resolve_doc_structure.py` には `--project-root ${CLAUDE_PROJECT_DIR}` を渡す（省略すると作業ディレクトリから自動検出し、置き場の基点を作業ディレクトリに依存させない方針に反する） |
-| 依頼の各項目の扱い        | 項目が何であり、どう扱うか。持たないときにどう扱うか（`focus` / `scope` / `references` は持たないことがある）                                                                                                                                                                              |
-| 対象の読み方              | `targets` のキーごと（下記）                                                                                                                                                                                                                                                               |
-| target 種別ごとに読む文書 | `criteria/review_target_types.md` を読む指示（下記）                                                                                                                                                                                                                                       |
-| 所見として何を述べるか    | 何を問題として挙げ、どこまで書くか                                                                                                                                                                                                                                                         |
+| 持つもの                  | 内容                                                                                                                                                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| script の呼び方           | `reviewer_*` のラッパー 4 本と `resolve_review_docs.py`（§6.9）。第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く（プロジェクトルートを明示して渡し、置き場の基点を作業ディレクトリに依存させない）。`resolve_review_docs.py` へは、対象の全件のパスを 1 回で渡す |
+| 依頼の各項目の扱い        | 項目が何であり、どう扱うか。持たないときにどう扱うか（`focus` / `scope` / `references` は持たないことがある）                                                                                                                                               |
+| 対象の読み方              | `targets` のキーごと（下記）                                                                                                                                                                                                                                |
+| target 種別ごとに読む文書 | 全 target 種別に共通の規範の写し（原本から機械生成。下記）と、`resolve_review_docs.py` が返す一覧の文書を、すべて読む指示（下記）                                                                                                                           |
+| 所見として何を述べるか    | 何を問題として挙げ、どこまで書くか                                                                                                                                                                                                                          |
 
 #### 対象を読む DLID-fdcms6sasprr
 
@@ -182,7 +182,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    A["対象 1 件"] --> B["resolve_doc_structure.py に問う"]
+    A["対象（全件を 1 回で渡す）"] --> B["resolve_review_docs.py に問う"]
     B --> C{"種別が返るか"}
     C -->|"plan"| D["plan とする"]
     C -->|"requirement / design / adr"| E["ファイルを読む"]
@@ -195,14 +195,18 @@ flowchart TB
     J -->|"いいえ"| L["共通の文書だけで見る"]
 ```
 
-- **`resolve_doc_structure.py` の口:** パスを 1 つ受け取り、`.doc_structure.yaml` の specs の宣言から `design` / `plan` / `requirement` / `adr` を返す（宣言の値をそのまま返す）。宣言に合わないパスには、種別を返さない。`adr` を design として扱うこと（REQ-027 FNC-307）は script ではなく reviewer が行う。script は設定の解釈だけを担い、target 種別への読み替えを持たない。新設せず既存の script を改修するのは、設定を解釈する箇所を 1 つに保つためである（§6.8）。
+- **`resolve_doc_structure.py` の口:** パスを 1 つ受け取り、`.doc_structure.yaml` の specs の宣言から `design` / `plan` / `requirement` / `adr` を返す（宣言の値をそのまま返す）。宣言に合わないパスには、種別を返さない。この口は設定の解釈だけを担い、target 種別への読み替えを持たない。新設せず既存の script を改修するのは、設定を解釈する箇所を 1 つに保つためである（§6.8）。
+- **`resolve_review_docs.py` の役割:** reviewer が使う入口は、この口を対象ごとに呼ぶ代わりに、対象の全件を 1 回で受け取って種別と読む文書の一覧を返す `resolve_review_docs.py` である（§6.9）。この script が、上の口で種別を引き、`adr` を design として扱い、種別ごとの文書を `review_target_types.md` から読む。reviewer は対象ごとに script を呼ばず、一覧の文書をすべて読む。
 - **`exclude` は適用しない:** 照合は `exclude` を適用しない。`exclude` はファイル収集の範囲を決めるものであり（`resolve_doc_structure.py` のファイル収集）、種別を決めるものではない。本リポジトリの設定は `exclude: [plan]` を持つので、適用すると計画書の種別が決まらない。
 - **uxui は設定に区分を持たない:** UI を扱う文書は requirement または design の置き場にあるので、設定で大分類を得た後にファイルを読んで見分ける。
 - **決まらない対象:** REQ-027 FNC-308 の「全 target 種別に共通」の文書だけで見る。所見にもエラーにもしない。名前だけで target 種別を当てない。
 
 #### target 種別ごとに読む文書 DLID-jwh82yyg7928
 
-判定の手順と、種別ごとに上乗せする観点文書の対応は、`plugins/forge/docs/criteria/review_target_types.md` に置く。`reviewer.md` がこの文書を読む（REQ-027 FNC-307・308）。同じ判定と対応を他の主体も使うので、置き場を 1 つにする。
+判定の手順と、種別ごとに上乗せする観点文書の対応は、`plugins/forge/docs/criteria/review_target_types.md` に置く（REQ-027 FNC-307・308）。同じ判定と対応を他の主体も使うので、置き場を 1 つにする。reviewer は、この文書の対応を次の 2 つの形で受け取る。
+
+- **全 target 種別に共通の文書:** `reviewer.md` が、同文書の §2 が挙げる文書の写しを持つ。写しは原本から機械生成し（`.claude/skills/update-agent-norms/`）、原本との一致を lint が検査する。読むかどうかを reviewer の判断に任せないための構成である
+- **種別ごとの文書:** `resolve_review_docs.py` が同文書の表から読み、対象ごとの一覧として返す（§6.9）。同文書の対応を script に写さない
 
 - **書くもの:** 判定の手順（`adr` を design として扱うことを含む）と「種別ごとに上乗せする観点文書」、すべての種別に当てる共通の文書。種別ごとの内蔵規範・プロジェクト固有の規約・突き合わせる対象は、各観点文書が持つので写さない。
 - **観点文書の置き場に置く理由:** 種別を判定する目的が、上乗せする観点文書を選ぶことだからである（[forge_document_type_roles.md][forge-document-type-roles]）。
@@ -393,7 +397,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 
 ### 6.8 `resolve_doc_structure.py`（改修） DLID-skkwxaxav9q2
 
-**責務:** パスを 1 つ受け取り、`.doc_structure.yaml` の宣言から種別を返す（REQ-027 FNC-307）。置き場は `plugins/forge/scripts/doc_structure/`。reviewer が呼ぶ。
+**責務:** パスを 1 つ受け取り、`.doc_structure.yaml` の宣言から種別を返す（REQ-027 FNC-307）。置き場は `plugins/forge/scripts/doc_structure/`。`resolve_review_docs.py`（§6.9）が使う。
 
 既存の契約（`--type` / `--features` / `--doc-type` / `--version` の排他の指定、`--project-root`、`--doc-structure`、`--category`、`status`、終了コード）は変えない。次を足す。
 
@@ -404,6 +408,19 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 | 違い   | `--feature-of` は、宣言に合わないパス・プロジェクトルート外のパス・feature を求められないキーに当たったパスをエラーにする。`--match-path` は種別だけを求めるので、いずれもエラーにせず `doc_type` を `null`（feature を求められないキーでは、宣言の種別）とする。reviewer は「決まらない」を所見にもエラーにもしない（REQ-027 FNC-307） |
 | 出力   | `{"status": "ok", "category": …, "path": <相対パス>, "doc_type": <宣言された doc_type。"design" \| "plan" \| "requirement" \| "adr" \| "glossary" 等> \| null}`。宣言に合わないパスは `null`                                                                                                                                            |
 | エラー | `.doc_structure.yaml` が無い、または不正なときは、既存と同じ（`status: error`、終了コード 1）                                                                                                                                                                                                                                           |
+
+### 6.9 `resolve_review_docs.py` dl-bjp7y5
+
+**責務:** 対象の全件を 1 回で受け取り、対象ごとの target 種別と、読む文書の一覧を返す（REQ-027 FNC-307・308）。置き場は `plugins/forge/scripts/review/`。reviewer と evaluator が呼ぶ。
+
+| 項目   | 内容                                                                                                                                                                                                                                                                                                                                                                           |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 入力   | 第 1 引数にプロジェクトルート（絶対パス）、`--paths` に対象のパス（1 個以上。絶対パス、またはプロジェクトルートからの相対パス）                                                                                                                                                                                                                                                |
+| 動作   | 対象ごとに、§6.8 の照合で種別（宣言の値）を引く。`adr` は design、`plan` は plan、`requirement` は requirement とする。種別が決まらない対象は `undetermined`（ソースコードか否かは reviewer がファイルを読んで見分ける）、それ以外の宣言（`glossary` 等）は `none`（共通の文書だけで見る）とする。種別ごとの文書と共通の文書は、`criteria/review_target_types.md` の表から読む |
+| 出力   | `common`（全 target 種別に共通の文書）、`items`（対象ごとの `path`・`doc_type`・`kind`・`docs`）、`conditional`（ファイルを読んで見分けた結果で上乗せする文書。`uxui`・`code`。該当する対象が無いものは持たない）、`read`（必ず読む文書。`common` と `items` の `docs` の和集合）。文書はすべて絶対パス                                                                        |
+| エラー | `review_target_types.md` が挙げる文書や参照の定義が無い、種別ごとの文書を読み取れない、`.doc_structure.yaml` が無い・不正、プロジェクトルートが実在しないとき、終了コード 1 と `errors`                                                                                                                                                                                        |
+
+対応を script に持たず `review_target_types.md` から読むのは、対応の置き場を 1 つに保つためである。reviewer と evaluator に、対象ごとの呼び出しや相対リンクの辿りを求めないために、全件を 1 回で渡す。
 
 ## 7. テスト設計 DLID-hbc58a2a8q8a
 
@@ -418,17 +435,19 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - `resolve_review_path.py`: 正常でない結果（エラー値、`exit` が無い、結果が無い）で失敗し、`errors` に理由が入ること。
 - ラッパー: `reviewer_*` が、所見以外に書けないこと。
 - `resolve_doc_structure.py`（改修分）: 宣言するパターンに合うパスへ種別を返し、`exclude: [plan]` の設定でも計画書に `plan` を返すこと。ディスクに無いパス（削除されたファイル）にも種別を返すこと。`--feature-of` が成功するパスでは、同じ種別を返すこと。feature を求められないキー（`**` が複数・一部だけの glob）でも、種別は宣言から決まること。
+- `resolve_review_docs.py`: 種別の判定（`adr` は design、宣言に合わないパスは `undetermined`、`glossary` 等は `none`）、種別ごとの文書が `review_target_types.md` の表から得られること、`read` が重複なしの和集合であること、`conditional` が該当する対象があるときだけ現れること、参照の定義や文書が無いとき失敗すること。
 - `resolve_review_backend.py`（改修分）: 候補ごとに `retains_context` を返し、値を持たない名前で失敗すること。
 
 **契約テスト対象**（定義に書かれた呼び方を、実際の script で実行して確かめる）
 
-- `reviewer.md` が持つ script の呼び方が、§6.6 のラッパーと `resolve_doc_structure.py` の実際の引数と一致すること。
+- `reviewer.md` が持つ script の呼び方が、§6.6 のラッパーと `resolve_review_docs.py` の実際の引数と一致すること。
 
 **lint 対象**（定義の文面を見る。script は実行しない）
 
 - `reviewer.md` に、reviewer 以外の主体のラッパー（`evaluator_*`・`body_*`）が現れないこと。
 - `criteria/review_target_types.md` が、REQ-027 FNC-308 の全 target 種別と、種別ごとに上乗せする観点文書、全 target 種別に共通の文書を持つこと。
-- `reviewer.md` が、`criteria/review_target_types.md` を読む指示を持つこと。
+- `reviewer.md` が、対象の全件を `resolve_review_docs.py` に渡し、一覧の文書をすべて読む指示を持つこと。
+- `reviewer.md` と `evaluator.md` の共通の規範の写しが、原本から生成した結果と一致すること（`lint_agent_norms_freshness.py`）。
 
 **統合テスト対象**
 
@@ -436,10 +455,10 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[req-029]: ../requirements/REQ-029_review_exchange.md "d635cdb8307b DLID-5vrs9fnet7de"
+[req-029]: ../requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
 [req-027]: ../requirements/REQ-027_reviewer.md "36bb4e693dd2 DLID-y42g1frxwkf5"
-[des-083]: DES-083_evaluator_perspective_design.md "7f23e0705a84 DLID-mzeyx39mfryw"
+[des-083]: DES-083_evaluator_perspective_design.md "9f13a1bcc4de DLID-mzeyx39mfryw"
 [forge-document-type-roles]: ../../../rules/forge_document_type_roles.md "7b634212b043 DLID-mmxpd4dms815"
-[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "640b073fa646 DLID-1t0vpykg6nq6"
+[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

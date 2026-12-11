@@ -98,15 +98,16 @@ class ReviewSkillTest(unittest.TestCase):
         ):
             self.assertIn(f"`{route}`", self.step8)
         self.assertIn("レビューを終える経路はすべてこの Step を通す", self.step8)
-        self.assertEqual(self.text.count("scripts/review/delete_review.py"), 1)
-        self.assertIn("scripts/review/delete_review.py", self.step8)
+        # 止まる経路（Step 4）と終端（Step 8）の 2 箇所だけが全保持物を削除する
+        self.assertEqual(self.text.count("scripts/delete_units.py"), 2)
+        self.assertEqual(self.step8.count("scripts/delete_units.py"), 1)
         self.assertIn("報告を出力してから、保持物を削除する", self.step8)
 
     def test_next_round_is_only_reached_from_step_7_and_does_not_rebuild_the_request(
         self,
     ):
-        self.assertEqual(self.text.count("scripts/review/advance_round.py"), 1)
-        self.assertIn("scripts/review/advance_round.py", self.step7)
+        self.assertEqual(self.text.count("scripts/advance_units.py"), 1)
+        self.assertIn("scripts/advance_units.py", self.step7)
         self.assertIn("**依頼は変えない**", self.step7)
         self.assertIn("次のラウンド番号が 5 以上になる場合", self.step7)
 

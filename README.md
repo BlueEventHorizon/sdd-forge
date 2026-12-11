@@ -23,7 +23,7 @@
 - **実装時** — コードを書く前にプロジェクト固有の実装ルールと関連仕様を収集する。
 - **レビュー時** — 適用すべきルールをレビュー観点として追加し、汎用的なベストプラクティスではなくプロジェクトの実際の基準で検査する。
 
-forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
+forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）を検査し、title の無いリンクに参照先の記録を書く（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
 
 文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。別軸であるレビュー実行主体（`agent-review`）の指定は [review-backend_ja.md][review-backend-ja] を参照。
 

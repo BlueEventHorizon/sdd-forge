@@ -16,7 +16,7 @@ doc_link_id: DLID-061pwjejh6yc
 - **責務**: 要件を実現する構造・モジュール・処理フロー。「How（どう作るか）」を記述する（「What（何を作るか）」は要件定義書の責務。振り分け判定は [spec_design_boundary_spec.md][spec-design-boundary-spec]）
 - **書かないもの**: 要件定義書に無い機能（承認を ADR に記録した場合を除く）／決定の理由の正式な記録（ADR の責務）／時間軸・順序（実装戦略書の責務）
 - **存在期間**: 恒久。ただし不変ではない
-- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md][additive-development-spec] §2・§3・§4）
+- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md §2][additive-development-spec-2]・§3・§4）
 
 ---
 
@@ -24,7 +24,7 @@ doc_link_id: DLID-061pwjejh6yc
 
 - ❌ ソースコード（説明用の小規模例・5〜10行程度は許容）
 - ❌ 技術選択の理由を記載しないままフレームワークを指定
-- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md][spec-design-boundary-spec] §6）
+- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md §6][spec-design-boundary-spec-6]）
 - ❌ 「本設計により X ms を切る」等、定量目標の達成を保証する記述
 - ❌ 実行後に人間が体感して決める値を、AI が数値例から推測した設計目標
 
@@ -45,7 +45,7 @@ doc_link_id: DLID-061pwjejh6yc
 定量目標の最終的な達成可否は、負荷試験・プロファイリング・本番計測・人間の受け入れ判断など、実行後の検証で確定する。
 
 構造品質（責務分割・境界・依存方向）の数値化禁止、および未確定定量値の捏造禁止は [spec_priorities_spec.md][spec-priorities-spec] に従う。
-要件定義書との振り分けは [spec_design_boundary_spec.md][spec-design-boundary-spec] §3.1 に従う。
+要件定義書との振り分けは [spec_design_boundary_spec.md §3.1][spec-design-boundary-spec-3-1] に従う。
 
 ---
 
@@ -227,21 +227,22 @@ Mermaid 構文リファレンス:
 
 成果物の定義は [design_method.md][design-method] に従う。各行は、設計書の中に根拠が現れている場合に限り適用する。
 
-| 違反パターン                                                                                                                           | 違反時の重大度 | 理由                                                                                                       |
-| -------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------- |
-| 追跡表で、それを満たす設計要素が 1 つもない要件がある                                                                                  | 🔴 critical    | 要件が設計に落ちていない                                                                                   |
-| モジュール表の契約の行（他のアクターから受け取るメッセージの行）に、入力・出力・事前条件・事後条件・失敗時の意味が言葉で書かれていない | 🔴 critical    | アクター間の約束が定まらず、協調が壊れる                                                                   |
-| モジュール表の取得元・保存先、またはクラス定義の保持データに、複数のアクターが読み書きするデータが現れているのに、共有データ定義にない | 🔴 critical    | データの定義が分散し、食い違いが起きる                                                                     |
-| 共有データ定義の行に、正本または書き手が書かれていない                                                                                 | 🔴 critical    | データの責任者が定まらない                                                                                 |
-| 詳細設計の構造・アルゴリズムが、モジュール表の契約の行で言葉で定めた意味と食い違っている                                               | 🔴 critical    | 契約を当てにした呼び出し元が壊れる                                                                         |
-| 入力の要件・用語集・非機能要件の内容を、設計書の中で書き換えている                                                                     | 🔴 critical    | What を設計が変えている                                                                                    |
-| AI で実現する処理に、出力に含まれるもの・検証方法・結果が揺れたときの対策が書かれていない                                              | 🔴 critical    | AI の揺れが約束の外に漏れる                                                                                |
-| きっかけを持つ要件（イベント・状態・異常・任意機能として読み解いたもの）が、どのシーケンス図にも現れない                               | 🟡 major       | 構造で要件を実行できるかが確かめられていない                                                               |
-| 「もし〜なら」の形の要件（異常）が、シーケンス図の `alt` に現れていない                                                                | 🟡 major       | 異常系の振る舞いが設計されていない                                                                         |
-| シーケンス図に、自分たちが設計する責務のアクターが 2 つ以上現れているのに、クラス定義またはクラス図がない                              | 🟡 major       | 構造の定義がない                                                                                           |
-| クラス定義・モジュール表に、要件IDのない行がある                                                                                       | 🟡 major       | 要件にない設計か、追跡の書き漏れ。要件にない機能そのものは「記載してはいけない内容」の critical の行で扱う |
-| 詳細設計の要素が、上流のどの責務・契約を実現しているか辿れない                                                                         | 🟡 major       | 上流の約束が実装に届いたか確かめられない                                                                   |
-| 要件の概念を、用語集とは別の言葉で呼んでいる（同じものに別名を付けている）                                                             | 🟢 minor       | 同じものが別物に読める                                                                                     |
+| 違反パターン                                                                                                                           | 違反時の重大度 | 理由                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| 詳細設計のどの節からもリンクされていない要件がある                                                                                     | 🔴 critical    | 要件が設計に落ちていない                                                                             |
+| モジュール表の契約の行（他のアクターから受け取るメッセージの行）に、入力・出力・事前条件・事後条件・失敗時の意味が言葉で書かれていない | 🔴 critical    | アクター間の約束が定まらず、協調が壊れる                                                             |
+| モジュール表の取得元・保存先、またはクラス定義の保持データに、複数のアクターが読み書きするデータが現れているのに、共有データ定義にない | 🔴 critical    | データの定義が分散し、食い違いが起きる                                                               |
+| 共有データ定義の行に、正本または書き手が書かれていない                                                                                 | 🔴 critical    | データの責任者が定まらない                                                                           |
+| 詳細設計の構造・アルゴリズムが、モジュール表の契約の行で言葉で定めた意味と食い違っている                                               | 🔴 critical    | 契約を当てにした呼び出し元が壊れる                                                                   |
+| 入力の要件・用語集・非機能要件の内容を、設計書の中で書き換えている                                                                     | 🔴 critical    | What を設計が変えている                                                                              |
+| AI で実現する処理に、出力に含まれるもの・検証方法・結果が揺れたときの対策が書かれていない                                              | 🔴 critical    | AI の揺れが約束の外に漏れる                                                                          |
+| きっかけを持つ要件（イベント・状態・異常・任意機能として読み解いたもの）が、どのシーケンス図にも現れない                               | 🟡 major       | 構造で要件を実行できるかが確かめられていない                                                         |
+| 「もし〜なら」の形の要件（異常）が、シーケンス図の `alt` に現れていない                                                                | 🟡 major       | 異常系の振る舞いが設計されていない                                                                   |
+| シーケンス図に、自分たちが設計する責務のアクターが 2 つ以上現れているのに、クラス定義またはクラス図がない                              | 🟡 major       | 構造の定義がない                                                                                     |
+| 特定の要件を実現する詳細設計の節に、要件へのリンクが無い                                                                               | 🟡 major       | 要件と設計の対応が辿れない。要件にない機能そのものは「記載してはいけない内容」の critical の行で扱う |
+| 別の文書の節・要件の項目を、リンクの無い ID や、文書へのリンクと節番号・項目の ID の組で指している                                     | 🟡 major       | 指し先が一意に決まらず、参照先の変更を検出できない                                                   |
+| 詳細設計の要素が、基本設計のどの責務・契約を実現しているか辿れない                                                                     | 🟡 major       | 基本設計の約束が実装に届いたか確かめられない                                                         |
+| 要件の概念を、用語集とは別の言葉で呼んでいる（同じものに別名を付けている）                                                             | 🟢 minor       | 同じものが別物に読める                                                                               |
 
 ### よくある失敗パターン (本文書既存) DLID-237zvff56fhd
 
@@ -269,18 +270,21 @@ Mermaid 構文リファレンス:
 
 ### 追加 feature 用 frontmatter DLID-tg0r1w833qbz
 
-判定（追加 feature か否か）は [`additive_development_spec.md`][additive-development-spec] §1（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md`][frontmatter-format] §1.2 を参照。
+判定（追加 feature か否か）は [`additive_development_spec.md` §1][additive-development-spec-1]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md` §1.1][frontmatter-format-1-1] を参照。
 
 | 違反パターン                                                             | 違反時の重大度 | 理由                                                                                    |
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
 [design-method]: design_method.md "157820b1afb7 DLID-pdvdjb49qpr4"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
+[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
+[additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-principles-spec]: adr_principles_spec.md "1fb15e199859 DLID-45wzpggz1set"
 [error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
+[frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"

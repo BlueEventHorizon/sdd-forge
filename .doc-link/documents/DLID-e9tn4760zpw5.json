@@ -1,22 +1,24 @@
 {
-  "applied_hash": "f2e598645f127472ebb803524fba4e01d9a859d7bc0a4cb78fc80cb1b2efccb6",
-  "content_hash": "f2e598645f127472ebb803524fba4e01d9a859d7bc0a4cb78fc80cb1b2efccb6",
+  "applied_hash": "d679ec2c72e23428e9b827484802bd1a32f790aa261c5a02d55f839316b04af3",
+  "content_hash": "d679ec2c72e23428e9b827484802bd1a32f790aa261c5a02d55f839316b04af3",
   "doc_link_id": "DLID-e9tn4760zpw5",
   "keywords": [
-    "uxui review",
-    "review criteria",
+    "uxui レビュー基準",
     "Apple HIG",
-    "design system",
-    "SSOT delegation",
-    "P1 P2 P3 check order",
-    "fallback",
+    "デザインシステム",
+    "THEME",
+    "CMP",
+    "SCR",
+    "UXEVAL",
+    "SSOT参照",
+    "チェック順",
     "create_issue"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_uxui.md",
-  "purpose": "Defines the review criteria for UX/UI documents: which delegated SSOT documents to check, in what order, and how to decide recommendations.",
+  "purpose": "uxui 文書(THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計)のレビューで、委譲先文書の照合順と判定を定める基準。専用 principles が未整備のため暫定のフォールバックを使う。",
   "references": [
     {
       "check": {
@@ -25,8 +27,8 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
-      "recorded_content_hash": "335c3c0eb320",
+      "position": 3,
+      "recorded_content_hash": "06720cdd1c1d",
       "recorded_path": "../document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -40,11 +42,39 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "458b42b8deb4",
+      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "590173baedb0",
+      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_content_hash": "f21dcf51e21d",
+      "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-f90s4ys839cy"
     },
     {
       "check": {
@@ -53,7 +83,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
+      "position": 4,
       "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
@@ -62,12 +92,6 @@
     }
   ],
   "sections": [
-    {
-      "content_hash": "0010f574741cf090a5ea40a134c5dc769c0b7d7cefec6e3560201dd1c5f10d3b",
-      "heading": "uxui レビュー基準",
-      "position": 0,
-      "section_id": "DLID-j336y8qdsy3k"
-    },
     {
       "content_hash": "15fbb389c9c1bbe9b86067d89715883b920c01371ae699c927eed1d0c2843bd9",
       "heading": "`recommendation: create_issue` の 3 条件",
@@ -81,10 +105,16 @@
       "section_id": "DLID-vymdmf5grfz6"
     },
     {
-      "content_hash": "58a8b47b327742d46a55ecc79e46315b6e3e34b6949f4f5b6e898981f42ba136",
+      "content_hash": "48e4cab68aa191616ada273396df7df9d967bd621e56a04b30823a072d1c23ee",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-9vhfq2kspkkw"
+    },
+    {
+      "content_hash": "5a9a7a03462505176ec5be85f9280c48ae6a792ccb9ce4c77a26251087c3c1c8",
+      "heading": "uxui レビュー基準",
+      "position": 0,
+      "section_id": "DLID-j336y8qdsy3k"
     },
     {
       "content_hash": "c00e93e1fb44d962e63c2915f583b11a63f96985bbde25ba35a60591e684b0c3",
@@ -94,17 +124,21 @@
     }
   ],
   "summary": [
-    "Notes that UX/UI principles are not yet established and the style guide serves as a fallback",
-    "Lists delegated SSOT documents including Apple HIG, project design-system rules, and the style guide",
-    "Defines the check order across P1 rule conformance, P2 contradiction, and P3 needless complexity",
-    "Covers target documents such as THEME, CMP, SCR, UXEVAL, and UI design within design docs",
-    "Defines recommendation values fix, create_issue, and skip with adoption conditions",
-    "States the three conditions required for create_issue"
+    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
+    "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
+    "SSOT参照表: Apple HIG、プロジェクト固有のデザインシステム・HIG準拠規約、document_style_guide.md、spec_priorities_spec.md",
+    "P1 ルール合致のチェック順: Apple HIG、プロジェクト固有 rules(未整備時はスキップ)、document_style_guide.md",
+    "P2 矛盾・齟齬: デザイントークン、コンポーネント仕様、画面要件、インタラクション規定の相反を突き合わせる",
+    "P3 不要な複雑化: トークン・コンポーネント・階層・バリエーションを減らせるかを Yes/No で判定する",
+    "判定ルール: recommendation は fix / create_issue / skip の採用条件で決める",
+    "create_issue の 3 条件: 該当規定なし、再発性または客観性、明文化可能粒度"
   ],
   "tasks": [
-    "Reviewing UX/UI documents",
-    "Authoring or revising UX/UI review criteria",
-    "Deciding the recommendation for a review finding on a UX/UI document"
+    "uxui 文書のレビュー",
+    "THEME / CMP / SCR / UXEVAL 文書のレビュー",
+    "設計書内の UI 設計のレビュー",
+    "uxui レビューの指摘の severity と recommendation の判定",
+    "レビュー基準文書の保守・改訂"
   ],
   "title": "uxui レビュー基準"
 }

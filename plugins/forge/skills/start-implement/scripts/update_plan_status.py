@@ -17,7 +17,9 @@
 - `failed` にするとき、指定したタスクに推移的に依存する `implemented` のタスクを `pending` に戻す。
   依存しない `implemented` は残す。戻したタスクの一覧を `reverted_task_ids` で返す
 - `completed` にしたあと、`design_traceability` から要件に紐づくタスクを求め、1 件以上あり、
-  すべてが `completed` の要件を `completed` にする。紐づくタスクが 1 件も無い要件は `completed` にしない
+  すべてが `completed` の要件を `completed` にする。紐づくタスクが 1 件も無い要件は `completed` にしない。
+  完了にした要件を、`completed_requirement_ids`（識別子）と `completed_requirements`
+  （識別子と、人が読む名前 `label` の組）で返す
 - 書き込みは `plan_contract.save_plan`（一時ファイルへ書いてから置き換える）で行う。排他の制御は持たない。
   並列に実行するタスク実行単位からも、呼び出し側が 1 回ずつ、前の呼び出しの完了を待って呼ぶ
 
@@ -108,7 +110,10 @@ def _dependents_closure(tasks, roots):
 
 
 def _complete_requirements(plan):
-    """全紐づくタスクが completed の要件を completed にし、新たに完了にした要件 ID を返す。"""
+    """全紐づくタスクが completed の要件を completed にし、新たに完了にした要件を返す。
+
+    返すのは `{"requirement_id": ..., "label": ...}` の配列（計画書の順）。
+    """
     by_id = {t["task_id"]: t for t in plan["tasks"]}
     requirement_to_task_ids = {}
     for entry in plan.get("design_traceability") or []:
@@ -132,7 +137,9 @@ def _complete_requirements(plan):
             by_id.get(task_id, {}).get("status") == "completed" for task_id in linked
         ):
             requirement["status"] = "completed"
-            newly_completed.append(requirement_id)
+            newly_completed.append(
+                {"requirement_id": requirement_id, "label": requirement.get("label")}
+            )
     return newly_completed
 
 
@@ -194,7 +201,10 @@ def transition_plan(plan_data, to, task_ids):
     result = {
         "updated_tasks": {task_id: to for task_id in ordered_ids},
         "reverted_task_ids": reverted,
-        "completed_requirement_ids": completed_requirements,
+        "completed_requirement_ids": [
+            item["requirement_id"] for item in completed_requirements
+        ],
+        "completed_requirements": completed_requirements,
     }
     return plan, result, []
 

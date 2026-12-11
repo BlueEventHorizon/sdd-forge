@@ -246,11 +246,14 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **「やるべき内容」の記載原則・依存関係管理**: `plan_principles_spec.md`「『やるべき内容』の記載原則」「依存関係管理」節に従う（事前準備で読み込み済み）。依存関係は各タスクの `depends_on` 配列に落とし込み、計画書本体には依存関係マップを含めない。
 
+**要件の指し方**: `plan_principles_spec.md`「要件の指し方」に従う（事前準備で読み込み済み）。`requirements_traceability[].requirement_id` と `design_traceability[].requirement_ids` には、要件の単位の識別子を、文書に書かれたとおりに書く。識別子は、設計書の詳細設計の節が持つ要件へのリンクから写す（リンクの定義の title にある識別子。設計がその要件を根拠にしたことを示すため）。設計書にそのリンクが無いときは、要件定義書の見出しから写す。識別子が付いていない要件定義書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID や要件 ID で代えない。
+
 **候補 JSON の組み立てと書き込み**:
 
-1. **候補 JSON を組み立てる**: `requirements_traceability` / `design_traceability` / `tasks` の 3 キーを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` を辿って判定できる。`frontmatter_format.md` §1.3 参照）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
-2. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
-3. **生成 script を 1 回実行する**。script が構造検証（3 キーのみ・`tasks[]` 必須フィールド・enum 値等）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
+1. **候補 JSON を組み立てる**: `requirements_traceability` / `design_traceability` / `tasks` の 3 キーを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
+2. **要件の識別子を確かめる**: `requirements_traceability[].requirement_id` のすべてを空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。確かめ終えたら、返された `path` のファイルを削除する（中身は使わない）
+3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
+4. **生成 script を 1 回実行する**。script が構造検証（3 キーのみ・`tasks[]` 必須フィールド・enum 値等）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/write_plan.py" \
@@ -275,6 +278,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 - [ ] 入力の設計書・要件定義書の冒頭に用語集の ID がある場合、すべての `tasks[].required_reading` にその用語集のパスが含まれている
 - [ ] 実装戦略のフェーズ分割がタスクの優先度に反映されているか
 - [ ] 要件トレーサビリティマトリクスが全要件を網羅しているか
+- [ ] 要件を、文書 ID・要件 ID ではなく、要件の単位の文書検索のための識別子で指しているか（4.3 の 2 で、すべて解決できたか）。`label` が要件の名前になっているか
 - [ ] 設計トレーサビリティマトリクスが全設計書をカバーしているか
 - [ ] 全設計書がタスクに反映されているか
 - [ ] 依存関係に循環がないか

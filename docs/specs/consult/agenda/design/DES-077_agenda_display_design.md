@@ -180,5 +180,5 @@ stateDiagram-v2
 | HTML エスケープパターン  | `.claude/skills/prepare-figma/scripts/json_to_html.py`            | `agenda_render.py` の `html.escape()` 使用箇所の参考                                    |
 
 [des-075]: DES-075_agenda_mechanism_design.md "4d29f17e5566 DLID-vyz6fzhdfk3a"
-[req-017]: ../../requirements/REQ-017_consult_skill.md "0a96a70a0d71 DLID-433459yse70c"
+[req-017]: ../../requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
 [design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "e590554be385 DLID-061pwjejh6yc"

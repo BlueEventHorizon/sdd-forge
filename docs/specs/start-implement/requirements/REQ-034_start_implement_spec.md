@@ -42,7 +42,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 利用者が feature と、任意でタスク数を指定して起動したとき、実行可能なタスクを優先度順に選び、実行の前に利用者へ提示すること。実行可能なタスクの定義は、[REQ-024 実装計画書 要件定義書][req-024] FNC-002 に従う。
 
 - 計画書が存在しないときは、作成を案内して終了すること
-- 実行可能なタスクが無いときは、その事実を知らせて終了すること
+- 実行可能なタスクが無いときは、その事実を知らせて終了すること。ただし、全タスクが完了しているときは、終了の前に、FNC-013 の merge の案内を行うこと
 - 実行可能になるのを待つタスクが、選択の枠を占めないこと
 - タスク数を指定しないときは、優先度が最も高いタスク 1 件を選ぶこと
 - 同じタスクグループの未着手のメンバーは、一緒に選ぶこと。ただし、先行タスクが完了・実装済みでも、同じ選択の先行メンバーでもないメンバーは、選ばず、未着手のまま残すこと
@@ -174,8 +174,9 @@ executor agent は、次を守ること。
 - タスクを完了にするたび（タスクグループは、全メンバーをまとめて完了にしたとき）に、commit の確認フローへ進めること（REQ-001 FNC-006）。並列に実行したタスクは、すべて完了してから、まとめて 1 回進めること
 - 未完了のタスクが残るとき、継続を利用者に確認すること
 - 全タスクが完了したとき、計画書などを残すか破棄するかを、利用者に確認すること（REQ-024 FNC-006）
+- 全タスクが完了したとき、feature の設計書・要件定義書が差分 feature の一時マーカーを持つなら、旧仕様との齟齬を解消する merge を案内すること。merge は自動で実行しない。判定できないときは、差分開発ではないと推測せず、要否を利用者の判断に委ねる旨を伝えること。全タスクの完了は、そのタスクを完了にした起動の中だけでなく、起動時にすでに全タスクが完了していた場合にも、同じく案内すること
 
-理由: 完了のたびにコミットすると、未コミットの変更が、次に実装するタスクの変更だけになる。レビューと最終確認が、対象の変更を、git の状態から特定できる。
+理由: 完了のたびにコミットすると、未コミットの変更が、次に実装するタスクの変更だけになる。レビューと最終確認が、対象の変更を、git の状態から特定できる。差分開発では、実装が完了した時点で旧仕様が現実と食い違うため、merge の案内を、完了をどの経路で迎えても落とさない。
 
 ## 5. データ形式 DLID-0h9b5bkkypqv
 
@@ -279,8 +280,8 @@ executor agent は、次を守ること。
 
 [req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "f1c15e9bfe0d DLID-zehb6ge71vgb"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "8447df198f9e DLID-yg0c67zs3zky"
 [req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "2f1bdcf996ea DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "65c7306739b1 DLID-42wh7646hjhq"

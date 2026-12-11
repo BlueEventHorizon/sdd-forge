@@ -1,24 +1,24 @@
 {
-  "applied_hash": "ecbe6c8ae7b14617522dbe2d26b2cd92472ae4d2617d6ec32ea87219e5f5316d",
-  "content_hash": "ecbe6c8ae7b14617522dbe2d26b2cd92472ae4d2617d6ec32ea87219e5f5316d",
+  "applied_hash": "548a88fc5670dc4b824a05fe272b5e43214ab92be601bff5b95923b49e5f66e4",
+  "content_hash": "548a88fc5670dc4b824a05fe272b5e43214ab92be601bff5b95923b49e5f66e4",
   "doc_link_id": "DLID-m0zzg6nfe1sf",
   "keywords": [
-    "built-in docs search",
+    "内蔵ドキュメント検索",
     "query-forge-rules",
     "rules-query-worker",
     "query_exchange.py",
-    "handoff script",
-    "relevance selector",
-    "built-in index",
-    "Required documents",
-    "REQ-035",
-    "agent data exchange"
+    "rules_toc.yaml",
+    "検索 ID",
+    "関連選定係",
+    "受け渡し係",
+    "Required documents:",
+    "REQ-035"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
-  "purpose": "Design document for forge built-in documentation search (REQ-035): defines responsibilities, contracts, and detailed design of a search entry point, a relevance selector agent, and a handoff script.",
+  "purpose": "forge の内蔵ドキュメント検索を、検索窓口・関連選定係・受け渡し係の 3 つの責務で実現する設計を示す。シナリオ、契約、受け渡し script、agent と SKILL の定義、テストを定める。",
   "references": [
     {
       "check": {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "d862677dae71",
+      "recorded_content_hash": "c62cefab8b3b",
       "recorded_path": "DES-001_forge_query_abstraction_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
@@ -143,6 +143,12 @@
       "section_id": "DLID-t3f9pmk9w0dv"
     },
     {
+      "content_hash": "2aa354e1f1aaaff4acf4997dda6c6dc5b2d17aac093026336fbee6c657245dae",
+      "heading": "8.2 受け渡し係（`query_exchange.py`）",
+      "position": 17,
+      "section_id": "DLID-6757j2rebv41"
+    },
+    {
       "content_hash": "2b9b95bb4cf840ac4b6cc038f722c698cef726e59ce455218b7ad0e62638434a",
       "heading": "6. 防御の層",
       "position": 13,
@@ -167,16 +173,28 @@
       "section_id": "DLID-xnyttz6x35je"
     },
     {
+      "content_hash": "3e9ac0010a3ba8e8495bc2041f682205f75599031f692059df2a211bc81d414e",
+      "heading": "手順",
+      "position": 30,
+      "section_id": "DLID-952h6rvy7hrv"
+    },
+    {
+      "content_hash": "3f11eaf7091bbf7b5f4e5d3f8a675e305fb20633571381f24f612e5cb1bd6916",
+      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
+      "position": 0,
+      "section_id": "DLID-dt21sybwphhc"
+    },
+    {
       "content_hash": "5491edd971bd11cd4a2f89a1e668d30c80d17f4b81337c405cf285a2c011e411",
       "heading": "7. 追跡表",
       "position": 14,
       "section_id": "DLID-9kaggp9819z6"
     },
     {
-      "content_hash": "5e6452a8c30f2b4db987f388be736e8801dde53c7ae86fd390bb72150a11774a",
-      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
-      "position": 0,
-      "section_id": "DLID-dt21sybwphhc"
+      "content_hash": "623aa60e1e0b07ab4be9d29e72586744186db1ab169e3edf6bf2134e87d4f689",
+      "heading": "処理の手順",
+      "position": 21,
+      "section_id": "DLID-4q0cz58b6qmc"
     },
     {
       "content_hash": "752ccba28a85a35b530b6ffda71874704a352f49d5972c04d5ec5bed92519d71",
@@ -191,10 +209,10 @@
       "section_id": "DLID-pnx71va38ndg"
     },
     {
-      "content_hash": "7e7f87242303dccaa7a42d80a06a6b2c40cab53b6c1fc8c7f4b7aabe7a5c96a4",
-      "heading": "8.8 上流の設計との対応",
-      "position": 34,
-      "section_id": "DLID-bc69sn6qt6ep"
+      "content_hash": "8383b4364ad0195d747d58e76e89953b5ed8ac14eccf63b36a2f21d9af2d52fe",
+      "heading": "8.4 検索窓口（SKILL の定義）",
+      "position": 29,
+      "section_id": "DLID-745wwkyxgs0y"
     },
     {
       "content_hash": "83ea45a9a607f0f6ab49fdab5f072c0cf45ba2911e542d1ae0fc9a129b49bd8e",
@@ -207,12 +225,6 @@
       "heading": "8.9 旧設計書との関係",
       "position": 35,
       "section_id": "DLID-enxqx6yrwa65"
-    },
-    {
-      "content_hash": "8ba44f73baf3e3b9bbcba2db7a5dd5079fe5eaca4604340750df6a31a97216b7",
-      "heading": "8. 詳細設計",
-      "position": 15,
-      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "8c32a7d9864a4914966ee624c9cb0467d2239d41a5b8ece332ebe94251fc16bc",
@@ -251,28 +263,10 @@
       "section_id": "DLID-2j34qfmxgqv5"
     },
     {
-      "content_hash": "aba438365c68b268e517d0412bf2644087b419cbd0def021ec31946055a4b5a8",
-      "heading": "手順",
-      "position": 30,
-      "section_id": "DLID-952h6rvy7hrv"
-    },
-    {
       "content_hash": "ad5c3c1de835cab0e60960549d9196336a25481fa2d039742bbacae5fa12950e",
       "heading": "制約（Role に否定形で書く）",
       "position": 25,
       "section_id": "DLID-da434ewwtgj6"
-    },
-    {
-      "content_hash": "b1f5f51bc8fdcbe595166a9b29e1b3b5fbbd6b2f904972c73d48bcefe864e98d",
-      "heading": "2. シナリオ",
-      "position": 2,
-      "section_id": "DLID-v2n6e35mfgqx"
-    },
-    {
-      "content_hash": "b447946a8f19d625ec439ff69c362c2af3b3e0179e6d298443daa56a16614407",
-      "heading": "8.4 検索窓口（SKILL の定義）",
-      "position": 29,
-      "section_id": "DLID-745wwkyxgs0y"
     },
     {
       "content_hash": "c1927f47ab1bd2220e938c5fe87a2fa7ba5d070418072bd1a96d7be9925f2ebb",
@@ -299,16 +293,16 @@
       "section_id": "DLID-tf7w1nrsr9v2"
     },
     {
-      "content_hash": "d20f092d580ec87526853e375001e9c499548cbe083ca156a2c3c63b84b25861",
-      "heading": "8.2 受け渡し係（`query_exchange.py`）",
-      "position": 17,
-      "section_id": "DLID-6757j2rebv41"
+      "content_hash": "e1e810b12bb473ec3df502f17f5dd71623eca281c35b1b59b95b28e65abd242a",
+      "heading": "8.8 基本設計との対応",
+      "position": 34,
+      "section_id": "DLID-bc69sn6qt6ep"
     },
     {
-      "content_hash": "e49e2183c89a4355808b22d013ec1da981d4359283770cf5eb8f642c5de46293",
-      "heading": "処理の手順",
-      "position": 21,
-      "section_id": "DLID-4q0cz58b6qmc"
+      "content_hash": "e48e988fba28e2459d44d0d4e35a6ee001940763188f11bf47c35853be26efbf",
+      "heading": "8. 詳細設計",
+      "position": 15,
+      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "f94e6954383e04429c059dad63a5380956dcf4cbc2df168f1421495292924ad0",
@@ -321,29 +315,32 @@
       "heading": "8.5 内蔵索引",
       "position": 31,
       "section_id": "DLID-7z9t5z10k4dv"
+    },
+    {
+      "content_hash": "f9d9f94a1c00248e5883eb6a4f3b7312c2f816aa6877e3e721286d064f6b4f33",
+      "heading": "2. シナリオ",
+      "position": 2,
+      "section_id": "DLID-v2n6e35mfgqx"
     }
   ],
   "summary": [
-    "Overview of three responsibilities: search entry (SKILL), relevance selector (isolated agent), handoff script",
-    "Scenarios S1-S8 derived from REQ-035, including error cases for missing index and incomplete search",
-    "Class definitions and class diagram of search window, handoff, selector, and built-in index",
-    "Sequence diagram of search behavior with open, request-path, finish, and check operations",
-    "Contracts: shared data definitions and module tables M-01 to M-07 with pre/postconditions and failure handling",
-    "Defense layers for the no-other-work constraint (agent boundary, role constraints, tool allowlist) and rationale for Bash in the selector",
-    "Detailed design of query_exchange.py: operations, exit codes, data layout, procedure, atomic publishing",
-    "Selector agent rules-query-worker frontmatter, constraints, procedure, and AI output contract",
-    "Search window SKILL definition, built-in index reuse, standard-library-only policy, tests and lint plan",
-    "Relationship to the older DES-001 design and traceability table from requirements"
+    "概要（3 つの責務と、識別値だけを運ぶ受け渡しの方式）",
+    "シナリオ S1〜S9（正常、関連なし、命令文の体裁、索引なし、未完了、空の記述など）",
+    "責務のクラス定義とクラス図、振る舞いのシーケンス図",
+    "共有データ定義（検索 ID、検索依頼、検索結果、内蔵索引、一覧）",
+    "検索窓口・受け渡し係・関連選定係のモジュール表（M-01〜M-07）",
+    "防御の層（Agent 境界、Role 制約、allowlist）",
+    "要件 ID との追跡表",
+    "手段の決定と受け渡し係 query_exchange.py の操作・終了コード・データ構造・処理の手順",
+    "関連選定係 rules-query-worker の定義と検索窓口 query-forge-rules の SKILL の定義",
+    "内蔵索引、利用ライブラリ、テストと検査、旧設計書との関係"
   ],
   "tasks": [
-    "Implementing query-forge-rules built-in docs search",
-    "Implementing query_exchange.py handoff script",
-    "Modifying the rules-query-worker agent definition",
-    "Writing tests for query_exchange.py",
-    "Writing lint checks for agent and SKILL frontmatter",
-    "Reviewing the design of built-in docs search",
-    "Merging this design into DES-001 after implementation",
-    "Designing agent data exchange via scripts"
+    "内蔵ドキュメント検索の実装・改修",
+    "query-forge-rules スキルの変更",
+    "rules-query-worker の定義の変更",
+    "query_exchange.py の変更とテスト作成",
+    "内蔵索引 rules_toc.yaml の利用方法の確認"
   ],
   "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
 }

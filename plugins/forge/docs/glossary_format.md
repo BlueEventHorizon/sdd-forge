@@ -4,7 +4,7 @@ doc_link_id: DLID-z571pg6rda7f
 
 # 用語集 デフォルトフォーマット DLID-42d51easw9qm
 
-用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md][document-style-guide] §9 に従う。
+用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][document-style-guide-9] に従う。
 
 ---
 
@@ -29,7 +29,7 @@ doc_link_id: DLID-z571pg6rda7f
 ```
 
 - 設計書は、設計側の用語集の ID に続けて、入力の要件定義書の冒頭にある用語集の ID を書く
-- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md][document-style-guide] §5.1 の系統 (3)）。リンクの定義は文書末尾に置く
+- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (3)）。リンクの定義は文書末尾に置く
 - 用語集の ID は、リンクの表示名から取り出せる（`[GLS-001][gls-001]` なら `GLS-001`）
 - 用語集が無い文書には、この行を書かない
 
@@ -50,6 +50,7 @@ doc_link_id: DLID-z571pg6rda7f
 | 前提の用語       | 定義の理解に必要な、別の用語。前提の用語を先の行に定義する。無ければ `なし`                     |
 | 使わない言い換え | 同じ概念を指すが、使わない別名。本文でこれが現れたら、用語の取り違えとして扱う。無ければ `なし` |
 
-[document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e DLID-dgkks0jxv46c"
 [doc-structure-format]: doc_structure_format.md "776f3c99a799 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "c05edc5d1de7 DLID-c13gr4qbk4vm"
+[requirement-format]: requirement_format.md "f4cd0d805bdd DLID-c13gr4qbk4vm"

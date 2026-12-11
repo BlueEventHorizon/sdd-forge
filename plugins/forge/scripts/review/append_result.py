@@ -8,7 +8,9 @@
 - ``evaluations`` — evaluator の評価。判定の根拠（``reason``）は標準入力の全体を加工せずに
   受け取る。``--findings`` で引く番号を、``--new`` で新規指摘の番号を渡す。所見との関係
   （引く番号の実在、``location`` の有無、確信度の制約）を書く時点で確かめ、満たさなければ
-  何も書かずに失敗する
+  何も書かずに失敗する。``--basis``（``<絶対パス>#<節の見出し>``）は、``severity`` を転記した
+  重大度カタログの節で、書く時点で文書・見出し・節の表の severity の行の実在を確かめ、評価に
+  ``basis`` として保存する
 
 ``finding_id`` は、そのレビューの全ラウンドの所見と評価に現れる ``finding_id`` の最大値の次
 （どれにも無ければ ``1``）である。reviewer と evaluator が 1 本の連番を分け合う。採番の状態を
@@ -34,16 +36,20 @@ Usage:
     python3 append_result.py PROJECT_ROOT REVIEW_ID ROUND_NUMBER --kind findings \\
         --location L [L ...] < body.txt
     python3 append_result.py PROJECT_ROOT REVIEW_ID ROUND_NUMBER --kind evaluations \\
-        --disposition D --severity V [--findings N [N ...]] [--new] [--location L [L ...]] \\
+        --disposition D --severity V --basis B [--findings N [N ...]] [--new] [--location L [L ...]] \\
         [--confidence C] [--fix-confident {true,false}] < reason.txt
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_common  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import markdown_sections  # noqa: E402
 
 # 位置を特定できないとき、位置として持つ唯一の値（DM-304）
 UNKNOWN_LOCATION = "位置未確定"
@@ -58,10 +64,21 @@ DISPOSITIONS = [
 SEVERITIES = ["critical", "major", "minor"]
 CONFIDENCES = ["confirmed", "inferred", "unverified"]
 
+# 重大度カタログの行に現れる severity の記号つきの表記（review_priorities_spec §2.2 のカタログの書式）
+SEVERITY_MARKS = {
+    "critical": "🔴 critical",
+    "major": "🟡 major",
+    "minor": "🟢 minor",
+}
+# DLID は長形式（DLID-…）と短形式（dl-…）のどちらも正規の見出しの末尾になる
+_DLID_TAIL = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+$")
+_TAG_TAIL = re.compile(r"\s+\[(?:MANDATORY|CRITICAL|IMPORTANT)\]$")
+
 # --kind evaluations だけが受け取る引数（findings で渡されたら引数の誤りとする）
 _EVALUATION_ONLY = {
     "disposition": "--disposition",
     "severity": "--severity",
+    "basis": "--basis",
     "findings": "--findings",
     "new": "--new",
     "confidence": "--confidence",
@@ -114,6 +131,56 @@ def _read_stdin(label):
     if not text.strip():
         return None, f"{label}が空です（標準入力で渡してください）"
     return text, None
+
+
+def _sections_named(lines, heading):
+    """見出しのテキストが ``heading`` の節（次の同位以上の見出しの手前まで。小節を含む）を行の配列で返す。
+
+    見出しの先頭の ``#``、末尾の DLID、その手前の末尾のタグ（``[MANDATORY]`` 等）は照合の対象にしない。見出しのレベルは問わない。
+    コードブロックの中の ``#`` 行は見出しとして数えない。一致した節の内側にある同じ見出しは、別の節として数えない。
+    """
+    matched = [
+        section
+        for section in markdown_sections.sections(lines)
+        if _TAG_TAIL.sub("", _DLID_TAIL.sub("", section.text)) == heading
+    ]
+    return [
+        lines[section.start : section.end]
+        for section in markdown_sections.outermost(matched)
+    ]
+
+
+def _basis_errors(basis, severity):
+    """``--basis`` が指す重大度カタログの節に、付けた severity の行があるかを確かめる。
+
+    ``--basis`` は ``<絶対パス>#<節の見出し>``。書く時点で確かめられるのは、文書の実在・見出しの
+    実在・その節の表に severity の記号つきの表記があること、までである（違反区分が所見に当たるかは
+    意味の判定であり、本 script は見ない）。誤りを理由の一覧で返す。無ければ空配列。
+    """
+    path_text, separator, heading = basis.partition("#")
+    heading = heading.strip()
+    if not separator or not path_text or not heading:
+        return [f"--basis は <絶対パス>#<節の見出し> の形で渡してください: {basis}"]
+    if review_common.non_absolute([path_text]):
+        return [f"--basis のパスは絶対パスで渡してください: {path_text}"]
+    path = Path(path_text)
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        return [f"--basis の文書を読めません: {path_text}（{exc.strerror or exc!r}）"]
+    except UnicodeDecodeError as exc:
+        return [f"--basis の文書を UTF-8 として読めません: {path_text}（{exc}）"]
+    sections = _sections_named(lines, heading)
+    if not sections:
+        return [f"--basis の見出しが文書にありません: {path_text} の「{heading}」"]
+    mark = SEVERITY_MARKS[severity]
+    for section in sections:
+        if any(line.lstrip().startswith("|") and mark in line for line in section):
+            return []
+    return [
+        f"--basis の節「{heading}」の表に {mark} の行がありません"
+        f"（--severity {severity} はカタログから転記した値でなければなりません）: {path_text}"
+    ]
 
 
 def cmd_append_findings(args):
@@ -210,6 +277,7 @@ def cmd_append_evaluations(args):
         return review_common.error("評価の結果は封緘済みです。追記できません")
 
     errors = _evaluation_argument_errors(args)
+    errors += _basis_errors(args.basis, args.severity)
     errors += _location_errors(args.location or [])
 
     reason_text, problem = _read_stdin("判定の根拠")
@@ -254,6 +322,7 @@ def cmd_append_evaluations(args):
         "finding_ids": finding_ids,
         "disposition": args.disposition,
         "severity": args.severity,
+        "basis": args.basis,
         "reason": reason_text,
     }
     if args.disposition == "valid":
@@ -282,6 +351,7 @@ def build_parser():
     parser.add_argument("--location", nargs="+", action="extend")
     parser.add_argument("--disposition", choices=DISPOSITIONS)
     parser.add_argument("--severity", choices=SEVERITIES)
+    parser.add_argument("--basis")
     parser.add_argument("--findings", nargs="+", action="extend", type=int, default=[])
     parser.add_argument("--new", action="store_true")
     parser.add_argument("--confidence", choices=CONFIDENCES)
@@ -308,7 +378,7 @@ def run_cli(argv=None):
     missing = [
         flag
         for dest, flag in _EVALUATION_ONLY.items()
-        if dest in ("disposition", "severity") and getattr(args, dest) is None
+        if dest in ("disposition", "severity", "basis") and getattr(args, dest) is None
     ]
     if missing:
         parser.error(f"--kind evaluations には {', '.join(missing)} が必要です")

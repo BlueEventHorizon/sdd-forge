@@ -1,24 +1,24 @@
 {
-  "applied_hash": "2129dbe03f23d3aed12585af39f75638df24cb9100d7ad0065a04a4cf85a05b8",
-  "content_hash": "2129dbe03f23d3aed12585af39f75638df24cb9100d7ad0065a04a4cf85a05b8",
+  "applied_hash": "4d54d89ba3a4151fca18e79ac7c7c960f790cce5b519f94e123013ceb595b374",
+  "content_hash": "4d54d89ba3a4151fca18e79ac7c7c960f790cce5b519f94e123013ceb595b374",
   "doc_link_id": "DLID-s1ds8dcyfn7p",
   "keywords": [
-    "orchestrator",
+    "オーケストレータ",
+    "コンテキスト収集",
     "start-design",
     "start-plan",
     "start-requirements",
-    "context gathering",
-    "query-db-specs",
-    "code collection agent",
-    "failure handling",
-    "session directory",
-    "progress reporting"
+    "/forge:query-db-rules",
+    "/forge:query-db-specs",
+    "既存コード収集 agent",
+    "return value",
+    "セッション不使用"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
-  "purpose": "Design of the orchestrator pattern for start-design, start-plan and start-requirements: responsibility split, context gathering, failure handling, and per-skill phases.",
+  "purpose": "start-design・start-plan・start-requirements の 3 スキルをオーケストレータとして構成する設計を定め、共通のコンテキスト収集の枠組みとスキル別の収集の適用範囲を示す。",
   "references": [
     {
       "check": {
@@ -81,6 +81,12 @@
       "section_id": "DLID-jr9egq4jdkb5"
     },
     {
+      "content_hash": "2081b8211c99a89f02a452ca389fa420ad84bd81cc1dcfe82ce4332bf7a84f7c",
+      "heading": "4.1 start-design",
+      "position": 13,
+      "section_id": "DLID-5t4zehyzcgv3"
+    },
+    {
       "content_hash": "2a9a106d92fa2b429196a36a5700ace6410c6241a258a6414aafe509099700a4",
       "heading": "reverse-engineering のコンテキスト収集シーケンス",
       "position": 20,
@@ -111,12 +117,6 @@
       "section_id": "DLID-8k06jb24sm0m"
     },
     {
-      "content_hash": "4afdf669b2c6a553b27e299ff9eba4fe3efa71a038a7f0c4fdbe7762afb73d83",
-      "heading": "4. スキル別設計",
-      "position": 12,
-      "section_id": "DLID-jsc1res7bbed"
-    },
-    {
       "content_hash": "514d1dc54d4e006aa30416e0c662b49857bebe5f52ec0e85fb02aaf2f33365a1",
       "heading": "1. 概要",
       "position": 1,
@@ -129,22 +129,28 @@
       "section_id": "DLID-ecx9m53ymvs3"
     },
     {
-      "content_hash": "8459f1a2db225f73c505cb4d2595086e9d804317c5d5304ed11ed1a612d7b56d",
-      "heading": "入力の収集",
-      "position": 14,
-      "section_id": "DLID-8q9m48m16szv"
-    },
-    {
-      "content_hash": "a2ab651eb0ce608382f0f986e0454f8f2bc55878ad21364b2f1af1941b0dc181",
-      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
-      "position": 0,
-      "section_id": "DLID-dr1pscmyyp6b"
+      "content_hash": "811c240f8e10c9b62979c1b71f6520eb4b150e5956eed8f77fad057c228d9099",
+      "heading": "4. スキル別設計",
+      "position": 12,
+      "section_id": "DLID-jsc1res7bbed"
     },
     {
       "content_hash": "ab696c992dcde8ec3544a2b38f622e23afd84a45793c08025a0373f5829380d4",
       "heading": "3.4 収集の順序と統合",
       "position": 10,
       "section_id": "DLID-qttrvs40e53e"
+    },
+    {
+      "content_hash": "b4ba334a706bc94f5a450696e8eead67fdab5cf2a913fdeb724a0d15504219cf",
+      "heading": "入力の収集",
+      "position": 14,
+      "section_id": "DLID-8q9m48m16szv"
+    },
+    {
+      "content_hash": "b72631cd21bc81760a2cb8e996feea7971eac533b213f24fca1dc559172bb375",
+      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
+      "position": 0,
+      "section_id": "DLID-dr1pscmyyp6b"
     },
     {
       "content_hash": "bf51b72f0803216b7d97e1d401cdbecd3a05b564f04c5d01de60ca64f37bd86a",
@@ -157,12 +163,6 @@
       "heading": "フェーズ構成",
       "position": 16,
       "section_id": "DLID-0n5y4yb2nym8"
-    },
-    {
-      "content_hash": "d64528fb538771be36cd647e6e7bdcc41774ae2cf4fd52d36aae74c64c07374a",
-      "heading": "4.1 start-design",
-      "position": 13,
-      "section_id": "DLID-5t4zehyzcgv3"
     },
     {
       "content_hash": "db0235cd63bd0ffe9b5e21171363228e74ad0898f7cf1274a1036882087eb74c",
@@ -190,24 +190,23 @@
     }
   ],
   "summary": [
-    "Overview: three create skills share an orchestrator structure with common context gathering",
-    "Architecture and responsibility table across orchestrator, document search, code-collecting agent, writing, review and post-processing",
-    "Design decision: document writing runs in main context because isolated agents cannot interact with the user",
-    "Context gathering: document search via Skill tool in main context, existing code exploration via general-purpose agent",
-    "Results held in main context as search output and agent return values; no session directory",
-    "Inline prompt template for code agent with purpose, search means and output contract",
-    "Failure handling: stop and report on search failure, skipped search or agent error; zero results is valid",
-    "start-design input collection: requirements doc from context, rules via query-db-rules",
-    "start-plan phase structure and gathering matrix",
-    "start-requirements agent matrix by mode and reverse-engineering sequence"
+    "3 スキルを review と同じオーケストレータパターンで構成する概要",
+    "オーケストレータ構造と責務分担（文書作成はメインコンテキストで行う設計判断）",
+    "共通コンテキスト収集フレームワーク（文書検索と既存コード収集の 2 種類）",
+    "収集結果の受け渡し（セッションディレクトリを使わず return value で返す）",
+    "既存コード収集 agent のインライン prompt による指示方式",
+    "収集の失敗時の扱い（検索失敗・未実施・agent エラーでは先へ進まない、0 件は正常）と表示形式",
+    "start-design の入力の収集（要件定義書は文脈から特定、ルールは /forge:query-db-rules）",
+    "start-plan のフェーズ構成とコンテキスト収集の適用マトリクス",
+    "start-requirements の既存コード収集 agent の適用マトリクスと reverse-engineering のシーケンス",
+    "使用する既存コンポーネントと、セッション不使用の設計判断"
   ],
   "tasks": [
-    "Modifying start-design, start-plan or start-requirements SKILL",
-    "Designing context gathering in create skills",
-    "Defining how orchestrators call document search SKILLs",
-    "Handling search or agent failures in orchestrated workflows",
-    "Writing prompt templates for code collection agents",
-    "Reviewing orchestrator design consistency"
+    "start-design・start-plan・start-requirements スキルの設計・改修",
+    "コンテキスト収集の手順の設計・変更",
+    "文書検索スキルを呼ぶ箇所の失敗時の扱いの確認",
+    "既存コード収集 agent の指示の作成",
+    "オーケストレータの責務分担の確認"
   ],
   "title": "DES-010 create-* スキル オーケストレータ化設計書"
 }

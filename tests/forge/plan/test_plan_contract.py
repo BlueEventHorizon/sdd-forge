@@ -275,7 +275,8 @@ class ValidatePlanSchemaTest(unittest.TestCase):
         plan = _valid_plan(
             requirements_traceability=[
                 {
-                    "requirement_id": "REQ-001",
+                    "requirement_id": "dl-fnc001",
+                    "label": "REQ-001 FNC-001",
                     "title": "x",
                     "design_id": None,
                     "status": "bogus",
@@ -284,6 +285,46 @@ class ValidatePlanSchemaTest(unittest.TestCase):
         )
         errors = plan_contract.validate_plan_schema(plan)
         self.assertTrue(any("requirements_traceability[0].status" in e for e in errors))
+
+    def test_requirement_traceability_with_id_and_label_is_accepted(self):
+        plan = _valid_plan(
+            requirements_traceability=[
+                {
+                    "requirement_id": "dl-fnc001",
+                    "label": "REQ-001 FNC-001",
+                    "title": "x",
+                    "design_id": "DES-001",
+                    "status": "pending",
+                }
+            ]
+        )
+        self.assertEqual(plan_contract.validate_plan_schema(plan), [])
+
+    def test_requirement_traceability_requires_id_and_label(self):
+        """requirement_id はステータス更新と節の解決に、label は利用者への報告に要る。"""
+        for field in ("requirement_id", "label"):
+            for bad in (None, "", "  ", 1):
+                entry = {
+                    "requirement_id": "dl-fnc001",
+                    "label": "REQ-001 FNC-001",
+                    "title": "x",
+                    "design_id": "DES-001",
+                    "status": "pending",
+                }
+                if bad is None:
+                    del entry[field]
+                else:
+                    entry[field] = bad
+                with self.subTest(field=field, value=bad):
+                    errors = plan_contract.validate_plan_schema(
+                        _valid_plan(requirements_traceability=[entry])
+                    )
+                    self.assertTrue(
+                        any(
+                            f"requirements_traceability[0].{field}" in e for e in errors
+                        ),
+                        errors,
+                    )
 
 
 class NormalizeGroupKeyTest(unittest.TestCase):

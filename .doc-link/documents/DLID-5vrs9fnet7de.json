@@ -1,24 +1,24 @@
 {
-  "applied_hash": "d635cdb8307bd7344382ae884057c4b1a29a3abd468c41a4210f53a0554004ce",
-  "content_hash": "d635cdb8307bd7344382ae884057c4b1a29a3abd468c41a4210f53a0554004ce",
+  "applied_hash": "e700ce7cb4556968d1d59743651fdd788f290870eff1b018d14d431bd217b1af",
+  "content_hash": "e700ce7cb4556968d1d59743651fdd788f290870eff1b018d14d431bd217b1af",
   "doc_link_id": "DLID-5vrs9fnet7de",
   "keywords": [
+    "review exchange",
     "review_id",
     "round_number",
-    "finding_id",
-    "evaluation",
-    "disposition",
+    "finding_id numbering",
     "exit value",
+    "evaluation disposition",
     "retains_context",
+    "flawed_premise",
     "review request",
-    "common contract",
-    "severity"
+    "severity basis"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-  "purpose": "Common contract of the review mechanism: round flow, hand-off by review_id and round_number, finding_id numbering, exit values, the review body duties, and the JSON data structures.",
+  "purpose": "Defines the common contract of the review mechanism: round flow, request/result exchange between the review body and reviewer/evaluator agents, finding_id numbering, exit values, and data models.",
   "references": [
     {
       "check": {
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "ada86705800b",
+      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../../../../plugins/forge/docs/review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "e0d1a83f7e47",
+      "recorded_content_hash": "810c2a59a7ed",
       "recorded_path": "../../../../plugins/forge/docs/spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -107,6 +107,18 @@
   ],
   "sections": [
     {
+      "content_hash": "01dbb78983441bd22663e1455501d78d1629cb456ca1d04ae3e6458019541cdc",
+      "heading": "REQ-029 review 機構の共通契約 要件定義書",
+      "position": 0,
+      "section_id": "DLID-r9r06hcqrvy2"
+    },
+    {
+      "content_hash": "0992ad7ad9cb184355800c5bc39a84d72dcbac39e5452f5ce64f9e58452ebfc5",
+      "heading": "DM-305: 結果の構成",
+      "position": 27,
+      "section_id": "DLID-egkqafq162sq"
+    },
+    {
       "content_hash": "12551215c820ba7d4dcf322549475d75a81d48d661cbc5edcd31a0a3aaa01e99",
       "heading": "DM-304: パスと位置の表記",
       "position": 30,
@@ -123,6 +135,12 @@
       "heading": "FNC-311: 終了の値で結果の成否を表す [MANDATORY]",
       "position": 18,
       "section_id": "DLID-54wxyg89kwrs"
+    },
+    {
+      "content_hash": "20ef22cf4105d164bf4af271e4bfb470d19190f935bed38c4af853b77f8cc9c9",
+      "heading": "DM-201: evaluation の構成",
+      "position": 29,
+      "section_id": "DLID-a2ppgaywcmds"
     },
     {
       "content_hash": "20f244845cf638ae1db382edc3d933248c138b2aa7a064057bf198eb4dd6852e",
@@ -167,6 +185,12 @@
       "section_id": "DLID-985bfy86h0pz"
     },
     {
+      "content_hash": "4c656b9550810a32419a828c5b098ee26f2d94cb6c85b91569053b998e7fbb1f",
+      "heading": "データモデル",
+      "position": 25,
+      "section_id": "DLID-4bn3zqs16hnp"
+    },
+    {
       "content_hash": "5d53053e6439ce61309221893259ef5834336d5e968d1738ed46acd2d6b3a768",
       "heading": "FNC-314: 扱いと呼び方はそれぞれの定義が持つ",
       "position": 7,
@@ -189,12 +213,6 @@
       "heading": "DM-301: 依頼の構成",
       "position": 26,
       "section_id": "DLID-vkhhnwm47d31"
-    },
-    {
-      "content_hash": "8c40109908ba88eaa87b508cf250019bfe396d74f99a63bb6b71b5b1b1a82c94",
-      "heading": "データモデル",
-      "position": 25,
-      "section_id": "DLID-4bn3zqs16hnp"
     },
     {
       "content_hash": "9ab12d56107a75b5604ebcf7012ec4867672ff6149edb33fbef4fef3da2714fe",
@@ -221,22 +239,10 @@
       "section_id": "DLID-h1phx6rya2yd"
     },
     {
-      "content_hash": "b052e7ed2f5850f76f7faf64acea845a0859efa21548befb977716d90b509053",
-      "heading": "DM-305: 結果の構成",
-      "position": 27,
-      "section_id": "DLID-egkqafq162sq"
-    },
-    {
       "content_hash": "b89e9b14fa85596148e288b4a5873e4e843f6a54112b64381faad06bee79e4fd",
       "heading": "DM-302: finding の構成",
       "position": 28,
       "section_id": "DLID-ef3qz6ph0ewg"
-    },
-    {
-      "content_hash": "c0b042ce67a207ddf2dc6cdb7950eceb9f307530a24f0964211cc30969818589",
-      "heading": "DM-201: evaluation の構成",
-      "position": 29,
-      "section_id": "DLID-a2ppgaywcmds"
     },
     {
       "content_hash": "c2873f7bd3e5fe7e24f3c810beabcbd5054130d526a4ebffe679f8c8ec798ff0",
@@ -257,6 +263,12 @@
       "section_id": "DLID-x4jjtafe7tcd"
     },
     {
+      "content_hash": "e6a0ae2a8c25bb50f757499b5ef778c967d991714cff35487ba5b6e1931e1541",
+      "heading": "要件一覧",
+      "position": 5,
+      "section_id": "DLID-nvp0wwnk9qay"
+    },
+    {
       "content_hash": "e6ae40d03813ad724b22c63d9608a53d4753405499bc34ff369ea3c51874a942",
       "heading": "FNC-313: finding_id は script が採番する",
       "position": 15,
@@ -269,12 +281,6 @@
       "section_id": "DLID-fq7jtv062np6"
     },
     {
-      "content_hash": "ea60e3ba22b8af1b7c2867ad34d4924ffc547b3465a1faf2e05dfb02a0541a82",
-      "heading": "REQ-029 review 機構の共通契約 要件定義書",
-      "position": 0,
-      "section_id": "DLID-r9r06hcqrvy2"
-    },
-    {
       "content_hash": "f6cfe03c5864b447322f6633a665689bdf9137a4b20c7faf1a4662ad89e1e7e6",
       "heading": "用語",
       "position": 3,
@@ -285,33 +291,25 @@
       "heading": "レビューの進み方",
       "position": 4,
       "section_id": "DLID-gymsjr1k016b"
-    },
-    {
-      "content_hash": "fb66942545645f1b19d794b42994e33071ef15174435dbaa88a073db55b2b074",
-      "heading": "要件一覧",
-      "position": 5,
-      "section_id": "DLID-nvp0wwnk9qay"
     }
   ],
   "summary": [
-    "Review flow: body drives rounds with reviewer then evaluator until termination, then deletes retained items",
-    "FNC-302 to FNC-305: hand-off by identifiers only, scripts assemble input, values unchanged, request immutable during review",
-    "FNC-317: request carries no target type; the receiving side determines it",
-    "FNC-313: finding_id is numbered by script as one sequence per review shared by reviewer and evaluator",
-    "FNC-310 and FNC-311: write after judgments are fixed; exit value as string with closed error set; abnormal ends detected by missing value",
-    "FNC-203: every finding_id must be referenced by some evaluation, guaranteed at write time",
-    "FNC-312, FNC-316, FNC-318: body duties, retains_context branching, termination conditions, final decision by the body",
-    "FNC-204: flawed_premise is never auto-fixed",
-    "DM-301 to DM-305: request, result, finding, evaluation structures, disposition, severity, confidence, and absolute path and location notation"
+    "Review flow across rounds between the review body, reviewer and evaluator, with retains_context branching",
+    "Exchange by review_id and round_number only; scripts build and publish requests, agents read verified absolute paths",
+    "Values must pass unaltered; the request stays unchanged during a review and carries no target type",
+    "finding_id is numbered by script as one sequence per review, shared by reviewer and evaluator",
+    "Writes happen after judgments are settled; the exit value string \"0\" or an error value marks success or failure",
+    "Every finding_id must be referenced by an evaluation, guaranteed when the evaluation is written",
+    "Review body duties, termination conditions (nothing actionable left or user decides to end), and flawed_premise excluded from auto-fix",
+    "Data models: request, reviewer and evaluator results, finding, evaluation (disposition, severity, basis, confidence), path and location notation"
   ],
   "tasks": [
-    "Implementing or changing the review skill body",
-    "Writing reviewer or evaluator agent definitions",
-    "Implementing review exchange scripts for requests and results",
-    "Changing JSON structures of request, finding or evaluation",
-    "Reviewing review mechanism requirements",
-    "Designing termination or round progression of reviews",
-    "Handling agent error or abnormal termination in review"
+    "Designing or changing the review skill body",
+    "Implementing or modifying reviewer and evaluator agents",
+    "Writing scripts that build requests or write findings and evaluations",
+    "Reviewing documents or code with the review mechanism",
+    "Designing a review backend that retains context",
+    "Writing design documents derived from the review contract"
   ],
   "title": "REQ-029 review 機構の共通契約 要件定義書"
 }

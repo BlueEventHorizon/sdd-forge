@@ -120,19 +120,19 @@ review:
 
 ### 3.1 モジュール一覧 DLID-54tvd1k8rpcv
 
-| モジュール                          | 責務                                                                                                                                                                                                                                     |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SKILL.md`                          | 引数解釈・対象の確定・バックエンド解決・依頼の公開・reviewer と evaluator の起動・所見と評価の吟味・修正の実施・終端処理（§3.2）                                                                                                         |
-| `resolve_review_backend.py`         | 明示指定・設定・既定の候補順から解決順を決め、候補ごとの `retains_context` を返す（§2.1）                                                                                                                                                |
-| `analyze_branch_point.py`           | `--branch` の base 候補を分岐点解析で推定する                                                                                                                                                                                            |
-| `resolve_targets.py`                | 対象の実在検証と allowlist（target_files）の供給（§3.1.1）                                                                                                                                                                               |
-| `plugins/forge/scripts/review/`     | 依頼の公開・所見と評価のパスの解決・件数・ラウンドの進行・保持物の削除。各 script の責務は DES-084 §6・DES-083 §6 が定める                                                                                                               |
-| `plugins/forge/agents/reviewer.md`  | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼を直接読んで、対象と規範に照らした所見を script 経由で書き出す（DES-084 §4.2）                                                                               |
-| `plugins/forge/agents/evaluator.md` | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼と所見を直接読んで、所見ごとの `disposition`・`severity`・`confidence`・`fix_confident` を評価として script 経由で書き出す（DES-083 §4.1。修正は分離しない） |
-| `split_by_location.py`              | 位置情報の有無による所見の振り分け（located / unlocated）。判断はしない                                                                                                                                                                  |
-| `capture_syntax_baseline.py`        | 修正前の構文検証 baseline の取得                                                                                                                                                                                                         |
-| `verify_fix_safety.py`              | allowlist 逸脱・構文破壊の検出（ロールバックはしない）                                                                                                                                                                                   |
-| `collect_modified_files.py`         | ラウンド終了時の変更集合の独立取得                                                                                                                                                                                                       |
+| モジュール                          | 責務                                                                                                                                                                                                                                                           |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SKILL.md`                          | 引数解釈・対象の確定・バックエンド解決・依頼の公開・reviewer と evaluator の起動・所見と評価の吟味・修正の実施・終端処理（§3.2）                                                                                                                               |
+| `resolve_review_backend.py`         | 明示指定・設定・既定の候補順から解決順を決め、候補ごとの `retains_context` を返す（§2.1）                                                                                                                                                                      |
+| `analyze_branch_point.py`           | `--branch` の base 候補を分岐点解析で推定する                                                                                                                                                                                                                  |
+| `resolve_targets.py`                | 対象の実在検証と allowlist（target_files）の供給（§3.1.1）                                                                                                                                                                                                     |
+| `plugins/forge/scripts/review/`     | 依頼の公開・所見と評価のパスの解決・件数・ラウンドの進行・保持物の削除。各 script の責務は DES-084 §6・DES-083 §6 が定める                                                                                                                                     |
+| `plugins/forge/agents/reviewer.md`  | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼を直接読んで、対象と規範に照らした所見を script 経由で書き出す（DES-084 §4.2）                                                                                                     |
+| `plugins/forge/agents/evaluator.md` | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼と所見を直接読んで、所見ごとの `disposition`・`severity`（と転記元の `basis`）・`confidence`・`fix_confident` を評価として script 経由で書き出す（DES-083 §4.1。修正は分離しない） |
+| `split_by_location.py`              | 位置情報の有無による所見の振り分け（located / unlocated）。判断はしない                                                                                                                                                                                        |
+| `capture_syntax_baseline.py`        | 修正前の構文検証 baseline の取得                                                                                                                                                                                                                               |
+| `verify_fix_safety.py`              | allowlist 逸脱・構文破壊の検出（ロールバックはしない）                                                                                                                                                                                                         |
+| `collect_modified_files.py`         | ラウンド終了時の変更集合の独立取得                                                                                                                                                                                                                             |
 
 #### 3.1.1 base ブランチの受け渡し [CRITICAL] DLID-scgn267vyecg
 
@@ -369,6 +369,6 @@ sequenceDiagram
 | TBD-002 | 2 つ目のバックエンド接続後、本設計の境界が実際に非依存であったかの検証 | 現時点で候補は `agent-review` 1 つであり、この検証は次のバックエンド接続時まで持ち越す。接続時に、バックエンドの責務（可用性検査と `retains_context` の宣言）以外に本体が依存していないこと、本体の定義・利用者向けガイド・呼び出し元スキルの記述に実行主体を前提とした説明が残っていないことを確かめる |
 
 [des-084]: ../../review/design/DES-084_reviewer_design.md "90cd46356caa DLID-j50s0xwkwx00"
-[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "7f23e0705a84 DLID-mzeyx39mfryw"
-[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "0a96a70a0d71 DLID-433459yse70c"
+[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "9f13a1bcc4de DLID-mzeyx39mfryw"
+[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
 [des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "259a88a9ae6e DLID-s3cjh3q3c0vc"

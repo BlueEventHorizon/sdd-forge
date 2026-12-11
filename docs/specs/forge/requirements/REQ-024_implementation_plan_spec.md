@@ -69,7 +69,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 ### FNC-007: 差分 feature の識別子を持たない DLID-38kgmvzsazpq
 
-計画書は差分 feature の識別子を持たないこと。計画書が差分 feature に属するかは、トレーサビリティが参照する要件定義書の識別子を辿って判定すること（[REQ-025 差分開発の仕組み 要件定義書][req-025] FNC-001）。
+計画書は差分 feature の識別子を持たないこと。計画書が差分 feature に属するかは、トレーサビリティが参照する要件定義書または設計書の、いずれかの識別子を辿って判定すること（[REQ-025 差分開発の仕組み 要件定義書][req-025] FNC-001）。
 
 理由: 同じ事実を 2 か所に持つと、一方だけが更新された状態が生まれる。辿れる関係が既にあるなら、辿る側に持たせない。
 
@@ -86,6 +86,6 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 該当なし。
 
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [req-001]: REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [req-025]: REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"

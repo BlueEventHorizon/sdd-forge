@@ -1,0 +1,253 @@
+{
+  "applied_hash": "9834657d3a22a465ab4c7606fb7573df66bd9f23943be8edfccdb4c827d08581",
+  "content_hash": "9834657d3a22a465ab4c7606fb7573df66bd9f23943be8edfccdb4c827d08581",
+  "doc_link_id": "dl-w7qz2q",
+  "keywords": [
+    "review",
+    "分割実行",
+    "単位",
+    "持ち分",
+    "関連文書",
+    "review_id",
+    "reviewer",
+    "evaluator",
+    "統合",
+    "REQ-036"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+  "purpose": "review の分割実行の要件を定める。対象を単位に分けて reviewer と evaluator の往復を単位ごとに回し、結果を統合して、大きな対象でも持ち分を全文読ませ見逃しを減らす。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "b78627a2f38d",
+      "recorded_path": "../../review/requirements/REQ-026_evaluator_perspective.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-p1v5z5mme4tw",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-027_reviewer.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "36bb4e693dd2",
+      "recorded_path": "../../review/requirements/REQ-027_reviewer.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-y42g1frxwkf5",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_content_hash": "e700ce7cb455",
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_content_hash": "b68b930cec1d",
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "04a94e964752e01f836160d2f30cebcb79a41021721c5f60f53ff1ae170f3f13",
+      "heading": "エラーケース",
+      "position": 23,
+      "section_id": "dl-xg9fzf"
+    },
+    {
+      "content_hash": "060e6b901c14d4d4b5b0d848df4052bc7bf07c10e613469f6c3eb73263c516ae",
+      "heading": "3. 実行",
+      "position": 11,
+      "section_id": "dl-s6r5v3"
+    },
+    {
+      "content_hash": "0cc1643c3af71d54c034235b7efd987f62382a0a73f02ad61bfc97924a87ad20",
+      "heading": "2. 単位の作り方",
+      "position": 7,
+      "section_id": "dl-angt4t"
+    },
+    {
+      "content_hash": "163ccc9e2dcbd1b9f5532856ed4377ca591d2e731cd8ad6909d13954bf43eecc",
+      "heading": "FNC-412: 残る見落としを既知の限界として記録する",
+      "position": 21,
+      "section_id": "dl-sa28vs"
+    },
+    {
+      "content_hash": "197286881f0c2cebac36e3239eaeed2861c80df663efbe13fb417bd64ea5ec09",
+      "heading": "FNC-406: 分割・検索・統合は本体の責務である",
+      "position": 13,
+      "section_id": "dl-vhs56v"
+    },
+    {
+      "content_hash": "2449b148a362296282c49e0cf1d59e81eaeae7992a44255c4337bd0ed6b43ecd",
+      "heading": "検証",
+      "position": 22,
+      "section_id": "dl-xrzsfb"
+    },
+    {
+      "content_hash": "31feeb19ea35b6379e9dff00a3b8351a21171a94a381c063577656604f249bf9",
+      "heading": "FNC-407: 持ち分は、すべて全文読む",
+      "position": 14,
+      "section_id": "dl-ddsypr"
+    },
+    {
+      "content_hash": "32c6a7fa09c7fc7e551e5eedf33b7bfb0c1b6201279f0d82ee6e5a370000a530",
+      "heading": "FNC-411: 終端と失敗は、全単位を合わせて判断する",
+      "position": 19,
+      "section_id": "dl-enh29s"
+    },
+    {
+      "content_hash": "3b84861afbbeef9fb9266c9918277e0ea7a602bdfb0374b71ca19ff75f82a3b4",
+      "heading": "4. 統合",
+      "position": 16,
+      "section_id": "dl-rs2kae"
+    },
+    {
+      "content_hash": "4cf7fb78b780f8ecec7993a80031154442fcdfd511058b23da5b5492d5234548",
+      "heading": "用語",
+      "position": 3,
+      "section_id": "dl-hpfxe4"
+    },
+    {
+      "content_hash": "656adf0bad8100f4d9c741732b006cfcae4d154a32509f5eb88e9dc9944fb545",
+      "heading": "FNC-408: 全対象がどこかの単位の持ち分になることを、script が検証する",
+      "position": 15,
+      "section_id": "dl-hbz8zs"
+    },
+    {
+      "content_hash": "6b92b27154b2ce84c7aa9118f5e8b895ed7849c155a75921df4d78d007657fa0",
+      "heading": "FNC-402: 対象のファイルごとに、種と関連文書の単位を作る",
+      "position": 8,
+      "section_id": "dl-ct8w4n"
+    },
+    {
+      "content_hash": "7622bbc169d41ccf33b747107ec9904c8ca7fbb68227936947b8ef99745d3eaa",
+      "heading": "FNC-410: 吟味・提示・修正は、全単位を合わせた集合に対して現行どおり行う",
+      "position": 18,
+      "section_id": "dl-4fy8kc"
+    },
+    {
+      "content_hash": "80622ed18e00b8ec9adb8977b423bbcc249f6726c4dc94cab2462ffaa0370274",
+      "heading": "未確定事項",
+      "position": 24,
+      "section_id": "dl-bb5mn8"
+    },
+    {
+      "content_hash": "8bbc25323f1c27c6eec728d32db6c51d9c8a403ad433ab514aedf2058de38ab3",
+      "heading": "FNC-404: 大きい単位は、種を毎回残して関連文書を割る",
+      "position": 10,
+      "section_id": "dl-s8hc7m"
+    },
+    {
+      "content_hash": "9f587e0525531040aecbdc0cca4a75430632b34939761ddbf2a01d342ca38137",
+      "heading": "FNC-409: 統合後の所見と評価は、単位の `review_id` との組で識別する",
+      "position": 17,
+      "section_id": "dl-paxpqs"
+    },
+    {
+      "content_hash": "a5d5f7a69ed63cea6e893e971a723397a063d65a7d31b5a429b31c6939a54c67",
+      "heading": "5. 限界",
+      "position": 20,
+      "section_id": "dl-4en3tm"
+    },
+    {
+      "content_hash": "d02112888c7bc0729106da7bdd22aff1c0121ef6163a2aa688c95e7d46d9a902",
+      "heading": "FNC-405: 単位ごとに、独立した reviewer と evaluator の往復として回す",
+      "position": 12,
+      "section_id": "dl-mrtbfa"
+    },
+    {
+      "content_hash": "d389001f018b3f137e9eae04169adb28a1d68aea91e56f0b89100be746f7a1fc",
+      "heading": "1. 判断の分け方",
+      "position": 5,
+      "section_id": "dl-s5saa4"
+    },
+    {
+      "content_hash": "d8a1adc0ce26e25af7bf106f3eef1d8cfcad72201b2fb58a74b9c5d7e883aac6",
+      "heading": "対象システムの性質",
+      "position": 2,
+      "section_id": "dl-fvrbf6"
+    },
+    {
+      "content_hash": "df5078b47e2f79e2ab261ef9356f323b8d3853cacd8f9aca28a10fdac2642c6d",
+      "heading": "FNC-403: 関連は、文書は意味の検索で、コードは構造で求める",
+      "position": 9,
+      "section_id": "dl-93m0ze"
+    },
+    {
+      "content_hash": "ec978ece273860a1a12e119ca6074b4deac0f27c4beb3c7bc2e32249c7cc1a3a",
+      "heading": "FNC-401: 判断を単独の検査と関係の検査に分ける",
+      "position": 6,
+      "section_id": "dl-g62bej"
+    },
+    {
+      "content_hash": "efb1ee65a8913fefb948b9631267d97fa6df7fd9e17e50d1b4c042ad371d7376",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "dl-qmprhh"
+    },
+    {
+      "content_hash": "f58a475d8e48d8e945f16c83e899622fa5ab5cbf0abf14945c345affe7648454",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "dl-r5rfhb"
+    },
+    {
+      "content_hash": "f65113a526a0ae18501b793f2c5c3872bc2376b671a1413324f87a80389e2675",
+      "heading": "REQ-036 review の分割実行 要件定義書",
+      "position": 0,
+      "section_id": "dl-t30pzm"
+    }
+  ],
+  "summary": [
+    "概要: 大きな変更でも対象のすべてを誰かが読む。本体が分割・検索・統合を担い、reviewer と evaluator の契約は変えない",
+    "差分開発として REQ-029 の FNC-312・DM-301・FNC-302・FNC-318 の意味を変える",
+    "用語: 単位・持ち分・参照用の文書・単独の検査・関係の検査・種・関連文書",
+    "FNC-401: 判断を単独の検査と関係の検査に分け、関係の検査は分けずに網羅する",
+    "FNC-402〜404: 対象のファイルごとに種と関連文書の単位を作る。持ち分は 6 ファイル前後を目安とし、大きい単位は種を残して関連文書を割る",
+    "FNC-405〜408: 単位ごとに固有の review_id で往復を回す。持ち分は全文読み、全対象が持ち分になることを script が検証する",
+    "FNC-409〜411: 統合後の所見は review_id と finding_id の組で識別し、吟味・提示・修正・終端は全単位を合わせて判断する",
+    "FNC-412: 検索の見落としなど残る見落としを既知の限界として記録する",
+    "検証方法とエラーケース（持ち分漏れ・検索不能・単位の失敗は回復不能）"
+  ],
+  "tasks": [
+    "review の分割実行の設計",
+    "review SKILL の実装・改修",
+    "対象の列挙と網羅検証 script の実装",
+    "大きな差分・ブランチのレビュー実行",
+    "reviewer・evaluator の依頼契約の確認",
+    "レビュー結果の統合・終端判断の実装",
+    "REQ-029 との差分の merge"
+  ],
+  "title": "REQ-036 review の分割実行 要件定義書"
+}

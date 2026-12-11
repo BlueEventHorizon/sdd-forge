@@ -1,31 +1,26 @@
 {
-  "applied_hash": "084894e5104bd1ba6ad5b40935743427970faca2aede89af6b6a92832036a475",
-  "content_hash": "084894e5104bd1ba6ad5b40935743427970faca2aede89af6b6a92832036a475",
+  "applied_hash": "17b0d69ef596de617ccb5ebc0d6a18d6821732b0077dd6385383eaa9c2fb7ce6",
+  "content_hash": "17b0d69ef596de617ccb5ebc0d6a18d6821732b0077dd6385383eaa9c2fb7ce6",
   "doc_link_id": "DLID-5c0nw4er6es2",
   "keywords": [
-    "interactive requirements",
-    "draft first",
-    "differential development",
-    "temporary-feature",
-    "doc_status draft",
-    "glossary",
-    "TBD",
-    "anti-patterns",
+    "対話型要件定義",
+    "要件定義書",
+    "ドラフト",
+    "差分開発型",
+    "純粋追加型",
+    "一時マーカー",
+    "add_feature_marker.py",
+    "doc_status",
+    "未確定事項",
     "start-requirements"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_interactive_workflow.md",
-  "purpose": "Interactive requirements workflow that drafts a requirements document first and refines it through dialogue with the user when no Figma or screen design exists, for new apps or feature additions.",
+  "purpose": "Figma や画面設計書が無い状態で、要件定義書のドラフトを先に書き、ユーザーとの対話で仕上げる対話型要件定義ワークフロー（Phase 0〜5、対話の基本原則、特例ルール）を定める。",
   "references": [],
   "sections": [
-    {
-      "content_hash": "0075e02daa65d558ab62583f6aad4cb9325d4dd42b214f4d5f614547105c5b7f",
-      "heading": "Phase 4: ドラフトを前提とした議論と仕上げ",
-      "position": 17,
-      "section_id": "DLID-3m8yprq31gww"
-    },
     {
       "content_hash": "0295d8024a7e45c0750ba6f6853229aba541fe9478025e76f8b92516fabfb551",
       "heading": "質問テンプレート集",
@@ -37,6 +32,12 @@
       "heading": "Phase 1: ルール・既存資産の取得",
       "position": 7,
       "section_id": "DLID-b77n03b8e93v"
+    },
+    {
+      "content_hash": "11d37117d259da40b76b2356ee110cb35206d658286dbc7ce23f22ba9c905ef7",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "12e8a9b50480da700933d339d463b1ed9119e22ad5b92cfd43d88be9d76e6479",
@@ -99,6 +100,12 @@
       "section_id": "DLID-nc67gt3sk2yx"
     },
     {
+      "content_hash": "2f6f719a1f6a65533701487472bf9bf76bc9f70e95beb320027d754621b9b427",
+      "heading": "4.4 型の再判定と一時マーカーの付与",
+      "position": 27,
+      "section_id": "DLID-5rqytx6dabv1"
+    },
+    {
       "content_hash": "30bcf30eaf4b9f58a312601aa5f4caa62a9e284df4b5a31ea2c9da02e43e8812",
       "heading": "型の再判定",
       "position": 28,
@@ -151,12 +158,6 @@
       "heading": "システム的 feature の場合: 探索順を厳守",
       "position": 24,
       "section_id": "DLID-pcsskvz2vnr9"
-    },
-    {
-      "content_hash": "5dd1e68c60668eb359d8528fb6f475334052275c0e459267ce7e22ffa68cb551",
-      "heading": "一時マーカーの付与",
-      "position": 29,
-      "section_id": "DLID-yt29b0spt2qe"
     },
     {
       "content_hash": "635b22ffd867b351fe0c32653e82676137290a9f343742fda3075593bb8f6263",
@@ -219,12 +220,6 @@
       "section_id": "DLID-jnqe95bckn7e"
     },
     {
-      "content_hash": "9686ba91beaee84ff6307fe9958415406e3a8dbd586c95ebebee26ee800f9f50",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
-    },
-    {
       "content_hash": "9b635521c8b5580f7175ff574067252838c8c08e7d99ade0e4af5baf99bbc264",
       "heading": "5. スコープ管理",
       "position": 43,
@@ -247,6 +242,12 @@
       "heading": "6. 歴史的記録を文書に残さない",
       "position": 44,
       "section_id": "DLID-xb6aeskf2gd4"
+    },
+    {
+      "content_hash": "aad033ca3bf0907fe13778bc5e2ca890c2b62ebdfd91a048835f2a3acf727dbe",
+      "heading": "Phase 4: ドラフトを前提とした議論と仕上げ",
+      "position": 17,
+      "section_id": "DLID-3m8yprq31gww"
     },
     {
       "content_hash": "b2dc97535266a791686223505a2642eb9b176b0ed596c8cedf0f8d64c4f12ed1",
@@ -277,6 +278,12 @@
       "heading": "アンチパターン",
       "position": 47,
       "section_id": "DLID-y3r3w0p2x4xr"
+    },
+    {
+      "content_hash": "cd546653178d5fcfbf266dd6d7926273e2389cb19450024596e5d2d3e8ae9cc6",
+      "heading": "一時マーカーの付与",
+      "position": 29,
+      "section_id": "DLID-yt29b0spt2qe"
     },
     {
       "content_hash": "ce2e85003e6efd92f48d9da4837c2f05dc89f3fbcff12a9ddf6550591f381ef4",
@@ -333,12 +340,6 @@
       "section_id": "DLID-aywafe8zghjm"
     },
     {
-      "content_hash": "f4d86b7a8729d028dd9f7be0b39a4250dd160f59b04e53759aa988537459098d",
-      "heading": "4.4 型の再判定と一時マーカーの付与",
-      "position": 27,
-      "section_id": "DLID-5rqytx6dabv1"
-    },
-    {
       "content_hash": "f536e6d9061d0c386b7059cb024974a7fecb89d4042f30c40e081fe6723f6201",
       "heading": "5.7 完了案内",
       "position": 37,
@@ -358,24 +359,25 @@
     }
   ],
   "summary": [
-    "Required reading list including additive development spec, frontmatter format, requirement format and error classification",
-    "Phase 0: confirm what is known from prior conversation and decide whether the work is entirely new",
-    "Phase 1: fetch rules and existing assets via search skills, investigate external information",
-    "Phase 2: confirm vision, value, scope, constraints and impact",
-    "Phase 3: judge pure-additive versus differential type with approval, decide placement, number IDs, write draft with doc_status draft",
-    "Phase 4: discuss the draft, scenarios, screen lists, glossary, layered exploration order, write requirements, re-judge type and add temporary marker",
-    "Phase 5: quality checks, TBD organization, AI review, remove draft status, DB update, commit, completion guidance",
-    "Dialogue principles and anti-patterns specific to requirements definition",
-    "Special rules for unresolved items (TBD) and review severity table",
-    "Question templates and deliverables list per phase"
+    "必須文書の一覧と、ドラフト先行で対話して仕上げるワークフローの目的・対応ケース",
+    "Phase 0: 壁打ちの内容の確認と、既存の要件定義書の有無による完全新規の判定",
+    "Phase 1: query-db-rules・query-db-specs によるルール・既存資産の取得と外部情報の調査",
+    "Phase 2: ビジョン・価値・スコープの確認項目",
+    "Phase 3: 純粋追加型と差分開発型の判定と承認、置き場の決定、next-spec-id による ID 採番、doc_status: draft のドラフト作成",
+    "Phase 4: 体験フロー、用語集、探索の積み上げ順、要件の作成、型の再判定と add_feature_marker.py による一時マーカー付与",
+    "Phase 5: 品質チェック、未確定事項の整理、/forge:review の --auto 実行、update-db-specs、commit、完了案内",
+    "対話の基本原則（視覚的確認・未確定の許容・What に集中・段階的提示・スコープ管理・履歴を残さない・整合チェック）",
+    "要件定義固有のアンチパターンと、未確定事項（TBD）・レビュー時の重要度に関する特例ルール",
+    "Phase ごとの質問テンプレート集と成果物一覧"
   ],
   "tasks": [
-    "Creating requirements from scratch through dialogue",
-    "Adding a feature to an existing app requirements set",
-    "Judging pure-additive versus differential development type",
-    "Running start-requirements in interactive mode",
-    "Managing TBD items in requirements documents",
-    "Reviewing requirements for ambiguity and How leakage"
+    "対話型の要件定義書の作成（新規アプリ・既存アプリへの機能追加）",
+    "start-requirements スキルの実行",
+    "要件定義書のドラフト作成と議論による仕上げ",
+    "純粋追加型・差分開発型の判定と一時マーカーの付与",
+    "要件 ID の採番と要件定義書の置き場の決定",
+    "要件定義書の品質チェックと AI レビューの実施",
+    "対話型要件定義のワークフロー文書の改訂"
   ],
   "title": "対話型要件定義ワークフロー"
 }

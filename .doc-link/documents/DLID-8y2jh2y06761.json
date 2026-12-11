@@ -1,21 +1,20 @@
 {
-  "applied_hash": "8c5971b68aaf33b618cf6c35a00c0ec23490d1e1a118f1f343443bdec3b118b3",
-  "content_hash": "8c5971b68aaf33b618cf6c35a00c0ec23490d1e1a118f1f343443bdec3b118b3",
+  "applied_hash": "50ae36c7d841a9f888147af16d04d8057678646dd25f9ee9509d969d484728b8",
+  "content_hash": "50ae36c7d841a9f888147af16d04d8057678646dd25f9ee9509d969d484728b8",
   "doc_link_id": "DLID-8y2jh2y06761",
   "keywords": [
-    "requirements document",
-    "principles",
-    "responsibility",
-    "what vs how",
-    "additive development",
-    "stakeholders",
-    "lifetime"
+    "要件定義書",
+    "作成原則",
+    "責務",
+    "差分開発",
+    "存在期間",
+    "ステークホルダー"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_principles_spec.md",
-  "purpose": "Generic principles for writing requirements documents when no project-specific rules exist: defines what a requirements document is, its responsibility, lifetime, and revision via additive development.",
+  "purpose": "プロジェクト固有のルールが無いときに参照する、要件定義書の汎用の作成原則として、責務・書かないもの・存在期間・改訂を定める。",
   "references": [
     {
       "check": {
@@ -23,13 +22,13 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 2,
-      "recorded_content_hash": "3be39e634c1c",
-      "recorded_path": "additive_development_spec.md",
+      "recorded_content_hash": "7e02540cad74",
+      "recorded_path": "additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
-      "target_section_id": null
+      "target_section_id": "DLID-rx6fnkscmxnf"
     },
     {
       "check": {
@@ -39,7 +38,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "c05edc5d1de7",
+      "recorded_content_hash": "f4cd0d805bdd",
       "recorded_path": "requirement_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c13gr4qbk4vm",
@@ -62,31 +61,32 @@
   ],
   "sections": [
     {
-      "content_hash": "6d1bd16f636443b599f54061bd5d87d1c7c40392e2db9da060f7d47cd788d53a",
-      "heading": "要件定義書 作成原則",
-      "position": 0,
-      "section_id": "DLID-ayakhapp41gd"
-    },
-    {
-      "content_hash": "ef7ad51f1cb4c534531c232dc574801ce2d7a29d6f40ec73fb92de27a79ea8ae",
+      "content_hash": "1e4cbc472a0d5974fbb9af806a3fa8b63df4777020c4948ae70d549aff9d7a3b",
       "heading": "要件定義書の定義",
       "position": 1,
       "section_id": "DLID-msg9bk6n4fcy"
+    },
+    {
+      "content_hash": "b902ce33968134c96bbe553c0d39c05a90ea5b018b5d222a85de38b2ca2d6307",
+      "heading": "要件定義書 作成原則",
+      "position": 0,
+      "section_id": "DLID-ayakhapp41gd"
     }
   ],
   "summary": [
-    "Declares the principles as generic fallback; project-specific rules take precedence",
-    "Points to the requirement format template and the spec/design boundary guide",
-    "Responsibility: write what to build from the user viewpoint, with value for stakeholders",
-    "Excludes implementation methods, except already-decided matters stated concretely",
-    "Lifetime is permanent but not immutable",
-    "Revision through additive development; old document not rewritten during implementation and merged afterward"
+    "要件定義書の責務（ユーザー視点で何を作るかを書く）",
+    "読者はステークホルダー全員であること",
+    "書かないもの（実装方法は設計書の責務。選択の余地が無い決定済み事項は書く）",
+    "存在期間は恒久だが不変ではないこと",
+    "差分開発による改訂と、旧要件定義書の merge 時の改訂",
+    "プロジェクト固有ルールがある場合はそちらを優先すること"
   ],
   "tasks": [
-    "Writing a requirements document",
-    "Reviewing a requirements document",
-    "Deciding what belongs in requirements",
-    "Revising requirements via additive development"
+    "要件定義書の作成",
+    "要件定義書のレビュー",
+    "要件と設計の書き分けの判断",
+    "差分開発での要件定義書の改訂",
+    "要件定義書の修正"
   ],
   "title": "要件定義書 作成原則"
 }

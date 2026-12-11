@@ -6,7 +6,7 @@ doc_link_id: DLID-e9tn4760zpw5
 
 > SoT: [review_priorities_spec.md][review-priorities-spec]
 > 重大度判定 / グレーゾーン許容範囲は委譲先 principles 側を参照すること。本ファイルは判断を持たない。
-> severity は委譲先 principles の重大度カタログから取得する ([review_priorities_spec.md][review-priorities-spec] §2.2)。
+> severity は委譲先 principles の重大度カタログから取得する ([review_priorities_spec.md §2.2][review-priorities-spec-2-2])。
 > uxui 種別の主要 SoT (HIG / プロジェクト固有デザインシステム規約) は当面未整備のため、暫定的に [document_style_guide.md][document-style-guide] + プロジェクト固有 rules で代替する（内蔵ルールへのフォールバック）。
 
 ## 1. SSOT参照 DLID-h91yy7cte039
@@ -33,11 +33,11 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 ## 3. 判定ルール DLID-9vhfq2kspkkw
 
-| recommendation | 採用条件                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `fix`          | 規範違反であり、修正による副作用が限定的な場合                                                              |
-| `create_issue` | ルール未整備で発見した場合 ([review_priorities_spec.md][review-priorities-spec] §4 の 3 条件をすべて満たす) |
-| `skip`         | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当)                                       |
+| recommendation | 採用条件                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| `fix`          | 規範違反であり、修正による副作用が限定的な場合                                                                |
+| `create_issue` | ルール未整備で発見した場合 ([review_priorities_spec.md §4][review-priorities-spec-4] の 3 条件をすべて満たす) |
+| `skip`         | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当)                                         |
 
 ### `recommendation: create_issue` の 3 条件 DLID-g55zarnetzfj
 
@@ -49,6 +49,8 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "faa6829aef4b DLID-dcec6pr177c9"
-[document-style-guide]: ../document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
+[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"
+[review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0 DLID-87csh9eqpyq5"
+[review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
+[document-style-guide]: ../document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"

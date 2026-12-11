@@ -6,7 +6,7 @@ doc_link_id: DLID-0nfgax46wehg
 
 ## 概要 DLID-fw22p0f4sy1n
 
-forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-specs`（以下、wrapper）は、文書検索と索引更新の backend を doc-link の 1 本とする。
+forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-specs`、`update-db-links`、`resolve-db-ids`（以下、wrapper）は、文書検索・索引更新・参照の保守・識別子の解決の backend を doc-link の 1 本とする。
 検索基盤（doc-db か ToC）の切り替えは doc-link が所有する。forge は検索基盤を選ばず、切り替えのための設定も持たない。
 利用者は、検索基盤を意識せずに検索・索引更新を利用できる。
 
@@ -14,7 +14,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ### 対象 DLID-0m8d1t1k3wt9
 
-- 4 つの wrapper
+- 6 つの wrapper
 - doc-link が返した結果の、利用者への伝達（検索基盤の切り替え、索引の鮮度、結果が取りこぼしうること）
 - 索引が未整備で検索が成立しない場合の整備（利用者の承認を伴う）
 - 索引の更新に伴う、対象文書への識別子（DLID）の書き込み
@@ -35,12 +35,12 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ## 用語 DLID-s3tv2922rc2p
 
-| 用語     | 定義                                                            |
-| -------- | --------------------------------------------------------------- |
-| wrapper  | forge が提供する `query-db-*` または `update-db-*` のいずれか   |
-| doc-link | 文書に識別子を付けて索引を作り、文書を検索する外部のプラグイン  |
-| 検索基盤 | doc-link が文書を探すために使う仕組み。doc-db か ToC のいずれか |
-| DLID     | doc-link が文書と見出しに付ける、変わらない識別子               |
+| 用語     | 定義                                                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| wrapper  | forge が提供する `query-db-*`・`update-db-*`・`resolve-db-ids` のいずれか（`update-db-*` は `update-db-links` を含む） |
+| doc-link | 文書に識別子を付けて索引を作り、文書を検索する外部のプラグイン                                                         |
+| 検索基盤 | doc-link が文書を探すために使う仕組み。doc-db か ToC のいずれか                                                        |
+| DLID     | doc-link が文書と見出しに付ける、変わらない識別子                                                                      |
 
 ## 機能要件 DLID-jpxgz3d2895a
 
@@ -54,6 +54,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 ### FNC-002 query の実行 DLID-0s750xdjzg2m
 
 - `query-db-rules` と `query-db-specs` は、検索のタスクを doc-link に渡し、返った文書の一覧を返す。
+- 検索のタスク（引数）は必須である。空、または空白だけのとき、query wrapper は、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする。検索していないので、空の結果で代えない。親の文脈から検索のタスクを補わない。
 - **query wrapper は索引を整備する手順を持たない。** 索引の維持は `update-db-*`（FNC-003）の責務である。
 - 索引が現物の文書と合っているかの検査は、doc-link が検索の前に行う。古いときに再構築するかの確認と、再構築も doc-link が行う（BL-002）。
 - 索引が未整備で検索そのものが成立しない場合、query wrapper は利用者の承認を得て、`update-db-*` に整備させ、完了後に検索を実行する（BL-004）。
@@ -78,6 +79,21 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - query wrapper は、実在しないパスを検索結果から除外した場合、その件数を利用者へ通知する。
 - update wrapper は、対象文書に DLID を書き込んだ場合、書き込んだ文書と件数を利用者へ通知する。
 - wrapper は、処理を完了できない場合、doc-link が返した失敗理由を利用者へ通知する。
+
+### FNC-005 識別子の解決 dl-yyhwf3
+
+- `resolve-db-ids` は、DLID の並びを doc-link に渡して解決し、DLID ごとに、現在の文書のパスと、文書の中の行の範囲を返す。計画書が要件を DLID で指すため、実装のときに要件定義書と要件の節の位置を得るのに使う。
+- 範囲は、節なら見出しの行から、次の同位以上の見出しの手前まで、文書なら全体とする。見出しが記録されたパスの文書にちょうど 1 つ無いときは、位置を確かめられないこととして返す。
+- 引数（DLID の並び）は必須である。空、または空白だけのとき、doc-link を呼ばず明示エラーとする。
+- doc-link が解決できなかった DLID（記録されたパスに無い・記録が無い）は、そのとおり返す。grep やファイル名の照合で別の場所を探して補わない。記録されたパスの外にある写しを、本物と取り違えるためである。
+- `resolve-db-ids` は索引を更新しない。解決できない DLID があるとき、索引の更新（`update-db-*`）を利用者へ促す。
+
+### FNC-006 参照の title の記入 dl-s4ksjn
+
+- `update-db-links` は、指定された category の文書の参照（リファレンスリンク）を doc-link で検査し、title を持たないリンクの定義に、doc-link が示した title（参照先の内容の記録と識別子）を書き込む。フラグメントが、見出しに識別子を付ける前のアンカーのままのものは、doc-link が示した現在のアンカーへ一緒に直す。
+- 書き込む値は doc-link が決めたものであり、判断が要らないため、書き込みの前に承認を求めない。
+- 既にある title、インラインリンク、パスやアンカーの不一致、参照先が見つからない参照は書き換えない。いずれも参照元を読んで判断する必要があるため、件数と一覧を利用者へ伝える。
+- `update-db-*` は、DLID の付与の後、索引の構築の前に `update-db-links` を呼ぶ。title は文書の中身であり、索引の構築の後に書くと、索引が構築した直後に古くなるためである。`update-db-links` は索引を更新しない。
 
 ## 業務ルール DLID-rxptrkj7d4r1
 
@@ -160,9 +176,10 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 | doc-link の検索または索引の構築が失敗した               | 回復不能 | doc-link が返した内容をそのまま報告する。他の手段で代替しない              |
 | doc-link が設定ファイルを受理できない                   | 回復不能 | doc-link が返したファイルと箇所を報告する。既定へ黙って落ちない            |
 | `update-db-*` に引数が渡された                          | 回復不能 | 引数を受け付けないことを伝えて終了する。黙って無視しない                   |
+| `query-db-*` の検索のタスク（引数）が空                 | 回復不能 | doc-link を呼ばず、検索のタスクが無いことを伝える明示エラー。補わない      |
 
 ## 未確定事項 DLID-42pcybj3x14n
 
 現時点で未確定事項はない。
 
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

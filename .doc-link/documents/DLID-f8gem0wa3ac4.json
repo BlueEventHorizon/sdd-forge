@@ -1,24 +1,24 @@
 {
-  "applied_hash": "59241ebe17cb669fbd04970e15648e8a55a1c3847350a51814f14f614f9ac67f",
-  "content_hash": "59241ebe17cb669fbd04970e15648e8a55a1c3847350a51814f14f614f9ac67f",
+  "applied_hash": "e56703bbf534862262ff4c421734dae5d739a7ec0ccf57ace0031b676275a0e6",
+  "content_hash": "e56703bbf534862262ff4c421734dae5d739a7ec0ccf57ace0031b676275a0e6",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
+    "DES-088",
+    "REQ-034",
+    "オーケストレータ",
     "executor agent",
-    "orchestrator",
-    "task execution unit",
-    "task group",
-    "state transition",
-    "task context",
-    "plan JSON",
-    "result inspection",
-    "REQ-034"
+    "タスク実行単位",
+    "タスクグループ",
+    "状態遷移",
+    "タスクコンテキスト",
+    "結果検査"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
-  "purpose": "Design document for the start-implement skill: defines responsibilities, behaviors, contracts and algorithms that realize REQ-034 for orchestrating task implementation, review, state transitions and error handling.",
+  "purpose": "REQ-034 の要件を実現する /forge:start-implement の構造と振る舞いを定める設計書。計画書のタスク選択・状態遷移・executor agent への委任・結果検査・レビュー・完了後の案内を規定する。",
   "references": [
     {
       "check": {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "2f1bdcf996ea",
+      "recorded_content_hash": "65c7306739b1",
       "recorded_path": "../../forge/design/DES-074_plan_format_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-42wh7646hjhq",
@@ -113,16 +113,28 @@
       "section_id": "DLID-9c3ejst78wra"
     },
     {
+      "content_hash": "10085a7e480525abe8050571fef5b4d2cfaedaafd13f942c8ed22586533daaf8",
+      "heading": "5. 契約",
+      "position": 14,
+      "section_id": "DLID-qtmtm50gcdkc"
+    },
+    {
       "content_hash": "10959415a17e7f07c44d48e9c634611504a141b8617a3f032eb50a701b2a724f",
       "heading": "4.7 計画書の検査（SC-25）",
       "position": 13,
       "section_id": "DLID-hra0za8q8gek"
     },
     {
-      "content_hash": "22bc6b55c664272d59e91ebab0e89d46b446f3af4ca8356eedd614671c6a44ff",
-      "heading": "2. シナリオ表",
-      "position": 2,
-      "section_id": "DLID-37kff0mb98wh"
+      "content_hash": "15b2c238e5679b7403c918fe95626b11f1526414cfd6ad36f1851275654adfc9",
+      "heading": "1. 設計の範囲と前提",
+      "position": 1,
+      "section_id": "DLID-1zcdfh1xkhbh"
+    },
+    {
+      "content_hash": "16b872ebe3bc6cf6823dc76038f80e9059406ed311134ab2bd1aa0d4ef7270b5",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
     },
     {
       "content_hash": "2371ed73d5ca7287703ac893164407cb1970c82b9c1bcc1883543a090ae2bf28",
@@ -161,12 +173,6 @@
       "section_id": "DLID-jp159vc8bqkb"
     },
     {
-      "content_hash": "3631e9d6e9eeea3a575bc98f78d45d65065337b0d84b8effb977de886926535f",
-      "heading": "4.6 完了後（SC-24）",
-      "position": 12,
-      "section_id": "DLID-kvk757yk9gc9"
-    },
-    {
       "content_hash": "39a6ad187adddb008edfe850240fbc1ea350837f10e967d45c1b0123974dd560",
       "heading": "計画書検査（種別: Script。呼び出し元: `/forge:start-plan`）",
       "position": 21,
@@ -177,6 +183,12 @@
       "heading": "4.5 エラーと再実行（SC-11・13・15・16・23）",
       "position": 11,
       "section_id": "DLID-r5hre426j119"
+    },
+    {
+      "content_hash": "3a989ba727caa4bb2f4af3aef13d67016413472cef00fe55dd42e5f92b0e68b9",
+      "heading": "6.3 アルゴリズム",
+      "position": 38,
+      "section_id": "DLID-d84vr5bqpr5c"
     },
     {
       "content_hash": "412f29f739f06bb2100876e1a213fd64da024f99eb1027170b55cd7869797ebf",
@@ -197,6 +209,12 @@
       "section_id": "DLID-0ptcrsakz8r0"
     },
     {
+      "content_hash": "46490227fa362b07337332c43e982420d78737f29208278ea567405abe1b9105",
+      "heading": "4.6 完了後（SC-24）",
+      "position": 12,
+      "section_id": "DLID-kvk757yk9gc9"
+    },
+    {
       "content_hash": "4ff80efe9dfc544f7ded84954f6c86089c2fb0144ebcc90c2a7c9644bcbec682",
       "heading": "文脈作成（種別: Script）",
       "position": 24,
@@ -215,34 +233,10 @@
       "section_id": "DLID-vq1k331dghzn"
     },
     {
-      "content_hash": "557598af9eb05c016054833310df617abef6228c327efa278ec8d66006e3656f",
-      "heading": "必読収集の土台",
-      "position": 42,
-      "section_id": "DLID-216c95kf63wz"
-    },
-    {
-      "content_hash": "663664f1913643ae0ea3e7ec6af84037ce70b42600600a961cf08ac72d76380c",
+      "content_hash": "6963e3c1e29e8d69c2f1dcdb0af41946a6b7e37b0a8ce87a8f4651c46adb97f2",
       "heading": "5.2 モジュール表",
       "position": 16,
       "section_id": "DLID-frtgdfbp7q7f"
-    },
-    {
-      "content_hash": "6ac1e7fc00cfa4fee3f509cb843bda4eccbc21e1584ae3dd7ac82cb5152ec218",
-      "heading": "6.3 アルゴリズム",
-      "position": 38,
-      "section_id": "DLID-d84vr5bqpr5c"
-    },
-    {
-      "content_hash": "7007f21fea9a18e5f6f0608dca6eea29317f4fa88f6a5a2a77ab9b9a6c5a0e1c",
-      "heading": "6. 詳細設計",
-      "position": 30,
-      "section_id": "DLID-phzkga11f0m6"
-    },
-    {
-      "content_hash": "75f93ac57c4d731c4c734e5a1a210052a3229c672a2270be41d67b1434dc531b",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
     },
     {
       "content_hash": "78c74ba49f29406fbf47829cfee436a3f20f2d875eb2f0b8b8d65491e67b5dd6",
@@ -257,10 +251,10 @@
       "section_id": "DLID-5qtgc7rv7qxw"
     },
     {
-      "content_hash": "8e875c8abecca2b04933b6f84f458c3bf2e53d1313254aee8b13442b1270b864",
-      "heading": "6.4 AI で実現する処理の出力スキーマ",
-      "position": 48,
-      "section_id": "DLID-ksjrty2q94h6"
+      "content_hash": "842c7f21817642a31b42279fa50e511d76cbc88e6d7e048b9f2a507953e16d5a",
+      "heading": "6.1 手段と配置",
+      "position": 31,
+      "section_id": "DLID-x9kmdwcnrtk1"
     },
     {
       "content_hash": "8ed49862bb199455ab1fda31e6e4ce2f77638ea3d586b88619add253ce4bd627",
@@ -269,28 +263,16 @@
       "section_id": "DLID-m11z81yht912"
     },
     {
-      "content_hash": "934b8ad6e5d5e87ed1babf0a7ce52d1a9be1e9c3360050b048b56945b798dc30",
+      "content_hash": "9b2b4692b5f8acaf81a02483374f3987c1f53eb1f86ed5fdf3c1894d2db1028f",
       "heading": "5.3 AI で実現する処理の約束",
       "position": 29,
       "section_id": "DLID-12n3jdgd9s25"
     },
     {
-      "content_hash": "9b782ffda35a96153c01ccdc0accbec11146cb26393aeaa662332f994d117862",
-      "heading": "1. 設計の範囲と前提",
-      "position": 1,
-      "section_id": "DLID-1zcdfh1xkhbh"
-    },
-    {
-      "content_hash": "a0b382d25aefe9019eb2819e3665028e7df4d18339c85b4a42515a4120ed437d",
-      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
-      "position": 7,
-      "section_id": "DLID-wc1fhxcbc029"
-    },
-    {
-      "content_hash": "aa88791ef46d7cbe132689ab99778189de6f48f9fff1be4bc3005f3e50c52370",
-      "heading": "5. 契約",
-      "position": 14,
-      "section_id": "DLID-qtmtm50gcdkc"
+      "content_hash": "a6f8c0f69f4610991732b33c145d519998b508296ff6094abf1402dd4ad9db51",
+      "heading": "2. シナリオ表",
+      "position": 2,
+      "section_id": "DLID-37kff0mb98wh"
     },
     {
       "content_hash": "b16604caeab7d12d897f0b5b59cdc537aacc1a64a6e6e75dd05bd0896f78e132",
@@ -341,6 +323,12 @@
       "section_id": "DLID-64hzhrfc1ryn"
     },
     {
+      "content_hash": "c30e99a50e3cdc789013bf68b592688b9b20ccce45c04db60450d63a8f350fb3",
+      "heading": "必読収集の土台",
+      "position": 42,
+      "section_id": "DLID-216c95kf63wz"
+    },
+    {
       "content_hash": "c3b724b2104208885ce34cc862de1b41b9ec1bdf203b504fc613c7322e1bc1cb",
       "heading": "6.8 テスト",
       "position": 52,
@@ -353,10 +341,22 @@
       "section_id": "DLID-xc8cx9awebhb"
     },
     {
+      "content_hash": "cb7bdf855d471cb93acb1c66616fd0188fa449a4a19fe23df5d6b0908aba4049",
+      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
+      "position": 7,
+      "section_id": "DLID-wc1fhxcbc029"
+    },
+    {
       "content_hash": "cdcadffa95c7e795a6bdf6b6f3aeec0da758f007ada68b6952aa76f8e8b3df8e",
       "heading": "必読収集（種別: Script と検索の併用）",
       "position": 22,
       "section_id": "DLID-3s48qnqhv2xf"
+    },
+    {
+      "content_hash": "d6d62c67a5912f49e560e106258b168e2672e3daaaf564b924f30bcdc17b50c1",
+      "heading": "オーケストレータ（種別: AI。`/forge:start-implement` の SKILL.md が手順を持つ）",
+      "position": 17,
+      "section_id": "DLID-6reeafejf62y"
     },
     {
       "content_hash": "d8517f3fb4c86bf39e982bc4117d2344793347f036f6028391d5730c3baee24c",
@@ -371,16 +371,34 @@
       "section_id": "DLID-q1msdqnm74tq"
     },
     {
+      "content_hash": "dc8cfc0fd81a6986dd96531ff360b4b1bff44f8edf23ba30cdc2f88627b3c0c8",
+      "heading": "6.4 AI で実現する処理の出力スキーマ",
+      "position": 48,
+      "section_id": "DLID-ksjrty2q94h6"
+    },
+    {
       "content_hash": "de5565a7f2381e59a605afc4be8d52e3a00749faa748ca52f1fc82f04d52ce19",
       "heading": "状態の遷移",
       "position": 39,
       "section_id": "DLID-bppfx3g8070s"
     },
     {
+      "content_hash": "de8556ac1153cd36e5a243925b5f5e4169d14ca80e64321cb170cff0f48bf327",
+      "heading": "6. 詳細設計",
+      "position": 30,
+      "section_id": "DLID-phzkga11f0m6"
+    },
+    {
       "content_hash": "df96dfed1cf15c5615ea1399f68c18b785048a191438b4340875e187c5f2c435",
       "heading": "起動の状態",
       "position": 37,
       "section_id": "DLID-dgz6g7b6g1wd"
+    },
+    {
+      "content_hash": "e865ecf31ce7184092867b3cbc8d15dac0d8787ecf001b129fb80cc16a984969",
+      "heading": "4. 振る舞い",
+      "position": 6,
+      "section_id": "DLID-mh9z7mc5dfyf"
     },
     {
       "content_hash": "edca07cf1829e6e988c8196e69a0ad803d915c225371c55c8a25344f77de1d7d",
@@ -395,22 +413,10 @@
       "section_id": "DLID-se79wabf6zes"
     },
     {
-      "content_hash": "ef3fabeac5de1b27da21a335d7e412abc8a3e7f94abcfcc40ac9b2a9773008db",
-      "heading": "オーケストレータ（種別: AI。`/forge:start-implement` の SKILL.md が手順を持つ）",
-      "position": 17,
-      "section_id": "DLID-6reeafejf62y"
-    },
-    {
       "content_hash": "f061c8c30508aeb5c5598b5aa13a3c8386d522a4156aa9cdb5995cd36cdd5422",
       "heading": "タスクコンテキスト",
       "position": 34,
       "section_id": "DLID-8xh5hbmgewyg"
-    },
-    {
-      "content_hash": "f72b31d50166cf61908922c98cc10372a31fbcf391c0102cdefd9ad669869efb",
-      "heading": "6.1 手段と配置",
-      "position": 31,
-      "section_id": "DLID-x9kmdwcnrtk1"
     },
     {
       "content_hash": "f8100576d1a04faa960a072d052ca7b7f38c4bbc1651fa991e1f6738b0795931",
@@ -423,31 +429,29 @@
       "heading": "4.4 タスクグループの完了（SC-14）",
       "position": 10,
       "section_id": "DLID-ac7dd2cp8jz7"
-    },
-    {
-      "content_hash": "fd71c4c069b4e8a6d15117a557f96ec8e5f3681fd4d0b37c00b5ab88853bfbda",
-      "heading": "4. 振る舞い",
-      "position": 6,
-      "section_id": "DLID-mh9z7mc5dfyf"
     }
   ],
   "summary": [
-    "Scope and premises: realizes REQ-034 requirements, defines task execution unit",
-    "Scenario table SC-01 to SC-27 covering startup, selection, execution, review, failure and completion",
-    "Responsibility classes and class diagram: orchestrator, startup check, task selection, state transition, context creation, executor agent, result check, review request",
-    "Sequence diagrams for startup, preparation and implementation, completion of ungrouped tasks and task groups, error and rerun, post-completion",
-    "Contracts: shared data definitions, module tables with pre/post conditions and failure handling, AI output promises",
-    "Detailed design: means and placement, data structures (task context, selection result, startup state), algorithms for state transitions, selection, scope derivation, result inspection, review request",
-    "Output schemas for AI-driven processing and operating principles such as atomic plan writes and single source of truth",
-    "Executor agent edit-scope decision without allowlist, testing policy, and requirement traceability table"
+    "設計の範囲と前提（タスク実行単位の定義、入力で決まっている手段）",
+    "シナリオ表 SC-01〜SC-27（起動・選択・実装・レビュー・エラー・完了後）",
+    "責務とクラス図（オーケストレータ、状態遷移、タスク選択、文脈作成、結果検査ほか）",
+    "振る舞いのシーケンス図（起動と選択、準備と実装、タスクグループの完了、エラーと再実行、完了後）",
+    "共有データ定義（計画書、選択結果、タスクコンテキスト、executor agent の結果）",
+    "モジュール表（O-01〜O-09、CK-01、SEL-01、ST-01〜05、CH-01、RD-01、SP-01、CX-01〜03、EX-01、RS-01、RV-01、PD-01）",
+    "AI で実現する処理の約束と出力スキーマ",
+    "詳細設計（手段と配置、状態遷移図、タスク選択・範囲導出・結果検査・レビュー依頼のアルゴリズム）",
+    "動作の原理、executor agent の編集範囲、テスト方針",
+    "REQ-034 の各要件に対する追跡表"
   ],
   "tasks": [
-    "Implementing the start-implement skill and its scripts",
-    "Writing or modifying the executor agent definition",
-    "Designing plan state transitions and task selection logic",
-    "Reviewing start-implement design or implementation against REQ-034",
-    "Creating an implementation strategy for start-implement",
-    "Writing tests for state transition, selection, result inspection and context creation scripts"
+    "/forge:start-implement の実装・改修",
+    "start-implement の設計レビュー",
+    "計画書の状態遷移・タスク選択ロジックの実装",
+    "executor agent の定義・結果検査の実装",
+    "タスクコンテキスト（文脈作成）の実装",
+    "実装戦略書の作成",
+    "/forge:start-plan の計画書検査の組み込み",
+    "start-implement のテスト作成"
   ],
   "title": "DES-088 start-implement 設計書"
 }

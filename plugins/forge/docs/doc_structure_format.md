@@ -87,15 +87,15 @@ doc_types_map:
 
 #### specs カテゴリ DLID-ma7jpmd3d3xd
 
-| 名前          | 説明                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------- |
-| `requirement` | 機能・非機能要件                                                                      |
-| `design`      | 技術設計書、アーキテクチャ仕様                                                        |
-| `plan`        | 実装計画、ロードマップ、タスク分割。索引からは除外する（[plan の除外](#plan-の除外)） |
-| `adr`         | アーキテクチャ決定記録。feature ごとに 1 つの ADR ファイル                            |
-| `glossary`    | 用語集。構造・ID・ファイル名は [glossary_format.md][glossary-format]                  |
-| `api`         | API 仕様、エンドポイント定義                                                          |
-| `reference`   | 参考資料、データ辞書                                                                  |
+| 名前          | 説明                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------- |
+| `requirement` | 機能・非機能要件                                                                                        |
+| `design`      | 技術設計書、アーキテクチャ仕様                                                                          |
+| `plan`        | 実装計画、ロードマップ、タスク分割。索引からは除外する（[plan の除外](#plan-の除外-dlid-aa07qc727c6f)） |
+| `adr`         | アーキテクチャ決定記録。feature ごとに 1 つの ADR ファイル                                              |
+| `glossary`    | 用語集。構造・ID・ファイル名は [glossary_format.md][glossary-format]                                    |
+| `api`         | API 仕様、エンドポイント定義                                                                            |
+| `reference`   | 参考資料、データ辞書                                                                                    |
 
 #### rules カテゴリ DLID-jg0wvn3grtym
 
@@ -298,4 +298,4 @@ specs_files = resolve_files(config, "specs", project_root)
 forge の `/forge:update-db-rules` / `/forge:update-db-specs` が `resolve_doc_structure.py` で本ファイルから
 対象ディレクトリと除外を解決し、索引の更新に渡す。
 
-[glossary-format]: glossary_format.md "1252d41a14b3 DLID-z571pg6rda7f"
+[glossary-format]: glossary_format.md "94e03ef398ba DLID-z571pg6rda7f"

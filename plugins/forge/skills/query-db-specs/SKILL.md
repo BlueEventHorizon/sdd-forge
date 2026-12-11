@@ -32,6 +32,10 @@ allowed-tools: Skill, Read, Bash, AskUserQuestion
 
 ## Procedure
 
+### Step 0: 検索のタスクを確かめる
+
+この SKILL の引数は、検索のタスク（タスクの記述・自然文）であり、必須である。引数（Step 1 のコマンドの `<` と `>` の間）が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーで終了する。親の文脈から検索のタスクを補わない。検索していないので、空の結果（`Required documents:` だけの一覧）で代えない。
+
 ### Step 1: 検索する
 
 `Skill` ツールで `doc-link:query-docs` を **1 回だけ** 呼ぶ:

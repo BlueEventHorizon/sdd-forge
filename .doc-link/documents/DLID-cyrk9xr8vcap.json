@@ -1,24 +1,24 @@
 {
-  "applied_hash": "3be39e634c1c7c530c866982d67df159eaa0bf7251fa8cc7b23f2324f1926cba",
-  "content_hash": "3be39e634c1c7c530c866982d67df159eaa0bf7251fa8cc7b23f2324f1926cba",
+  "applied_hash": "64247bb954f54801d4d80cfdc53c334c753ab1e4e103309c5852fd3e5054db83",
+  "content_hash": "64247bb954f54801d4d80cfdc53c334c753ab1e4e103309c5852fd3e5054db83",
   "doc_link_id": "DLID-cyrk9xr8vcap",
   "keywords": [
-    "additive development",
-    "differential feature",
-    "feature namespace",
-    "temporary-feature",
+    "追加開発",
+    "差分開発",
+    "feature",
+    "フィーチャー",
     "merge",
-    "old spec replacement",
-    "pure addition",
-    "brand new",
-    "worktree isolation",
-    "spec meaning change"
+    "temporary-feature",
+    "旧仕様",
+    "完全新規",
+    "純粋追加型",
+    "名前空間"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/additive_development_spec.md",
-  "purpose": "Defines criteria and procedures for the additive development workflow: when to use a feature namespace, how old and new specs are replaced, what not to rewrite, and how to merge.",
+  "purpose": "既存プロジェクトに機能を追加する「追加開発」ワークフローについて、フィーチャーの型の判定基準、旧仕様の置き換え、書き換え禁止の範囲、merge の定義と手順を定める。",
   "references": [
     {
       "check": {
@@ -117,16 +117,10 @@
       "section_id": "DLID-skde8863xdvt"
     },
     {
-      "content_hash": "6fe6066f2e9f031f3cd25c974ec4e5f79ead90e004746cda2824ac1adfe627bb",
-      "heading": "feature 不要の除外条件（両方を満たす場合のみ）",
-      "position": 12,
-      "section_id": "DLID-ewqgt5b9d55w"
-    },
-    {
-      "content_hash": "709befbd4c714e20d78b2e86651c2ffcdff3afbefb464ca101cfe5e0071b337b",
-      "heading": "1. 適用条件（いつ差分開発として feature を使うか）",
-      "position": 10,
-      "section_id": "DLID-7mman45bq4r2"
+      "content_hash": "730b3d3f8ca7428b4c1a97ad5fb287e42cb5cdff52703d178638dc07f36cc0bc",
+      "heading": "追加開発ワークフロー仕様",
+      "position": 0,
+      "section_id": "DLID-gaykhs6rgh9b"
     },
     {
       "content_hash": "7e02540cad744654edcbed36c2be2de4ba87f046da6a3cf2595ad480cc58042f",
@@ -165,6 +159,12 @@
       "section_id": "DLID-2326hh69ht5r"
     },
     {
+      "content_hash": "bbbac62e2bf2915d958771a4738302e073b4c34003ffcbf969630b4745b6bd10",
+      "heading": "feature 不要の除外条件（両方を満たす場合のみ）",
+      "position": 12,
+      "section_id": "DLID-ewqgt5b9d55w"
+    },
+    {
       "content_hash": "bc044a7f3112733dad685d65f6da012250fb102f0b2a27f4fb0c80bcc8731a78",
       "heading": "6. frontmatter 定義",
       "position": 24,
@@ -175,6 +175,12 @@
       "heading": "要件定義と設計で型は一致するとは限らない",
       "position": 3,
       "section_id": "DLID-dzprz7k4m6nh"
+    },
+    {
+      "content_hash": "ce26fe1673d76e141ce56f29ecb954d55f8917f8884c61ec2938785f9190e227",
+      "heading": "1. 適用条件（いつ差分開発として feature を使うか）",
+      "position": 10,
+      "section_id": "DLID-7mman45bq4r2"
     },
     {
       "content_hash": "cf2fbd23b899183f19b7bd61536749abbd143619f778a36c35f17a2378d81d27",
@@ -189,12 +195,6 @@
       "section_id": "DLID-dtrrak28t13r"
     },
     {
-      "content_hash": "dc8240613ac7652af55ab4fadbe52f73bf1cf7d76dae4e5c50306dc4d7395e41",
-      "heading": "追加開発ワークフロー仕様",
-      "position": 0,
-      "section_id": "DLID-gaykhs6rgh9b"
-    },
-    {
       "content_hash": "e71e38658a9fcbd94715db8e6fa6b509687649c1404480ea5087aff86d48cbbe",
       "heading": "フィーチャー名が不要な場合",
       "position": 5,
@@ -202,25 +202,26 @@
     }
   ],
   "summary": [
-    "Feature as a namespace and three types: brand new, purely additive, differential",
-    "Requirements and design types are judged separately and may differ",
-    "When feature names are needed or unnecessary, and the ban on AI renaming them",
-    "Applicability: judged by whether spec meaning changes, not by document operation form or change label",
-    "Exclusion conditions for small changes and qualitative red flags",
-    "Unconditional replacement of old specs by additive documents during implementation",
-    "Do not rewrite old spec documents during implementation; implementation code is not constrained",
-    "Isolated working copy (worktree) for implementation",
-    "Merge definition, scope-based decision on what to move or keep separate, and merge steps",
-    "Frontmatter definition delegated to frontmatter_format"
+    "フィーチャーは要件群を区別する名前空間であり、機能名とは異なる",
+    "既存仕様との関係による 3 つの型（完全新規・純粋追加型・差分開発型）を文書の種別ごとに判定する",
+    "差分開発型は新旧 2 つの仕様が並行し、実装を経て 1 つへ統合される時間軸を持つ",
+    "フィーチャー名が不要な場合（完全新規）と必要な場合、AI によるフィーチャー名の置き換え禁止",
+    "仕様の意味が変わるかで feature の要否を判定し、不具合の修正は差分開発に当たらない",
+    "feature 不要の除外条件（規模が小さく、質的レッドフラグに該当しない）",
+    "実装期間中、旧仕様は条件を付けずに差分開発側の文書へ置き換わっているものとして扱う",
+    "実装期間中は旧仕様の文書を書き換えず、実装は隔離した作業コピーで行う",
+    "merge は意味の統合であり、スコープが同じ内容だけを旧仕様側へ移す",
+    "merge の手順と、frontmatter 定義（frontmatter_format.md が真実源）への参照"
   ],
   "tasks": [
-    "Deciding whether a change needs a differential feature",
-    "Creating requirements or design documents for an existing project",
-    "Choosing feature namespace names and directory layout",
-    "Implementing against additive documents with old specs present",
-    "Merging additive documents into old specifications after implementation",
-    "Reviewing documents marked temporary-feature",
-    "Classifying a fix as bug fix versus spec change"
+    "既存プロジェクトへの機能追加の進め方を決める",
+    "差分 feature を使うかどうかの判定",
+    "要件定義書・設計書の型（完全新規・純粋追加型・差分開発型）の判定",
+    "差分 feature の一時マーカー（feature_type: temporary-feature）の付与判断",
+    "追加開発の実装作業",
+    "実装完了後の merge 作業",
+    "フィーチャー名・ディレクトリ配置の決定",
+    "追加開発に関する文書レビュー"
   ],
   "title": "追加開発ワークフロー仕様"
 }

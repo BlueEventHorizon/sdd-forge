@@ -1,22 +1,23 @@
 {
-  "applied_hash": "e0d1a83f7e47d93c77bb7a26107dcb00b310149e00ffc8db4fbcdc7c6555670e",
-  "content_hash": "e0d1a83f7e47d93c77bb7a26107dcb00b310149e00ffc8db4fbcdc7c6555670e",
+  "applied_hash": "df3632c7e7d8dfa58e1a9ae2cca378b9d8f1f566ab7977ae124118a98d88350f",
+  "content_hash": "df3632c7e7d8dfa58e1a9ae2cca378b9d8f1f566ab7977ae124118a98d88350f",
   "doc_link_id": "DLID-h9h90g9wcy8f",
   "keywords": [
-    "requirements vs design",
-    "What and How boundary",
-    "user manual criterion",
-    "quantitative goals",
-    "severity catalog",
-    "gray zone",
-    "traceability",
+    "What/How 境界",
+    "要件定義書",
+    "設計書",
+    "判断基準",
+    "定量目標",
+    "重大度カタログ",
+    "グレーゾーン",
+    "トレーサビリティ",
     "ADR"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_design_boundary_spec.md",
-  "purpose": "Clarifies the boundary between requirements (What) and design (How) documents and supports deciding where content belongs, with severity catalog, gray-zone allowances, and traceability rules.",
+  "purpose": "要件定義書（What）と設計書（How）の境界を明確にし、記載内容を振り分ける判定基準・グレーゾーンの許容範囲・重大度カタログを定める。",
   "references": [
     {
       "check": {
@@ -24,13 +25,13 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 5,
-      "recorded_content_hash": "3be39e634c1c",
-      "recorded_path": "additive_development_spec.md",
+      "recorded_content_hash": "7e02540cad74",
+      "recorded_path": "additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
-      "target_section_id": null
+      "target_section_id": "DLID-rx6fnkscmxnf"
     },
     {
       "check": {
@@ -59,6 +60,20 @@
       "source_section_id": null,
       "target_doc_id": "DLID-m77gjek2tw2b",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_content_hash": "bc03512bfdd2",
+      "recorded_path": "design_method.md#24-要件の参照-dl-yrgrx8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pdvdjb49qpr4",
+      "target_section_id": "dl-yrgrx8"
     },
     {
       "check": {
@@ -94,13 +109,13 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 4,
-      "recorded_content_hash": "b68b930cec1d",
-      "recorded_path": "spec_priorities_spec.md",
+      "recorded_content_hash": "0b30c2a0cfcb",
+      "recorded_path": "spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-2sm20c4wkebx"
     }
   ],
   "sections": [
@@ -123,16 +138,22 @@
       "section_id": "DLID-39y9thpan8nn"
     },
     {
-      "content_hash": "1cb00f3b01d243741d34fb30a730edd7d2dcca6fb7785f5b092f54cad3a9f900",
-      "heading": "3.1 定量目標関連",
-      "position": 10,
-      "section_id": "DLID-w0t9mqnn3e2z"
-    },
-    {
       "content_hash": "1fcbe57336ebea9dda0ccd0319dc115139a7974cefe8bbda45dc88767fba12d0",
       "heading": "5.2 G.2 図表",
       "position": 17,
       "section_id": "DLID-wydaetq75vfe"
+    },
+    {
+      "content_hash": "583ae94bd0a1e9b3be9c4e5a9383e571fe530ba351e438d846b058276454f872",
+      "heading": "3. カテゴリ別ガイド",
+      "position": 9,
+      "section_id": "DLID-hfsjyr16jnhr"
+    },
+    {
+      "content_hash": "857a4e2a2abe06b1bbfe0c81157f16c8f1162d726c988d63a156f3051eae3733",
+      "heading": "要件定義書と設計書の境界ガイド",
+      "position": 0,
+      "section_id": "DLID-dmnfe7cxwbte"
     },
     {
       "content_hash": "8b91197b39e850bc0fc8924617eb9a3c31cf1d1ecea13619c559767af3860eab",
@@ -147,16 +168,16 @@
       "section_id": "DLID-rcmn4zsrqf2s"
     },
     {
-      "content_hash": "98071b342143fc4672129a536d65e7a66d18dce6f23c6f1d6c7998859fbfe30b",
-      "heading": "要件定義書と設計書の境界ガイド",
-      "position": 0,
-      "section_id": "DLID-dmnfe7cxwbte"
-    },
-    {
       "content_hash": "994f41ac2931a4732ed9badd3e198d91218e30cd7d3d1b12c71292ae4e4e5ba6",
       "heading": "ADR との関係",
       "position": 4,
       "section_id": "DLID-0pep42ecx2x5"
+    },
+    {
+      "content_hash": "9ad618f7fa0467d0fc04865fb11c198c6da2a001a3c93d0bee7e021892af9cdd",
+      "heading": "3.1 定量目標関連",
+      "position": 10,
+      "section_id": "DLID-w0t9mqnn3e2z"
     },
     {
       "content_hash": "a6d9027af025445fa46774bb454d4867719c8a27f0c488d27bc6672f4ec074af",
@@ -189,12 +210,6 @@
       "section_id": "DLID-vnhcmf5afb17"
     },
     {
-      "content_hash": "b6dc0bfcfe6c4e0e4a6b13d2778c45c7f425b4441ebeea9ab11d1cb3c05cc4dd",
-      "heading": "3. カテゴリ別ガイド",
-      "position": 9,
-      "section_id": "DLID-hfsjyr16jnhr"
-    },
-    {
       "content_hash": "c6cfde025f9def1ac4f3c39712e8e7648ea6959315dc247f3efa819f70051872",
       "heading": "最初の判断基準",
       "position": 6,
@@ -213,7 +228,7 @@
       "section_id": "DLID-v37p341eczq8"
     },
     {
-      "content_hash": "dd75d06c51b585b656ecc9788a994d05a987e5cdeb1ef67b15aef62e749f3456",
+      "content_hash": "d98b8498929a044691ca7655429fe14c19156ebe4631e9987fb549b9f7f5be20",
       "heading": "6. トレーサビリティ規範 (軽量版)",
       "position": 19,
       "section_id": "DLID-erf6ew4vws5y"
@@ -226,20 +241,22 @@
     }
   ],
   "summary": [
-    "Basic principles contrasting requirements and design documents, and relation to ADRs",
-    "Decision criteria: already-decided first, then whether the user manual would cover it",
-    "Category guides for quantitative goals and feature rationale/value",
-    "Severity catalog for What/How boundary violations",
-    "Gray-zone allowances for data model types, diagrams, and quantitative targets",
-    "Lightweight traceability rules for design review",
-    "Approval record via ADR for features not in requirements"
+    "基本原則: 要件定義書と設計書の視点・詳細度・技術依存の違い",
+    "ADR との関係: 理由の正式な置き場は ADR",
+    "最初の判断基準: 既に決まっていて選択の余地が無いか",
+    "主要な判断基準: ユーザーマニュアルに書くか",
+    "定量目標・機能の存在理由と価値のカテゴリ別ガイド",
+    "What/How 境界違反と型・図表グレーゾーンの重大度カタログ",
+    "型表記・図表・定量目標の許容/不許容の具体例",
+    "設計書レビュー時のトレーサビリティ規範と承認の記録"
   ],
   "tasks": [
-    "Deciding whether content goes in requirements or design",
-    "Reviewing requirements documents",
-    "Reviewing design documents",
-    "Writing quantitative goals",
-    "Checking design-to-requirement traceability"
+    "要件定義書の作成・レビュー",
+    "設計書の作成・レビュー",
+    "要件と設計の記載内容の振り分け判断",
+    "定量目標の置き場の判断",
+    "設計書と要件定義書のトレーサビリティ確認",
+    "レビュー基準の重大度判定"
   ],
   "title": "要件定義書と設計書の境界ガイド"
 }

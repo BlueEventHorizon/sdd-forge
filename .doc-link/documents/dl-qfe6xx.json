@@ -1,0 +1,155 @@
+{
+  "applied_hash": "36cb17cb5be172e28a2b0887b4fd952ac9e867dbd1fbe875df4eee09635223a1",
+  "content_hash": "36cb17cb5be172e28a2b0887b4fd952ac9e867dbd1fbe875df4eee09635223a1",
+  "doc_link_id": "dl-qfe6xx",
+  "keywords": [
+    "分割実行",
+    "review",
+    "reviewer",
+    "evaluator",
+    "持ち分",
+    "規範の写し",
+    "埋め込み",
+    "読み飛ばし",
+    "ADR-095",
+    "review-split-execution"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md",
+  "purpose": "大きな review 対象を持ち分に分けて実行する決定と、reviewer と evaluator に規範を読み飛ばせない形で届ける決定について、コンテキスト・決定・棄却した代替案・影響を記録する ADR。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/rules/forge_doc_access_principle.md",
+        "result": "match",
+        "scope": "docs/rules"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_content_hash": "cfda34b213af",
+      "recorded_path": "../../../rules/forge_doc_access_principle.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-1t0vpykg6nq6",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "60a94a0a30de",
+      "recorded_path": "../design/DES-094_review_split_execution_design.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-7b21gs",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "9834657d3a22",
+      "recorded_path": "../requirements/REQ-036_review_split_execution.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-w7qz2q",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "06e500a7b272ff4aae72c5d0028363a2e4219fcb514775beb3b6d2feafd2b647",
+      "heading": "2.3 検討した代替案",
+      "position": 9,
+      "section_id": "dl-yt8n5s"
+    },
+    {
+      "content_hash": "1dc591b95717525f12031c1ad84c87ac4b3bd10ad502f277e02144fb750cf9b9",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-796wh7"
+    },
+    {
+      "content_hash": "4f183c4fcae4bd873b0760a6aa0cc9ad1c4f9173f14aeb54f17aabbc53a4a2f5",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-6cctqv"
+    },
+    {
+      "content_hash": "56062dd717d0046b10d872f92d7ebc02f616450d8196828fea7983b29cec04eb",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "dl-qqnjew"
+    },
+    {
+      "content_hash": "5b26cdc8688af88a04d3576205e87d605c86070900c8b8fb8868818b2ff444ea",
+      "heading": "ADR-095 review-split-execution の決定記録",
+      "position": 0,
+      "section_id": "dl-k80f54"
+    },
+    {
+      "content_hash": "7484033fce71fd0494af8d4a6b296e24c8f9cf643407b734d9861d651bb9ef6b",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-9rkazc"
+    },
+    {
+      "content_hash": "a6c32e48dfea949c48f9e4a98b7223a724adaae2b4dd03b596d81f8ca2d420ff",
+      "heading": "1. 大きな対象の review を、パスとディレクトリで割った持ち分に分けて実行する",
+      "position": 1,
+      "section_id": "dl-eptaeh"
+    },
+    {
+      "content_hash": "b2986441cbd333583e2ce625945fc388cef3a6e213a59f997fb842b877369be7",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-z9vjvh"
+    },
+    {
+      "content_hash": "b4711eb824a84015f5c792f79cf73c8d7081557c54ca8439b979df4adb97bbe1",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-x51eg7"
+    },
+    {
+      "content_hash": "c64e3488a1531b1aa62097696d140c2dc302690ef871f37aa4bced3f721a2c33",
+      "heading": "2. reviewer と evaluator が読む規範を、読み込みの指示ではなく埋め込んだ写しで確実に届ける",
+      "position": 6,
+      "section_id": "dl-eg09a6"
+    },
+    {
+      "content_hash": "f9bdc36254336e0fcef7d5d270c5e7f76aa66340a2f3b86b5494fb18aa0bea60",
+      "heading": "1.3 検討した代替案",
+      "position": 4,
+      "section_id": "dl-axfgpx"
+    }
+  ],
+  "summary": [
+    "ADR-095 は 2 つの決定（分割実行、規範の埋め込み）を記録する",
+    "決定 1: 大きな対象を 6 ファイル前後の持ち分にパスとディレクトリで割り、持ち分ごとに独立した reviewer と evaluator を起動して統合する",
+    "分割の根拠は、93 ファイルの差分や 47 文書の縮小版で、1 体が読む量に限りがあると確かめた実験",
+    "分割の代替案（全文読破の指示・差分と検索・観点で割る・関連で束ねる）の棄却理由を示す",
+    "分割実行の影響: 読み切りの保証は得られず、持ち分をまたぐ欠陥の再現率は検索に依存し、起動回数は増える",
+    "決定 2: 観点・重大度・比例性・エラー分類の共通 4 文書を原本から機械生成した写しとして定義に埋め込む",
+    "種別ごとの文書は写さず、対象ごとの一覧を script に求めて読ませる",
+    "規範の届け方の代替案（文言強化・分割廃止・skills・SubagentStart hook・script が本文を返す・種別文書も埋め込む）の棄却理由を示す",
+    "規範埋め込みの影響: 写しが文脈を占めるが真実源は原本のままで、適用の判断は reviewer に残る",
+    "要件 REQ-036、設計 DES-094、文書アクセス原則へのリンクを持つ"
+  ],
+  "tasks": [
+    "review の分割実行の設計・実装・変更",
+    "reviewer と evaluator の定義の改訂",
+    "review 対象の持ち分の割り方の検討",
+    "reviewer と evaluator への規範の届け方の検討",
+    "REQ-036 や DES-094 を根拠にした提案の見送り判断",
+    "review の読み飛ばし対策のレビュー"
+  ],
+  "title": "ADR-095 review-split-execution の決定記録"
+}

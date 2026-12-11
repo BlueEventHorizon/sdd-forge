@@ -111,7 +111,7 @@ class ReviewerDefinitionContractTest(unittest.TestCase):
                 "reviewer_add_finding",
                 "reviewer_finish",
                 "reviewer_abort",
-                "resolve_doc_structure",
+                "resolve_review_docs",
             },
         )
 
@@ -144,13 +144,14 @@ class ReviewerDefinitionContractTest(unittest.TestCase):
             self.assertEqual(run("reviewer_finish", finishing), {})
             self.assertEqual(run("reviewer_abort", aborting), {})
 
-        # resolve_doc_structure.py は、本リポジトリの設定を引く（プロジェクトルートは実在する場所）
-        argv = self._materialize(commands["resolve_doc_structure"], REPO_ROOT, "unused")
+        # resolve_review_docs.py は、本リポジトリの設定を引く（プロジェクトルートは実在する場所）
+        argv = self._materialize(commands["resolve_review_docs"], REPO_ROOT, "unused")
         completed = subprocess.run(argv, capture_output=True, text=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         payload = json.loads(completed.stdout)
-        self.assertEqual(payload["status"], "ok")
-        self.assertIn("doc_type", payload)
+        for key in ("common", "items", "conditional", "read"):
+            self.assertIn(key, payload)
+        self.assertIn("kind", payload["items"][0])
 
 
 if __name__ == "__main__":

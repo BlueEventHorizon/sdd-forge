@@ -261,11 +261,11 @@ The type is not a value you specify. The reviewer determines it for each target 
 
 ### Severity Levels
 
-| Level       | Meaning                                              | Under auto modes |
-| ----------- | ---------------------------------------------------- | ---------------- |
-| 🔴 Critical | Must fix. Bugs, security, data loss, spec violations | Presented first  |
-| 🟡 Major    | Should fix. Conventions, error handling, performance | Presented next   |
-| 🟢 Minor    | Nice to have. Readability, refactoring suggestions   | Presented last   |
+| Level       | Meaning                                                     | Under auto modes |
+| ----------- | ----------------------------------------------------------- | ---------------- |
+| 🔴 Critical | Highest urgency. Bugs, security, data loss, spec violations | Presented first  |
+| 🟡 Major    | Should fix. Conventions, error handling, performance        | Presented next   |
+| 🟢 Minor    | Nice to have. Readability, refactoring suggestions          | Presented last   |
 
 Severity never decides whether a finding is fixed without asking — it only orders the presentation. That decision comes from two separate judgements forge makes per finding: whether the reviewer's point is correct (`☑️`), and whether the fix can be carried out responsibly (`✅`). Only `✅` findings are fixed without asking, and `✅` implies `☑️`. Both marks appear in the presentation under `--interactive` too, so you can say "just fix the `✅` ones".
 

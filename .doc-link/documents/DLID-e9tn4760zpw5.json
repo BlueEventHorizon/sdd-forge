@@ -1,24 +1,24 @@
 {
-  "applied_hash": "d679ec2c72e23428e9b827484802bd1a32f790aa261c5a02d55f839316b04af3",
-  "content_hash": "d679ec2c72e23428e9b827484802bd1a32f790aa261c5a02d55f839316b04af3",
+  "applied_hash": "7c4ed0bfb4bef0065635ee2463f48b60a8b26b8dc4d9c608115d827c8c40328d",
+  "content_hash": "7c4ed0bfb4bef0065635ee2463f48b60a8b26b8dc4d9c608115d827c8c40328d",
   "doc_link_id": "DLID-e9tn4760zpw5",
   "keywords": [
     "uxui レビュー基準",
     "Apple HIG",
     "デザインシステム",
-    "THEME",
-    "CMP",
-    "SCR",
-    "UXEVAL",
     "SSOT参照",
-    "チェック順",
-    "create_issue"
+    "P1 P2 P3",
+    "recommendation",
+    "create_issue",
+    "THEME CMP SCR UXEVAL",
+    "query-db-rules",
+    "フォールバック"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_uxui.md",
-  "purpose": "uxui 文書(THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計)のレビューで、委譲先文書の照合順と判定を定める基準。専用 principles が未整備のため暫定のフォールバックを使う。",
+  "purpose": "uxui 文書（THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計）をレビューする際の、委譲先文書の照合順と recommendation の判定ルールを定める基準。判断は持たない。",
   "references": [
     {
       "check": {
@@ -111,34 +111,34 @@
       "section_id": "DLID-9vhfq2kspkkw"
     },
     {
-      "content_hash": "5a9a7a03462505176ec5be85f9280c48ae6a792ccb9ce4c77a26251087c3c1c8",
+      "content_hash": "6581732ea06c5978221ea3d3f5399a7e45073cf2a2016d50d9c49725a10c64d6",
       "heading": "uxui レビュー基準",
       "position": 0,
       "section_id": "DLID-j336y8qdsy3k"
     },
     {
-      "content_hash": "c00e93e1fb44d962e63c2915f583b11a63f96985bbde25ba35a60591e684b0c3",
+      "content_hash": "bf308c32795840f124b99d8aa983a91b5e8fa4a5b35b8dbe86985822ab7e646a",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-h91yy7cte039"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
-    "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
-    "SSOT参照表: Apple HIG、プロジェクト固有のデザインシステム・HIG準拠規約、document_style_guide.md、spec_priorities_spec.md",
-    "P1 ルール合致のチェック順: Apple HIG、プロジェクト固有 rules(未整備時はスキップ)、document_style_guide.md",
-    "P2 矛盾・齟齬: デザイントークン、コンポーネント仕様、画面要件、インタラクション規定の相反を突き合わせる",
-    "P3 不要な複雑化: トークン・コンポーネント・階層・バリエーションを減らせるかを Yes/No で判定する",
-    "判定ルール: recommendation は fix / create_issue / skip の採用条件で決める",
-    "create_issue の 3 条件: 該当規定なし、再発性または客観性、明文化可能粒度"
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles に従う",
+    "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定代替する",
+    "P1 で照合する委譲先の一覧（Apple HIG・query-db-rules の固有規約・document_style_guide.md）",
+    "P2 は target 内部および関連要件・設計書との矛盾検出",
+    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
+    "チェック順は HIG、固有規約（未整備時はスキップ）、document_style_guide.md の順",
+    "recommendation は fix・create_issue・skip の採用条件",
+    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
   ],
   "tasks": [
     "uxui 文書のレビュー",
-    "THEME / CMP / SCR / UXEVAL 文書のレビュー",
-    "設計書内の UI 設計のレビュー",
-    "uxui レビューの指摘の severity と recommendation の判定",
-    "レビュー基準文書の保守・改訂"
+    "デザインシステム文書のレビュー",
+    "設計書内 UI 設計のレビュー",
+    "uxui レビュー基準の保守",
+    "レビュー所見の recommendation 判定"
   ],
   "title": "uxui レビュー基準"
 }

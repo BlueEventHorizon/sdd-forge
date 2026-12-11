@@ -25,7 +25,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | [deterministic_generation_spec.md][deterministic-generation-spec]                    | principles | 決定論的な生成物の作り手 (AI が組み立てる生成物・検査の置き場・適用しない場面、規範本体 + §8 重大度カタログ)                                                    |
 | P1       | `(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` | rules      | プロジェクト固有のアーキテクチャ・設計規約 (存在する場合のみ、規範本体 + 重大度カタログ)                                                                        |
 | P2       | target ファイル内部 + 関連要件定義書                                                 | specs      | 矛盾検出 (target_files 内部の相反記述 + 関連 REQ との整合性を突合。追加 feature 除外規定は §2 P2 節を参照)                                                      |
-| P3       | [spec_priorities_spec.md][spec-priorities-spec]                                      | principles | 不要な複雑化判定 (§3.4 直接数値化禁止 / §4 倒錯パターン、Yes/No 判定原則)                                                                                       |
+| P3       | [spec_priorities_spec.md][spec-priorities-spec]                                      | principles | 不要な複雑化判定 (§3 主目的にしてはいけないもの / §4 倒錯パターン、Yes/No 判定原則)                                                                             |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。`(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` の解決結果が 0 件の場合は P1 を内蔵 principles のみで構成する。
 
@@ -40,7 +40,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 2. **P2 矛盾・齟齬**: target ファイル内部の相反記述 (コンポーネント定義 / データフロー / インターフェース等) を突き合わせ、関連要件定義書 (`.doc_structure.yaml` の doc_type `requirement`) との整合性も併せて確認する (不足・欠落は P2 対象外)
    - **追加 feature 除外規定**: target が追加 feature の設計書 (frontmatter `feature_type: temporary-feature`) の場合、旧仕様 (旧 DES / 既存の設計書・要件定義書・計画書・コード) との相反記述は **差分宣言として意図的なもの** であり P2 矛盾扱いしない ([additive_development_spec.md §2][additive-development-spec-2]「差分開発の要件定義書・設計書はその対象範囲における現在の仕様であり、旧仕様の記述は置き換わっている」)。P2 対象は target 内部の設計矛盾、または対応する追加 feature の要件定義書・他の追加 feature 設計書との矛盾に限定する
    - **doc_status 除外規定**: target が `doc_status: not_implemented` を持つ場合 ([frontmatter_format.md §2][frontmatter-format-2])、同文書が前提とする「まだ実装・設計されていない依存先」との齟齬は、宣言された未完了の依存先に限り P2 矛盾扱いしない。ただし、依存先の機構が既に実装・設計済みであることが確認できる場合 (対応する設計書・実装コードの存在等)、doc_status の削除し忘れとして所見報告する (severity は [review_priorities_spec.md][review-priorities-spec] の重大度カタログに従う)。`doc_status: draft` を持つ場合は、レビュー未了である旨を所見冒頭で明示したうえで通常どおりレビューする (draft は内容の完成度を免除するマーカーではなく、レビュー未了である事実の宣言に過ぎないため、P2 矛盾判定そのものは除外しない)
-3. **P3 不要な複雑化**: [spec_priorities_spec.md §3.4][spec-priorities-spec-3-4] (直接数値化禁止) / §4 (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
+3. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール DLID-e7ps4egzqzbe
 
@@ -77,5 +77,6 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [document-style-guide]: ../document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
 [document-style-guide-5]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "3d2b74debb08 DLID-66d72jzybx1j"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
-[spec-priorities-spec-3-4]: ../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th "5e58546ca873 DLID-54wtgy4v71th"
+[spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
+[DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
+[DLID-5qwy79z8q3p1]: ../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1 "b7d3a8ea6fcd DLID-5qwy79z8q3p1"

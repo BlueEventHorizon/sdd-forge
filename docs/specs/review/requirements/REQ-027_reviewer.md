@@ -169,7 +169,7 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 [spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [req-029]: REQ-029_review_exchange.md "c0550380036d DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-029-fnc-314]: REQ-029_review_exchange.md#fnc-314-扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "5d53053e6439 DLID-h9m7w3pfay3q"

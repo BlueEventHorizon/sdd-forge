@@ -285,7 +285,7 @@ Mermaid 構文リファレンス:
 [spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-principles-spec]: adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
 [error-classification-spec]: error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

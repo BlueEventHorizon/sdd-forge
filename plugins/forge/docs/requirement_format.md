@@ -158,7 +158,7 @@ spec_type: requirement_detail
 | `spec_type` が無い、または全体と個別の内容が 1 つの文書に混ざっている | 🔴 critical    | 要件の単位が決まらず、要件漏れを数えられない。全体の前提がタスクに渡らない |
 | 個別の文書に、要件でない節を置いた                                    | 🟡 major       | 要件でない節が要件漏れとして数えられ、本物の漏れが埋もれる                 |
 
-[spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"

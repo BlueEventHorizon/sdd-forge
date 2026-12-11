@@ -170,6 +170,6 @@ ADR ライターが最後まで終えられなかった場合に、成功とし�
 
 該当なし。
 
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
 [req-028]: ../../forge/requirements/REQ-028_document_system.md "5f3e63bd9cc3 DLID-3c038need73s"

@@ -47,6 +47,8 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 ### FNC-001 doc-link への一本化 DLID-7h6e81ef5108
 
 - wrapper は、doc-link の SKILL で検索と索引更新を行う。backend の順序・優先の指定・backend を指定する引数を持たない。
+- wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。置き場の解決を要する操作（検索・DLID の付与と索引の構築・参照の検査と title の記入・計画書の識別子の解決と行の範囲の取得）は、forge の他のスキルも必ず wrapper を使い、これらを担う doc-link の SKILL を直接呼ばない。
+- 置き場の解決を要しない doc-link の SKILL（DLID の解決・発行など）は、wrapper 以外の forge のスキルから直接呼んでよい。
 - doc-link が利用者へ確認すること（doc-db の起動の可否、索引の再構築の要否など）は、doc-link が行う。wrapper はそこへ手を加えない。
 - doc-link の SKILL を起動できない場合、wrapper は、導入状態の確認を促して明示エラーとする。他の手段で代替しない。
 - doc-link が、利用者に確認できない文脈のために、確認の質問と選択肢を呼び出し元へ返して終えた場合、wrapper はそれを検索結果や更新の成功として扱わず、そのまま呼び出し元へ返す。検索していないこと、更新していないことを、空の結果や成功で代えない。

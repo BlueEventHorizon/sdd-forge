@@ -383,7 +383,7 @@ sequenceDiagram
 
 - `query-db-*` 配下に、索引入力の準備の wrapper が存在しないこと（索引整備の入口の二重化防止）
 - `query-db-*` 配下に、対象文書数を数える wrapper が存在しないこと（母集団を所有しない件数を数えないため。§4.6）
-- 検索 backend の名前を参照してよいのは wrapper だけであること
+- 必須の wrapper が担う backend のスキル（検索・DLID の付与・索引の構築・参照の検査）を、wrapper 以外が参照していないこと
 
 ### 9.3 doc-link 契約テスト DLID-4rjt23bwyejr
 
@@ -411,7 +411,7 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "c2498ca5e020 DLID-0nfgax46wehg"
+[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "c50f74d30b4e DLID-0nfgax46wehg"
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7519ae2ffb82 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

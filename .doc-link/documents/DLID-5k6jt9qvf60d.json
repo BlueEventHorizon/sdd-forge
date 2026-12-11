@@ -1,6 +1,6 @@
 {
-  "applied_hash": "f9eb2f1f1caf7b9fd673357d49d8a8377a03e97820ac2c8acc0f2c981d06567f",
-  "content_hash": "f9eb2f1f1caf7b9fd673357d49d8a8377a03e97820ac2c8acc0f2c981d06567f",
+  "applied_hash": "4203fb1b65917e7ae16301255b00a0045f85f2a70bd50e52eec44bb979f70140",
+  "content_hash": "4203fb1b65917e7ae16301255b00a0045f85f2a70bd50e52eec44bb979f70140",
   "doc_link_id": "DLID-5k6jt9qvf60d",
   "keywords": [
     "doc-link",
@@ -9,16 +9,16 @@
     "update-db-specs",
     "resolve-db-ids",
     "update-db-links",
-    "embed-dlid",
-    "index-docs",
     "DLID",
-    "REQ-014"
+    "索引",
+    "embed-dlid",
+    "format_link_result.py"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
-  "purpose": "forge の 6 つの文書検索 wrapper が doc-link の SKILL だけを呼んで検索・索引更新・参照保守・識別子解決を行うための設計を定め、検索基盤の選択を doc-link に委ねる方針を実装者に示す。",
+  "purpose": "forge の 6 つの文書検索 wrapper が doc-link の SKILL だけを呼んで、検索・索引更新・参照保守・識別子解決を行うための設計を定め、REQ-014 を実現する。",
   "references": [
     {
       "check": {
@@ -79,6 +79,12 @@
   ],
   "sections": [
     {
+      "content_hash": "0463d2c646b66faae08d450c334a2649c7d679093213b951986735c0b7140887",
+      "heading": "9. テスト設計",
+      "position": 32,
+      "section_id": "DLID-7950b1egeqdj"
+    },
+    {
       "content_hash": "0d641e0ef2aab2ee541a74fdb5ecb7af49bc9ce9acfd17b1f23674fff0f3542f",
       "heading": "処理の順序",
       "position": 25,
@@ -97,10 +103,10 @@
       "section_id": "DLID-yf6pp0pcdgsv"
     },
     {
-      "content_hash": "31decb792aed4414abe292752a4f7a40f67c7c5db0894eaee4e3e7c09b96922b",
-      "heading": "9.2 wrapper テスト",
-      "position": 34,
-      "section_id": "DLID-ax9hcb85vf31"
+      "content_hash": "27d0c00454e1d23dc3c5f7e95e8bf516e64f4b656ef5b2d3f0248d4301c9a2d5",
+      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
+      "position": 0,
+      "section_id": "DLID-dc3wh98gayjp"
     },
     {
       "content_hash": "380c39fcd87f9b083fbe8f1a08a58e2434aef26ef793272304f9ed8e92cb38e8",
@@ -127,16 +133,10 @@
       "section_id": "DLID-qew19x68bd3r"
     },
     {
-      "content_hash": "4a76c52c4673b7f226c565ad3f65a07d8c3394540a13bac036496a987881d9a9",
-      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
-      "position": 0,
-      "section_id": "DLID-dc3wh98gayjp"
-    },
-    {
-      "content_hash": "4e799b42c568c1114593dd18b5ee4cb9f904aac0acb770b7a97bf11867f063d0",
-      "heading": "9. テスト設計",
-      "position": 32,
-      "section_id": "DLID-7950b1egeqdj"
+      "content_hash": "4f14477f0a3a217840ae4fc6eedabf6074e4110f625ec1c0fb0ddbf18f539608",
+      "heading": "9.2 wrapper テスト",
+      "position": 34,
+      "section_id": "DLID-ax9hcb85vf31"
     },
     {
       "content_hash": "57545309f760b9f3d290f32e6b5d128034ba4eecc38dc0d0c9c4b48b6ca6d16c",
@@ -302,23 +302,26 @@
     }
   ],
   "summary": [
-    "forge は検索基盤を知らず、基盤の選択・切り替えは doc-link が所有する設計方針",
-    "doc-link の可用性は起動できるかだけで決め、バージョンを判定に使わない",
-    "doc_backend 設定の廃止と、ToC への固定を forge が書かず案内する方針",
-    "コンポーネント図・モジュール一覧と、識別子の解決（locate_resolved_ids.py）・参照 title の記入（apply_link_titles.py）",
-    "query 処理: query-docs の呼び出し、鮮度検査は doc-link、応答 4 分類、未整備時の承認と update-db-* への委譲",
-    "format_link_result.py による Required documents 形式への変換と、母集団の件数を数えない原則",
-    "update 処理: 引数拒否、prepare_index_input.py、embed-dlid、index-docs の順序と、DLID 付与・整形順序・.doc-link/ の git 追跡",
+    "設計方針: forge は検索基盤を知らず、選択と切り替えを doc-link に委ねる。可用性は起動できるかだけで決め、バージョンを判定に使わない",
+    "doc_backend 設定の廃止と、ToC への固定を forge が書かず doc-link:config-backend で案内する方針",
+    "アーキテクチャ: コンポーネント図、依存方向、モジュール一覧、共有 script の置き場",
+    "識別子の解決: resolve-dlid の結果を locate_resolved_ids.py が検査し、行の範囲を付ける",
+    "参照の title の記入: check-links の明細から apply_link_titles.py が title の無い定義にだけ書く",
+    "query 処理: query-docs の呼び出し、鮮度は doc-link が検査、応答の 4 分類、未整備時の承認と update-db-* への委譲、Required documents 形式への変換、件数を数えない規則",
+    "update 処理: 引数を受け付けず、準備、embed-dlid、index-docs の順に処理し、DLID の付与、整形の順序、.doc-link/ の git 追跡を扱う",
     "query / update のシーケンス図、エラーハンドリングと利用者向け通知",
-    "使用する既存コンポーネント、単体・wrapper・doc-link 契約テストの設計、REQ-014 との完全性確認"
+    "使用する既存コンポーネントとテスト設計（単体テスト、wrapper テスト、doc-link 契約テスト）",
+    "REQ-014 の各項目に対する完全性確認と、決着済み事項・外部依存"
   ],
   "tasks": [
     "query-db-rules / query-db-specs の実装・修正",
-    "update-db-rules / update-db-specs / update-db-links の実装・修正",
+    "update-db-rules / update-db-specs の実装・修正",
+    "update-db-links の実装・修正",
     "resolve-db-ids の実装・修正",
     "doc-link 連携の設計レビュー",
-    "wrapper の単体テスト・lint・契約テストの作成",
-    "検索基盤切り替えや doc_backend 設定の扱いの確認"
+    "文書検索 wrapper のテスト・lint の追加・変更",
+    "索引整備・DLID 付与の手順の変更",
+    "REQ-014 に対する設計の整合確認"
   ],
   "title": "DES-057 doc-link 文書検索 wrapper 設計書"
 }

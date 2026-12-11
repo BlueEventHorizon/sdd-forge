@@ -82,4 +82,4 @@ reviewer と evaluator は、定義が求める規範を読まない。記録し
 [req-029-split]: ../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2 "ff06929520a5 dl-fd7bv2"
 [des-066-split]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "9518b7ef1ef4 dl-j5avhh"
 [des-066-rule]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "cedaf48d8934 dl-cg0n0a"
-[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
+[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "7e771d33863e DLID-1t0vpykg6nq6"

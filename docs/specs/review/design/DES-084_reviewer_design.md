@@ -474,7 +474,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [req-027]: ../requirements/REQ-027_reviewer.md "69ef48e23cc0 DLID-y42g1frxwkf5"
 [des-066]: ../../forge/design/DES-066_review_body_design.md "5e005e953f6d DLID-2becz9x7x407"
 [forge-document-type-roles]: ../../../rules/forge_document_type_roles.md "7b634212b043 DLID-mmxpd4dms815"
-[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
+[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "7e771d33863e DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [req-029-fnc-302]: ../requirements/REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "3104bfe27f80 DLID-tgyfygv11b5m"

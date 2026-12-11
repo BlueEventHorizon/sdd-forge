@@ -177,45 +177,10 @@ start-requirements → start-design → start-plan → start-implement
 | 完結性     | タスク完了時にビルド・テスト成功が条件     |
 | ファイル数 | 1 ファイル or 密接に関連する 2〜3 ファイル |
 
-### 計画書の構造（最小完全 JSON）
+### 計画書の構造
 
 計画書は JSON 形式の `{feature}_plan.json`。**Markdown ではない**。
-top-level は `tasks` の 1 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、タスクの `design_section_ids` が指す節を持つ設計書、またはその設計書がリンクする要件定義書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
-
-各タスクは、実現する設計の節を DLID で指す（`design_section_ids`）。`DES-001` のような文書 ID やパスは、文書の統合・改名で黙って外れるため使わない。計画書は要件の一覧も要件の状態も持たない。どの要件を実現するかは設計書のリンクが持ち、要件は、それへリンクする設計の節を実現するタスクがすべて `completed` になったとき完了とみなす。実装のときに `/forge:start-implement` が、各 DLID を現在のファイルと行の範囲へ解決する。
-
-```json
-{
-  "tasks": [
-    {
-      "task_id": "TASK-001",
-      "title": "タスク名",
-      "priority": 90,
-      "status": "pending",
-      "design_section_ids": ["dl-a1b2c3"],
-      "depends_on": [],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": ["やるべきこと 1", "やるべきこと 2"],
-      "acceptance_criteria": "受け入れ基準の記述",
-      "required_documents": [],
-      "required_files": ["specs/{feature}/plan/{feature}_strategy.md"]
-    }
-  ]
-}
-```
-
-**フィールドの値域**:
-
-- `priority`: 高 70-99・中 40-69・低 1-39
-- `status`: `pending` / `in_progress` / `implemented` / `completed` / `failed`
-- `design_section_ids`: タスクが実現する設計の節の DLID の配列。1 個以上
-- `depends_on`: 依存タスク ID 配列。なければ `[]`
-- `group_id`: 独立タスクは `null`、`"GROUP-001 (1/3)"` 等
-- `build_check`: `per_task` / `skip` / `on_group_complete`
-- `acceptance_criteria`: なければ `null`
-- `required_documents`: そのほかに読む、索引される文書（用語集・ルール等）の文書の DLID の配列。なければ `[]`
-- `required_files`: DLID を持たない必読のもの（実装戦略書・コード等）のパスの配列。なければ `[]`
+計画書はタスクの一覧である。各タスクは、実現する設計の節を DLID で指す。`DES-001` のような文書 ID やパスは、文書の統合・改名で黙って外れるため使わない。計画書は要件の一覧も要件の状態も持たない。どの要件を実現するかは設計書のリンクが持つ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、タスクが辿る設計書・要件定義書から判定する）。計画書の書き込みと検査は script（`write_plan.py` 等）が行うため、利用者も AI も JSON を手で書かない。
 
 ### 重要な原則
 

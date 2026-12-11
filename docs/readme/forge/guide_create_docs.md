@@ -177,45 +177,10 @@ Extract tasks from design documents and create a JSON plan.
 | Completeness | Build and test must pass at task completion              |
 | File scope   | 1 file or 2–3 closely related files                      |
 
-### Plan Structure (Minimal Complete JSON)
+### Plan Structure
 
 The plan is a JSON file named `{feature}_plan.json`. **It is not Markdown.**
-The top level has exactly one key: `tasks`. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined by following each task's `design_section_ids` to the design document, and from its links to the requirement document: either one carrying `feature_type: temporary-feature` makes it an additive feature's plan. A script (`write_plan.py`, etc.) writes and validates the file, so the AI does not need to know the file format itself.
-
-Each task points at the design sections it implements by their DLIDs (`design_section_ids`), not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds no list of requirements and no requirement status: which requirements a design section realizes is held by the design document's links, and a requirement is complete when every task that implements a design section linking to it is `completed`. At implementation time `/forge:start-implement` resolves each DLID to the current file and line range.
-
-```json
-{
-  "tasks": [
-    {
-      "task_id": "TASK-001",
-      "title": "Task name",
-      "priority": 90,
-      "status": "pending",
-      "design_section_ids": ["dl-a1b2c3"],
-      "depends_on": [],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": ["Action item 1", "Action item 2"],
-      "acceptance_criteria": "Yes/No-judgable acceptance criteria",
-      "required_documents": [],
-      "required_files": ["specs/{feature}/plan/{feature}_strategy.md"]
-    }
-  ]
-}
-```
-
-**Field value ranges**:
-
-- `priority`: High 70-99 / Mid 40-69 / Low 1-39
-- `status`: `pending` / `in_progress` / `implemented` / `completed` / `failed`
-- `design_section_ids`: DLIDs of the design sections the task implements. At least one
-- `depends_on`: array of dependency task IDs. Use `[]` when none
-- `group_id`: `null` for independent tasks, e.g. `"GROUP-001 (1/3)"`
-- `build_check`: `per_task` / `skip` / `on_group_complete`
-- `acceptance_criteria`: `null` when none
-- `required_documents`: document DLIDs of other indexed documents to read (glossaries, rules). Use `[]` when none
-- `required_files`: paths of things without a DLID to read (the implementation strategy, code). Use `[]` when none
+It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds no list of requirements and no requirement status: which requirements a design section realizes is held by the design document's links. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined from the design and requirement documents its tasks reach. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
 
 ### Key Principles
 

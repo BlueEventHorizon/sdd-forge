@@ -1,106 +1,106 @@
 {
   "requirements_traceability": [
     {
-      "requirement_id": "dl-g62bej",
-      "label": "REQ-036 FNC-401",
+      "requirement_id": "dl-7q2gkh",
+      "label": "REQ-029 FNC-401",
       "title": "判断を単独の検査と関係の検査に分ける",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-ct8w4n",
-      "label": "REQ-036 FNC-402",
-      "title": "対象のファイルごとに、種と関連文書の単位を作る",
-      "design_id": "DES-094",
+      "requirement_id": "dl-n8abzy",
+      "label": "REQ-029 FNC-402",
+      "title": "対象のファイルを持ち分にまとめ、持ち分と関連文書の単位を作る",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-93m0ze",
-      "label": "REQ-036 FNC-403",
+      "requirement_id": "dl-mtw257",
+      "label": "REQ-029 FNC-403",
       "title": "関連は、文書は意味の検索で、コードは構造で求める",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-s8hc7m",
-      "label": "REQ-036 FNC-404",
-      "title": "大きい単位は、種を毎回残して関連文書を割る",
-      "design_id": "DES-094",
+      "requirement_id": "dl-st1r9x",
+      "label": "REQ-029 FNC-404",
+      "title": "大きい単位は、持ち分を毎回残して関連文書を割る",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-mrtbfa",
-      "label": "REQ-036 FNC-405",
+      "requirement_id": "dl-2f5yf8",
+      "label": "REQ-029 FNC-405",
       "title": "単位ごとに、独立した reviewer と evaluator の往復として回す",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-vhs56v",
-      "label": "REQ-036 FNC-406",
+      "requirement_id": "dl-qavcdy",
+      "label": "REQ-029 FNC-406",
       "title": "分割・検索・統合は本体の責務である",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-ddsypr",
-      "label": "REQ-036 FNC-407",
+      "requirement_id": "dl-4rtbj6",
+      "label": "REQ-029 FNC-407",
       "title": "持ち分は、すべて全文読む",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-hbz8zs",
-      "label": "REQ-036 FNC-408",
+      "requirement_id": "dl-rsrve1",
+      "label": "REQ-029 FNC-408",
       "title": "全対象がどこかの単位の持ち分になることを、script が検証する",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-paxpqs",
-      "label": "REQ-036 FNC-409",
+      "requirement_id": "dl-7xp60z",
+      "label": "REQ-029 FNC-409",
       "title": "統合後の所見と評価は、単位の review_id との組で識別する",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-4fy8kc",
-      "label": "REQ-036 FNC-410",
-      "title": "吟味・提示・修正は、全単位を合わせた集合に対して現行どおり行う",
-      "design_id": "DES-094",
+      "requirement_id": "dl-y3xbe9",
+      "label": "REQ-029 FNC-410",
+      "title": "吟味・提示・修正は、全単位を合わせた集合に対して行う",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-enh29s",
-      "label": "REQ-036 FNC-411",
+      "requirement_id": "dl-gc8dt7",
+      "label": "REQ-029 FNC-411",
       "title": "終端と失敗は、全単位を合わせて判断する",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     },
     {
-      "requirement_id": "dl-sa28vs",
-      "label": "REQ-036 FNC-412",
+      "requirement_id": "dl-1stdzw",
+      "label": "REQ-029 FNC-412",
       "title": "残る見落としを既知の限界として記録する",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "status": "pending"
     }
   ],
   "design_traceability": [
     {
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "requirement_ids": [
-        "dl-g62bej",
-        "dl-ct8w4n",
-        "dl-93m0ze",
-        "dl-s8hc7m",
-        "dl-mrtbfa",
-        "dl-vhs56v",
-        "dl-ddsypr",
-        "dl-hbz8zs",
-        "dl-paxpqs",
-        "dl-4fy8kc",
-        "dl-enh29s",
-        "dl-sa28vs"
+        "dl-7q2gkh",
+        "dl-n8abzy",
+        "dl-mtw257",
+        "dl-st1r9x",
+        "dl-2f5yf8",
+        "dl-qavcdy",
+        "dl-4rtbj6",
+        "dl-rsrve1",
+        "dl-7xp60z",
+        "dl-y3xbe9",
+        "dl-gc8dt7",
+        "dl-1stdzw"
       ],
       "task_ids": [
         "TASK-001",
@@ -128,7 +128,7 @@
       "title": "文章量の基準（TBD-001・TBD-002）を実測で決める",
       "priority": 95,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
@@ -151,7 +151,7 @@
       "title": "publish_request.py が入力ファイルを削除しないようにする（D-7）",
       "priority": 93,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
@@ -180,7 +180,7 @@
       "title": "単位の一覧の開始と単位の受け付け（begin_units.py・add_unit.py）を作る",
       "priority": 92,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
@@ -209,7 +209,7 @@
       "title": "全保持物の削除（delete_units.py）を作る",
       "priority": 91,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-003"
       ],
@@ -239,7 +239,7 @@
       "title": "網羅の検証と単位の一括公開（publish_units.py）を作る",
       "priority": 90,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-002",
         "TASK-003"
@@ -273,7 +273,7 @@
       "title": "全単位の結果の読み出し（resolve_units.py）を作る",
       "priority": 89,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-003",
         "TASK-005"
@@ -306,7 +306,7 @@
       "title": "全単位のラウンドの前進（advance_units.py）を作る",
       "priority": 88,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-003",
         "TASK-005"
@@ -337,7 +337,7 @@
       "title": ".temp/ を無視していない git リポジトリでの網羅検証の誤検出を確かめる",
       "priority": 87,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-005"
       ],
@@ -361,7 +361,7 @@
       "title": "文章量の計測（measure_files.py）を作る",
       "priority": 75,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-001"
       ],
@@ -389,7 +389,7 @@
       "title": "reviewer・evaluator の references の読み方を改め、契約テストを直す",
       "priority": 74,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
@@ -420,7 +420,7 @@
       "title": "SKILL.md を書き換える（前半）: 引数の説明・対象の列挙・編成・依頼の公開",
       "priority": 72,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-003",
         "TASK-004",
@@ -454,7 +454,7 @@
       "title": "SKILL.md を書き換える（後半）: 起動・読み出し・統合・修正・終端と、契約テストの修正",
       "priority": 71,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-011",
         "TASK-004",
@@ -490,7 +490,7 @@
       "title": "単位 1 つの流れの実行検証（S-03・A-01・A-02）",
       "priority": 70,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-012",
         "TASK-010",
@@ -519,7 +519,7 @@
       "title": "複数単位の縦断実行（並行起動・読み出しと、仕込んだ欠陥の指摘）",
       "priority": 50,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-013"
       ],
@@ -551,7 +551,7 @@
       "title": "複数単位の縦断実行（失敗の経路: reviewer の失敗・evaluator の失敗）",
       "priority": 47,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-014",
         "TASK-016"
@@ -580,7 +580,7 @@
       "title": "REQ-036 の検証（読まれたか・見つかったか）と限界の整理",
       "priority": 48,
       "status": "completed",
-      "design_id": "DES-094",
+      "design_id": "DES-066",
       "depends_on": [
         "TASK-014"
       ],

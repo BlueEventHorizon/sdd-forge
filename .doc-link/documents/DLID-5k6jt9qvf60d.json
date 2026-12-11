@@ -1,6 +1,6 @@
 {
-  "applied_hash": "ba6596ec5a6abb1afa7822f31c4e142bc997b4c8e2602dbfac0e7742683aac4a",
-  "content_hash": "ba6596ec5a6abb1afa7822f31c4e142bc997b4c8e2602dbfac0e7742683aac4a",
+  "applied_hash": "294018f53f5e2ba0bf7ecfbf9715853519c321c91b5cd603f89f4f218c1232ba",
+  "content_hash": "294018f53f5e2ba0bf7ecfbf9715853519c321c91b5cd603f89f4f218c1232ba",
   "doc_link_id": "DLID-5k6jt9qvf60d",
   "keywords": [
     "doc-link",
@@ -11,14 +11,14 @@
     "update-db-links",
     "embed-dlid",
     "index-docs",
-    "DLID",
-    "REQ-014"
+    "format_link_result.py",
+    "DLID"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
-  "purpose": "6 つの文書検索 wrapper が doc-link の SKILL だけを呼んで検索・索引更新・参照保守・識別子解決を行う設計を定め、forge が検索基盤を選ばない方針と処理手順を示す。",
+  "purpose": "forge の 6 つの文書検索 wrapper が、doc-link の SKILL だけを呼んで検索・索引更新・参照保守・識別子解決を行うための設計を定める。検索基盤の選択は doc-link に委ね、forge は持たない。",
   "references": [
     {
       "check": {
@@ -79,10 +79,22 @@
   ],
   "sections": [
     {
+      "content_hash": "00c93c7ba91a88058b4bc2e03f5cac48fff0c1909b75efae749e76253348fda0",
+      "heading": "5. update 処理設計",
+      "position": 22,
+      "section_id": "DLID-k5s5ny1z97qm"
+    },
+    {
       "content_hash": "0463d2c646b66faae08d450c334a2649c7d679093213b951986735c0b7140887",
       "heading": "9. テスト設計",
       "position": 32,
       "section_id": "DLID-7950b1egeqdj"
+    },
+    {
+      "content_hash": "0533adbbe6d7428c0061352530920be7f66faca5b3ba74fc0d94243990fbfd66",
+      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
+      "position": 0,
+      "section_id": "DLID-dc3wh98gayjp"
     },
     {
       "content_hash": "0d641e0ef2aab2ee541a74fdb5ecb7af49bc9ce9acfd17b1f23674fff0f3542f",
@@ -143,6 +155,12 @@
       "heading": "4.4 未整備時の索引整備",
       "position": 18,
       "section_id": "DLID-3b5hjten57kb"
+    },
+    {
+      "content_hash": "652604ba6e9ded08ecb5b4adfa82f19ee4602b88dc8711ba45222d9d11dfa94a",
+      "heading": "6. ユースケース設計",
+      "position": 27,
+      "section_id": "DLID-hnf88yv5srje"
     },
     {
       "content_hash": "662a7428eb610183ee40686f356c9ee3628d9794f264b89c71d5dded6caccadd",
@@ -211,22 +229,10 @@
       "section_id": "DLID-k6nd1ndm97v1"
     },
     {
-      "content_hash": "a5e30d6febeef5fa605c612fb8edc6ca42fe42fe81bf46f50ccd024508e88a93",
-      "heading": "5. update 処理設計",
-      "position": 22,
-      "section_id": "DLID-k5s5ny1z97qm"
-    },
-    {
       "content_hash": "a6aac0088123b83270dcafa6f28760e523f412080f4f0e1e66d838f580d6a40e",
       "heading": "2.3 設定の廃止",
       "position": 6,
       "section_id": "DLID-s1kgjnv5dn9t"
-    },
-    {
-      "content_hash": "aa8eb34f988f472a53e3bb69937118843b151642c183daa5d727e7118f6e1db6",
-      "heading": "6. ユースケース設計",
-      "position": 27,
-      "section_id": "DLID-hnf88yv5srje"
     },
     {
       "content_hash": "aede72f6549246943311b6e57039330e3c38504043b1515ae56fafdf666f734f",
@@ -235,22 +241,10 @@
       "section_id": "DLID-zgqk7b1h55he"
     },
     {
-      "content_hash": "b27e9ab1d7997d99f7460c9cca8a450b1640beacb36f6725bb8ab64a1544a98b",
-      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
-      "position": 0,
-      "section_id": "DLID-dc3wh98gayjp"
-    },
-    {
       "content_hash": "b46edc91fa90f1f5024609eb10a441450d05f62fbfb28fb73d14cd1e88aea5e6",
       "heading": "9.1 単体テスト",
       "position": 33,
       "section_id": "DLID-4tvqnx6kzkmm"
-    },
-    {
-      "content_hash": "b752d9d3d89dca714dad362e4f7cf1d89f68fc950c018b0a34c5a5b2b66ce358",
-      "heading": "6.2 update シーケンス",
-      "position": 29,
-      "section_id": "DLID-p34qhvk0s57r"
     },
     {
       "content_hash": "cacbb29c0e931fad391f570b4c55bb2b3184c7f4e75d93203b2275d77fc44773",
@@ -263,6 +257,12 @@
       "heading": "10. 完全性確認",
       "position": 36,
       "section_id": "DLID-j3aqsraf1arh"
+    },
+    {
+      "content_hash": "d13ea7218435e234af89078d9d9e19b9d472a7cdf01e30d83b46e4dc4b05c44f",
+      "heading": "6.2 update シーケンス",
+      "position": 29,
+      "section_id": "DLID-p34qhvk0s57r"
     },
     {
       "content_hash": "dbe29236a48d9dab1f64610313439781570800cf7984d9d94ddfcf4452c3b122",
@@ -302,24 +302,24 @@
     }
   ],
   "summary": [
-    "概要と設計方針: 検索基盤の選択は doc-link が所有し、forge は backend の順序や可用性判定を持たない",
-    "doc-link の可用性は起動できるかだけで決まり、バージョンを判定に使わない",
-    "doc_backend 設定の廃止と、ToC への固定を forge が書かず案内する方針",
-    "アーキテクチャ: コンポーネント図、モジュール一覧、共有 script の置き場",
-    "識別子の解決（resolve-db-ids と locate_resolved_ids.py）と参照の title の記入（update-db-links と apply_link_titles.py）",
-    "query 処理: query-docs の呼び出し、応答の 4 分類、未整備時の承認と update-db-* への委譲、出力形式への変換",
-    "鮮度を推測で判定せず、母集団の件数を数えない規約",
-    "update 処理: 準備 CLI、embed-dlid、index-docs の順序と、DLID の付与、宣言済みで文書の無い置き場の扱い",
-    "ユースケースのシーケンス図、エラーハンドリングと通知の表",
-    "使用する既存コンポーネント、テスト設計（単体・wrapper・契約）、REQ-014 に対する完全性確認"
+    "設計方針: forge は検索基盤を知らず、doc-link の可用性は起動できるかだけで決まり、バージョンを判定に使わない",
+    "設定 doc_backend の廃止と、ToC への固定は forge が書かず doc-link:config-backend を案内する方針",
+    "アーキテクチャ: SKILL から wrapper、共有 script、設定への一方向の依存と、モジュールごとの責務",
+    "識別子の解決（resolve-db-ids と locate_resolved_ids.py）と、参照の title の記入（update-db-links と apply_link_titles.py）",
+    "query 処理: query-docs の 1 回呼び出し、空の検索タスクの検査、応答の 4 分類、通知の伝え方",
+    "未整備時は承認を得て update-db-* に委譲し、再検索は 1 回だけ行う。Agent や Bash を選べない理由",
+    "出力形式 Required documents: への変換と、実在しないパスの除外。鮮度の推測と母集団の件数を数えないこと",
+    "update 処理: dprint 整形、embed-dlid、update-db-links、index-docs の順序、DLID の付与、宣言済みで文書の無い置き場の扱い",
+    "query・update のシーケンス図、エラーハンドリングと通知の表",
+    "テスト設計（単体・wrapper・doc-link 契約）と REQ-014 に対する完全性確認"
   ],
   "tasks": [
-    "query-db-rules / query-db-specs の SKILL を設計・変更する作業",
-    "update-db-rules / update-db-specs の SKILL を設計・変更する作業",
-    "update-db-links の参照検査と title 記入を実装・変更する作業",
-    "resolve-db-ids の識別子解決を実装・変更する作業",
-    "doc-link 連携の契約テストや lint を追加・変更する作業",
-    "doc-link 文書検索 wrapper の設計レビュー"
+    "query-db-rules / query-db-specs の SKILL の実装・修正",
+    "update-db-rules / update-db-specs の SKILL の実装・修正",
+    "update-db-links と apply_link_titles.py の変更",
+    "resolve-db-ids と locate_resolved_ids.py の変更",
+    "doc-link 連携の契約変更に伴う設計・lint・テストの追従",
+    "doc-link 検索基盤まわりのエラー処理・通知の設計レビュー"
   ],
   "title": "DES-057 doc-link 文書検索 wrapper 設計書"
 }

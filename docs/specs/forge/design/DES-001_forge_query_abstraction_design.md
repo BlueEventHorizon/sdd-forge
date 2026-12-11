@@ -86,7 +86,8 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 1. 索引入力を準備する（dprint の適用と、`.doc_structure.yaml` からの対象指定の解決）。
 2. `doc-link:embed-dlid` で、対象文書に DLID を付与する。
-3. `doc-link:index-docs` で、索引を構築する（[DES-057][des-057] §5）。
+3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057][des-057] §3.4）。title は文書の中身なので、索引の構築より前に書く。
+4. `doc-link:index-docs` で、索引を構築する（[DES-057][des-057] §5）。
 
 `allowed-tools: Read, Bash, Skill`。
 
@@ -126,5 +127,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "d8d2f5951e42 DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "9698ccb0fdbb DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "294018f53f5e DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "05d6a575d503 DLID-0nfgax46wehg"

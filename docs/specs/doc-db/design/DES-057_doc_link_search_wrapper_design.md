@@ -239,9 +239,12 @@ update SKILL は、次の順に処理する。
 
 1. `prepare_index_input.py` で、dprint の適用と dirs / exclude の解決を行う
 2. `doc-link:embed-dlid` を 1 回呼び、対象文書に DLID を付与する
-3. `doc-link:index-docs` を 1 回呼び、索引を構築する
+3. `/forge:update-db-links` を category を渡して 1 回呼び、参照の title を書く（§3.4）
+4. `doc-link:index-docs` を 1 回呼び、索引を構築する
 
-2 と 3 には、1 で得た同じ対象指定（`--key {category}`・`--dirs-json`・`--exclude-json`）を渡す。`doc-link:index-docs` の完了報告は構造変換せず親へ返す。
+title は文書の中身なので、3 は 4 より前に置く。後に置くと、索引が構築した直後に古くなる。3 が明示エラーで終わったときは、4 へ進まない。
+
+2 と 4 には、1 で得た同じ対象指定（`--key {category}`・`--dirs-json`・`--exclude-json`）を渡す。`doc-link:index-docs` の完了報告は構造変換せず親へ返す。
 `doc-link:index-docs` が、検索基盤の切り替えを返した場合は、その通知を利用者へそのまま伝える（§2.1）。
 
 `doc-link:embed-dlid` または `doc-link:index-docs` が、利用者に確認できない文脈のため、確認の質問と選択肢を返して終えた場合、SKILL は、DLID の付与も索引の更新も済んでいないものとして扱う。成功として扱わず、後続の工程へ進まず、質問と選択肢をそのまま呼び出し元へ返して終了する（[REQ-014][req-014] FNC-001）。
@@ -325,6 +328,7 @@ sequenceDiagram
         Prepare-->>Skill: index args
         Skill->>Link: embed-dlid
         Link-->>Skill: 書き込んだ文書と件数（失敗なら明示エラー）
+        Skill->>Skill: update-db-links（参照の title を書く）
         Skill->>Link: index-docs
         Link-->>Skill: index result と通知
         Skill-->>Caller: 書き込んだ件数 と result
@@ -415,7 +419,7 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "9698ccb0fdbb DLID-0nfgax46wehg"
+[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "05d6a575d503 DLID-0nfgax46wehg"
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7519ae2ffb82 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

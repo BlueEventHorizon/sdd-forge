@@ -607,8 +607,8 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
 | TBD-001 | FNC-201 の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026][req-026] TBD-001 を継承）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
-[req-026]: ../requirements/REQ-026_evaluator_perspective.md "b78627a2f38d DLID-p1v5z5mme4tw"
-[req-029]: ../requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
-[des-084]: DES-084_reviewer_design.md "90cd46356caa DLID-j50s0xwkwx00"
-[des-066]: ../../forge/design/DES-066_review_body_design.md "481e5624b8c9 DLID-2becz9x7x407"
+[req-026]: ../requirements/REQ-026_evaluator_perspective.md "28f97486b3b3 DLID-p1v5z5mme4tw"
+[req-029]: ../requirements/REQ-029_review_exchange.md "afb113b9768e DLID-5vrs9fnet7de"
+[des-084]: DES-084_reviewer_design.md "371be0a797e2 DLID-j50s0xwkwx00"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "2e4cc4a3be70 DLID-2becz9x7x407"
 [review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "1a533d62affd DLID-dcec6pr177c9"

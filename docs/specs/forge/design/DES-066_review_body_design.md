@@ -621,10 +621,10 @@ sequenceDiagram
 | TBD-002 | 2 つ目のバックエンド接続後、本設計の境界が実際に非依存であったかの検証 | 現時点で候補は `agent-review` 1 つであり、この検証は次のバックエンド接続時まで持ち越す。接続時に、バックエンドの責務（可用性検査と `retains_context` の宣言）以外に本体が依存していないこと、本体の定義・利用者向けガイド・呼び出し元スキルの記述に実行主体を前提とした説明が残っていないことを確かめる |
 | TBD-003 | 参照用の文書の文章量の基準（§3.15。暫定で 140,749 字）                 | 参照用の文書は部分読みを許すため、数と文字数のどちらが適切かを実測して見直す                                                                                                                                                                                                                            |
 
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "afb113b9768e DLID-5vrs9fnet7de"
 [req-001]: ../requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [req-016]: ../../agent-review/requirements/REQ-016_agent_review_backend.md "f157e5df4b97 DLID-3bmft1apetsm"
-[des-084]: ../../review/design/DES-084_reviewer_design.md "90cd46356caa DLID-j50s0xwkwx00"
-[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "9f13a1bcc4de DLID-mzeyx39mfryw"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "371be0a797e2 DLID-j50s0xwkwx00"
+[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "d82e8b4c0130 DLID-mzeyx39mfryw"
 [req-017]: ../../consult/requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
 [des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "259a88a9ae6e DLID-s3cjh3q3c0vc"

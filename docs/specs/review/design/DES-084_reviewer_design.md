@@ -464,10 +464,10 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[req-029]: ../requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
-[req-027]: ../requirements/REQ-027_reviewer.md "36bb4e693dd2 DLID-y42g1frxwkf5"
-[des-083]: DES-083_evaluator_perspective_design.md "9f13a1bcc4de DLID-mzeyx39mfryw"
-[des-066]: ../../forge/design/DES-066_review_body_design.md "481e5624b8c9 DLID-2becz9x7x407"
+[req-029]: ../requirements/REQ-029_review_exchange.md "afb113b9768e DLID-5vrs9fnet7de"
+[req-027]: ../requirements/REQ-027_reviewer.md "f3b59ab0ebe3 DLID-y42g1frxwkf5"
+[des-083]: DES-083_evaluator_perspective_design.md "d82e8b4c0130 DLID-mzeyx39mfryw"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "2e4cc4a3be70 DLID-2becz9x7x407"
 [forge-document-type-roles]: ../../../rules/forge_document_type_roles.md "7b634212b043 DLID-mmxpd4dms815"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"

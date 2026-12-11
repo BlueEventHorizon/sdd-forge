@@ -47,9 +47,7 @@
     "DLID-ypd7r1j5ga4n",
     "DLID-zehb6ge71vgb",
     "DLID-zfh5q9h29c8y",
-    "dl-7b21gs",
-    "dl-qfe6xx",
-    "dl-w7qz2q"
+    "dl-qfe6xx"
   ],
   "reverse_references": [
     {
@@ -857,54 +855,6 @@
       "target_section_id": null
     },
     {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-ct64b13ee182",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-fpfqhpad552k",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-j50s0xwkwx00",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-mzeyx39mfryw",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-s3cjh3q3c0vc",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-7b21gs",
-      "source_section_id": null,
-      "target_doc_id": "dl-w7qz2q",
-      "target_section_id": null
-    },
-    {
       "source_doc_id": "dl-qfe6xx",
       "source_section_id": null,
       "target_doc_id": "DLID-1t0vpykg6nq6",
@@ -913,37 +863,13 @@
     {
       "source_doc_id": "dl-qfe6xx",
       "source_section_id": null,
-      "target_doc_id": "dl-7b21gs",
+      "target_doc_id": "DLID-2becz9x7x407",
       "target_section_id": null
     },
     {
       "source_doc_id": "dl-qfe6xx",
       "source_section_id": null,
-      "target_doc_id": "dl-w7qz2q",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-w7qz2q",
-      "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-w7qz2q",
-      "source_section_id": null,
-      "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-w7qz2q",
-      "source_section_id": null,
-      "target_doc_id": "DLID-p1v5z5mme4tw",
-      "target_section_id": null
-    },
-    {
-      "source_doc_id": "dl-w7qz2q",
-      "source_section_id": null,
-      "target_doc_id": "DLID-y42g1frxwkf5",
       "target_section_id": null
     }
   ],
@@ -963,5 +889,5 @@
     "paths": []
   },
   "toc_key": "specs",
-  "version": 49
+  "version": 50
 }

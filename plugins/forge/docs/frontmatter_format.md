@@ -10,7 +10,7 @@ doc_link_id: DLID-jtc4qnjwbdxf
 
 ## 1. feature_type（差分 feature の一時マーカー） DLID-64qm6d9a3mg5
 
-**判定**: 「追加 feature か」の判定は [additive_development_spec.md][additive-development-spec] §1（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正には付与しない（false positive 防止）。
+**判定**: 「追加 feature か」の判定は [additive_development_spec.md §1][additive-development-spec-1]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正には付与しない（false positive 防止）。
 
 ### 1.1 要件定義書・設計書（Markdown） DLID-k0zm5s43evq4
 
@@ -74,3 +74,4 @@ doc_status: not_implemented
 frontmatter は、forge 以外のツール（文書検索など）も自分のキーを書き込む。キー名を `feature_type` / `feature_note` とするのは、`type` / `notes` のような汎用の名前が、他のツールのキーと衝突するためである。
 
 [additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"

@@ -169,9 +169,9 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8c865d2201c4 DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "28e4d3e6770b DLID-t8jcg5jkb5mj"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "e56703bbf534 DLID-f8gem0wa3ac4"
 [req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f1c15e9bfe0d DLID-zehb6ge71vgb"
-[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "6dc7b869ac5f DLID-jtc4qnjwbdxf"
+[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [req-025]: ../requirements/REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"

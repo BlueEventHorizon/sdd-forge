@@ -280,8 +280,8 @@ executor agent は、次を守ること。
 
 [req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "f1c15e9bfe0d DLID-zehb6ge71vgb"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "8447df198f9e DLID-yg0c67zs3zky"
 [req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"
 [des-074]: ../../forge/design/DES-074_plan_format_design.md "65c7306739b1 DLID-42wh7646hjhq"

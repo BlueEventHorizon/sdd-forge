@@ -13,14 +13,14 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 追加 feature 用 frontmatter DLID-zxhcbgbna01e
 
-**[additive_development_spec.md][additive-development-spec] §1 の判定で追加 feature に該当する要件定義書を作成するときに限り**、文書先頭に以下の YAML frontmatter を含めること。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、文書操作の形式（新規作成か追記か）では判定しない。分離して管理する価値のない軽微な追記・修正、および既存仕様が存在しない初回立ち上げ時は含めない。
+**[additive_development_spec.md §1][additive-development-spec-1] の判定で追加 feature に該当する要件定義書を作成するときに限り**、文書先頭に以下の YAML frontmatter を含めること。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、文書操作の形式（新規作成か追記か）では判定しない。分離して管理する価値のない軽微な追記・修正、および既存仕様が存在しない初回立ち上げ時は含めない。
 
 この要件定義書は、その対象範囲において旧仕様を置き換えている。旧仕様の記述はまだ更新されていないだけである。文書全体がこの性質を持つため、本文ブロックではなく frontmatter にメタ情報として宣言する。
 
-`feature_type: temporary-feature` を付与し、feature_note に①この文書が対象範囲における現在の仕様であり旧仕様の記述は置き換わっていること②旧仕様ファイルは書き換えず新規ファイル・新規ディレクトリへ切り出すこと③実装完了後に旧仕様との齟齬を解消する（merge）こと④同一スコープの内容は旧仕様側へ移しスコープが異なる内容は分離維持すること、の4点を記載する。frontmatter の正式な文言は [frontmatter_format.md][frontmatter-format] §1.1 を参照。
+`feature_type: temporary-feature` を付与し、feature_note に①この文書が対象範囲における現在の仕様であり旧仕様の記述は置き換わっていること②旧仕様ファイルは書き換えず新規ファイル・新規ディレクトリへ切り出すこと③実装完了後に旧仕様との齟齬を解消する（merge）こと④同一スコープの内容は旧仕様側へ移しスコープが異なる内容は分離維持すること、の4点を記載する。frontmatter の正式な文言は [frontmatter_format.md §1.1][frontmatter-format-1-1] を参照。
 
 全文書種別（要件・設計・計画）の frontmatter 集約 SoT: [frontmatter_format.md][frontmatter-format]
-判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md][additive-development-spec] §1
+判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md §1][additive-development-spec-1]
 
 ---
 
@@ -103,7 +103,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ### エラーケースの書き方 DLID-pzsvndgxcyfb
 
-エラーケース節の分類は [error_classification_spec.md][error-classification-spec] §3 に従う。回復可能なエラーには回復の手段を、回復不能なエラーには利用者へ報告する内容を書く。判定できる事象（同 §2.1）はエラーではないので、この節に書かない。
+エラーケース節の分類は [error_classification_spec.md §3][error-classification-spec-3] に従う。回復可能なエラーには回復の手段を、回復不能なエラーには利用者へ報告する内容を書く。判定できる事象（同 §2.1）はエラーではないので、この節に書かない。
 
 ---
 
@@ -113,7 +113,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ### 追加 feature 用 frontmatter DLID-29nvbbd9e3rm
 
-判定（追加 feature か否か）は [additive_development_spec.md][additive-development-spec] §1（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。
+判定（追加 feature か否か）は [additive_development_spec.md §1][additive-development-spec-1]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。
 
 | 違反パターン                                                                 | 違反時の重大度 | 理由                                                                                    |
 | ---------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
@@ -121,7 +121,8 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 [spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
-[error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
+[error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
 [document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "cd733035f6b8 dl-81erxw"

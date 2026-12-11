@@ -84,5 +84,5 @@ AI が状態を知るために、人間向けの提示物を読む必要がな�
 | TBD-001 | 提示の具体的な形式・生成方式 | **決着**: HTML を採用する。生成方式の詳細（実装パターン）は [agenda:DES-077][des-077] §2.1 が定める |
 
 [req-019]: REQ-019_agenda_record.md "fcdbb11a3887 DLID-0868m80sm7hy"
-[spec-priorities-spec]: ../../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [des-077]: ../design/DES-077_agenda_display_design.md "2782ba223e7b DLID-8s8p9ah1hyry"

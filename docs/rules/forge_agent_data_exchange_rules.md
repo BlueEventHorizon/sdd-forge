@@ -106,4 +106,4 @@ script が組み立てる以上、形が壊れるのはバグである。実行�
 
 [forge-doc-access-principle]: forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
 [deterministic-generation-spec]: ../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[error-classification-spec]: ../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

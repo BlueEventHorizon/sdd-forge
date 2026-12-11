@@ -71,11 +71,11 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 - evaluator は、転記したカタログの節を評価の `basis` として渡す。カタログに当たる区分が無いときは §2.5 を `basis` とする。評価を書き出す script は、`basis` の文書・見出し・節の表に、評価の severity の行があることを確かめる
 - 執筆者は設計時点で principles の重大度カタログを参照できるため、「レビュアーだけが知っている判断基準」は存在しない（設計時点での情報完全性）
 
-文書参照（[document_style_guide.md][document-style-guide] §5 / §8）の重大度カタログは §2.3 に、用語（同 §9）の重大度カタログは §2.4 に、規範本体とは別に置く。文書スタイル指針は執筆者向けの文書であり、reviewer が finding へ転記する表を持たない。カタログに当たる区分が無いときの扱いは §2.5 に置く。
+文書参照（[document_style_guide.md §5][document-style-guide-5] / §8）の重大度カタログは §2.3 に、用語（同 §9）の重大度カタログは §2.4 に、規範本体とは別に置く。文書スタイル指針は執筆者向けの文書であり、reviewer が finding へ転記する表を持たない。カタログに当たる区分が無いときの扱いは §2.5 に置く。
 
 ### 2.3 重大度カタログ（文書参照） DLID-dg3kght5a0w7
 
-[document_style_guide.md][document-style-guide] §5 / §8 の違反に対する severity。レビュアーはここから finding へ転記する。対象は**記法**の違反であり、参照先が実在するかは含まない。「系統」は同 §5 冒頭の表の系統番号であり、その系統の参照にのみ適用する。
+[document_style_guide.md §5][document-style-guide-5] / §8 の違反に対する severity。レビュアーはここから finding へ転記する。対象は**記法**の違反であり、参照先が実在するかは含まない。「系統」は同 §5 冒頭の表の系統番号であり、その系統の参照にのみ適用する。
 
 | # | 違反                                                                                          | 系統        | severity    |
 | - | --------------------------------------------------------------------------------------------- | ----------- | ----------- |
@@ -96,7 +96,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ### 2.4 重大度カタログ（用語） DLID-bqrt4frqaxj4
 
-[document_style_guide.md][document-style-guide] §9 の違反に対する severity。レビュアーはここから finding へ転記する。
+[document_style_guide.md §9][document-style-guide-9] の違反に対する severity。レビュアーはここから finding へ転記する。
 
 | # | 違反                                                                              | severity    |
 | - | --------------------------------------------------------------------------------- | ----------- |
@@ -138,9 +138,9 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ### 3.4 fix 判定の比例性確認 DLID-yk41pjxfgcd5
 
-指摘が [scope_proportionality_spec.md][scope-proportionality-spec] §2 の3類型（カタストロフィックな外部要因への防御 / 発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装 / 設計・要件・ルールに根拠のない品質改善の即時修正化）のいずれかに該当する場合に限り、`fix` 採用条件の適用前に evaluator が同文書 §4 の3点チェックを確認する。いずれかを満たさない指摘は `fix` ではなく `skip` とする。
+指摘が [scope_proportionality_spec.md §2][scope-proportionality-spec-2] の3類型（カタストロフィックな外部要因への防御 / 発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装 / 設計・要件・ルールに根拠のない品質改善の即時修正化）のいずれかに該当する場合に限り、`fix` 採用条件の適用前に evaluator が同文書 §4 の3点チェックを確認する。いずれかを満たさない指摘は `fix` ではなく `skip` とする。
 
-**3類型に該当しない指摘と、[scope_proportionality_spec.md][scope-proportionality-spec] §2.1 の除外（明示された要件・設計・ルール違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
+**3類型に該当しない指摘と、[scope_proportionality_spec.md §2.1][scope-proportionality-spec-2-1] の除外（明示された要件・設計・ルール違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
 
 ### 3.5 criteria は severity を宣言しない DLID-99g21wcqe1et
 
@@ -248,7 +248,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 [foo-spec]: ../foo_spec.md
 ```
 
-雛形の参照は、[document_style_guide.md][document-style-guide] §5.1 の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
+雛形の参照は、[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
 
 ### 5.3 複数 SoT 間の優先順位 DLID-g8682pfvd8mq
 
@@ -263,6 +263,9 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - グレーゾーン判定 (`false positive に注意` 形式の警告ブロック)
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
-[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
-[scope-proportionality-spec]: scope_proportionality_spec.md "60a6489b7df6 DLID-s1dhhaprgf1r"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e DLID-dgkks0jxv46c"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac DLID-66d72jzybx1j"
+[scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9 DLID-3j4sgqw8ts9b"
+[scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4 DLID-1aj260jem13f"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"

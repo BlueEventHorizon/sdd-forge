@@ -481,12 +481,12 @@ severity を転記したカタログの節を指す。カタログに当たる�
 
 利用者への提示で長くなる点は、表示のときに短く出せば足りる。保持する値の問題ではない。
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "d349be1a9211 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [review-skill]: ../../../../plugins/forge/skills/review/SKILL.md
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "1a533d62affd DLID-dcec6pr177c9"

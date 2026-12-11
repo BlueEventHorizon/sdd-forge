@@ -117,7 +117,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 **実装戦略書**: `/forge:start-plan` が `{feature}_strategy.md` を作成した場合、すべてのタスクの `required_reading` にその戦略書パスを含める。戦略書は executor が全体戦略・フェーズ意図・リスク対策を理解するための必読文書である。
 
-**用語集**: 入力の設計書・要件定義書が冒頭に書く用語集の ID（[document_style_guide.md][document-style-guide] §9.3）ごとに、その用語集のパスをすべてのタスクの `required_reading` に含める。用語集は、文書が `[用語]` と書く語の定義であり、executor が用語を日常の意味で読まないための必読文書である。入力の文書に用語集の ID が無ければ、加えるものは無い。
+**用語集**: 入力の設計書・要件定義書が冒頭に書く用語集の ID（[document_style_guide.md §9.3][document-style-guide-9-3]）ごとに、その用語集のパスをすべてのタスクの `required_reading` に含める。用語集は、文書が `[用語]` と書く語の定義であり、executor が用語を日常の意味で読まないための必読文書である。入力の文書に用語集の ID が無ければ、加えるものは無い。
 
 **誤った例**:
 
@@ -174,7 +174,7 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 **同時に壊れるものは同じグループに入れる。** 契約を変えるタスクと、その契約を使う側を直すタスクが分かれているなら、両方を 1 つのグループにして `build_check: skip` を置き、最終タスクでまとめて検証する。互換コードは、この構成を取らなかったことの穴埋めとして現れる。
 
-例外は [additive_development_spec.md][additive-development-spec] §3.1 が定める場合——**本 feature の外**が旧実装に依存しており同時に壊せないとき——に限る。feature の内側で辻褄を合わせるために書くものはこれに当たらない。
+例外は [additive_development_spec.md §3.1][additive-development-spec-3-1] が定める場合——**本 feature の外**が旧実装に依存しており同時に壊せないとき——に限る。feature の内側で辻褄を合わせるために書くものはこれに当たらない。
 
 ### 早期検証の妥当性（判断の観点） DLID-rxnxt07saxea
 
@@ -367,4 +367,5 @@ doc_link_id: DLID-t8jcg5jkb5mj
 計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。
 
 [document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "7705d489685e DLID-0gzkyaxt9ppf"
+[additive-development-spec-3-1]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"

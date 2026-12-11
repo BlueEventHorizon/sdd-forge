@@ -1,24 +1,23 @@
 {
-  "applied_hash": "b68b930cec1d85974b997e3fb6f3c39f89c72216228fab1e73a13a51e078e6f2",
-  "content_hash": "b68b930cec1d85974b997e3fb6f3c39f89c72216228fab1e73a13a51e078e6f2",
+  "applied_hash": "ec990e74d6f6fffdce68eba887d8d09a1d167580eeb7319cdc1dc2e71d6a2aee",
+  "content_hash": "ec990e74d6f6fffdce68eba887d8d09a1d167580eeb7319cdc1dc2e71d6a2aee",
   "doc_link_id": "DLID-f9ny9e932trv",
   "keywords": [
-    "spec priorities",
-    "responsibility split",
-    "boundary setting",
-    "dependency direction",
-    "Goodhart",
-    "quantification prohibited",
+    "責務分割",
+    "境界設定",
+    "依存方向",
+    "Goodhart の法則",
+    "構造品質の定量化",
+    "未確定定量値",
     "TBD",
-    "severity catalog",
-    "non-functional requirements",
-    "review perspectives P1 P2 P3"
+    "重大度カタログ",
+    "非機能要件"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_priorities_spec.md",
-  "purpose": "Defines the values to prioritize and the aims to avoid when writing or reviewing requirements and design documents, with severity catalog, gray-zone tolerances, and per-perspective review routing.",
+  "purpose": "要件定義書・設計書の作成とレビューで優先する構造的設計原則と、主目的にしてはならない事項（構造品質の定量化・未確定定量値の捏造等）を定める。",
   "references": [
     {
       "check": {
@@ -33,6 +32,20 @@
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "9ad618f7fa04",
+      "recorded_path": "spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z",
+      "source_section_id": null,
+      "target_doc_id": "DLID-h9h90g9wcy8f",
+      "target_section_id": "DLID-w0t9mqnn3e2z"
     }
   ],
   "sections": [
@@ -79,7 +92,7 @@
       "section_id": "DLID-9q5mh13gphqx"
     },
     {
-      "content_hash": "5805a50b19a766f6d1184aafacff50eff736c43b1d86ae0c101897ede55f11e9",
+      "content_hash": "5db75fda4c6d414ca668ed90cb39133ab489bf90138d001827598ce70b580150",
       "heading": "6. 定量目標そのものの要件/設計への振り分け",
       "position": 11,
       "section_id": "DLID-1tsfg2en7s15"
@@ -127,16 +140,16 @@
       "section_id": "DLID-mq15p9q5d071"
     },
     {
-      "content_hash": "d720a6b53c1e73549eb9800e970d39d7b11942c6b703b97e2ab61d3bdf22d617",
-      "heading": "要件定義書・設計書で優先すること",
-      "position": 0,
-      "section_id": "DLID-03hk8vasbrh7"
-    },
-    {
       "content_hash": "d8b024f00d7b8f0ddc6eafda2567c85cefd16917be469a5d5e263314dfed6cb8",
       "heading": "9. グレーゾーン許容範囲",
       "position": 14,
       "section_id": "DLID-c6xnwdy1pzk8"
+    },
+    {
+      "content_hash": "da9e6ef10a7412c9aa012a9c3de28769a5bd3be673c29c30f838853839ae08f2",
+      "heading": "要件定義書・設計書で優先すること",
+      "position": 0,
+      "section_id": "DLID-03hk8vasbrh7"
     },
     {
       "content_hash": "f17873f60865f869c2b0450423bbb583518a107b39896bd11bc42a271adbdd16",
@@ -146,25 +159,23 @@
     }
   ],
   "summary": [
-    "Priority structural principles: responsibility split, boundary setting, dependency direction",
-    "Dependency direction among generated documents: requirements, design, plan",
-    "Quality characteristics as byproducts that must not become numeric targets (Goodhart)",
-    "Prohibited primary aims: quantifying structural quality, KPIs, fabricating undecided values",
-    "Catalog of typical perverse patterns observed in past work",
-    "Self-check questions for judging goals and metrics",
-    "Routing of P1/P2/P3 review perspectives to this document",
-    "Severity catalog mapping each norm violation to critical or major",
-    "Gray-zone tolerance table for numeric targets, placement, TBD handling, coverage",
-    "Non-functional requirement category coverage with severity scoping"
+    "優先する構造原則: 責務分割・境界設定・依存方向",
+    "文書間の依存方向: 要件→設計→計画の後段が前段を指図しない",
+    "直接の目標指標にしない品質特性と Goodhart の法則",
+    "主目的にしてはいけないもの: 構造品質の定量化・KPI 化・未確定値の捏造",
+    "典型的な倒錯パターン",
+    "設計判断・レビュー時の自問する判断基準",
+    "P1/P2/P3 観点別の利用ガイド",
+    "違反時の重大度カタログ",
+    "グレーゾーン許容範囲",
+    "非機能要件カテゴリ網羅性と重大度スコープ"
   ],
   "tasks": [
-    "Writing requirements documents",
-    "Writing design documents",
-    "Reviewing requirements",
-    "Reviewing designs",
-    "Determining review severity",
-    "Deciding how to handle unconfirmed quantitative targets",
-    "Checking dependency direction among generated documents"
+    "要件定義書の作成・レビュー",
+    "設計書の作成・レビュー",
+    "定量目標の記述可否の判断",
+    "レビューでの重大度判定",
+    "非機能要件の網羅性点検"
   ],
   "title": "要件定義書・設計書で優先すること"
 }

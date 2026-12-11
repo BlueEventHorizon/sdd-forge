@@ -115,19 +115,19 @@ script の標準出力は JSON であり、失敗すると `errors`（自然文�
 
 > SoT: [review_priorities_spec.md][review-priorities-spec]
 > 重大度判定 / グレーゾーン許容範囲は委譲先 principles 側を参照すること。本ファイルは判断を持たない。
-> severity は委譲先 principles の重大度カタログから取得する ([review_priorities_spec.md][review-priorities-spec] §2.2)。
+> severity は委譲先 principles の重大度カタログから取得する ([review_priorities_spec.md §2.2][review-priorities-spec-2-2])。
 
 ## 1. SSOT参照
 
 P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする (review_priorities_spec.md)。
 
-| priority | path                                                                         | doc_type   | 役割                                                                                                                                                                                                             |
-| -------- | ---------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1       | [document_style_guide.md][document-style-guide]                              | format     | 文書スタイル規約 (タグ用法 / 見出し / 表記揺れ / §5 文書参照記法 / §9 用語等の内蔵 format。規範本体。文書参照の severity は [review_priorities_spec.md][review-priorities-spec] §2.3、用語の severity は同 §2.4) |
-| P1       | `(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` | rules      | プロジェクト固有 文書記述ルール (規範本体 + 重大度カタログ)                                                                                                                                                      |
-| P1       | [error_classification_spec.md][error-classification-spec]                    | principles | エラーの定義・分類（回復可能・回復不能）・原因の扱い (規範本体 + 重大度カタログ)                                                                                                                                 |
-| P2       | target ファイル内部 + 関連文書間の整合性チェック対象                         | specs      | 矛盾検出 (用語不一致 / 重複記述等の相反のみ。漏れ・欠落は P2 対象外)                                                                                                                                             |
-| P3       | [spec_priorities_spec.md][spec-priorities-spec]                              | principles | 不要な複雑化判定 (§3.4 / §4 倒錯パターン、Yes/No 判定原則)                                                                                                                                                       |
+| priority | path                                                                         | doc_type   | 役割                                                                                                                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1       | [document_style_guide.md][document-style-guide]                              | format     | 文書スタイル規約 (タグ用法 / 見出し / 表記揺れ / §5 文書参照記法 / §9 用語等の内蔵 format。規範本体。文書参照の severity は [review_priorities_spec.md §2.3][review-priorities-spec-2-3]、用語の severity は同 §2.4) |
+| P1       | `(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` | rules      | プロジェクト固有 文書記述ルール (規範本体 + 重大度カタログ)                                                                                                                                                          |
+| P1       | [error_classification_spec.md][error-classification-spec]                    | principles | エラーの定義・分類（回復可能・回復不能）・原因の扱い (規範本体 + 重大度カタログ)                                                                                                                                     |
+| P2       | target ファイル内部 + 関連文書間の整合性チェック対象                         | specs      | 矛盾検出 (用語不一致 / 重複記述等の相反のみ。漏れ・欠落は P2 対象外)                                                                                                                                                 |
+| P3       | [spec_priorities_spec.md][spec-priorities-spec]                              | principles | 不要な複雑化判定 (§3.4 / §4 倒錯パターン、Yes/No 判定原則)                                                                                                                                                           |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。`(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` の解決結果が 0 件の場合も、内蔵 `document_style_guide.md` のみで review_packet が構築できる。
 
@@ -139,15 +139,15 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 2. **P1 プロジェクト固有 rules 合致**: `(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` の解決結果 (存在する場合) を Read し、プロジェクト固有の文書記述ルールと対象を照合する
 3. **P1 エラーの扱い**: 対象がエラーの扱いを定めている場合、[error_classification_spec.md][error-classification-spec] を Read し、規範と照合する (握りつぶし / 判定できる事象のエラー化 / 原因ごとの値)
 4. **P2 矛盾・齟齬**: target ファイル内部、および P1 で参照した関連文書間で、同一概念への相反記述 (用語不一致 / 重複記述等) を突き合わせる (不足・欠落は P2 対象外)
-5. **P3 不要な複雑化**: [spec_priorities_spec.md][spec-priorities-spec] §3.4 / §4 (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
+5. **P3 不要な複雑化**: [spec_priorities_spec.md §3.4][spec-priorities-spec-3-4] / §4 (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール
 
-| recommendation | 採用条件                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `fix`          | 規範違反であり、修正による副作用が限定的な場合                                                              |
-| `create_issue` | ルール未整備で発見した場合 ([review_priorities_spec.md][review-priorities-spec] §4 の 3 条件をすべて満たす) |
-| `skip`         | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当)                                       |
+| recommendation | 採用条件                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| `fix`          | 規範違反であり、修正による副作用が限定的な場合                                                                |
+| `create_issue` | ルール未整備で発見した場合 ([review_priorities_spec.md §4][review-priorities-spec-4] の 3 条件をすべて満たす) |
+| `skip`         | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当)                                         |
 
 ### `recommendation: create_issue` の 3 条件
 
@@ -160,9 +160,13 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
 [review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c"
+[review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
+[review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
+[review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
 [document-style-guide]: ../document_style_guide.md "06720cdd1c1d"
 [error-classification-spec]: ../error_classification_spec.md "94496cc6d044"
 [spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d"
+[spec-priorities-spec-3-4]: ../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th "5e58546ca873"
 ```
 
 ### レビュー優先度仕様
@@ -239,11 +243,11 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 - evaluator は、転記したカタログの節を評価の `basis` として渡す。カタログに当たる区分が無いときは §2.5 を `basis` とする。評価を書き出す script は、`basis` の文書・見出し・節の表に、評価の severity の行があることを確かめる
 - 執筆者は設計時点で principles の重大度カタログを参照できるため、「レビュアーだけが知っている判断基準」は存在しない（設計時点での情報完全性）
 
-文書参照（[document_style_guide.md][document-style-guide] §5 / §8）の重大度カタログは §2.3 に、用語（同 §9）の重大度カタログは §2.4 に、規範本体とは別に置く。文書スタイル指針は執筆者向けの文書であり、reviewer が finding へ転記する表を持たない。カタログに当たる区分が無いときの扱いは §2.5 に置く。
+文書参照（[document_style_guide.md §5][document-style-guide-5] / §8）の重大度カタログは §2.3 に、用語（同 §9）の重大度カタログは §2.4 に、規範本体とは別に置く。文書スタイル指針は執筆者向けの文書であり、reviewer が finding へ転記する表を持たない。カタログに当たる区分が無いときの扱いは §2.5 に置く。
 
 ### 2.3 重大度カタログ（文書参照）
 
-[document_style_guide.md][document-style-guide] §5 / §8 の違反に対する severity。レビュアーはここから finding へ転記する。対象は**記法**の違反であり、参照先が実在するかは含まない。「系統」は同 §5 冒頭の表の系統番号であり、その系統の参照にのみ適用する。
+[document_style_guide.md §5][document-style-guide-5] / §8 の違反に対する severity。レビュアーはここから finding へ転記する。対象は**記法**の違反であり、参照先が実在するかは含まない。「系統」は同 §5 冒頭の表の系統番号であり、その系統の参照にのみ適用する。
 
 | # | 違反                                                                                          | 系統        | severity    |
 | - | --------------------------------------------------------------------------------------------- | ----------- | ----------- |
@@ -264,7 +268,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ### 2.4 重大度カタログ（用語）
 
-[document_style_guide.md][document-style-guide] §9 の違反に対する severity。レビュアーはここから finding へ転記する。
+[document_style_guide.md §9][document-style-guide-9] の違反に対する severity。レビュアーはここから finding へ転記する。
 
 | # | 違反                                                                              | severity    |
 | - | --------------------------------------------------------------------------------- | ----------- |
@@ -306,9 +310,9 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ### 3.4 fix 判定の比例性確認
 
-指摘が [scope_proportionality_spec.md][scope-proportionality-spec] §2 の3類型（カタストロフィックな外部要因への防御 / 発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装 / 設計・要件・ルールに根拠のない品質改善の即時修正化）のいずれかに該当する場合に限り、`fix` 採用条件の適用前に evaluator が同文書 §4 の3点チェックを確認する。いずれかを満たさない指摘は `fix` ではなく `skip` とする。
+指摘が [scope_proportionality_spec.md §2][scope-proportionality-spec-2] の3類型（カタストロフィックな外部要因への防御 / 発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装 / 設計・要件・ルールに根拠のない品質改善の即時修正化）のいずれかに該当する場合に限り、`fix` 採用条件の適用前に evaluator が同文書 §4 の3点チェックを確認する。いずれかを満たさない指摘は `fix` ではなく `skip` とする。
 
-**3類型に該当しない指摘と、[scope_proportionality_spec.md][scope-proportionality-spec] §2.1 の除外（明示された要件・設計・ルール違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
+**3類型に該当しない指摘と、[scope_proportionality_spec.md §2.1][scope-proportionality-spec-2-1] の除外（明示された要件・設計・ルール違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には本節を適用しない**。通常の `fix` 採用条件（各 criteria §3）のみで判定する。「レビューで発見されたこと」自体は3類型のいずれにも該当せず、`skip` の根拠にならない。
 
 ### 3.5 criteria は severity を宣言しない
 
@@ -416,7 +420,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 [foo-spec]: ../foo_spec.md
 ```
 
-雛形の参照は、[document_style_guide.md][document-style-guide] §5.1 の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
+雛形の参照は、[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
 
 ### 5.3 複数 SoT 間の優先順位
 
@@ -431,8 +435,11 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - グレーゾーン判定 (`false positive に注意` 形式の警告ブロック)
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
-[document-style-guide]: document_style_guide.md "06720cdd1c1d"
-[scope-proportionality-spec]: scope_proportionality_spec.md "60a6489b7df6"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac"
+[scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
+[scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e"
 ````
 
@@ -561,7 +568,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - **実行中のプログラムが知るのは事象であり、原因は分からないことが多い。** 原因は、分かる範囲で報告に書く。分からなければ、調べる
 - **バグは、実行時にあってはならない。** 開発時に直すものであり、実行時に回復を試みない。原因がバグと分かったエラーは、停止して報告する。直すのは開発者である
 - **原因ごとに、専用の値や回復経路を作らない。** 受け取る側の振る舞いが変わらないからである。バグに専用の値や回復経路を作ると、バグが運用の一部として扱われ、壊れたまま動き続ける
-- 障害への防御実装は、明示的に依頼された場合を除き、範囲外とする。前提が崩れた状況を、局所の対処で救えないためである（[scope_proportionality_spec.md][scope-proportionality-spec] §3）
+- 障害への防御実装は、明示的に依頼された場合を除き、範囲外とする。前提が崩れた状況を、局所の対処で救えないためである（[scope_proportionality_spec.md §3][scope-proportionality-spec-3]）
 
 ## 5. 値を足すときの問い
 
@@ -584,7 +591,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 | 受け取る側の振る舞いが変わらない値や分類を足した                       | 🟢 minor       | 値が増えるだけで、読み手の負担が上がる                         |
 | 障害に専用の値と経路を用意した                                         | 🟢 minor       | 前提が崩れた状況を局所の対処では救えず、対策コストに見合わない |
 
-[scope-proportionality-spec]: scope_proportionality_spec.md "60a6489b7df6"
+[scope-proportionality-spec-3]: scope_proportionality_spec.md#3-スコープ外の明示-通常運用と異常事態の区別-dlid-6e37eh3q93g4 "790f3e056890"
 ```
 
 <!-- END GENERATED: common-norms -->

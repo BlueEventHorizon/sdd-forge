@@ -182,4 +182,4 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 現時点で未確定事項はない。
 
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

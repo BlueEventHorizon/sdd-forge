@@ -16,7 +16,7 @@ doc_link_id: DLID-061pwjejh6yc
 - **責務**: 要件を実現する構造・モジュール・処理フロー。「How（どう作るか）」を記述する（「What（何を作るか）」は要件定義書の責務。振り分け判定は [spec_design_boundary_spec.md][spec-design-boundary-spec]）
 - **書かないもの**: 要件定義書に無い機能（承認を ADR に記録した場合を除く）／決定の理由の正式な記録（ADR の責務）／時間軸・順序（実装戦略書の責務）
 - **存在期間**: 恒久。ただし不変ではない
-- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md][additive-development-spec] §2・§3・§4）
+- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md §2][additive-development-spec-2]・§3・§4）
 
 ---
 
@@ -24,7 +24,7 @@ doc_link_id: DLID-061pwjejh6yc
 
 - ❌ ソースコード（説明用の小規模例・5〜10行程度は許容）
 - ❌ 技術選択の理由を記載しないままフレームワークを指定
-- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md][spec-design-boundary-spec] §6）
+- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md §6][spec-design-boundary-spec-6]）
 - ❌ 「本設計により X ms を切る」等、定量目標の達成を保証する記述
 - ❌ 実行後に人間が体感して決める値を、AI が数値例から推測した設計目標
 
@@ -45,7 +45,7 @@ doc_link_id: DLID-061pwjejh6yc
 定量目標の最終的な達成可否は、負荷試験・プロファイリング・本番計測・人間の受け入れ判断など、実行後の検証で確定する。
 
 構造品質（責務分割・境界・依存方向）の数値化禁止、および未確定定量値の捏造禁止は [spec_priorities_spec.md][spec-priorities-spec] に従う。
-要件定義書との振り分けは [spec_design_boundary_spec.md][spec-design-boundary-spec] §3.1 に従う。
+要件定義書との振り分けは [spec_design_boundary_spec.md §3.1][spec-design-boundary-spec-3-1] に従う。
 
 ---
 
@@ -270,7 +270,7 @@ Mermaid 構文リファレンス:
 
 ### 追加 feature 用 frontmatter DLID-tg0r1w833qbz
 
-判定（追加 feature か否か）は [`additive_development_spec.md`][additive-development-spec] §1（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md`][frontmatter-format] §1.1 を参照。
+判定（追加 feature か否か）は [`additive_development_spec.md` §1][additive-development-spec-1]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md` §1.1][frontmatter-format-1-1] を参照。
 
 | 違反パターン                                                             | 違反時の重大度 | 理由                                                                                    |
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
@@ -279,9 +279,12 @@ Mermaid 構文リファレンス:
 [document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
 [design-method]: design_method.md "157820b1afb7 DLID-pdvdjb49qpr4"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
+[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
+[additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-principles-spec]: adr_principles_spec.md "1fb15e199859 DLID-45wzpggz1set"
 [error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
+[frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"

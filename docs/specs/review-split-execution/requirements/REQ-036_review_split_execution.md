@@ -206,4 +206,4 @@ reviewer と evaluator は、渡された持ち分と参照用の文書を読む
 [req-026]: ../../review/requirements/REQ-026_evaluator_perspective.md "b78627a2f38d DLID-p1v5z5mme4tw"
 [req-027]: ../../review/requirements/REQ-027_reviewer.md "36bb4e693dd2 DLID-y42g1frxwkf5"
 [req-029]: ../../review/requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"

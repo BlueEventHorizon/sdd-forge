@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""resolve_units.py の契約テスト（DES-094 §10.3・§10.4.2・§10.7）。
+"""resolve_units.py の契約テスト（DES-066 §3.15・§6）。
 
 - 全単位の所見・評価が揃っているとき、単位ごとのパスと件数、actionable_total を返して exit 0
 - 1 単位の所見が未完了のとき、残りを判定し、全失敗を errors に並べ、全単位を（読めた側だけ持たせて）units に添えて exit 1。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""単位の一覧の全単位について、所見・評価の結果を読み出せるかを判定し、パスと件数を返す（DES-094 M-20・M-21）。
+"""単位の一覧の全単位について、所見・評価の結果を読み出せるかを判定し、パスと件数を返す（DES-066 §3.15 M-20・M-21）。
 
 ``roster.json`` の各単位（``unit_index`` の昇順）について、既存の ``body_resolve_findings.py``・
 ``body_resolve_evaluations.py``・``count_actionable.py`` を ``<project_root> <review_id> <round_number>``

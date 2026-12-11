@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""add_unit.py の契約テスト（DES-094 §10.3・§10.7）。
+"""add_unit.py の契約テスト（DES-066 §3.15・§6）。
 
 - unit_index を 1 から連番で振り、下書きの末尾へ足す。既存の単位は変えない
 - 公開済み・下書きが無い・相対パス・実在しないファイル・owned が空・owned と references の重なり・

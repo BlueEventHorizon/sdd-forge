@@ -127,8 +127,8 @@ evaluator は依頼と、reviewer が返した所見を読む。専用の入力�
 | ------- | ---------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | メタ観点 5 項目（FNC-201）のうち、evaluator が実際に実行できるかは未検証。実効性の検証は実装後に行う | 実装後 |
 
-[req-029]: REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "c0550380036d DLID-5vrs9fnet7de"
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
-[req-027]: REQ-027_reviewer.md "36bb4e693dd2 DLID-y42g1frxwkf5"
+[req-027]: REQ-027_reviewer.md "69ef48e23cc0 DLID-y42g1frxwkf5"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

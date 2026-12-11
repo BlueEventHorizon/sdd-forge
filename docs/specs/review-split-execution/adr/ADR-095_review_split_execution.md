@@ -14,13 +14,13 @@ review は、対象のすべてを誰かが実際に読むことを目的とす�
 - 47 文書・約 63 万字の縮小版では、分割しない reviewer の読んだ量は持ち分の 0.03〜0.18 だった。持ち分 2〜6 ファイルの単位に分けると、11 単位のうち 10 単位は 1.77〜4.13、残る 1 単位は 0.45 だった（読んだ量は参照用の文書の読みを含み、持ち分を全文読んだ証明にはならない）
 - 仕込んだ欠陥の検出は、差分や突き合わせで見つかるため、全文を読んだかを区別しない
 
-要件は [REQ-036][req-036]、設計は [DES-094][des-094] が持つ。
+要件は [REQ-029 の分割実行（FNC-401〜412）][req-029-split]、設計は [DES-066 の §3.12〜§3.17][des-066-split] が持つ。
 
 ### 1.2 決定 dl-796wh7
 
 review の対象が大きいとき、対象を 6 ファイル前後の持ち分に分け、持ち分ごとに独立した reviewer と evaluator を起動して、結果を統合する（分割実行）。
 
-- 持ち分の割り方は、パスとディレクトリの構造を基本とする。持ち分が文章量の基準を超えるときに、持ち分をさらに分ける規則は、[DES-094][des-094] §6.2 が定める。関連（リンク・import・検索の結果）の強さや、観点（種類）では割らない
+- 持ち分の割り方は、パスとディレクトリの構造を基本とする。持ち分が文章量の基準を超えるときに、持ち分をさらに分ける規則は、[DES-066 §3.13][des-066-rule] が定める。関連（リンク・import・検索の結果）の強さや、観点（種類）では割らない
 - 6 ファイルは利用者が定めた指針であり、上限ではない。目安を超えることを理由に、対象を切り捨てない
 - 関連文書の検索は、持ち分のそれぞれに行い、検索結果は参照用として単位に添える
 
@@ -79,6 +79,7 @@ reviewer と evaluator は、定義が求める規範を読まない。記録し
 - 写しは起動時の文脈に入るだけで、reviewer が写しの規範を適用して所見を出すかどうかは、reviewer の判断に残る
 - 種別ごとの文書は写さないため、その文書を読むかどうかは、agent の判断に残る。対象ごとの一覧を script が返すことで、読む動機を見えるようにしている
 
-[req-036]: ../requirements/REQ-036_review_split_execution.md "9834657d3a22 dl-w7qz2q"
-[des-094]: ../design/DES-094_review_split_execution_design.md "60a94a0a30de dl-7b21gs"
+[req-029-split]: ../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2 "ff06929520a5 dl-fd7bv2"
+[des-066-split]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "9518b7ef1ef4 dl-j5avhh"
+[des-066-rule]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "cedaf48d8934 dl-cg0n0a"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""begin_units.py の契約テスト（DES-094 §10.3・§10.7）。
+"""begin_units.py の契約テスト（DES-066 §3.15・§6）。
 
 - roster_id を採番して標準出力へ返し、単位が 0 個の下書きを作る
 - 呼ぶたびに別の roster_id になる

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""publish_units.py の契約テスト（DES-094 §10.3・§10.4.1・§10.7）。
+"""publish_units.py の契約テスト（DES-066 §3.15・§6）。
 
 - 漏れ・余りがあるとき、依頼が 1 つも公開されず、errors に両方の一覧が並ぶ
 - 全対象を覆うとき、全単位の依頼とラウンド 1 の置き場と roster.json が公開される

@@ -286,17 +286,17 @@ round_number: {round_number}
 ```
 
 - reviewer は毎ラウンド新しく起動する。前ラウンドの Agent を再開しない
-- **全単位の完了を受け取るまで**、結果に依存する処理へ進まない。`ScheduleWakeup` で待たない。ターンを終えて完了通知を待つ
+- 各単位の reviewer の完了通知を受け取りしだい、その単位の evaluator を起動する（Step 6）。他の単位の reviewer の完了を待たない。`ScheduleWakeup` で待たない。ターンを終えて完了通知を待つ
 - reviewer の最終応答は、終えたことと、止まったときの理由だけである。**応答から所見や成否を読み取らない**。成否は script が判定する（Step 7 手順 1）
 - reviewer の起動に失敗したときは、Step 8 を終端経路 `failure` で通す（別の実行主体へ暗黙に倒さない）
 
 ### Step 6: evaluator を起動する
 
-Agent ツールでカスタム Agent `forge:evaluator` を、**単位の数だけ同じメッセージで並行に**起動する。**prompt に渡すのは `review_id` と `round_number` だけ**である（その単位の値。Step 5 と同じ形）。依頼も所見も渡さない。evaluator は 2 値から依頼と所見のパスを得て、直接読む。
+Agent ツールでカスタム Agent `forge:evaluator` を、**単位ごとに、その単位の reviewer の完了を受けしだい**起動する。**prompt に渡すのは `review_id` と `round_number` だけ**である（その単位の値。Step 5 と同じ形）。依頼も所見も渡さない。evaluator は 2 値から依頼と所見のパスを得て、直接読む。
 
-- evaluator も毎ラウンド新しく起動する。**全単位の reviewer の完了を待ってから**起動する
+- evaluator も毎ラウンド新しく起動する。他の単位の reviewer の完了を待たない（遅い単位が、早く終わった単位の評価を遅らせないため）
 - reviewer が正常に終えていなくても起動する。そのときは evaluator が評価に入れず、失敗は Step 7 手順 1 が検出する（本体が成否を判断しない）
-- 完了の待ち方は Step 5 と同じである
+- **全単位の evaluator の完了を受け取るまで**、結果に依存する処理（Step 7）へ進まない。待ち方は Step 5 と同じである
 - evaluator の起動に失敗したときは、Step 8 を終端経路 `failure` で通す
 
 ### Step 7: 所見と評価の吟味と修正

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""delete_units.py の契約テスト（DES-094 §10.3・§10.4.4・§10.7）。
+"""delete_units.py の契約テスト（DES-066 §3.15・§6）。
 
 - 全単位の保持物と roster_id の置き場が消える（下書きだけのときも消える）
 - 置き場が無くても成功する（空の JSON・exit 0）

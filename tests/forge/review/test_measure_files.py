@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""measure_files.py の契約テスト（DES-094 §10.3・§10.7）。
+"""measure_files.py の契約テスト（DES-066 §3.15・§6）。
 
 - 文字数（バイト数でなく）の合計と、基準の境界（超えない・ちょうど・超える）の判定
 - references を渡さないとき references_chars が 0・references_over が false

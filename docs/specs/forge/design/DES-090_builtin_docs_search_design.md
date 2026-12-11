@@ -332,6 +332,6 @@ M-05 は AI で実現する。
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [des-001]: DES-001_forge_query_abstraction_design.md "c62cefab8b3b DLID-d9fpywv4txra"
 [des-024]: DES-024_skill_script_layout_design.md "b3d82d8c8cd7 DLID-ckbysbfdrsv5"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "ef29f0fe6897 DLID-rzp2zxe38068"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "5f4d1aa26013 DLID-rzp2zxe38068"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [adr-091]: ../adr/ADR-091_forge.md "d318c7706d7a DLID-9byg0qbksas5"

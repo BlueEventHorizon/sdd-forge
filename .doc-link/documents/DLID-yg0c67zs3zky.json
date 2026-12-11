@@ -1,24 +1,24 @@
 {
-  "applied_hash": "8447df198f9e2bc861864f5d8d4dfda3c48c253594a3f599ba4b6631f7d64492",
-  "content_hash": "8447df198f9e2bc861864f5d8d4dfda3c48c253594a3f599ba4b6631f7d64492",
+  "applied_hash": "ff1c6d6528f183377dfc0f0ab83a5b8f1211accb6e2706bc644b80b6181d5cff",
+  "content_hash": "ff1c6d6528f183377dfc0f0ab83a5b8f1211accb6e2706bc644b80b6181d5cff",
   "doc_link_id": "DLID-yg0c67zs3zky",
   "keywords": [
-    "review policy",
-    "reviewer",
+    "レビューポリシー",
+    "review",
+    "P1 ルール合致",
+    "--auto",
+    "--interactive",
+    "--backend",
+    "--focus",
+    "--scope",
     "evaluator",
-    "criteria",
-    "severity",
-    "confidence",
-    "auto-fix",
-    "backend",
-    "focus and scope",
-    "finding verification"
+    "retains_context"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-  "purpose": "Defines the review policy requirements for forge: document-centered review priorities, review as observations not instructions, CLI axes, confidence-based auto-fix, backends, and finding verification.",
+  "purpose": "forge の AI レビューをドキュメント突合に純化し、観点体系・対象指定・介入軸・バックエンド・所見評価などレビューポリシーの要件を定める。",
   "references": [
     {
       "check": {
@@ -37,10 +37,22 @@
   ],
   "sections": [
     {
+      "content_hash": "020bab3ddc5c9cae92a4c6083a9d68fac55cd9220c8da81e809c416846b4d406",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
+    },
+    {
       "content_hash": "08af188a42155826bced5f0facffd8168370c62fc48479ad6531a38f3aa45791",
       "heading": "FNC-1310: AI が誤判定しにくい CLI 構造",
       "position": 27,
       "section_id": "DLID-j9rnhfn8fnkz"
+    },
+    {
+      "content_hash": "109205d4796033bfd3e46b5196dd4ebf2f6b918825d21eb73c3199cecca4a9eb",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "1474beb23963dd25ec73a9534da52e698bf533c5299fe531e0a7eb3dbfdfe0d8",
@@ -73,12 +85,6 @@
       "section_id": "DLID-9f72b9c2xprr"
     },
     {
-      "content_hash": "46842c4928ae9df7def3c1703db9baf367ddd9d62795db6831e945da570111cd",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
-    },
-    {
       "content_hash": "46bbd2f3de540dc8f7f9dfd79d26f4c17d9d9cc12862d7ebd5a1c194e8fba700",
       "heading": "FNC-1301: レビュー観点の優先度体系",
       "position": 7,
@@ -103,10 +109,10 @@
       "section_id": "DLID-m83167k8pae9"
     },
     {
-      "content_hash": "6a4384abded14dba4aafc3f58d991523635a165f589e8f043ba50d5b26d12d0b",
-      "heading": "入出力契約 [CRITICAL]",
-      "position": 16,
-      "section_id": "DLID-qh457m7rp5gt"
+      "content_hash": "5c4472c58262c1d10641b748f287d08273d883aca2bcefeabfa6dc08b2fa056a",
+      "heading": "FNC-1312: 対象は、本体が列挙して持ち分として渡す [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-gnajrnjxg8a2"
     },
     {
       "content_hash": "6b0b94b8333eef9c90912be64981a6c17a091b23037d56d556cda9f1077fbe5c",
@@ -121,22 +127,28 @@
       "section_id": "DLID-xzacd9rakfpz"
     },
     {
+      "content_hash": "759ece8e2be1a009782e29de6340081517f361436bf4e94a12b6987d8b67424f",
+      "heading": "3. 適用対象",
+      "position": 29,
+      "section_id": "DLID-wg15jjn9pgcq"
+    },
+    {
       "content_hash": "7a8b7dbf4010f0e23c9218f660c2be76701d7d378b0007f9b9fd5152c57d3687",
       "heading": "4. 未確定事項",
       "position": 30,
       "section_id": "DLID-v7j94vn4p00z"
     },
     {
+      "content_hash": "7b9511be4e5b04877a3ed46abf7caf787b2c2a429df2de7495ba69040f81491b",
+      "heading": "入出力契約 [CRITICAL]",
+      "position": 16,
+      "section_id": "DLID-qh457m7rp5gt"
+    },
+    {
       "content_hash": "8aa75e9b70b47449de2dfff473ad217c23800a1d258022fb239e070fa0bf31cf",
       "heading": "FNC-1303: 対象指定（対象軸）",
       "position": 9,
       "section_id": "DLID-vqtmmp15h1py"
-    },
-    {
-      "content_hash": "922d982b9de78080f98ec159b1e0fa11db7688078c06d90271fa11420f91d018",
-      "heading": "FNC-1312: 対象指定の粒度保存 [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-gnajrnjxg8a2"
     },
     {
       "content_hash": "98fb64ce28294102e950cc12c30bf82c139ac51d5408860401bb02eb43d69b1c",
@@ -149,6 +161,12 @@
       "heading": "FNC-1313: 重点観点（focus）",
       "position": 13,
       "section_id": "DLID-xfyh1r4gprc1"
+    },
+    {
+      "content_hash": "9acb014e1c731318de35ab1c0312166dd9dcb5ad382f819bbd4702964adc67de",
+      "heading": "FNC-1320: 規範の持ち込み",
+      "position": 18,
+      "section_id": "DLID-brb6j4xfwzr3"
     },
     {
       "content_hash": "9f38d2f6dac176854d2b0951bb520f6810a467911d61e5b971ed88148bb799f4",
@@ -169,28 +187,16 @@
       "section_id": "DLID-5npderh0vzee"
     },
     {
-      "content_hash": "ac3bb5c56079c600fecfcf781f64477127d01f750bc7b0fff68bfc810a7c550a",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
+      "content_hash": "b7f410738a929e328915ffb10447eb0b0284ce83cc1cf02de9d70bfc34a25d03",
+      "heading": "FNC-1318: レビューバックエンド軸（backend）",
+      "position": 14,
+      "section_id": "DLID-rg6pyvdzt9z1"
     },
     {
       "content_hash": "bebbf417538f9a7f1e5af335175abaacdd979dfd26fb815eb3859307b27e5766",
       "heading": "FNC-1304: 介入軸（interaction）",
       "position": 11,
       "section_id": "DLID-kxa86gd4s3hd"
-    },
-    {
-      "content_hash": "cb5d5e445587899100565ee3271e957943e8b2e00b311e0fd1020bcdd67a1550",
-      "heading": "FNC-1318: レビューバックエンド軸（backend）",
-      "position": 14,
-      "section_id": "DLID-rg6pyvdzt9z1"
-    },
-    {
-      "content_hash": "ceeaf134cb6935c1992272cf3461a85b42145cbc85b4ae5f485649625e229329",
-      "heading": "3. 適用対象",
-      "position": 29,
-      "section_id": "DLID-wg15jjn9pgcq"
     },
     {
       "content_hash": "cf57d8010b7aea66f1f8dfa02bab0847ec9fefd1d3aa57e35e7778649551d9f6",
@@ -215,34 +221,28 @@
       "heading": "FNC-1309: criteria の固定 3 セクション構造",
       "position": 26,
       "section_id": "DLID-gr748jvn5yc7"
-    },
-    {
-      "content_hash": "ee67e06c9fdbec782ed82ad7939f6095b327a3f4c2aa12db3be572b07c2ae0d7",
-      "heading": "FNC-1320: 規範の持ち込み",
-      "position": 18,
-      "section_id": "DLID-brb6j4xfwzr3"
     }
   ],
   "summary": [
-    "Background and philosophy: review purified into document matching, with complete information available at design time",
-    "Review position: findings are observations, and the main body decides adoption; severity does not decide adoption",
-    "FNC-1301/1302/1309: priorities P1 rule match, P2 contradiction, P3 unnecessary complexity; criteria hold no judgment and a fixed 3-section structure",
-    "FNC-1303/1312/1310: target axes diff, branch, files, dirs; granularity preserved; CLI structure without positional arguments",
-    "FNC-1304: interaction axes interactive and auto; confidence marks decide auto-fix, not severity",
-    "FNC-1313/1319/1320: focus, scope, and project rules or specs passed in by callers",
-    "FNC-1318: backend axis with resolution order, availability check, retains_context, finding location, failure handling, cleanup",
-    "FNC-1321/1322: reviewer self-verification and independent evaluator assessment with mechanical linkage of findings",
-    "FNC-1305/1306/1311/1314: built-in rule fallback, Issue creation for missing rules, principles severity catalog, document reference viewpoint",
-    "Applicability table and open items TBD-1302 to TBD-1304"
+    "背景: 過剰提案・複雑化偏向・二重検出と、ドキュメント主義への思想転換",
+    "レビュー結果は気づきであり指示ではなく、採否は本体が決める位置づけ",
+    "観点は P1 ルール合致・P2 矛盾・P3 不要な複雑化の 3 つ（FNC-1301）",
+    "criteria は判断を持たず 3 セクション固定構造（FNC-1302・FNC-1309）",
+    "対象軸 --diff / --branch / --files / --dirs と、本体による列挙と持ち分化（FNC-1303・FNC-1312）",
+    "介入軸 --interactive / --auto と、確信（✅ / ☑️）による自動修正可否（FNC-1304）",
+    "重点観点 --focus、到達目標 --scope、規範の持ち込み（FNC-1313・FNC-1319・FNC-1320）",
+    "バックエンド軸 --backend の解決順、可用性検査、retains_context（FNC-1318）",
+    "所見の自己検証と evaluator による独立評価（FNC-1321・FNC-1322）",
+    "文書参照の恒久観点化、内蔵ルールのフォールバック、ルール抜け落ち時の Issue 化、CLI 構造（FNC-1314・FNC-1305・FNC-1306・FNC-1310）"
   ],
   "tasks": [
-    "Designing or modifying the review skill",
-    "Writing or revising review_criteria documents",
-    "Implementing reviewer or evaluator agents",
-    "Implementing a review backend",
-    "Deciding auto-fix behavior for review findings",
-    "Handling review CLI flags and argument interpretation",
-    "Extending principles with severity catalogs"
+    "/forge:review の SKILL.md を設計・改修する作業",
+    "review_criteria_*.md を作成・修正する作業",
+    "レビューバックエンドの可用性検査・解決順を実装する作業",
+    "reviewer・evaluator の定義を編集する作業",
+    "レビュー対象の列挙と持ち分への分割を実装する作業",
+    "自動修正の可否や所見の採否を判断する作業",
+    "レビューポリシーに関する設計書・計画書を作成する作業"
   ],
   "title": "REQ-013 レビューポリシー要件"
 }

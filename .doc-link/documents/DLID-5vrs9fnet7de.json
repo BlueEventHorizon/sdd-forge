@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e700ce7cb4556968d1d59743651fdd788f290870eff1b018d14d431bd217b1af",
-  "content_hash": "e700ce7cb4556968d1d59743651fdd788f290870eff1b018d14d431bd217b1af",
+  "applied_hash": "afb113b9768ecde55412a1ced046f821c3ef9faf99580e38305e6ea542d5c31f",
+  "content_hash": "afb113b9768ecde55412a1ced046f821c3ef9faf99580e38305e6ea542d5c31f",
   "doc_link_id": "DLID-5vrs9fnet7de",
   "keywords": [
-    "review exchange",
+    "review 機構",
     "review_id",
     "round_number",
-    "finding_id numbering",
-    "exit value",
-    "evaluation disposition",
-    "retains_context",
-    "flawed_premise",
-    "review request",
-    "severity basis"
+    "finding_id",
+    "分割実行",
+    "reviewer",
+    "evaluator",
+    "disposition",
+    "終了の値",
+    "retains_context"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-  "purpose": "Defines the common contract of the review mechanism: round flow, request/result exchange between the review body and reviewer/evaluator agents, finding_id numbering, exit values, and data models.",
+  "purpose": "review 機構の共通契約を定める。対象の単位への分割と統合、reviewer/evaluator agent との受け渡し、finding_id の採番、書き出しと終了の値、review 本体の仕事、データ構造を規定する。",
   "references": [
     {
       "check": {
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "94496cc6d044",
+      "recorded_content_hash": "649d833d2f2c",
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "445c28b8684c",
+      "recorded_content_hash": "1a533d62affd",
       "recorded_path": "../../../../plugins/forge/docs/review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "810c2a59a7ed",
+      "recorded_content_hash": "df3632c7e7d8",
       "recorded_path": "../../../../plugins/forge/docs/spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -98,7 +98,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "b68b930cec1d",
+      "recorded_content_hash": "ec990e74d6f6",
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -107,21 +107,21 @@
   ],
   "sections": [
     {
-      "content_hash": "01dbb78983441bd22663e1455501d78d1629cb456ca1d04ae3e6458019541cdc",
-      "heading": "REQ-029 review 機構の共通契約 要件定義書",
-      "position": 0,
-      "section_id": "DLID-r9r06hcqrvy2"
+      "content_hash": "08b22ebf700641b47a1dd8d5796095115e538d391fea6e8ad8a4f90c646238af",
+      "heading": "対象システムの性質",
+      "position": 2,
+      "section_id": "DLID-yq15sa6f1djc"
     },
     {
       "content_hash": "0992ad7ad9cb184355800c5bc39a84d72dcbac39e5452f5ce64f9e58452ebfc5",
       "heading": "DM-305: 結果の構成",
-      "position": 27,
+      "position": 40,
       "section_id": "DLID-egkqafq162sq"
     },
     {
       "content_hash": "12551215c820ba7d4dcf322549475d75a81d48d661cbc5edcd31a0a3aaa01e99",
       "heading": "DM-304: パスと位置の表記",
-      "position": 30,
+      "position": 43,
       "section_id": "DLID-q588mmgw86pw"
     },
     {
@@ -137,16 +137,34 @@
       "section_id": "DLID-54wxyg89kwrs"
     },
     {
+      "content_hash": "1bce1d4517642ea8f85f822c33187f104aa40ea6fbd1a7bab588b5627fbd7362",
+      "heading": "FNC-410: 吟味・提示・修正は、全単位を合わせた集合に対して行う",
+      "position": 35,
+      "section_id": "dl-y3xbe9"
+    },
+    {
       "content_hash": "20ef22cf4105d164bf4af271e4bfb470d19190f935bed38c4af853b77f8cc9c9",
       "heading": "DM-201: evaluation の構成",
-      "position": 29,
+      "position": 42,
       "section_id": "DLID-a2ppgaywcmds"
     },
     {
-      "content_hash": "20f244845cf638ae1db382edc3d933248c138b2aa7a064057bf198eb4dd6852e",
-      "heading": "概要",
-      "position": 1,
-      "section_id": "DLID-tkjxapv996w1"
+      "content_hash": "22b9ba1e71241648c7716602b3c052c21b07d2a58d4b9fed256e790aeb7b9cfe",
+      "heading": "エラーケース",
+      "position": 45,
+      "section_id": "dl-430jmf"
+    },
+    {
+      "content_hash": "23948000b2b5c3957e3a72572926f100faaaac9b7a2cac27d8dfe83a031ca56a",
+      "heading": "FNC-402: 対象のファイルごとに、種と関連文書の単位を作る",
+      "position": 27,
+      "section_id": "dl-n8abzy"
+    },
+    {
+      "content_hash": "25922c07d3ff20761504bdb757ea2f131977eeb95f0a0b4749ff0f7f5b8d5323",
+      "heading": "FNC-313: finding_id は script が採番する",
+      "position": 15,
+      "section_id": "DLID-q8epb0ynrd23"
     },
     {
       "content_hash": "2787e3466c9c2c496204c7ae51f5b1897940057dfb8ddf3a55f7882c1372ecee",
@@ -155,10 +173,10 @@
       "section_id": "DLID-11vx93r04apm"
     },
     {
-      "content_hash": "2a21a8bab185ab2949ee89c138c40ddc217daf254d434e0f5991058f67e78253",
-      "heading": "FNC-302: 入力は `review_id` と `round_number` で受け渡す [MANDATORY]",
-      "position": 9,
-      "section_id": "DLID-tgyfygv11b5m"
+      "content_hash": "2b8441a5e981e147bd627c87e540919ba8c937ffc63412ed5574b6d66bc5672d",
+      "heading": "要件一覧",
+      "position": 5,
+      "section_id": "DLID-nvp0wwnk9qay"
     },
     {
       "content_hash": "2eb7540c785490004aeee9f77315607d43813b89f4d32d026f26b1b8a904c799",
@@ -167,10 +185,28 @@
       "section_id": "DLID-e1znbm6339cf"
     },
     {
-      "content_hash": "40549f310a7bc44d9ef0a21a3d2bc128e00bb3165f5cb7340c90a677483e3cc5",
-      "heading": "FNC-317: 依頼は対象の種別を載せない",
-      "position": 13,
-      "section_id": "DLID-yf6ggq88393d"
+      "content_hash": "3104bfe27f8022b94b4fc25922e443f9af1b9ac5e7c3e80d898700c502c5a474",
+      "heading": "FNC-302: 入力は `review_id` と `round_number` で受け渡す [MANDATORY]",
+      "position": 9,
+      "section_id": "DLID-tgyfygv11b5m"
+    },
+    {
+      "content_hash": "3a9241d4f37e99cf6757bca2f8e834ed2d15484b5f1b1dbd171e7a53d37d7fa7",
+      "heading": "FNC-401: 判断を単独の検査と関係の検査に分ける",
+      "position": 26,
+      "section_id": "dl-7q2gkh"
+    },
+    {
+      "content_hash": "3e17faa4d27b127de871a40600b30d0093a5f6ed73d11be4ed034db7a81785aa",
+      "heading": "5. 分割実行",
+      "position": 25,
+      "section_id": "dl-fd7bv2"
+    },
+    {
+      "content_hash": "3fda1c3076bb62bd3a132f7fd9e4f2431ab07c8cdb5c4dfdb36647dc26e7ac78",
+      "heading": "FNC-407: 持ち分は、すべて全文読む",
+      "position": 32,
+      "section_id": "dl-4rtbj6"
     },
     {
       "content_hash": "42bacf5e133075f5133418d5984c8a525b1b7bfd66efe492523cd9c7e5e3cd24",
@@ -179,16 +215,16 @@
       "section_id": "DLID-1f11wadwnwkb"
     },
     {
-      "content_hash": "44ce2d0451e99ef9be748656a5dfbddb48136c97ebf5d440080d8a151797c145",
+      "content_hash": "47c1d5fe16fc068ae8f89f9bc54efc07d631ed563602885740154a76608a092d",
       "heading": "FNC-318: レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる",
       "position": 23,
       "section_id": "DLID-985bfy86h0pz"
     },
     {
-      "content_hash": "4c656b9550810a32419a828c5b098ee26f2d94cb6c85b91569053b998e7fbb1f",
-      "heading": "データモデル",
-      "position": 25,
-      "section_id": "DLID-4bn3zqs16hnp"
+      "content_hash": "4b36826e2a3efd46b9a5bb55d5bb6411e04e1057d6e1163e432d11f1729499ef",
+      "heading": "FNC-305: 依頼はレビューの間変えない",
+      "position": 12,
+      "section_id": "DLID-exx76kevyb9g"
     },
     {
       "content_hash": "5d53053e6439ce61309221893259ef5834336d5e968d1738ed46acd2d6b3a768",
@@ -197,28 +233,46 @@
       "section_id": "DLID-h9m7w3pfay3q"
     },
     {
+      "content_hash": "676eb4c336374ff56384ed55a2c66cd9dd364237e5b1147d62b266467244808d",
+      "heading": "FNC-317: 依頼は対象の種別を載せない",
+      "position": 13,
+      "section_id": "DLID-yf6ggq88393d"
+    },
+    {
       "content_hash": "6acbca453dbf064acac8c99cae04ff04e6c97b6cfb6b805fd17419d5d5605ada",
       "heading": "0. 定義が持つもの",
       "position": 6,
       "section_id": "DLID-8fz168dsk8jm"
     },
     {
-      "content_hash": "803bad65c77596bf471cddf7b9b0501babe7b7abc3afa92aea943d768e45778c",
-      "heading": "FNC-305: 依頼はレビューの間変えない",
-      "position": 12,
-      "section_id": "DLID-exx76kevyb9g"
+      "content_hash": "71016039bbab09b5c2c4f9256eed587e775441b910e40f0ebce3c895103bd7c9",
+      "heading": "検証",
+      "position": 44,
+      "section_id": "dl-fvfnby"
     },
     {
-      "content_hash": "886cd2c743177c84d9727ce3cb441c2ee7534c88eaf49a990b77c1d36faf7bf2",
-      "heading": "DM-301: 依頼の構成",
-      "position": 26,
-      "section_id": "DLID-vkhhnwm47d31"
+      "content_hash": "75d77f231877bffedc3ec16ac275a02c34a133825e966ee262e0a95ef7e6bdfd",
+      "heading": "FNC-408: 全対象がどこかの単位の持ち分になることを、script が検証する",
+      "position": 33,
+      "section_id": "dl-rsrve1"
     },
     {
-      "content_hash": "9ab12d56107a75b5604ebcf7012ec4867672ff6149edb33fbef4fef3da2714fe",
-      "heading": "対象システムの性質",
-      "position": 2,
-      "section_id": "DLID-yq15sa6f1djc"
+      "content_hash": "7f15684119a19326f4e4027856270d358a241b3bdaa26f48f76cf689ca8879d2",
+      "heading": "FNC-411: 終端と失敗は、全単位を合わせて判断する",
+      "position": 36,
+      "section_id": "dl-gc8dt7"
+    },
+    {
+      "content_hash": "8620adfe88c9593fc0cf330b87ce61516914895a17b12567d196ac670e401e71",
+      "heading": "2. 採番",
+      "position": 14,
+      "section_id": "DLID-fq7jtv062np6"
+    },
+    {
+      "content_hash": "9984f840a4b53de949c93e4ee0364c560120ac92034d8384f34ba756ce33b02c",
+      "heading": "1. 受け渡し",
+      "position": 8,
+      "section_id": "DLID-n6haqpvdkytg"
     },
     {
       "content_hash": "9c05552ab65666d6326e66cd899575cd4f9b67825811dc29d05e2e137840ada3",
@@ -227,34 +281,88 @@
       "section_id": "DLID-q0ssnejpxx6r"
     },
     {
-      "content_hash": "9d62915a28b0c8489c28493aa6457105c6ccf5f730db87e8158a54e62ba41c69",
-      "heading": "1. 受け渡し",
-      "position": 8,
-      "section_id": "DLID-n6haqpvdkytg"
-    },
-    {
       "content_hash": "9eb83dba5067dae75108ca7bd61d089f5f79d426324d5bc6234a5d2d58144d93",
       "heading": "FNC-303: 入力は script が組み立てる [MANDATORY]",
       "position": 10,
       "section_id": "DLID-h1phx6rya2yd"
     },
     {
-      "content_hash": "b89e9b14fa85596148e288b4a5873e4e843f6a54112b64381faad06bee79e4fd",
-      "heading": "DM-302: finding の構成",
-      "position": 28,
-      "section_id": "DLID-ef3qz6ph0ewg"
+      "content_hash": "a61de7464dd76470f20d1446bceb3f1eeb0e12bdc8c4f1771313e1fd048dc71e",
+      "heading": "レビューの進み方",
+      "position": 4,
+      "section_id": "DLID-gymsjr1k016b"
     },
     {
-      "content_hash": "c2873f7bd3e5fe7e24f3c810beabcbd5054130d526a4ebffe679f8c8ec798ff0",
+      "content_hash": "a9aeb0f674372f0afdf79d0c932c97e460657c129cb74dff3f7c42c04077e874",
+      "heading": "FNC-412: 残る見落としを既知の限界として記録する",
+      "position": 37,
+      "section_id": "dl-1stdzw"
+    },
+    {
+      "content_hash": "ad7991cab633637e97f49bf5eeb862adf9e2a827f16496d654af10a73d6a5d03",
+      "heading": "FNC-405: 単位ごとに、独立した reviewer と evaluator の往復として回す",
+      "position": 30,
+      "section_id": "dl-2f5yf8"
+    },
+    {
+      "content_hash": "aded070c3ccf7ed39d0ec4733b962badbda140a163de4e61ddf8f5d30a6a70d0",
+      "heading": "用語",
+      "position": 3,
+      "section_id": "DLID-gn3j29xp8rdv"
+    },
+    {
+      "content_hash": "b4c7aeb930017dd0d6d8b887ab28850dffc67effe51e60e4f33b266c21503ded",
+      "heading": "REQ-029 review 機構の共通契約 要件定義書",
+      "position": 0,
+      "section_id": "DLID-r9r06hcqrvy2"
+    },
+    {
+      "content_hash": "b6a9265f171f1b64ffd0cdc9da6b8473bd5a71afaa04113369f266374db6d004",
+      "heading": "4. 本体の仕事",
+      "position": 20,
+      "section_id": "DLID-yaqtzsk3d8v7"
+    },
+    {
+      "content_hash": "c4bf10076cb08126bc670b19af12bb71c08cb2d5414f5e8f8fad473a5701cf8a",
+      "heading": "FNC-403: 関連は、文書は意味の検索で、コードは構造で求める",
+      "position": 28,
+      "section_id": "dl-mtw257"
+    },
+    {
+      "content_hash": "c79892714e62352495be909846ea11c80f4864c7bae98ed0dfa30f9c03218532",
+      "heading": "データモデル",
+      "position": 38,
+      "section_id": "DLID-4bn3zqs16hnp"
+    },
+    {
+      "content_hash": "d136972fa7eb8dc2fc66789b67365ba66b83109ae1b65e5388f1cc808e2224de",
+      "heading": "DM-301: 依頼の構成",
+      "position": 39,
+      "section_id": "DLID-vkhhnwm47d31"
+    },
+    {
+      "content_hash": "d148424617de622ea5a597d713391e95233d572dfe71a5b65992839c5287fd7a",
       "heading": "FNC-312: 本体はレビューを進行させる",
       "position": 21,
       "section_id": "DLID-yet8ka1bmhgx"
     },
     {
-      "content_hash": "c6a4d5a453e299b975a4a481d79af92d825e1a4c9671e7464bbf46ef97ad4595",
-      "heading": "4. 本体の仕事",
-      "position": 20,
-      "section_id": "DLID-yaqtzsk3d8v7"
+      "content_hash": "d1a061492d1229fed9a710fbefffbde46968a3eda8df0aa01a1115a453d2a24e",
+      "heading": "FNC-406: 分割・検索・統合は本体の責務である",
+      "position": 31,
+      "section_id": "dl-qavcdy"
+    },
+    {
+      "content_hash": "d2106cb703960b084248952a639efeff703353b297922cfaf22368b0fca5ca19",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-tkjxapv996w1"
+    },
+    {
+      "content_hash": "d5116b9d5f9886df6dcb2128de9910fc691562746a55e2e6eb9303066c77f368",
+      "heading": "DM-302: finding の構成",
+      "position": 41,
+      "section_id": "DLID-ef3qz6ph0ewg"
     },
     {
       "content_hash": "d7b063c8cf406fdf6126fb8853458f9334d6c49605371263ba51536cfb944900",
@@ -263,53 +371,37 @@
       "section_id": "DLID-x4jjtafe7tcd"
     },
     {
-      "content_hash": "e6a0ae2a8c25bb50f757499b5ef778c967d991714cff35487ba5b6e1931e1541",
-      "heading": "要件一覧",
-      "position": 5,
-      "section_id": "DLID-nvp0wwnk9qay"
+      "content_hash": "e8b1ef89deea593503727740f72d864d53c42f4809cc143a4e48b8e0112973e1",
+      "heading": "FNC-404: 大きい単位は、種を毎回残して関連文書を割る",
+      "position": 29,
+      "section_id": "dl-st1r9x"
     },
     {
-      "content_hash": "e6ae40d03813ad724b22c63d9608a53d4753405499bc34ff369ea3c51874a942",
-      "heading": "FNC-313: finding_id は script が採番する",
-      "position": 15,
-      "section_id": "DLID-q8epb0ynrd23"
-    },
-    {
-      "content_hash": "e835dc15edc302116221cc0e04f197af86543ca94f5e3f7e25efe7c9242f1c74",
-      "heading": "2. 採番",
-      "position": 14,
-      "section_id": "DLID-fq7jtv062np6"
-    },
-    {
-      "content_hash": "f6cfe03c5864b447322f6633a665689bdf9137a4b20c7faf1a4662ad89e1e7e6",
-      "heading": "用語",
-      "position": 3,
-      "section_id": "DLID-gn3j29xp8rdv"
-    },
-    {
-      "content_hash": "fb1854e519e1708307c28f6ede81131ff4631cfaf5ec6b4694051e14f31daac0",
-      "heading": "レビューの進み方",
-      "position": 4,
-      "section_id": "DLID-gymsjr1k016b"
+      "content_hash": "e9faea20ba6ba5d7753023c834821cbc45f29f66323e5db159829eb445ed6f8e",
+      "heading": "FNC-409: 統合後の所見と評価は、単位の `review_id` との組で識別する",
+      "position": 34,
+      "section_id": "dl-7xp60z"
     }
   ],
   "summary": [
-    "Review flow across rounds between the review body, reviewer and evaluator, with retains_context branching",
-    "Exchange by review_id and round_number only; scripts build and publish requests, agents read verified absolute paths",
-    "Values must pass unaltered; the request stays unchanged during a review and carries no target type",
-    "finding_id is numbered by script as one sequence per review, shared by reviewer and evaluator",
-    "Writes happen after judgments are settled; the exit value string \"0\" or an error value marks success or failure",
-    "Every finding_id must be referenced by an evaluation, guaranteed when the evaluation is written",
-    "Review body duties, termination conditions (nothing actionable left or user decides to end), and flawed_premise excluded from auto-fix",
-    "Data models: request, reviewer and evaluator results, finding, evaluation (disposition, severity, basis, confidence), path and location notation"
+    "レビューの進み方（review_id と round_number によるラウンドの流れ、retains_context による分岐）",
+    "用語の定義（単位・持ち分・参照用の文書・種・関連文書・finding・evaluation・disposition など）",
+    "受け渡しの契約（FNC-302〜305・317: 識別値だけを運び、script が依頼を組み立て、依頼はレビューの間変えない）",
+    "finding_id の script 採番（FNC-313: 単位ごとの連番、reviewer と evaluator が分け合う）",
+    "書き出しと終了の値（FNC-310・311・203: 判断確定後に書き出し、終了の値で成否を表し、全 finding_id を評価で引く）",
+    "review 本体の仕事と終端（FNC-312・316・318・204: 最終決定者は本体、終端条件、flawed_premise は自動修正しない）",
+    "分割実行（FNC-401〜412: 種と関連文書の単位、検索と構造による関連、全文読み、全対象の覆いの検証、統合、既知の限界）",
+    "データモデル（DM-301 依頼、DM-305 結果、DM-302 finding、DM-201 evaluation、DM-304 パスと位置の表記）",
+    "検証方法とエラーケース（読まれたか・見つかったかの確認、回復不能な 3 条件）"
   ],
   "tasks": [
-    "Designing or changing the review skill body",
-    "Implementing or modifying reviewer and evaluator agents",
-    "Writing scripts that build requests or write findings and evaluations",
-    "Reviewing documents or code with the review mechanism",
-    "Designing a review backend that retains context",
-    "Writing design documents derived from the review contract"
+    "review SKILL（review 本体）の設計・実装・改修",
+    "reviewer/evaluator agent の入出力契約の設計・実装",
+    "レビュー対象の単位分割・関連文書検索・統合の設計",
+    "依頼・所見・評価の JSON を書く script の設計・実装",
+    "finding_id の採番や終了の値の扱いの実装・確認",
+    "review 機構の要件定義書・設計書のレビュー",
+    "retains_context が true のバックエンドの要件定義書の作成"
   ],
   "title": "REQ-029 review 機構の共通契約 要件定義書"
 }

@@ -313,7 +313,7 @@ M-05 は AI で実現する。
 - `tests/forge/query-forge-rules/test_query_exchange.py` に、次を置く。`open` の失敗（索引が無い・標準入力が空・パスを読めない）、`finish` の「すべて置かれる／何も置かれない」と上書きの拒否と索引に無いパスの拒否、`check` の成否にかかわらない削除と 0 件の一覧と重複の除去、並行する 2 つの検索 ID が干渉しないこと。
 - 関連選定係と検索窓口の定義は、frontmatter と文面を見る lint で確かめる（[DES-072][des-072] の reviewer と同じ種類の検査）。確かめるのは、`tools`・`allowed-tools`・`model`・`permissionMode` が §8.3・§8.4 と一致すること、Role の禁止列挙があること、`Bash` で許す操作が `request-path` と `finish` だけであることである。
 
-### 8.8 上流の設計との対応 DLID-bc69sn6qt6ep
+### 8.8 基本設計との対応 DLID-bc69sn6qt6ep
 
 | 詳細設計の要素       | 実現する契約               |
 | -------------------- | -------------------------- |

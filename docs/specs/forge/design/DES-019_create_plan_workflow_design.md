@@ -229,7 +229,7 @@ flowchart TD
 | [DES-074][des-074]                                                                  | 計画書 script 実装契約（`write_plan.py` 等） |
 | [plan_principles_spec.md][plan-principles-spec]                                     | 計画書作成原則ガイド                         |
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "2129dbe03f23 DLID-s1ds8dcyfn7p"
+[des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8c865d2201c4 DLID-t8jcg5jkb5mj"

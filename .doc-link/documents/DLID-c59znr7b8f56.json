@@ -1,24 +1,24 @@
 {
-  "applied_hash": "03c537772ed4ef772918d308dd144ee8f297b20759fd7b6249b5a72cdb849820",
-  "content_hash": "03c537772ed4ef772918d308dd144ee8f297b20759fd7b6249b5a72cdb849820",
+  "applied_hash": "ed9601753124a3500b1dbe06410c15270ca24aaba18f6593878fd627102bad29",
+  "content_hash": "ed9601753124a3500b1dbe06410c15270ca24aaba18f6593878fd627102bad29",
   "doc_link_id": "DLID-c59znr7b8f56",
   "keywords": [
     "文書スタイル",
     "タグ",
-    "MANDATORY",
     "見出し",
     "リファレンスリンク",
-    "文書参照記法",
-    "GFM アラート",
     "長音",
+    "GFM アラート",
     "用語",
-    "関連文書セクション"
+    "用語集",
+    "歴史的記録",
+    "文書参照"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/document_style_guide.md",
-  "purpose": "このプラグインが生成・更新・レビューする文書の汎用記述スタイルを定める。タグ、見出し、強調・表記、構造化要素、文書参照記法、抽象例の命名、履歴の禁止、用語の扱いを規定する。",
+  "purpose": "プラグインが生成・更新・レビューする文書の汎用的な記述スタイル（タグ、見出し、表記、参照記法、用語など）を定める。",
   "references": [
     {
       "check": {
@@ -51,6 +51,18 @@
   ],
   "sections": [
     {
+      "content_hash": "10fd0ceebe25fb568f390683f33b07924fbce337523e39c831af6fe0e08e85b1",
+      "heading": "5.2 例",
+      "position": 16,
+      "section_id": "DLID-xtzwrbeh39b2"
+    },
+    {
+      "content_hash": "21a956eaf14081c7c96ca66c1bafebc490bc0c4be1437ee2dca2431f99fb19f2",
+      "heading": "文書スタイル指針",
+      "position": 0,
+      "section_id": "DLID-k579tbm0ny8c"
+    },
+    {
       "content_hash": "259e9bbee958b2d10ccc421122fe98db589025c32ba98a5ea2ce07e409c2e2ce",
       "heading": "9.1 用語とは",
       "position": 23,
@@ -73,18 +85,6 @@
       "heading": "1.2 信号価値の維持",
       "position": 3,
       "section_id": "DLID-qk1cxk4k700g"
-    },
-    {
-      "content_hash": "5ad083da28ab21590ff717598412a2a3b08155ef319692a4577ad489d8fa8bc3",
-      "heading": "文書スタイル指針",
-      "position": 0,
-      "section_id": "DLID-k579tbm0ny8c"
-    },
-    {
-      "content_hash": "6790edaa1ee5f68ae0058e54eb38f6a48b2b5ce4ab3ecda62db5b82baf1be636",
-      "heading": "5.3 文書の中の項目を指す参照",
-      "position": 17,
-      "section_id": "dl-81erxw"
     },
     {
       "content_hash": "68622fb774150bc5324371f7674069c31070e73c860a49c93df9f32a8ef1cbc9",
@@ -111,12 +111,6 @@
       "section_id": "DLID-91nvkw8ns148"
     },
     {
-      "content_hash": "7a77ff7be0ef108c3dba8d1c8bbf232f1cfd530fae8418771c2861f62e406973",
-      "heading": "5.2 例",
-      "position": 16,
-      "section_id": "DLID-xtzwrbeh39b2"
-    },
-    {
       "content_hash": "80ebf8e5f7f12b2398744723c4fe04a1708e0261ff84bb64ae7f1b813c79db13",
       "heading": "6. 抽象例の命名",
       "position": 18,
@@ -141,6 +135,12 @@
       "section_id": "DLID-3men7fms3r7s"
     },
     {
+      "content_hash": "a0b6ed908cacfd17f13cc0ddc69233d759293e0921b2af0a5c2f1ad2e269a73e",
+      "heading": "5. 文書参照記法 [MANDATORY]",
+      "position": 14,
+      "section_id": "DLID-66d72jzybx1j"
+    },
+    {
       "content_hash": "a27a1eadf19227671c41229000de6fe9f3d6593a2d653e5ed87c5f3c8b642fc0",
       "heading": "7. 歴史的記録を置かない",
       "position": 19,
@@ -159,10 +159,10 @@
       "section_id": "DLID-s634tp80a069"
     },
     {
-      "content_hash": "d0b518d66bb101a32d2767ffa67022314f1abc26af774b13e958af94b9a1dea9",
-      "heading": "5. 文書参照記法 [MANDATORY]",
-      "position": 14,
-      "section_id": "DLID-66d72jzybx1j"
+      "content_hash": "cd733035f6b85cf5563330c372f15fb2f85a8fe9d09dab1754a8db310651387a",
+      "heading": "5.3 文書の中の節・項目を指す参照",
+      "position": 17,
+      "section_id": "dl-81erxw"
     },
     {
       "content_hash": "d0c35bc02f6cb2a0f969ad410a227be1034b0bffc9ed22b264a02d934383f3ba",
@@ -214,25 +214,24 @@
     }
   ],
   "summary": [
-    "タグ（[MANDATORY]・[CRITICAL]・[IMPORTANT]）の種類・配置と、信号価値の維持",
-    "見出しレベルは # から #### までに限る",
-    "強調フレーズ、長音ルール、強調記法の使い分け、GFM アラート",
-    "コードブロック・リスト・表の書き方の制約",
-    "文書参照記法: 系統(1)(2)(3)ごとのパス表記とリファレンスリンク",
-    "別の文書の中の項目（要件など）を指す参照の書き方",
-    "抽象例の命名にプレースホルダを使うこと",
-    "履歴セクションを置かないことと、関連文書セクションを置かないこと",
-    "用語の定義、命名の考え方、本文での [用語] 表記、用語集"
+    "タグ（MANDATORY・CRITICAL・IMPORTANT）の種類・配置と、信号価値を保つ基準",
+    "見出しレベルは4階層まで",
+    "強調・表記：強調フレーズ、長音ルール、強調記法、GFM アラート",
+    "構造化要素：コードブロック、リスト、表の制約",
+    "文書参照記法：3系統のパス表記とリファレンスリンク",
+    "文書の中の節・項目を指す参照の書き方",
+    "抽象例の命名にプレースホルダを使う規則",
+    "歴史的記録と関連文書セクションを置かない規則",
+    "用語の定義・命名・本文での表記・用語集"
   ],
   "tasks": [
     "要件定義書の作成",
     "設計書の作成",
     "計画書の作成",
     "文書のレビュー",
+    "文書間の参照の記述",
     "ルール文書の執筆",
-    "文書間の参照リンクの記述",
-    "用語集の作成",
-    "SKILL.md や agent から docs を参照する記述"
+    "用語集の作成"
   ],
   "title": "文書スタイル指針"
 }

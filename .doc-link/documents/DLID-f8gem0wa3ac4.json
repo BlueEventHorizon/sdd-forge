@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e09a8c2e00abc721aaf17102d0887cfcfc4ad2e79b5601e4899e51d4bf7d7efc",
-  "content_hash": "e09a8c2e00abc721aaf17102d0887cfcfc4ad2e79b5601e4899e51d4bf7d7efc",
+  "applied_hash": "e56703bbf534862262ff4c421734dae5d739a7ec0ccf57ace0031b676275a0e6",
+  "content_hash": "e56703bbf534862262ff4c421734dae5d739a7ec0ccf57ace0031b676275a0e6",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
+    "DES-088",
+    "REQ-034",
+    "オーケストレータ",
     "executor agent",
     "タスク実行単位",
     "タスクグループ",
-    "計画書",
     "状態遷移",
     "タスクコンテキスト",
-    "結果検査",
-    "REQ-034",
-    "レビュー依頼"
+    "結果検査"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
-  "purpose": "REQ-034 の要件を実現する start-implement の設計。計画書のタスクを選び、executor agent に実装させ、レビューと最終確認を経て完了にするまでの責務・振る舞い・契約・アルゴリズムを定める。",
+  "purpose": "REQ-034 の要件を実現する /forge:start-implement の構造と振る舞いを定める設計書。計画書のタスク選択・状態遷移・executor agent への委任・結果検査・レビュー・完了後の案内を規定する。",
   "references": [
     {
       "check": {
@@ -125,7 +125,13 @@
       "section_id": "DLID-hra0za8q8gek"
     },
     {
-      "content_hash": "1bd688bec153b77a9734dbf7d8fc9f02b380abe72beb1b284efcb4efcf6fc4ad",
+      "content_hash": "15b2c238e5679b7403c918fe95626b11f1526414cfd6ad36f1851275654adfc9",
+      "heading": "1. 設計の範囲と前提",
+      "position": 1,
+      "section_id": "DLID-1zcdfh1xkhbh"
+    },
+    {
+      "content_hash": "16b872ebe3bc6cf6823dc76038f80e9059406ed311134ab2bd1aa0d4ef7270b5",
       "heading": "DES-088 start-implement 設計書",
       "position": 0,
       "section_id": "DLID-k8em0s5qymnt"
@@ -261,12 +267,6 @@
       "heading": "5.3 AI で実現する処理の約束",
       "position": 29,
       "section_id": "DLID-12n3jdgd9s25"
-    },
-    {
-      "content_hash": "9b782ffda35a96153c01ccdc0accbec11146cb26393aeaa662332f994d117862",
-      "heading": "1. 設計の範囲と前提",
-      "position": 1,
-      "section_id": "DLID-1zcdfh1xkhbh"
     },
     {
       "content_hash": "a6f8c0f69f4610991732b33c145d519998b508296ff6094abf1402dd4ad9db51",
@@ -432,25 +432,26 @@
     }
   ],
   "summary": [
-    "設計の範囲と前提（タスク実行単位の用語、入力で決まっている手段）",
+    "設計の範囲と前提（タスク実行単位の定義、入力で決まっている手段）",
     "シナリオ表 SC-01〜SC-27（起動・選択・実装・レビュー・エラー・完了後）",
-    "責務とクラス図（オーケストレータ、起動確認、タスク選択、状態遷移、文脈作成、結果検査ほか）",
-    "振る舞いのシーケンス図（起動と選択、準備と実装、タスクグループの完了、エラーと再実行、完了後、計画書の検査）",
-    "契約（共有データ定義、モジュール表、AI で実現する処理の約束）",
-    "詳細設計（手段と配置、TaskContext・SelectionResult・StartupState の構造、状態遷移・選択・結果検査のアルゴリズム）",
-    "レビュー依頼の呼び出し形式、最終確認、並列実行の独立の確認",
-    "AI 処理の出力スキーマ、動作の原理、executor agent の編集範囲、テスト方針",
-    "REQ-034 の要件との追跡表"
+    "責務とクラス図（オーケストレータ、状態遷移、タスク選択、文脈作成、結果検査ほか）",
+    "振る舞いのシーケンス図（起動と選択、準備と実装、タスクグループの完了、エラーと再実行、完了後）",
+    "共有データ定義（計画書、選択結果、タスクコンテキスト、executor agent の結果）",
+    "モジュール表（O-01〜O-09、CK-01、SEL-01、ST-01〜05、CH-01、RD-01、SP-01、CX-01〜03、EX-01、RS-01、RV-01、PD-01）",
+    "AI で実現する処理の約束と出力スキーマ",
+    "詳細設計（手段と配置、状態遷移図、タスク選択・範囲導出・結果検査・レビュー依頼のアルゴリズム）",
+    "動作の原理、executor agent の編集範囲、テスト方針",
+    "REQ-034 の各要件に対する追跡表"
   ],
   "tasks": [
-    "start-implement スキルの実装・改修",
-    "executor agent の定義の作成・変更",
-    "計画書の状態遷移 script の実装・修正",
-    "タスク選択・起動確認 script の実装",
-    "タスクコンテキストの作成・解決・削除の実装",
-    "executor agent の結果検査の実装",
-    "start-implement の設計・要件のレビュー",
-    "実装戦略書の作成"
+    "/forge:start-implement の実装・改修",
+    "start-implement の設計レビュー",
+    "計画書の状態遷移・タスク選択ロジックの実装",
+    "executor agent の定義・結果検査の実装",
+    "タスクコンテキスト（文脈作成）の実装",
+    "実装戦略書の作成",
+    "/forge:start-plan の計画書検査の組み込み",
+    "start-implement のテスト作成"
   ],
   "title": "DES-088 start-implement 設計書"
 }

@@ -211,4 +211,4 @@ SKILL.md への参照・戻りは不要。
 | `plugins/forge/docs/requirement_format.md`                                                  | 要件定義書テンプレート         |
 | `plugins/forge/docs/spec_design_boundary_spec.md`                                           | 要件/設計の境界ガイド          |
 
-[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "839b774af8c3 DLID-c13gr4qbk4vm"
+[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "dd75fbc9e10c DLID-c13gr4qbk4vm"

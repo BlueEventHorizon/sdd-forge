@@ -53,7 +53,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 要件の単位と ID dl-te8hw0
 
-設計書・計画書は、要件を見出しの節で指す（[文書スタイル指針][document-style-guide] §5.3）。どの単位で参照されるかを考えて、見出しを切る。
+設計書・計画書は、要件を見出しの節で指す（[文書スタイル指針 §5.3][document-style-guide-5-3]）。どの単位で参照されるかを考えて、見出しを切る。
 
 - 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書・計画書から 1 件として参照される要件は、1 つの見出しにする（例: `### FNC-001: 計画書を作る`）
 - 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。項目を個別に参照される見込みがあるときは、各項目に、その節の中で一意な項目の ID を付ける（例: `FR-01-1`）。表にすると、項目と ID の対応が読みやすい。項目は、節へのリンクと項目の ID の組で参照される
@@ -124,4 +124,4 @@ doc_link_id: DLID-c13gr4qbk4vm
 [additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
 [error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
-[document-style-guide]: document_style_guide.md "03c537772ed4 DLID-c59znr7b8f56"
+[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "cd733035f6b8 dl-81erxw"

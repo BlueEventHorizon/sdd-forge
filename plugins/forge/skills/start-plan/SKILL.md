@@ -246,7 +246,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **「やるべき内容」の記載原則・依存関係管理**: `plan_principles_spec.md`「『やるべき内容』の記載原則」「依存関係管理」節に従う（事前準備で読み込み済み）。依存関係は各タスクの `depends_on` 配列に落とし込み、計画書本体には依存関係マップを含めない。
 
-**要件の指し方**: `plan_principles_spec.md`「要件の指し方」に従う（事前準備で読み込み済み）。`requirements_traceability[].requirement_id` と `design_traceability[].requirement_ids` には、要件の単位の識別子を、文書に書かれたとおりに書く。識別子が付いていない要件定義書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID や要件 ID で代えない。
+**要件の指し方**: `plan_principles_spec.md`「要件の指し方」に従う（事前準備で読み込み済み）。`requirements_traceability[].requirement_id` と `design_traceability[].requirement_ids` には、要件の単位の識別子を、文書に書かれたとおりに書く。識別子は、設計書の詳細設計の節が持つ要件へのリンクから写す（リンクの定義の title にある識別子。設計がその要件を根拠にしたことを示すため）。設計書にそのリンクが無いときは、要件定義書の見出しから写す。識別子が付いていない要件定義書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID や要件 ID で代えない。
 
 **候補 JSON の組み立てと書き込み**:
 

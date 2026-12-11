@@ -140,7 +140,7 @@ doc_link_id: DLID-42wh7646hjhq
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "f96751069bc7 DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "6cf9664bd3e5 DLID-f8gem0wa3ac4"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "9ae09b9d1d9f DLID-f8gem0wa3ac4"
 [req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f965838949f7 DLID-zehb6ge71vgb"
 [frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"

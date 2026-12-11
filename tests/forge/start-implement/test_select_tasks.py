@@ -34,13 +34,14 @@ def _task(task_id, priority=50, status="pending", depends_on=None, group_id=None
         "title": task_id,
         "priority": priority,
         "status": status,
-        "design_id": None,
+        "design_section_ids": ["dl-sec001"],
         "depends_on": depends_on or [],
         "group_id": group_id,
         "build_check": "per_task",
         "description": ["x"],
         "acceptance_criteria": None,
-        "required_reading": [],
+        "required_documents": [],
+        "required_files": [],
     }
 
 

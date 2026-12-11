@@ -21,34 +21,35 @@ plan_inspection = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(plan_inspection)
 
 
-def make_task(task_id, depends_on=None, design_id="DES-001", required_reading=None):
+def make_task(
+    task_id,
+    depends_on=None,
+    design_section_ids=None,
+    required_documents=None,
+    required_files=None,
+):
     return {
         "task_id": task_id,
         "title": task_id,
         "priority": 50,
         "status": "pending",
-        "design_id": design_id,
+        "design_section_ids": (
+            design_section_ids if design_section_ids is not None else ["dl-sec001"]
+        ),
         "depends_on": depends_on or [],
         "group_id": None,
         "build_check": "per_task",
         "description": ["x"],
         "acceptance_criteria": None,
-        "required_reading": required_reading if required_reading is not None else [],
+        "required_documents": required_documents
+        if required_documents is not None
+        else [],
+        "required_files": required_files if required_files is not None else [],
     }
 
 
 def make_plan(tasks):
-    return {
-        "requirements_traceability": [],
-        "design_traceability": [
-            {
-                "design_id": "DES-001",
-                "requirement_ids": [],
-                "task_ids": [t["task_id"] for t in tasks],
-            }
-        ],
-        "tasks": tasks,
-    }
+    return {"tasks": tasks}
 
 
 class FindDependencyViolationsTest(unittest.TestCase):
@@ -106,9 +107,9 @@ class InspectPlanTest(unittest.TestCase):
     def test_valid_plan_returns_empty_list(self):
         plan = make_plan(
             [
-                make_task("TASK-001", required_reading=["docs/a.md"]),
-                make_task("TASK-002", depends_on=["TASK-001"]),
-                make_task("TASK-003", design_id=None),
+                make_task("TASK-001", required_documents=["DLID-doc001"]),
+                make_task("TASK-002", depends_on=["TASK-001"], required_files=["a.py"]),
+                make_task("TASK-003", design_section_ids=["dl-sec001", "dl-sec002"]),
             ]
         )
         self.assertEqual(plan_inspection.inspect_plan(plan), [])
@@ -155,41 +156,31 @@ class InspectPlanTest(unittest.TestCase):
         self.assertEqual(len(result), 1)
         self.assertIn("task_id は文字列", result[0])
 
-    def test_design_id_not_in_traceability(self):
-        plan = make_plan([make_task("TASK-001", design_id="DES-999")])
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("DES-999", result[0])
-        self.assertIn("TASK-001", result[0])
+    def test_task_without_design_section_ids(self):
+        """実現する設計の節を持たないタスクは、設計漏れ・計画漏れを数えられない。"""
+        for bad in ([], None, "dl-sec001", [1]):
+            with self.subTest(value=bad):
+                plan = make_plan([make_task("TASK-001")])
+                plan["tasks"][0]["design_section_ids"] = bad
+                result = plan_inspection.inspect_plan(plan)
+                self.assertEqual(len(result), 1)
+                self.assertIn("TASK-001", result[0])
+                self.assertIn("design_section_ids", result[0])
 
-    def test_null_design_id_is_allowed(self):
-        plan = make_plan([make_task("TASK-001", design_id=None)])
-        self.assertEqual(plan_inspection.inspect_plan(plan), [])
-
-    def test_required_reading_not_list(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["tasks"][0]["required_reading"] = "docs/a.md"
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("required_reading", result[0])
-
-    def test_required_reading_object_instead_of_array(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["tasks"][0]["required_reading"] = {"design_docs": ["docs/a.md"]}
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("required_reading", result[0])
-
-    def test_required_reading_with_non_string_element(self):
-        plan = make_plan([make_task("TASK-001", required_reading=["docs/a.md", 1])])
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("required_reading", result[0])
+    def test_required_fields_not_list(self):
+        for field in ("required_documents", "required_files"):
+            for bad in ("docs/a.md", {"design_docs": ["docs/a.md"]}, ["docs/a.md", 1]):
+                with self.subTest(field=field, value=bad):
+                    plan = make_plan([make_task("TASK-001")])
+                    plan["tasks"][0][field] = bad
+                    result = plan_inspection.inspect_plan(plan)
+                    self.assertEqual(len(result), 1)
+                    self.assertIn(field, result[0])
 
     def test_multiple_violations_are_all_reported(self):
         plan = make_plan(
             [
-                make_task("TASK-001", depends_on=["TASK-001"], design_id="DES-999"),
+                make_task("TASK-001", depends_on=["TASK-001"], design_section_ids=[]),
                 make_task("TASK-002", depends_on=["TASK-404"]),
             ]
         )
@@ -199,67 +190,17 @@ class InspectPlanTest(unittest.TestCase):
         plan = make_plan(
             [
                 make_task(
-                    "TASK-001", depends_on=["TASK-002", "TASK-001"], design_id="DES-999"
+                    "TASK-001",
+                    depends_on=["TASK-002", "TASK-001"],
+                    design_section_ids=[],
                 ),
                 make_task("TASK-002", depends_on=["TASK-001"]),
             ]
         )
-        plan["tasks"][1]["required_reading"] = "bad"
+        plan["tasks"][1]["required_files"] = "bad"
         before = copy.deepcopy(plan)
         plan_inspection.inspect_plan(plan)
         self.assertEqual(plan, before)
-
-    def test_requirement_traceable_to_task_returns_empty_list(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["requirements_traceability"] = [
-            {"requirement_id": "REQ-001", "design_id": "DES-001", "status": "pending"}
-        ]
-        self.assertEqual(plan_inspection.inspect_plan(plan), [])
-
-    def test_requirement_without_design_id(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["requirements_traceability"] = [
-            {"requirement_id": "REQ-001", "status": "pending"}
-        ]
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("REQ-001", result[0])
-        self.assertIn("設計が", result[0])
-
-    def test_requirement_with_design_not_in_traceability(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["requirements_traceability"] = [
-            {"requirement_id": "REQ-001", "design_id": "DES-999", "status": "pending"}
-        ]
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("REQ-001", result[0])
-
-    def test_requirement_whose_design_has_no_task(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["design_traceability"][0]["task_ids"] = []
-        plan["requirements_traceability"] = [
-            {"requirement_id": "REQ-001", "design_id": "DES-001", "status": "pending"}
-        ]
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("REQ-001", result[0])
-        self.assertIn("DES-001", result[0])
-        self.assertIn("タスクが 1 件も無", result[0])
-
-    def test_violation_names_requirement_by_label_and_identifier(self):
-        plan = make_plan([make_task("TASK-001")])
-        plan["requirements_traceability"] = [
-            {
-                "requirement_id": "dl-fnc001",
-                "label": "REQ-001 FNC-001",
-                "design_id": "DES-999",
-                "status": "pending",
-            }
-        ]
-        result = plan_inspection.inspect_plan(plan)
-        self.assertEqual(len(result), 1)
-        self.assertIn("REQ-001 FNC-001（dl-fnc001）", result[0])
 
     def test_non_dict_plan_and_non_list_tasks(self):
         self.assertEqual(len(plan_inspection.inspect_plan([])), 1)

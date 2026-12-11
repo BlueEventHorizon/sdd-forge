@@ -5,20 +5,21 @@
 実体ロジック（DES-024 §6.1「SKILL ローカル実体」）であり、他 SKILL へ再利用される共有
 低レベル script ではない。
 
-集めるのは土台だけである。
+集めるのは土台だけである。識別子から現在のパスと位置を得るのは `/forge:resolve-db-ids` であり、
+本 script は文書検索を呼ばない。解決が要る識別子を `ids_to_resolve` で返し、オーケストレータが
+解決して、それまでの解決結果のファイルをすべて `--resolved-file` に並べて呼び直す（最大 3 回）。
+ファイル名の照合で文書を探さない。
 
-1. 計画書のタスクの `required_reading` を、そのまま加える
-2. タスクの `design_id` が `null` でなければ、設計書のパスを求めて加える
-   （設計書の解決は `resolve_doc_structure.py` の `find_doc`、`--find-in design` と同じ）
-3. その設計に対応する要件を、計画書の `design_traceability`（`design_id` が一致する要素の
-   `requirement_ids`）から求める。要件の値は、要件の文書検索のための識別子（要件の単位が節なら
-   節の、文書なら文書の識別子）である。識別子から現在のパスと位置を得るのは
-   `/forge:resolve-db-ids` であり、本 script は文書検索を呼ばない。そのため 2 回に分けて呼ぶ
-   - 1 回目（`--resolved-file` なし）: 解決すべき識別子を `unresolved_requirement_ids` で返す
-   - 2 回目（`--resolved-file` に `/forge:resolve-db-ids` が返したパスを渡す）: 解決結果から、
-     要件定義書のパスを土台に加え、要件の節の位置を `requirement_sections` で返す。解決結果は
-     `/forge:resolve-db-ids` が検査済みであり、本 script はもう一度は検査しない。読み終えたら
-     解決結果のファイルを削除する（終了コード 0 のときだけ）
+1. **1 回目**: タスクの `required_files` を、そのまま加える。`design_section_ids` と
+   `required_documents` を、解決すべき識別子として返す
+2. **2 回目**: `required_documents` の各文書のパスを加える。`design_section_ids` の各節の位置を
+   `design_sections` とし、節を持つ設計書のパスを加える。各設計の節の本文が使うリンクのうち、
+   定義の title に識別子を持つものの識別子を、解決すべき識別子として返す
+3. **3 回目**: 2 回目の識別子のうち、パスの種別（`.doc_structure.yaml` の宣言）が要件定義書である
+   ものを加える。節は、要件の節の位置として `requirement_sections` に載せる。要件定義書でないもの
+   （ルール・ADR 等）は加えない。加えた設計書・要件定義書ごとに、組になる全体の文書
+   （`spec_type` が `_basic`）を加える。`spec_type` を持たない文書（移行前の文書）は全体を含むので、
+   その文書だけで足りる。その文書を `unclassified_documents` で返す
 4. 重複を除き、実在しないパスの一覧を返す
 
 補い（既存コードと、タスクに応じた実装ルール）は、この script では行わない。
@@ -26,31 +27,29 @@
 
 ## 標準出力
 
-0 のとき、結果の JSON（`status: ok`）。設計書が見つからない・複数見つかる、要件を解決
-できない、実在しないパスがある、といった事実は、完了を妨げない結果の内容であり、
-`design_lookup` / `missing_paths` / `problems` に載せて 0 で返す。
+0 のとき、結果の JSON（`status: ok`）。識別子を解決できない、組になる全体の文書が無い、
+実在しないパスがある、といった事実は、完了を妨げない結果の内容であり、`problems` に載せて 0 で返す。
 オーケストレータは、`problems` があれば、任せる前にエラーとして扱い、失敗にする。
 
+- `ids_to_resolve`: まだ解決結果に無い識別子の配列。空でないときは、結果はまだ途中である
 - `paths`: 重複を除いたパスの配列（プロジェクトルートからの相対パス）
-- `design_lookup`: `{"status": "not_applicable" | "found" | "not_found" | "ambiguous", "design_id": ..., "matches": [...]}`
-- `requirement_ids`: 設計に対応する要件の識別子の配列（計画書の順。設計が無いときは空）
-- `unresolved_requirement_ids`: 解決結果に無い要件の識別子の配列（1 回目はすべて）
-- `requirement_sections`: 位置が分かった要件ごとの `{"requirement_id", "label", "kind", "path",
-  "heading", "start_line", "end_line"}` の配列（計画書の順）。行番号は 1 始まりで、`end_line` の
-  行を含む。`kind` が `document` のときは `heading` が `null` で、文書の全体を指す
+- `design_sections`・`requirement_sections`: 節の位置 `{"id", "path", "heading", "start_line",
+  "end_line"}` の配列。行番号は 1 始まりで、`end_line` の行を含む
+- `unclassified_documents`: `spec_type` を持たない設計書・要件定義書のパスの配列
 - `missing_paths`: 実在しないパスの配列
-- `problems`: 上の事実を自然文にした配列（無ければ空）。2 回目に、解決結果に無い要件・解決
-  されていない要件・位置を確かめられなかった要件があることも、ここに載る
+- `problems`: 上の事実を自然文にした配列（無ければ空）
+
+`ids_to_resolve` が空で終了コードが 0 のときだけ、`--resolved-file` のファイルを削除する。
 
 1 のとき、エラーの JSON（`status: error`）。`errors` は自然文の配列。
 
 ## 終了コード
 
-| code | 意味                                                                                         |
-| ---- | -------------------------------------------------------------------------------------------- |
-| 0    | 土台を集めた（設計書が見つからない・実在しないパスがあることも、結果の内容として 0 で返す）  |
-| 1    | 区別のないエラー（計画書・タスク・`.doc_structure.yaml`・解決結果を読めない・形が不正 等）   |
-| 2    | 引数を受理できない（`argparse`）                                                             |
+| code | 意味                                                                                       |
+| ---- | ------------------------------------------------------------------------------------------ |
+| 0    | 土台を集めた、または解決が要る識別子を返した（問題があることも、結果の内容として 0 で返す） |
+| 1    | 区別のないエラー（計画書・タスク・`.doc_structure.yaml`・解決結果を読めない・形が不正 等） |
+| 2    | 引数を受理できない（`argparse`）                                                           |
 """
 
 import argparse
@@ -59,21 +58,25 @@ import os
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "plan"))
-from plan_contract import load_plan, PlanContractError  # noqa: E402
-
-sys.path.insert(
-    0, str(Path(__file__).resolve().parents[3] / "scripts" / "doc_structure")
-)
+_SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
+sys.path.insert(0, str(_SCRIPTS))
+sys.path.insert(0, str(_SCRIPTS / "plan"))
+sys.path.insert(0, str(_SCRIPTS / "doc_structure"))
+from markdown_links import referenced_identifiers  # noqa: E402
+from plan_contract import load_plan, validate_task, PlanContractError  # noqa: E402
 from resolve_doc_structure import (  # noqa: E402
-    find_doc,
     find_project_root,
     load_doc_structure,
+    match_path,
     validate_doc_structure,
 )
+from spec_type import SPEC_TYPES, basic_documents, read_spec_type  # noqa: E402
 
+SPECS_CATEGORY = "specs"
 DESIGN_DOC_TYPE = "design"
-DESIGN_CATEGORY = "specs"
+REQUIREMENT_DOC_TYPE = "requirement"
+KIND_SECTION = "section"
+KIND_DOCUMENT = "document"
 
 
 def _find_task(plan, task_id, errors):
@@ -81,23 +84,12 @@ def _find_task(plan, task_id, errors):
     if not isinstance(tasks, list):
         errors.append("計画書に tasks 配列がありません")
         return None
-    for task in tasks:
+    for index, task in enumerate(tasks):
         if isinstance(task, dict) and task.get("task_id") == task_id:
+            errors.extend(validate_task(index, task))
             return task
     errors.append(f"計画書に task_id={task_id!r} のタスクが見つかりません")
     return None
-
-
-def _task_required_reading(task, errors):
-    reading = task.get("required_reading")
-    if not isinstance(reading, list) or not all(
-        isinstance(p, str) and p.strip() for p in reading
-    ):
-        errors.append(
-            f"タスク {task.get('task_id')!r} の required_reading が空でない文字列の配列ではありません"
-        )
-        return []
-    return [p.strip() for p in reading]
 
 
 def _load_config(project_root, errors):
@@ -114,65 +106,18 @@ def _load_config(project_root, errors):
     return config
 
 
-def _requirement_ids(plan, design_id):
-    """設計に対応する要件の識別子を、計画書の設計の対応関係（design_traceability）から求める。"""
-    for entry in (plan or {}).get("design_traceability") or []:
-        if isinstance(entry, dict) and entry.get("design_id") == design_id:
-            ids = entry.get("requirement_ids")
-            if isinstance(ids, list):
-                return list(
-                    dict.fromkeys(i for i in ids if isinstance(i, str) and i.strip())
-                )
-    return []
-
-
-def _requirement_labels(plan):
-    """要件の識別子から、人が読む名前（requirements_traceability の label）を引く辞書を返す。"""
-    labels = {}
-    for entry in (plan or {}).get("requirements_traceability") or []:
-        if isinstance(entry, dict) and isinstance(entry.get("requirement_id"), str):
-            labels[entry["requirement_id"]] = entry.get("label")
-    return labels
-
-
-def _lookup_design(design_id, project_root, errors):
-    """設計書のパスを求める。`(design_lookup, 設計書のパス | None)` を返す。"""
-    if design_id is None:
-        return {"status": "not_applicable", "design_id": None, "matches": []}, None
-    if not isinstance(design_id, str) or not design_id.strip():
-        errors.append("タスクの design_id が null でも空でない文字列でもありません")
-        return None, None
-    design_id = design_id.strip()
-
-    config = _load_config(project_root, errors)
-    if config is None:
-        return None, None
-    found = find_doc(config, DESIGN_CATEGORY, DESIGN_DOC_TYPE, design_id, project_root)
-    if found.get("status") != "ok":
-        errors.append(str(found.get("message")))
-        return None, None
-    matches = list(found["matches"])
-    status = {0: "not_found", 1: "found"}.get(len(matches), "ambiguous")
-    lookup = {"status": status, "design_id": design_id, "matches": matches}
-    return lookup, (matches[0] if status == "found" else None)
-
-
-def _design_problem(lookup):
-    if lookup["status"] == "not_found":
-        return f"設計の識別子 {lookup['design_id']} の設計書が見つかりません"
-    if lookup["status"] == "ambiguous":
-        return (
-            f"設計の識別子 {lookup['design_id']} の設計書が複数見つかりました: "
-            f"{lookup['matches']}"
-        )
-    return None
-
-
-def load_resolved_items(resolved_file):
-    """`/forge:resolve-db-ids` の解決結果の `items` を、識別子から引く辞書で返す。
+def load_resolved_items(resolved_files):
+    """`/forge:resolve-db-ids` の解決結果（複数のファイル）の `items` を、識別子から引く辞書で返す。
 
     読めない・形が不正なときは `ValueError` を送出する。
     """
+    merged = {}
+    for resolved_file in resolved_files:
+        merged.update(_load_one(resolved_file))
+    return merged
+
+
+def _load_one(resolved_file):
     try:
         raw = json.loads(Path(resolved_file).read_text(encoding="utf-8"))
     except OSError as exc:
@@ -191,92 +136,176 @@ def load_resolved_items(resolved_file):
     return {item["dlid"]: item for item in items}
 
 
-def _requirement_sections(requirement_ids, resolved_items, labels):
-    """`(requirement_sections, unresolved_ids, problems)` を返す。"""
-    if resolved_items is None:
-        return [], list(requirement_ids), []
-    sections = []
-    unresolved = []
-    problems = []
-    for requirement_id in requirement_ids:
-        item = resolved_items.get(requirement_id)
-        name = labels.get(requirement_id) or requirement_id
-        if item is None:
-            unresolved.append(requirement_id)
-            continue
-        if item.get("status") != "resolved":
-            problems.append(
-                f"要件 {name}（{requirement_id}）を解決できません（{item.get('status')}）"
-            )
-            continue
-        if not item.get("located"):
-            problems.append(
-                f"要件 {name}（{requirement_id}）の位置を、文書 {item.get('path')} で確かめられません"
-            )
-            continue
-        sections.append(
-            {
-                "requirement_id": requirement_id,
-                "label": labels.get(requirement_id),
-                "kind": item["kind"],
-                "path": item["path"],
-                "heading": item.get("heading"),
-                "start_line": item["start_line"],
-                "end_line": item["end_line"],
-            }
+def _section(identifier, item):
+    return {
+        "id": identifier,
+        "path": item["path"],
+        "heading": item.get("heading"),
+        "start_line": item["start_line"],
+        "end_line": item["end_line"],
+    }
+
+
+def _usable(identifier, item, role, problems):
+    """解決され、位置を確かめられた項目か。そうでなければ問題に載せて False を返す。"""
+    if item.get("status") != "resolved":
+        problems.append(f"{role} {identifier} を解決できません（{item.get('status')}）")
+        return False
+    if not item.get("located"):
+        problems.append(
+            f"{role} {identifier} の位置を、文書 {item.get('path')} で確かめられません"
         )
-    if unresolved:
-        problems.append(f"解決結果に無い要件があります: {unresolved}")
-    return sections, unresolved, problems
+        return False
+    return True
+
+
+def _read_lines(project_root, path, problems):
+    try:
+        return (Path(project_root) / path).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError) as exc:
+        problems.append(f"{path} を読めません（{exc}）")
+        return None
+
+
+def _add(paths, path):
+    if path not in paths:
+        paths.append(path)
 
 
 def collect_required_reading(plan, task_id, project_root, resolved_items=None):
     """`(結果 | None, errors)` を返す。`resolved_items` は `load_resolved_items` の戻り値。"""
     errors = []
     task = _find_task(plan, task_id, errors)
-    if task is None:
-        return None, errors
-    base = _task_required_reading(task, errors)
-    design_id = task.get("design_id")
-    lookup, design_path = _lookup_design(design_id, project_root, errors)
     if errors:
         return None, errors
-
-    requirement_ids = (
-        _requirement_ids(plan, lookup["design_id"]) if lookup["design_id"] else []
-    )
-    sections, unresolved, requirement_problems = _requirement_sections(
-        requirement_ids, resolved_items, _requirement_labels(plan)
-    )
+    config = _load_config(project_root, errors)
+    if config is None:
+        return None, errors
+    resolved = resolved_items or {}
 
     paths = []
-    for path in (
-        base
-        + ([design_path] if design_path else [])
-        + [section["path"] for section in sections]
-    ):
-        if path not in paths:
-            paths.append(path)
-
-    missing = [p for p in paths if not os.path.exists(os.path.join(project_root, p))]
-
     problems = []
-    design_problem = _design_problem(lookup)
-    if design_problem:
-        problems.append(design_problem)
-    problems.extend(requirement_problems)
-    if missing:
-        problems.append(f"実在しないパスがあります: {missing}")
+    design_sections = []
+    requirement_sections = []
+    for path in task["required_files"]:
+        _add(paths, path)
 
+    first = list(dict.fromkeys(task["design_section_ids"] + task["required_documents"]))
+    pending = [i for i in first if i not in resolved]
+    if pending:
+        return _result(pending, paths, [], [], [], project_root, problems), []
+
+    for identifier in task["required_documents"]:
+        item = resolved[identifier]
+        if not _usable(identifier, item, "必読の文書", problems):
+            continue
+        if item.get("kind") != KIND_DOCUMENT:
+            problems.append(f"必読の文書 {identifier} は文書ではなく節を指しています")
+            continue
+        _add(paths, item["path"])
+
+    linked = []
+    specs = []  # (パス, 種類) の組。組になる全体の文書を求める対象
+    for identifier in task["design_section_ids"]:
+        item = resolved[identifier]
+        if not _usable(identifier, item, "設計の節", problems):
+            continue
+        if item.get("kind") != KIND_SECTION:
+            problems.append(f"設計の節 {identifier} は節ではなく文書を指しています")
+            continue
+        if (
+            match_path(config, SPECS_CATEGORY, item["path"], project_root)[1]
+            != DESIGN_DOC_TYPE
+        ):
+            problems.append(
+                f"設計の節 {identifier} は設計書の節ではありません: {item['path']}"
+            )
+            continue
+        design_sections.append(_section(identifier, item))
+        _add(paths, item["path"])
+        specs.append((item["path"], DESIGN_DOC_TYPE))
+        lines = _read_lines(project_root, item["path"], problems)
+        if lines is not None:
+            for found in referenced_identifiers(
+                lines, item["start_line"] - 1, item["end_line"]
+            ):
+                if found not in linked and found not in first:
+                    linked.append(found)
+
+    pending = [i for i in linked if i not in resolved]
+    if pending:
+        return (
+            _result(pending, paths, design_sections, [], [], project_root, problems),
+            [],
+        )
+
+    for identifier in linked:
+        item = resolved[identifier]
+        if not _usable(identifier, item, "設計の節が参照する文書", problems):
+            continue
+        doc_type = match_path(config, SPECS_CATEGORY, item["path"], project_root)[1]
+        if doc_type != REQUIREMENT_DOC_TYPE:
+            continue
+        if item.get("kind") == KIND_SECTION:
+            requirement_sections.append(_section(identifier, item))
+        _add(paths, item["path"])
+        specs.append((item["path"], REQUIREMENT_DOC_TYPE))
+
+    unclassified = []
+    for path, doc_type in list(dict.fromkeys(specs)):
+        value, problem = read_spec_type(Path(project_root) / path)
+        if problem:
+            problems.append(problem)
+        elif value is None:
+            if path not in unclassified:
+                unclassified.append(path)
+        elif value not in SPEC_TYPES[doc_type]:
+            problems.append(
+                f"{path} の spec_type {value!r} は、{doc_type} の文書の値ではありません"
+            )
+        elif value == SPEC_TYPES[doc_type][1]:
+            found, found_problems = basic_documents(
+                config, project_root, path, doc_type
+            )
+            problems.extend(found_problems)
+            for basic in found:
+                _add(paths, basic)
+
+    return (
+        _result(
+            [],
+            paths,
+            design_sections,
+            requirement_sections,
+            unclassified,
+            project_root,
+            problems,
+        ),
+        [],
+    )
+
+
+def _result(
+    pending,
+    paths,
+    design_sections,
+    requirement_sections,
+    unclassified,
+    project_root,
+    problems,
+):
+    missing = [p for p in paths if not os.path.exists(os.path.join(project_root, p))]
+    if missing:
+        problems = problems + [f"実在しないパスがあります: {missing}"]
     return {
+        "ids_to_resolve": pending,
         "paths": paths,
-        "design_lookup": lookup,
-        "requirement_ids": requirement_ids,
-        "unresolved_requirement_ids": unresolved,
-        "requirement_sections": sections,
+        "design_sections": design_sections,
+        "requirement_sections": requirement_sections,
+        "unclassified_documents": unclassified,
         "missing_paths": missing,
         "problems": problems,
-    }, []
+    }
 
 
 def _emit(payload):
@@ -295,8 +324,9 @@ def run_cli(argv=None):
     )
     parser.add_argument(
         "--resolved-file",
-        default=None,
-        help="resolve-db-ids スキルが返した解決結果のファイルのパス（2 回目に渡す）",
+        action="append",
+        default=[],
+        help="resolve-db-ids スキルが返した解決結果のファイルのパス（それまでのすべてを並べる）",
     )
     args = parser.parse_args(argv)
 
@@ -307,9 +337,7 @@ def run_cli(argv=None):
             else find_project_root()
         )
         plan = load_plan(args.plan_path)
-        resolved_items = (
-            load_resolved_items(args.resolved_file) if args.resolved_file else None
-        )
+        resolved_items = load_resolved_items(args.resolved_file)
     except (PlanContractError, RuntimeError, ValueError) as exc:
         _emit({"status": "error", "errors": [str(exc)]})
         return 1
@@ -321,8 +349,9 @@ def run_cli(argv=None):
         _emit({"status": "error", "errors": errors})
         return 1
 
-    if args.resolved_file:
-        Path(args.resolved_file).unlink(missing_ok=True)
+    if not result["ids_to_resolve"]:
+        for resolved_file in args.resolved_file:
+            Path(resolved_file).unlink(missing_ok=True)
     _emit({"status": "ok", **result})
     return 0
 

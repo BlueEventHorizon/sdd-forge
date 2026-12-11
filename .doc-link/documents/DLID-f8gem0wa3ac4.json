@@ -1,24 +1,24 @@
 {
-  "applied_hash": "6cf9664bd3e53387845b6e1e4ed47f9a577b3349ac933bf213f8ed2709f1fece",
-  "content_hash": "6cf9664bd3e53387845b6e1e4ed47f9a577b3349ac933bf213f8ed2709f1fece",
+  "applied_hash": "9ae09b9d1d9fec1e10461a084786062ae8700c3a165a5afa617af6fc1add7afa",
+  "content_hash": "9ae09b9d1d9fec1e10461a084786062ae8700c3a165a5afa617af6fc1add7afa",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
-    "オーケストレータ",
     "executor agent",
+    "オーケストレータ",
     "タスク実行単位",
     "タスクグループ",
     "状態遷移",
+    "タスクコンテキスト",
+    "結果検査",
     "計画書",
-    "TaskContext",
-    "TaskResult",
     "REQ-034"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
-  "purpose": "REQ-034 の要件を実現する start-implement の設計を定める。計画書のタスクを選択・実装・レビュー・完了にするオーケストレータと executor agent の責務、状態遷移、契約、アルゴリズムを示す。",
+  "purpose": "REQ-034 の要件を実現する /forge:start-implement の設計。計画書のタスクを選び、executor agent に実装させ、レビューと最終確認を経て完了にするまでの責務・振る舞い・契約・詳細設計を定める。",
   "references": [
     {
       "check": {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "e1d430a2e2e5",
+      "recorded_content_hash": "56bcd55fdc23",
       "recorded_path": "../../forge/design/DES-074_plan_format_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-42wh7646hjhq",
@@ -98,7 +98,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "b92159ab3b6d",
+      "recorded_content_hash": "9d0695363b14",
       "recorded_path": "../requirements/REQ-034_start_implement_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-ypd7r1j5ga4n",
@@ -106,12 +106,6 @@
     }
   ],
   "sections": [
-    {
-      "content_hash": "062c5ae81dc5e47cfa86986a47a6519f33f4cbe078dfa69f56357770192879b1",
-      "heading": "6.3 アルゴリズム",
-      "position": 38,
-      "section_id": "DLID-d84vr5bqpr5c"
-    },
     {
       "content_hash": "0c59d05c3cd3b34b8fb5aa9062bff3bb1cdd12ef380054c4d3d718d1a7b7359c",
       "heading": "並行文書判定（種別: Script）",
@@ -221,6 +215,18 @@
       "section_id": "DLID-3s48qnqhv2xf"
     },
     {
+      "content_hash": "6b509b0dd7585deb386fac8aef844d3e503cb1011fa750c53fda865500c6a063",
+      "heading": "必読収集の土台",
+      "position": 42,
+      "section_id": "DLID-216c95kf63wz"
+    },
+    {
+      "content_hash": "72c8313e34bf00b143d99eb8a11574ef4b9f2699b3514787935aab61f1881c56",
+      "heading": "6. 詳細設計",
+      "position": 30,
+      "section_id": "DLID-phzkga11f0m6"
+    },
+    {
       "content_hash": "78c74ba49f29406fbf47829cfee436a3f20f2d875eb2f0b8b8d65491e67b5dd6",
       "heading": "6.2 データの具体構造",
       "position": 32,
@@ -245,12 +251,6 @@
       "section_id": "DLID-m11z81yht912"
     },
     {
-      "content_hash": "9015c7047554c3e0d215feb293e6ef4a295b2591977ce6bbf4f83586e1a28a3c",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
-    },
-    {
       "content_hash": "95f61d2cb5c054483057d06728c41cd24a3093247c95b2cdb9db791281a0ba0e",
       "heading": "3. 責務",
       "position": 3,
@@ -273,12 +273,6 @@
       "heading": "2. シナリオ表",
       "position": 2,
       "section_id": "DLID-37kff0mb98wh"
-    },
-    {
-      "content_hash": "b0142639bbe4428d9326ca240c54d4dd1ea88db9a04a10a78cc1a32415233795",
-      "heading": "6. 詳細設計",
-      "position": 30,
-      "section_id": "DLID-phzkga11f0m6"
     },
     {
       "content_hash": "b16604caeab7d12d897f0b5b59cdc537aacc1a64a6e6e75dd05bd0896f78e132",
@@ -323,10 +317,10 @@
       "section_id": "DLID-dfpc9vcxyenj"
     },
     {
-      "content_hash": "c13bd225988567fbb24d6605b62af7d34c9df3bb93322bf3aebe39b6bbddfe2d",
-      "heading": "必読収集の土台",
-      "position": 42,
-      "section_id": "DLID-216c95kf63wz"
+      "content_hash": "c215d8f2258915e3debc4183ede7db705c04d9b5d45a96488c41296e68b7b6f9",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
     },
     {
       "content_hash": "c2f632d7030a7c620a5a2ad299b3d9c873f8fa0ecf236acbf7c588e6bc174aa1",
@@ -395,6 +389,12 @@
       "section_id": "DLID-dgz6g7b6g1wd"
     },
     {
+      "content_hash": "e09b29d832dcf844c10dbdbc7f2a9c31f75965d6a92f2b3088c81b9908d74b8b",
+      "heading": "6.3 アルゴリズム",
+      "position": 38,
+      "section_id": "DLID-d84vr5bqpr5c"
+    },
+    {
       "content_hash": "e865ecf31ce7184092867b3cbc8d15dac0d8787ecf001b129fb80cc16a984969",
       "heading": "4. 振る舞い",
       "position": 6,
@@ -432,26 +432,23 @@
     }
   ],
   "summary": [
-    "設計の範囲と前提（タスク実行単位の定義、範囲外、入力で決まっている手段）",
-    "シナリオ表 SC-01〜SC-27（起動・選択・異常・並列・完了後の応答）",
-    "責務とクラス図（オーケストレータ、起動確認、タスク選択、状態遷移、文脈作成、結果検査など）",
-    "振る舞いのシーケンス図（起動と選択、準備と実装、グループ外タスクとタスクグループの完了、エラーと再実行、完了後）",
-    "共有データ定義（計画書、選択結果、タスクコンテキスト、executor agent の結果、レビューの終端結果）",
+    "設計の範囲と前提、およびタスク実行単位の用語定義",
+    "シナリオ表 SC-01〜SC-27 と責務・クラス図（オーケストレータ、状態遷移、文脈作成、結果検査など）",
+    "起動と選択、準備と実装、グループ外タスクの完了、タスクグループの完了、エラーと再実行、完了後のシーケンス",
+    "共有データ定義（計画書、選択結果、タスクコンテキスト、executor agent の結果など）",
     "モジュール表（O-01〜O-09、CK-01、SEL-01、ST-01〜05、CH-01、RD-01、SP-01・02、CX-01〜03、EX-01、RS-01、RV-01、PD-01）",
     "AI で実現する処理の約束と出力スキーマ",
-    "詳細設計（手段と配置、データの具体構造、状態遷移・タスク選択・結果検査・レビュー依頼などのアルゴリズム）",
-    "動作の原理（計画書を進行状態の正本とする、一時ファイルでの置き換え、依存する実装済みの未着手への巻き戻し）、executor agent の編集範囲、テスト",
-    "REQ-034 の要件との追跡表"
+    "状態遷移・タスク選択・必読収集・範囲導出・結果検査・レビュー依頼・最終確認のアルゴリズム",
+    "動作の原理（計画書を正本とする進行状態、一時ファイルによる置き換え）と executor agent の編集範囲",
+    "REQ-034 の各要件との追跡表"
   ],
   "tasks": [
-    "/forge:start-implement の実装・修正",
-    "executor agent（agents/executor.md）の実装・修正",
-    "計画書の状態遷移・タスク選択・起動確認の script 実装",
-    "タスクコンテキストの作成と結果検査の script 実装",
-    "/forge:start-implement に関するレビュー依頼・最終確認の手順整備",
-    "/forge:start-plan との計画書検査の契約確認",
-    "start-implement の設計書・実装戦略書・テストのレビューと作成",
-    "エラー時の再実行と並列実行の振る舞いの確認"
+    "/forge:start-implement の実装・改修",
+    "executor agent の定義の作成・修正",
+    "計画書の状態遷移やタスク選択の script の実装",
+    "タスクコンテキストの作成・結果検査の実装",
+    "start-implement の設計レビュー",
+    "start-implement のテスト作成"
   ],
   "title": "DES-088 start-implement 設計書"
 }

@@ -31,12 +31,12 @@ _SPEC.loader.exec_module(derive_scope)
 InvalidInputError = derive_scope.InvalidInputError
 
 
-def _task(task_id, status="pending", design_id=None, depends_on=None):
+def _task(task_id, status="pending", sections=(), depends_on=None):
     return {
         "task_id": task_id,
         "title": f"title-{task_id}",
         "status": status,
-        "design_id": design_id,
+        "design_section_ids": list(sections),
         "depends_on": depends_on or [],
         "description": [f"desc-{task_id}"],
     }
@@ -56,39 +56,47 @@ class ListCandidatesTest(unittest.TestCase):
             c["task_id"] for c in derive_scope.list_candidates({"tasks": plan}, unit)
         ]
 
-    def test_same_design_id_is_candidate(self):
+    def test_shared_design_section_is_candidate(self):
         plan = [
-            _task("A", design_id="D1"),
-            _task("B", design_id="D1"),
-            _task("C", design_id="D2"),
+            _task("A", sections=["D1"]),
+            _task("B", sections=["D1"]),
+            _task("C", sections=["D2"]),
         ]
         self.assertEqual(self._ids(plan, ["A"]), ["B"])
 
     def test_dependency_and_dependent_are_candidates(self):
         plan = [
-            _task("A", design_id="D1"),
-            _task("PRE", design_id="D9"),
-            _task("POST", design_id="D8", depends_on=["A"]),
-            _task("FAR", design_id="D7"),
+            _task("A", sections=["D1"]),
+            _task("PRE", sections=["D9"]),
+            _task("POST", sections=["D8"], depends_on=["A"]),
+            _task("FAR", sections=["D7"]),
         ]
         plan[0]["depends_on"] = ["PRE"]
         self.assertEqual(self._ids(plan, ["A"]), ["PRE", "POST"])
 
-    def test_null_design_id_does_not_match(self):
+    def test_tasks_without_shared_section_do_not_match(self):
         plan = [_task("A"), _task("B")]
         self.assertEqual(self._ids(plan, ["A"]), [])
 
+    def test_any_shared_section_among_several_matches(self):
+        plan = [
+            _task("A", sections=["D1", "D2"]),
+            _task("B", sections=["D3", "D2"]),
+            _task("C", sections=["D3"]),
+        ]
+        self.assertEqual(self._ids(plan, ["A"]), ["B"])
+
     def test_completed_and_unit_members_are_excluded(self):
         plan = [
-            _task("A", design_id="D1"),
-            _task("M", design_id="D1"),
-            _task("DONE", status="completed", design_id="D1"),
-            _task("IMPL", status="implemented", design_id="D1"),
+            _task("A", sections=["D1"]),
+            _task("M", sections=["D1"]),
+            _task("DONE", status="completed", sections=["D1"]),
+            _task("IMPL", status="implemented", sections=["D1"]),
         ]
         self.assertEqual(self._ids(plan, ["A", "M"]), ["IMPL"])
 
     def test_candidate_fields(self):
-        plan = [_task("A", design_id="D1"), _task("B", design_id="D1")]
+        plan = [_task("A", sections=["D1"]), _task("B", sections=["D1"])]
         result = derive_scope.list_candidates({"tasks": plan}, ["A"])
         self.assertEqual(
             result, [{"task_id": "B", "title": "title-B", "description": ["desc-B"]}]
@@ -274,7 +282,7 @@ class CliTest(unittest.TestCase):
         plan = self.root / "plan.json"
         plan.write_text(
             json.dumps(
-                {"tasks": [_task("A", design_id="D"), _task("B", design_id="D")]}
+                {"tasks": [_task("A", sections=["D"]), _task("B", sections=["D"])]}
             ),
             encoding="utf-8",
         )

@@ -5,11 +5,14 @@
 
 - ``find_dependency_violations`` — 依存の構造（自己依存・存在しないタスクへの依存・依存の循環）。
   計画書を知らない純関数であり、タスク ID から先行タスク ID の配列への対応だけを受け取る
-- ``inspect_plan`` — 計画書全体。上記に加え、設計の識別子の対応・``required_reading`` の型・
-  タスクに辿れない要件（設計が無い、または設計にタスクが 1 件も無い要件）を見る
+- ``inspect_plan`` — 計画書全体。上記に加え、実現する設計の節の識別子（``design_section_ids``）を
+  持たないタスクと、必読のフィールド（``required_documents``・``required_files``）の型を見る
 
-呼び出し元は未配線である（start-plan への組み込みは本モジュールの範囲外）。
-``plan_contract.validate_plan_schema`` の挙動は変えない。
+要件漏れ・設計漏れ・計画漏れは、計画書だけでは求められない（要件と設計の対応は設計書のリンクが
+持つ）ため、ここでは検査しない。
+
+呼び出し元は ``start-plan`` の ``write_plan.py`` である。構造の検証（``plan_contract.validate_plan_schema``）
+が通った計画書だけを検査する。
 
 終了コードを持つ操作入口は無い（import して使う関数だけを提供する）。
 """
@@ -85,7 +88,6 @@ def inspect_plan(plan):
         return ["tasks は配列である必要があります"]
 
     violations = []
-    design_ids = _design_ids(plan.get("design_traceability"))
 
     dependencies = {}
     for index, task in enumerate(tasks):
@@ -107,73 +109,20 @@ def inspect_plan(plan):
         if isinstance(task_id, str):
             dependencies[task_id] = list(depends_on) if depends_on_valid else []
 
-        design_id = task.get("design_id")
-        if isinstance(design_id, str) and design_id not in design_ids:
+        section_ids = task.get("design_section_ids")
+        if not _is_list_of_str(section_ids) or not section_ids:
             violations.append(
-                f"{label} の設計 ID {design_id} が design_traceability に存在しません"
+                f"{label} は実現する設計の節の識別子（design_section_ids）を 1 個以上持つ必要があります"
             )
 
-        if "required_reading" in task and not _is_list_of_str(task["required_reading"]):
-            violations.append(
-                f"{label} の required_reading はパス文字列の配列である必要があります"
-            )
-
-    violations.extend(find_dependency_violations(dependencies))
-    violations.extend(_find_untraceable_requirements(plan))
-    return violations
-
-
-def _find_untraceable_requirements(plan):
-    """要件から設計を経由してタスクに辿れないものを違反として返す。
-
-    設計が無い（``design_id`` が欠ける、または ``design_traceability`` に存在しない）要件と、
-    設計にタスクが 1 件も無い要件が対象。実装しない要件を外す概念は無い。
-    """
-    requirements = plan.get("requirements_traceability")
-    if not isinstance(requirements, list):
-        return []
-    task_ids_by_design = {}
-    design_traceability = plan.get("design_traceability")
-    if isinstance(design_traceability, list):
-        for entry in design_traceability:
-            if isinstance(entry, dict) and isinstance(entry.get("design_id"), str):
-                task_ids = entry.get("task_ids")
-                task_ids_by_design[entry["design_id"]] = (
-                    task_ids if isinstance(task_ids, list) else []
+        for field in ("required_documents", "required_files"):
+            if field in task and not _is_list_of_str(task[field]):
+                violations.append(
+                    f"{label} の {field} は文字列の配列である必要があります"
                 )
 
-    violations = []
-    for index, requirement in enumerate(requirements):
-        if not isinstance(requirement, dict):
-            continue
-        requirement_id = requirement.get("requirement_id")
-        name = requirement.get("label")
-        if isinstance(requirement_id, str) and isinstance(name, str) and name.strip():
-            label = f"{name}（{requirement_id}）"
-        elif isinstance(requirement_id, str):
-            label = requirement_id
-        else:
-            label = f"requirements_traceability[{index}]"
-        design_id = requirement.get("design_id")
-        if not isinstance(design_id, str) or design_id not in task_ids_by_design:
-            violations.append(
-                f"要件 {label} に対応する設計が design_traceability に存在せず、タスクに辿れません"
-            )
-        elif not task_ids_by_design[design_id]:
-            violations.append(
-                f"要件 {label} の設計 {design_id} にタスクが 1 件も無く、タスクに辿れません"
-            )
+    violations.extend(find_dependency_violations(dependencies))
     return violations
-
-
-def _design_ids(design_traceability):
-    if not isinstance(design_traceability, list):
-        return set()
-    return {
-        entry["design_id"]
-        for entry in design_traceability
-        if isinstance(entry, dict) and isinstance(entry.get("design_id"), str)
-    }
 
 
 def _is_list_of_str(value):

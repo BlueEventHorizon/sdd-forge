@@ -66,8 +66,8 @@ wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すた
 プロジェクト側ユーザーが forge 内蔵 docs を読みたい場合は `/forge:query-forge-rules` を使う。これは forge 内部の使い方ではなく、forge を外から利用するための入口で本原則の対象外。
 
 [setup-doc-link]: ../readme/setup-doc-link.md
-[req-014]: ../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c50f74d30b4e DLID-0nfgax46wehg"
-[des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "4203fb1b6591 DLID-5k6jt9qvf60d"
+[req-014]: ../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "9698ccb0fdbb DLID-0nfgax46wehg"
+[des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "d8d2f5951e42 DLID-5k6jt9qvf60d"
 [des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "c62cefab8b3b DLID-d9fpywv4txra"
 [plugin-implementation-guidelines]: plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [deterministic-generation-spec]: ../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"

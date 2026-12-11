@@ -32,7 +32,7 @@ DESIGN_TRACEABILITY_REQUIRED_FIELDS = {
 
 #: `requirements_traceability[]` が空でない文字列で持つフィールド。`requirement_id` は要件の
 #: 文書検索のための識別子（要件の単位が節なら節の、文書なら文書の識別子）で、要件の
-#: ステータス更新と要件の節の解決に使う。`label` は人が読む要件の名前（例: `REQ-001 FNC-001`）で、
+#: ステータス更新と要件の節の解決に使う。`label` は人が読む要件の名前（例: `REQ-001 計画書を作る`）で、
 #: 利用者への報告に使う。識別子の形式は検査しない（解決のときに確かめる）。
 REQUIREMENT_TRACEABILITY_REQUIRED_STRINGS = ("requirement_id", "label")
 

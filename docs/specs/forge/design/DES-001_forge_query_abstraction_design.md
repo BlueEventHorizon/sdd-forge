@@ -126,5 +126,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "4203fb1b6591 DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c50f74d30b4e DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "d8d2f5951e42 DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "9698ccb0fdbb DLID-0nfgax46wehg"

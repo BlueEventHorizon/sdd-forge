@@ -1,6 +1,6 @@
 {
-  "applied_hash": "c50f74d30b4ec794130ec81b6c159ecdf46b08b760ab0d4f78e080c949253714",
-  "content_hash": "c50f74d30b4ec794130ec81b6c159ecdf46b08b760ab0d4f78e080c949253714",
+  "applied_hash": "05d6a575d503847488db3d9963f822fd0b41607024220ef30b96177320bb9366",
+  "content_hash": "05d6a575d503847488db3d9963f822fd0b41607024220ef30b96177320bb9366",
   "doc_link_id": "DLID-0nfgax46wehg",
   "keywords": [
     "doc-link",
@@ -9,16 +9,16 @@
     "update-db-specs",
     "resolve-db-ids",
     "DLID",
-    "索引",
+    "索引の鮮度",
     "取りこぼし",
     "未整備",
-    "検索基盤"
+    "update-db-links"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
-  "purpose": "forge の文書検索・索引更新・参照保守・識別子解決の 6 つの wrapper が、backend を doc-link の 1 本に一本化し、検索基盤の選択を forge が持たないことの要件を定める。",
+  "purpose": "forge の 6 つの wrapper が文書検索・索引更新・参照保守・識別子解決を doc-link 1 本に委ねる際の、機能要件・業務ルール・非機能要件・エラーケースを定める。",
   "references": [
     {
       "check": {
@@ -71,6 +71,12 @@
       "heading": "NFR-002 後方互換性",
       "position": 24,
       "section_id": "DLID-0yq52qcna3hd"
+    },
+    {
+      "content_hash": "337d80048aa23af6b617353294aa7e90cade5ef95be5a213aaa1aa0be695f2a5",
+      "heading": "FNC-006 参照の title の記入",
+      "position": 13,
+      "section_id": "dl-s4ksjn"
     },
     {
       "content_hash": "39222e15527f9f0fed168eb208d4a7c688bcf26f56680df35d08008864b48863",
@@ -151,28 +157,22 @@
       "section_id": "DLID-rxptrkj7d4r1"
     },
     {
-      "content_hash": "9839c26b54fbbd6bc257b32ccbd404637c262da512c53c6bf11e7670d02a47af",
-      "heading": "FNC-006 参照の title の記入",
-      "position": 13,
-      "section_id": "dl-s4ksjn"
+      "content_hash": "9bb4258043c6f996e92024545c5c966864eb906d06b86a4d6360646b012ed630",
+      "heading": "機能要件",
+      "position": 7,
+      "section_id": "DLID-jpxgz3d2895a"
+    },
+    {
+      "content_hash": "a4d796aea2cedc12a1e025865bcf2b4258f7996baa761fc42643da2f0119fe4d",
+      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
+      "position": 0,
+      "section_id": "DLID-80hnpav0rfja"
     },
     {
       "content_hash": "ae84b8016da6070b0060f8dc5a45dd30d9fa42ddf6cf7f15c4f011b92c93f805",
       "heading": "対象",
       "position": 3,
       "section_id": "DLID-0m8d1t1k3wt9"
-    },
-    {
-      "content_hash": "ae962414e16a48e51fc1bc06441f0664d2fa3b792dbd52d410a78ce85f60e8d3",
-      "heading": "機能要件",
-      "position": 7,
-      "section_id": "DLID-jpxgz3d2895a"
-    },
-    {
-      "content_hash": "bb12e81fc54eba43979872fda85054f2e48af469e0cc8a67a2853b237335fbc2",
-      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
-      "position": 0,
-      "section_id": "DLID-80hnpav0rfja"
     },
     {
       "content_hash": "d54d79d917f8962f6c381ab905bdb168e91fb8bcd02a56374b512f6fe72a1e9e",
@@ -206,24 +206,24 @@
     }
   ],
   "summary": [
-    "概要・スコープ（対象と対象外）・前提条件・用語の定義",
-    "FNC-001 doc-link への一本化と、wrapper を必ず使う操作の範囲",
-    "FNC-002 query の実行（検索のタスク必須、Required documents: 形式の維持、grep 代替の禁止）",
-    "FNC-003 update の実行（DLID の付与、索引の構築、.doc-link/ の git 追跡の運用）",
-    "FNC-004 実行経路の通知（検索基盤の切り替え、索引の鮮度、取りこぼし、失敗理由）",
-    "FNC-005 resolve-db-ids による DLID の解決と行の範囲の返却",
-    "FNC-006 update-db-links による参照の title 記入と検査",
-    "業務ルール BL-001〜BL-007（検索基盤の非選択、索引の鮮度、取りこぼし、未整備と障害の区別、パス実在、母集団、失敗の扱い）",
-    "非機能要件（可観測性・後方互換性・可用性）とエラーケース一覧"
+    "概要・スコープ（対象と対象外）・前提条件・用語（wrapper、doc-link、検索基盤、DLID）",
+    "FNC-001 doc-link への一本化と、置き場の解決を要する操作で wrapper を必ず使う規則",
+    "FNC-002 query の実行（検索のタスク必須、grep 代替禁止、Required documents: 形式の維持）",
+    "FNC-003 update の実行（DLID の付与、索引と管理状態の git 追跡）",
+    "FNC-004 実行経路・索引の鮮度・取りこぼしの利用者への通知",
+    "FNC-005 resolve-db-ids による DLID のパスと行の範囲の解決",
+    "FNC-006 update-db-links による参照の title 記入とアンカー修正",
+    "業務ルール BL-001〜BL-007（検索基盤を選ばない、索引の鮮度、取りこぼし、未整備と障害の区別、パス実在、母集団、失敗の扱い）",
+    "非機能要件 NFR-001〜003（可観測性・後方互換性・可用性）",
+    "エラーケースの分類（回復可能・回復不能）と回復の手段"
   ],
   "tasks": [
-    "query-db-rules・query-db-specs の設計・実装・修正",
-    "update-db-rules・update-db-specs・update-db-links の設計・実装・修正",
+    "query-db-rules / query-db-specs の設計・実装・修正",
+    "update-db-rules / update-db-specs / update-db-links の設計・実装・修正",
     "resolve-db-ids の設計・実装・修正",
-    "doc-link 連携の設計書・計画書の作成とレビュー",
-    "索引の未整備・鮮度・取りこぼしの扱いの判断",
-    "doc_backend 廃止や後方互換性に関わる変更の確認",
-    "wrapper のエラー処理・通知文の実装"
+    "doc-link 連携に関わる forge スキルの変更",
+    "wrapper の要件・設計のレビュー",
+    "索引の未整備・失敗時の挙動の確認"
   ],
   "title": "REQ-014 doc-link 文書検索 wrapper 要件定義書"
 }

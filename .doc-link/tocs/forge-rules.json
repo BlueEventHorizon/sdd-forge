@@ -606,6 +606,12 @@
     {
       "source_doc_id": "DLID-c13gr4qbk4vm",
       "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "dl-xbxsg4"
+    },
+    {
+      "source_doc_id": "DLID-c13gr4qbk4vm",
+      "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
       "target_section_id": "DLID-7mman45bq4r2"
     },
@@ -957,5 +963,5 @@
     "paths": []
   },
   "toc_key": "forge-rules",
-  "version": 26
+  "version": 28
 }

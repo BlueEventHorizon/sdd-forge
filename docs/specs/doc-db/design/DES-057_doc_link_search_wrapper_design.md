@@ -129,9 +129,13 @@ forge 内に、doc-link の索引を探索する script や、索引の生成日
 
 ### 3.4 参照の title の記入 dl-tetrc9
 
-`update-db-links` は、準備 CLI（`--no-format`）で category の対象を求め、doc-link の `check-links` を 1 回だけ呼ぶ。返った明細ファイルを `apply_link_titles.py` が読み、title を持たないリンクの定義にだけ、doc-link が示した title を書く（[REQ-014][req-014] FNC-006）。
+`update-db-links` は、準備 CLI（`--no-format`）で category の対象を求め、doc-link の `check-links` を 1 回だけ呼ぶ。返った明細ファイルを `apply_link_titles.py` が読み、判断の要らない書き直しだけを行う（[REQ-014][req-014] FNC-006）。
 
-- 書き換えの可否は script が決める。明細の行が明細の対象を指す定義で、title を持たず、doc-link が値を示しているときだけ書く。AI は値を組み立てない
+- title を持たないリンクの定義に、doc-link が示した title を書く
+- title を持つリンクのアンカーの不一致（`fragment_mismatch`）を、doc-link が示した現在のアンカーへ直す
+- アンカーを直したリンクのうち、ラベルが節の識別子のものについて、参照元の文書の、そのラベルの表示名の `§{番号}` を、指し先の見出し（明細の `resolved_path` の文書で、行末がその識別子の見出し）の今の番号へ書き直す。見出しの番号はアンカーに入るので、番号が変われば必ずアンカーの不一致として検出される。全文書は走査しない。見出しに番号が無ければ書き直さない
+
+- 書き換えの可否は script が決める。明細の行が明細の対象を指す定義で、doc-link が値を示しているときだけ書く。AI は値を組み立てない
 - 既にある title は書き換えない。記録が古い title の更新は、参照元を読んで判断する作業（doc-link の `check-impact` の後の工程）であり、本 SKILL の責務ではない
 - `update-db-*` は、DLID の付与（§5）の後、索引の構築の前に呼ぶ。参照先の節の識別子が付いてからでないと title の値が決まらず、索引の構築の後に書くと索引が古くなる
 
@@ -411,7 +415,7 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "c50f74d30b4e DLID-0nfgax46wehg"
+[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "9698ccb0fdbb DLID-0nfgax46wehg"
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7519ae2ffb82 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

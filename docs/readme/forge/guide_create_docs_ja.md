@@ -189,7 +189,7 @@ top-level は `requirements_traceability` / `design_traceability` / `tasks` の 
   "requirements_traceability": [
     {
       "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 FNC-001",
+      "label": "REQ-001 計画書を作る",
       "title": "要件のタイトル",
       "design_id": "DES-001",
       "status": "pending"

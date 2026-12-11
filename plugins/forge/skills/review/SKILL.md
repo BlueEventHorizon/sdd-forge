@@ -409,7 +409,7 @@ Agent ツールでカスタム Agent `forge:evaluator` を、**単位ごとに�
       python3 "${CLAUDE_SKILL_DIR}/scripts/capture_syntax_baseline.py" --files-json '<target_files の JSON 配列>'
       ```
    2. `confirmed_fix` の評価を1件ずつ、以下を繰り返す:
-      1. その評価の修正のみを実施する（他の `confirmed_fix` の編集は同時に行わない）
+      1. その評価の修正のみを実施する（他の `confirmed_fix` の編集は同時に行わない）。文書に見出しを足すときは、Skill ツールで `/doc-link:issue-dlid` を足す数を引数に呼び、返った識別子を見出しの行末に付ける。既存の見出しの識別子は、文言を直しても変えない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）
       2. この評価のために実際に Edit したファイルパスを自己申告する
       3. 検出専用の安全検証を実行する（**ファイルは一切書き換えない**）:
          ```bash

@@ -155,5 +155,149 @@ class ApplyLinkTitlesTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
 
 
+class FragmentAndDisplayTest(unittest.TestCase):
+    """アンカーの不一致の修正と、表示名の節番号の書き直し。"""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name).resolve()
+        self.place = self.root / ".temp" / "doc-link" / "check-links"
+        self.place.mkdir(parents=True)
+        (self.root / "docs" / "req").mkdir(parents=True)
+        (self.root / "docs" / "design").mkdir(parents=True)
+        self.target = self.root / "docs" / "req" / "REQ-001.md"
+        self.target.write_text(
+            "# REQ-001 要件 dl-doc001\n\n## 3.2 計画書を作る dl-sec001\n\n本文\n\n## 計画を直す dl-sec002\n",
+            encoding="utf-8",
+        )
+        self.source = self.root / "docs" / "design" / "DES-001.md"
+
+    def write_source(self, text):
+        self.source.write_text(text, encoding="utf-8")
+
+    def run_cli(self, findings):
+        detail = self.place / "detail-specs.json"
+        detail.write_text(json.dumps({"findings": findings}), encoding="utf-8")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--project-root",
+                str(self.root),
+                "--detail",
+                str(detail),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        return proc.returncode, json.loads(proc.stdout)
+
+    def mismatch(self, line, target, anchor, dlid="dl-sec001"):
+        return {
+            "category": "fragment_mismatch",
+            "source_path": "docs/design/DES-001.md",
+            "line": line,
+            "target": target,
+            "current_anchor": anchor,
+            "dlid": dlid,
+            "resolved_path": "docs/req/REQ-001.md",
+        }
+
+    def test_fragment_mismatch_with_title_is_fixed(self):
+        self.write_source(
+            '本文 [REQ-001 §3.2][dl-sec001]\n\n[dl-sec001]: ../req/REQ-001.md#old "h dl-sec001"\n'
+        )
+        code, out = self.run_cli(
+            [self.mismatch(3, "../req/REQ-001.md#old", "32-計画書を作る-dl-sec001")]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(out["anchors_fixed"][0]["anchor"], "32-計画書を作る-dl-sec001")
+        self.assertIn(
+            '[dl-sec001]: ../req/REQ-001.md#32-計画書を作る-dl-sec001 "h dl-sec001"',
+            self.source.read_text(encoding="utf-8"),
+        )
+
+    def test_fragment_mismatch_without_title_is_skipped(self):
+        self.write_source("[dl-sec001]: ../req/REQ-001.md#old\n")
+        code, out = self.run_cli([self.mismatch(1, "../req/REQ-001.md#old", "x")])
+        self.assertEqual(code, 0)
+        self.assertEqual(out["anchors_fixed"], [])
+        self.assertIn("title が無い", out["skipped"][0]["reason"])
+
+    def test_display_number_follows_the_fixed_anchor(self):
+        """アンカーを直したリンクの表示名の番号を、指し先の見出しの今の番号へ直す"""
+        self.write_source(
+            "前は [REQ-001 §2.9][dl-sec001] だった。同じ行に [REQ-001 §3.2][dl-sec001] もある。\n\n"
+            "```markdown\n[REQ-001 §1.1][dl-sec001]\n```\n\n"
+            '[dl-sec001]: ../req/REQ-001.md#29-計画書を作る-dl-sec001 "h dl-sec001"\n'
+        )
+        code, out = self.run_cli(
+            [
+                self.mismatch(
+                    7,
+                    "../req/REQ-001.md#29-計画書を作る-dl-sec001",
+                    "32-計画書を作る-dl-sec001",
+                )
+            ]
+        )
+        self.assertEqual(code, 0)
+        text = self.source.read_text(encoding="utf-8")
+        self.assertIn(
+            "前は [REQ-001 §3.2][dl-sec001] だった。同じ行に [REQ-001 §3.2][dl-sec001] もある。",
+            text,
+        )
+        self.assertIn(
+            "[REQ-001 §1.1][dl-sec001]", text
+        )  # コードブロックの中は書き直さない
+        self.assertEqual(
+            [(u["from"], u["to"]) for u in out["display_numbers_updated"]],
+            [("2.9", "3.2")],
+        )
+
+    def test_display_number_is_kept_when_heading_has_no_number(self):
+        self.write_source(
+            '[REQ-001 §4.1][dl-sec002]\n\n[dl-sec002]: ../req/REQ-001.md#old "h dl-sec002"\n'
+        )
+        code, out = self.run_cli(
+            [
+                self.mismatch(
+                    3, "../req/REQ-001.md#old", "計画を直す-dl-sec002", dlid="dl-sec002"
+                )
+            ]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(out["display_numbers_updated"], [])
+        self.assertIn(
+            "[REQ-001 §4.1][dl-sec002]", self.source.read_text(encoding="utf-8")
+        )
+
+    def test_labels_that_are_not_identifiers_are_ignored(self):
+        self.write_source(
+            '[REQ-001 §2.9][req-001]\n\n[req-001]: ../req/REQ-001.md#old "h dl-sec001"\n'
+        )
+        code, out = self.run_cli(
+            [self.mismatch(3, "../req/REQ-001.md#old", "32-計画書を作る-dl-sec001")]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(len(out["anchors_fixed"]), 1)
+        self.assertEqual(out["display_numbers_updated"], [])
+        self.assertIn(
+            "[REQ-001 §2.9][req-001]", self.source.read_text(encoding="utf-8")
+        )
+
+    def test_display_is_not_touched_without_findings(self):
+        """検出事項が無ければ、どの文書も読み書きしない（全文書を走査しない）"""
+        self.write_source(
+            '[REQ-001 §2.9][dl-sec001]\n\n[dl-sec001]: ../req/REQ-001.md#a "h dl-sec001"\n'
+        )
+        code, out = self.run_cli([])
+        self.assertEqual(code, 0)
+        self.assertEqual(out["display_numbers_updated"], [])
+        self.assertIn(
+            "[REQ-001 §2.9][dl-sec001]", self.source.read_text(encoding="utf-8")
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

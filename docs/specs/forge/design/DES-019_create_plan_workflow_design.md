@@ -232,8 +232,8 @@ flowchart TD
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "28e4d3e6770b DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "11a4b696029a DLID-t8jcg5jkb5mj"
 [start-plan-skill]: ../../../../plugins/forge/skills/start-plan/SKILL.md
 [plan-strategist]: ../../../../plugins/forge/agents/plan-strategist.md
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
-[des-074]: DES-074_plan_format_design.md "65c7306739b1 DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "e1d430a2e2e5 DLID-42wh7646hjhq"

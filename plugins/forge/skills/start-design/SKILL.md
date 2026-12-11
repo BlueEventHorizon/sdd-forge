@@ -182,6 +182,7 @@ Step 1 の承認後、設計書ファイルを作り、以降の成果物はこ�
 
 - **作成場所**: 事前準備「出力先の解決」で確定した出力先ディレクトリ
 - **フォーマット**: Markdown (.md) ファイル
+- **見出しの識別子**: 書く前に、新しく書く見出しの数（新しい文書なら frontmatter の文書 ID の分を足す）を数え、Skill ツールで `/doc-link:issue-dlid` を、その数を引数に 1 回呼ぶ。返った識別子を、見出しの行末と frontmatter の `doc_link_id` に 1 つずつ書く。見出しには番号や項目の ID の前置きを付けない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）。発行が失敗したときは、識別子を自分で作らず、エラーを利用者へ報告して止まる。以降の Phase で見出しを足すときも、同じく発行して付ける
 - **ファイル名**: `{設計ID}_{対象名}_design.md`（例: `DES-001_session_expiry_design.md`）。`{対象名}` は英語のスネークケースで、**その設計が扱う対象を表す名前**とする。一覧を見た人が中身を推測できること。`impl` `detail` 等の内容を示さない名前を使わない
 - **差分開発の場合（事前準備「差分開発かどうかの確認」で要件定義書が一時マーカーを持つ、または Phase 3 で設計が差分開発と分かった）**: 設計書ファイルを作った後、次の script で、一時マーカー（`feature_type: temporary-feature` と `feature_note`。文言は `${CLAUDE_PLUGIN_ROOT}/docs/frontmatter_format.md` §1.1）を設計書の frontmatter へ書き込む。Edit で自分で書かない。どちらにも当たらない場合は付与しない。
 
@@ -201,6 +202,7 @@ Step 1 の承認後、設計書ファイルを作り、以降の成果物はこ�
 
 - **出力先**: `Skill` ツールで `doc-structure` を、`args` を `dir-of doc_type=glossary feature={feature}` として呼んで求める
 - **ID とファイル名**: `glossary_format.md`「配置と ID」に従う。採番は設計 ID と同じ手順（2.2。`next-spec-id` スキルを呼ぶ）で行う
+- **見出しの識別子**: 設計書と同じく、2.2 の「見出しの識別子」に従って得て付ける
 - **設計書との対応**: 設計書は、冒頭に用語集の行を書き（同「文書冒頭の用語集の行」）、本文では用語を `[用語]` と書く（`document_style_guide.md` §9.3）
 
 ---

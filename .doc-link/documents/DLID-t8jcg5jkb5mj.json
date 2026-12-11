@@ -1,9 +1,10 @@
 {
-  "applied_hash": "28e4d3e6770b8a2dc9ac8d0a045b4d2fef4604054b9473699160b638a95c39c2",
-  "content_hash": "28e4d3e6770b8a2dc9ac8d0a045b4d2fef4604054b9473699160b638a95c39c2",
+  "applied_hash": "11a4b696029aae4ddbba67b346112565a2d76a56b421167a3754d28726092a9f",
+  "content_hash": "11a4b696029aae4ddbba67b346112565a2d76a56b421167a3754d28726092a9f",
   "doc_link_id": "DLID-t8jcg5jkb5mj",
   "keywords": [
     "計画書",
+    "plan.json",
     "requirements_traceability",
     "design_traceability",
     "required_reading",
@@ -11,14 +12,13 @@
     "group_id",
     "depends_on",
     "受け入れ基準",
-    "トレーサビリティ",
-    "{feature}_plan.json"
+    "トレーサビリティ"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/plan_principles_spec.md",
-  "purpose": "プロジェクト固有のルールが無いときに参照する計画書の汎用の作成原則。構成・要件の指し方・タスク設計・受け入れ基準・テスト・依存・トレーサビリティ・重大度を定める。",
+  "purpose": "プロジェクト固有のルールが無いときに使う、計画書の汎用作成原則。JSON 計画書の構成、要件の指し方、タスクの粒度・グループ化・依存・受け入れ基準・テスト・トレーサビリティと重大度を定める。",
   "references": [
     {
       "check": {
@@ -83,6 +83,12 @@
       "section_id": "DLID-nd1nmnd49a3w"
     },
     {
+      "content_hash": "1f51e4a6c3ede4a17ad0bac9f2e617667834823ca1dbe50413d0d3132b7cbcd7",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
+    },
+    {
       "content_hash": "206152e9bacf040ecd7f621e14b2579b976167fddca507a3396d39228db3eeb1",
       "heading": "依存関係管理",
       "position": 15,
@@ -107,22 +113,10 @@
       "section_id": "DLID-rv431mgqp0s8"
     },
     {
-      "content_hash": "3194be1b1c2958f90ef326d5e7ef15f4c2ebe6c4143578372f1c57cd81617507",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
-    },
-    {
       "content_hash": "35c761a2eaa5d3bc71e7709f78ffd0d8bffc0e64fbee4afc5442b1f20f1dcf82",
       "heading": "タスクID と優先度",
       "position": 2,
       "section_id": "DLID-mdkq79c4qd6p"
-    },
-    {
-      "content_hash": "3cd64db545fe66823366d125890418cc7d27dd62685b55ba7d414f74ad1522d5",
-      "heading": "計画書の構成ルール",
-      "position": 3,
-      "section_id": "DLID-ghcj7v176j0d"
     },
     {
       "content_hash": "4288a487a864cb80219ad000f95095ceca5d80625f4a8909691bced3383be9b8",
@@ -137,16 +131,16 @@
       "section_id": "DLID-9e2r2530nhe4"
     },
     {
-      "content_hash": "4a98a1bdd4e56c4ab3230cf7457214cd8eb0380fe5b667850ed12ec116316b3e",
-      "heading": "要件の指し方 [CRITICAL]",
-      "position": 5,
-      "section_id": "dl-xr4kcg"
-    },
-    {
       "content_hash": "4e47c5a73848052722b6d4753214528872faeac7b721a57841923d378f7e5c28",
       "heading": "グレーゾーン許容範囲",
       "position": 28,
       "section_id": "DLID-8nhae3530kns"
+    },
+    {
+      "content_hash": "4fed13cdd33726a22c8d91ae6b625d21b019d80220b4f84b3d18ca50f2114459",
+      "heading": "要件の指し方 [CRITICAL]",
+      "position": 5,
+      "section_id": "dl-xr4kcg"
     },
     {
       "content_hash": "5371d496a7747499559c7a63affa97d954276085b0b1ed6af3a959973147b7c1",
@@ -219,6 +213,12 @@
       "heading": "暗黙依存検出規範",
       "position": 23,
       "section_id": "DLID-cddhn86t5efr"
+    },
+    {
+      "content_hash": "b3bb2dd56835d704ee19bb51ab828b3a20d773ca61b64bb4c3cb05517eafab1d",
+      "heading": "計画書の構成ルール",
+      "position": 3,
+      "section_id": "DLID-ghcj7v176j0d"
     },
     {
       "content_hash": "b85ca7093580dcc5aca831c54d0e54c956e17f75575046fff501155c5c8e59a8",
@@ -300,24 +300,23 @@
     }
   ],
   "summary": [
-    "計画書の定義と JSON 形式、存在期間",
-    "タスク ID と優先度の範囲",
-    "3 セクション構成とトレーサビリティの 2 つの配列",
-    "要件は文書検索のための識別子で指す",
-    "タスクの粒度と「やるべき内容」の記載原則",
-    "required_reading の仕様と用語集の扱い",
-    "タスクグループ・build_check・互換コードを書かない規範",
-    "依存関係管理と暗黙依存の検出",
-    "受け入れ基準規範とテスト規範",
-    "トレーサビリティ規範と重大度カタログ"
+    "計画書の定義: 責務・書かないもの・存在期間・形式 {feature}_plan.json",
+    "タスク ID の prefix と優先度の範囲",
+    "構成ルール: requirements_traceability / design_traceability / tasks の 3 セクションだけ",
+    "design_traceability の requirement_ids を省略しない理由と、要件を文書検索の識別子で指す規則",
+    "タスクの粒度、「やるべき内容」の記載原則、required_reading の記載形式",
+    "タスクグループ: group_id と build_check、互換コードを書かない規則、早期検証の妥当性",
+    "depends_on による依存関係管理と並列実行可能タスクの識別",
+    "受け入れ基準規範、テスト規範、暗黙依存検出規範",
+    "トレーサビリティ規範と、違反パターンごとの重大度カタログ"
   ],
   "tasks": [
     "計画書の作成",
     "計画書のレビュー",
-    "タスクの分割・グループ化",
-    "requirements_traceability・design_traceability の作成",
-    "required_reading の記載",
-    "受け入れ基準・テストの設計"
+    "タスクの分割とグループ化",
+    "タスクの依存関係と受け入れ基準の設計",
+    "要件・設計とタスクのトレーサビリティ確認",
+    "計画書の重大度判定"
   ],
   "title": "計画書 作成原則"
 }

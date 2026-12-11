@@ -189,7 +189,7 @@ A requirement is referenced by the DLID of the requirement's own unit — the se
   "requirements_traceability": [
     {
       "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 FNC-001",
+      "label": "REQ-001 Create the plan",
       "title": "Requirement title",
       "design_id": "DES-001",
       "status": "pending"

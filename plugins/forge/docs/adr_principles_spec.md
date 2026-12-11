@@ -28,7 +28,7 @@ ADR は設計書ではない。設計書の規範は [design_principles_spec.md]
 
 **ADR は仕様を書く場所ではない。** 仕様の単一の真実源は要件定義書・設計書であり、ADR がそれを写すと真実源が 2 つになる。仕様は参照で示し、書いてよいのは決定の理解に必要な範囲の簡潔な記述に限る。仕様書と同等の粒度で書かない。
 
-参照は [document_style_guide.md §5][document-style-guide-5] の記法（リファレンスリンク）に従う。節を指す場合はリンクに `§X.Y` を添える。**ID だけを書いて参照の代わりにしない**（同 §5.1 系統 (3)）。
+参照は [document_style_guide.md §5][document-style-guide-5] の記法（リファレンスリンク）に従う。節を指す場合は、[document_style_guide.md §5.3][dl-81erxw] に従い、ラベルを節の識別子にした節へのリンクで指す。文書へのリンクの後ろに `§X.Y` を添えない。**ID だけを書いて参照の代わりにしない**（同 §5.1 系統 (3)）。
 
 **ルール・規約を ADR に書かない。** 規範の置き場はルール文書・原則文書であり、ADR に写すと同じ問題が起きる。ADR に書けるのは「そのルールをなぜ採ったか／別案をなぜ採らなかったか」だけである。
 
@@ -151,7 +151,8 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
-[design-principles-spec]: design_principles_spec.md "e590554be385 DLID-061pwjejh6yc"
+[design-principles-spec]: design_principles_spec.md "12402c5fcd26 DLID-061pwjejh6yc"
 [spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
 [document-style-guide-7]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac DLID-66d72jzybx1j"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "3d2b74debb08 DLID-66d72jzybx1j"
+[dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "2dd66ba1b421 dl-81erxw"

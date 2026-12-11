@@ -230,7 +230,7 @@ flowchart TD
 | [plan_principles_spec.md][plan-principles-spec]                                     | 計画書作成原則ガイド                         |
 
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "64247bb954f5 DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "11a4b696029a DLID-t8jcg5jkb5mj"
 [start-plan-skill]: ../../../../plugins/forge/skills/start-plan/SKILL.md

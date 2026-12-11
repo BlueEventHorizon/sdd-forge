@@ -178,13 +178,13 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c"
+[review-priorities-spec]: ../review_priorities_spec.md "1a533d62affd"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
-[document-style-guide]: ../document_style_guide.md "06720cdd1c1d"
-[error-classification-spec]: ../error_classification_spec.md "94496cc6d044"
-[spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d"
+[document-style-guide]: ../document_style_guide.md "84ff1f633bc8"
+[error-classification-spec]: ../error_classification_spec.md "649d833d2f2c"
+[spec-priorities-spec]: ../spec_priorities_spec.md "ec990e74d6f6"
 [spec-priorities-spec-3-4]: ../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th "5e58546ca873"
 ```
 
@@ -456,7 +456,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
 [document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "3d2b74debb08"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e"

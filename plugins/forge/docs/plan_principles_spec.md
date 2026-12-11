@@ -366,6 +366,6 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。
 
-[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
 [document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "7705d489685e DLID-0gzkyaxt9ppf"
 [additive-development-spec-3-1]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"

@@ -208,5 +208,5 @@ AI が未確定の定量値を推測して、要件・設計に書いてはな�
 
 critical 適用範囲であっても、当該カテゴリと無関係である理由が明文化されている場合は許容 (例: 「読み取り専用の社内ツールのため可用性 SLA 不要」を明記)。major 適用範囲では、除外理由の都度明記は不要 (前段のスコープ判定で吸収する)。
 
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"

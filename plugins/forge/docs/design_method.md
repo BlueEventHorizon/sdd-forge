@@ -320,4 +320,4 @@ Step 4 までに言葉で定めた設計を、実装できる厳密さまで詰�
 - 事前条件・事後条件：テストの観点
 - 詳細設計の要件へのリンク：実装の計画で、要件を文書検索の識別子で指す元。実装やテストが要件を漏れなく覆っているかの確認
 
-[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "cd733035f6b8 dl-81erxw"
+[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "2dd66ba1b421 dl-81erxw"

@@ -120,11 +120,11 @@ doc_link_id: DLID-c13gr4qbk4vm
 | ---------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 要件定義書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の仕様であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
+[spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
+[frontmatter-format]: frontmatter_format.md "3ff3ec251d66 DLID-jtc4qnjwbdxf"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
-[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "cd733035f6b8 dl-81erxw"
-[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "f7318e93aea1 dl-xbxsg4"
+[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "2dd66ba1b421 dl-81erxw"
+[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"

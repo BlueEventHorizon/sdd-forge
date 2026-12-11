@@ -276,15 +276,15 @@ Mermaid 構文リファレンス:
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[document-style-guide]: document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
-[design-method]: design_method.md "157820b1afb7 DLID-pdvdjb49qpr4"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
+[document-style-guide]: document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
+[design-method]: design_method.md "23cda8eb2c68 DLID-pdvdjb49qpr4"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
 [spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
 [spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "ce26fe1673d7 DLID-7mman45bq4r2"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
-[adr-principles-spec]: adr_principles_spec.md "1fb15e199859 DLID-45wzpggz1set"
-[error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[adr-principles-spec]: adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
+[error-classification-spec]: error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"

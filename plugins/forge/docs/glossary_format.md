@@ -52,5 +52,5 @@ doc_link_id: DLID-z571pg6rda7f
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
 [document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e DLID-dgkks0jxv46c"
-[doc-structure-format]: doc_structure_format.md "776f3c99a799 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "f4cd0d805bdd DLID-c13gr4qbk4vm"
+[doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
+[requirement-format]: requirement_format.md "0820b4133209 DLID-c13gr4qbk4vm"

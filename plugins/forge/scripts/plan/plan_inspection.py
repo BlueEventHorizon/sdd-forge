@@ -147,11 +147,13 @@ def _find_untraceable_requirements(plan):
         if not isinstance(requirement, dict):
             continue
         requirement_id = requirement.get("requirement_id")
-        label = (
-            requirement_id
-            if isinstance(requirement_id, str)
-            else f"requirements_traceability[{index}]"
-        )
+        name = requirement.get("label")
+        if isinstance(requirement_id, str) and isinstance(name, str) and name.strip():
+            label = f"{name}（{requirement_id}）"
+        elif isinstance(requirement_id, str):
+            label = requirement_id
+        else:
+            label = f"requirements_traceability[{index}]"
         design_id = requirement.get("design_id")
         if not isinstance(design_id, str) or design_id not in task_ids_by_design:
             violations.append(

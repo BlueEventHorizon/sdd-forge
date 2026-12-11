@@ -81,4 +81,4 @@ reviewer と evaluator は、定義が求める規範を読まない。記録し
 
 [req-036]: ../requirements/REQ-036_review_split_execution.md "9834657d3a22 dl-w7qz2q"
 [des-094]: ../design/DES-094_review_split_execution_design.md "60a94a0a30de dl-7b21gs"
-[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "fd07e30067c6 DLID-1t0vpykg6nq6"
+[forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"

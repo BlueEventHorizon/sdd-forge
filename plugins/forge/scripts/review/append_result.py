@@ -48,6 +48,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_common  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import markdown_sections  # noqa: E402
+
 # 位置を特定できないとき、位置として持つ唯一の値（DM-304）
 UNKNOWN_LOCATION = "位置未確定"
 
@@ -67,11 +70,9 @@ SEVERITY_MARKS = {
     "major": "🟡 major",
     "minor": "🟢 minor",
 }
-_HEADING_LINE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 # DLID は長形式（DLID-…）と短形式（dl-…）のどちらも正規の見出しの末尾になる
 _DLID_TAIL = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+$")
 _TAG_TAIL = re.compile(r"\s+\[(?:MANDATORY|CRITICAL|IMPORTANT)\]$")
-_FENCE = re.compile(r"^\s*(```|~~~)")
 
 # --kind evaluations だけが受け取る引数（findings で渡されたら引数の誤りとする）
 _EVALUATION_ONLY = {
@@ -136,27 +137,17 @@ def _sections_named(lines, heading):
     """見出しのテキストが ``heading`` の節（次の同位以上の見出しの手前まで。小節を含む）を行の配列で返す。
 
     見出しの先頭の ``#``、末尾の DLID、その手前の末尾のタグ（``[MANDATORY]`` 等）は照合の対象にしない。見出しのレベルは問わない。
-    コードブロックの中の ``#`` 行は見出しとして数えない。
+    コードブロックの中の ``#`` 行は見出しとして数えない。一致した節の内側にある同じ見出しは、別の節として数えない。
     """
-    sections = []
-    start = level = None
-    in_fence = False
-    for index, line in enumerate(lines):
-        if _FENCE.match(line):
-            in_fence = not in_fence
-            continue
-        found = None if in_fence else _HEADING_LINE.match(line)
-        if found is None:
-            continue
-        if start is not None and len(found.group(1)) <= level:
-            sections.append(lines[start:index])
-            start = None
-        text = _TAG_TAIL.sub("", _DLID_TAIL.sub("", found.group(2)))
-        if start is None and text == heading:
-            start, level = index, len(found.group(1))
-    if start is not None:
-        sections.append(lines[start:])
-    return sections
+    matched = [
+        section
+        for section in markdown_sections.sections(lines)
+        if _TAG_TAIL.sub("", _DLID_TAIL.sub("", section.text)) == heading
+    ]
+    return [
+        lines[section.start : section.end]
+        for section in markdown_sections.outermost(matched)
+    ]
 
 
 def _basis_errors(basis, severity):

@@ -1,23 +1,23 @@
 {
-  "applied_hash": "f4cd0d805bdde072336cff7ee7b185ce4ed5026dc4c2dd2d7a0f575a09039071",
-  "content_hash": "f4cd0d805bdde072336cff7ee7b185ce4ed5026dc4c2dd2d7a0f575a09039071",
+  "applied_hash": "839b774af8c3975d43dfeeebb5eacee9268c1e1ef7094d0742c2f7a6b853977d",
+  "content_hash": "839b774af8c3975d43dfeeebb5eacee9268c1e1ef7094d0742c2f7a6b853977d",
   "doc_link_id": "DLID-c13gr4qbk4vm",
   "keywords": [
-    "requirement document",
-    "default format",
-    "requirement ID catalog",
+    "要件定義書",
+    "フォーマット",
+    "要件ID",
+    "FNC",
     "temporary-feature",
     "frontmatter",
-    "error cases",
-    "severity catalog",
-    "additive feature",
-    "template"
+    "エラーケース",
+    "重大度カタログ",
+    "未確定事項"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_format.md",
-  "purpose": "Default format for requirement documents, used when no project-specific format exists: additive-feature frontmatter, requirement ID catalog, body template, error-case rules, and severity catalog.",
+  "purpose": "プロジェクト固有の要件定義書フォーマットが無いときに使う汎用の要件定義書フォーマットを示し、追加 feature 用 frontmatter、要件 ID カタログ、要件の単位、本体の構成、重大度を定める。",
   "references": [
     {
       "check": {
@@ -31,6 +31,20 @@
       "recorded_path": "additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 5,
+      "recorded_content_hash": "03c537772ed4",
+      "recorded_path": "document_style_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
       "target_section_id": null
     },
     {
@@ -94,19 +108,31 @@
     {
       "content_hash": "09b5e5adf00c7c248c06809f9188d1b9ff1cba2094205068acc5a7cc94f05c17",
       "heading": "追加 feature 用 frontmatter",
-      "position": 6,
+      "position": 7,
       "section_id": "DLID-29nvbbd9e3rm"
     },
     {
-      "content_hash": "2827e4e4efdd4f53b69c7ad51ecee25a1e62fc7078767f317fdb801d4e51a1e5",
-      "heading": "本体フォーマット",
+      "content_hash": "25304528c4598121746da4f4d60369c25d02fb7dd7a6eea4aebbe70446b2b59e",
+      "heading": "要件定義書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-xce107ay8m4n"
+    },
+    {
+      "content_hash": "33a81d0cee79c08e1d05dd067bccf2a30b3a16d433ec3e81db780041b69ded81",
+      "heading": "要件の単位と ID",
       "position": 3,
-      "section_id": "DLID-6qbgqbk1xcw9"
+      "section_id": "dl-te8hw0"
+    },
+    {
+      "content_hash": "3752d660aa9014e534d54c4ef7047ad6b55938189d671a07bb1c663bd8c0ed85",
+      "heading": "要件ID カタログ",
+      "position": 2,
+      "section_id": "DLID-j4h05z7z0r5x"
     },
     {
       "content_hash": "4aaaf74e14610f9bf59444b96356a88b34e5e9080da6b329e897129c12c7ca09",
       "heading": "重大度カタログ",
-      "position": 5,
+      "position": 6,
       "section_id": "DLID-6ygh93jm4py6"
     },
     {
@@ -116,42 +142,34 @@
       "section_id": "DLID-zxhcbgbna01e"
     },
     {
+      "content_hash": "8a424144a27445bdffbf7381b4ec64b2c0049b4be006a92265390dd3ce91c664",
+      "heading": "本体フォーマット",
+      "position": 4,
+      "section_id": "DLID-6qbgqbk1xcw9"
+    },
+    {
       "content_hash": "9c1719fb6a979d79dd44909a6de4527a1906e74ed9cb7c3ba9a09d486b7419b9",
       "heading": "エラーケースの書き方",
-      "position": 4,
+      "position": 5,
       "section_id": "DLID-pzsvndgxcyfb"
-    },
-    {
-      "content_hash": "9e84dda02a9f18d4db25bb3bc24a974b4ccd895802d8513fa1efba8a31d11153",
-      "heading": "要件ID カタログ",
-      "position": 2,
-      "section_id": "DLID-j4h05z7z0r5x"
-    },
-    {
-      "content_hash": "fea542ae9fb3acf701065a17bbc74bb20e86f545f34766d574b3e1e7bf50e2e3",
-      "heading": "要件定義書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-xce107ay8m4n"
     }
   ],
   "summary": [
-    "Additive-feature requirement documents carry temporary-feature frontmatter with four required note points",
-    "Requirement ID catalog lists prefixes such as APP, SCR, FNC, BL, DM, API, NFR, SEC, ERR, GLS",
-    "Body template has overview, preconditions, requirement list, error cases, and open items",
-    "Optional glossary line follows the title, with reference link definitions at the end",
-    "Requirement list is split into display requirements, operation requirements, and error cases",
-    "Error cases are classified as recoverable or unrecoverable with recovery means or user reporting",
-    "Judgeable events are not errors and are excluded from the error-case section",
-    "Severity catalog is the source of truth for review severity of format violations",
-    "Missing temporary-feature frontmatter in an additive feature document is major severity"
+    "追加 feature 用 frontmatter（feature_type: temporary-feature）を付ける条件と記載内容",
+    "要件 ID カタログ（APP・SCR・FNC・BL・DM・API・NFR・SEC・ERR など）の prefix と用途",
+    "文書の ID と文書内の項目の ID は別のものである旨",
+    "要件の単位と ID: 参照される単位ごとに見出しを切り、項目の ID は節内で一意にする",
+    "本体フォーマット（概要・前提条件・要件一覧・エラーケース・未確定事項）の雛形",
+    "エラーケースの書き方（回復可能・回復不能の分類）",
+    "重大度カタログ: 追加 feature の frontmatter 欠如は major"
   ],
   "tasks": [
-    "Creating a requirement document",
-    "Reviewing a requirement document",
-    "Deciding requirement ID prefixes",
-    "Writing error cases in requirements",
-    "Judging severity of requirement format violations",
-    "Authoring additive feature requirements"
+    "要件定義書の新規作成",
+    "要件定義書の更新",
+    "要件定義書のレビュー",
+    "追加 feature 用 frontmatter の要否判定",
+    "要件 ID の付け方の確認",
+    "設計書から要件の節を参照する見出しの設計"
   ],
   "title": "要件定義書 デフォルトフォーマット"
 }

@@ -47,6 +47,18 @@ doc_link_id: DLID-c13gr4qbk4vm
 | `BUG-xxx`   | バグ報告           | 不具合修正・既知バグのトラッキング                            |
 | `GLS-xxx`   | 用語集             | 特有の意味を持つ語の定義（要件側。書式は文書スタイル指針 §9） |
 
+カタログの prefix は、文書の ID（ファイル名と H1 の `{要件ID}`）にも、文書の中の項目の ID（要件 1 件の見出しの `FNC-001` など）にも使われる。両者は別のものである。
+
+---
+
+## 要件の単位と ID dl-te8hw0
+
+設計書・計画書は、要件を見出しの節で指す（[文書スタイル指針][document-style-guide] §5.3）。どの単位で参照されるかを考えて、見出しを切る。
+
+- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書・計画書から 1 件として参照される要件は、1 つの見出しにする（例: `### FNC-001: 計画書を作る`）
+- 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。項目を個別に参照される見込みがあるときは、各項目に、その節の中で一意な項目の ID を付ける（例: `FR-01-1`）。表にすると、項目と ID の対応が読みやすい。項目は、節へのリンクと項目の ID の組で参照される
+- 項目の ID は、その文書の中で一意にする。文書をまたいで一意である必要は無い
+
 ---
 
 ## 本体フォーマット DLID-6qbgqbk1xcw9
@@ -68,13 +80,12 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 要件一覧
 
-### 表示要件
+### {項目の ID}: {要件の名前}
 
-- {画面に表示される要素}
+{要件 1 件。参照される単位ごとに見出しを切る。節の中の項目を個別に参照される見込みがあれば、項目の ID を付ける}
 
-### 操作要件
-
-- {ユーザーが実行できるアクション}
+- 表示: {画面に表示される要素}
+- 操作: {ユーザーが実行できるアクション}
 - 入力: {入力値の制約}
 - 出力/遷移先: {結果や画面遷移}
 
@@ -113,3 +124,4 @@ doc_link_id: DLID-c13gr4qbk4vm
 [additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
 [error-classification-spec]: error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[document-style-guide]: document_style_guide.md "03c537772ed4 DLID-c59znr7b8f56"

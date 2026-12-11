@@ -43,7 +43,8 @@ doc_link_id: DLID-42wh7646hjhq
 {
   "requirements_traceability": [
     {
-      "requirement_id": "REQ-001",
+      "requirement_id": "dl-a1b2c3",
+      "label": "REQ-001 FNC-001",
       "title": "要件のタイトル",
       "design_id": "DES-001",
       "status": "pending"
@@ -53,7 +54,7 @@ doc_link_id: DLID-42wh7646hjhq
     {
       "design_id": "DES-001",
       "title": "設計書のタイトル",
-      "requirement_ids": ["REQ-001"],
+      "requirement_ids": ["dl-a1b2c3"],
       "task_ids": ["TASK-001", "TASK-002"]
     }
   ],
@@ -81,21 +82,22 @@ doc_link_id: DLID-42wh7646hjhq
 
 ### requirements_traceability DLID-c0a320cz03de
 
-| フィールド     | 型     | 必須 | 説明                    |
-| -------------- | ------ | ---- | ----------------------- |
-| requirement_id | string | Yes  | 要件ID                  |
-| title          | string | Yes  | 要件のタイトル          |
-| design_id      | string | Yes  | 対応する設計ID          |
-| status         | enum   | Yes  | `pending` / `completed` |
+| フィールド     | 型     | 必須 | 説明                                                                                                                                 |
+| -------------- | ------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| requirement_id | string | Yes  | 要件の単位（要件の見出しの節。要件が 1 件だけの要件定義書は文書）の、文書検索のための識別子。文書 ID・要件 ID は重複するため使わない |
+| label          | string | Yes  | 人が読む要件の名前（例: `REQ-001 FNC-001`）。報告に使い、照合には使わない                                                            |
+| title          | string | Yes  | 要件のタイトル                                                                                                                       |
+| design_id      | string | Yes  | 対応する設計ID                                                                                                                       |
+| status         | enum   | Yes  | `pending` / `completed`                                                                                                              |
 
 ### design_traceability DLID-zfmpsg19gvba
 
-| フィールド      | 型       | 必須 | 説明                    |
-| --------------- | -------- | ---- | ----------------------- |
-| design_id       | string   | Yes  | 設計ID                  |
-| title           | string   | Yes  | 設計書のタイトル        |
-| requirement_ids | string[] | Yes  | 対応する要件ID の配列   |
-| task_ids        | string[] | Yes  | 対応するタスクID の配列 |
+| フィールド      | 型       | 必須 | 説明                                                    |
+| --------------- | -------- | ---- | ------------------------------------------------------- |
+| design_id       | string   | Yes  | 設計ID                                                  |
+| title           | string   | Yes  | 設計書のタイトル                                        |
+| requirement_ids | string[] | Yes  | 対応する要件の識別子（`requirement_id` と同じ値）の配列 |
+| task_ids        | string[] | Yes  | 対応するタスクID の配列                                 |
 
 ### tasks DLID-90ptpxe2910n
 
@@ -167,9 +169,9 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "33e1e8046cdc DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "59241ebe17cb DLID-f8gem0wa3ac4"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8c865d2201c4 DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "e09a8c2e00ab DLID-f8gem0wa3ac4"
 [req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f1c15e9bfe0d DLID-zehb6ge71vgb"
-[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
+[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "6dc7b869ac5f DLID-jtc4qnjwbdxf"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
 [req-025]: ../requirements/REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"

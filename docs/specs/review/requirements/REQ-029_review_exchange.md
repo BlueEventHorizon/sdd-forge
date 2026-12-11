@@ -481,7 +481,7 @@ severity を転記したカタログの節を指す。カタログに当たる�
 
 利用者への提示で長くなる点は、表示のときに短く出せば足りる。保持する値の問題ではない。
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "810c2a59a7ed DLID-h9h90g9wcy8f"
 [review-skill]: ../../../../plugins/forge/skills/review/SKILL.md
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md

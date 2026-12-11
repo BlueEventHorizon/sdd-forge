@@ -2,7 +2,7 @@
 """文書検索 backend を参照するのが wrapper だけであることの静的検査。
 
 backend の名前が wrapper 以外の SKILL・agent の文面にあると、それを読んだ AI が wrapper
-（`query-db-*` / `update-db-*`）を通らずに backend を直接呼ぶ。エラーにならず、検索の経路が
+（`query-db-*` / `update-db-*` / `resolve-db-ids`）を通らずに backend を直接呼ぶ。エラーにならず、検索の経路が
 静かに 2 つになるため、名前の不在で構造的に検査する。規約の本文は
 `docs/rules/forge_doc_access_principle.md`「文書検索 backend を参照してよいのは wrapper だけ」が持つ。
 
@@ -27,7 +27,14 @@ AGENTS_ROOT = PLUGIN_ROOT / "agents"
 
 #: backend を参照してよいスキル。
 WRAPPER_SKILLS = frozenset(
-    ("query-db-rules", "query-db-specs", "update-db-rules", "update-db-specs")
+    (
+        "query-db-rules",
+        "query-db-specs",
+        "update-db-rules",
+        "update-db-specs",
+        "resolve-db-ids",
+        "update-db-links",
+    )
 )
 
 #: 文書検索 backend の名前。backend を入れ替えるときは、ここを変える。

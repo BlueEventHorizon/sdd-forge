@@ -1,73 +1,85 @@
 {
   "requirements_traceability": [
     {
-      "requirement_id": "FNC-401",
+      "requirement_id": "dl-g62bej",
+      "label": "REQ-036 FNC-401",
       "title": "判断を単独の検査と関係の検査に分ける",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-402",
+      "requirement_id": "dl-ct8w4n",
+      "label": "REQ-036 FNC-402",
       "title": "対象のファイルごとに、種と関連文書の単位を作る",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-403",
+      "requirement_id": "dl-93m0ze",
+      "label": "REQ-036 FNC-403",
       "title": "関連は、文書は意味の検索で、コードは構造で求める",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-404",
+      "requirement_id": "dl-s8hc7m",
+      "label": "REQ-036 FNC-404",
       "title": "大きい単位は、種を毎回残して関連文書を割る",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-405",
+      "requirement_id": "dl-mrtbfa",
+      "label": "REQ-036 FNC-405",
       "title": "単位ごとに、独立した reviewer と evaluator の往復として回す",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-406",
+      "requirement_id": "dl-vhs56v",
+      "label": "REQ-036 FNC-406",
       "title": "分割・検索・統合は本体の責務である",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-407",
+      "requirement_id": "dl-ddsypr",
+      "label": "REQ-036 FNC-407",
       "title": "持ち分は、すべて全文読む",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-408",
+      "requirement_id": "dl-hbz8zs",
+      "label": "REQ-036 FNC-408",
       "title": "全対象がどこかの単位の持ち分になることを、script が検証する",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-409",
+      "requirement_id": "dl-paxpqs",
+      "label": "REQ-036 FNC-409",
       "title": "統合後の所見と評価は、単位の review_id との組で識別する",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-410",
+      "requirement_id": "dl-4fy8kc",
+      "label": "REQ-036 FNC-410",
       "title": "吟味・提示・修正は、全単位を合わせた集合に対して現行どおり行う",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-411",
+      "requirement_id": "dl-enh29s",
+      "label": "REQ-036 FNC-411",
       "title": "終端と失敗は、全単位を合わせて判断する",
       "design_id": "DES-094",
       "status": "pending"
     },
     {
-      "requirement_id": "FNC-412",
+      "requirement_id": "dl-sa28vs",
+      "label": "REQ-036 FNC-412",
       "title": "残る見落としを既知の限界として記録する",
       "design_id": "DES-094",
       "status": "pending"
@@ -77,18 +89,18 @@
     {
       "design_id": "DES-094",
       "requirement_ids": [
-        "FNC-401",
-        "FNC-402",
-        "FNC-403",
-        "FNC-404",
-        "FNC-405",
-        "FNC-406",
-        "FNC-407",
-        "FNC-408",
-        "FNC-409",
-        "FNC-410",
-        "FNC-411",
-        "FNC-412"
+        "dl-g62bej",
+        "dl-ct8w4n",
+        "dl-93m0ze",
+        "dl-s8hc7m",
+        "dl-mrtbfa",
+        "dl-vhs56v",
+        "dl-ddsypr",
+        "dl-hbz8zs",
+        "dl-paxpqs",
+        "dl-4fy8kc",
+        "dl-enh29s",
+        "dl-sa28vs"
       ],
       "task_ids": [
         "TASK-001",

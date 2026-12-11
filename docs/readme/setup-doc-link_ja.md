@@ -1,6 +1,6 @@
 # 文書検索のための doc-link の導入と設定
 
-forge の文書検索のスキル（`/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs`）は、doc-link を使う。doc-link は forge に含まれない。別に導入する。
+forge の文書検索のスキル（`/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs`）と、参照の title を書くスキル（`/forge:update-db-links`。索引の更新からも呼ばれる）と、計画書が要件を指す DLID を解決するスキル（`resolve-db-ids`。他のスキルから呼ばれる）は、doc-link を使う。doc-link は forge に含まれない。別に導入する。
 
 doc-link がどう検索するかは、forge は選ばない（[検索方法を ToC に固定する](#検索方法を-toc-に固定する)を参照）。forge にその設定は無い。
 

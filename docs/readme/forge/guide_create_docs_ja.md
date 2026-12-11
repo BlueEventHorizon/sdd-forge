@@ -182,11 +182,14 @@ start-requirements → start-design → start-plan → start-implement
 計画書は JSON 形式の `{feature}_plan.json`。**Markdown ではない**。
 top-level は `requirements_traceability` / `design_traceability` / `tasks` の 3 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
 
+要件は、要件の単位（その要件の見出しの節。要件定義書が要件を 1 件しか持たないときは文書）の DLID で指す。`REQ-001` / `FNC-001` のような文書 ID・要件 ID は文書をまたいで重複するため使わない。`label` は報告に使う、人が読む要件の名前である。実装のときに `/forge:start-implement` が、各 DLID を現在のファイルと行の範囲へ解決する。
+
 ```json
 {
   "requirements_traceability": [
     {
-      "requirement_id": "REQ-001",
+      "requirement_id": "dl-a1b2c3",
+      "label": "REQ-001 FNC-001",
       "title": "要件のタイトル",
       "design_id": "DES-001",
       "status": "pending"
@@ -196,7 +199,7 @@ top-level は `requirements_traceability` / `design_traceability` / `tasks` の 
     {
       "design_id": "DES-001",
       "title": "設計書のタイトル",
-      "requirement_ids": ["REQ-001"],
+      "requirement_ids": ["dl-a1b2c3"],
       "task_ids": ["TASK-001"]
     }
   ],

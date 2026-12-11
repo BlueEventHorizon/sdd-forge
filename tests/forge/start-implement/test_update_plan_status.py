@@ -296,6 +296,7 @@ class DependencyPropagationTest(unittest.TestCase):
 def _req(requirement_id, status="pending"):
     return {
         "requirement_id": requirement_id,
+        "label": f"label of {requirement_id}",
         "title": "x",
         "design_id": "DES-001",
         "status": status,
@@ -322,6 +323,25 @@ class RequirementCompletionTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(updated["requirements_traceability"][0]["status"], "completed")
         self.assertEqual(result["completed_requirement_ids"], ["REQ-001"])
+        self.assertEqual(
+            result["completed_requirements"],
+            [{"requirement_id": "REQ-001", "label": "label of REQ-001"}],
+        )
+
+    def test_section_identifiers_complete_by_exact_match(self):
+        """要件の識別子（節の識別子）は、requirement_ids と requirement_id の一致で辿る。"""
+        plan = _plan(
+            [_task("T1", "in_progress")],
+            requirements=[_req("dl-fnc001"), _req("dl-fnc002")],
+            designs=[_design(["dl-fnc001"], ["T1"])],
+        )
+        updated, result, errors = transition_plan(plan, "completed", ["T1"])
+        self.assertEqual(errors, [])
+        self.assertEqual(result["completed_requirement_ids"], ["dl-fnc001"])
+        self.assertEqual(
+            [r["status"] for r in updated["requirements_traceability"]],
+            ["completed", "pending"],
+        )
 
     def test_stays_pending_when_some_linked_task_incomplete(self):
         plan = _plan(
@@ -332,6 +352,7 @@ class RequirementCompletionTest(unittest.TestCase):
         updated, result, _ = transition_plan(plan, "completed", ["T1"])
         self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
         self.assertEqual(result["completed_requirement_ids"], [])
+        self.assertEqual(result["completed_requirements"], [])
 
     def test_requirement_without_tasks_is_not_completed(self):
         plan = _plan(

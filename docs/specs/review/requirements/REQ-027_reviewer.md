@@ -172,7 +172,7 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 **target 種別が判定できないことはエラーに含めない。** その対象は FNC-308 の「全 target 種別に共通」の文書だけで見る（FNC-307）ため、正常終了の範囲である。
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "810c2a59a7ed DLID-h9h90g9wcy8f"
 [req-029]: REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"

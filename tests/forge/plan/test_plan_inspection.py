@@ -247,6 +247,20 @@ class InspectPlanTest(unittest.TestCase):
         self.assertIn("DES-001", result[0])
         self.assertIn("タスクが 1 件も無", result[0])
 
+    def test_violation_names_requirement_by_label_and_identifier(self):
+        plan = make_plan([make_task("TASK-001")])
+        plan["requirements_traceability"] = [
+            {
+                "requirement_id": "dl-fnc001",
+                "label": "REQ-001 FNC-001",
+                "design_id": "DES-999",
+                "status": "pending",
+            }
+        ]
+        result = plan_inspection.inspect_plan(plan)
+        self.assertEqual(len(result), 1)
+        self.assertIn("REQ-001 FNC-001（dl-fnc001）", result[0])
+
     def test_non_dict_plan_and_non_list_tasks(self):
         self.assertEqual(len(plan_inspection.inspect_plan([])), 1)
         self.assertEqual(len(plan_inspection.inspect_plan({"tasks": {}})), 1)

@@ -1,22 +1,24 @@
 {
-  "applied_hash": "e0d1a83f7e47d93c77bb7a26107dcb00b310149e00ffc8db4fbcdc7c6555670e",
-  "content_hash": "e0d1a83f7e47d93c77bb7a26107dcb00b310149e00ffc8db4fbcdc7c6555670e",
+  "applied_hash": "810c2a59a7ed7aab44166ce069bc224239fff6b965476e8902d33638b1ddd2d3",
+  "content_hash": "810c2a59a7ed7aab44166ce069bc224239fff6b965476e8902d33638b1ddd2d3",
   "doc_link_id": "DLID-h9h90g9wcy8f",
   "keywords": [
-    "requirements vs design",
-    "What and How boundary",
-    "user manual criterion",
-    "quantitative goals",
-    "severity catalog",
-    "gray zone",
-    "traceability",
+    "What",
+    "How",
+    "要件定義書",
+    "設計書",
+    "境界",
+    "判断基準",
+    "定量目標",
+    "トレーサビリティ",
+    "重大度",
     "ADR"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_design_boundary_spec.md",
-  "purpose": "Clarifies the boundary between requirements (What) and design (How) documents and supports deciding where content belongs, with severity catalog, gray-zone allowances, and traceability rules.",
+  "purpose": "要件定義書（What）と設計書（How）の境界を明確にし、記載内容をどちらに振り分けるかの判断基準、カテゴリ別ガイド、違反時の重大度を示す。",
   "references": [
     {
       "check": {
@@ -58,6 +60,20 @@
       "recorded_path": "adr_usage_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-m77gjek2tw2b",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 6,
+      "recorded_content_hash": "28f2d7f764c2",
+      "recorded_path": "design_method.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pdvdjb49qpr4",
       "target_section_id": null
     },
     {
@@ -135,6 +151,12 @@
       "section_id": "DLID-wydaetq75vfe"
     },
     {
+      "content_hash": "3fd1d97054cc79793eeeecfa0fccfad6adb6c9fc1bf8524a75d39dafbcd13406",
+      "heading": "6. トレーサビリティ規範 (軽量版)",
+      "position": 19,
+      "section_id": "DLID-erf6ew4vws5y"
+    },
+    {
       "content_hash": "8b91197b39e850bc0fc8924617eb9a3c31cf1d1ecea13619c559767af3860eab",
       "heading": "4.2 グレーゾーン (型 / 図表)",
       "position": 14,
@@ -145,12 +167,6 @@
       "heading": "3.2 機能の存在理由・価値",
       "position": 11,
       "section_id": "DLID-rcmn4zsrqf2s"
-    },
-    {
-      "content_hash": "98071b342143fc4672129a536d65e7a66d18dce6f23c6f1d6c7998859fbfe30b",
-      "heading": "要件定義書と設計書の境界ガイド",
-      "position": 0,
-      "section_id": "DLID-dmnfe7cxwbte"
     },
     {
       "content_hash": "994f41ac2931a4732ed9badd3e198d91218e30cd7d3d1b12c71292ae4e4e5ba6",
@@ -213,10 +229,10 @@
       "section_id": "DLID-v37p341eczq8"
     },
     {
-      "content_hash": "dd75d06c51b585b656ecc9788a994d05a987e5cdeb1ef67b15aef62e749f3456",
-      "heading": "6. トレーサビリティ規範 (軽量版)",
-      "position": 19,
-      "section_id": "DLID-erf6ew4vws5y"
+      "content_hash": "d74fea01348ff3043d07795dbe1d424a269c33b349379e3b09b3c444932b4b8a",
+      "heading": "要件定義書と設計書の境界ガイド",
+      "position": 0,
+      "section_id": "DLID-dmnfe7cxwbte"
     },
     {
       "content_hash": "f27c51f18dec6f044ef14b3bea3e3dafc1eedc4e681487eddd6baaf6861dd8a4",
@@ -226,20 +242,23 @@
     }
   ],
   "summary": [
-    "Basic principles contrasting requirements and design documents, and relation to ADRs",
-    "Decision criteria: already-decided first, then whether the user manual would cover it",
-    "Category guides for quantitative goals and feature rationale/value",
-    "Severity catalog for What/How boundary violations",
-    "Gray-zone allowances for data model types, diagrams, and quantitative targets",
-    "Lightweight traceability rules for design review",
-    "Approval record via ADR for features not in requirements"
+    "要件定義書（What）と設計書（How）の基本原則と ADR との関係",
+    "最初の判断基準: 既に決まっていて選択の余地が無いものは要件定義書に具体的に書く",
+    "主要な判断基準: ユーザーマニュアルに書くかどうかで振り分ける",
+    "定量目標の振り分けと、達成保証表現の禁止",
+    "機能の存在理由・価値は要件定義書にのみ書く",
+    "重大度カタログ: What/How 境界違反とグレーゾーンの重大度",
+    "グレーゾーン許容範囲: 型・図表・定量目標",
+    "トレーサビリティ規範: 要件の節への根拠リンクと、承認の記録を伴う新規追加"
   ],
   "tasks": [
-    "Deciding whether content goes in requirements or design",
-    "Reviewing requirements documents",
-    "Reviewing design documents",
-    "Writing quantitative goals",
-    "Checking design-to-requirement traceability"
+    "要件定義書の作成",
+    "設計書の作成",
+    "要件定義書のレビュー",
+    "設計書のレビュー",
+    "記載内容を要件と設計のどちらに置くかの判断",
+    "定量目標の記載",
+    "設計書の根拠リンクの確認"
   ],
   "title": "要件定義書と設計書の境界ガイド"
 }

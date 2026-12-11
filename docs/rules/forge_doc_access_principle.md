@@ -38,7 +38,7 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 
 ## 文書検索 backend を参照してよいのは wrapper だけ [MANDATORY] DLID-mxfwahv3vq7d
 
-経路 B の wrapper は、`query-db-rules`・`query-db-specs`・`update-db-rules`・`update-db-specs` の 4 スキルと、それらが使う `plugins/forge/scripts/doc_backend/` である。backend は、wrapper が呼び出す外部の文書検索の実装を指す。
+経路 B の wrapper は、`query-db-rules`・`query-db-specs`・`update-db-rules`・`update-db-specs`・`update-db-links`・`resolve-db-ids` の 6 スキルと、それらが使う `plugins/forge/scripts/doc_backend/` である。backend は、wrapper が呼び出す外部の文書検索の実装を指す。
 
 **backend を参照してよいのは wrapper だけである。** backend の名前が AI の文脈に入ると、AI は wrapper を通らずに backend を直接呼ぶ。
 
@@ -58,8 +58,8 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 プロジェクト側ユーザーが forge 内蔵 docs を読みたい場合は `/forge:query-forge-rules` を使う。これは forge 内部の使い方ではなく、forge を外から利用するための入口で本原則の対象外。
 
 [setup-doc-link]: ../readme/setup-doc-link.md
-[req-014]: ../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "aeee78bbb5d9 DLID-0nfgax46wehg"
-[des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "ff1569d1f79a DLID-5k6jt9qvf60d"
-[des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "d862677dae71 DLID-d9fpywv4txra"
+[req-014]: ../specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c2498ca5e020 DLID-0nfgax46wehg"
+[des-057]: ../specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md "f9eb2f1f1caf DLID-5k6jt9qvf60d"
+[des-001]: ../specs/forge/design/DES-001_forge_query_abstraction_design.md "c62cefab8b3b DLID-d9fpywv4txra"
 [plugin-implementation-guidelines]: plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [deterministic-generation-spec]: ../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"

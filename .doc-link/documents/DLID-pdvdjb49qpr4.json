@@ -1,49 +1,58 @@
 {
-  "applied_hash": "157820b1afb7f147bb5bcd06705a68ff853fff6c16f4cace53e875b0020f9813",
-  "content_hash": "157820b1afb7f147bb5bcd06705a68ff853fff6c16f4cace53e875b0020f9813",
+  "applied_hash": "28f2d7f764c22089cbfc866c371ec9e60cac1d302a9c32ef346aad59893d7d76",
+  "content_hash": "28f2d7f764c22089cbfc866c371ec9e60cac1d302a9c32ef346aad59893d7d76",
   "doc_link_id": "DLID-pdvdjb49qpr4",
   "keywords": [
-    "design method",
-    "responsibility-driven design",
-    "sequence diagram",
-    "class diagram",
-    "module table",
-    "shared data definition",
-    "contract",
+    "設計手法",
+    "責務",
+    "クラス図",
+    "シーケンス図",
+    "契約",
+    "モジュール表",
+    "共有データ定義",
+    "根拠リンク",
     "EARS",
-    "traceability table",
-    "detailed design"
+    "詳細設計"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_method.md",
-  "purpose": "Defines the design method that turns requirements into design: viewpoints, inputs and deliverables, and Steps 0 to 6 from scenario reading through contracts and detailed design to consistency checks.",
-  "references": [],
-  "sections": [
+  "purpose": "要件を責務・振る舞い・契約・成熟度の4視点で設計へ書き換える手順（Step 0〜6）と、入力・成果物・整合性確認の基準を定める。設計の範囲は設計までで、実装計画は扱わない。",
+  "references": [
     {
-      "content_hash": "02d5fbffc124255ef5a8e9664de5dc2a23f12bbf4ced9c4f2bc9a4f1ee54896a",
-      "heading": "Step 4. 契約を書く（共有データ定義・モジュール表）",
-      "position": 16,
-      "section_id": "DLID-js6jjce3a70f"
-    },
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "03c537772ed4",
+      "recorded_path": "document_style_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
     {
       "content_hash": "06f36c57e24b844edbe775655664c27685fa2d7b40a9494d26083ff2468575ff",
       "heading": "Step 5. 詳細設計",
-      "position": 19,
+      "position": 20,
       "section_id": "DLID-tnbxb7zn8dev"
     },
     {
-      "content_hash": "0861a3b739c33cc5c50abda43b9f04f7335ec15f5f021b0060b1c4727378e17d",
-      "heading": "Step 2. 責務を見つけ、クラスとして定義する（設計の起点）",
-      "position": 14,
-      "section_id": "DLID-zxnwnf0m3ckk"
+      "content_hash": "0ce88868eb4f6f6845bc381ab969428c5a24f86780a6bea85af01eb39811a6e2",
+      "heading": "Step 6. 整合性を確かめる",
+      "position": 21,
+      "section_id": "DLID-4zxhg4w3945v"
     },
     {
-      "content_hash": "1c75f95a17014d0a4dcc96446cc9b2545c3369087de1e165995250149caffe98",
-      "heading": "4. 設計の範囲",
-      "position": 21,
-      "section_id": "DLID-6zgrrevpyemg"
+      "content_hash": "14f952abf045fd3b73aacda92593e44069c68f4523a0b15b55938d3032b6b63f",
+      "heading": "Step 0. 入力を読む",
+      "position": 13,
+      "section_id": "DLID-9stahhx0fdp0"
     },
     {
       "content_hash": "24d030a7121fcc86dd6bccb034d003fc12adb60358b3f7dbfcb6fff607d45a7a",
@@ -58,22 +67,22 @@
       "section_id": "DLID-3743tyhjjx53"
     },
     {
-      "content_hash": "2e910c72c0eb7cdf19ff0331b6ebc7ceaf4c7f343a9e08b66682c0fc49dffa3d",
-      "heading": "Step 0. 入力を読む",
-      "position": 12,
-      "section_id": "DLID-9stahhx0fdp0"
-    },
-    {
-      "content_hash": "448fcadcea598dc0b884595fb8a5e73a32de7cdef46c6a833ea1353fbaa894b3",
+      "content_hash": "2fd097368914050bddbc02fa806a55aa6382f42ca2949e1cbbab2ea9e88a5983",
       "heading": "3. 手順",
-      "position": 11,
+      "position": 12,
       "section_id": "DLID-3bf8qxycwmnk"
     },
     {
-      "content_hash": "4df1fcf00aa0c345e1ae6f9a77d505cec26567179dca9e1cf1a1db5243a030a6",
-      "heading": "Step 1. 要件をシナリオとして読む",
-      "position": 13,
-      "section_id": "DLID-e4qvjz1fede6"
+      "content_hash": "32c873b6f7b9a1993f6a816f672b14192f6ca2a45b170f561f42a3f2a9da93bd",
+      "heading": "Step 4. 契約を書く（共有データ定義・モジュール表）",
+      "position": 17,
+      "section_id": "DLID-js6jjce3a70f"
+    },
+    {
+      "content_hash": "3798873e87e0d3c0f21a8746a3fde0b302ad1b10198ef6299ba903f19147be2d",
+      "heading": "モジュール表",
+      "position": 19,
+      "section_id": "DLID-rvg40swxrz7w"
     },
     {
       "content_hash": "6423e1eff60792c730b4fe20941db12ae19b737b380e0a8e481c6b9ab7b1b3ff",
@@ -84,19 +93,31 @@
     {
       "content_hash": "644990278e915b7b2989980249ac1b419a87af9fc07215a68eac3500dd2b1f7e",
       "heading": "共有データ定義",
-      "position": 17,
+      "position": 18,
       "section_id": "DLID-3xm6xx08kdy2"
     },
     {
-      "content_hash": "69a4554db2620a40973f4e70da68d2c02a47529e31285ddb9f9f37c54f25032b",
-      "heading": "2.2 成果物",
-      "position": 10,
-      "section_id": "DLID-rg34vkq3gc7c"
+      "content_hash": "82fef08b5b004d3169c0020c58fca02d86bb48f02c7389d5e7ad10c088bf1780",
+      "heading": "4. 設計の範囲",
+      "position": 22,
+      "section_id": "DLID-6zgrrevpyemg"
+    },
+    {
+      "content_hash": "895b56ca72d71dfed239b950717bf8f8398a3a030432681ada0ac4c91e97ac7a",
+      "heading": "Step 2. 責務を見つけ、クラスとして定義する（設計の起点）",
+      "position": 15,
+      "section_id": "DLID-zxnwnf0m3ckk"
+    },
+    {
+      "content_hash": "9b177ed47e5791f6abe6b990a8012f245c59e606c56c9eb11b12268b8c8b757c",
+      "heading": "Step 1. 要件をシナリオとして読む",
+      "position": 14,
+      "section_id": "DLID-e4qvjz1fede6"
     },
     {
       "content_hash": "9cd66559bb9aaf2626b08801033267b484be67fd1f737b5e2c33d2d38a2f6f6e",
       "heading": "Step 3. 要件を演じる（シーケンス図）",
-      "position": 15,
+      "position": 16,
       "section_id": "DLID-dx3d11qdfxqe"
     },
     {
@@ -104,6 +125,18 @@
       "heading": "1. 考え方：なぜ要件は設計になり得るのか",
       "position": 1,
       "section_id": "DLID-2by11g51g1r4"
+    },
+    {
+      "content_hash": "a5aaffa0788255ea1e95bcf2d5ad25b58154bbb3947db8c834cfd8ef4814de88",
+      "heading": "設計手法",
+      "position": 0,
+      "section_id": "DLID-m5jc8yfneyk6"
+    },
+    {
+      "content_hash": "ae6b5fc73a0c2e383e671cfb5276ae8d9d2153b8f085cfe9f7489e61daac7327",
+      "heading": "2.3 要件の参照（根拠リンク）",
+      "position": 11,
+      "section_id": "dl-yrgrx8"
     },
     {
       "content_hash": "bd3e064497dba39bb0f56f375ee8bb7292623305b2fb618be9a63d1b125f5d2c",
@@ -124,25 +157,13 @@
       "section_id": "DLID-a1b6j1y0cqma"
     },
     {
-      "content_hash": "d08a5c6140a5c958f4ca09a5d7f50c82b79fb9abcfcbdc0151c9e9b34dd90f3e",
-      "heading": "設計手法",
-      "position": 0,
-      "section_id": "DLID-m5jc8yfneyk6"
+      "content_hash": "cc43db05e554ee8a6f52b475c381eaa65f4e42fee86610fc23a7d134c9591c1e",
+      "heading": "2.2 成果物",
+      "position": 10,
+      "section_id": "DLID-rg34vkq3gc7c"
     },
     {
-      "content_hash": "d43cbad5741ab355553186dbde495bf819bff05ba6e7fced604b7571f0521680",
-      "heading": "モジュール表",
-      "position": 18,
-      "section_id": "DLID-rvg40swxrz7w"
-    },
-    {
-      "content_hash": "f3f76418f44d24fe8356223406a9179a2021279ec96dbf0ca616ec50ac92aaf0",
-      "heading": "Step 6. 整合性を確かめる",
-      "position": 20,
-      "section_id": "DLID-4zxhg4w3945v"
-    },
-    {
-      "content_hash": "fbd165b420e4086d42a811597df78f5bbc7e00d2ea8e8e57f3506411fd0f5c9e",
+      "content_hash": "fd2bfafa272aa1c0e436420e442637bb96954c3a287e90ac71999983c2d1b762",
       "heading": "2. 入力と成果物",
       "position": 8,
       "section_id": "DLID-3d7bb1b9mew2"
@@ -155,25 +176,26 @@
     }
   ],
   "summary": [
-    "Rationale: requirements decompose into information, actions and scenarios, rewritten as responsibility, behavior, contract and maturity viewpoints",
-    "Reasons for responsibility-named classes, class and sequence diagrams, actor selection, self-messages and contracts",
-    "Inputs (requirements, glossary, non-functional requirements, project rules) are not modified; issues return as questions",
-    "Deliverables table: scenario table, class definitions, class diagram, glossary, sequence diagrams, shared data, module table, detailed design, traceability table",
-    "Step 0-1: read inputs and read requirements as scenarios using EARS types",
-    "Step 2-3: find responsibilities as classes and act out scenarios in sequence diagrams",
-    "Step 4: write contracts via shared data definitions and module tables with preconditions, postconditions and failure behavior",
-    "Step 5: detailed design covering means, structures, libraries, algorithms and operating principles",
-    "Step 6: traceability table and consistency checklist before approval",
-    "Scope ends at design; implementation planning is out of scope"
+    "要件は責任者の割り当てと協調の明示により設計になり得るという考え方と、4つの視点",
+    "クラス名を責務にする理由、保持データとメソッド、クラス図とシーケンス図の両方を書く理由",
+    "アクターを実装方法が決まっているかで選ぶ理由と、入力で決まっている処理を自己メッセージにする理由",
+    "入力・処理・出力を契約として明確化する理由と、手段を差し替えられること",
+    "入力（要件・用語集・非機能要件・プロジェクトのルール）と成果物の一覧、入力への質問の扱い",
+    "根拠リンクによる要件と設計の対応の持ち方",
+    "Step 0〜1: 入力を読み、EARS 記法の型でシナリオ表に読み解く",
+    "Step 2〜4: クラス定義・クラス図、シーケンス図、共有データ定義・モジュール表",
+    "Step 5 の詳細設計と、Step 6 の整合性チェックリスト",
+    "設計の範囲（実装計画は対象外）と、実装計画への入力になる成果物"
   ],
   "tasks": [
-    "Creating a design document from requirements",
-    "Reviewing a design document",
-    "Writing sequence diagrams and class diagrams",
-    "Writing a module table or shared data definition",
-    "Building a requirements traceability table",
-    "Deciding actors and self-messages in diagrams",
-    "Preparing input for implementation planning"
+    "設計書の作成",
+    "設計書のレビュー",
+    "要件からのシナリオ表の作成",
+    "クラス定義・クラス図の作成",
+    "シーケンス図の作成",
+    "共有データ定義・モジュール表の作成",
+    "詳細設計の作成",
+    "設計と要件の整合性確認"
   ],
   "title": "設計手法"
 }

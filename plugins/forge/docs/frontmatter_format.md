@@ -29,7 +29,7 @@ feature_note:
 
 ### 1.2 計画書（frontmatter を付与しない） DLID-zbs6pkr4ph7r
 
-計画書には frontmatter を付与しない。計画書は `requirements_traceability` で対応する要件定義書（REQ-xxx）を、`design_traceability` で対応する設計書（DES-xxx）を既に参照しており、その要件定義書または設計書の**いずれか**が §1.1 の `feature_type: temporary-feature` を持つかどうかで、当該計画書が追加 feature のものかを辿って判定できる（型は文書ごとに判定され、設計だけが差分開発型のこともある）。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。計画書は `requirements_traceability` で対応する要件定義書の要件（要件の単位の、文書検索のための識別子）を、`design_traceability` で対応する設計書（DES-xxx）を既に参照しており、その要件定義書または設計書の**いずれか**が §1.1 の `feature_type: temporary-feature` を持つかどうかで、当該計画書が追加 feature のものかを辿って判定できる（型は文書ごとに判定され、設計だけが差分開発型のこともある）。計画書自体に重複してマーカーを持たせる必要はない。
 
 ---
 

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "d692a9f5d4e7b77774e54aed4d3e132f469761e7ef4001aeecb19e176d008c98",
-  "content_hash": "d692a9f5d4e7b77774e54aed4d3e132f469761e7ef4001aeecb19e176d008c98",
+  "applied_hash": "5d1db6798b8d7b93dddc460f4e0b5b49a5b49a3e66c633e01731505aa87356bd",
+  "content_hash": "5d1db6798b8d7b93dddc460f4e0b5b49a5b49a3e66c633e01731505aa87356bd",
   "doc_link_id": "DLID-061pwjejh6yc",
   "keywords": [
     "設計書",
     "作成原則",
-    "重大度",
+    "重大度カタログ",
+    "定量目標",
     "依存方向",
     "責務分割",
     "SPOF",
-    "定量目標",
-    "YAGNI",
     "Mermaid",
-    "追加 feature"
+    "追加 feature",
+    "設計書の保守"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_principles_spec.md",
-  "purpose": "プロジェクト固有のルールがない場合に参照する、設計書の汎用的な作成原則。設計書の責務、記載してはいけない内容、判断基準、各規範と違反時の重大度を定める。",
+  "purpose": "プロジェクト固有のルールが無い場合に参照する、設計書固有の判断基準を定める汎用原則。設計書の定義、記載禁止事項、定量目標の扱い、各規範と違反時の重大度を示す。",
   "references": [
     {
       "check": {
@@ -149,12 +149,6 @@
   ],
   "sections": [
     {
-      "content_hash": "053c2e73fe9527dfe54e658e4f351b54b5884c445ee4735fe6ee864cc0e730ba",
-      "heading": "成果物",
-      "position": 23,
-      "section_id": "DLID-agb0ykss1erj"
-    },
-    {
       "content_hash": "085f14780653afcfcdf7b00fae716a000366318544322bfb84027800278c76a4",
       "heading": "階層構造ガイドライン",
       "position": 5,
@@ -179,10 +173,10 @@
       "section_id": "DLID-w01ytcecskaa"
     },
     {
-      "content_hash": "331904111db6a33c30364a6cbfb636cd910e5fe169e141747d82f4d66e0d1286",
-      "heading": "重大度カタログ",
-      "position": 21,
-      "section_id": "DLID-9khqhrkz2vrt"
+      "content_hash": "1fc6b6363fe08228c6591e3585acb2265a0de67d9f97ca9b90b2520f01f6ab25",
+      "heading": "設計書 作成原則",
+      "position": 0,
+      "section_id": "DLID-mvjghckvewxj"
     },
     {
       "content_hash": "360ce4ef3a85eac52867cc5005197f26c54e37b7ef24c502542e4f588c9a5073",
@@ -257,10 +251,10 @@
       "section_id": "DLID-8j1czzj3eg8v"
     },
     {
-      "content_hash": "b5f7ba575e8a0efc740142cb82bec939e8a326c2f2f3e20f5dc0966c8cb570fb",
-      "heading": "設計書 作成原則",
-      "position": 0,
-      "section_id": "DLID-mvjghckvewxj"
+      "content_hash": "a82e18528f7e6d215ee9e234bc1701520b6ba23b4fc6a041bee7334f5d610cf3",
+      "heading": "成果物",
+      "position": 23,
+      "section_id": "DLID-agb0ykss1erj"
     },
     {
       "content_hash": "bb5b2a735d46d1acb2ab8f0d1500fa2a62b6b6cfda17ef40549459c6a0eceabd",
@@ -273,6 +267,12 @@
       "heading": "設計書の定義",
       "position": 1,
       "section_id": "DLID-bcjhepy60vkb"
+    },
+    {
+      "content_hash": "bf6f52d2b66e7b1fe4e6129083fe6efaf48971e25815b4900089677e61aef1da",
+      "heading": "重大度カタログ",
+      "position": 21,
+      "section_id": "DLID-9khqhrkz2vrt"
     },
     {
       "content_hash": "d07c2a3f419001da9cb70de3a630e570fd3d26c0c3dd5bc18c63472c65e1c2e7",
@@ -312,25 +312,25 @@
     }
   ],
   "summary": [
-    "設計書の定義（責務・書かないもの・存在期間・差分開発による改訂）",
-    "記載してはいけない内容（多量のソースコード、要件にない機能、定量目標の保証表現など）",
-    "定量目標の扱い（構造・方針までを書き、達成の保証や推測した目標は書かない）",
-    "判断基準「実装者がこれで実装できるか」と階層構造・オプションセクション・Mermaid 図表のガイドライン",
-    "履歴セクションを置かない原則と、設計書の保守（食い違いは報告して確認）",
-    "アーキテクチャ依存方向規範と責務分割・凝集度規範",
-    "可用性・SPOF 規範（冗長化・リトライ・異常系の定義）",
-    "違反パターンごとの重大度カタログ（critical・major・minor）",
-    "成果物（追跡表・モジュール表・共有データ定義など）に関する違反と重大度",
-    "追加 feature 設計書の frontmatter 欠如を major とする規定"
+    "設計書の責務（How）、書かないもの、存在期間、差分開発での改訂",
+    "記載してはいけない内容と、定量目標の達成を保証しない扱い",
+    "実装者がこれで実装できるかという判断基準と具体例",
+    "階層構造ガイドライン、オプションセクション、Mermaid の図表使用ガイドライン",
+    "歴史的記録を置かないことと、実装との食い違いに気づいたときの設計書の保守",
+    "よくある失敗パターンと対策",
+    "アーキテクチャ依存方向規範と、グレーゾーンの許容範囲",
+    "責務分割・凝集度規範と、可用性・SPOF 規範",
+    "違反パターンごとの重大度カタログ（成果物の行を含む）",
+    "追加 feature 設計書の frontmatter（feature_type: temporary-feature）の判定と重大度"
   ],
   "tasks": [
     "設計書の作成",
     "設計書のレビュー",
-    "設計書の修正",
-    "設計と要件の境界の判断",
-    "アーキテクチャ・責務分割の設計判断",
-    "設計書レビューでの重大度判定",
-    "追加 feature 設計書の frontmatter 確認"
+    "設計書の更新・保守",
+    "設計書の重大度判定",
+    "アーキテクチャ依存方向の照合",
+    "差分開発での設計書の作成",
+    "設計書への図表の追加"
   ],
   "title": "設計書 作成原則"
 }

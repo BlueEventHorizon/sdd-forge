@@ -179,14 +179,14 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 
 | 規範                                                                         | 違反時の重大度 |
 | ---------------------------------------------------------------------------- | -------------- |
-| 設計書本文が参照する要件 ID が、要件定義書に実在する (孤立参照禁止)          | 🟡 major       |
+| 設計書の根拠リンクが、要件定義書の要件の節を指している (孤立参照禁止)        | 🟡 major       |
 | 要件定義書に存在しない機能を、承認の記録を伴わずに設計書で新規追加していない | 🔴 critical    |
 
 **承認の記録**: 要件定義書に無い設計を採るときの手続き（設計を止め、ユーザーへ説明し、承認を得る）は `/forge:start-design` が定める。本書が持つのは判定条件だけであり、判定は**当該節から承認を記録した ADR へのリンクがあるか**で行う。ADR への記録は `/forge:write-adr` が行う。ADR を作る対象・書き方は [adr_principles_spec.md][adr-principles-spec] に従う。記録の無い承認は承認として扱わない。
 
 **差分開発の場合**: 差分開発の設計書における「要件定義書」は、当該範囲の現在の仕様である**差分側の要件定義書**を指す（[additive_development_spec.md][additive-development-spec] §2）。設計だけが差分開発型で、差分側の要件定義書が無いときは、現在の要件定義書を指す。旧要件定義書に記載が無いことを根拠に、新規追加と判定しない。
 
-詳細なトレーサビリティ規約 (要件 ID とタスクの対応等) は計画書側 (`plan_principles_spec.md`) で扱う。
+根拠リンクの書き方は [design_method.md][design-method] 2.3 が定める。詳細なトレーサビリティ規約 (要件とタスクの対応等) は計画書側 (`plan_principles_spec.md`) で扱う。
 
 [requirement-principles-spec]: requirement_principles_spec.md "8c5971b68aaf DLID-8y2jh2y06761"
 [design-principles-spec]: design_principles_spec.md "e590554be385 DLID-061pwjejh6yc"
@@ -194,3 +194,4 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
 [spec-priorities-spec]: spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
 [additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[design-method]: design_method.md "28f2d7f764c2 DLID-pdvdjb49qpr4"

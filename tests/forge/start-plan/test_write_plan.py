@@ -26,7 +26,8 @@ def valid_plan_candidate(**overrides):
     candidate = {
         "requirements_traceability": [
             {
-                "requirement_id": "REQ-001",
+                "requirement_id": "dl-fnc001",
+                "label": "REQ-001 FNC-001",
                 "title": "Foo",
                 "design_id": "DES-001",
                 "status": "pending",
@@ -36,7 +37,7 @@ def valid_plan_candidate(**overrides):
             {
                 "design_id": "DES-001",
                 "title": "Foo",
-                "requirement_ids": ["REQ-001"],
+                "requirement_ids": ["dl-fnc001"],
                 "task_ids": ["TASK-001"],
             }
         ],

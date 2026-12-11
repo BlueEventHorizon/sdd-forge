@@ -522,7 +522,7 @@ sequenceDiagram
 | タスク選択       | Script                                                                                          | 同上                                      | `load_plan`、`normalize_group_key`                                                   |
 | 状態遷移         | Script（モードで 5 つの遷移を選ぶ）                                                             | 同上                                      | `load_plan`                                                                          |
 | 計画書検査       | 検査関数（共有低レベル）。依存の構造の検査は、計画書を知らない純関数に分ける                    | `scripts/plan/`                           | なし                                                                                 |
-| 必読収集         | 土台は Script、補いはオーケストレータ（AI）が検索スキルと Grep で行う                           | `skills/start-implement/scripts/`         | `resolve_doc_structure.py --find-in design`・`--find-in requirement`                 |
+| 必読収集         | 土台は Script、補いはオーケストレータ（AI）が検索スキルと Grep で行う                           | `skills/start-implement/scripts/`         | `resolve_doc_structure.py --find-in design`・`/forge:resolve-db-ids`                 |
 | 範囲導出         | 候補の列挙とレビュー用の本文の合成は Script、理由の記述はオーケストレータ（AI）                 | 同上                                      | `normalize_group_key`                                                                |
 | 文脈作成         | Script（作る・削除するは同じ入口のモード。executor agent が呼ぶ「解決する」は、別の入口にする） | `skills/start-implement/scripts/`         | `read_and_consume_candidate_input`、`feature_marker.py` の `classify_feature_marker` |
 | executor agent   | カスタム Agent                                                                                  | `agents/executor.md`                      | なし                                                                                 |
@@ -667,7 +667,7 @@ stateDiagram-v2
 
 1. 計画書のタスクの `required_reading` を、そのまま加える
 2. タスクの `design_id` が `null` でなければ、`resolve_doc_structure.py --find-in design --name {design_id}` で設計書のパスを求め、加える。見つからない、または複数見つかるときは、その事実を返す
-3. 同じ `design_id` を持つ `design_traceability` の要素の `requirement_ids` の各要件 ID について、`resolve_doc_structure.py --find-in requirement --name {要件 ID}` で要件定義書のパスを求め、加える。計画書の `required_reading` に要件定義書が書かれていなくても加える。見つからない、または複数見つかるときは、その事実を返す。対応する要件が無いときは、何も加えない
+3. 同じ `design_id` を持つ `design_traceability` の要素の `requirement_ids`（要件の単位の、文書検索のための識別子）を求める。土台の収集は 2 回に分ける。1 回目は、解決すべき識別子を返す。オーケストレータが `/forge:resolve-db-ids` で識別子を解決し、検査済みの解決結果のファイルを得る。2 回目は、その解決結果から要件定義書のパスを加え、要件ごとの文書と行の範囲（`requirement_sections`）を返す。計画書の `required_reading` に要件定義書が書かれていなくても加える。解決結果に無い・解決されていない・位置を確かめられない要件があるときは、その事実を返す。ファイル名の照合で要件定義書を探さない。対応する要件が無いときは、何も加えない
 4. 重複を除く。実在しないパスがあれば、その一覧を返す
 
 補い（既存コードと、タスクに応じた実装ルール）は、オーケストレータが、`/forge:query-db-rules`・`/forge:query-db-specs` と Grep で探す。
@@ -794,5 +794,5 @@ REQ-034 の各要件を満たす設計要素を示す。設計要素が 1 つも
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plugin-claude-code-authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "2f1bdcf996ea DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "65c7306739b1 DLID-42wh7646hjhq"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

@@ -19,17 +19,19 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-| Skill 名                 | 役割                                     | category | user-invocable |
-| ------------------------ | ---------------------------------------- | -------- | -------------- |
-| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す       | rules    | true           |
-| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す         | specs    | true           |
-| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する | rules    | true           |
-| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する   | specs    | true           |
+| Skill 名                 | 役割                                                     | category              | user-invocable |
+| ------------------------ | -------------------------------------------------------- | --------------------- | -------------- |
+| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                       | rules                 | true           |
+| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                         | specs                 | true           |
+| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                 | rules                 | true           |
+| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                   | specs                 | true           |
+| `/forge:update-db-links` | 参照の検査と、title の無いリンクの定義への title の記入  | specs / rules（引数） | true           |
+| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する | （問わない）          | false          |
 
 各 SKILL は category を固定する。category は doc-link の ToC 識別キーになる（[DES-057][des-057] §4.1・§5）。
 
-4 SKILL とも `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
-create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。
+検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
+create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書の要件の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category を固定しない（識別子はどの category の文書のものでも解決できる）。
 
 各 SKILL の `scripts/` 配下の SKILL 固有 wrapper は、category を固定し、当該 SKILL が必要とする操作だけを
 公開する（wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
@@ -124,5 +126,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "a7a72567db93 DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "18df631b11f9 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "f9eb2f1f1caf DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "c2498ca5e020 DLID-0nfgax46wehg"

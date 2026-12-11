@@ -1,24 +1,24 @@
 {
-  "applied_hash": "0ed57834b138e5b616b9550110cfa74024f41ba686a8e63c8d1d4f7b2eefc564",
-  "content_hash": "0ed57834b138e5b616b9550110cfa74024f41ba686a8e63c8d1d4f7b2eefc564",
+  "applied_hash": "c62cefab8b3beb2b48616a3ae1e56544cda339e7b77daae39281fe7a3b7fca19",
+  "content_hash": "c62cefab8b3beb2b48616a3ae1e56544cda339e7b77daae39281fe7a3b7fca19",
   "doc_link_id": "DLID-d9fpywv4txra",
   "keywords": [
-    "forge",
     "doc-link",
+    "文書検索",
     "query-db-rules",
     "query-db-specs",
     "update-db-rules",
     "update-db-specs",
-    "wrapper SKILL",
+    "resolve-db-ids",
+    "ラッパー SKILL",
     "Required documents",
-    "empty task error",
-    "doc_structure"
+    "desired-state"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
-  "purpose": "Design for the forge document-search abstraction: the four wrapper SKILLs that delegate rule/spec search and index updates to doc-link, with their arguments, output contract, and SKILL contract.",
+  "purpose": "forge が文書検索と索引更新を doc-link に委譲するための、ラッパー SKILL 群の抽象（スキル一覧・引数・出力契約・SKILL 契約）を定める設計書。",
   "references": [
     {
       "check": {
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "a7a72567db93",
+      "recorded_content_hash": "ed0fe4dd890c",
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -70,7 +70,7 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "18df631b11f9",
+      "recorded_content_hash": "6b8fe70b3153",
       "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
@@ -97,6 +97,12 @@
       "section_id": "DLID-t4aqg7pynjpc"
     },
     {
+      "content_hash": "4f8476ddc788e9642597e6258b8b937071e313211c3533a72d9f938c622fd0c5",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
+    },
+    {
       "content_hash": "7720ab3f4f1412ae4e23da57fd306e522cd93d707c68c0d8054fdb309da4262b",
       "heading": "6. テスト",
       "position": 12,
@@ -109,10 +115,10 @@
       "section_id": "DLID-znnpebr7dff1"
     },
     {
-      "content_hash": "8392e78fdb8de4fd73bc3d38d4145238046169f1a091bf5c9e68fff4cc7c7ae8",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
+      "content_hash": "aa86f5dfceddb917443bd56b78bfc31c3321b09bfa3990ba78e35d0fc57a3a2e",
+      "heading": "2. スキル一覧",
+      "position": 2,
+      "section_id": "DLID-pjt0tkpp21dn"
     },
     {
       "content_hash": "ab5efa29dde88e192a1a3b98f8d4bf0921d30281e026b2d2424f5ccb46f4b83c",
@@ -145,12 +151,6 @@
       "section_id": "DLID-pp87841fj7g2"
     },
     {
-      "content_hash": "def319645afd4a9f4b290505834bccf5a0fc6dc0cf28e916931c0b455ee7cb97",
-      "heading": "2. スキル一覧",
-      "position": 2,
-      "section_id": "DLID-pjt0tkpp21dn"
-    },
-    {
       "content_hash": "e9a33e66f6cd86ddd2d068cb38b1ebc584873d9ed9a003c53067ac9b2b7c8418",
       "heading": "1. 概要",
       "position": 1,
@@ -158,24 +158,22 @@
     }
   ],
   "summary": [
-    "Overview: forge delegates document search and index updating to doc-link through four wrapper SKILLs",
-    "Skill list: query-db-rules, query-db-specs, update-db-rules, update-db-specs, each with a fixed category",
-    "Query skills: required {task} argument, explicit error when the task is empty or whitespace, no fallback to parent context",
-    "Query execution flow: one doc-link query-docs call, result formatted, no index maintenance by query skills",
-    "Output contract: Required documents path list built by a script, independent of search backend",
-    "SKILL contract: inherited-type search SKILL, allowed-tools without Grep, args limited to keywords and short task text",
-    "Update skills: no arguments, prepare index input, embed DLIDs, build the index with index-docs",
-    "Desired state: .doc_structure.yaml is the authoritative target set; paths not included are detached from the index",
-    "Prerequisite: doc-link skills must be invocable, otherwise fail",
-    "Tests and lints covering wiring, roles, empty argument, doc_backend, and index maintenance boundary"
+    "forge は検索・索引生成を実装せず、doc-link の SKILL を呼ぶラッパー SKILL で委譲する",
+    "スキル一覧: query-db-rules・query-db-specs・update-db-rules・update-db-specs・update-db-links・resolve-db-ids",
+    "query 系の引数 {task}、空・空白のときの明示エラー、実行フロー",
+    "出力契約は Required documents: 形式のパスリストで、script が構築する",
+    "query 系は継承型検索 SKILL で、allowed-tools と args の制限を定める",
+    "update 系の実行フロー（embed-dlid・index-docs）と、.doc_structure.yaml を正とする desired-state",
+    "前提: doc-link の SKILL を起動できること。起動できなければ失敗する",
+    "テスト・lint・ai_lint による検査の対応表"
   ],
   "tasks": [
-    "Modifying the query-db-rules or query-db-specs skills",
-    "Modifying the update-db-rules or update-db-specs skills",
-    "Designing how forge skills search project documents",
-    "Handling empty search task arguments in query skills",
-    "Reviewing the wrapper boundary between forge and doc-link",
-    "Adding or changing tests and lints for query skill wiring"
+    "文書検索ラッパー SKILL の設計・改修",
+    "query-db-rules / query-db-specs の変更",
+    "update-db-rules / update-db-specs の変更",
+    "resolve-db-ids の利用（start-plan・start-implement）",
+    "doc-link との連携方針の確認",
+    "検索 SKILL の lint・テストの追加・変更"
   ],
   "title": "DES-001 文書検索ラッパー（forge → doc-link）設計書"
 }

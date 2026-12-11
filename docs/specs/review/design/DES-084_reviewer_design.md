@@ -8,6 +8,8 @@ doc_link_id: DLID-j50s0xwkwx00
 
 [REQ-029][req-029] のうち、レビューの開始から reviewer の区間までの受け渡し・採番・書き出しと終了の値・本体の仕事と、[REQ-027][req-027] を実現する設計を定める。
 
+本書が定める流れは、**1 つの単位についての流れ**である。対象が大きいとき、本体は対象を単位に分け、単位ごとに本書の流れを回す。単位の編成と、全単位への一括の操作（公開・読み出し・ラウンドの進行・削除）は、[DES-066][des-066] が定める。reviewer の契約（受け取るもの・書き出すもの・終了の値）は、単位が 1 つでも複数でも同じである。
+
 **主体はスキルとエージェント（本体・reviewer）である。その間を取り持つのが JSON と script であり、これらをクラスとして説明する。** シーケンスが全体の流れを示し、クラスごとに責務・入出力を定める。
 
 | 範囲                 | 内容                                                  | 章 |
@@ -118,24 +120,26 @@ flowchart LR
 
 #### 定義が持つもの DLID-dgmnrmykd4kk
 
-| 持つもの        | 内容                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| script の呼び方 | `publish_request.py`（第 1 引数に `${CLAUDE_PROJECT_DIR}`）、`resolve_review_backend.py`（`--project-root "${CLAUDE_PROJECT_DIR}"`） |
-| 本体の判断      | 下記                                                                                                                                 |
+| 持つもの        | 内容                                                                                                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| script の呼び方 | `publish_request.py`（第 1 引数に `${CLAUDE_PROJECT_DIR}`。単位ごとの公開は `publish_units.py` が呼ぶ。DES-066 §3.15）、`resolve_review_backend.py`（`--project-root "${CLAUDE_PROJECT_DIR}"`） |
+| 本体の判断      | 下記                                                                                                                                                                                            |
 
 #### 本体の仕事 DLID-8nn47g2ahr2y
 
-| S | 仕事                                           | 呼ぶ script                 | 要件                 |
-| - | ---------------------------------------------- | --------------------------- | -------------------- |
-| 1 | 使う reviewer を決め、`retains_context` を得る | `resolve_review_backend.py` | REQ-029 FNC-316      |
-| 2 | 依頼の値をそろえる                             | —                           | REQ-029 FNC-303・304 |
-| 3 | 依頼を作って公開する                           | `publish_request.py`        | REQ-029 FNC-302・303 |
-| 4 | `retains_context` で流れを分ける               | —                           | REQ-029 FNC-316      |
-| 5 | reviewer を起動する                            | —                           | REQ-029 FNC-302      |
+| S | 仕事                                           | 呼ぶ script                                           | 要件                 |
+| - | ---------------------------------------------- | ----------------------------------------------------- | -------------------- |
+| 1 | 使う reviewer を決め、`retains_context` を得る | `resolve_review_backend.py`                           | REQ-029 FNC-316      |
+| 2 | 依頼の値をそろえる                             | —                                                     | REQ-029 FNC-303・304 |
+| 3 | 単位ごとに依頼を作って公開する                 | `publish_units.py`（単位ごとに `publish_request.py`） | REQ-029 FNC-302・303 |
+| 4 | `retains_context` で流れを分ける               | —                                                     | REQ-029 FNC-316      |
+| 5 | 全単位の reviewer を並行に起動する             | —                                                     | REQ-029 FNC-302      |
+
+S1 と S4 はレビューに 1 回、S2・S3・S5 は単位ごと（S2 の値のそろえは全単位に同じ内容）である。
 
 #### 判断の内容 DLID-j4rm8vfwkhq6
 
-- **依頼の組み立て（S2）:** 利用者の指定を `targets` へ読み替える。`base_branch` は AskUserQuestion で確認する。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書く。参照文書は `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（REQ-029 FNC-303）。利用者の指定と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `publish_request.py` に渡す（`publish_request.py` は絶対パス以外を受け付けない。REQ-029 FNC-303・DM-304）。
+- **依頼の組み立て（S2）:** 対象は、本体が script で列挙して持ち分に分け、単位を編成する（DES-066 §3.12・§3.13）。`base_branch` は AskUserQuestion で確認し、列挙の起点にする。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書く。参照用の文書は、単位ごとに `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる（呼び出し元から渡された規範があれば加える）。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（REQ-029 FNC-303）。持ち分と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `add_unit.py` に渡す（依頼を公開する `publish_request.py` は絶対パス以外を受け付けない。REQ-029 FNC-303・DM-304）。
 
 #### 使う reviewer と `retains_context`（S1・S4） DLID-e6ghqr70k1sf
 
@@ -175,6 +179,10 @@ flowchart LR
 | `diff`        | 未コミット変更のすべてを、自ら差分から確定する                         |
 
 差分から確定する場合、削除とリネームも変更に含める。`reviewer.md` は `git diff` 等を実行できるので、一覧を渡さなくても確定できる。
+
+本体が組み立てる依頼は、持ち分のファイルを `paths` に持つ（DES-066 §3.4）。reviewer は持ち分のすべてを全文読む。
+
+**参照用の文書（`references`）の読み方:** `references` には、プロジェクトの規範と、持ち分に関連する文書の両方が載る。いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。規範は違反の検出に使い、関連文書は持ち分との食い違いの照合に使う。所見の位置は持ち分（`paths`）の中に限る。関連文書は持ち分ではないので、所見の対象にしない。reviewer は関連文書を自分で探さない。`reviewer.md` は、この読み方を `references` の項目の扱いに 1 回だけ書く。
 
 #### target 種別を判定する DLID-yzxr4kaexdtj
 
@@ -230,11 +238,11 @@ flowchart TB
         └── ...
 ```
 
-置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。依頼（`review_request.json`）はレビューに 1 つ置き（REQ-029 FNC-305）、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイルは、この置き場の直下に置く（§6.1）。
+置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。`review_id` は単位ごとに 1 つで、単位ごとに上の置き場がある。単位の一覧の置き場（`<roster_id>/`）が同じ親に並ぶ（DES-066 §3.14）。依頼（`review_request.json`）は単位に 1 つ置き（REQ-029 FNC-305）、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイルは、この置き場の直下に置く（§6.1）。
 
 ### 5.2 依頼（`review_request.json`） DLID-c44w3621c3ve
 
-構造は REQ-029 DM-301 が定める。1 つのレビューに 1 つで、公開後は書き換えない（FNC-305）。依頼は対象の種別を持たない（FNC-317）。
+構造は REQ-029 DM-301 が定める。1 つの単位に 1 つで、公開後は書き換えない（FNC-305）。依頼は対象の種別を持たない（FNC-317）。
 
 | 書く                                      | 読む                                                                                   |
 | ----------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -245,7 +253,7 @@ flowchart TB
 | targets    | target の配列  | 必須（1 個以上） | `--paths…` / `--base-branch` / `--diff`（渡した順） |
 | focus      | 文字列         | 任意             | `--focus-file`                                      |
 | scope      | 文字列         | 任意             | `--scope-file`                                      |
-| references | 絶対パスの配列 | 任意             | `--references…`                                     |
+| references | 絶対パスの配列 | 任意             | `--references…`（規範と、持ち分の関連文書）         |
 
 target は `paths`（絶対パスの配列）・`base_branch`（文字列）・`diff`（空の構造）のうち、ちょうど 1 つのキーを持つ。`paths` はディレクトリを配下へ展開しない。
 
@@ -281,7 +289,7 @@ finding は `finding_id`（`append_result.py` が採番）、`location`（`--loc
 
 `finding_id` は script が採る。reviewer は ID を渡さない（REQ-029 FNC-313）。
 
-- **次の番号:** そのレビューに保持された全ラウンドの結果に現れる `finding_id` の最大値の次。どれにも無ければ `1`。採番のための状態を別に持たない。採番と書き込みは 1 回の操作なので、採った番号が書かれないまま残ることはない。
+- **次の番号:** その単位（`review_id`）に保持された全ラウンドの結果に現れる `finding_id` の最大値の次。どれにも無ければ `1`。採番のための状態を別に持たない。採番と書き込みは 1 回の操作なので、採った番号が書かれないまま残ることはない。単位ごとに `review_id` が別なので、番号は単位の間で重なる。単位をまたぐ識別は `review_id` との組で行う（DES-066 §3.16）。
 
 ## 6. script DLID-674fb63dr76c
 
@@ -291,7 +299,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 
 - **引数:** `<project_root> <review_id> <round_number>` の順に、位置引数で渡す。持たない script は右から省く（`publish_request.py` は `<project_root>` だけ）。プロジェクトルートは、定義のコマンド行に書いた `${CLAUDE_PROJECT_DIR}` が置換されたものを渡す（REQ-029 FNC-314）。script ファイルの中にプレースホルダは書かない（置換するのはスキル機構であり、script ファイルは機構を通らない）。
 - **標準出力:** 成功時は JSON object を 1 つ出力する。返す値が無ければ `{}`。失敗時は終了コード `1` と、自然文の日本語の配列 `errors` を持つ JSON object。引数の誤りは終了コード `2`（`argparse` が返す）。`3` 以上は使わない（[plugin_script_error_output_rules.md][plugin-script-error-output-rules]）。
-- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（REQ-029 FNC-304）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書いたファイルで受け取り、`publish_request.py` が読んで削除する（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
+- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（REQ-029 FNC-304）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書いたファイルで受け取る。`publish_request.py` は読むだけで削除しない（1 つのファイルを全単位の依頼へ渡すため。削除は、全単位の公開に成功したときに `publish_units.py` が行う。DES-066 §3.17 D-7）（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
 - **書き込み:** JSON は、同じディレクトリの一時ファイルへ書いてから置き換える。読み手が途中の状態を読まない。文字コードは UTF-8 とする。
 - **絶対パス:** 依頼と結果が持つパスと位置は、すべて絶対パスである（REQ-029 DM-304）。
 - **共通の部品:** 上の約束を実現する部品（JSON の出力、失敗の返し方、一時ファイルを経由した公開、絶対パスの検査）は、`plugins/forge/scripts/review/review_common.py` に 1 つだけ置き、各 script が import する。script ごとに複製しない。後続の script が必要とする部品は、必要になったときにここへ足す。
@@ -311,9 +319,10 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 3. `--focus-file` と `--scope-file` があれば、内容をそのまま `focus`・`scope` に置く。無ければ、そのキーを持たない。
 4. `review_id` を生成する。他のレビューと衝突しない不透明な値（UUID の 16 進表記）とし、意味を読み取らせない。`<review_id>/` を新規に作る。既に存在すれば、別の値で作り直す。
 5. `review_request.json` を書いて公開し、`1/` を作る。
-6. `--focus-file`・`--scope-file` のファイルを削除する。
 
-**エラー（終了コード 1）:** target が 1 つも無い。`--paths`・`--references` に絶対パスでないものがある。`--focus-file`・`--scope-file` が読めない。書き込みに失敗した。失敗したときは、作りかけの `<review_id>/` を残さず、`--focus-file`・`--scope-file` のファイルは削除しない。
+`--focus-file`・`--scope-file` のファイルは、成功しても失敗しても削除しない。複数の依頼が同じファイルを取り込むため、削除は呼び出し元が行う。
+
+**エラー（終了コード 1）:** target が 1 つも無い。`--paths`・`--references` に絶対パスでないものがある。`--focus-file`・`--scope-file` が読めない。書き込みに失敗した。失敗したときは、作りかけの `<review_id>/` を残さない。
 
 ### 6.3 `append_result.py` DLID-dvrryerg0thv
 
@@ -430,7 +439,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 
 - 標準出力が JSON object であり、成果物の本文を含まないこと。失敗が終了コード `1` と `errors` であること。作業ディレクトリを変えても、同じパスが得られること。
 - `review_common.py`: JSON が `ensure_ascii` なしで 1 行に出力されること。失敗が終了コード `1` と `errors` の配列で返ること。公開が 1 回の操作であり、失敗したときに一時ファイルを残さないこと。絶対パスでない値だけが検出されること。
-- `publish_request.py`: 種類をまたいで渡した target が、渡した順に `targets` の要素になること。`paths` のディレクトリが展開されないこと。絶対パスでない `--paths`・`--references` が拒まれること。`--references` の重複が除かれること。`focus` / `scope` の値が、改行・引用符・バッククォート・非 ASCII を含めて同一に保持されること。公開前は読み出せず、公開後は書き換えられないこと。
+- `publish_request.py`: 種類をまたいで渡した target が、渡した順に `targets` の要素になること。`paths` のディレクトリが展開されないこと。絶対パスでない `--paths`・`--references` が拒まれること。`--references` の重複が除かれること。`focus` / `scope` の値が、改行・引用符・バッククォート・非 ASCII を含めて同一に保持されること。`--focus-file`・`--scope-file` のファイルが、成功時も失敗時も削除されないこと。公開前は読み出せず、公開後は書き換えられないこと。
 - `append_result.py` / `seal_result.py`: `finding_id` が 1 つのレビューで連番になること（第 2 ラウンド以降、reviewer が 0 件のラウンドを挟んだ場合を含む）。封緘後の追記が拒まれること。0 件でも空配列の結果が作られること。エラー値の集合が閉じていること。
 - `resolve_review_path.py`: 正常でない結果（エラー値、`exit` が無い、結果が無い）で失敗し、`errors` に理由が入ること。
 - ラッパー: `reviewer_*` が、所見以外に書けないこと。
@@ -458,6 +467,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [req-029]: ../requirements/REQ-029_review_exchange.md "e700ce7cb455 DLID-5vrs9fnet7de"
 [req-027]: ../requirements/REQ-027_reviewer.md "36bb4e693dd2 DLID-y42g1frxwkf5"
 [des-083]: DES-083_evaluator_perspective_design.md "9f13a1bcc4de DLID-mzeyx39mfryw"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "481e5624b8c9 DLID-2becz9x7x407"
 [forge-document-type-roles]: ../../../rules/forge_document_type_roles.md "7b634212b043 DLID-mmxpd4dms815"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "cfda34b213af DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"

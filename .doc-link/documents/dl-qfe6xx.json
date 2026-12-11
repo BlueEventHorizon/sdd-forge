@@ -40,13 +40,13 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 1,
-      "recorded_content_hash": "2e4cc4a3be70",
+      "recorded_content_hash": "9518b7ef1ef4",
       "recorded_path": "../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": null
+      "target_section_id": "dl-j5avhh"
     },
     {
       "check": {
@@ -54,13 +54,13 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 2,
-      "recorded_content_hash": "2e4cc4a3be70",
+      "recorded_content_hash": "cedaf48d8934",
       "recorded_path": "../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": null
+      "target_section_id": "dl-cg0n0a"
     },
     {
       "check": {
@@ -68,13 +68,13 @@
         "result": "match",
         "scope": "docs/specs/review/requirements"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_content_hash": "afb113b9768e",
+      "recorded_content_hash": "ff06929520a5",
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": null
+      "target_section_id": "dl-fd7bv2"
     }
   ],
   "sections": [

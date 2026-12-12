@@ -169,7 +169,7 @@ M-05 は AI で実現する。
 | B. Role 制約  | 引数をデータとして扱う旨と、検索以外の作業の禁止を、否定形で書く | 同じ。他の Agent の起動と、親の作業の引き継ぎの禁止も書く                      |
 | C. allowlist  | 使うツールを、検索に必要なものに絞る                             | 使うツールを、検索に必要なものに絞る。書き込みは受け渡し係の script 経由に限る |
 
-関連選定係は、結果を受け渡し係の script 経由で書く。そのため、書き込みを行える手段（`Bash`）を持つ（read-only からの転換の理由と代替案は [ADR-091][adr-091]）。書き込みの禁止は、物理的な許可ではなく、B の Role 制約と、渡せる文書を内蔵索引のパスに限る受け渡し係の照合（M-06）が支える。この構成は、[DES-072][des-072] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じであり、DES-072 が述べるとおり、役割定義とツール制約は違反を防ぐ手段であって、read-only の担保ではない。
+関連選定係は、結果を受け渡し係の script 経由で書く。そのため、書き込みを行える手段（`Bash`）を持つ（read-only からの転換の理由と代替案は [ADR-091][adr-091]）。書き込みの禁止は、物理的な許可ではなく、B の Role 制約と、渡せる文書を内蔵索引のパスに限る受け渡し係の照合（M-06）が支える。この構成は、[DES-096][des-096] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じであり、DES-096 が述べるとおり、役割定義とツール制約は違反を防ぐ手段であって、read-only の担保ではない。
 
 ## 7. 追跡表 DLID-9kaggp9819z6
 
@@ -191,7 +191,7 @@ M-05 は AI で実現する。
 | ---------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 検索窓口   | 継承型 SKILL `query-forge-rules`（既存の入口）                                                   | 入口は REQ-035 が定める。SKILL の実行モデルは継承型に限る                                                                                                                                                                                                                                                                                                                  |
 | 受け渡し係 | SKILL ローカル script `plugins/forge/skills/query-forge-rules/scripts/query_exchange.py`（新規） | 受け渡しは script が書く規範による。所有する SKILL が 1 つなので、SKILL ローカルに置く（[DES-024][des-024] §3.1）。関連選定係は、起動元の SKILL の script を直接呼んでよい（[実装規範][impl-guidelines]「agent は、自分を起動したスキルの script を直接呼んでよい」）。操作は `open`・`request-path`・`finish`・`check` の 4 つで、実装戦略と ADR の受け渡しと同じ型である |
-| 関連選定係 | カスタム Agent `rules-query-worker`（既存の定義を、本設計に合わせて直す。名前は変えない）        | 全エントリの読解と候補文書の確認を、親の context から隔離するため（FNC-002 は全エントリの読解を要し、親の context を肥大させる）。構成は DES-072 の reviewer と同じ（`tools` は `Read, Grep, Glob, Bash`、`model: inherit`、`permissionMode: plan`）                                                                                                                       |
+| 関連選定係 | カスタム Agent `rules-query-worker`（既存の定義を、本設計に合わせて直す。名前は変えない）        | 全エントリの読解と候補文書の確認を、親の context から隔離するため（FNC-002 は全エントリの読解を要し、親の context を肥大させる）。構成は DES-096 の reviewer と同じ（`tools` は `Read, Grep, Glob, Bash`、`model: inherit`、`permissionMode: plan`）                                                                                                                       |
 | 内蔵索引   | 既存の同梱ファイル `plugins/forge/toc/rules/rules_toc.yaml`（修正せずに使える）                  | 内蔵ドキュメントの文書ごとの項目を既に持つ。生成は開発側の更新手順であり、本書の対象外                                                                                                                                                                                                                                                                                     |
 
 ### 8.2 受け渡し係（`query_exchange.py`） DLID-6757j2rebv41
@@ -311,7 +311,7 @@ M-05 は AI で実現する。
 ### 8.7 テストと検査 DLID-2w6mb9cknyp2
 
 - `tests/forge/query-forge-rules/test_query_exchange.py` に、次を置く。`open` の失敗（索引が無い・標準入力が空・パスを読めない）、`finish` の「すべて置かれる／何も置かれない」と上書きの拒否と索引に無いパスの拒否、`check` の成否にかかわらない削除と 0 件の一覧と重複の除去、並行する 2 つの検索 ID が干渉しないこと。
-- 関連選定係と検索窓口の定義は、frontmatter と文面を見る lint で確かめる（[DES-072][des-072] の reviewer と同じ種類の検査）。確かめるのは、`tools`・`allowed-tools`・`model`・`permissionMode` が §8.3・§8.4 と一致すること、Role の禁止列挙があること、`Bash` で許す操作が `request-path` と `finish` だけであることである。
+- 関連選定係と検索窓口の定義は、frontmatter と文面を見る lint で確かめる（[DES-096][des-096] の reviewer と同じ種類の検査）。確かめるのは、`tools`・`allowed-tools`・`model`・`permissionMode` が §8.3・§8.4 と一致すること、Role の禁止列挙があること、`Bash` で許す操作が `request-path` と `finish` だけであることである。
 
 ### 8.8 基本設計との対応 DLID-bc69sn6qt6ep
 
@@ -330,8 +330,8 @@ M-05 は AI で実現する。
 [DES-001][des-001] §6 の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、DES-001 §6 の当該記述を、本書への参照に改める。
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-001]: DES-001_forge_query_abstraction_design.md "dbcc7dbe117d DLID-d9fpywv4txra"
+[des-001]: DES-001_forge_query_abstraction_design.md "64c7ed282a7a DLID-d9fpywv4txra"
 [des-024]: DES-024_skill_script_layout_design.md "b3d82d8c8cd7 DLID-ckbysbfdrsv5"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "5f4d1aa26013 DLID-rzp2zxe38068"
+[des-096]: ../../agent-review/design/DES-096_agent_review_backend_detail_design.md "437131472615 dl-d01exn"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
-[adr-091]: ../adr/ADR-091_forge.md "d318c7706d7a DLID-9byg0qbksas5"
+[adr-091]: ../adr/ADR-091_forge.md "e91cbdba3755 DLID-9byg0qbksas5"

@@ -1,0 +1,185 @@
+{
+  "applied_hash": "43713147261503233a6da59ee4f37d6c4cb97394ed7a5ef11f2e646b49e6bcb5",
+  "content_hash": "43713147261503233a6da59ee4f37d6c4cb97394ed7a5ef11f2e646b49e6bcb5",
+  "doc_link_id": "dl-d01exn",
+  "keywords": [
+    "agent-review",
+    "reviewer",
+    "可用性検査",
+    "retains_context",
+    "permissionMode",
+    "read-only git 照会",
+    "resolve_review_backend.py",
+    "詳細設計",
+    "非永続性"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/agent-review/design/DES-096_agent_review_backend_detail_design.md",
+  "purpose": "agent-review バックエンドの詳細設計として、reviewer の Agent 定義の制約、可用性検査の条件と返却値、保持しない状態と資源、テスト設計を定める。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
+        "result": "match",
+        "scope": "docs/specs/agent-review/design"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "8c1bbef0f296",
+      "recorded_path": "DES-072_agent_review_backend_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-rzp2zxe38068",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_content_hash": "a268678c0cc7",
+      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2",
+      "source_section_id": null,
+      "target_doc_id": "DLID-yg0c67zs3zky",
+      "target_section_id": "DLID-gnajrnjxg8a2"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_content_hash": "8ab5a04dc057",
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": "DLID-j96wrjmt5338"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_content_hash": "733d5132af1f",
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "DLID-ay2jzjm585n9"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_content_hash": "fc0db7be5487",
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "dl-bjp7y5"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_content_hash": "993fa52e1863",
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "DLID-07a0g1j2wgwg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_content_hash": "4b61572d79fd",
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "DLID-ek3k12wtpgcr"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_content_hash": "160c24cd1ce8",
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-ev812da28dh4"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "4108366b9ea029a807bf5d64e07493815e9b3ef71f5f025fd12baa7b79c28984",
+      "heading": "1. Agent 定義",
+      "position": 1,
+      "section_id": "DLID-82ad5ghtp1b3"
+    },
+    {
+      "content_hash": "95342f2006aa73f9fec82372746d492b208bb3d58e84c2d1dbb1b68a51c576c6",
+      "heading": "2. 可用性検査",
+      "position": 2,
+      "section_id": "DLID-4cx7ghbfm5vh"
+    },
+    {
+      "content_hash": "ae1a14ec6bc65de0d91cf550db07da2ccc03164c563d02bddcc0298f96c8e1a3",
+      "heading": "DES-096 agent-review バックエンド設計（詳細設計）",
+      "position": 0,
+      "section_id": "dl-0amh5t"
+    },
+    {
+      "content_hash": "cf528e122a7cd2d7d9f80fa65fdb2a14f2e8057cdb70e53dfc70a7e7ab04fb68",
+      "heading": "4. テスト設計",
+      "position": 4,
+      "section_id": "DLID-jpyr5zkgvxzj"
+    },
+    {
+      "content_hash": "e144f69524423fa57da3a65040fb437bd506e89a6fe4fce457aaa5b09196657d",
+      "heading": "3. 状態と資源",
+      "position": 3,
+      "section_id": "DLID-2pnw1jwfgczr"
+    }
+  ],
+  "summary": [
+    "reviewer の Agent 定義では Write・Edit などを許可せず、Read・Grep・Glob・Bash を許可し、permission mode を plan とする",
+    "Bash は reviewer が呼ぶ script と read-only git 照会に限り、変更系 git 操作と advisor ツールの呼び出しは禁じる",
+    "可用性検査は Agent を起動せず、reviewer.md の定義と script・文書の存在を条件 1〜5 で確認する",
+    "すべて満たせば available true、不足は条件ごとに axis・detail・remedy で missing に並べる",
+    "retains_context は常に false で、resolve_review_backend.py の宣言と一致させる",
+    "Agent セッション、transcript、履歴、DB、常駐プロセス、解放すべき資源を保持しない",
+    "依頼・所見・評価は本体が管理する保持物でありバックエンドの状態ではない",
+    "テスト設計は lint と契約テストで可用性検査・申告・read-only 制約・非永続性を確かめる"
+  ],
+  "tasks": [
+    "reviewer Agent 定義の作成・変更",
+    "agent-review の可用性検査の実装",
+    "retains_context の申告と resolve_review_backend.py の整合確認",
+    "read-only 制約の lint・契約テストの作成",
+    "agent-review バックエンドの設計レビュー"
+  ],
+  "title": "DES-096 agent-review バックエンド設計（詳細設計）"
+}

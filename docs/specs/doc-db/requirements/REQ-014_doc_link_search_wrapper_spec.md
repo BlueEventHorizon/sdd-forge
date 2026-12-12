@@ -6,7 +6,7 @@ doc_link_id: DLID-0nfgax46wehg
 
 ## 概要 DLID-fw22p0f4sy1n
 
-forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-specs`、`update-db-links`、`resolve-db-ids`、`find-db-referrers`（以下、wrapper）は、文書検索・索引更新・参照の保守・識別子の解決・参照元の照会の backend を doc-link の 1 本とする。
+forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-specs`、`update-db-links`、`resolve-db-ids`（以下、wrapper）は、文書検索・索引更新・参照の保守・識別子の解決の backend を doc-link の 1 本とする。
 検索基盤（doc-db か ToC）の切り替えは doc-link が所有する。forge は検索基盤を選ばず、切り替えのための設定も持たない。
 利用者は、検索基盤を意識せずに検索・索引更新を利用できる。
 
@@ -14,7 +14,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ### 対象 DLID-0m8d1t1k3wt9
 
-- 7 つの wrapper
+- 6 つの wrapper
 - doc-link が返した結果の、利用者への伝達（検索基盤の切り替え、索引の鮮度、結果が取りこぼしうること）
 - 索引が未整備で検索が成立しない場合の整備（利用者の承認を伴う）
 - 索引の更新に伴う、対象文書への識別子（DLID）の書き込み
@@ -35,19 +35,19 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ## 用語 DLID-s3tv2922rc2p
 
-| 用語     | 定義                                                                                                                                        |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| wrapper  | forge が提供する `query-db-*`・`update-db-*`・`resolve-db-ids`・`find-db-referrers` のいずれか（`update-db-*` は `update-db-links` を含む） |
-| doc-link | 文書に識別子を付けて索引を作り、文書を検索する外部のプラグイン                                                                              |
-| 検索基盤 | doc-link が文書を探すために使う仕組み。doc-db か ToC のいずれか                                                                             |
-| DLID     | doc-link が文書と見出しに付ける、変わらない識別子                                                                                           |
+| 用語     | 定義                                                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| wrapper  | forge が提供する `query-db-*`・`update-db-*`・`resolve-db-ids` のいずれか（`update-db-*` は `update-db-links` を含む） |
+| doc-link | 文書に識別子を付けて索引を作り、文書を検索する外部のプラグイン                                                         |
+| 検索基盤 | doc-link が文書を探すために使う仕組み。doc-db か ToC のいずれか                                                        |
+| DLID     | doc-link が文書と見出しに付ける、変わらない識別子                                                                      |
 
 ## 機能要件 DLID-jpxgz3d2895a
 
 ### FNC-001 doc-link への一本化 DLID-7h6e81ef5108
 
 - wrapper は、doc-link の SKILL で検索と索引更新を行う。backend の順序・優先の指定・backend を指定する引数を持たない。
-- wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。置き場の解決を要する操作（検索・DLID の付与と索引の構築・参照の検査と title の記入・計画書の識別子の解決と行の範囲の取得・参照元の照会）は、forge の他のスキルも必ず wrapper を使い、これらを担う doc-link の SKILL を直接呼ばない。
+- wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。置き場の解決を要する操作（検索・DLID の付与と索引の構築・参照の検査と title の記入・計画書の識別子の解決と行の範囲の取得）は、forge の他のスキルも必ず wrapper を使い、これらを担う doc-link の SKILL を直接呼ばない。
 - 置き場の解決を要しない doc-link の SKILL（DLID の解決・発行など）は、wrapper 以外の forge のスキルから直接呼んでよい。
 - doc-link が利用者へ確認すること（doc-db の起動の可否、索引の再構築の要否など）は、doc-link が行う。wrapper はそこへ手を加えない。
 - doc-link の SKILL を起動できない場合、wrapper は、導入状態の確認を促して明示エラーとする。他の手段で代替しない。
@@ -98,14 +98,6 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - 書き込む値は doc-link が決めたものであり、判断が要らないため、書き込みの前に承認を求めない。
 - 既にある title、インラインリンク、パスの不一致、参照先が見つからない参照は書き換えない。いずれも参照元を読んで判断する必要があるため、件数と一覧を利用者へ伝える。
 - `update-db-*` は、DLID の付与の後、索引の構築の前に `update-db-links` を呼ぶ。title は文書の中身であり、索引の構築の後に書くと、索引が構築した直後に古くなるためである。`update-db-links` は索引を更新しない。
-
-### FNC-007 参照元の照会 dl-5r2x1h
-
-- `find-db-referrers` は、category（`specs` か `rules`）と DLID の並びを受け取り、その category の文書の中で、各 DLID を参照している箇所（パス・行・その行を含む節の DLID）を doc-link で求めて返す。要件の節を参照している設計の節を求め、要件漏れ・計画漏れを検出するのに使う。
-- 引数（category と DLID の並び）は必須である。category が `specs` でも `rules` でもないとき、または DLID が無いとき、doc-link を呼ばず明示エラーとする。
-- 探す範囲は、category の索引の対象（`.doc_structure.yaml` の宣言）とする。grep で範囲の外を探して補わない。範囲の外の写しの参照を、本物と取り違えるためである。
-- `find-db-referrers` は文書にも索引にも書き込まない。漏れの判定は行わない（呼び出し元が行う）。
-- doc-link が読めなかった文書を返したときは、その件数を呼び出し元へ伝える。読めなかった文書の中の参照は数えられていないので、参照が無いという結果を確かなものとして扱えないためである。
 
 ## 業務ルール DLID-rxptrkj7d4r1
 

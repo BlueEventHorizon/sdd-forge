@@ -1,23 +1,23 @@
 {
-  "applied_hash": "df3632c7e7d8dfa58e1a9ae2cca378b9d8f1f566ab7977ae124118a98d88350f",
-  "content_hash": "df3632c7e7d8dfa58e1a9ae2cca378b9d8f1f566ab7977ae124118a98d88350f",
+  "applied_hash": "2913d07337e03b903e3b6772369ca0262885496a5987a3175bdea63ebabaff3a",
+  "content_hash": "2913d07337e03b903e3b6772369ca0262885496a5987a3175bdea63ebabaff3a",
   "doc_link_id": "DLID-h9h90g9wcy8f",
   "keywords": [
-    "What/How 境界",
     "要件定義書",
     "設計書",
+    "What と How",
+    "境界",
     "判断基準",
     "定量目標",
-    "重大度カタログ",
     "グレーゾーン",
     "トレーサビリティ",
-    "ADR"
+    "重大度"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_design_boundary_spec.md",
-  "purpose": "要件定義書（What）と設計書（How）の境界を明確にし、記載内容を振り分ける判定基準・グレーゾーンの許容範囲・重大度カタログを定める。",
+  "purpose": "要件定義書（What）と設計書（How）の境界を明確化し、記載内容の振り分け判断を支援する。判断基準、カテゴリ別ガイド、グレーゾーン許容範囲、重大度、軽量版トレーサビリティ規範を定める。",
   "references": [
     {
       "check": {
@@ -150,12 +150,6 @@
       "section_id": "DLID-hfsjyr16jnhr"
     },
     {
-      "content_hash": "857a4e2a2abe06b1bbfe0c81157f16c8f1162d726c988d63a156f3051eae3733",
-      "heading": "要件定義書と設計書の境界ガイド",
-      "position": 0,
-      "section_id": "DLID-dmnfe7cxwbte"
-    },
-    {
       "content_hash": "8b91197b39e850bc0fc8924617eb9a3c31cf1d1ecea13619c559767af3860eab",
       "heading": "4.2 グレーゾーン (型 / 図表)",
       "position": 14,
@@ -210,6 +204,12 @@
       "section_id": "DLID-vnhcmf5afb17"
     },
     {
+      "content_hash": "c4df56d2b625f5e13d39055ce7a1af14d3b6b69383fd5d0b11e8ae39a22e106e",
+      "heading": "6. トレーサビリティ規範 (軽量版)",
+      "position": 19,
+      "section_id": "DLID-erf6ew4vws5y"
+    },
+    {
       "content_hash": "c6cfde025f9def1ac4f3c39712e8e7648ea6959315dc247f3efa819f70051872",
       "heading": "最初の判断基準",
       "position": 6,
@@ -222,16 +222,16 @@
       "section_id": "DLID-sr157cgyrkgv"
     },
     {
+      "content_hash": "cd83f867b804feb297e8db8934fd1ede37dc6646a3073cc19829e6f37e45cfd7",
+      "heading": "要件定義書と設計書の境界ガイド",
+      "position": 0,
+      "section_id": "DLID-dmnfe7cxwbte"
+    },
+    {
       "content_hash": "d14655ff873be83856c60d26837f0c3950e559710ee0be21c392c1fa242c7fc9",
       "heading": "要件定義書（What）",
       "position": 2,
       "section_id": "DLID-v37p341eczq8"
-    },
-    {
-      "content_hash": "d98b8498929a044691ca7655429fe14c19156ebe4631e9987fb549b9f7f5be20",
-      "heading": "6. トレーサビリティ規範 (軽量版)",
-      "position": 19,
-      "section_id": "DLID-erf6ew4vws5y"
     },
     {
       "content_hash": "f27c51f18dec6f044ef14b3bea3e3dafc1eedc4e681487eddd6baaf6861dd8a4",
@@ -241,22 +241,23 @@
     }
   ],
   "summary": [
-    "基本原則: 要件定義書と設計書の視点・詳細度・技術依存の違い",
-    "ADR との関係: 理由の正式な置き場は ADR",
+    "要件定義書と設計書の基本原則（目的・視点・詳細度・技術）",
+    "ADR との関係（理由の正式な置き場は ADR）",
     "最初の判断基準: 既に決まっていて選択の余地が無いか",
     "主要な判断基準: ユーザーマニュアルに書くか",
-    "定量目標・機能の存在理由と価値のカテゴリ別ガイド",
-    "What/How 境界違反と型・図表グレーゾーンの重大度カタログ",
-    "型表記・図表・定量目標の許容/不許容の具体例",
-    "設計書レビュー時のトレーサビリティ規範と承認の記録"
+    "定量目標関連と機能の存在理由・価値のカテゴリ別ガイド",
+    "What/How 境界違反の重大度カタログ",
+    "グレーゾーン許容範囲（データモデルの型・図表・定量目標）",
+    "設計書レビュー向けの軽量版トレーサビリティ規範",
+    "承認の記録と差分開発の場合の扱い"
   ],
   "tasks": [
-    "要件定義書の作成・レビュー",
-    "設計書の作成・レビュー",
-    "要件と設計の記載内容の振り分け判断",
-    "定量目標の置き場の判断",
-    "設計書と要件定義書のトレーサビリティ確認",
-    "レビュー基準の重大度判定"
+    "要件定義書の作成",
+    "設計書の作成",
+    "要件定義書のレビュー",
+    "設計書のレビュー",
+    "要件と設計の振り分け判断",
+    "定量目標の記載判断"
   ],
   "title": "要件定義書と設計書の境界ガイド"
 }

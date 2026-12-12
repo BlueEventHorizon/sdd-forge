@@ -55,12 +55,12 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 要件定義書は、全体の文書と個別の文書の 2 つに分ける。種別は frontmatter の `spec_type` で示す（[frontmatter_format.md §4][dl-rr8076]）。1 つの文書に両方を混ぜない。
 
-| 文書 | `spec_type`          | 書くもの                                                                   | 読まれ方                               |
-| ---- | -------------------- | -------------------------------------------------------------------------- | -------------------------------------- |
-| 全体 | `requirement_basic`  | 概要・スコープ・前提条件・用語・未確定事項など、個々の要件を読むための前提 | 実装のどのタスクも全部読む             |
-| 個別 | `requirement_detail` | 個々の要件（機能要件・業務ルール・非機能要件・エラーケースなど）           | 設計書のリンクが指した節だけが読まれる |
+| 文書 | `spec_type`          | 書くもの                                                                   | 読まれ方                                   |
+| ---- | -------------------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| 全体 | `requirement_basic`  | 概要・スコープ・前提条件・用語・未確定事項など、個々の要件を読むための前提 | 実装のどのタスクも全部読む                 |
+| 個別 | `requirement_detail` | 個々の要件（機能要件・業務ルール・非機能要件・エラーケースなど）           | 設計書が識別子を直書きした節だけが読まれる |
 
-- 個別の文書の、子を持たない見出しの節が、要件の単位である。設計書のどの節からもリンクされていない要件の節は、設計に落ちていない（要件漏れ）
+- 個別の文書の、子を持たない見出しの節が、要件の単位である。どの設計書にも識別子が直書きされていない要件の節は、設計に落ちていない（要件漏れ）
 - 個別の文書に、要件でない節（概要・用語など）を置かない。置くと、要件漏れとして数えられる
 - 2 つの文書は、同じ feature のディレクトリに置く（[frontmatter_format.md §4.3][dl-vdnfsc]）
 
@@ -68,10 +68,10 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 要件の単位と ID dl-te8hw0
 
-設計書・計画書は、要件を見出しの節で指す（[文書スタイル指針 §5.3][document-style-guide-5-3]）。どの単位で参照されるかを考えて、見出しを切る。
+設計書は、要件を見出しの節の文書検索の識別子で指す（設計書の本文への直書き。[設計手法 §2.4][design-method-2-4]）。要件の中身に依拠する参照は、見出しの節へのリンクで指す（[文書スタイル指針 §5.3][document-style-guide-5-3]）。どの単位で参照されるかを考えて、見出しを切る。
 
-- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書・計画書から 1 件として参照される要件は、個別の文書の、子を持たない 1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る {見出しの識別子}`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
-- 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。項目を個別に参照される見込みがあるときは、各項目に、その節の中で一意な項目の ID を付ける（例: `R-1`）。表にすると、項目と ID の対応が読みやすい。項目は、節へのリンクと項目の ID の組で参照される
+- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書から 1 件として指される要件は、個別の文書の、子を持たない 1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る {見出しの識別子}`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
+- 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。項目を個別に参照される見込みがあるときは、各項目に、その節の中で一意な項目の ID を付ける（例: `R-1`）。表にすると、項目と ID の対応が読みやすい。項目は、節の識別子（直書き）またはリンクと、項目の ID の組で指される
 - 項目の ID は、その節の中で一意にする。文書をまたいで一意である必要は無い
 
 ---
@@ -159,12 +159,13 @@ spec_type: requirement_detail
 | 個別の文書に、要件でない節を置いた                                    | 🟡 major       | 要件でない節が要件漏れとして数えられ、本物の漏れが埋もれる                 |
 
 [spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
-[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "2dd66ba1b421 dl-81erxw"
+[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "43caf0d69351 dl-81erxw"
 [dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"
 [dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "88cafed866b1 dl-rr8076"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "d5ded87c7941 dl-vdnfsc"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "a60c32d78b74 dl-yrgrx8"

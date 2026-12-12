@@ -148,6 +148,26 @@ class ApplyLinkTitlesTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("外", out["skipped"][0]["reason"])
 
+    def test_identifier_label_with_other_suggested_identifier_is_skipped(self):
+        # ラベルは節の識別子なのに、フラグメントが無く文書の識別子が示された（節を指していない）
+        self.doc.write_text(DOC + "[dl-s00001]: e.md\n", encoding="utf-8")
+        code, out = self.run_cli([_finding(8, "e.md", suggested_title="abc dl-e00001")])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.lines()[7], "[dl-s00001]: e.md")
+        self.assertEqual(out["written"], [])
+        self.assertIn("dl-s00001", out["skipped"][0]["reason"])
+
+    def test_identifier_label_matching_suggested_identifier_is_written(self):
+        self.doc.write_text(DOC + "[dl-s00001]: e.md#x-dl-s00001\n", encoding="utf-8")
+        code, out = self.run_cli(
+            [_finding(8, "e.md#x-dl-s00001", suggested_title="abc dl-s00001")]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            self.lines()[7], '[dl-s00001]: e.md#x-dl-s00001 "abc dl-s00001"'
+        )
+        self.assertEqual(out["skipped"], [])
+
     def test_missing_argument_exit_2(self):
         proc = subprocess.run(
             [sys.executable, str(SCRIPT)], capture_output=True, text=True

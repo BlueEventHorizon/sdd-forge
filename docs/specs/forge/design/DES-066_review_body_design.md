@@ -580,7 +580,7 @@ sequenceDiagram
 - **修正の実施と安全検証**（`split_by_location.py`・`capture_syntax_baseline.py`・`verify_fix_safety.py`・`collect_modified_files.py`）: 単位によらず使う
 - **文書検索**（`query-db-specs`・`query-db-rules`）: 持ち分の関連文書の検索に使う。公開された引数・出力だけに依拠する。検索は直列に呼び、並列にしない（[REQ-001 FNC-004][req-001-fnc004]）
 - **consult**: 評価の受け渡しは §3.16 が定める（[DES-078][des-078]）
-- ラウンドごとに新しい reviewer を起動し、中断したレビューを同じ `review_id` で再開しない（[REQ-016 FNC-1602][req-016-fnc1602]・[FNC-1606][req-016-fnc1606]）。単位ごとに同じである
+- ラウンドごとに新しい reviewer を起動し、中断したレビューを同じ `review_id` で再開しない（[REQ-036 §1.2][DLID-mh9ffqf4s4fx]・[§1.4][DLID-dqwr8a58ab1k]）。単位ごとに同じである
 - **レビュー観点文書**（`plugins/forge/docs/criteria/` ほか）: reviewer と evaluator が、対象の種別ごとに `criteria/review_target_types.md` の対応に従って読む。本体は組み立てない
 
 ## 6. テスト設計 DLID-6cwf3ek56baa
@@ -657,8 +657,8 @@ sequenceDiagram
 [des-083-test]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "e402349a1384 DLID-hdjjeyq8ds5g"
 [des-061-file]: ./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k "e635994a2590 DLID-ygxj6xfs0h2k"
 [des-061-schema]: ./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944 "acc59316c8cb DLID-f40nzy2sq944"
-[req-016-fnc1602]: ../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1602-1-ラウンド-1-agent-critical-dlid-mh9ffqf4s4fx "a3dc511cf620 DLID-mh9ffqf4s4fx"
-[req-016-fnc1606]: ../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1606-履歴非対応-critical-dlid-dqwr8a58ab1k "a3b11469a42c DLID-dqwr8a58ab1k"
+[DLID-mh9ffqf4s4fx]: ../../agent-review/requirements/REQ-036_agent_review_backend_detail.md#12-1-ラウンド-1-agent-critical-dlid-mh9ffqf4s4fx "63609ea2b6ed DLID-mh9ffqf4s4fx"
+[DLID-dqwr8a58ab1k]: ../../agent-review/requirements/REQ-036_agent_review_backend_detail.md#14-履歴非対応-critical-dlid-dqwr8a58ab1k "b1c5cd142a11 DLID-dqwr8a58ab1k"
 [req-001-fnc004]: ../requirements/REQ-001_orchestrator_pattern.md#fnc-004-並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "4f2e5e949a4b DLID-1t4eyat3jpvp"
 [req-013]: ../requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
 [des-061]: ./DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"

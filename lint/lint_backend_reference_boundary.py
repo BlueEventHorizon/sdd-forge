@@ -2,7 +2,7 @@
 """必須の wrapper が担う文書検索 backend のスキルを、wrapper の外から参照していないことの静的検査。
 
 wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。検索・DLID の付与と索引の
-構築・参照の title の記入・参照元の照会は、置き場の解決を要するので、必ず wrapper を通す。これらの操作を担う backend の
+構築・参照の title の記入は、置き場の解決を要するので、必ず wrapper を通す。これらの操作を担う backend の
 スキル（`BACKEND_SKILLS_BEHIND_WRAPPERS`）の名前が wrapper 以外の SKILL・agent の文面にあると、それを
 読んだ AI が wrapper を通らずに backend を直接呼ぶ。エラーにならず、置き場の解決が静かに抜けるため、
 名前の不在で構造的に検査する。
@@ -40,7 +40,6 @@ WRAPPER_SKILLS = frozenset(
         "update-db-specs",
         "resolve-db-ids",
         "update-db-links",
-        "find-db-referrers",
     )
 )
 
@@ -50,7 +49,6 @@ BACKEND_SKILLS_BEHIND_WRAPPERS = (
     "embed-dlid",
     "index-docs",
     "check-links",
-    "find-referrers",
 )
 
 _PATTERN = re.compile(
@@ -108,7 +106,7 @@ class TestBackendSkillsBehindWrappersAreNotReferenced(unittest.TestCase):
             found,
             [],
             "wrapper 以外の SKILL・agent が、wrapper を通して使う backend のスキルを参照している。"
-            "検索・DLID の付与と索引の構築・参照の title の記入・参照元の照会は、必須の wrapper を使う:\n"
+            "検索・DLID の付与と索引の構築・参照の title の記入は、必須の wrapper を使う:\n"
             + "\n".join(found),
         )
 

@@ -1,6 +1,6 @@
 {
-  "applied_hash": "f965838949f72ae3ba9a93b36d5e60a7a90bbfdd0b45c022828666b48fc19bac",
-  "content_hash": "f965838949f72ae3ba9a93b36d5e60a7a90bbfdd0b45c022828666b48fc19bac",
+  "applied_hash": "5ebc43547bf891e9d6db05d3e5f5048f5b5ddb7d7d8f0cc3c54e173fd32e28ae",
+  "content_hash": "5ebc43547bf891e9d6db05d3e5f5048f5b5ddb7d7d8f0cc3c54e173fd32e28ae",
   "doc_link_id": "DLID-zehb6ge71vgb",
   "keywords": [
     "実装計画書",
@@ -9,16 +9,16 @@
     "進行状態",
     "トレーサビリティ",
     "タスクグループ",
+    "要件漏れ",
+    "計画漏れ",
     "executor agent",
-    "要件漏れ・設計漏れ・計画漏れ",
-    "start-plan",
-    "start-implement"
+    "差分 feature"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-  "purpose": "実装計画書が保持すべき情報（タスク・依存・進行状態・トレーサビリティ・文書指定・タスクグループ等）を要件として定め、start-plan が作成し start-implement が消費する計画書の仕様の根拠とする。",
+  "purpose": "実装計画書が保持すべき情報（タスクの識別・順序・状態、設計の節へのトレーサビリティ、必要文書、タスクグループ等）を定める要件定義書。ファイル形式の選定は対象外。",
   "references": [
     {
       "check": {
@@ -71,18 +71,6 @@
       "section_id": "DLID-nm82ax96h21w"
     },
     {
-      "content_hash": "1ae25d0f2c4dba05e15ec70635355b18946f46298cf302916c88ccd15df26b34",
-      "heading": "3. 機能要件",
-      "position": 4,
-      "section_id": "DLID-e576kkv3zcpq"
-    },
-    {
-      "content_hash": "26c16b51e4a92bcf70d3219228bc842bea855746bf2516f87f155dfa7cb4108c",
-      "heading": "FNC-003: トレーサビリティの保持",
-      "position": 7,
-      "section_id": "DLID-psw6bs9prnas"
-    },
-    {
       "content_hash": "2abfff5f12587b0aa525564646e37e5a630965b2a1017ad74edd077e7d1af794",
       "heading": "FNC-006: 計画書の一時性",
       "position": 10,
@@ -119,6 +107,12 @@
       "section_id": "DLID-pe4jmfx4589a"
     },
     {
+      "content_hash": "98377c81769e4ec762898590d85e9bfa03647897876fd811257876ea17f3ef72",
+      "heading": "3. 機能要件",
+      "position": 4,
+      "section_id": "DLID-e576kkv3zcpq"
+    },
+    {
       "content_hash": "9b2a408d9fc1658e29ee241d183cea8ee54f65ca113bfd1b89dc2dd5539bf52e",
       "heading": "FNC-007: 差分 feature の識別子を持たない",
       "position": 11,
@@ -131,7 +125,13 @@
       "section_id": "DLID-x7vaf58m3c5w"
     },
     {
-      "content_hash": "ab100cc44e9ee8b54627811d399a94f33c6d08789741bf5f3eb8973386a348d6",
+      "content_hash": "c87a79c79fbdf6e0aff75ae66e21b9a47bd9575fb83e54c1534e3bc9a1a4dbdb",
+      "heading": "FNC-003: トレーサビリティの保持",
+      "position": 7,
+      "section_id": "DLID-psw6bs9prnas"
+    },
+    {
+      "content_hash": "d4ab780bacba4480ccb7cd00e98c1ae64a8cac29ad393dd2d361c6f84d960c1d",
       "heading": "REQ-024 実装計画書 要件定義書",
       "position": 0,
       "section_id": "DLID-d7vyj47j9crf"
@@ -150,25 +150,24 @@
     }
   ],
   "summary": [
-    "計画書は設計書から抽出したタスクを保持し、実装の順序と進行状態を管理する成果物である（概要）",
-    "前提として、計画書のファイル形式は JSON である",
+    "計画書は設計書から抽出したタスクを保持し、/forge:start-plan が作成し /forge:start-implement が消費する",
+    "前提条件として計画書のファイル形式は JSON",
     "FNC-001: タスクは一意な識別子・優先度・依存タスクの識別子を持つ",
-    "FNC-002: 進行状態（未着手・実行中・実装済み・完了・失敗）から、実行可能タスクを一意に決める",
-    "FNC-003: 要件・設計・タスクを節単位で識別子によりつなぎ、要件漏れ・設計漏れ・計画漏れを検出できる。要件の状態は保存しない",
-    "FNC-004: 1 タスクは単一の executor agent が他タスクの完了を待たずに完結できる粒度とする",
-    "FNC-005: タスクは実装に必要な文書を識別子またはパスで指す。設計の節から求められる文書は重ねて保持しない",
-    "FNC-006: 計画書は実装完了後に破棄しうる一時的な作業ファイルである",
-    "FNC-007: 計画書は差分 feature の識別子を持たず、要件定義書または設計書の識別子を辿って判定する",
-    "FNC-008: タスクグループは完了時点でビルドが通る単位で、選択・ビルド確認・レビューの単位となる"
+    "FNC-002: 進行状態（未着手・実行中・実装済み・完了・失敗）から、次に実行可能なタスクが一意に決まる",
+    "FNC-003: 要件・設計・タスクを節単位で識別子によりつなぎ、要件漏れ・要件の無い設計・設計漏れ・計画漏れを検出する",
+    "FNC-004: 1 タスクは単一の executor agent が他タスクの完了を待たず完結できる粒度",
+    "FNC-005: タスクが実装に必要な文書を、索引される文書は識別子、それ以外はパスで指す",
+    "FNC-006: 計画書は実装完了後に破棄しうる一時的な作業ファイル",
+    "FNC-007: 計画書は差分 feature の識別子を持たず、トレーサビリティを辿って判定する",
+    "FNC-008: タスクグループは完了時点でビルドが通る単位で、選択・ビルド確認・レビューの単位"
   ],
   "tasks": [
     "実装計画書の作成（start-plan）",
     "計画書に基づく実装の実行（start-implement）",
-    "計画書の JSON 形式・スキーマの設計",
+    "計画書の形式・設計の変更",
     "計画書のレビュー",
-    "要件・設計・タスクのトレーサビリティ検査",
-    "タスクの依存関係・実行順序の決定ロジックの実装",
-    "タスクグループの設計・実装"
+    "トレーサビリティ検出の実装・検証",
+    "タスクの依存・実行順序の設計"
   ],
   "title": "REQ-024 実装計画書 要件定義書"
 }

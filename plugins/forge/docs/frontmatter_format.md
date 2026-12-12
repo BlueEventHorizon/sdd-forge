@@ -115,5 +115,5 @@ spec_type: design_detail
 
 [additive-development-spec]: additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "9c6aa131893b DLID-c13gr4qbk4vm"
-[design-method]: design_method.md "ad3e67256dba DLID-pdvdjb49qpr4"
+[requirement-format]: requirement_format.md "df6024d65c97 DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "c3ce797ca50d DLID-pdvdjb49qpr4"

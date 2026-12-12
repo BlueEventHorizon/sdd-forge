@@ -1,51 +1,51 @@
 {
-  "applied_hash": "5e005e953f6d44ae5d544b88a87af29ab7a17a2e80574b97b58cee13194da132",
-  "content_hash": "5e005e953f6d44ae5d544b88a87af29ab7a17a2e80574b97b58cee13194da132",
+  "applied_hash": "a1fdfe525048faa270b46ca27c345346d5e22f9ae746fb34d1687f646bc0d3f6",
+  "content_hash": "a1fdfe525048faa270b46ca27c345346d5e22f9ae746fb34d1687f646bc0d3f6",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
-    "forge:review",
-    "レビュー本体",
+    "/forge:review",
+    "review 本体",
     "バックエンド解決",
     "retains_context",
     "単位の編成",
     "持ち分",
     "終端処理",
-    "roster",
     "評価の統合",
-    "段階的提示"
+    "段階的提示",
+    "fail closed"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-066_review_body_design.md",
-  "purpose": "/forge:review 本体（バックエンド非依存部）の設計を定める。バックエンド解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、位置による振り分け、段階的提示、終端処理、新設 script の契約を規定する。",
+  "purpose": "/forge:review 本体のバックエンド非依存部の設計を定める。バックエンド解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、位置による振り分け、段階的提示、終端処理の単一出口を扱う。",
   "references": [
     {
       "check": {
-        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
+        "found_path": "docs/specs/agent-review/requirements/REQ-036_agent_review_backend_detail.md",
         "result": "match",
         "scope": "docs/specs/agent-review/requirements"
       },
       "kind": "section",
       "position": 38,
-      "recorded_content_hash": "a3dc511cf620",
-      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1602-1-ラウンド-1-agent-critical-dlid-mh9ffqf4s4fx",
+      "recorded_content_hash": "63609ea2b6ed",
+      "recorded_path": "../../agent-review/requirements/REQ-036_agent_review_backend_detail.md#12-1-ラウンド-1-agent-critical-dlid-mh9ffqf4s4fx",
       "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
+      "target_doc_id": "dl-re23rf",
       "target_section_id": "DLID-mh9ffqf4s4fx"
     },
     {
       "check": {
-        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
+        "found_path": "docs/specs/agent-review/requirements/REQ-036_agent_review_backend_detail.md",
         "result": "match",
         "scope": "docs/specs/agent-review/requirements"
       },
       "kind": "section",
       "position": 39,
-      "recorded_content_hash": "a3b11469a42c",
-      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1606-履歴非対応-critical-dlid-dqwr8a58ab1k",
+      "recorded_content_hash": "b1c5cd142a11",
+      "recorded_path": "../../agent-review/requirements/REQ-036_agent_review_backend_detail.md#14-履歴非対応-critical-dlid-dqwr8a58ab1k",
       "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
+      "target_doc_id": "dl-re23rf",
       "target_section_id": "DLID-dqwr8a58ab1k"
     },
     {
@@ -691,12 +691,6 @@
       "section_id": "DLID-zhwtd2gd01sm"
     },
     {
-      "content_hash": "41576f32abcf81ac836dff2593786f54a9d99a232b50f46b3569e548fbc57022",
-      "heading": "5. 使用する既存コンポーネント",
-      "position": 40,
-      "section_id": "DLID-1b971y195s0m"
-    },
-    {
       "content_hash": "48406c4db78fee27e2eea6189012f51cd2db52cd1de5ebf0a06e56647efe6bd4",
       "heading": "結果の読み出し（M-20）",
       "position": 30,
@@ -727,6 +721,12 @@
       "section_id": "DLID-v0aba3qs407x"
     },
     {
+      "content_hash": "67adedf19ec8e3d6e03be7a31cbdddd61398f3305a85711aa9ac48dc798885a2",
+      "heading": "5. 使用する既存コンポーネント",
+      "position": 40,
+      "section_id": "DLID-1b971y195s0m"
+    },
+    {
       "content_hash": "68b5366024d50ef66a1a4df9304ab168267a7b98e264e486ce3894557cdb38e8",
       "heading": "3. モジュール設計",
       "position": 8,
@@ -743,6 +743,12 @@
       "heading": "6. テスト設計",
       "position": 41,
       "section_id": "DLID-6cwf3ek56baa"
+    },
+    {
+      "content_hash": "82ee6bbb6b9b135d0c3974fc4e826b257dd430f4163fe3977ec1e9eeefd5f7e2",
+      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
     },
     {
       "content_hash": "853bc982798f66cdf99d76a42052ea78d153ffaeb07380b04aac3515c17c1c02",
@@ -809,12 +815,6 @@
       "heading": "3.1 モジュール一覧",
       "position": 9,
       "section_id": "DLID-54tvd1k8rpcv"
-    },
-    {
-      "content_hash": "c80ba858167ae4a18df7d897626970025653334645cdb05ac17d2801e8e8c0ca",
-      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
     },
     {
       "content_hash": "c88784eda4fc29d1891c2407b929ccae80112261be465c17aa5a6a56ab03907b",
@@ -884,25 +884,26 @@
     }
   ],
   "summary": [
-    "バックエンドの解決（同名 SKILL への 1 対 1 対応、解決の手順、retains_context、既定の候補順 agent-review）と、.claude/.forge.yaml の review セクション（backend のみ、候補順を設定へ出さない）",
-    "モジュール一覧と base ブランチの受け渡し（analyze_branch_point.py・resolve_targets.py --base-branch）",
-    "終端処理の単一出口（approved・halted_with_open_findings・failure・interrupted の 4 経路）と、公開前の停止の扱い",
-    "reviewer・evaluator の結果の扱い、対象の列挙と持ち分、重点観点 focus・到達目標 scope、参照用の文書と規範の持ち込み",
-    "修正の安全検証、位置による振り分け（split_by_location.py の located / unlocated）、確信 ✅ と ☑️ の 2 つへの分離、所見と評価の対応付け",
-    "段階的提示（consult へ同一コンテキストで委譲）と、中断したレビューを再開しない・依頼はレビューの間変えない方針",
-    "単位の編成と実行（編成の規則、単位の一覧 roster と共有データ、文章量の基準 140,749 字）",
-    "新設 script の契約（measure_files.py・begin_units.py・add_unit.py・publish_units.py・resolve_units.py・advance_units.py・delete_units.py）",
-    "評価の統合（review_id と finding_id の組での識別・重複のまとめ）と設計上の判断 D-1〜D-7",
-    "ユースケース UC-01〜UC-12 とシーケンス図、使用する既存コンポーネント、テスト設計、未確定事項 TBD-002・TBD-003"
+    "バックエンドの解決（同名 SKILL への解決、候補順 DEFAULT_ORDER、fail closed、retains_context）",
+    ".forge.yaml の review セクション（キーは backend のみ。候補順を設定へ出さない理由）",
+    "終端処理の単一出口（approved・halted_with_open_findings・failure・interrupted の 4 経路と delete_units.py による削除）",
+    "reviewer と evaluator の結果の扱い（いずれかの単位の失敗でレビュー全体を failure とする）",
+    "対象の列挙と持ち分、重点観点 focus・到達目標 scope の 2 軸、参照用の文書と規範の持ち込み",
+    "修正の安全検証、依頼を変えない原則、位置による振り分け（located / unlocated）と 2 つの確信（fix_confident・confidence）",
+    "段階的提示（consult への同一コンテキストでの委譲）",
+    "単位の編成の規則、単位の一覧と共有データ、新設 script の契約（M-02・M-10・M-11・M-12・M-20・M-30・M-40）、文章量の基準",
+    "評価の統合（review_id と finding_id の組での識別）と設計上の判断 D-1〜D-7",
+    "ユースケース UC-01〜UC-12、シーケンス図、使用する既存コンポーネント、テスト設計、未確定事項 TBD-002・TBD-003"
   ],
   "tasks": [
-    "/forge:review 本体の設計変更・実装",
-    "レビューバックエンドの新設・接続・候補順の改訂",
-    "レビュー対象の列挙・持ち分・単位の編成の実装や修正",
-    "review 用 script（begin_units.py ほか）の実装・テスト作成",
-    "レビューの終端処理・削除漏れ・失敗の扱いの設計確認",
-    "所見と評価の統合・吟味・段階的提示の設計確認",
-    "レビュー設計文書（DES-083・DES-084）や REQ-029 との整合確認"
+    "/forge:review 本体（SKILL.md）の実装・改修",
+    "レビューのバックエンド解決・resolve_review_backend.py の変更",
+    "レビュー対象の列挙・単位の編成・分割実行の設計や実装",
+    "begin_units.py・add_unit.py・publish_units.py・resolve_units.py・advance_units.py・delete_units.py の実装・テスト",
+    "レビューの終端処理・保持物の削除の設計確認",
+    "レビュー所見の評価統合・段階的提示・修正の安全検証の実装",
+    "新しいレビューバックエンドを接続する作業",
+    "レビュー本体設計の文書レビュー"
   ],
   "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
 }

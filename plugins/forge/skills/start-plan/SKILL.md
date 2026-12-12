@@ -254,26 +254,18 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。返された `path` のファイルを Read し、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
 3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
 4. **漏れを確かめる**: 要件・設計・計画の対応を、節の識別子でたどって求める。
-   1. 探す識別子を求める:
 
-      ```bash
-      python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" targets --feature "{feature}"
-      ```
-
-   2. 返った `requirement_section_ids` を空白区切りで並べ、Skill ツールで `/forge:find-db-referrers specs {識別子の並び}` を 1 回起動する。`requirement_section_ids` が空のときは起動せず、要件の節が無いことを利用者へ報告して止まる
-   3. 対応と漏れを求める（`{明細}` は `/forge:find-db-referrers` が返した `detail_path`）:
-
-      ```bash
-      python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
-        --referrers-file "{明細}" \
-        --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json"
-      ```
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
+     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json"
+   ```
 
    - 終了コード 1 のときは、`errors` を報告して止まる
-   - `design_omissions`（どのタスクにも受けられていない詳細設計の節）と `plan_omissions`（参照している設計の節がどのタスクにも無い要件の節）があれば、その節を実現するタスクを候補 JSON に足し、手順 2 からやり直す。計画書の中で要件や設計の節を外さない
-   - `requirement_omissions`（設計書のどの節からも参照されていない要件の節）があれば、設計に落ちていない。計画書では直せないので、その節を利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
+   - `design_omissions`（どのタスクにも受けられていない詳細設計の節）と `plan_omissions`（直書きしている設計の節がどのタスクにも無い要件の節）があれば、その節を実現するタスクを候補 JSON に足し、手順 2 からやり直す。計画書の中で要件や設計の節を外さない
+   - `requirement_omissions`（どの設計書にも直書きされていない要件の節。要件漏れの候補）と `unknown_identifiers`（設計書に直書きされた、要件の節ではない識別子）があれば、要件定義書と設計書を読んで確かめる。設計に落ちていない要件や、誤った識別子があれば、計画書では直せないので、利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
+   - `unsupported_design_sections`（要件の識別子を直書きしていない詳細設計の節。要件の無い設計の候補）は、設計の工程で確かめられているはずのものである。要件の無い設計だと判断したものがあれば、利用者へ報告して止まる
    - `unclassified_documents`（`spec_type` を持たない文書）は、漏れを数えられない文書として、利用者へ報告する
-   - `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する。`/forge:find-db-referrers` が読めなかった文書を報告したときも同じである
+   - `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する
 5. **生成 script を 1 回実行する**。script が構造検証（`tasks` だけを持つこと・`tasks[]` 必須フィールド・enum 値等）と計画書の検査（依存の自己参照・存在しない先行・循環、`design_section_ids` の欠落）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 
    ```bash
@@ -299,7 +291,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 - [ ] 入力の設計書・要件定義書の冒頭に用語集の ID がある場合、すべての `tasks[].required_documents` にその用語集の文書の識別子が含まれている
 - [ ] 実装戦略のフェーズ分割がタスクの優先度に反映されているか
 - [ ] 設計の節を、文書 ID・パス・見出しの名前ではなく、節の文書検索のための識別子で指しているか（4.3 の 2 で、すべて節として解決できたか）
-- [ ] 4.3 の 4 で、要件漏れ・設計漏れ・計画漏れが 0 件になったか（`plan_principles_spec.md`「トレーサビリティ規範」）。基本設計だけで受ける要件は、その要件を参照している基本設計の節をタスクの `design_section_ids` に入れて受ける
+- [ ] 4.3 の 4 で、設計漏れ・計画漏れが 0 件になり、要件漏れの候補と要件の無い設計の候補をすべて確かめたか（`plan_principles_spec.md`「トレーサビリティ規範」）。基本設計だけで受ける要件は、その要件を直書きしている基本設計の節をタスクの `design_section_ids` に入れて受ける
 - [ ] `spec_type` を持たない設計書・要件定義書（移行前の文書）と、漏れの判定を確かにできない事実を、利用者へ報告したか
 
 ---

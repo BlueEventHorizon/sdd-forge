@@ -1,8 +1,11 @@
 ---
 doc_link_id: DLID-rzp2zxe38068
+spec_type: design_basic
 ---
 
-# DES-072 agent-review バックエンド設計 DLID-rzvsae6xtwn4
+# DES-072 agent-review バックエンド設計（基本設計） DLID-rzvsae6xtwn4
+
+詳細設計は [DES-096][des-096] に書く。
 
 ## 1. 概要 DLID-wma6qrxsg898
 
@@ -11,6 +14,11 @@ doc_link_id: DLID-rzp2zxe38068
 バックエンドは Agent セッション、レビュー履歴、DB レコード、解放すべき資源を保持しない。
 
 ## 2. アーキテクチャ DLID-t6ybwc54kjbd
+
+この構成は、次の要件を全体の構成で受ける（詳細設計のどの節も受けない）。
+
+- 本体が reviewer をラウンドごとに新しく起動する（下図の本体から reviewer への辺。DLID-mh9ffqf4s4fx）
+- 構成要素は SKILL・カスタム Agent・プラグイン内の script と文書だけで、外部のツールや常駐の資源を持たない（DLID-79xpgntmyf5k）
 
 ```mermaid
 flowchart LR
@@ -35,78 +43,11 @@ flowchart LR
 
 本体は reviewer を `forge:reviewer` として起動する。reviewer の定義が成立しているか、reviewer が呼ぶ script と読む文書が揃っているかの確認は、`agent-review` が可用性検査として持つ。
 
-### 2.2 Agent 定義 DLID-82ad5ghtp1b3
-
-`reviewer` はプラグインのカスタム Agent として同梱し、次の制約を Agent 定義の構築点 1 箇所へ置く。
-
-- `Write`、`Edit`、Notebook 編集、Agent 起動、Skill 起動の各ツールを許可しない
-- `Read`、`Grep`、`Glob`、`Bash` を許可する。`Bash` で実行してよいのは、reviewer が呼ぶ script（[DES-084 §6.6][des-084-wrapper]・[DES-084 §6.9][des-084-docs]）と、持ち分の変更の経緯を確かめる read-only git 照会だけである
-- permission mode を `plan` とし、変更操作の承認要求へ昇格させない
-- 役割を「所見の判断と、script 経由の書き出し」に限定し、修正やコミットを指示しない
-- 環境から注入される `advisor` ツールの呼び出しを役割定義で禁じる（レビュー判断に不要であり、応答待ちがラウンド実行時間を浪費する。ツールは「他 Agent・Skill の起動禁止」に掛からないため個別に禁じる）
-
-read-only git 照会は、`status`、`diff`、`show`、`log`、`merge-base`、`rev-parse`、`ls-files` などリポジトリを変更しない操作に限定する。`add`、`commit`、`checkout`、`switch`、`reset`、`clean`、`stash`、`rebase`、`merge`、`push` を含む変更操作を許可しない。
-
-ツール制約とプロンプト指示の双方を設けるのは、役割の誤解による修正実行と、利用可能ツールの過剰付与を別々に防ぐためである。
-
-reviewer には汎用コマンド実行を許可する。対象は本体が列挙して持ち分として渡す（[REQ-013 FNC-1312][req-013-enum]）ので、reviewer は対象を確定しない。許可が要るのは、所見を書き出す script を呼ぶためと、持ち分の変更の経緯を読み取りの git 操作で確かめるためである。これを外すと所見の書き出しが成立しない。役割定義には許可する git 操作の列挙と変更操作の禁止列挙を置く。
-
-上記の役割定義とツール制約は違反を防ぐ手段であり、read-only の担保ではない。許可の単位が汎用である以上「読み取りだけ」を宣言する手段が無く、能力の限定では担保できない。
-
-## 3. 可用性検査 DLID-4cx7ghbfm5vh
-
-可用性検査は Agent を起動せず、`reviewer.md` を読んで条件 1〜4 を、script と文書の存在を確かめて条件 5 を、個別に確認する。
-
-1. 定義ファイルが存在し、名前が `reviewer` である
-2. `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール・Agent 起動・Skill 起動を含まない
-3. `model: inherit` と `permissionMode: plan` がある
-4. 役割が read-only の禁止列挙と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
-5. reviewer が呼ぶ script（依頼のパスを得る・所見を渡す・書き出しを終える・異常を伝える `reviewer_*` の 4 本と `resolve_review_docs.py`）と、読む文書（`criteria/review_target_types.md`）が、プラグイン内に存在する
-
-汎用コマンド実行を許可していること自体は不足として扱わない（§2.2 のとおり、所見の書き出しと、持ち分の変更の経緯の確認に必要である）。検査は Agent 定義が意図どおりに書かれていることを確認する。
-
-すべて満たせば `{"available": true, "missing": [], "retains_context": false}` を返す。不足は 1 件に畳み込まず、条件ごとに `axis`・`detail`・`remedy` を持つ要素として `missing` へ並べる。検査では Agent、ファイル、DB、プロセスを作成しない。
-
-**`retains_context` は常に `false` である**。このバックエンドはラウンドごとに新しい reviewer を起動し、前ラウンドの transcript を渡さない。本体はこの値で流れを分ける（[REQ-029 FNC-316][req-029-retains]）。値の宣言は `resolve_review_backend.py` が持ち（[DES-084 §6.7][des-084-backend]）、可用性検査の申告はそれと一致させる。申告を誤ると、レビューの流れが reviewer の実態と食い違う。
-
-別のバックエンドへ切り替えない。
-
-## 4. 状態と資源 DLID-2pnw1jwfgczr
-
-| 対象                | 保持     |
-| ------------------- | -------- |
-| Agent セッション    | しない   |
-| ラウンド transcript | しない   |
-| レビュー履歴        | しない   |
-| DB レコード         | 作らない |
-| 常駐プロセス        | 作らない |
-| 解放すべき資源      | 持たない |
-
-依頼・所見・評価は、本体が管理する保持物であり（[DES-084 §5][des-084-json]・[DES-083 §5][des-083-json]）、バックエンドの状態ではない。バックエンドは、レビューの途中状態を持たない。
-
-## 5. テスト設計 DLID-jpyr5zkgvxzj
-
-| 対象           | 検証                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| 可用性検査     | 定義・tools・permission mode・禁止列挙・script と文書の各不足を、副作用なく個別に報告する |
-| 申告           | `retains_context` が常に `false` であり、`resolve_review_backend.py` の宣言と一致する     |
-| read-only 制約 | 編集・外部書き込みツールが無く、変更 git 操作を許可していない                             |
-| 非永続性       | 検査の後に DB、履歴ファイル、常駐プロセス、再利用可能な Agent 参照が残らない              |
-
-可用性検査・read-only 制約・非永続性は、SKILL と Agent 定義の文面と frontmatter を見る lint で確かめる。
-申告のうち `resolve_review_backend.py` の宣言との一致は、script の定数と突き合わせる契約テストで確かめる。
-
-## 6. 未確定事項 DLID-0bwzvms367gn
+## 3. 未確定事項 DLID-0bwzvms367gn
 
 なし。
 
 [des-084]: ../../review/design/DES-084_reviewer_design.md "8c2b6feac5f9 DLID-j50s0xwkwx00"
 [des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "4b901166af13 DLID-9g02qf2eewvf"
-[des-084-wrapper]: ../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "733d5132af1f DLID-ay2jzjm585n9"
-[des-084-docs]: ../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "fc0db7be5487 dl-bjp7y5"
-[des-084-backend]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "993fa52e1863 DLID-07a0g1j2wgwg"
-[des-084-json]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "4b61572d79fd DLID-ek3k12wtpgcr"
-[des-083-json]: ../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338 "8ab5a04dc057 DLID-j96wrjmt5338"
 [req-029]: ../../review/requirements/REQ-029_review_exchange.md "c0550380036d DLID-5vrs9fnet7de"
-[req-029-retains]: ../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "160c24cd1ce8 DLID-ev812da28dh4"
-[req-013-enum]: ../../forge/requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a268678c0cc7 DLID-gnajrnjxg8a2"
+[des-096]: DES-096_agent_review_backend_detail_design.md "437131472615 dl-d01exn"

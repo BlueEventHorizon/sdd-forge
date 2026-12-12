@@ -807,5 +807,5 @@ REQ-034 の各要件を満たす設計要素を示す。設計要素が 1 つも
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plugin-claude-code-authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "03cdd6f48cc5 DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "70cc0829e428 DLID-42wh7646hjhq"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

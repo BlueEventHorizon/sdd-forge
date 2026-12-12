@@ -24,7 +24,7 @@ doc_link_id: DLID-9byg0qbksas5
 
 - 受け渡しは、検索 ID だけを運び、依頼と結果は script が JSON として書き、成否は結果に置かれた終了の値で表す（agent データ受け渡し規範に従う）
 - 書き込みの禁止は、物理的な許可ではなく、Role 制約と、受け渡し係の照合（渡せる文書を内蔵索引のパスに限る）が支える
-- 構成は、[DES-072][des-072] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じである
+- 構成は、[DES-096][des-096] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じである
 
 設計は [DES-090][des-090] の §6・§8.3・§8.9 にある。
 
@@ -32,7 +32,7 @@ doc_link_id: DLID-9byg0qbksas5
 
 | 代替案                                                                                                                   | 棄却理由                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（実装戦略・ADR・レビュー）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、DES-072 の reviewer と同じ層（Role 制約と受け渡し係の照合）で支える |
+| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（実装戦略・ADR・レビュー）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、DES-096 の reviewer と同じ層（Role 制約と受け渡し係の照合）で支える |
 
 ### 1.4 影響 DLID-4rm0pqtv0j81
 
@@ -42,6 +42,6 @@ doc_link_id: DLID-9byg0qbksas5
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "02eb53006efc DLID-5h7wqxcknyha"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "5f4d1aa26013 DLID-rzp2zxe38068"
-[des-090]: ../design/DES-090_builtin_docs_search_design.md "548a88fc5670 DLID-m0zzg6nfe1sf"
+[des-096]: ../../agent-review/design/DES-096_agent_review_backend_detail_design.md "437131472615 dl-d01exn"
+[des-090]: ../design/DES-090_builtin_docs_search_design.md "4477362d15a1 DLID-m0zzg6nfe1sf"
 [req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "a3ff9ee668e2 DLID-vr7dyvw3y5qz"

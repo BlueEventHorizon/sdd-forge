@@ -54,7 +54,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0 DLID-87csh9eqpyq5"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596 DLID-dg3kght5a0w7"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
-[document-style-guide]: ../document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
+[document-style-guide]: ../document_style_guide.md "aa9675512a7f DLID-c59znr7b8f56"
 [error-classification-spec]: ../error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"

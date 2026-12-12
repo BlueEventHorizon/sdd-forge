@@ -1,24 +1,24 @@
 {
-  "applied_hash": "c9a4358d64f7a8b86c01c32b373ed225291b799005f7c1b6c2b031389ef409be",
-  "content_hash": "c9a4358d64f7a8b86c01c32b373ed225291b799005f7c1b6c2b031389ef409be",
+  "applied_hash": "921d097a0cc1e0c75a72e0e60f171ce5499268d2484b8da49be0676966054c43",
+  "content_hash": "921d097a0cc1e0c75a72e0e60f171ce5499268d2484b8da49be0676966054c43",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
     "計画書",
     "実装戦略",
     "plan-strategist",
-    "strategy_exchange.py",
-    "write_plan.py",
+    "strategy_exchange",
+    "オーケストレータ",
+    "タスク抽出",
     "design_section_ids",
-    "resolve-db-ids",
-    "trace_links.py",
-    "タスク粒度"
+    "write_plan.py",
+    "完全性チェック"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
-  "purpose": "設計書から実装戦略を策定しタスクを抽出して計画書を作成するオーケストレータスキル /forge:start-plan のワークフローと設計原則を定める設計書。",
+  "purpose": "/forge:start-plan の計画書作成ワークフローの設計。設計書から実装戦略を策定し、タスクを抽出して計画書を作成するまでの Phase・Agent 委譲・受け渡し・設計原則を定める。",
   "references": [
     {
       "check": {
@@ -56,7 +56,7 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "56bcd55fdc23",
+      "recorded_content_hash": "03cdd6f48cc5",
       "recorded_path": "DES-074_plan_format_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-42wh7646hjhq",
@@ -139,12 +139,6 @@
       "section_id": "DLID-mzg8wps2vabt"
     },
     {
-      "content_hash": "3f8d8bee6d87b6a3b480aa9220af57c3748fa8196b0442ce9c3766fdb6b60ecc",
-      "heading": "4. 設計原則",
-      "position": 13,
-      "section_id": "DLID-bzn0chka2s5q"
-    },
-    {
       "content_hash": "4433a7de592cb4fc156370fb7a0b1542d0894486ce32ba22d7f4afcb20f7df61",
       "heading": "完了処理",
       "position": 12,
@@ -167,6 +161,12 @@
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-10n4ke3bkt22"
+    },
+    {
+      "content_hash": "8439a5e0e226f324cdb0e088349e5c05dfa8df1e842db5ee25ca607ba255d64e",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "9edc5d6fa60952bd525a2fac8aed041c4c846ef4a9ba7a7ea945545bf340a005",
@@ -199,16 +199,10 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
-      "content_hash": "c917ce9c6740639fadab1b6fb391b39997883863263368084a98dd036ebb4851",
+      "content_hash": "db68cfc7d3d0ff7b376ebc9d6e601348188f610a2804ad32aacaae4fd239f029",
       "heading": "トレーサビリティの確保",
       "position": 15,
       "section_id": "DLID-n1z5h3gz1z56"
-    },
-    {
-      "content_hash": "ea0beb1eaaae4731877a5664bdb0f02429f8010ee88ed0b61e2f70cf00379764",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "ea7efe0932c91f3663a7419c87533b16efc854f5fc398a754be9dcb4b791e2a3",
@@ -229,6 +223,12 @@
       "section_id": "DLID-6p5tttv2ejmx"
     },
     {
+      "content_hash": "f635f5cf9f54e9d5770a8cef2d79736431935326287fd428d6141124845d8030",
+      "heading": "4. 設計原則",
+      "position": 13,
+      "section_id": "DLID-bzn0chka2s5q"
+    },
+    {
       "content_hash": "f94eb88079000afb23044d8a9970127aad1920be1f8161b6f84e22a68168a6c8",
       "heading": "5. 次ステップの案内",
       "position": 17,
@@ -236,24 +236,22 @@
     }
   ],
   "summary": [
-    "概要: 文書取得、実装戦略策定、タスク抽出、計画書作成、AI レビュー、人間承認",
-    "Agent への委譲: forge:plan-strategist と /forge:review の役割分担",
-    "Agent との受け渡し: 識別値・依頼・結果・片付けと strategy_exchange.py のサブコマンド",
-    "フローチャート: Phase 1 から完了処理までの遷移",
-    "前提確認と Phase 1・2: 文書の収集と読み込み、追加開発の判定、関連する既存の仕様書の検索",
-    "Phase 3: strategy_exchange open / check による実装戦略の策定と承認",
-    "Phase 4: タスク抽出、write_plan.py への書き出し、完全性チェック、タスク粒度",
-    "Phase 5 と完了処理: review、update-db-specs、commit",
-    "設計原則: Agent 実行単位の分割、design_section_ids と trace_links.py による追跡と漏れの検出",
-    "更新モードの既存資産確認と次ステップの案内"
+    "概要: start-plan は文書取得・実装戦略策定・タスク抽出・計画書作成・AIレビュー・人間承認を進めるオーケストレータ",
+    "Agent への委譲: 実装戦略は forge:plan-strategist、AIレビューは /forge:review。文書収集は委譲しない",
+    "Agent との受け渡し: output_dir と feature の識別値、strategy_request.json、戦略書、終了の値",
+    "strategy_exchange.py の 4 つのサブコマンド open / request-path / finish / check",
+    "フローチャート: 前提確認から Phase 1〜5、完了処理までの流れ",
+    "フェーズ詳細: コンテキスト収集、文書読み込み、実装戦略策定、計画書作成・更新、AIレビュー",
+    "タスク粒度と完全性チェック: 1 Agent で完結する単位、5〜10 項目、要件漏れ・設計漏れ・計画漏れの確認",
+    "設計原則: タスクの Agent 実行単位分割、design_section_ids によるトレーサビリティ、更新モードの既存資産確認",
+    "次ステップの案内と関連ファイルの一覧"
   ],
   "tasks": [
-    "start-plan スキルの設計・改修",
-    "計画書作成ワークフローの確認",
-    "plan-strategist Agent の設計・改修",
+    "start-plan スキルの実装・改修",
+    "plan-strategist Agent の定義変更",
     "strategy_exchange.py の変更",
-    "計画書のタスク抽出・分割と完全性チェック",
-    "計画書の識別子解決と漏れの検出の確認"
+    "計画書作成フローのレビュー",
+    "計画書のタスク抽出・トレーサビリティの設計確認"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

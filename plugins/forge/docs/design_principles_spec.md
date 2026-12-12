@@ -229,9 +229,9 @@ Mermaid 構文リファレンス:
 
 | 違反パターン                                                                                                                           | 違反時の重大度 | 理由                                                                                                 |
 | -------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
-| 要件定義書の個別の文書の要件の節のうち、設計書のどの節からもリンクされていないものがある                                               | 🔴 critical    | 要件が設計に落ちていない                                                                             |
+| 要件定義書の個別の文書の要件の節のうち、どの設計書にも識別子が直書きされていないものがある                                             | 🔴 critical    | 要件が設計に落ちていない                                                                             |
 | 基本設計と詳細設計が 1 つの文書に混ざっている、または frontmatter に `spec_type` が無い                                                | 🔴 critical    | タスクが受ける単位が決まらず、設計漏れを数えられない。基本設計がタスクに渡らない                     |
-| 詳細設計の節で受ける要件へ、基本設計の節からリンクしている                                                                             | 🟡 major       | 基本設計だけで受ける要件と区別できず、対応が二重になる                                               |
+| 詳細設計の節で受ける要件の識別子を、基本設計の節にも直書きしている                                                                     | 🟡 major       | 基本設計だけで受ける要件と区別できず、対応が二重になる                                               |
 | モジュール表の契約の行（他のアクターから受け取るメッセージの行）に、入力・出力・事前条件・事後条件・失敗時の意味が言葉で書かれていない | 🔴 critical    | アクター間の約束が定まらず、協調が壊れる                                                             |
 | モジュール表の取得元・保存先、またはクラス定義の保持データに、複数のアクターが読み書きするデータが現れているのに、共有データ定義にない | 🔴 critical    | データの定義が分散し、食い違いが起きる                                                               |
 | 共有データ定義の行に、正本または書き手が書かれていない                                                                                 | 🔴 critical    | データの責任者が定まらない                                                                           |
@@ -241,8 +241,8 @@ Mermaid 構文リファレンス:
 | きっかけを持つ要件（イベント・状態・異常・任意機能として読み解いたもの）が、どのシーケンス図にも現れない                               | 🟡 major       | 構造で要件を実行できるかが確かめられていない                                                         |
 | 「もし〜なら」の形の要件（異常）が、シーケンス図の `alt` に現れていない                                                                | 🟡 major       | 異常系の振る舞いが設計されていない                                                                   |
 | シーケンス図に、自分たちが設計する責務のアクターが 2 つ以上現れているのに、クラス定義またはクラス図がない                              | 🟡 major       | 構造の定義がない                                                                                     |
-| 特定の要件を実現する詳細設計の節に、要件へのリンクが無い                                                                               | 🟡 major       | 要件と設計の対応が辿れない。要件にない機能そのものは「記載してはいけない内容」の critical の行で扱う |
-| 別の文書の節・要件の項目を、リンクの無い ID や、文書へのリンクと節番号・項目の ID の組で指している                                     | 🟡 major       | 指し先が一意に決まらず、参照先の変更を検出できない                                                   |
+| 特定の要件を実現する詳細設計の節に、要件の識別子の直書きが無い                                                                         | 🟡 major       | 要件と設計の対応が辿れない。要件にない機能そのものは「記載してはいけない内容」の critical の行で扱う |
+| 別の文書の節・要件の項目を、リンクの無い ID や、文書へのリンクと節番号・項目の ID の組で指している（要件の識別子の直書きを除く）       | 🟡 major       | 指し先が一意に決まらず、参照先の変更を検出できない                                                   |
 | 詳細設計の要素が、基本設計のどの責務・契約を実現しているか辿れない                                                                     | 🟡 major       | 基本設計の約束が実装に届いたか確かめられない                                                         |
 | 要件の概念を、用語集とは別の言葉で呼んでいる（同じものに別名を付けている）                                                             | 🟢 minor       | 同じものが別物に読める                                                                               |
 
@@ -278,11 +278,11 @@ Mermaid 構文リファレンス:
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[document-style-guide]: document_style_guide.md "84ff1f633bc8 DLID-c59znr7b8f56"
-[design-method]: design_method.md "ad3e67256dba DLID-pdvdjb49qpr4"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
+[document-style-guide]: document_style_guide.md "aa9675512a7f DLID-c59znr7b8f56"
+[design-method]: design_method.md "c3ce797ca50d DLID-pdvdjb49qpr4"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
 [spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
-[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "d98b8498929a DLID-erf6ew4vws5y"
+[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "c4df56d2b625 DLID-erf6ew4vws5y"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"

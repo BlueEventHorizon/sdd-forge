@@ -128,10 +128,10 @@ flowchart TD
 
 ### Phase 5: 整合性の確認 DLID-15encjhkfnbk
 
-| Step | 内容                                                                                                                           |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 5.1  | `design_method.md` の Step 6 に従い、詳細設計の要件へのリンクで要件と設計の対応を確かめ、チェック項目を満たすまで直す          |
-| 5.2  | 要件漏れを `trace_links.py` と `/forge:find-db-referrers` で求め、0 件になるまで設計を直す（[DES-074][des-074]「漏れの検出」） |
+| Step | 内容                                                                                                                  |
+| ---- | --------------------------------------------------------------------------------------------------------------------- |
+| 5.1  | `design_method.md` の Step 6 に従い、要件の識別子の直書きで要件と設計の対応を確かめ、チェック項目を満たすまで直す     |
+| 5.2  | 要件漏れと要件の無い設計の候補を `trace_links.py` で求め、AI が確かめて設計を直す（[DES-074][des-074]「漏れの検出」） |
 
 ### Phase 6: AI レビューとユーザーレビュー DLID-ne34jaxpqn0q
 
@@ -169,7 +169,7 @@ flowchart TD
 
 ### 要件定義書の全件反映 DLID-g8vxzay95hab
 
-設計書は要件定義書の全要件をカバーする。未反映の要件がないことを Phase 5（詳細設計の要件へのリンク）で検証する。
+設計書は要件定義書の全要件をカバーする。未反映の要件がないことを Phase 5（要件の識別子の直書き）で検証する。
 
 ### What/How の境界 DLID-m62s7zaxsvmh
 
@@ -196,4 +196,4 @@ flowchart TD
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
-[des-074]: DES-074_plan_format_design.md "03cdd6f48cc5 DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "70cc0829e428 DLID-42wh7646hjhq"

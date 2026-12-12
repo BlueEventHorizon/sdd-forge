@@ -1,24 +1,24 @@
 {
-  "applied_hash": "548a88fc5670dc4b824a05fe272b5e43214ab92be601bff5b95923b49e5f66e4",
-  "content_hash": "548a88fc5670dc4b824a05fe272b5e43214ab92be601bff5b95923b49e5f66e4",
+  "applied_hash": "4477362d15a1640ae4e0fa4b80a7c86395fa8074ee8ef5f08857e75e71936715",
+  "content_hash": "4477362d15a1640ae4e0fa4b80a7c86395fa8074ee8ef5f08857e75e71936715",
   "doc_link_id": "DLID-m0zzg6nfe1sf",
   "keywords": [
     "内蔵ドキュメント検索",
     "query-forge-rules",
     "rules-query-worker",
     "query_exchange.py",
-    "rules_toc.yaml",
-    "検索 ID",
+    "検索窓口",
     "関連選定係",
     "受け渡し係",
-    "Required documents:",
-    "REQ-035"
+    "内蔵索引",
+    "rules_toc.yaml",
+    "Required documents"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
-  "purpose": "forge の内蔵ドキュメント検索を、検索窓口・関連選定係・受け渡し係の 3 つの責務で実現する設計を示す。シナリオ、契約、受け渡し script、agent と SKILL の定義、テストを定める。",
+  "purpose": "forge 内蔵ドキュメント検索の設計。検索窓口・関連選定係・受け渡し係の 3 責務、契約、防御の層、詳細設計（query_exchange.py と Agent 定義）を定める。",
   "references": [
     {
       "check": {
@@ -50,16 +50,16 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
+        "found_path": "docs/specs/agent-review/design/DES-096_agent_review_backend_detail_design.md",
         "result": "match",
         "scope": "docs/specs/agent-review/design"
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "5f4d1aa26013",
-      "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md",
+      "recorded_content_hash": "437131472615",
+      "recorded_path": "../../agent-review/design/DES-096_agent_review_backend_detail_design.md",
       "source_section_id": null,
-      "target_doc_id": "DLID-rzp2zxe38068",
+      "target_doc_id": "dl-d01exn",
       "target_section_id": null
     },
     {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "58d984ee7c08",
+      "recorded_content_hash": "dbcc7dbe117d",
       "recorded_path": "DES-001_forge_query_abstraction_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
@@ -113,6 +113,12 @@
       "section_id": "DLID-tbxxgs7bemrv"
     },
     {
+      "content_hash": "0769a0e90d1c9f5cc4e994e07bb7d225997a81d89143e870183d4f47abc9e844",
+      "heading": "8.7 テストと検査",
+      "position": 33,
+      "section_id": "DLID-2w6mb9cknyp2"
+    },
+    {
       "content_hash": "07f625769784f35d68d458804c149efd561428e86de6c113e0b40ff22f94cb37",
       "heading": "5. 契約",
       "position": 7,
@@ -131,12 +137,6 @@
       "section_id": "DLID-8g32ybe65g33"
     },
     {
-      "content_hash": "0d5069256049422a1971b26e02034a5edc92d245fe9a12ff631593a251080d8e",
-      "heading": "8.1 手段の決定",
-      "position": 16,
-      "section_id": "DLID-9g690w12yxgb"
-    },
-    {
       "content_hash": "13b7c322e3630620f2ec265d099779078dc8f0e916fb68697d7504a90b9656e2",
       "heading": "3.2 クラス図",
       "position": 5,
@@ -147,12 +147,6 @@
       "heading": "8.2 受け渡し係（`query_exchange.py`）",
       "position": 17,
       "section_id": "DLID-6757j2rebv41"
-    },
-    {
-      "content_hash": "2b9b95bb4cf840ac4b6cc038f722c698cef726e59ce455218b7ad0e62638434a",
-      "heading": "6. 防御の層",
-      "position": 13,
-      "section_id": "DLID-34vb5yrh9bj8"
     },
     {
       "content_hash": "31d81183faa1e8ddc6f2ef48651aa01448e0e335f8a1e1949eee20121995c9f1",
@@ -179,12 +173,6 @@
       "section_id": "DLID-952h6rvy7hrv"
     },
     {
-      "content_hash": "3f11eaf7091bbf7b5f4e5d3f8a675e305fb20633571381f24f612e5cb1bd6916",
-      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
-      "position": 0,
-      "section_id": "DLID-dt21sybwphhc"
-    },
-    {
       "content_hash": "5491edd971bd11cd4a2f89a1e668d30c80d17f4b81337c405cf285a2c011e411",
       "heading": "7. 追跡表",
       "position": 14,
@@ -195,6 +183,12 @@
       "heading": "処理の手順",
       "position": 21,
       "section_id": "DLID-4q0cz58b6qmc"
+    },
+    {
+      "content_hash": "73d508c0c4a65b2f6c6591a8fad1f6333cbfed225660bc64cec295e8a917135b",
+      "heading": "8. 詳細設計",
+      "position": 15,
+      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "752ccba28a85a35b530b6ffda71874704a352f49d5972c04d5ec5bed92519d71",
@@ -225,6 +219,12 @@
       "heading": "8.9 旧設計書との関係",
       "position": 35,
       "section_id": "DLID-enxqx6yrwa65"
+    },
+    {
+      "content_hash": "89adf9f7ff85740937e150d18c64079802aa9b15f7edaf191e23817f6d0e2809",
+      "heading": "8.1 手段の決定",
+      "position": 16,
+      "section_id": "DLID-9g690w12yxgb"
     },
     {
       "content_hash": "8c32a7d9864a4914966ee624c9cb0467d2239d41a5b8ece332ebe94251fc16bc",
@@ -275,12 +275,6 @@
       "section_id": "DLID-356z0p31g9km"
     },
     {
-      "content_hash": "cbe9830fc358ded237b3789a2cc9607a1b291c88bf02086d8c78da8cb6c8ecf7",
-      "heading": "8.7 テストと検査",
-      "position": 33,
-      "section_id": "DLID-2w6mb9cknyp2"
-    },
-    {
       "content_hash": "ce9ac123886623d6a87fabc7e66b0a96d9ef9276de799aee7078ca34ed634f2c",
       "heading": "動作の原理",
       "position": 22,
@@ -293,16 +287,22 @@
       "section_id": "DLID-tf7w1nrsr9v2"
     },
     {
+      "content_hash": "d4bf3aac9dc1b9f25fb3fabb6b79e882edb81bf836a5caa72ec5146bacd78dbd",
+      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
+      "position": 0,
+      "section_id": "DLID-dt21sybwphhc"
+    },
+    {
+      "content_hash": "dfa40e1f9280bf1c143dc5b42c694f0bf8ab6d1d6781c8401ffd5acd9e0adc63",
+      "heading": "6. 防御の層",
+      "position": 13,
+      "section_id": "DLID-34vb5yrh9bj8"
+    },
+    {
       "content_hash": "e1e810b12bb473ec3df502f17f5dd71623eca281c35b1b59b95b28e65abd242a",
       "heading": "8.8 基本設計との対応",
       "position": 34,
       "section_id": "DLID-bc69sn6qt6ep"
-    },
-    {
-      "content_hash": "e48e988fba28e2459d44d0d4e35a6ee001940763188f11bf47c35853be26efbf",
-      "heading": "8. 詳細設計",
-      "position": 15,
-      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "f94e6954383e04429c059dad63a5380956dcf4cbc2df168f1421495292924ad0",
@@ -324,23 +324,23 @@
     }
   ],
   "summary": [
-    "概要（3 つの責務と、識別値だけを運ぶ受け渡しの方式）",
-    "シナリオ S1〜S9（正常、関連なし、命令文の体裁、索引なし、未完了、空の記述など）",
-    "責務のクラス定義とクラス図、振る舞いのシーケンス図",
-    "共有データ定義（検索 ID、検索依頼、検索結果、内蔵索引、一覧）",
-    "検索窓口・受け渡し係・関連選定係のモジュール表（M-01〜M-07）",
-    "防御の層（Agent 境界、Role 制約、allowlist）",
-    "要件 ID との追跡表",
-    "手段の決定と受け渡し係 query_exchange.py の操作・終了コード・データ構造・処理の手順",
-    "関連選定係 rules-query-worker の定義と検索窓口 query-forge-rules の SKILL の定義",
-    "内蔵索引、利用ライブラリ、テストと検査、旧設計書との関係"
+    "概要: 検索窓口・関連選定係・受け渡し係の 3 責務で内蔵ドキュメント検索を実現する",
+    "シナリオ S1〜S9: 正常・関連なし・命令文体裁・索引なし・未完了・空の記述などの応答",
+    "責務: クラス定義とクラス図、内蔵索引は同梱ファイル",
+    "振る舞い: 呼び出し側から検索窓口、受け渡し係、関連選定係へ至るシーケンス",
+    "契約: 共有データ定義と、各責務のモジュール表 M-01〜M-07",
+    "防御の層: Agent 境界・Role 制約・allowlist により検索以外の作業を行わない",
+    "追跡表: 要件 ID と設計要素の対応",
+    "詳細設計: query_exchange.py の操作・終了コード・データ構造・手順",
+    "詳細設計: rules-query-worker の frontmatter・制約・手順と、検索窓口の SKILL 定義",
+    "テストと検査、旧設計書 DES-001 との関係"
   ],
   "tasks": [
-    "内蔵ドキュメント検索の実装・改修",
-    "query-forge-rules スキルの変更",
-    "rules-query-worker の定義の変更",
-    "query_exchange.py の変更とテスト作成",
-    "内蔵索引 rules_toc.yaml の利用方法の確認"
+    "query-forge-rules スキルの実装・改修",
+    "rules-query-worker Agent の定義変更",
+    "query_exchange.py の実装・テスト",
+    "内蔵ドキュメント検索の設計レビュー",
+    "Agent との受け渡しや防御の層の設計確認"
   ],
   "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
 }

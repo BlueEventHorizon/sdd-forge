@@ -407,5 +407,5 @@ criteria から判断を除去するための前提として、principles 側を
 [req-029-fnc203]: ../../review/requirements/REQ-029_review_exchange.md#fnc-203-全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "2eb7540c7854 DLID-e1znbm6339cf"
 [req-029-fnc302]: ../../review/requirements/REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "3104bfe27f80 DLID-tgyfygv11b5m"
 [req-029-dm305]: ../../review/requirements/REQ-029_review_exchange.md#dm-305-結果の構成-dlid-egkqafq162sq "0992ad7ad9cb DLID-egkqafq162sq"
-[des-066]: ../design/DES-066_review_body_design.md "5e005e953f6d DLID-2becz9x7x407"
+[des-066]: ../design/DES-066_review_body_design.md "a1fdfe525048 DLID-2becz9x7x407"
 [des-061]: ../design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"

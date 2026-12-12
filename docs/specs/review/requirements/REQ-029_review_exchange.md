@@ -633,7 +633,7 @@ severity を転記したカタログの節を指す。カタログに当たる�
 | 関連文書の検索ができない（索引が無い・失敗した）                              | 回復不能 | 検索できなかった事実を報告して止まる。検索せずに単位を作って続けない         |
 | 単位のレビューが失敗した（reviewer・evaluator の失敗）                        | 回復不能 | 失敗した単位と理由を報告する。成功した単位の結果を、全体の成功として扱わない |
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "df3632c7e7d8 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
 [review-skill]: ../../../../plugins/forge/skills/review/SKILL.md
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md

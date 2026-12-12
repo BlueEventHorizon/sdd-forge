@@ -116,7 +116,7 @@ Create design documents from requirements. Builds the basic design from the requ
 4. Collect project design rules (`/forge:query-db-rules`)
 5. **Basic design** (from the requirements alone): the user approves the scenario table and the basic design
 6. **Matching against existing implementations and design patterns**, and redesign
-7. **Detailed design** and consistency check (links from the detailed design to the requirements)
+7. **Detailed design** and consistency check (requirement DLIDs written directly in the design)
 8. **Review** (self-review → `/forge:review --auto` → user review)
 9. Completion flow (search-index update → commit)
 

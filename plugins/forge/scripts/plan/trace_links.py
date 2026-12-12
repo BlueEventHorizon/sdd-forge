@@ -1,62 +1,69 @@
 #!/usr/bin/env python3
-"""feature の要件・設計・計画の対応を、節の文書検索の識別子でたどり、漏れを返す CLI。
+"""feature の要件・設計・計画の対応を、要件の節の文書検索の識別子でたどり、漏れの候補を返す CLI。
 
-`/forge:start-design`（要件漏れ）と `/forge:start-plan`（要件漏れ・設計漏れ・計画漏れ）が使う。
-複数のスキルが同じ処理を使うため、プラグイン直下の `scripts/plan/` に置く。
+`/forge:start-design` と `/forge:start-plan` が使う。複数のスキルが同じ処理を使うため、プラグイン直下の
+`scripts/plan/` に置く。
 
-参照元の箇所は自分で探さない。参照元を探すのは `/forge:find-db-referrers` であり、本 CLI は
-探す識別子を返し（`targets`）、その明細を受け取って対応と漏れを求める（`report`）。
+要件と設計の対応は、設計書の本文に直接書かれた要件の節の識別子（直書き）だけが持つ。本 CLI は、
+全 feature の設計書の本文を字句で読み、直書きを探す。次は直書きとして数えない。
+
+- 見出しの行（行末の識別子は、その節自身のもの）
+- frontmatter（文書の識別子）
+- リファレンスリンクの定義の行（title の識別子）
+- リファレンスリンクのラベル（`[表示名][識別子]` など）。リンクは要件の中身に依拠する参照であり、要件を実現する
+  ことの表明ではない。数えると、説明のために参照しただけの要件を、設計に落ちたものと取り違える
+- コードブロックの中
+
+直書きは、それを含むもっとも内側の節（設計の節）が受けたものとして数える。
 
 数える節:
 
-- **要件の節**: feature の要件定義書のうち、`spec_type` が `requirement_detail` の文書の、子の見出しを
-  持たない節
-- **詳細設計の節**: feature の設計書のうち、`spec_type` が `design_detail` の文書の、子の見出しを
-  持たない節
+- **要件の節**: 要件定義書のうち、`spec_type` が `requirement_detail` の文書の、子の見出しを持たない節
+- **詳細設計の節**: 設計書のうち、`spec_type` が `design_detail` の文書の、子の見出しを持たない節
 
-漏れ:
+出力（漏れはどれも候補であり、確かめるのは呼び出し側の AI である）:
 
-- **要件漏れ**: feature の設計書のどの節からも参照されていない要件の節
-- **設計漏れ**: どのタスクの `design_section_ids` にも無い詳細設計の節（`--plan-path` のときだけ）
-- **計画漏れ**: 参照している設計の節が、どのタスクの `design_section_ids` にも無い要件の節。要件漏れの
-  節は含めない（`--plan-path` のときだけ）
+- `requirement_omissions`: feature の要件の節のうち、どの設計書（全 feature）にも直書きされていないもの。
+  設計漏れの候補
+- `unsupported_design_sections`: feature の詳細設計の節のうち、要件の節（全 feature）の識別子を 1 つも
+  直書きしていないもの。要件の無い設計の候補
+- `unknown_identifiers`: feature の設計書に直書きされた識別子のうち、要件の節の識別子ではないもの。
+  `reason` は `not_found`（要件定義書と設計書のどこにも無い）か `not_requirement_section`（ある
+  が、要件の節ではない）。候補ではなく問題である
+- `design_omissions`: どのタスクの `design_section_ids` にも無い詳細設計の節（`--plan-path` のときだけ）
+- `plan_omissions`: 直書きしている設計の節が、どのタスクの `design_section_ids` にも無い要件の節。
+  `requirement_omissions` の節は含めない（`--plan-path` のときだけ）
+- `links`: 要件の節ごとの、直書きしている設計の節の識別子
 
 `spec_type` を持たない文書（移行前の文書）は、数える母集団に入れず、`unclassified_documents` で
-返す。黙って漏れに数えたり、黙って外したりしないためである。ただし、その設計書からの参照は、
-要件の節を参照する設計の節として数える。
+返す。黙って漏れに数えたり、黙って外したりしないためである。ただし、その設計書の直書きは数える。
 
-## サブコマンド
+## 使い方
 
-- `targets --feature <feature>`: 探す識別子（要件の節の識別子）を `requirement_section_ids` で返す
-- `report --feature <feature> --referrers-file <明細> [--plan-path <計画書>]`: 対応と漏れを返す。
-  明細は `/forge:find-db-referrers` が返したファイルで、`targets` の識別子と同じ集合を持つこと
+`report --feature <feature> [--plan-path <計画書>] [--project-root <パス>]`
 
 ## 標準出力
 
-0 のとき `status: ok` の JSON。節は `{"id", "path", "heading"}` で表す。
-
-- `targets`: `requirement_section_ids`・`unclassified_documents`・`problems`
-- `report`: `requirement_omissions`・`design_omissions`・`plan_omissions`（計画書が無いときは
-  後ろの 2 つは null）・`links`（要件の節ごとの、参照している設計の節の識別子）・
-  `unclassified_documents`・`problems`
-
-`problems` は、漏れの判定を確かにできない事実（見出しに識別子が無い・節の識別子の無い参照の箇所・
-読めない文書など）の自然文である。
+0 のとき `status: ok` の JSON。節は `{"id", "path", "heading"}` で表す。上の出力のほか、
+`unclassified_documents` と `problems`（漏れの判定を確かにできない事実の自然文。見出しに識別子が無い・
+節の外にある直書き・読めない文書など）を持つ。計画書が無いとき、`design_omissions` と
+`plan_omissions` は null。
 
 1 のとき `status: error` の JSON。`errors` は自然文の配列。
 
 ## 終了コード
 
-| code | 意味                                                                                         |
-| ---- | -------------------------------------------------------------------------------------------- |
-| 0    | 結果を返した（漏れや問題があっても 0）                                                       |
-| 1    | 区別のないエラー（`.doc_structure.yaml`・計画書・明細を読めない、明細の識別子が合わない 等） |
-| 2    | 引数を受理できない（`argparse`）                                                             |
+| code | 意味                                                                     |
+| ---- | ------------------------------------------------------------------------ |
+| 0    | 結果を返した（漏れや問題があっても 0）                                   |
+| 1    | 区別のないエラー（`.doc_structure.yaml`・計画書を読めない 等）           |
+| 2    | 引数を受理できない（`argparse`）                                         |
 """
 
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -78,6 +85,12 @@ from spec_type import SPEC_TYPES, read_spec_type  # noqa: E402
 SPECS_CATEGORY = "specs"
 REQUIREMENT = "requirement"
 DESIGN = "design"
+# リファレンスリンクの定義の行
+DEFINITION_LINE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s")
+# リファレンスリンクのラベルの中の識別子（`[表示名][識別子]`・`[識別子][]`・`[識別子]`）
+LINK_LABEL = re.compile(r"\[(?:" + markdown_sections.IDENTIFIER.pattern + r")\]")
+NOT_FOUND = "not_found"
+NOT_REQUIREMENT_SECTION = "not_requirement_section"
 
 
 class TraceError(Exception):
@@ -95,24 +108,38 @@ def _load_config(project_root):
     return config
 
 
-def _feature_documents(config, project_root, doc_type, feature):
-    """feature の、種類が `doc_type` の文書のパスを、パスの順で返す。"""
+def _documents(config, project_root, doc_type, feature=None):
+    """種類が `doc_type` の文書のパスを、パスの順で返す。`feature` があれば、その feature のものだけ。"""
     found = []
     for path in sorted(
         resolve_files_by_doc_type(config, SPECS_CATEGORY, doc_type, project_root)
     ):
-        owner = feature_of_path(config, SPECS_CATEGORY, path, project_root)
-        if owner.get("status") == "ok" and owner.get("feature") == feature:
-            found.append(path)
+        if feature is not None:
+            owner = feature_of_path(config, SPECS_CATEGORY, path, project_root)
+            if owner.get("status") != "ok" or owner.get("feature") != feature:
+                continue
+        found.append(path)
     return found
 
 
-def _read_lines(project_root, path, problems):
-    try:
-        return (Path(project_root) / path).read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError) as exc:
-        problems.append(f"{path} を読めません（{exc}）")
-        return None
+class _Texts:
+    """読んだ文書の行を持つ。読めない文書は 1 回だけ問題に足す。"""
+
+    def __init__(self, project_root, problems):
+        self.root = Path(project_root)
+        self.problems = problems
+        self.cache = {}
+
+    def lines(self, path):
+        if path not in self.cache:
+            try:
+                self.cache[path] = (
+                    (self.root / path).read_text(encoding="utf-8").splitlines()
+                )
+            except (OSError, UnicodeDecodeError) as exc:
+                self.problems.append(f"{path} を読めません（{exc}）")
+                self.cache[path] = None
+        return self.cache[path]
 
 
 def _classify(project_root, paths, doc_type, problems, unclassified):
@@ -123,7 +150,8 @@ def _classify(project_root, paths, doc_type, problems, unclassified):
         if problem:
             problems.append(problem)
         elif value is None:
-            unclassified.append(path)
+            if unclassified is not None:
+                unclassified.append(path)
         elif value not in SPEC_TYPES[doc_type]:
             problems.append(
                 f"{path} の spec_type {value!r} は、{doc_type} の文書の値ではありません"
@@ -133,91 +161,90 @@ def _classify(project_root, paths, doc_type, problems, unclassified):
     return detail
 
 
-def _leaf_sections(project_root, paths, problems):
-    """文書の、子の見出しを持たない節を `{"id", "path", "heading"}` で返す。"""
+def _leaf_sections(texts, paths, problems):
+    """文書の、子の見出しを持たない節を `{"id", "path", "heading", "start", "end"}` で返す。"""
     found = []
     for path in paths:
-        lines = _read_lines(project_root, path, problems)
+        lines = texts.lines(path)
         if lines is None:
             continue
         for section in markdown_sections.leaves(markdown_sections.sections(lines)):
             identifier = section.identifier
             if identifier is None:
-                problems.append(
-                    f"{path}:{section.start_line} の見出しに文書検索の識別子がありません: {section.text}"
-                )
+                if problems is not None:
+                    problems.append(
+                        f"{path}:{section.start_line} の見出しに文書検索の識別子がありません: {section.text}"
+                    )
                 continue
             found.append(
                 {
                     "id": identifier,
                     "path": path,
                     "heading": markdown_sections.strip_identifier(section.text),
+                    "start": section.start,
+                    "end": section.end,
                 }
             )
     return found
 
 
-def _population(project_root, feature):
-    """`(要件の節, 詳細設計の節, feature の設計書, 分類できない文書, 問題)` を返す。"""
-    config = _load_config(project_root)
-    problems = []
-    unclassified = []
-    requirements = _feature_documents(config, project_root, REQUIREMENT, feature)
-    designs = _feature_documents(config, project_root, DESIGN, feature)
-    if not requirements:
-        problems.append(f"feature {feature!r} の要件定義書がありません")
-    requirement_sections = _leaf_sections(
-        project_root,
-        _classify(project_root, requirements, REQUIREMENT, problems, unclassified),
-        problems,
-    )
-    design_sections = _leaf_sections(
-        project_root,
-        _classify(project_root, designs, DESIGN, problems, unclassified),
-        problems,
-    )
-    return requirement_sections, design_sections, designs, unclassified, problems
+def _public(section):
+    return {key: section[key] for key in ("id", "path", "heading")}
 
 
-def targets(project_root, feature):
-    requirement_sections, _, _, unclassified, problems = _population(
-        project_root, feature
-    )
-    return {
-        "requirement_section_ids": [s["id"] for s in requirement_sections],
-        "unclassified_documents": unclassified,
-        "problems": problems,
-    }
+def _frontmatter_end(lines):
+    """frontmatter の次の行の添字を返す。frontmatter が無ければ 0。"""
+    if lines and lines[0].strip() == "---":
+        for index in range(1, len(lines)):
+            if lines[index].strip() == "---":
+                return index + 1
+    return 0
 
 
-def _load_referrers(referrers_file, expected):
-    try:
-        raw = json.loads(Path(referrers_file).read_text(encoding="utf-8"))
-    except OSError as exc:
-        raise TraceError(
-            f"参照元の明細を読めません: {referrers_file}（{exc.strerror or exc!r}）"
-        ) from exc
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise TraceError(
-            f"参照元の明細が JSON として読めません: {referrers_file}（{exc}）"
-        ) from exc
-    entries = raw.get("referrers") if isinstance(raw, dict) else None
-    if not isinstance(entries, list) or not all(
-        isinstance(e, dict)
-        and isinstance(e.get("dlid"), str)
-        and isinstance(e.get("sites"), list)
-        for e in entries
-    ):
-        raise TraceError(f"参照元の明細に referrers 配列がありません: {referrers_file}")
-    table = {entry["dlid"]: entry["sites"] for entry in entries}
-    if set(table) != set(expected):
-        raise TraceError(
-            "参照元の明細の識別子が、要件の節の識別子と一致しません。"
-            "targets からやり直してください（"
-            f"明細だけにある: {sorted(set(table) - set(expected))}、"
-            f"明細に無い: {sorted(set(expected) - set(table))}）"
-        )
-    return table
+def _known_identifiers(texts, paths):
+    """文書の識別子（frontmatter と見出しの行末）の集合を返す。"""
+    known = set()
+    for path in paths:
+        lines = texts.lines(path)
+        if lines is None:
+            continue
+        for line in lines[: _frontmatter_end(lines)]:
+            known.update(markdown_sections.IDENTIFIER.findall(line))
+        for section in markdown_sections.sections(lines):
+            if section.identifier is not None:
+                known.add(section.identifier)
+    return known
+
+
+def _mentions(texts, path, problems):
+    """設計書の直書きを `(識別子, 行番号, 含む節の識別子)` の並びで返す。"""
+    lines = texts.lines(path)
+    if lines is None:
+        return []
+    found = markdown_sections.sections(lines)
+    heading_lines = {section.start for section in found}
+    result = []
+    in_fence = False
+    for index in range(_frontmatter_end(lines), len(lines)):
+        line = lines[index]
+        if markdown_sections.FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        if in_fence or index in heading_lines or DEFINITION_LINE.match(line):
+            continue
+        identifiers = markdown_sections.IDENTIFIER.findall(LINK_LABEL.sub("", line))
+        if not identifiers:
+            continue
+        inner = [s for s in found if s.start < index < s.end]
+        owner = inner[-1].identifier if inner else None
+        if owner is None:
+            problems.append(
+                f"{path}:{index + 1} の識別子は、識別子を持つ節の中に無く、設計の節を決められません"
+            )
+            continue
+        for identifier in identifiers:
+            result.append((identifier, index + 1, owner))
+    return result
 
 
 def _task_sections(plan):
@@ -228,40 +255,85 @@ def _task_sections(plan):
     return found
 
 
-def report(project_root, feature, referrers_file, plan=None):
-    requirement_sections, design_sections, designs, unclassified, problems = (
-        _population(project_root, feature)
-    )
-    table = _load_referrers(referrers_file, [s["id"] for s in requirement_sections])
-    design_paths = set(designs)
+def report(project_root, feature, plan=None):
+    config = _load_config(project_root)
+    problems = []
+    unclassified = []
+    texts = _Texts(project_root, problems)
 
-    links = []
-    requirement_omissions = []
-    for section in requirement_sections:
-        linking = []
-        for site in table[section["id"]]:
-            if site.get("path") not in design_paths:
-                continue
-            if site.get("section_id") is None:
-                problems.append(
-                    f"{site.get('path')}:{site.get('line')} の要件の節 {section['id']} への参照は、"
-                    "節の識別子の無い箇所にあり、設計の節を決められません"
+    all_requirements = _documents(config, project_root, REQUIREMENT)
+    all_designs = _documents(config, project_root, DESIGN)
+    requirements = _documents(config, project_root, REQUIREMENT, feature)
+    designs = _documents(config, project_root, DESIGN, feature)
+    if not requirements:
+        problems.append(f"feature {feature!r} の要件定義書がありません")
+
+    requirement_sections = _leaf_sections(
+        texts,
+        _classify(project_root, requirements, REQUIREMENT, problems, unclassified),
+        problems,
+    )
+    design_sections = _leaf_sections(
+        texts,
+        _classify(project_root, designs, DESIGN, problems, unclassified),
+        problems,
+    )
+    # 要件の節（全 feature）。feature の外の文書の問題は報告しない
+    requirement_ids = {
+        s["id"]
+        for s in _leaf_sections(
+            texts,
+            _classify(project_root, all_requirements, REQUIREMENT, [], None),
+            None,
+        )
+    }
+    known = _known_identifiers(texts, all_requirements + all_designs)
+
+    feature_designs = set(designs)
+    linking = {s["id"]: [] for s in requirement_sections}
+    by_design_section = {}
+    unknown = []
+    for path in all_designs:
+        for identifier, line, owner in _mentions(texts, path, problems):
+            if identifier in requirement_ids:
+                by_design_section.setdefault((path, owner), set()).add(identifier)
+                if identifier in linking and owner not in linking[identifier]:
+                    linking[identifier].append(owner)
+            elif path in feature_designs:
+                unknown.append(
+                    {
+                        "id": identifier,
+                        "path": path,
+                        "line": line,
+                        "reason": NOT_REQUIREMENT_SECTION
+                        if identifier in known
+                        else NOT_FOUND,
+                    }
                 )
-                continue
-            if site["section_id"] not in linking:
-                linking.append(site["section_id"])
-        links.append({"requirement_id": section["id"], "design_section_ids": linking})
-        if not linking:
-            requirement_omissions.append(section)
+
+    links = [
+        {"requirement_id": s["id"], "design_section_ids": linking[s["id"]]}
+        for s in requirement_sections
+    ]
+    requirement_omissions = [
+        _public(s) for s in requirement_sections if not linking[s["id"]]
+    ]
+    unsupported = [
+        _public(s)
+        for s in design_sections
+        if not by_design_section.get((s["path"], s["id"]))
+    ]
 
     design_omissions = None
     plan_omissions = None
     if plan is not None:
         covered = _task_sections(plan)
-        design_omissions = [s for s in design_sections if s["id"] not in covered]
+        design_omissions = [
+            _public(s) for s in design_sections if s["id"] not in covered
+        ]
         by_id = {s["id"]: s for s in requirement_sections}
         plan_omissions = [
-            by_id[link["requirement_id"]]
+            _public(by_id[link["requirement_id"]])
             for link in links
             if link["design_section_ids"]
             and not covered.intersection(link["design_section_ids"])
@@ -269,6 +341,8 @@ def report(project_root, feature, referrers_file, plan=None):
 
     return {
         "requirement_omissions": requirement_omissions,
+        "unsupported_design_sections": unsupported,
+        "unknown_identifiers": unknown,
         "design_omissions": design_omissions,
         "plan_omissions": plan_omissions,
         "links": links,
@@ -285,17 +359,14 @@ def _emit(payload):
 def run_cli(argv=None):
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("targets", "report"):
-        command = sub.add_parser(name)
-        command.add_argument("--feature", required=True)
-        command.add_argument(
-            "--project-root",
-            default=None,
-            help="プロジェクトルートのパス（省略時: .git/.claude を遡って自動検出）",
-        )
-        if name == "report":
-            command.add_argument("--referrers-file", required=True)
-            command.add_argument("--plan-path", default=None)
+    command = sub.add_parser("report")
+    command.add_argument("--feature", required=True)
+    command.add_argument(
+        "--project-root",
+        default=None,
+        help="プロジェクトルートのパス（省略時: .git/.claude を遡って自動検出）",
+    )
+    command.add_argument("--plan-path", default=None)
     args = parser.parse_args(argv)
 
     try:
@@ -304,11 +375,8 @@ def run_cli(argv=None):
             if args.project_root
             else find_project_root()
         )
-        if args.command == "targets":
-            result = targets(project_root, args.feature)
-        else:
-            plan = load_plan(args.plan_path) if args.plan_path else None
-            result = report(project_root, args.feature, args.referrers_file, plan)
+        plan = load_plan(args.plan_path) if args.plan_path else None
+        result = report(project_root, args.feature, plan)
     except (TraceError, PlanContractError, RuntimeError) as exc:
         _emit({"status": "error", "errors": [str(exc)]})
         return 1

@@ -6,7 +6,9 @@
 1. **title の無いリンクの定義への title の記入**: doc-link の参照検査（`check-links`）の明細ファイル
    （`detail_path`）のうち、`category` が `link_without_dlid` で、`kind` が `definition`、`suggested_title`
    があり、明細の行がその `target` を指す title の無い定義であるもの。定義の行の末尾に
-   `"{suggested_title}"` を足す。`current_anchor` があれば、フラグメントも一緒に直す
+   `"{suggested_title}"` を足す。`current_anchor` があれば、フラグメントも一緒に直す。ラベルが識別子で、
+   `suggested_title` の識別子がラベルと異なるものは書かない（フラグメントがラベルの節を指しておらず、書くと
+   ラベルと異なる参照が記録される）
 2. **アンカーの不一致の修正**: `category` が `fragment_mismatch` で、`current_anchor` があり、明細の行が
    その `target` を指す title の有る定義であるもの。指し先の節は title の識別子で確定しているので、
    フラグメントを `current_anchor` へ直す（見出しの番号や文言を直したときに起きる）。title は書き換えない
@@ -157,9 +159,14 @@ def _definition_at(texts, project_root, source, line, skipped):
     return path, index, match
 
 
+def _label(definition_head):
+    """定義の行の先頭（`[ラベル]: `）からラベルを返す。"""
+    return definition_head.strip().rstrip(":")[1:-1]
+
+
 def _add_sync(sync, source_path, definition_head, finding):
     """アンカーが変わったリンクを、表示名の番号を確かめる対象に足す（ラベルが節の識別子のものだけ）。"""
-    label = definition_head.strip().rstrip(":")[1:-1]
+    label = _label(definition_head)
     resolved = finding.get("resolved_path")
     if markdown_sections.IDENTIFIER.fullmatch(label) and isinstance(resolved, str):
         sync.add((source_path, label, resolved))
@@ -190,6 +197,17 @@ def _apply_findings(texts, project_root, findings, sync):
                     source,
                     line,
                     "明細の行の対象が、明細の target と一致しない",
+                )
+                continue
+            label = _label(match.group(1))
+            suggested = finding["suggested_title"].split()[-1]
+            if markdown_sections.IDENTIFIER.fullmatch(label) and suggested != label:
+                _skip(
+                    skipped,
+                    source,
+                    line,
+                    f"ラベルは識別子 {label} を指すが、リンク先が示す識別子は {suggested} である"
+                    "（フラグメントがラベルの節を指していない）",
                 )
                 continue
             target = _new_target(match.group(2), finding.get("current_anchor"))

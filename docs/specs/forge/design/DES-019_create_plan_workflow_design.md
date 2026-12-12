@@ -148,12 +148,12 @@ flowchart TD
 
 ### Phase 4: 計画書の作成・更新 DLID-9gebcqqx39a4
 
-| Step | 内容                                                                                                              |
-| ---- | ----------------------------------------------------------------------------------------------------------------- |
-| 4.1  | 更新モード時: 既存計画書の確認（要件・設計反映状況、未着手タスク把握）                                            |
-| 4.2  | 実装戦略のフェーズ分割に基づきタスク抽出・分割                                                                    |
-| 4.3  | 候補 JSON を組み立て、`write_plan.py` へ渡して計画書へ書き出す（構造検証とタスクID の一意性は script が検査する） |
-| 4.4  | 完全性チェック [MANDATORY]                                                                                        |
+| Step | 内容                                                                                                                                                  |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.1  | 更新モード時: 既存計画書の確認（要件・設計反映状況、未着手タスク把握）                                                                                |
+| 4.2  | 実装戦略のフェーズ分割に基づきタスク抽出・分割                                                                                                        |
+| 4.3  | 候補 JSON を組み立て、識別子を解決し、漏れを確かめてから、`write_plan.py` へ渡して計画書へ書き出す（構造検証とタスクID の一意性は script が検査する） |
+| 4.4  | 完全性チェック [MANDATORY]                                                                                                                            |
 
 各タスクの `required_files` には `{feature}_strategy.md` を必ず含める（戦略書は索引の対象外で、文書の識別子を持たない）。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにする。
 
@@ -168,7 +168,7 @@ flowchart TD
 **完全性チェック項目:**
 
 - 実装戦略のフェーズ分割がタスク優先度に反映されているか
-- 要件 → 設計 → タスクのトレーサビリティマトリクス
+- 要件漏れ・設計漏れ・計画漏れが無いこと（4.3 で求めた結果）
 - 優先度と依存関係の整合性
 
 ### Phase 5: AIレビュー DLID-fpja9extqv6d
@@ -195,10 +195,10 @@ flowchart TD
 
 ### トレーサビリティの確保 DLID-n1z5h3gz1z56
 
-計画書内にトレーサビリティマトリクスを含める:
+計画書には対応表を持たせない。各タスクが実現する設計の節を `design_section_ids` で指し、要件と設計の対応は設計書のリンクが持つ（[REQ-024][req-024] FNC-003）。
 
-- 要件ID → 設計ID → タスクID の対応表
-- 未対応の要件・設計がないことを検証
+- 書き出す前に、`design_section_ids` と `required_documents` の識別子を `/forge:resolve-db-ids` で解決し、種類（設計書の節か、文書か）を確かめる
+- 書き出す前に、要件漏れ・設計漏れ・計画漏れを `trace_links.py` と `/forge:find-db-referrers` で求める（[DES-074][des-074]「漏れの検出」）。設計漏れ・計画漏れはタスクを足して解消し、要件漏れは設計に戻すため利用者へ報告して止まる
 
 ### 更新モードの既存資産確認 DLID-mv6wm17gsrvy
 
@@ -236,4 +236,5 @@ flowchart TD
 [start-plan-skill]: ../../../../plugins/forge/skills/start-plan/SKILL.md
 [plan-strategist]: ../../../../plugins/forge/agents/plan-strategist.md
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
-[des-074]: DES-074_plan_format_design.md "56bcd55fdc23 DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "03cdd6f48cc5 DLID-42wh7646hjhq"
+[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f965838949f7 DLID-zehb6ge71vgb"

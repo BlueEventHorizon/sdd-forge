@@ -297,4 +297,4 @@ executor agent は、次を守ること。
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
 [req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "56bcd55fdc23 DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "03cdd6f48cc5 DLID-42wh7646hjhq"

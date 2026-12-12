@@ -103,6 +103,25 @@ doc_link_id: DLID-42wh7646hjhq
 
 ---
 
+## 漏れの検出 dl-pq6kpx
+
+[REQ-024][req-024] FNC-003 の要件漏れ・設計漏れ・計画漏れは、`plugins/forge/scripts/plan/trace_links.py` が、feature を単位に節の識別子でたどって求める。`start-design`（要件漏れ）と `start-plan`（3 つすべて）が使う。
+
+| 漏れ     | 母集団                                                                          | 判定                                                                       |
+| -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| 要件漏れ | feature の要件定義書のうち `spec_type` が `requirement_detail` の文書の、葉の節 | feature の設計書のどの節からも参照されていない                             |
+| 設計漏れ | feature の設計書のうち `spec_type` が `design_detail` の文書の、葉の節          | どのタスクの `design_section_ids` にも無い                                 |
+| 計画漏れ | 要件漏れでない要件の節                                                          | その節を参照している設計の節が、どのタスクの `design_section_ids` にも無い |
+
+葉の節は、子の見出しを持たない節である。
+
+- 参照している箇所は自分で探さない。`trace_links.py targets` が要件の節の識別子を返し、呼び出し元が `/forge:find-db-referrers` で照会して、その明細を `trace_links.py report` に渡す（[REQ-014][req-014] FNC-007）。明細の識別子が要件の節の識別子と一致しなければ、明細が古いとしてエラーにする
+- 参照の照合は節の識別子の完全一致とする。設計の節の親や子を、参照している節として数えない。漏れの側に倒すためである
+- 基本設計の節からの参照も、要件を受ける設計の節として数える。基本設計だけで受ける要件は、その基本設計の節をタスクの `design_section_ids` に入れて受ける
+- `spec_type` を持たない文書は母集団に入れず、数えられない文書として返す。見出しに識別子が無い節・節の識別子の無い参照の箇所・読めない文書は、漏れの判定を確かにできない事実として返す。どれも黙って漏れに数えたり外したりしない
+
+---
+
 ## `feature_marker.py` の並行状態判定の契約 DLID-59s7z6h118sr
 
 要件: [REQ-025 差分開発の仕組み 要件定義書][req-025] FNC-003（仕様の適用者への伝達）・FNC-005（識別できない場合の扱い）
@@ -139,6 +158,7 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "73b9ae6dcc55 DLID-0nfgax46wehg"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "f96751069bc7 DLID-t8jcg5jkb5mj"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "9ae09b9d1d9f DLID-f8gem0wa3ac4"
 [req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f965838949f7 DLID-zehb6ge71vgb"

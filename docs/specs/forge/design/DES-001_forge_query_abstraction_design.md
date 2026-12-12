@@ -19,19 +19,20 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-| Skill 名                 | 役割                                                     | category              | user-invocable |
-| ------------------------ | -------------------------------------------------------- | --------------------- | -------------- |
-| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                       | rules                 | true           |
-| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                         | specs                 | true           |
-| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                 | rules                 | true           |
-| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                   | specs                 | true           |
-| `/forge:update-db-links` | 参照の検査と、title の無いリンクの定義への title の記入  | specs / rules（引数） | true           |
-| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する | （問わない）          | false          |
+| Skill 名                   | 役割                                                     | category              | user-invocable |
+| -------------------------- | -------------------------------------------------------- | --------------------- | -------------- |
+| `/forge:query-db-rules`    | ルール文書を検索しパスリストを返す                       | rules                 | true           |
+| `/forge:query-db-specs`    | 仕様文書を検索しパスリストを返す                         | specs                 | true           |
+| `/forge:update-db-rules`   | ルール文書の検索インデックスを最新化する                 | rules                 | true           |
+| `/forge:update-db-specs`   | 仕様文書の検索インデックスを最新化する                   | specs                 | true           |
+| `/forge:update-db-links`   | 参照の検査と、title の無いリンクの定義への title の記入  | specs / rules（引数） | true           |
+| `/forge:resolve-db-ids`    | 文書検索のための識別子を、文書のパスと行の範囲へ解決する | （問わない）          | false          |
+| `/forge:find-db-referrers` | 文書検索のための識別子を参照している箇所を求める         | specs / rules（引数） | false          |
 
 各 SKILL は category を固定する。category は doc-link の ToC 識別キーになる（[DES-057][des-057] §4.1・§5）。
 
 検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
-create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書の要件の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category を固定しない（識別子はどの category の文書のものでも解決できる）。
+create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書と設計書の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category を固定しない（識別子はどの category の文書のものでも解決できる）。`find-db-referrers` は、要件の節を参照している設計の節を求めるために start-design・start-plan から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category は引数で受け取る（[DES-057][des-057] §3.5）。
 
 各 SKILL の `scripts/` 配下の SKILL 固有 wrapper は、category を固定し、当該 SKILL が必要とする操作だけを
 公開する（wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
@@ -127,5 +128,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "294018f53f5e DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "05d6a575d503 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "e29a3cd53815 DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "73b9ae6dcc55 DLID-0nfgax46wehg"

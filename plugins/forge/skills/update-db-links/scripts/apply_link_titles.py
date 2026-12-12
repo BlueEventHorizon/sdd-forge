@@ -55,12 +55,9 @@ FRAGMENT_CATEGORY = "fragment_mismatch"
 DEFINITION_KIND = "definition"
 # `[ラベル]: 対象` に、任意で ` "title"` が続く行
 DEFINITION_LINE = re.compile(r'^(\[[^\]]+\]:[ \t]+)(\S+)([ \t]+"[^"]*")?[ \t]*$')
-# 節の識別子（短い形式と長い形式）
-DLID = re.compile(r"^(?:dl-[0-9a-z]{6}|DLID-[0-9a-z]{12})$")
 # 表示名の末尾の `§{番号}` と、ラベル
 SECTION_DISPLAY = re.compile(r"\[([^\]]*?§\s*)(\d+(?:\.\d+)*)\]\[([^\]]+)\]")
 HEADING_NUMBER = re.compile(r"^(\d+(?:\.\d+)*)\.?\s")
-FENCE = re.compile(r"^\s*(```|~~~)")
 
 
 class ApplyError(Exception):
@@ -164,7 +161,7 @@ def _add_sync(sync, source_path, definition_head, finding):
     """アンカーが変わったリンクを、表示名の番号を確かめる対象に足す（ラベルが節の識別子のものだけ）。"""
     label = definition_head.strip().rstrip(":")[1:-1]
     resolved = finding.get("resolved_path")
-    if DLID.match(label) and isinstance(resolved, str):
+    if markdown_sections.IDENTIFIER.fullmatch(label) and isinstance(resolved, str):
         sync.add((source_path, label, resolved))
 
 
@@ -258,8 +255,7 @@ def _section_number(texts, target_path, dlid):
     except ApplyError:
         return None
     for section in markdown_sections.sections(lines):
-        words = section.text.split()
-        if words and words[-1] == dlid:
+        if section.identifier == dlid:
             found = HEADING_NUMBER.match(section.text)
             return found.group(1) if found else None
     return None
@@ -276,7 +272,7 @@ def _sync_display_numbers(texts, project_root, sync):
         lines = texts.get(source_path, "参照元")
         fence = False
         for index, line in enumerate(lines):
-            if FENCE.match(line):
+            if markdown_sections.FENCE.match(line):
                 fence = not fence
                 continue
             if fence or DEFINITION_LINE.match(line):

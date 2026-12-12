@@ -93,5 +93,45 @@ class OutermostTest(unittest.TestCase):
         self.assertEqual([(s.start, s.end) for s in kept], [(0, 2), (2, 3)])
 
 
+class LeavesTest(unittest.TestCase):
+    def test_only_sections_without_child_headings(self):
+        kept = ms.leaves(ms.sections(DOC))
+        self.assertEqual(
+            [s.identifier for s in kept], ["dl-sub001", "dl-fnc002", "dl-nfr000"]
+        )
+
+
+class IdentifierTest(unittest.TestCase):
+    def test_trailing_identifier_in_both_forms(self):
+        for text, expected in (
+            ("FNC-001: Foo dl-fnc001", "dl-fnc001"),
+            ("概要 DLID-fw22p0f4sy1n", "DLID-fw22p0f4sy1n"),
+            ("X [MANDATORY] dl-fnc002", "dl-fnc002"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(ms.heading_identifier(text), expected)
+
+    def test_no_identifier(self):
+        for text in (
+            "概要",
+            "dl-short",
+            "DLID-tooshort",
+            "dl-ABCDEF",
+            "dl-fnc001 本文",
+            "",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(ms.heading_identifier(text))
+
+    def test_strip_identifier(self):
+        self.assertEqual(ms.strip_identifier("X [CRITICAL] dl-fnc002"), "X [CRITICAL]")
+        self.assertEqual(ms.strip_identifier("概要"), "概要")
+
+    def test_section_identifier(self):
+        self.assertEqual(
+            _by_text(DOC, "非機能要件 dl-nfr000")[0].identifier, "dl-nfr000"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

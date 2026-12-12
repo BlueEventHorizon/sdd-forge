@@ -1,24 +1,24 @@
 {
-  "applied_hash": "58d984ee7c08ed4495eec2ee03b4c0d9095930ced85d0b2265898f28047e393d",
-  "content_hash": "58d984ee7c08ed4495eec2ee03b4c0d9095930ced85d0b2265898f28047e393d",
+  "applied_hash": "dbcc7dbe117d5e70152cf57e0e51bea7c3fc99f89340fec91ea6400833970b53",
+  "content_hash": "dbcc7dbe117d5e70152cf57e0e51bea7c3fc99f89340fec91ea6400833970b53",
   "doc_link_id": "DLID-d9fpywv4txra",
   "keywords": [
     "文書検索",
     "doc-link",
     "query-db-rules",
     "query-db-specs",
-    "update-db-rules",
-    "update-db-specs",
     "update-db-links",
     "resolve-db-ids",
-    "wrapper",
-    ".doc_structure.yaml"
+    "find-db-referrers",
+    "Required documents:",
+    "継承型検索 SKILL",
+    "desired-state"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
-  "purpose": "forge が文書検索と索引更新を doc-link へ委譲するラッパー SKILL 群について、スキル一覧・引数・出力契約・SKILL 契約・実行フロー・前提・テストを定める設計書。",
+  "purpose": "forge が文書検索と索引更新を doc-link へ委譲する際の、ラッパー SKILL 群の抽象（スキル一覧・引数・出力契約・SKILL 契約）を定める設計書。",
   "references": [
     {
       "check": {
@@ -91,6 +91,12 @@
       "section_id": "DLID-gxf4s9c3mwx4"
     },
     {
+      "content_hash": "35a3b7cfc38dc58f30e12e771be2fc04a68cc3265f7a22b62e913e98cab346de",
+      "heading": "2. スキル一覧",
+      "position": 2,
+      "section_id": "DLID-pjt0tkpp21dn"
+    },
+    {
       "content_hash": "35d34953cb3def32822f65daa172f1db1ca67f5607417a698c1947a0e5c4c0f9",
       "heading": "出力契約",
       "position": 6,
@@ -101,12 +107,6 @@
       "heading": "SKILL 契約 [MANDATORY]",
       "position": 7,
       "section_id": "DLID-t4aqg7pynjpc"
-    },
-    {
-      "content_hash": "4a4e25ab7743492b3b24e27c4e52806d438ae09dfb8200b1d762e97a110c1212",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "5926aac5da08307a51abf265f663d9eba9c8112c4ee7aebb6fc1c8fc3c85eb3f",
@@ -127,16 +127,16 @@
       "section_id": "DLID-znnpebr7dff1"
     },
     {
-      "content_hash": "aa86f5dfceddb917443bd56b78bfc31c3321b09bfa3990ba78e35d0fc57a3a2e",
-      "heading": "2. スキル一覧",
-      "position": 2,
-      "section_id": "DLID-pjt0tkpp21dn"
-    },
-    {
       "content_hash": "ab5efa29dde88e192a1a3b98f8d4bf0921d30281e026b2d2424f5ccb46f4b83c",
       "heading": "実行フロー",
       "position": 5,
       "section_id": "DLID-zz92w9m4ase9"
+    },
+    {
+      "content_hash": "b5b6e6a6b55abb2d04cb7543813631da7ada8809c01acab31508fe3ef41e1ed5",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "b86d266294aaed7ca42ec2c0285658ef033dcf5e066004a1f8876441adbd260f",
@@ -158,23 +158,24 @@
     }
   ],
   "summary": [
-    "forge は検索・索引生成を実装せず、ラッパー SKILL が doc-link の SKILL を呼ぶ",
-    "スキル一覧: query-db-rules・query-db-specs・update-db-rules・update-db-specs・update-db-links・resolve-db-ids",
-    "query 系の引数 {task} は必須で、空や空白だけなら明示エラーにする",
-    "query 系の実行フローは doc-link:query-docs を 1 回呼び、結果を Required documents: 形式へ整える",
-    "query 系は継承型検索 SKILL で、allowed-tools と args の制約を持つ",
-    "update 系は引数なしで、dprint 適用、DLID 付与、参照の title 記入、索引構築の順に進む",
-    "対象集合の正は .doc_structure.yaml で、渡した対象指定が索引の desired state になる",
-    "doc-link の SKILL を起動できることが前提で、起動できなければ失敗し grep による代替検索はしない",
-    "テストと lint の一覧（wrapper の透過性・索引整備の境界・query SKILL の配線など）"
+    "概要: 検索・索引生成は doc-link に委譲し、forge は実装しない",
+    "スキル一覧: query-db-rules / query-db-specs / update-db-rules / update-db-specs / update-db-links / resolve-db-ids / find-db-referrers の役割と user-invocable",
+    "query 系の引数 {task} と、空のときの明示エラー",
+    "query 系の実行フロー: doc-link:query-docs を 1 回呼び、結果を整える",
+    "出力契約: Required documents: 形式のパスリスト",
+    "SKILL 契約: 継承型検索 SKILL、allowed-tools、args の限定",
+    "update 系の実行フロー: 索引入力の準備、DLID 付与、title 記入、索引構築",
+    "desired-state: 対象集合の正は .doc_structure.yaml",
+    "前提: doc-link の SKILL を起動できること",
+    "テスト: 関連する test と lint の一覧"
   ],
   "tasks": [
-    "forge の文書検索ラッパー SKILL の設計・変更",
-    "query-db-rules・query-db-specs の実装・修正",
-    "update-db-rules・update-db-specs の実装・修正",
-    "doc-link との連携方式の確認",
-    "検索・索引更新 SKILL のレビュー",
-    "検索系 SKILL のテスト・lint の追加"
+    "文書検索ラッパー SKILL の設計・改修",
+    "query-db-rules / query-db-specs の実装・修正",
+    "update-db-rules / update-db-specs の実装・修正",
+    "doc-link との連携の設計",
+    "検索 SKILL の呼び出し側（args の書き方）の確認",
+    "resolve-db-ids / find-db-referrers の利用箇所の確認"
   ],
   "title": "DES-001 文書検索ラッパー（forge → doc-link）設計書"
 }

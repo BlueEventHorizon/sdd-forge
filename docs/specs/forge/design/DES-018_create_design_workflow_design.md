@@ -128,9 +128,10 @@ flowchart TD
 
 ### Phase 5: 整合性の確認 DLID-15encjhkfnbk
 
-| Step | 内容                                                                                                                  |
-| ---- | --------------------------------------------------------------------------------------------------------------------- |
-| 5.1  | `design_method.md` の Step 6 に従い、詳細設計の要件へのリンクで要件と設計の対応を確かめ、チェック項目を満たすまで直す |
+| Step | 内容                                                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 5.1  | `design_method.md` の Step 6 に従い、詳細設計の要件へのリンクで要件と設計の対応を確かめ、チェック項目を満たすまで直す          |
+| 5.2  | 要件漏れを `trace_links.py` と `/forge:find-db-referrers` で求め、0 件になるまで設計を直す（[DES-074][des-074]「漏れの検出」） |
 
 ### Phase 6: AI レビューとユーザーレビュー DLID-ne34jaxpqn0q
 
@@ -195,3 +196,4 @@ flowchart TD
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
 [des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
+[des-074]: DES-074_plan_format_design.md "03cdd6f48cc5 DLID-42wh7646hjhq"

@@ -243,6 +243,26 @@ Phase 2 でできた基本設計の観点から、既存の実装と設計パタ
 
 `design_method.md` の Step 6 に従い、詳細設計の要件へのリンクで要件と設計の対応を確かめ、チェック項目を全て満たすまで設計を直す。Step 6 が求める「別のエージェントによる確認」と「人の承認」は Phase 6 が担う。
 
+要件漏れ（設計書のどの節からも参照されていない要件の節）は、次の手順で機械的に求める。設計書の見出しに文書検索の識別子が無いと、参照している設計の節を決められないので、先に `/forge:update-db-specs` を実行して識別子を付ける。
+
+1. 探す識別子を求める:
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" targets --feature "{feature}"
+   ```
+
+2. 返った `requirement_section_ids` を空白区切りで並べ、Skill ツールで `/forge:find-db-referrers specs {識別子の並び}` を 1 回起動する。`requirement_section_ids` が空のときは起動せず、要件の節が無いことを利用者へ報告して止まる
+3. 要件漏れを求める（`{明細}` は `/forge:find-db-referrers` が返した `detail_path`）:
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" --referrers-file "{明細}"
+   ```
+
+- 終了コード 1 のときは、`errors` を報告して止まる
+- `requirement_omissions` があれば、その要件を受ける設計の節を書いてリンクし、手順 1 からやり直す。要件を外すかは利用者が要件定義書の側で決めることであり、設計では外さない
+- `unclassified_documents`（`spec_type` を持たない文書）は、漏れを数えられない文書として、利用者へ報告する
+- `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する。`/forge:find-db-referrers` が読めなかった文書を報告したときも同じである
+
 ---
 
 ## Phase 6: AI レビューとユーザーレビュー

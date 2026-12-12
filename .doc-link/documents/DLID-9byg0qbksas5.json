@@ -1,24 +1,24 @@
 {
-  "applied_hash": "e91cbdba375503f252cde8074204777f49b54fce92e06661e4675660166adc5d",
-  "content_hash": "e91cbdba375503f252cde8074204777f49b54fce92e06661e4675660166adc5d",
+  "applied_hash": "d318c7706d7a3ec17b875e24b6cfd6bcd5c75d545b34e22668e328dec5829907",
+  "content_hash": "d318c7706d7a3ec17b875e24b6cfd6bcd5c75d545b34e22668e328dec5829907",
   "doc_link_id": "DLID-9byg0qbksas5",
   "keywords": [
-    "ADR-091",
     "関連選定係",
     "rules-query-worker",
-    "内蔵ドキュメント検索",
     "Bash",
     "read-only",
-    "return value",
-    "script 経由の JSON",
+    "内蔵ドキュメント検索",
     "agent データ受け渡し規範",
-    "受け渡し係の照合"
+    "JSON",
+    "終了の値",
+    "ADR",
+    "DES-090"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/adr/ADR-091_forge.md",
-  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only で return value 返却の構成から、Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その根拠・代替案の棄却理由・影響を記録する。",
+  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only から Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その理由・代替案・影響を記録する。",
   "references": [
     {
       "check": {
@@ -28,7 +28,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "d359747d755f",
       "recorded_path": "../../../rules/forge_agent_data_exchange_rules.md",
       "source_section_id": null,
       "target_doc_id": "DLID-7zh3q09p2acs",
@@ -36,16 +35,15 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/agent-review/design/DES-096_agent_review_backend_detail_design.md",
+        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
         "result": "match",
         "scope": "docs/specs/agent-review/design"
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "437131472615",
-      "recorded_path": "../../agent-review/design/DES-096_agent_review_backend_detail_design.md",
+      "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md",
       "source_section_id": null,
-      "target_doc_id": "dl-d01exn",
+      "target_doc_id": "DLID-rzp2zxe38068",
       "target_section_id": null
     },
     {
@@ -56,7 +54,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "02eb53006efc",
       "recorded_path": "../design/DES-022_parallel_agent_output_contract_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5h7wqxcknyha",
@@ -70,7 +67,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "548a88fc5670",
       "recorded_path": "../design/DES-090_builtin_docs_search_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-m0zzg6nfe1sf",
@@ -84,7 +80,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "a3ff9ee668e2",
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -93,7 +88,7 @@
   ],
   "sections": [
     {
-      "content_hash": "0ab136dec792498df407608e5ea0f61820fe8b024a1917938b8f653f86ae8b79",
+      "content_hash": "320e141ab7c392c27397aa3570646a93b5b419b444768cdb42751157daa87c10",
       "heading": "1.3 検討した代替案",
       "position": 4,
       "section_id": "DLID-kt22z81n4t27"
@@ -105,10 +100,10 @@
       "section_id": "DLID-4rm0pqtv0j81"
     },
     {
-      "content_hash": "552c829debf4fa7cd8599f46711ebc4f4fda27a94ad771c47ee41f913845bf67",
-      "heading": "1.2 決定",
-      "position": 3,
-      "section_id": "DLID-xpjcrcmwf6aj"
+      "content_hash": "41dc20ed01dc5b9dd5dbea00259cbae96c5de2a70409b8f2189b0b0ddd5bb38e",
+      "heading": "ADR-091 forge の決定記録",
+      "position": 0,
+      "section_id": "DLID-nw62e7j4zbar"
     },
     {
       "content_hash": "84aef3ca7f320e3a26284e50097eda688f3f3449cb45bbcb388d45f0294a78c2",
@@ -117,35 +112,34 @@
       "section_id": "DLID-4d5ynpb3kd0m"
     },
     {
-      "content_hash": "868c1ca91b507961e51ffe7e8c6f6be08f64f9a714c30508cd6e0145a2b2a270",
-      "heading": "ADR-091 forge の決定記録",
-      "position": 0,
-      "section_id": "DLID-nw62e7j4zbar"
+      "content_hash": "86e8e15385670cae00872ef2f56ccd429680cb299e3414e292d6ffe077e4b7f8",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "DLID-xpjcrcmwf6aj"
     },
     {
-      "content_hash": "d2f6a8ece313c5a05a0d77954f7855bbcc239045dbf237d48845ddaa9fd50cae",
+      "content_hash": "ad397c98f9f3beb37568d5e5893202a1f295f30c56e96c36b27d7217b885d848",
       "heading": "1. 内蔵ドキュメント検索の関連選定係を、Bash を持ち script 経由で結果を渡す構成にする",
       "position": 1,
       "section_id": "DLID-wjpj3mxgggen"
     }
   ],
   "summary": [
-    "従来の関連選定係は Bash を持たない read-only 設計で、lint が検査していた",
-    "agent データ受け渡し規範は、識別値だけを運び、依頼と結果を script が JSON で書くことを求める",
-    "この型を使うには関連選定係が Bash を持つ必要がある",
-    "将来「read-only に戻し return value で返せばよい」と提案される見込みがあり、その誤りを記録する",
+    "コンテキスト: 従来の read-only 設計と、agent データ受け渡し規範が求める script 経由の受け渡しとの食い違い",
     "要件へ戻さず設計書に書く理由と、利用者の承認の引用",
-    "決定: tools に Bash を持ち、結果を script 経由の JSON で受け渡す",
+    "決定: 関連選定係の tools に Bash を持たせ、結果を script 経由の JSON で受け渡す",
+    "受け渡しは検索 ID だけを運び、依頼と結果は script が JSON で書き、成否は終了の値で表す",
     "書き込みの禁止は Role 制約と受け渡し係の照合（内蔵索引のパスに限る）が支える",
-    "代替案（read-only のまま return value で返す）は、受け渡しの型が 2 種類になるため棄却",
-    "影響: 受け渡しの型が他の agent（実装戦略・ADR・レビュー）と同じになる"
+    "構成は DES-072 の reviewer と同じ",
+    "代替案: read-only のまま return value で返す案と、その棄却理由",
+    "影響: 受け渡しの型が他の agent と揃う"
   ],
   "tasks": [
-    "関連選定係（rules-query-worker）の設計・実装の変更",
-    "内蔵ドキュメント検索の設計レビュー",
+    "内蔵ドキュメント検索の関連選定係の設計・変更",
     "agent の tools 構成（Bash の有無）の判断",
-    "agent データ受け渡し規範に沿った agent の実装",
-    "read-only 設計への差し戻し提案の検討"
+    "agent と script の間のデータ受け渡しの設計",
+    "read-only に戻す提案のレビュー",
+    "DES-090 の実装・レビュー"
   ],
   "title": "ADR-091 forge の決定記録"
 }

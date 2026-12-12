@@ -1,23 +1,24 @@
 {
-  "applied_hash": "4f741653504dcb68f92c7efade40381532d313530971e8c510903d1c9b18a1dd",
-  "content_hash": "4f741653504dcb68f92c7efade40381532d313530971e8c510903d1c9b18a1dd",
+  "applied_hash": "a1370224ac439cd976e23931975a6d992d300aa68e632425b0d8c7b0d36a67f9",
+  "content_hash": "a1370224ac439cd976e23931975a6d992d300aa68e632425b0d8c7b0d36a67f9",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
-    "計画書レビュー",
-    "レビュー基準",
+    "plan レビュー基準",
     "plan.json",
-    "SSOT参照",
-    "design_section_ids",
-    "temporary-feature",
+    "SSOT 参照",
     "P1 P2 P3",
+    "追加 feature",
+    "temporary-feature",
+    "design_section_ids",
     "recommendation",
-    "create_issue"
+    "create_issue",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_plan.md",
-  "purpose": "計画書（plan.json）をレビューする際に、どの委譲先文書をどの順で照合し、どう判定するかを定める基準。P1〜P3 の優先順位、チェック順、recommendation の判定ルールを示す。",
+  "purpose": "plan.json をレビューするときの観点と照合順を、委譲先文書の一覧と P1・P2・P3 のチェック順、判定ルールとして示す。規範本体は持たず、重大度は委譲先 principles に従う。",
   "references": [
     {
       "check": {
@@ -55,7 +56,7 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "f96751069bc7",
+      "recorded_content_hash": "aaf6ea03009d",
       "recorded_path": "../plan_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
@@ -148,6 +149,12 @@
   ],
   "sections": [
     {
+      "content_hash": "1853f8f442a024f76954743377bc53c9d4c24e69359d7625b81b8fdf526fa1db",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-a05t66c2p4ec"
+    },
+    {
       "content_hash": "2676bc28ddaf91de8ca29bd7bd1094b3819e9e2721961bb51d9584dceac38b35",
       "heading": "`recommendation: create_issue` の 3 条件",
       "position": 4,
@@ -160,41 +167,34 @@
       "section_id": "DLID-8yw9833k97tn"
     },
     {
-      "content_hash": "502cd86ccb927f468300f97ac46b8594a4e66664a2572fdd7bdab0463c6c4696",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-a05t66c2p4ec"
-    },
-    {
-      "content_hash": "995fcbdb3ac2fa817458d76c39618e5a75ba18ad81da7fbafa13efce99a90c38",
+      "content_hash": "69f190f60fca8e86db24b8e61c07763c1147c3fe33d17ccb6f0ebe3a3e068715",
       "heading": "plan レビュー基準",
       "position": 0,
       "section_id": "DLID-yk277h9z9t3b"
     },
     {
-      "content_hash": "99ccde1a9fd1df1277db0a177336fab831b219be1ab87d48283b47c595c8cfb0",
+      "content_hash": "787d08577ef006c20bfc156983afae28032779ed833dc29d97005a9bf55e6a14",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-n3jvsdm4v0j1"
     }
   ],
   "summary": [
-    "委譲先の SSOT 文書一覧（P1 は plan_principles_spec.md・additive_development_spec.md・関連設計書と要件定義書ほか、P2 は矛盾検出、P3 は spec_priorities_spec.md）",
-    "重大度は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
-    "P1 の照合順（タスク内容の原則、要件・設計との対応、プロジェクト固有 rules）",
-    "追加 feature の判定（タスクの design_section_ids が指す節を持つ設計書または要件定義書の feature_type: temporary-feature）",
-    "計画書は frontmatter を持たず、その欠如を指摘しない",
-    "P2 矛盾・齟齬の検出（タスクと要件・設計の矛盾、依存順序矛盾）と追加 feature の除外規定",
-    "P3 不要な複雑化（タスク粒度の過剰分割等）を Yes/No で判定する手順",
-    "recommendation（fix / create_issue / skip）の採用条件",
-    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
+    "P2 の矛盾検出と P3 の不要な複雑化判定の委譲先",
+    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature 判定は、design_section_ids が指す節を持つ文書の feature_type: temporary-feature で行う",
+    "追加 feature の P2 除外規定（旧仕様との相反は差分宣言として矛盾扱いしない）",
+    "recommendation の採用条件（fix・create_issue・skip）",
+    "create_issue の 3 条件（該当規定なし、再発性または客観性、明文化可能粒度）"
   ],
   "tasks": [
-    "計画書のレビュー",
-    "plan レビューの review_packet 構築",
-    "追加 feature の計画書の確認",
-    "タスク間の依存順序の検証",
-    "計画書レビューでの recommendation 判定"
+    "計画書（plan.json）のレビュー",
+    "計画書レビュー基準の整備・改訂",
+    "レビュー指摘の recommendation 判定",
+    "追加 feature の計画書の矛盾判定",
+    "計画書の不要な複雑化の判定"
   ],
   "title": "plan レビュー基準"
 }

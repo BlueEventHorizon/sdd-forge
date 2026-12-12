@@ -13,13 +13,13 @@
 1. **1 回目**: タスクの `required_files` を、そのまま加える。`design_section_ids` と
    `required_documents` を、解決すべき識別子として返す
 2. **2 回目**: `required_documents` の各文書のパスを加える。`design_section_ids` の各節の位置を
-   `design_sections` とし、節を持つ設計書のパスを加える。各設計の節の本文が使うリンクのうち、
-   定義の title に識別子を持つものの識別子を、解決すべき識別子として返す
+   `design_sections` とし、節を持つ設計書のパスを加える。各設計の節の本文に直書きされた識別子と、
+   本文が使うリンクのうち定義の title に識別子を持つものの識別子を、解決すべき識別子として返す
 3. **3 回目**: 2 回目の識別子のうち、パスの種別（`.doc_structure.yaml` の宣言）が要件定義書である
    ものを加える。節は、要件の節の位置として `requirement_sections` に載せる。要件定義書でないもの
-   （ルール・ADR 等）は加えない。加えた設計書・要件定義書ごとに、組になる全体の文書
-   （`spec_type` が `_basic`）を加える。`spec_type` を持たない文書（移行前の文書）は全体を含むので、
-   その文書だけで足りる。その文書を `unclassified_documents` で返す
+   （ルール・ADR 等）は加えない。加えた設計書・要件定義書ごとに、同じ feature の組になる基本の文書
+   （`spec_type` が `_basic`）を加える。組になる基本の文書が無ければ加えない（問題にしない）。feature の
+   外にある基本の文書（プロジェクト全体の基本設計など）は、計画書のタスクの `required_documents` が指す
 4. 重複を除き、実在しないパスの一覧を返す
 
 補い（既存コードと、タスクに応じた実装ルール）は、この script では行わない。
@@ -27,7 +27,7 @@
 
 ## 標準出力
 
-0 のとき、結果の JSON（`status: ok`）。識別子を解決できない、組になる全体の文書が無い、
+0 のとき、結果の JSON（`status: ok`）。識別子を解決できない、
 実在しないパスがある、といった事実は、完了を妨げない結果の内容であり、`problems` に載せて 0 で返す。
 オーケストレータは、`problems` があれば、任せる前にエラーとして扱い、失敗にする。
 
@@ -35,7 +35,6 @@
 - `paths`: 重複を除いたパスの配列（プロジェクトルートからの相対パス）
 - `design_sections`・`requirement_sections`: 節の位置 `{"id", "path", "heading", "start_line",
   "end_line"}` の配列。行番号は 1 始まりで、`end_line` の行を含む
-- `unclassified_documents`: `spec_type` を持たない設計書・要件定義書のパスの配列
 - `missing_paths`: 実在しないパスの配列
 - `problems`: 上の事実を自然文にした配列（無ければ空）
 
@@ -63,6 +62,7 @@ sys.path.insert(0, str(_SCRIPTS))
 sys.path.insert(0, str(_SCRIPTS / "plan"))
 sys.path.insert(0, str(_SCRIPTS / "doc_structure"))
 from markdown_links import referenced_identifiers  # noqa: E402
+from markdown_sections import direct_identifiers  # noqa: E402
 from plan_contract import load_plan, validate_task, PlanContractError  # noqa: E402
 from resolve_doc_structure import (  # noqa: E402
     find_project_root,
@@ -70,7 +70,7 @@ from resolve_doc_structure import (  # noqa: E402
     match_path,
     validate_doc_structure,
 )
-from spec_type import SPEC_TYPES, basic_documents, read_spec_type  # noqa: E402
+from spec_type import basic_documents  # noqa: E402
 
 SPECS_CATEGORY = "specs"
 DESIGN_DOC_TYPE = "design"
@@ -193,7 +193,7 @@ def collect_required_reading(plan, task_id, project_root, resolved_items=None):
     first = list(dict.fromkeys(task["design_section_ids"] + task["required_documents"]))
     pending = [i for i in first if i not in resolved]
     if pending:
-        return _result(pending, paths, [], [], [], project_root, problems), []
+        return _result(pending, paths, [], [], project_root, problems), []
 
     for identifier in task["required_documents"]:
         item = resolved[identifier]
@@ -205,7 +205,7 @@ def collect_required_reading(plan, task_id, project_root, resolved_items=None):
         _add(paths, item["path"])
 
     linked = []
-    specs = []  # (パス, 種類) の組。組になる全体の文書を求める対象
+    specs = []  # (パス, 種類) の組。組になる基本の文書を求める対象
     for identifier in task["design_section_ids"]:
         item = resolved[identifier]
         if not _usable(identifier, item, "設計の節", problems):
@@ -226,16 +226,17 @@ def collect_required_reading(plan, task_id, project_root, resolved_items=None):
         specs.append((item["path"], DESIGN_DOC_TYPE))
         lines = _read_lines(project_root, item["path"], problems)
         if lines is not None:
-            for found in referenced_identifiers(
-                lines, item["start_line"] - 1, item["end_line"]
-            ):
+            start, end = item["start_line"] - 1, item["end_line"]
+            direct = [i for i, _ in direct_identifiers(lines, start, end)]
+            for found in direct + referenced_identifiers(lines, start, end):
+                # 節自身の識別子は、見出しの行にあるので直書きに入らない
                 if found not in linked and found not in first:
                     linked.append(found)
 
     pending = [i for i in linked if i not in resolved]
     if pending:
         return (
-            _result(pending, paths, design_sections, [], [], project_root, problems),
+            _result(pending, paths, design_sections, [], project_root, problems),
             [],
         )
 
@@ -251,25 +252,13 @@ def collect_required_reading(plan, task_id, project_root, resolved_items=None):
         _add(paths, item["path"])
         specs.append((item["path"], REQUIREMENT_DOC_TYPE))
 
-    unclassified = []
     for path, doc_type in list(dict.fromkeys(specs)):
-        value, problem = read_spec_type(Path(project_root) / path)
-        if problem:
-            problems.append(problem)
-        elif value is None:
-            if path not in unclassified:
-                unclassified.append(path)
-        elif value not in SPEC_TYPES[doc_type]:
-            problems.append(
-                f"{path} の spec_type {value!r} は、{doc_type} の文書の値ではありません"
-            )
-        elif value == SPEC_TYPES[doc_type][1]:
-            found, found_problems = basic_documents(
-                config, project_root, path, doc_type
-            )
-            problems.extend(found_problems)
-            for basic in found:
-                _add(paths, basic)
+        found, found_problems = basic_documents(config, project_root, path, doc_type)
+        for problem in found_problems:
+            if problem not in problems:
+                problems.append(problem)
+        for basic in found:
+            _add(paths, basic)
 
     return (
         _result(
@@ -277,7 +266,6 @@ def collect_required_reading(plan, task_id, project_root, resolved_items=None):
             paths,
             design_sections,
             requirement_sections,
-            unclassified,
             project_root,
             problems,
         ),
@@ -290,7 +278,6 @@ def _result(
     paths,
     design_sections,
     requirement_sections,
-    unclassified,
     project_root,
     problems,
 ):
@@ -302,7 +289,6 @@ def _result(
         "paths": paths,
         "design_sections": design_sections,
         "requirement_sections": requirement_sections,
-        "unclassified_documents": unclassified,
         "missing_paths": missing,
         "problems": problems,
     }

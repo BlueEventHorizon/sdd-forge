@@ -1,24 +1,24 @@
 {
-  "applied_hash": "c3ce797ca50db06f89a1bdfb8ea4f7faefeb4a24a518f64987b34e2fa6b1df11",
-  "content_hash": "c3ce797ca50db06f89a1bdfb8ea4f7faefeb4a24a518f64987b34e2fa6b1df11",
+  "applied_hash": "4d9af59e501d5cdfd483f39f15083c5af164a2b26bd7c9fda168e0a41ade9393",
+  "content_hash": "4d9af59e501d5cdfd483f39f15083c5af164a2b26bd7c9fda168e0a41ade9393",
   "doc_link_id": "DLID-pdvdjb49qpr4",
   "keywords": [
     "設計手法",
     "基本設計",
     "詳細設計",
     "シナリオ表",
-    "クラス図",
     "シーケンス図",
     "モジュール表",
     "共有データ定義",
-    "契約",
-    "要件の識別子の直書き"
+    "識別子の直書き",
+    "EARS",
+    "責務"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_method.md",
-  "purpose": "要件を責務・振る舞い・契約・成熟度の視点で設計へ書き換える手順と成果物を定め、要件の節の識別子の直書きによる要件と設計の対応づけ、整合性の確認方法を示す。",
+  "purpose": "要件を設計へ書き換える手順（Step 0 から Step 6）と成果物を定める。責務・振る舞い・契約・成熟度の 4 視点、基本設計と詳細設計の分離、要件の識別子の直書きによる対応を扱う。",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_content_hash": "2dd66ba1b421",
+      "recorded_content_hash": "43caf0d69351",
       "recorded_path": "document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -89,10 +89,16 @@
       "section_id": "DLID-18gchftd1fcj"
     },
     {
-      "content_hash": "5d093d9ef4e03b1cfe1a841784bd898d6a2cfa18b713e1cc1cbf139ed1019603",
-      "heading": "Step 6. 整合性を確かめる",
-      "position": 22,
-      "section_id": "DLID-4zxhg4w3945v"
+      "content_hash": "46feac86bcc2f25a72c05b803299cdbfdc03a3596442c4f46d55127427747d20",
+      "heading": "3. 手順",
+      "position": 13,
+      "section_id": "DLID-3bf8qxycwmnk"
+    },
+    {
+      "content_hash": "546a435817275844c97ed7f81bc2d3fa7c4f4cff27dfa9fa95b9892d3a58e905",
+      "heading": "2.4 要件の参照",
+      "position": 12,
+      "section_id": "dl-yrgrx8"
     },
     {
       "content_hash": "6423e1eff60792c730b4fe20941db12ae19b737b380e0a8e481c6b9ab7b1b3ff",
@@ -113,6 +119,18 @@
       "section_id": "DLID-js6jjce3a70f"
     },
     {
+      "content_hash": "7515e3cbd210aca9001f6f11950fe88a2c894ffee1bb9246d94540ef7b76c94c",
+      "heading": "2. 入力と成果物",
+      "position": 8,
+      "section_id": "DLID-3d7bb1b9mew2"
+    },
+    {
+      "content_hash": "893b6db279bf2da4dc9b29c380ab58ea6337886b704baee6e4c8c1c7130fb32e",
+      "heading": "設計手法",
+      "position": 0,
+      "section_id": "DLID-m5jc8yfneyk6"
+    },
+    {
       "content_hash": "895b56ca72d71dfed239b950717bf8f8398a3a030432681ada0ac4c91e97ac7a",
       "heading": "Step 2. 責務を見つけ、クラスとして定義する（設計の起点）",
       "position": 16,
@@ -131,6 +149,12 @@
       "section_id": "DLID-2by11g51g1r4"
     },
     {
+      "content_hash": "98ff3a520f80798f4e0957d15156cff48389033125c193998718674a37b5d107",
+      "heading": "Step 6. 整合性を確かめる",
+      "position": 22,
+      "section_id": "DLID-4zxhg4w3945v"
+    },
+    {
       "content_hash": "9b177ed47e5791f6abe6b990a8012f245c59e606c56c9eb11b12268b8c8b757c",
       "heading": "Step 1. 要件をシナリオとして読む",
       "position": 15,
@@ -143,16 +167,10 @@
       "section_id": "DLID-dx3d11qdfxqe"
     },
     {
-      "content_hash": "a60c32d78b74550e5fbeef8654b5e4dd71ff3417df5e0288a95bdbda94c048b5",
-      "heading": "2.4 要件の参照",
-      "position": 12,
-      "section_id": "dl-yrgrx8"
-    },
-    {
-      "content_hash": "b06dbe2c35dfb927caf52a77c50327f49e1d13d7e9d2c7730806e742c1f37648",
-      "heading": "設計手法",
-      "position": 0,
-      "section_id": "DLID-m5jc8yfneyk6"
+      "content_hash": "a255095133c12516ac7ac890657566c5ff006d818cc0c52bdac9c97fd6df6c78",
+      "heading": "2.3 基本設計と詳細設計",
+      "position": 11,
+      "section_id": "dl-csqnzz"
     },
     {
       "content_hash": "b44cd5822f2e80b26bc8ae12f2df12a5feea2d842413bd5b7062ba02053bfb71",
@@ -173,34 +191,16 @@
       "section_id": "DLID-wyfmjtgwcr78"
     },
     {
-      "content_hash": "c1700a6a764dd6d6433a9ef46417d2e46ee0395071752edb287d0b2c6a26a3b1",
-      "heading": "2.3 基本設計と詳細設計",
-      "position": 11,
-      "section_id": "dl-csqnzz"
-    },
-    {
       "content_hash": "c701fa09831afc5361c78c53c57ed83c90970922cb0f7891eca9b580c7d75285",
       "heading": "2.1 入力（既にあるもの）",
       "position": 9,
       "section_id": "DLID-a1b6j1y0cqma"
     },
     {
-      "content_hash": "c9c09997eae6dae3d424fd4658e76e4368c07e8bced57f3461bc718947058f59",
-      "heading": "2. 入力と成果物",
-      "position": 8,
-      "section_id": "DLID-3d7bb1b9mew2"
-    },
-    {
       "content_hash": "edc2d2d8cc4e874028855f8aead0c2a24f874b70f5bdcac2caec8beb6a03f7d4",
       "heading": "4. 設計の範囲",
       "position": 23,
       "section_id": "DLID-6zgrrevpyemg"
-    },
-    {
-      "content_hash": "f281feb7cb5088f55f79c93c611b88ecea15fca20cafd67104afe603b4a6954a",
-      "heading": "3. 手順",
-      "position": 13,
-      "section_id": "DLID-3bf8qxycwmnk"
     },
     {
       "content_hash": "fe9addb066216f6ae82c49ecd409a2fd5caafbb60234d4e270a69efeb9d0ba9c",
@@ -210,26 +210,25 @@
     }
   ],
   "summary": [
-    "要件が設計になり得る理由と、責務・振る舞い・契約・成熟度の4視点",
-    "クラス名を責務にする理由、アクターの選び方、自己メッセージ、契約の考え方",
-    "入力（要件・用語集・非機能要件・プロジェクトのルール）と成果物の一覧",
-    "基本設計と詳細設計を別文書に分ける区分と、spec_type による表示",
-    "要件の節の識別子を設計書へ直書きする規則と、基本設計での例外",
-    "Step 0〜1: 入力を読み、EARS 記法の型でシナリオ表にする",
-    "Step 2〜3: 責務をクラスとして定義し、シーケンス図で要件を演じる",
-    "Step 4: 共有データ定義とモジュール表で契約を書く",
-    "Step 5〜6: 詳細設計と、要件漏れ・設計漏れ検出を含む整合性チェックリスト",
-    "設計の範囲と、実装計画への成果物の引き渡し"
+    "要件を責任者への責務割り当てと協調の明示として設計に書き換える考え方と、責務・振る舞い・契約・成熟度の 4 視点",
+    "クラス名を責務にする理由、クラス図とシーケンス図の両方を書く理由、アクターの選び方、自己メッセージ、契約の意義",
+    "入力（要件・用語集・非機能要件・プロジェクトのルール）と、シナリオ表・クラス定義・シーケンス図・共有データ定義・モジュール表・詳細設計などの成果物",
+    "基本設計と詳細設計の分離、spec_type による種別、読まれ方、同じ feature の組の対応",
+    "設計書は要件の節の識別子を詳細設計に直書きし、要件と設計の対応を機械が数える印とする",
+    "Step 0 から Step 1 で入力を読み解き、EARS 記法の型でシナリオ表を作る",
+    "Step 2 から Step 4 で責務のクラス化、シーケンス図による演習、共有データ定義とモジュール表による契約の記述を行う",
+    "Step 5 で手段・構造・ライブラリ・アルゴリズム・動作の原理を詳細化する",
+    "Step 6 の整合性確認は、要件漏れと要件にない設計の候補を直書きから検出し、チェックリストで往復する",
+    "設計の範囲は設計までで、実装計画への入力としてモジュール表の行や節の識別子などを渡す"
   ],
   "tasks": [
-    "設計書の新規作成",
-    "基本設計の作成（クラス図・シーケンス図・契約）",
-    "詳細設計の作成",
-    "要件から設計へのシナリオ表の作成",
-    "設計書へ要件の識別子を直書きする作業",
-    "設計書のレビュー",
-    "要件漏れ・設計漏れの検出",
-    "モジュール表・共有データ定義の作成"
+    "要件からの設計書の作成",
+    "基本設計と詳細設計の書き分け",
+    "シナリオ表・クラス図・シーケンス図の作成",
+    "共有データ定義・モジュール表の作成",
+    "設計書への要件の識別子の直書き",
+    "設計書のレビューと整合性確認",
+    "設計から実装計画への引き継ぎ"
   ],
   "title": "設計手法"
 }

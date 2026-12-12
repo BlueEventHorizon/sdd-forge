@@ -1,16 +1,16 @@
 {
-  "applied_hash": "aaf6ea03009d72210d64a5c74ae96fa303983f9352d2dd578e42819bd2c5a0d1",
-  "content_hash": "aaf6ea03009d72210d64a5c74ae96fa303983f9352d2dd578e42819bd2c5a0d1",
+  "applied_hash": "5d376b9085bbbc01a86605f9cc3a50ac87a5bd887822933fc4290d2d51511f69",
+  "content_hash": "5d376b9085bbbc01a86605f9cc3a50ac87a5bd887822933fc4290d2d51511f69",
   "doc_link_id": "DLID-t8jcg5jkb5mj",
   "keywords": [
     "計画書",
-    "plan.json",
     "tasks",
     "design_section_ids",
     "required_documents",
     "required_files",
-    "build_check",
     "タスクグループ",
+    "build_check",
+    "depends_on",
     "トレーサビリティ",
     "受け入れ基準"
   ],
@@ -18,7 +18,7 @@
     "result": "success"
   },
   "path": "plugins/forge/docs/plan_principles_spec.md",
-  "purpose": "プロジェクト固有のルールが無いときに使う、計画書（{feature}_plan.json）の汎用作成原則。構成、設計の節の識別子による対応、タスク設計、必読フィールド、グループ化、依存、受け入れ基準、テスト、トレーサビリティ、重大度を定める。",
+  "purpose": "プロジェクト固有のルールが無い場合に使う、計画書（JSON）の汎用作成原則。構成・設計の節の指し方・タスク粒度・必読・グループ化・依存・受け入れ基準・テスト・トレーサビリティ・重大度を定める。",
   "references": [
     {
       "check": {
@@ -42,7 +42,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "84ff1f633bc8",
+      "recorded_content_hash": "aa9675512a7f",
       "recorded_path": "document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -97,12 +97,6 @@
       "section_id": "DLID-7c62r93g2733"
     },
     {
-      "content_hash": "1e878f4d10314887b84e178f9b622ce22759c18cc49394b29ce364aece4401ea",
-      "heading": "重大度カタログ",
-      "position": 29,
-      "section_id": "DLID-mpf05ws34t7a"
-    },
-    {
       "content_hash": "206152e9bacf040ecd7f621e14b2579b976167fddca507a3396d39228db3eeb1",
       "heading": "依存関係管理",
       "position": 15,
@@ -127,16 +121,10 @@
       "section_id": "DLID-mdkq79c4qd6p"
     },
     {
-      "content_hash": "35cce6c68023919a1f1c2cc3da6b05caa2544ac864b30149654ffe81c2f750aa",
-      "heading": "必読のフィールドの仕様",
-      "position": 8,
-      "section_id": "DLID-j3d40t180zkp"
-    },
-    {
-      "content_hash": "423915d551c5e4ac5578f7792ada0d9e3a896f4f1cb92e0ea72b3f5ad36d9ec4",
-      "heading": "トレーサビリティ規範",
-      "position": 26,
-      "section_id": "DLID-c56jyqmjpqne"
+      "content_hash": "464d8cb0ed102140442ab779f80a2ec4f3e85d485cc3afd97a59766e1137e5d0",
+      "heading": "設計の節の指し方 [CRITICAL]",
+      "position": 5,
+      "section_id": "dl-msgns8"
     },
     {
       "content_hash": "49d282ffb7700d2ea69116c6ef11c74da32a4e7f2a09e408ca665f1b18629eb1",
@@ -145,10 +133,22 @@
       "section_id": "DLID-9e2r2530nhe4"
     },
     {
-      "content_hash": "52c0600b33336abdf81e315cd2760a147f694ec59d6f85d7e14ef69315cf2e0f",
-      "heading": "計画書の構成ルール",
-      "position": 3,
-      "section_id": "DLID-ghcj7v176j0d"
+      "content_hash": "4d403ba29814e8e425f155c6a1ee40bfc33ffcd6f04d68c32856e92fd77dd837",
+      "heading": "規範",
+      "position": 27,
+      "section_id": "DLID-nd1nmnd49a3w"
+    },
+    {
+      "content_hash": "4fbd55724ab1e8ed831cdaaaddd4f6a8137ea9cc1fbc1f1260ce5f012dfe6787",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
+    },
+    {
+      "content_hash": "51edcfb2dba2eeccc632740427632cc8583f9eaddbcc861721d5c5b703dbf4e8",
+      "heading": "重大度カタログ",
+      "position": 29,
+      "section_id": "DLID-mpf05ws34t7a"
     },
     {
       "content_hash": "5371d496a7747499559c7a63affa97d954276085b0b1ed6af3a959973147b7c1",
@@ -199,12 +199,6 @@
       "section_id": "DLID-ec9yzsk5466p"
     },
     {
-      "content_hash": "877b498a6eac6c1febb9ffdf8483946dfc1242e964aaf9e841da63a142880ba1",
-      "heading": "設計の節の指し方 [CRITICAL]",
-      "position": 5,
-      "section_id": "dl-msgns8"
-    },
-    {
       "content_hash": "937de0b041f80931e67033bc5c241a67959687e73f2d1124c99854702241aa2c",
       "heading": "グループサイズ（判断の観点）",
       "position": 11,
@@ -229,16 +223,16 @@
       "section_id": "DLID-08e6yj4j4ym4"
     },
     {
+      "content_hash": "a11a1b70c5dc3348a5f0015ed822893cce74c93c62a2d48ddca2bbcbb8576b53",
+      "heading": "トレーサビリティ",
+      "position": 37,
+      "section_id": "DLID-46hanxbahxpq"
+    },
+    {
       "content_hash": "aa49e6dc59cd1ec816eca5a75fe98310a3e4e4ae08e86ec6ae7e30ff01a48711",
       "heading": "暗黙依存検出規範",
       "position": 23,
       "section_id": "DLID-cddhn86t5efr"
-    },
-    {
-      "content_hash": "b023464fcf82265935f04e0e2b55dc539bf48c3425cfb4ed724d15a842573dca",
-      "heading": "規範",
-      "position": 27,
-      "section_id": "DLID-nd1nmnd49a3w"
     },
     {
       "content_hash": "bc2f005a52e82f8fc8a7fb00335b389a3e66bb54fd2b79f3f6e611d1a7079714",
@@ -259,6 +253,12 @@
       "section_id": "DLID-553pp1vr9avw"
     },
     {
+      "content_hash": "caa1cb3b9867d9180a4b834dec39523c9b2204c5c2f2ea0a50dc1a935ba3f2e4",
+      "heading": "必読のフィールド (本文書既存)",
+      "position": 33,
+      "section_id": "DLID-rv431mgqp0s8"
+    },
+    {
       "content_hash": "cba5e024ce759549fbaad4b6e3d9c31aba2c4a02303fc3721b048df40f6c6779",
       "heading": "途中を通すための互換コードを書かない [MANDATORY]",
       "position": 13,
@@ -271,10 +271,22 @@
       "section_id": "DLID-qz3t75d0gdhm"
     },
     {
-      "content_hash": "d83167f225bf9095183809d01be6cb32e24f90fa0decd9f9a5f40eed45139d90",
-      "heading": "トレーサビリティ",
-      "position": 37,
-      "section_id": "DLID-46hanxbahxpq"
+      "content_hash": "d1aeffab57c02c8c1f6486f71a1e3d708e8b51be69706292becaece672157fd9",
+      "heading": "計画書の構成ルール",
+      "position": 3,
+      "section_id": "DLID-ghcj7v176j0d"
+    },
+    {
+      "content_hash": "d5761b9e40ea92c453c0919a2963255b1a663067e648b112defb76adf84df993",
+      "heading": "トレーサビリティ規範",
+      "position": 26,
+      "section_id": "DLID-c56jyqmjpqne"
+    },
+    {
+      "content_hash": "da45498db7088ad5424f4a948c7f2775798cb7469c57473e30937f2bcdecfdc1",
+      "heading": "必読のフィールドの仕様",
+      "position": 8,
+      "section_id": "DLID-j3d40t180zkp"
     },
     {
       "content_hash": "dc255f9b900cd50d9678b99131f92af980464271bdb8396a1bf2b50fee374463",
@@ -289,12 +301,6 @@
       "section_id": "DLID-q6j7b0z7126s"
     },
     {
-      "content_hash": "e736d290945ec68afeaa1ea6c74ed27d352bd6ee0e38b22aa0d633fc9e68a8ee",
-      "heading": "必読のフィールド (本文書既存)",
-      "position": 33,
-      "section_id": "DLID-rv431mgqp0s8"
-    },
-    {
       "content_hash": "ef512d0a900f05de454c0382ce72a6461bb56576938bc5fe78e4afd1c8172813",
       "heading": "グループ化の記載方法",
       "position": 12,
@@ -305,34 +311,29 @@
       "heading": "テスト規範",
       "position": 20,
       "section_id": "DLID-m7gn7hh44spj"
-    },
-    {
-      "content_hash": "fa9401e0fa7f1cdbe4f301722619db1d0bf78ad7eebdb8a77aa3a2f4221f888b",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
     }
   ],
   "summary": [
-    "計画書の定義（責務・存在期間・JSON 形式）",
+    "計画書の定義: 責務・書かないもの・存在期間・JSON 形式",
     "タスク ID と優先度の範囲",
-    "構成ルール: tasks だけを持ち、design_section_ids で設計の節の識別子を指す",
-    "タスクの粒度と「やるべき内容」の記載原則",
-    "必読のフィールド required_documents / required_files の仕様",
-    "タスクグループ化の判定、build_check、互換コードを書かない規範",
-    "依存関係管理と暗黙依存パターン",
+    "構成ルール: tasks だけを持ち、要件・設計・計画を節の識別子でつなぐ",
+    "設計の節の指し方: tasks[].design_section_ids に識別子を並べる",
+    "タスクの粒度と、やるべき内容の記載原則",
+    "必読のフィールド: required_documents と required_files の仕様",
+    "タスクグループ: 判定基準・記載方法・互換コードを書かない規則・早期検証",
+    "依存関係管理・並列実行・暗黙依存の検出",
     "受け入れ基準規範とテスト規範",
-    "トレーサビリティ規範（要件漏れ・設計漏れ・計画漏れの検出）",
-    "違反パターンごとの重大度カタログ"
+    "トレーサビリティ規範と重大度カタログ"
   ],
   "tasks": [
-    "計画書の作成",
-    "計画書のレビュー",
-    "計画書の修正",
-    "タスク分割と粒度の判断",
-    "タスクのグループ化と依存関係の整理",
-    "受け入れ基準とテスト方針の設計",
-    "トレーサビリティの検査"
+    "計画書の作成（start-plan）",
+    "計画書のレビュー・修正",
+    "タスクの分割・粒度の決定",
+    "タスクグループ化とビルド確認の設定",
+    "依存関係（depends_on）の整理",
+    "受け入れ基準・単体テストの設計",
+    "要件漏れ・設計漏れ・計画漏れの検査",
+    "実装タスクの実行（start-implement）"
   ],
   "title": "計画書 作成原則"
 }

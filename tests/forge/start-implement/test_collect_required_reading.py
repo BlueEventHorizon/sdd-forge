@@ -50,9 +50,10 @@ specs:
 """
 
 DES_DOC = "docs/specs/f/design/DES-001_x_detail.md"
-DES_BASIC = "docs/specs/f/design/DES-002_x_basic.md"
 REQ_DOC = "docs/specs/f/requirements/REQ-001_x_detail.md"
-REQ_BASIC = "docs/specs/f/requirements/REQ-002_x_basic.md"
+#: 同じ feature の基本の文書
+DES_BASIC = "docs/specs/f/design/DES-002_basic.md"
+REQ_BASIC = "docs/specs/f/requirements/REQ-002_basic.md"
 
 
 def _task(
@@ -110,13 +111,13 @@ def _doc(spec_type, body):
     return front + body
 
 
-#: 設計の詳細の文書。4〜7 行目の節が要件の節（dl-req001）と ADR（dl-adr001）を参照する。
-#: 8 行目以降の節は別の要件（dl-req002）を参照する
+#: feature の設計書（詳細。spec_type を持たない）。節 A（2〜7 行目）は要件の節 dl-req003 を直書きし、
+#: 要件の節（dl-req001）と ADR（dl-adr001）をリンクで参照する。節 B は別の要件（dl-req002）を参照する
 DES_TEXT = _doc(
-    "design_detail",
+    None,
     """# 設計
 ## 節 A dl-des001
-[REQ-001 §1][dl-req001] と [ADR][adr] に従う。
+[REQ-001 §1][dl-req001] と [ADR][adr] に従い、dl-req003 を実現する。
 ```
 [コードの中][dl-req009]
 ```
@@ -145,14 +146,18 @@ class _ProjectCase(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return rel
 
-    def write_specs(self, requirement_type="requirement_detail"):
-        """設計書・要件定義書の個別の文書と全体の文書を置く。"""
+    def write_specs(self, requirement_type=None):
+        """feature の設計書・要件定義書と、同じ feature の基本の文書を置く。"""
         self.write(DES_DOC, DES_TEXT)
         self.write(DES_BASIC, _doc("design_basic", "# 基本設計\n"))
         self.write(
-            REQ_DOC, _doc(requirement_type, "# 要件\n## a dl-req001\n## b dl-req002\n")
+            REQ_DOC,
+            _doc(
+                requirement_type,
+                "# 要件\n## a dl-req001\n## b dl-req002\n## c dl-req003\n",
+            ),
         )
-        self.write(REQ_BASIC, _doc("requirement_basic", "# 要件の全体\n"))
+        self.write(REQ_BASIC, _doc("requirement_basic", "# 基本要件\n"))
 
     def collect(self, task, items=None):
         resolved = None if items is None else {item["dlid"]: item for item in items}
@@ -163,6 +168,7 @@ class _ProjectCase(unittest.TestCase):
     def all_items(self):
         return [
             _item("dl-des001", DES_DOC, *DES_A, heading="節 A dl-des001"),
+            _item("dl-req003", REQ_DOC, 4, 4, heading="c dl-req003"),
             _item("dl-req001", REQ_DOC, 2, 2, heading="a dl-req001"),
             _item("dl-adr001", "docs/specs/f/adr/ADR-001.md", kind="document"),
         ]
@@ -182,13 +188,15 @@ class FirstPassTest(_ProjectCase):
 
 class SecondPassTest(_ProjectCase):
     def test_returns_linked_identifiers_of_the_design_section(self):
-        """節の中で使われたリンクだけを返す。コードブロックの中・他の節のリンクは返さない。"""
+        """節の中の直書きとリンクだけを返す。コードブロックの中・他の節のリンクは返さない。"""
         self.write_specs()
         result, errors = self.collect(
             _task(), [_item("dl-des001", DES_DOC, *DES_A, heading="節 A dl-des001")]
         )
         self.assertEqual(errors, [])
-        self.assertEqual(result["ids_to_resolve"], ["dl-req001", "dl-adr001"])
+        self.assertEqual(
+            result["ids_to_resolve"], ["dl-req003", "dl-req001", "dl-adr001"]
+        )
         self.assertEqual(result["paths"], [DES_DOC])
         self.assertEqual(
             result["design_sections"],
@@ -249,33 +257,30 @@ class ThirdPassTest(_ProjectCase):
         self.assertEqual(
             result["paths"], [glossary, DES_DOC, REQ_DOC, DES_BASIC, REQ_BASIC]
         )
+        # 直書きした要件の節も、リンクした要件の節も載る
         self.assertEqual(
             [(s["id"], s["path"]) for s in result["requirement_sections"]],
-            [("dl-req001", REQ_DOC)],
+            [("dl-req003", REQ_DOC), ("dl-req001", REQ_DOC)],
         )
-        self.assertEqual(result["unclassified_documents"], [])
+        self.assertNotIn("unclassified_documents", result)
 
-    def test_basic_documents_of_other_features_are_not_paired(self):
-        self.write_specs()
-        self.write(
-            "docs/specs/g/design/DES-009_other.md", _doc("design_basic", "# x\n")
-        )
-        result, _ = self.collect(_task(), self.all_items())
-        self.assertNotIn("docs/specs/g/design/DES-009_other.md", result["paths"])
-
-    def test_missing_basic_document_is_reported(self):
+    def test_feature_without_basic_documents_is_not_a_problem(self):
         self.write_specs()
         (self.root / DES_BASIC).unlink()
-        result, _ = self.collect(_task(), self.all_items())
-        self.assertTrue(any("組になる全体の文書" in p for p in result["problems"]))
-
-    def test_document_without_spec_type_is_read_whole_and_reported(self):
-        self.write_specs(requirement_type=None)
         (self.root / REQ_BASIC).unlink()
         result, _ = self.collect(_task(), self.all_items())
         self.assertEqual(result["problems"], [])
-        self.assertEqual(result["unclassified_documents"], [REQ_DOC])
-        self.assertIn(REQ_DOC, result["paths"])
+        self.assertEqual(result["paths"], [DES_DOC, REQ_DOC])
+
+    def test_basic_documents_of_other_features_are_not_paired(self):
+        # feature の外の基本の文書は、計画書の required_documents が指す
+        self.write_specs()
+        other = self.write(
+            "docs/specs/g/design/DES-009_other.md", _doc("design_basic", "# x\n")
+        )
+        result, _ = self.collect(_task(), self.all_items())
+        self.assertNotIn(other, result["paths"])
+        self.assertEqual(result["problems"], [])
 
     def test_spec_type_of_the_other_kind_is_reported(self):
         self.write_specs(requirement_type="design_detail")
@@ -287,7 +292,7 @@ class ThirdPassTest(_ProjectCase):
     def test_unresolved_link_target_is_reported(self):
         self.write_specs()
         items = self.all_items()
-        items[1] = _unresolved_item("dl-req001", "not_at_recorded_path")
+        items[2] = _unresolved_item("dl-req001", "not_at_recorded_path")
         result, _ = self.collect(_task(), items)
         self.assertTrue(any("dl-req001" in p for p in result["problems"]))
 
@@ -360,7 +365,8 @@ class CollectCliTest(_ProjectCase):
         proc = self.run_cli(plan, "TASK-001", [first])
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(
-            json.loads(proc.stdout)["ids_to_resolve"], ["dl-req001", "dl-adr001"]
+            json.loads(proc.stdout)["ids_to_resolve"],
+            ["dl-req003", "dl-req001", "dl-adr001"],
         )
         self.assertTrue(first.exists())
 

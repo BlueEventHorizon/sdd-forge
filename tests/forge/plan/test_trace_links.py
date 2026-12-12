@@ -33,7 +33,7 @@ specs:
 
 REQ_DETAIL = "docs/specs/f/requirements/REQ-002_detail.md"
 DES_DETAIL = "docs/specs/f/design/DES-002_detail.md"
-DES_BASIC = "docs/specs/f/design/DES-001_basic.md"
+PROJECT_BASIC_DESIGN = "docs/specs/project/design/DES-001_basic.md"
 OTHER_DESIGN = "docs/specs/g/design/DES-009_detail.md"
 
 
@@ -48,20 +48,14 @@ class _Case(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
         (self.root / ".doc_structure.yaml").write_text(DOC_STRUCTURE, encoding="utf-8")
-        self.write(
-            "docs/specs/f/requirements/REQ-001_basic.md",
-            _doc("requirement_basic", "# 全体 dl-reqall\n\n## 概要 dl-reqovr\n"),
-        )
+        # spec_type を持たない要件定義書。要件でない節（概要）も数える
         self.write(
             REQ_DETAIL,
             _doc(
-                "requirement_detail",
-                "# 個別 dl-reqdoc\n\n## 機能 dl-reqfnc\n\n### FNC-001 A dl-reqaaa\n\n"
-                "### FNC-002 B dl-reqbbb\n\n### FNC-003 C dl-reqccc\n",
+                None,
+                "# 要件 dl-reqdoc\n\n## 概要 dl-reqovr\n\n## 機能 dl-reqfnc\n\n"
+                "### FNC-001 A dl-reqaaa\n\n### FNC-002 B dl-reqbbb\n\n### FNC-003 C dl-reqccc\n",
             ),
-        )
-        self.write(
-            DES_BASIC, _doc("design_basic", "# 基本 dl-desall\n\n## 構成 dl-desarc\n")
         )
         self.detail()
         # 他の feature の要件の節は、feature f の母集団に入らない
@@ -81,7 +75,7 @@ class _Case(unittest.TestCase):
         return self.write(
             DES_DETAIL,
             _doc(
-                "design_detail",
+                None,
                 f"# 詳細 dl-desdoc\n\n## X dl-desxxx\n\n{x}\n\n## Y dl-desyyy\n\n{y}\n\n"
                 f"## Z dl-deszzz\n\n{z}\n",
             ),
@@ -96,26 +90,29 @@ class PopulationTest(_Case):
         result = self.report()
         self.assertEqual(
             [link["requirement_id"] for link in result["links"]],
-            ["dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
+            ["dl-reqovr", "dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
         )
-        self.assertEqual(result["unclassified_documents"], [])
+        self.assertNotIn("unclassified_documents", result)
         self.assertEqual(result["problems"], [])
 
-    def test_document_without_spec_type_is_reported_not_counted(self):
-        old = self.write(
-            "docs/specs/f/requirements/REQ-003_old.md",
-            "# 旧 dl-olddoc\n\n## 旧 dl-oldsec\n",
+    def test_spec_type_does_not_narrow_the_population(self):
+        # 分けて書いた文書も、spec_type の値によらず、すべての葉の節を数える
+        self.write(
+            "docs/specs/f/requirements/REQ-003_split.md",
+            _doc("requirement_detail", "# 分割 dl-spldoc\n\n## 分割 dl-splsec\n"),
         )
         result = self.report()
-        self.assertNotIn(
-            "dl-oldsec", [link["requirement_id"] for link in result["links"]]
+        self.assertIn("dl-splsec", [link["requirement_id"] for link in result["links"]])
+
+    def test_section_that_is_not_a_requirement_is_a_candidate(self):
+        # 概要は要件ではないが、候補として出る（片づけるのは呼び出し側の AI）
+        self.detail(x="dl-reqaaa dl-reqbbb dl-reqccc")
+        self.assertEqual(
+            [s["id"] for s in self.report()["requirement_omissions"]], ["dl-reqovr"]
         )
-        self.assertEqual(result["unclassified_documents"], [old])
 
     def test_heading_without_identifier_is_a_problem(self):
-        self.write(
-            REQ_DETAIL, _doc("requirement_detail", "# 個別 dl-reqdoc\n\n## 名無し\n")
-        )
+        self.write(REQ_DETAIL, _doc(None, "# 個別 dl-reqdoc\n\n## 名無し\n"))
         result = self.report()
         self.assertEqual(result["links"], [])
         self.assertIn("識別子がありません", result["problems"][0])
@@ -131,10 +128,13 @@ class RequirementToDesignTest(_Case):
         result = self.report()
         self.assertEqual(
             result["requirement_omissions"],
-            [{"id": "dl-reqccc", "path": REQ_DETAIL, "heading": "FNC-003 C"}],
+            [
+                {"id": "dl-reqovr", "path": REQ_DETAIL, "heading": "概要"},
+                {"id": "dl-reqccc", "path": REQ_DETAIL, "heading": "FNC-003 C"},
+            ],
         )
         self.assertEqual(
-            result["links"][0],
+            result["links"][1],
             {"requirement_id": "dl-reqaaa", "design_section_ids": ["dl-desxxx"]},
         )
         self.assertIsNone(result["design_omissions"])
@@ -150,9 +150,11 @@ class RequirementToDesignTest(_Case):
             ),
         )
         result = self.report()
-        self.assertEqual(result["requirement_omissions"], [])
         self.assertEqual(
-            result["links"][2],
+            [s["id"] for s in result["requirement_omissions"]], ["dl-reqovr"]
+        )
+        self.assertEqual(
+            result["links"][3],
             {"requirement_id": "dl-reqccc", "design_section_ids": ["dl-gdessc"]},
         )
 
@@ -162,22 +164,24 @@ class RequirementToDesignTest(_Case):
             z="- 箇条書きでも数える（dl-reqaaa・dl-reqccc）",
         )
         result = self.report()
-        self.assertEqual(result["requirement_omissions"], [])
         self.assertEqual(
-            result["links"][0]["design_section_ids"], ["dl-desxxx", "dl-deszzz"]
+            [s["id"] for s in result["requirement_omissions"]], ["dl-reqovr"]
+        )
+        self.assertEqual(
+            result["links"][1]["design_section_ids"], ["dl-desxxx", "dl-deszzz"]
         )
 
     def test_headings_definitions_frontmatter_and_code_do_not_count(self):
         self.write(
             DES_DETAIL,
-            "---\nspec_type: design_detail\ndoc_link_id: dl-reqaaa\n---\n\n"
+            "---\ndoc_link_id: dl-reqaaa\n---\n\n"
             "# 詳細 dl-desdoc\n\n## X dl-desxxx\n\n```\ndl-reqbbb\n```\n\n"
             '[ref]: ../requirements/REQ-002_detail.md "0000 dl-reqccc"\n',
         )
         result = self.report()
         self.assertEqual(
             [s["id"] for s in result["requirement_omissions"]],
-            ["dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
+            ["dl-reqovr", "dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
         )
 
     def test_reference_link_labels_do_not_count(self):
@@ -188,19 +192,21 @@ class RequirementToDesignTest(_Case):
         result = self.report()
         self.assertEqual(
             [s["id"] for s in result["requirement_omissions"]],
-            ["dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
+            ["dl-reqovr", "dl-reqaaa", "dl-reqbbb", "dl-reqccc"],
         )
 
-    def test_basic_design_section_may_receive_a_requirement(self):
+    def test_project_basic_design_may_receive_a_requirement(self):
         self.detail(x="dl-reqaaa dl-reqbbb")
         self.write(
-            DES_BASIC,
+            PROJECT_BASIC_DESIGN,
             _doc(
                 "design_basic",
                 "# 基本 dl-desall\n\n## 構成 dl-desarc\n\n全体の構成で受ける（dl-reqccc）。\n",
             ),
         )
-        self.assertEqual(self.report()["requirement_omissions"], [])
+        self.assertEqual(
+            [s["id"] for s in self.report()["requirement_omissions"]], ["dl-reqovr"]
+        )
 
     def test_mention_outside_any_identified_section_is_a_problem(self):
         self.write(
@@ -229,16 +235,13 @@ class DesignToRequirementTest(_Case):
         self.assertEqual(result["unknown_identifiers"], [])
 
     def test_unknown_identifiers_are_problems(self):
-        self.detail(
-            x="dl-reqaaa dl-nosuch", y="dl-reqovr dl-desarc", z="dl-reqbbb dl-reqccc"
-        )
+        self.detail(x="dl-reqaaa dl-nosuch", y="dl-desxxx", z="dl-reqbbb dl-reqccc")
         result = self.report()
         self.assertEqual(
             [(u["id"], u["reason"]) for u in result["unknown_identifiers"]],
             [
                 ("dl-nosuch", "not_found"),
-                ("dl-reqovr", "not_requirement_section"),
-                ("dl-desarc", "not_requirement_section"),
+                ("dl-desxxx", "not_requirement_section"),
             ],
         )
         self.assertEqual(result["unknown_identifiers"][0]["path"], DES_DETAIL)
@@ -246,6 +249,13 @@ class DesignToRequirementTest(_Case):
         self.assertEqual(
             [s["id"] for s in result["unsupported_design_sections"]], ["dl-desyyy"]
         )
+
+    def test_requirement_section_with_children_supports_the_section(self):
+        # 子の見出しを持つ要件定義書の節も、要件を指す直書きとして受け付ける
+        self.detail(x="dl-reqaaa", y="dl-reqfnc", z="dl-reqbbb dl-reqccc")
+        result = self.report()
+        self.assertEqual(result["unknown_identifiers"], [])
+        self.assertEqual(result["unsupported_design_sections"], [])
 
     def test_unknown_identifiers_of_other_features_are_not_reported(self):
         self.detail(x="dl-reqaaa", y="dl-reqbbb", z="dl-reqccc")
@@ -271,11 +281,12 @@ class PlanTest(_Case):
         self.assertEqual([s["id"] for s in result["plan_omissions"]], ["dl-reqbbb"])
         # 設計漏れの候補の要件の節は、計画漏れに重ねない
         self.assertEqual(
-            [s["id"] for s in result["requirement_omissions"]], ["dl-reqccc"]
+            [s["id"] for s in result["requirement_omissions"]],
+            ["dl-reqovr", "dl-reqccc"],
         )
 
     def test_no_omissions(self):
-        self.detail(x="dl-reqaaa", y="dl-reqbbb", z="dl-reqccc")
+        self.detail(x="dl-reqovr dl-reqaaa", y="dl-reqbbb", z="dl-reqccc")
         plan = {
             "tasks": [
                 {
@@ -317,7 +328,7 @@ class CliTest(_Case):
         )
         self.assertEqual(code, 0)
         self.assertEqual(report["status"], "ok")
-        self.assertEqual(len(report["requirement_omissions"]), 3)
+        self.assertEqual(len(report["requirement_omissions"]), 4)
         self.assertEqual(len(report["design_omissions"]), 3)
         self.assertEqual(report["plan_omissions"], [])
 

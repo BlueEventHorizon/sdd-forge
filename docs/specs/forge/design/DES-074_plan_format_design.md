@@ -27,7 +27,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 追加 feature の計画書（frontmatter を付与しない） DLID-bj51jfdsfh51
 
-計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す節を持つ設計書、またはその設計書がリンクする要件定義書の、いずれかの `feature_type: temporary-feature` frontmatter を辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す節を持つ設計書、またはその設計書が直書き・リンクする要件の節を持つ要件定義書の、いずれかの `feature_type: temporary-feature` frontmatter を辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
 
 トップレベルキーは `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
 
@@ -109,21 +109,21 @@ doc_link_id: DLID-42wh7646hjhq
 
 要件と設計の対応は、設計書の本文に直書きした要件の節の識別子が持つ（`design_method.md` §2.4）。`trace_links.py` は、全 feature の設計書の本文を字句で読み、直書きを探す。見出しの行・frontmatter・リファレンスリンクの定義の行とラベル・コードブロックの中の識別子は、直書きとして数えない。リンクは要件の中身に依拠する参照であり、要件を実現することの表明ではないためである。直書きは、それを含むもっとも内側の節が受けたものとする。
 
-| 漏れ           | 母集団                                                                          | 判定                                                                         |
-| -------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| 要件漏れ       | feature の要件定義書のうち `spec_type` が `requirement_detail` の文書の、葉の節 | どの設計書（全 feature）にも識別子が直書きされていない（候補）               |
-| 要件の無い設計 | feature の設計書のうち `spec_type` が `design_detail` の文書の、葉の節          | 要件の節（全 feature）の識別子を 1 つも直書きしていない（候補）              |
-| 設計漏れ       | 要件の無い設計と同じ                                                            | どのタスクの `design_section_ids` にも無い                                   |
-| 計画漏れ       | 要件漏れでない要件の節                                                          | その節を直書きしている設計の節が、どのタスクの `design_section_ids` にも無い |
+| 漏れ           | 母集団                         | 判定                                                                         |
+| -------------- | ------------------------------ | ---------------------------------------------------------------------------- |
+| 要件漏れ       | feature の要件定義書の、葉の節 | どの設計書（全 feature）にも識別子が直書きされていない（候補）               |
+| 要件の無い設計 | feature の設計書の、葉の節     | 要件定義書の節（全 feature）の識別子を 1 つも直書きしていない（候補）        |
+| 設計漏れ       | 要件の無い設計と同じ           | どのタスクの `design_section_ids` にも無い（候補）                           |
+| 計画漏れ       | 要件漏れでない要件の節         | その節を直書きしている設計の節が、どのタスクの `design_section_ids` にも無い |
 
-葉の節は、子の見出しを持たない節である。
+葉の節は、子の見出しを持たない節である。母集団は、文書の種別（`spec_type`）や、基本と詳細を分けて書いているかによらない。
 
-- 要件漏れと要件の無い設計は候補である。特定の要件を実現しない節（全体に共通の約束・テスト設計など）も要件の無い設計に入るので、当否は呼び出し元の AI が要件と設計を読んで確かめる
-- feature の設計書に直書きされた識別子のうち、要件の節の識別子でないもの（どの文書にも無い、または要件の節でない）は、候補ではなく誤りとして返す
+- 要件漏れ・要件の無い設計・設計漏れは候補である。要件でない節（概要・用語など）は要件漏れに、特定の要件を実現しない節（基本設計の全体像・全体に共通の約束・テスト設計など）は要件の無い設計に、タスクが実現するものではない節（基本設計の全体像など）は設計漏れに入るので、当否は呼び出し元の AI が要件と設計を読んで確かめる
+- feature の設計書に直書きされた識別子のうち、要件定義書の節の識別子でないもの（どの文書にも無い、または要件定義書の節でない）は、候補ではなく誤りとして返す。要件定義書の節なら、子の見出しを持つ節も受け付ける
 - feature をまたいで数える。ある feature の設計書が、別の feature の要件を実現することがあるためである
 - 照合は節の識別子の完全一致とする。設計の節の親や子を、直書きしている節として数えない。漏れの側に倒すためである
 - 基本設計の節の直書きも、要件を受ける設計の節として数える。基本設計だけで受ける要件は、その基本設計の節をタスクの `design_section_ids` に入れて受ける
-- `spec_type` を持たない文書は母集団に入れず、数えられない文書として返す。見出しに識別子が無い節・識別子を持つ節の外にある直書き・読めない文書は、漏れの判定を確かにできない事実として返す。どれも黙って漏れに数えたり外したりしない
+- 見出しに識別子が無い節・識別子を持つ節の外にある直書き・読めない文書は、漏れの判定を確かにできない事実として返す。黙って漏れに数えたり外したりしない
 
 ---
 
@@ -163,9 +163,9 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "aaf6ea03009d DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "9ae09b9d1d9f DLID-f8gem0wa3ac4"
-[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "5ebc43547bf8 DLID-zehb6ge71vgb"
-[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "5d376b9085bb DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "1a370cdfc4f8 DLID-f8gem0wa3ac4"
+[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "1883186d6ce5 DLID-zehb6ge71vgb"
+[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "681510c2fc6d DLID-jtc4qnjwbdxf"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "04da6d6ddeae DLID-cyrk9xr8vcap"
 [req-025]: ../requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"

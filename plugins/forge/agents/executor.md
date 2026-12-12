@@ -58,7 +58,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 | `scope_out`                   | 範囲外の項目の配列。各要素は `item`（項目）・`owner_task_id`（担当タスク）・`reason`（分離されている理由）。ここに挙がった項目には手を付けない            |
 | `required_reading`            | 種別ごとに分けた必読文書（下記）                                                                                                                          |
 | `design_sections`             | このタスクが実現する設計の節の位置の配列（下記）                                                                                                          |
-| `requirement_sections`        | `design_sections` の節がリンクする要件の節の位置の配列（下記）。リンクが無ければ空配列                                                                    |
+| `requirement_sections`        | `design_sections` の節が直書き・リンクする要件の節の位置の配列（下記）。無ければ空配列                                                                    |
 | `implementation_instructions` | タスク固有の実装の指示                                                                                                                                    |
 | `verification`                | 検証の要否（下記）                                                                                                                                        |
 | `spec_authority`              | 並行状態にある文書（新旧 2 つの仕様が同時に存在し、その文書が新しい側であるもの）のパスの配列。**必ず存在する**。該当が無ければ空配列                     |

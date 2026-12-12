@@ -16,27 +16,28 @@
 
 直書きは、それを含むもっとも内側の節（設計の節）が受けたものとして数える。
 
-数える節:
+数える節（文書の種別 `spec_type` や、基本と詳細を分けて書いているかによらない）:
 
-- **要件の節**: 要件定義書のうち、`spec_type` が `requirement_detail` の文書の、子の見出しを持たない節
-- **詳細設計の節**: 設計書のうち、`spec_type` が `design_detail` の文書の、子の見出しを持たない節
+- **要件の節**: 要件定義書の、子の見出しを持たない節
+- **設計の節**: 設計書の、子の見出しを持たない節
+
+要件定義書には、概要・用語・前提など、要件でない節もある。それらも数え、漏れの候補に出す。候補を読んで、
+要件でない節だと確かめて片づけるのは、呼び出し側の AI である。
 
 出力（漏れはどれも候補であり、確かめるのは呼び出し側の AI である）:
 
 - `requirement_omissions`: feature の要件の節のうち、どの設計書（全 feature）にも直書きされていないもの。
   設計漏れの候補
-- `unsupported_design_sections`: feature の詳細設計の節のうち、要件の節（全 feature）の識別子を 1 つも
+- `unsupported_design_sections`: feature の設計の節のうち、要件の節（全 feature）の識別子を 1 つも
   直書きしていないもの。要件の無い設計の候補
-- `unknown_identifiers`: feature の設計書に直書きされた識別子のうち、要件の節の識別子ではないもの。
+- `unknown_identifiers`: feature の設計書に直書きされた識別子のうち、要件定義書の節の識別子ではないもの。
   `reason` は `not_found`（要件定義書と設計書のどこにも無い）か `not_requirement_section`（ある
-  が、要件の節ではない）。候補ではなく問題である
-- `design_omissions`: どのタスクの `design_section_ids` にも無い詳細設計の節（`--plan-path` のときだけ）
+  が、要件定義書の節ではない）。候補ではなく問題である。要件定義書の節なら、子の見出しを持つ節も、
+  要件を指す直書きとして受け付ける
+- `design_omissions`: どのタスクの `design_section_ids` にも無い設計の節（`--plan-path` のときだけ）
 - `plan_omissions`: 直書きしている設計の節が、どのタスクの `design_section_ids` にも無い要件の節。
   `requirement_omissions` の節は含めない（`--plan-path` のときだけ）
 - `links`: 要件の節ごとの、直書きしている設計の節の識別子
-
-`spec_type` を持たない文書（移行前の文書）は、数える母集団に入れず、`unclassified_documents` で
-返す。黙って漏れに数えたり、黙って外したりしないためである。ただし、その設計書の直書きは数える。
 
 ## 使い方
 
@@ -45,7 +46,7 @@
 ## 標準出力
 
 0 のとき `status: ok` の JSON。節は `{"id", "path", "heading"}` で表す。上の出力のほか、
-`unclassified_documents` と `problems`（漏れの判定を確かにできない事実の自然文。見出しに識別子が無い・
+`problems`（漏れの判定を確かにできない事実の自然文。見出しに識別子が無い・
 節の外にある直書き・読めない文書など）を持つ。計画書が無いとき、`design_omissions` と
 `plan_omissions` は null。
 
@@ -80,15 +81,10 @@ from resolve_doc_structure import (  # noqa: E402
     resolve_files_by_doc_type,
     validate_doc_structure,
 )
-from spec_type import SPEC_TYPES, read_spec_type  # noqa: E402
 
 SPECS_CATEGORY = "specs"
 REQUIREMENT = "requirement"
 DESIGN = "design"
-# リファレンスリンクの定義の行
-DEFINITION_LINE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s")
-# リファレンスリンクのラベルの中の識別子（`[表示名][識別子]`・`[識別子][]`・`[識別子]`）
-LINK_LABEL = re.compile(r"\[(?:" + markdown_sections.IDENTIFIER.pattern + r")\]")
 NOT_FOUND = "not_found"
 NOT_REQUIREMENT_SECTION = "not_requirement_section"
 
@@ -142,25 +138,6 @@ class _Texts:
         return self.cache[path]
 
 
-def _classify(project_root, paths, doc_type, problems, unclassified):
-    """個別の文書（`_detail`）のパスを返す。`spec_type` の無い文書を `unclassified` に足す。"""
-    detail = []
-    for path in paths:
-        value, problem = read_spec_type(Path(project_root) / path)
-        if problem:
-            problems.append(problem)
-        elif value is None:
-            if unclassified is not None:
-                unclassified.append(path)
-        elif value not in SPEC_TYPES[doc_type]:
-            problems.append(
-                f"{path} の spec_type {value!r} は、{doc_type} の文書の値ではありません"
-            )
-        elif value == SPEC_TYPES[doc_type][1]:
-            detail.append(path)
-    return detail
-
-
 def _leaf_sections(texts, paths, problems):
     """文書の、子の見出しを持たない節を `{"id", "path", "heading", "start", "end"}` で返す。"""
     found = []
@@ -192,27 +169,28 @@ def _public(section):
     return {key: section[key] for key in ("id", "path", "heading")}
 
 
-def _frontmatter_end(lines):
-    """frontmatter の次の行の添字を返す。frontmatter が無ければ 0。"""
-    if lines and lines[0].strip() == "---":
-        for index in range(1, len(lines)):
-            if lines[index].strip() == "---":
-                return index + 1
-    return 0
-
-
-def _known_identifiers(texts, paths):
-    """文書の識別子（frontmatter と見出しの行末）の集合を返す。"""
-    known = set()
+def _section_identifiers(texts, paths):
+    """文書の見出しの行末の識別子の集合を返す（子の見出しを持つ節を含む）。"""
+    found = set()
     for path in paths:
         lines = texts.lines(path)
         if lines is None:
             continue
-        for line in lines[: _frontmatter_end(lines)]:
-            known.update(markdown_sections.IDENTIFIER.findall(line))
         for section in markdown_sections.sections(lines):
             if section.identifier is not None:
-                known.add(section.identifier)
+                found.add(section.identifier)
+    return found
+
+
+def _known_identifiers(texts, paths):
+    """文書の識別子（frontmatter と見出しの行末）の集合を返す。"""
+    known = _section_identifiers(texts, paths)
+    for path in paths:
+        lines = texts.lines(path)
+        if lines is None:
+            continue
+        for line in lines[: markdown_sections.frontmatter_end(lines)]:
+            known.update(markdown_sections.IDENTIFIER.findall(line))
     return known
 
 
@@ -222,28 +200,19 @@ def _mentions(texts, path, problems):
     if lines is None:
         return []
     found = markdown_sections.sections(lines)
-    heading_lines = {section.start for section in found}
     result = []
-    in_fence = False
-    for index in range(_frontmatter_end(lines), len(lines)):
-        line = lines[index]
-        if markdown_sections.FENCE.match(line):
-            in_fence = not in_fence
-            continue
-        if in_fence or index in heading_lines or DEFINITION_LINE.match(line):
-            continue
-        identifiers = markdown_sections.IDENTIFIER.findall(LINK_LABEL.sub("", line))
-        if not identifiers:
-            continue
+    reported = set()
+    for identifier, index in markdown_sections.direct_identifiers(lines):
         inner = [s for s in found if s.start < index < s.end]
         owner = inner[-1].identifier if inner else None
         if owner is None:
-            problems.append(
-                f"{path}:{index + 1} の識別子は、識別子を持つ節の中に無く、設計の節を決められません"
-            )
+            if index not in reported:
+                reported.add(index)
+                problems.append(
+                    f"{path}:{index + 1} の識別子は、識別子を持つ節の中に無く、設計の節を決められません"
+                )
             continue
-        for identifier in identifiers:
-            result.append((identifier, index + 1, owner))
+        result.append((identifier, index + 1, owner))
     return result
 
 
@@ -258,7 +227,6 @@ def _task_sections(plan):
 def report(project_root, feature, plan=None):
     config = _load_config(project_root)
     problems = []
-    unclassified = []
     texts = _Texts(project_root, problems)
 
     all_requirements = _documents(config, project_root, REQUIREMENT)
@@ -268,25 +236,10 @@ def report(project_root, feature, plan=None):
     if not requirements:
         problems.append(f"feature {feature!r} の要件定義書がありません")
 
-    requirement_sections = _leaf_sections(
-        texts,
-        _classify(project_root, requirements, REQUIREMENT, problems, unclassified),
-        problems,
-    )
-    design_sections = _leaf_sections(
-        texts,
-        _classify(project_root, designs, DESIGN, problems, unclassified),
-        problems,
-    )
-    # 要件の節（全 feature）。feature の外の文書の問題は報告しない
-    requirement_ids = {
-        s["id"]
-        for s in _leaf_sections(
-            texts,
-            _classify(project_root, all_requirements, REQUIREMENT, [], None),
-            None,
-        )
-    }
+    requirement_sections = _leaf_sections(texts, requirements, problems)
+    design_sections = _leaf_sections(texts, designs, problems)
+    # 要件定義書の節（全 feature。子の見出しを持つ節を含む）
+    requirement_ids = _section_identifiers(texts, all_requirements)
     known = _known_identifiers(texts, all_requirements + all_designs)
 
     feature_designs = set(designs)
@@ -346,7 +299,6 @@ def report(project_root, feature, plan=None):
         "design_omissions": design_omissions,
         "plan_omissions": plan_omissions,
         "links": links,
-        "unclassified_documents": unclassified,
         "problems": problems,
     }
 

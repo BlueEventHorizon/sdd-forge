@@ -133,5 +133,38 @@ class IdentifierTest(unittest.TestCase):
         )
 
 
+class DirectIdentifiersTest(unittest.TestCase):
+    LINES = [
+        "---",
+        "doc_link_id: dl-front0",
+        "---",
+        "# 文書 dl-doc000",
+        "## 節 dl-sec000",
+        "dl-aaaaaa を実現する。[表示][dl-lnk000] と [dl-lnk001][] は数えない",
+        "```",
+        "dl-code00",
+        "```",
+        '[dl-lnk000]: x.md "0000 dl-def000"',
+        "| 表 | DLID-aaaaaaaaaaaa |",
+    ]
+
+    def test_counts_only_direct_writes(self):
+        self.assertEqual(
+            ms.direct_identifiers(self.LINES),
+            [("dl-aaaaaa", 5), ("DLID-aaaaaaaaaaaa", 10)],
+        )
+
+    def test_range(self):
+        self.assertEqual(
+            ms.direct_identifiers(self.LINES, 6, 11), [("DLID-aaaaaaaaaaaa", 10)]
+        )
+        # 範囲が コードブロックの中から始まっても、開閉を先頭から追う
+        self.assertEqual(ms.direct_identifiers(self.LINES, 7, 9), [])
+
+    def test_frontmatter_end(self):
+        self.assertEqual(ms.frontmatter_end(self.LINES), 3)
+        self.assertEqual(ms.frontmatter_end(["# x"]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

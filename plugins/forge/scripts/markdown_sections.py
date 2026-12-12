@@ -4,13 +4,17 @@
 複数の script が同じ見出しの判定を使うため、ここに置く（`review/append_result.py` の
 重大度カタログの節の照合と、`doc_backend/locate_resolved_ids.py` の識別子の節の位置の特定）。
 見出しの行末の文書検索の識別子の判定も、ここに 1 つだけ置く（参照の title の記入と、要件・設計・計画の
-対応を求める処理も使う）。
+対応を求める処理も使う）。本文に直接書かれた識別子（直書き）の判定も、ここに 1 つだけ置く（要件・設計・計画の
+対応を求める処理と、実装の必読の収集が使う）。
 
 - 見出しは ATX 形式（行頭の `#` 1〜6 個と空白）だけを数える
 - コードブロック（```` ``` ```` / `~~~` で囲まれた範囲）の中の `#` 行は見出しとして数えない
 - 節は、見出しの行から、次の同位以上の見出しの手前まで（小節を含む）
 - 文書検索の識別子は、短い形式（`dl-` と 6 文字）と長い形式（`DLID-` と 12 文字）である。見出しの
   行末の識別子は、見出しの文字列の最後の、空白で区切られた語がこの形のもの
+- 直書きは、本文に書かれた識別子である。次は直書きとして数えない: 見出しの行（行末の識別子はその節自身のもの）、
+  frontmatter（文書の識別子）、リファレンスリンクの定義の行（title の識別子）、リファレンスリンクのラベル
+  （`[表示名][識別子]` など。リンクは参照であり、直書きではない）、コードブロックの中
 
 CLI を持たない。import して使う。
 """
@@ -22,6 +26,10 @@ HEADING_LINE = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 #: 文書検索の識別子（短い形式と長い形式）
 IDENTIFIER = re.compile(r"dl-[0-9a-z]{6}|DLID-[0-9a-z]{12}")
+#: リファレンスリンクの定義の行
+DEFINITION_LINE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s")
+#: リファレンスリンクのラベルの中の識別子（`[表示名][識別子]`・`[識別子][]`・`[識別子]`）
+LINK_LABEL = re.compile(r"\[(?:" + IDENTIFIER.pattern + r")\]")
 
 
 @dataclass(frozen=True)
@@ -114,4 +122,39 @@ def outermost(found):
             continue
         result.append(section)
         covered_until = section.end
+    return result
+
+
+def frontmatter_end(lines):
+    """frontmatter の次の行の添字を返す。frontmatter が無ければ 0。"""
+    if lines and lines[0].strip() == "---":
+        for index in range(1, len(lines)):
+            if lines[index].strip() == "---":
+                return index + 1
+    return 0
+
+
+def direct_identifiers(lines, start=0, end=None):
+    """行の範囲 `[start, end)`（添字）の直書きを `(識別子, 添字)` の並びで、現れた順に返す。
+
+    範囲の中のコードブロックを正しく判定するため、文書の先頭からコードブロックの開閉を追う。
+    """
+    end = len(lines) if end is None else end
+    heading_lines = {section.start for section in sections(lines)}
+    result = []
+    in_fence = False
+    for index in range(min(end, len(lines))):
+        line = lines[index]
+        if FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        if (
+            in_fence
+            or index < max(start, frontmatter_end(lines))
+            or index in heading_lines
+            or DEFINITION_LINE.match(line)
+        ):
+            continue
+        for identifier in IDENTIFIER.findall(LINK_LABEL.sub("", line)):
+            result.append((identifier, index))
     return result

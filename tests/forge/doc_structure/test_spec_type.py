@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""spec_type.py（文書の種別の読み取りと、組になる全体の文書の探索）のテスト。
+"""spec_type.py（文書の種別の読み取りと、組になる基本の文書の探索）のテスト。
 
 実行:
   python3 -m unittest tests.forge.doc_structure.test_spec_type -v
@@ -89,27 +89,41 @@ class ReadSpecTypeTest(_Case):
 
 class BasicDocumentsTest(_Case):
     def test_basic_documents_of_the_same_feature_and_kind(self):
-        detail = self.write("docs/specs/f/design/DES-001_detail.md", "design_detail")
+        detail = self.write("docs/specs/f/design/DES-001_detail.md")
         basic_a = self.write("docs/specs/f/design/DES-002_basic.md", "design_basic")
         basic_b = self.write("docs/specs/f/design/DES-003_basic.md", "design_basic")
         self.write("docs/specs/g/design/DES-004_basic.md", "design_basic")
         self.write("docs/specs/f/requirements/REQ-001_basic.md", "requirement_basic")
-        self.write("docs/specs/f/design/DES-005_old.md")
         found, problems = spec_type.basic_documents(
             self.config, str(self.root), detail, "design"
         )
         self.assertEqual(problems, [])
         self.assertEqual(found, [basic_a, basic_b])
 
-    def test_no_basic_document_is_a_problem(self):
-        detail = self.write(
-            "docs/specs/f/requirements/REQ-001_detail.md", "requirement_detail"
+    def test_basic_document_itself_is_not_paired(self):
+        basic = self.write("docs/specs/f/design/DES-002_basic.md", "design_basic")
+        self.assertEqual(
+            spec_type.basic_documents(self.config, str(self.root), basic, "design"),
+            ([], []),
         )
+
+    def test_no_basic_document_is_not_a_problem(self):
+        detail = self.write("docs/specs/f/requirements/REQ-001_detail.md")
+        self.assertEqual(
+            spec_type.basic_documents(
+                self.config, str(self.root), detail, "requirement"
+            ),
+            ([], []),
+        )
+
+    def test_value_of_the_other_kind_is_a_problem(self):
+        detail = self.write("docs/specs/f/design/DES-001_detail.md")
+        self.write("docs/specs/f/design/DES-002_x.md", "requirement_basic")
         found, problems = spec_type.basic_documents(
-            self.config, str(self.root), detail, "requirement"
+            self.config, str(self.root), detail, "design"
         )
         self.assertEqual(found, [])
-        self.assertIn("requirement_basic", problems[0])
+        self.assertIn("design の文書の値ではありません", problems[0])
 
     def test_path_outside_the_declared_places_is_a_problem(self):
         found, problems = spec_type.basic_documents(

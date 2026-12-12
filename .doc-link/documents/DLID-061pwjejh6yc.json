@@ -1,24 +1,24 @@
 {
-  "applied_hash": "3b92325dcf134e7d1fbf0d5499e711901b8d51a1bfd75ac597cb7d4b713cd4e4",
-  "content_hash": "3b92325dcf134e7d1fbf0d5499e711901b8d51a1bfd75ac597cb7d4b713cd4e4",
+  "applied_hash": "7d156e76b46ba8a7e9e606d35e8f740cb38c6f259b01bcfc66cdd20fd6fdd413",
+  "content_hash": "7d156e76b46ba8a7e9e606d35e8f740cb38c6f259b01bcfc66cdd20fd6fdd413",
   "doc_link_id": "DLID-061pwjejh6yc",
   "keywords": [
     "設計書",
     "作成原則",
-    "重大度カタログ",
-    "定量目標",
+    "重大度",
     "依存方向",
     "責務分割",
     "SPOF",
+    "定量目標",
     "Mermaid",
-    "要件の識別子の直書き",
-    "追加 feature"
+    "YAGNI",
+    "レビュー"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_principles_spec.md",
-  "purpose": "プロジェクト固有のルールが無いときに参照する、設計書作成の汎用原則。設計書の責務、書いてはいけない内容、判断基準、各規範と違反時の重大度を定める。",
+  "purpose": "プロジェクト固有のルールがないときに参照する、設計書作成の汎用原則を定める。設計書の責務、記載してはいけない内容、判断基準、アーキテクチャ規範、違反時の重大度カタログを扱う。",
   "references": [
     {
       "check": {
@@ -84,7 +84,7 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "ad3e67256dba",
+      "recorded_content_hash": "c3ce797ca50d",
       "recorded_path": "design_method.md",
       "source_section_id": null,
       "target_doc_id": "DLID-pdvdjb49qpr4",
@@ -98,7 +98,7 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "84ff1f633bc8",
+      "recorded_content_hash": "aa9675512a7f",
       "recorded_path": "document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -140,7 +140,7 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "df3632c7e7d8",
+      "recorded_content_hash": "2913d07337e0",
       "recorded_path": "spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -168,7 +168,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_content_hash": "d98b8498929a",
+      "recorded_content_hash": "c4df56d2b625",
       "recorded_path": "spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -203,12 +203,6 @@
       "section_id": "DLID-w01ytcecskaa"
     },
     {
-      "content_hash": "280fe9505ca4222d2445be11832605f5ed04cbc257e3d652a059a966c9385b86",
-      "heading": "設計書 作成原則",
-      "position": 0,
-      "section_id": "DLID-mvjghckvewxj"
-    },
-    {
       "content_hash": "360ce4ef3a85eac52867cc5005197f26c54e37b7ef24c502542e4f588c9a5073",
       "heading": "規範",
       "position": 13,
@@ -227,7 +221,7 @@
       "section_id": "DLID-zvkde77pz34a"
     },
     {
-      "content_hash": "47f52e9e29c7f819d047550f9d0df77d245d6fc3253b6a612dff9dfb9d1474e7",
+      "content_hash": "4e3ea57fb92f20edef10c5ae4114d5eb747725765cb1621ae3ec059f6a3d2ca5",
       "heading": "重大度カタログ",
       "position": 21,
       "section_id": "DLID-9khqhrkz2vrt"
@@ -299,13 +293,19 @@
       "section_id": "DLID-8j1czzj3eg8v"
     },
     {
+      "content_hash": "a4b3cec3c8496c692d7467f5745a6c26fcb9524e050acd4d2010752f51fa8e3f",
+      "heading": "設計書 作成原則",
+      "position": 0,
+      "section_id": "DLID-mvjghckvewxj"
+    },
+    {
       "content_hash": "bb5b2a735d46d1acb2ab8f0d1500fa2a62b6b6cfda17ef40549459c6a0eceabd",
       "heading": "グレーゾーン許容範囲",
       "position": 17,
       "section_id": "DLID-0am1zdzjxhtf"
     },
     {
-      "content_hash": "c78663ef90c8bfbff20e1d349b8d69443cc73a62a8705763e01390cd74c1faff",
+      "content_hash": "bc6c4493befd57d26ffcf98b2cd6c3f7347632870af19d06782f0e6fb0e149c2",
       "heading": "成果物",
       "position": 23,
       "section_id": "DLID-agb0ykss1erj"
@@ -354,25 +354,22 @@
     }
   ],
   "summary": [
-    "設計書の定義（責務・書かないもの・存在期間・改訂）",
-    "記載してはいけない内容と定量目標の扱い",
-    "判断基準「実装者がこれで実装できるか」と具体例",
-    "階層構造ガイドラインとオプションセクション",
-    "Mermaid による図表使用ガイドライン",
-    "履歴セクションを置かないこと、設計書の保守と更新時のルール",
-    "よくある失敗パターンと対策",
-    "アーキテクチャ依存方向、責務分割・凝集度、可用性・SPOF の規範",
-    "違反時の重大度カタログ（成果物・要件の識別子の直書き等）",
-    "追加 feature 用 frontmatter の判定"
+    "設計書の定義として、How を記述する責務、書かないもの、恒久だが不変ではない存在期間、差分開発による改訂を示す",
+    "記載してはいけない内容として、多量のソースコード、理由のない技術選択、要件にない機能、定量目標の保証表現を挙げる",
+    "定量目標は達成を保証せず、達成を狙う構造・方針・代替案までを書き、実地検証の結果は設計書に書かない",
+    "判断基準は実装者がこれで実装できるかであり、設計規模が大きい場合の階層構造ガイドラインとオプションセクションを示す",
+    "図表は Mermaid を推奨し、履歴セクションは置かず、実装との食い違いは報告して確認する保守のルールを定める",
+    "アーキテクチャ依存方向、責務分割・凝集度、可用性・SPOF の各規範と、許容されるグレーゾーンを示す",
+    "重大度カタログとして、記載禁止内容・成果物・よくある失敗・アーキテクチャ関連の違反パターンを critical・major・minor に対応付ける",
+    "追加 feature 設計書に feature_type: temporary-feature の frontmatter が無いことを major とする"
   ],
   "tasks": [
     "設計書の作成",
     "設計書のレビュー",
-    "設計書の更新・保守",
-    "設計と実装の食い違いの報告",
-    "設計書の指摘の重大度判定",
-    "アーキテクチャの依存方向の確認",
-    "追加 feature の設計書作成"
+    "設計書の改訂・保守",
+    "設計の定量目標の扱いの判断",
+    "アーキテクチャ・責務分割の妥当性確認",
+    "設計書レビューでの重大度の判定"
   ],
   "title": "設計書 作成原則"
 }

@@ -78,7 +78,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 オーケストレータは、executor agent にタスクを任せる前に、そのタスクの内容と、何を作らせるかを把握していること。把握しないまま任せてはならない。
 
 - 把握するのは、タスクの説明、受け入れ基準、今回の範囲と範囲外、根拠の設計書と要件定義書である
-- 必読文書は、計画書のタスクの必読文書と、タスクが実現する設計の節（識別子で指された節）を持つ設計書と、その節がリンクする要件の節を持つ要件定義書と、それらの設計書・要件定義書の全体の文書を土台にすること。設計書・要件定義書は、計画書のタスクの必読文書に書かれていなくても、土台に入ること。識別子を解決できないときは、タスクを任せずに止まること。実行時に、既存コードと、タスクに応じた実装ルールを補うこと。オーケストレータは、集めた文書を読むこと
+- 必読文書は、計画書のタスクの必読文書と、タスクが実現する設計の節（識別子で指された節）を持つ設計書と、その節が識別子を直書きした要件の節とリンクする要件の節を持つ要件定義書と、それらの設計書・要件定義書と組になる基本の文書を土台にすること。設計書・要件定義書は、計画書のタスクの必読文書に書かれていなくても、土台に入ること。識別子を解決できないときは、タスクを任せずに止まること。実行時に、既存コードと、タスクに応じた実装ルールを補うこと。オーケストレータは、集めた文書を読むこと
 - 今回の到達点と範囲外を導出し、executor agent とレビューに同じ内容を渡すこと（[REQ-013 レビューポリシー要件][req-013] FNC-1319）
 - 実装の指示は、オーケストレータが把握した内容から作ること
 - 検証（ビルド・テスト）の要否は、ビルドは計画書の `build_check` から、テストはタスクの内容から決めること（5.2）
@@ -208,7 +208,7 @@ executor agent は、次を守ること。
 | scope_out                   | `ScopeOutItem` の配列    | 範囲外の項目                                                                            |
 | required_reading            | `RequiredReading`        | `Task` の `required_documents`・`required_files` を置き換える。種別ごとに分けた必読文書 |
 | design_sections             | `SectionLocation` の配列 | タスクが実現する設計の節（`Task` の `design_section_ids` を解決したもの）               |
-| requirement_sections        | `SectionLocation` の配列 | `design_sections` がリンクする要件の節。リンクが無ければ `[]`                           |
+| requirement_sections        | `SectionLocation` の配列 | `design_sections` が直書き・リンクする要件の節。無ければ `[]`                           |
 | implementation_instructions | 文字列                   | タスク固有の実装の指示                                                                  |
 | verification                | `VerificationPlan`       | 検証の要否。決め方は、この節の末尾に示す                                                |
 | spec_authority              | パス文字列の配列         | 並行状態にある文書のパス。該当が無ければ `[]`（REQ-025 FNC-003）                        |
@@ -291,10 +291,10 @@ executor agent は、次を守ること。
 
 理由: 成功として扱われた結果は、完了の根拠になる。契約に反する結果が通ると、検査が無いのと同じになる。
 
-[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "5ebc43547bf8 DLID-zehb6ge71vgb"
+[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "1883186d6ce5 DLID-zehb6ge71vgb"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
 [req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "70cc0829e428 DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "752cb45d0b19 DLID-42wh7646hjhq"

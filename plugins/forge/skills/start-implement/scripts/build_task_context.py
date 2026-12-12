@@ -34,7 +34,7 @@
 `tests_reason` だけを持つ（`build` は計画書の `build_check` から決める）。
 `design_sections`・`requirement_sections` は、RD-01 が返した設計の節・要件の節の位置
 （`collect_required_reading.py` の同名の値）をそのまま置いたもので、タスクコンテキストへそのまま
-書く。設計の節がリンクする要件の節が無ければ、`requirement_sections` は空配列である。
+書く。設計の節が直書き・リンクする要件の節が無ければ、`requirement_sections` は空配列である。
 
 ## 拒否（書かずに、標準出力の `errors` に自然文で返す）
 

@@ -41,7 +41,10 @@
 
 ## 使い方
 
-`report --feature <feature> [--plan-path <計画書>] [--project-root <パス>]`
+`report --feature <feature> [--scope-paths <文書> ...] [--plan-path <計画書>] [--project-root <パス>]`
+
+配置から feature が分からない文書は、呼び出し元が対象として確定した `--scope-paths` に
+含まれるものだけを検査対象に加える。
 
 ## 標準出力
 
@@ -104,17 +107,24 @@ def _load_config(project_root):
     return config
 
 
-def _documents(config, project_root, doc_type, feature=None):
-    """種類が `doc_type` の文書のパスを、パスの順で返す。`feature` があれば、その feature のものだけ。"""
-    found = []
-    for path in sorted(
+def _documents(config, project_root, doc_type):
+    return sorted(
         resolve_files_by_doc_type(config, SPECS_CATEGORY, doc_type, project_root)
-    ):
-        if feature is not None:
-            owner = feature_of_path(config, SPECS_CATEGORY, path, project_root)
-            if owner.get("status") != "ok" or owner.get("feature") != feature:
-                continue
-        found.append(path)
+    )
+
+
+def _feature_documents(config, project_root, paths, feature, scope_paths):
+    found = []
+    for path in paths:
+        owner = feature_of_path(config, SPECS_CATEGORY, path, project_root)
+        if owner["status"] != "ok":
+            if path in scope_paths:
+                raise TraceError(owner["message"])
+            continue
+        if owner["feature"] == feature or (
+            owner["feature"] is None and path in scope_paths
+        ):
+            found.append(path)
     return found
 
 
@@ -224,15 +234,27 @@ def _task_sections(plan):
     return found
 
 
-def report(project_root, feature, plan=None):
+def report(project_root, feature, plan=None, scope_paths=()):
     config = _load_config(project_root)
     problems = []
     texts = _Texts(project_root, problems)
 
     all_requirements = _documents(config, project_root, REQUIREMENT)
     all_designs = _documents(config, project_root, DESIGN)
-    requirements = _documents(config, project_root, REQUIREMENT, feature)
-    designs = _documents(config, project_root, DESIGN, feature)
+    scope = {
+        os.path.relpath(os.path.join(project_root, path), project_root)
+        for path in scope_paths
+    }
+    unknown_paths = scope.difference(all_requirements, all_designs)
+    if unknown_paths:
+        raise TraceError(
+            "検査対象の要件定義書・設計書を特定できません: "
+            + ", ".join(sorted(unknown_paths))
+        )
+    requirements = _feature_documents(
+        config, project_root, all_requirements, feature, scope
+    )
+    designs = _feature_documents(config, project_root, all_designs, feature, scope)
     if not requirements:
         problems.append(f"feature {feature!r} の要件定義書がありません")
 
@@ -319,6 +341,7 @@ def run_cli(argv=None):
         help="プロジェクトルートのパス（省略時: .git/.claude を遡って自動検出）",
     )
     command.add_argument("--plan-path", default=None)
+    command.add_argument("--scope-paths", nargs="+", default=())
     args = parser.parse_args(argv)
 
     try:
@@ -328,7 +351,7 @@ def run_cli(argv=None):
             else find_project_root()
         )
         plan = load_plan(args.plan_path) if args.plan_path else None
-        result = report(project_root, args.feature, plan)
+        result = report(project_root, args.feature, plan, args.scope_paths)
     except (TraceError, PlanContractError, RuntimeError) as exc:
         _emit({"status": "error", "errors": [str(exc)]})
         return 1

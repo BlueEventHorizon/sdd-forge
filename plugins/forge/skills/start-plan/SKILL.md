@@ -257,8 +257,11 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
-     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json"
+     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json" \
+     --scope-paths {当該 feature の入力文書のパス…}
    ```
+
+   `--scope-paths` には 2.1 で計画の入力と確定した当該 feature の要件定義書・設計書のパスを渡す。2.3 の参照用の既存仕様は渡さない。パスから feature が分からない文書は、この指定で検査対象に加わる。
 
    - 終了コード 1 のときは、`errors` を報告して止まる
    - `design_omissions`（どのタスクにも受けられていない設計の節。設計漏れの候補）と `plan_omissions`（直書きしている設計の節がどのタスクにも無い要件の節）があれば、設計書を読んで確かめる。実装で実現する設計の節と、`plan_omissions` の要件の節は、それを受けるタスクを候補 JSON に足し、手順 2 からやり直す。`plan_omissions` は候補ではなく、根拠を添えて片づけない。基本設計の全体像など、タスクが実現するものではない設計の節だけを、根拠を添えて利用者への報告に載せる。計画書の中で要件や実現すべき設計の節を外さない

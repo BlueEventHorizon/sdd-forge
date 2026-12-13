@@ -294,6 +294,24 @@ class BranchModeResolutionTest(unittest.TestCase):
 class BranchModeTargetsTest(unittest.TestCase):
     """branch モード: merge-base 以降の commit 済み + 未 commit + 未追跡の統合列挙。"""
 
+    def test_committed_paths_are_preserved_exactly(self):
+        names = {"  a.md", "b.md  ", "設計.md", "line\nbreak.md", "line\rbreak.md"}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_root = Path(tmpdir)
+            _init_repo(project_root)
+            _write(project_root, "base.txt")
+            _commit_all(project_root, "initial commit")
+            _git(["switch", "-c", "feature"], project_root)
+            for name in names:
+                _write(project_root, name)
+            _write(project_root, "ordinary.md")
+            _commit_all(project_root, "add files on feature")
+
+            result = resolve_targets_mod.resolve_targets("branch", project_root, None)
+
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(set(result["files"]), names | {"ordinary.md"})
+
     def test_committed_and_uncommitted_changes_are_combined(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             project_root = Path(tmpdir)

@@ -159,8 +159,26 @@ class ReviewSkillContractTest(unittest.TestCase):
 
             roster_id = run("begin_units")["roster_id"]
             ids = {"{roster_id}": roster_id}
+            measured = run(
+                "measure_files",
+                {
+                    "{参照候補の絶対パス…}": shlex.join(
+                        [str(reference), f"{root}/./{target.name}", str(reference)]
+                    ),
+                },
+            )
+            self.assertEqual(measured["references"], [str(reference)])
+            self.assertEqual(measured["references_chars"], len("# rule\n"))
             self.assertEqual(
-                run("add_unit", ids, keep=("--references",)), {"unit_index": 1}
+                run(
+                    "add_unit",
+                    {
+                        **ids,
+                        "{参照用の文書の絶対パス…}": shlex.join(measured["references"]),
+                    },
+                    keep=("--references",),
+                ),
+                {"unit_index": 1},
             )
             published = run(
                 "publish_units",

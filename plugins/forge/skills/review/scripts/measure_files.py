@@ -5,6 +5,9 @@
 ``owned_chars``・``references_chars`` はそれぞれのグループの合計で、同じパスが両方に現れても
 それぞれに数える。何も書かない（読み取りだけ）。
 
+``--reference-candidates`` では、絶対パスを正規化してから持ち分と重なるパス・候補の重複を除き、
+残る ``references`` を入力順で返し、その一覧を測る。
+
 読めない（存在しない・ファイルでない・権限が無い）・UTF-8 でない・絶対パスでないものがあれば、
 すべてを ``errors`` に並べて失敗する（部分的な結果は返さない）。
 
@@ -17,7 +20,7 @@
 | 2    | 引数を受理できない（``argparse``。``--owned`` の指定が無い場合） |
 
 Usage:
-    python3 measure_files.py --owned P [P ...] [--references R [R ...]]
+    python3 measure_files.py --owned P [P ...] [--references R [R ...] | --reference-candidates R [R ...]]
 """
 
 import argparse
@@ -50,13 +53,21 @@ def _count(path, errors):
 
 def cmd_measure(args):
     owned = args.owned
-    references = args.references
+    preparing = args.reference_candidates is not None
+    references = args.reference_candidates if preparing else args.references
     errors = []
     for label, values in (("owned", owned), ("references", references)):
         for value in roster_store.non_absolute(values):
             errors.append(f"{label} のパスが絶対パスではありません: {value}")
     if errors:
         return review_common.error(*errors)
+    if preparing:
+        owned_paths = {roster_store.normalize(path) for path in owned}
+        references = [
+            path
+            for path in dict.fromkeys(map(roster_store.normalize, references))
+            if path not in owned_paths
+        ]
 
     files = []
     totals = {}
@@ -72,15 +83,16 @@ def cmd_measure(args):
     if errors:
         return review_common.error(*errors)
 
-    review_common.emit(
-        {
-            "files": files,
-            "owned_chars": totals["owned"],
-            "references_chars": totals["references"],
-            "owned_over": totals["owned"] > OWNED_LIMIT_CHARS,
-            "references_over": totals["references"] > REFERENCES_LIMIT_CHARS,
-        }
-    )
+    result = {
+        "files": files,
+        "owned_chars": totals["owned"],
+        "references_chars": totals["references"],
+        "owned_over": totals["owned"] > OWNED_LIMIT_CHARS,
+        "references_over": totals["references"] > REFERENCES_LIMIT_CHARS,
+    }
+    if preparing:
+        result["references"] = references
+    review_common.emit(result)
     return 0
 
 
@@ -88,7 +100,9 @@ def build_parser():
     parser = argparse.ArgumentParser()
     # nargs="*": 値なしのときも引数の誤り（2）にせず、空として扱う
     parser.add_argument("--owned", nargs="*", action="extend", required=True)
-    parser.add_argument("--references", nargs="*", action="extend", default=[])
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--references", nargs="*", action="extend", default=[])
+    group.add_argument("--reference-candidates", nargs="*", action="extend")
     return parser
 
 

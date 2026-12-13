@@ -40,6 +40,7 @@ diff / branch / dirs が git から列挙する対象には、プロジェクト
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -62,12 +63,12 @@ def _run_git(args, project_root: Path):
             ["git", *args],
             cwd=str(project_root),
             capture_output=True,
-            text=True,
             check=False,
         )
     except OSError as exc:
         return 1, "", f"git 実行に失敗しました: {exc}"
-    return result.returncode, result.stdout, result.stderr
+    # ファイル名に含まれる改行・CR もそのまま残す（text=True の改行変換を使わない）。
+    return result.returncode, os.fsdecode(result.stdout), os.fsdecode(result.stderr)
 
 
 def _strip_quotes(value: str) -> str:
@@ -220,11 +221,11 @@ def get_branch_targets(project_root: Path, base_ref: str):
         raise RuntimeError("git merge-base が空の結果を返しました")
 
     code, stdout, stderr = _run_git(
-        ["diff", "--name-only", f"{merge_base}...HEAD"], project_root
+        ["diff", "--name-only", "-z", f"{merge_base}...HEAD"], project_root
     )
     if code != 0:
         raise RuntimeError(f"git diff の実行に失敗しました: {stderr.strip()}")
-    committed_files = [line.strip() for line in stdout.splitlines() if line.strip()]
+    committed_files = [path for path in stdout.split("\0") if path]
 
     uncommitted_files = get_diff_targets(project_root)
 

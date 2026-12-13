@@ -248,8 +248,11 @@ Phase 2 でできた基本設計の観点から、既存の実装と設計パタ
 要件と設計の対応は、設計書の本文に直接書いた要件の節の識別子（直書き）が持つ（`design_method.md` §2.4）。対応の候補を、次の手順で機械的に求める。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
+  --scope-paths {入力の要件定義書と当該 feature の設計書のパス…}
 ```
+
+`--scope-paths` に参照用の既存仕様は渡さない。パスから feature が分からない文書は、この指定で検査対象に加わる。
 
 結果はどれも候補であり、要件定義書と設計書を読んで確かめるのはこの AI である。
 

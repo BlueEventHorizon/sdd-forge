@@ -121,6 +121,38 @@ class PopulationTest(_Case):
         result = trace_links.report(str(self.root), "none")
         self.assertIn("要件定義書がありません", result["problems"][0])
 
+    def test_explicit_fixed_paths_are_checked_without_unrelated_documents(self):
+        fixed_requirements = "docs/specs/requirements/"
+        fixed_designs = "docs/specs/design/"
+        self.write(".doc_structure.yaml", DOC_STRUCTURE.replace("/**/", "/"))
+        requirement = self.write(
+            fixed_requirements + "REQ-002_detail.md", "## 対象 dl-reqaaa\n"
+        )
+        design = self.write(
+            fixed_designs + "DES-002_detail.md", "## 対象 dl-desxxx\n\ndl-reqaaa\n"
+        )
+        self.write(fixed_requirements + "REQ-009_other.md", "## 別 dl-othsec\n")
+        self.write(fixed_designs + "DES-009_other.md", "## 別 dl-othdes\n")
+
+        result = trace_links.report(
+            str(self.root), "f", {"tasks": []}, (requirement, self.root / design)
+        )
+
+        self.assertEqual([s["id"] for s in result["design_omissions"]], ["dl-desxxx"])
+        self.assertEqual([s["id"] for s in result["plan_omissions"]], ["dl-reqaaa"])
+        self.assertEqual(result["requirement_omissions"], [])
+        self.assertEqual(result["problems"], [])
+
+    def test_explicit_paths_do_not_expand_scope_to_other_named_features(self):
+        result = trace_links.report(
+            str(self.root),
+            "f",
+            scope_paths=("docs/specs/g/requirements/REQ-009_detail.md",),
+        )
+        self.assertNotIn(
+            "dl-othsec", [link["requirement_id"] for link in result["links"]]
+        )
+
 
 class RequirementToDesignTest(_Case):
     def test_requirement_omission(self):

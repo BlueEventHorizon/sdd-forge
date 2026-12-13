@@ -118,13 +118,14 @@ feature・出力先・ファイル名は、ここでは決めない。要件定�
 
 ## 用語集を書く（全モード共通）
 
-各ワークフローは、用語集のファイルを作る位置で、本節に従う。用語の命名と本文での表記は `${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md` §9 が、用語集の構造・ID・ファイル名は `${CLAUDE_PLUGIN_ROOT}/docs/glossary_format.md` が定める。
+各ワークフローは、用語集に語を書く位置で、本節に従う。用語の命名と本文での表記は `${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md` §9 が、用語集の 2 層（プロジェクトと feature）・振り分け・構造・ID・ファイル名は `${CLAUDE_PLUGIN_ROOT}/docs/glossary_format.md` が定める。
 
-1. **作るか決める**: 特有の意味を持つ語があるときだけ作る。無ければ作らない（空の用語集を作らない）
-2. **出力先**: `Skill` ツールで `doc-structure` を、`args` を `dir-of doc_type=glossary feature={feature}` として呼び、出力先ディレクトリを求める。宣言が無い・エントリが無い場合の扱いは `doc-structure` が担う
-3. **ID とファイル名**: `glossary_format.md`「配置と ID」に従う。採番は、`next-spec-id` スキルで行う（各ワークフローの要件 ID の採番と同じ）
-4. **要件定義書との対応**: 要件定義書は、冒頭に用語集の行を書き（同「文書冒頭の用語集の行」）、本文では用語を `[用語]` と書く（`document_style_guide.md` §9.3）
-5. **見出しの識別子**: 要件定義書と同じく、「要件定義書を書く直前の決定」の 6 に従って識別子を得て付ける
+1. **語を振り分ける**: 特有の意味を持つ語があるときだけ行う。`glossary_format.md`「用語の振り分け」に従い、語ごとに、プロジェクトの用語集か feature の用語集かを決める。どちらかの用語集に既にある語は、加えず、そのまま使う
+2. **置き場**: `Skill` ツールで `doc-structure` を呼ぶ。プロジェクトの用語集は `args` を `dir-of doc_type=glossary` として（feature を渡さない）、feature の用語集は `dir-of doc_type=glossary feature={feature}` として呼ぶ。feature の用語集の結果の `feature_applied` が `false` なら、feature の置き場が無いので、その語もプロジェクトの用語集に置く。宣言が無い・エントリが無い場合の扱いは `doc-structure` が担う
+3. **加えるか作るか**: 置き場に用語集のファイルが既にあれば、そのファイルに語を加える。無ければ新しく作る。加える語が無い用語集は作らない（空の用語集を作らない）
+4. **ID とファイル名**（新しく作るとき）: `glossary_format.md`「配置と ID」に従う。採番は、`next-spec-id` スキルで行う（各ワークフローの要件 ID の採番と同じ）
+5. **要件定義書との対応**: 要件定義書は、冒頭に、使う用語集の行を書き（同「文書冒頭の用語集の行」）、本文では用語を `[用語]` と書く（`document_style_guide.md` §9.3）
+6. **見出しの識別子**: 新しく作る用語集と、既にある用語集に新しく書く見出しには、要件定義書と同じく、「要件定義書を書く直前の決定」の 6 に従って識別子を得て付ける
 
 ---
 

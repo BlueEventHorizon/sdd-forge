@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""feature の要件・設計・計画の対応を、要件の節の文書検索の識別子でたどり、漏れの候補を返す CLI。
+"""feature の要件・設計・計画の対応を、要件の節の文書検索の識別子でたどり、漏れを返す CLI。
 
 `/forge:start-design` と `/forge:start-plan` が使う。複数のスキルが同じ処理を使うため、プラグイン直下の
 `scripts/plan/` に置く。
@@ -24,10 +24,10 @@
 要件定義書には、概要・用語・前提など、要件でない節もある。それらも数え、漏れの候補に出す。候補を読んで、
 要件でない節だと確かめて片づけるのは、呼び出し側の AI である。
 
-出力（漏れはどれも候補であり、確かめるのは呼び出し側の AI である）:
+出力（`plan_omissions` のほかは候補であり、確かめるのは呼び出し側の AI である）:
 
 - `requirement_omissions`: feature の要件の節のうち、どの設計書（全 feature）にも直書きされていないもの。
-  設計漏れの候補
+  要件漏れの候補
 - `unsupported_design_sections`: feature の設計の節のうち、要件の節（全 feature）の識別子を 1 つも
   直書きしていないもの。要件の無い設計の候補
 - `unknown_identifiers`: feature の設計書に直書きされた識別子のうち、要件定義書の節の識別子ではないもの。
@@ -36,7 +36,7 @@
   要件を指す直書きとして受け付ける
 - `design_omissions`: どのタスクの `design_section_ids` にも無い設計の節（`--plan-path` のときだけ）
 - `plan_omissions`: 直書きしている設計の節が、どのタスクの `design_section_ids` にも無い要件の節。
-  `requirement_omissions` の節は含めない（`--plan-path` のときだけ）
+  `requirement_omissions` の節は含めない。候補ではなく、計画漏れである（`--plan-path` のときだけ）
 - `links`: 要件の節ごとの、直書きしている設計の節の識別子
 
 ## 使い方

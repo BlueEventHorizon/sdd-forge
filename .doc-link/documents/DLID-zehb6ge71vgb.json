@@ -1,24 +1,24 @@
 {
-  "applied_hash": "1883186d6ce514e50f7bcd164d7f0b57462e3a81e89a21fdbb7c3bfab886676c",
-  "content_hash": "1883186d6ce514e50f7bcd164d7f0b57462e3a81e89a21fdbb7c3bfab886676c",
+  "applied_hash": "b8ad2d9893a8cfda5dd3b6bc6c862a82467bf3940c4930d6df6e9efb25d844ec",
+  "content_hash": "b8ad2d9893a8cfda5dd3b6bc6c862a82467bf3940c4930d6df6e9efb25d844ec",
   "doc_link_id": "DLID-zehb6ge71vgb",
   "keywords": [
     "実装計画書",
     "タスク",
-    "依存",
+    "依存関係",
     "進行状態",
     "トレーサビリティ",
     "タスクグループ",
+    "executor agent",
     "要件漏れ",
-    "設計漏れ",
     "計画漏れ",
-    "executor agent"
+    "差分 feature"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-  "purpose": "実装計画書が保持すべき情報（タスク・順序・進行状態・トレーサビリティ・タスクグループ等）を定める要件定義書。ファイル形式の選定は対象外。",
+  "purpose": "実装計画書が保持すべき情報（タスクの識別と順序、進行状態、要件・設計・タスクのトレーサビリティ、タスクグループ等）を定める要件定義書。",
   "references": [
     {
       "check": {
@@ -44,6 +44,19 @@
       "recorded_path": "REQ-025_additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-8aaxgj88j28q",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/glossary/REQ-036_sdd_forge_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/glossary"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xtpawf",
       "target_section_id": null
     },
     {
@@ -74,7 +87,7 @@
       "section_id": "DLID-jkqvwxc9njpw"
     },
     {
-      "content_hash": "4761369f1558383174e74a5cabd10c69dbcee6a11e0b537f2913aeaae7b48823",
+      "content_hash": "3a16278943d451028c32e2b471a028a47168c8e0784cb638a789a543a401ab4e",
       "heading": "3. 機能要件",
       "position": 4,
       "section_id": "DLID-e576kkv3zcpq"
@@ -98,16 +111,22 @@
       "section_id": "DLID-xbe5cg11v3b0"
     },
     {
-      "content_hash": "666a1d4c192b8d8643b70149e2db982c559494e796c99d0df3db9536bbbc0f40",
+      "content_hash": "6b73514b1835608395cf0437a3e9fa5a52da8c53d6a6ec020091fa8f5726d762",
+      "heading": "2. 前提条件",
+      "position": 3,
+      "section_id": "DLID-pe4jmfx4589a"
+    },
+    {
+      "content_hash": "769b9055ae4a607ae5b2e9da36c21affac0a45086b3ba7289fe4f0024569008f",
       "heading": "FNC-005: 実装に必要な文書の指定",
       "position": 9,
       "section_id": "DLID-kzaq593wnrbw"
     },
     {
-      "content_hash": "6b73514b1835608395cf0437a3e9fa5a52da8c53d6a6ec020091fa8f5726d762",
-      "heading": "2. 前提条件",
-      "position": 3,
-      "section_id": "DLID-pe4jmfx4589a"
+      "content_hash": "79466e4f382cd98f036fbb731e03982eeb1897be05c86e80d057db9e185f59d5",
+      "heading": "FNC-003: トレーサビリティの保持",
+      "position": 7,
+      "section_id": "DLID-psw6bs9prnas"
     },
     {
       "content_hash": "9b2a408d9fc1658e29ee241d183cea8ee54f65ca113bfd1b89dc2dd5539bf52e",
@@ -122,18 +141,6 @@
       "section_id": "DLID-x7vaf58m3c5w"
     },
     {
-      "content_hash": "c87a79c79fbdf6e0aff75ae66e21b9a47bd9575fb83e54c1534e3bc9a1a4dbdb",
-      "heading": "FNC-003: トレーサビリティの保持",
-      "position": 7,
-      "section_id": "DLID-psw6bs9prnas"
-    },
-    {
-      "content_hash": "d46622e7dc5eb58538f7c36f77784c4c29e8a0d6e994a2d96d90911f2895f46e",
-      "heading": "REQ-024 実装計画書 要件定義書",
-      "position": 0,
-      "section_id": "DLID-d7vyj47j9crf"
-    },
-    {
       "content_hash": "e6c89ec08559ea258f2eaaec72e5c159aeedc6c78fb710667d0f62876b2f8542",
       "heading": "FNC-004: タスクの粒度",
       "position": 8,
@@ -144,26 +151,34 @@
       "heading": "FNC-002: 実行可能タスクの一意な決定",
       "position": 6,
       "section_id": "DLID-150tzdrybmq1"
+    },
+    {
+      "content_hash": "f8904dd77d337424b242214e0c63391ddf4d4fc5ce9a2a89069f046dcc5dd4cf",
+      "heading": "REQ-024 実装計画書 要件定義書",
+      "position": 0,
+      "section_id": "DLID-d7vyj47j9crf"
     }
   ],
   "summary": [
-    "計画書は設計書から抽出したタスクを保持し、start-plan が作成し start-implement が消費する",
-    "FNC-001: タスクの識別子・優先度・依存タスクの保持",
-    "FNC-002: 進行状態（未着手・実行中・実装済み・完了・失敗）と実行可能タスクの一意な決定",
-    "FNC-003: 要件・設計・タスクを節単位の識別子でつなぎ、要件漏れ・設計漏れ・計画漏れ等を検出する",
-    "FNC-004: 1 タスクは単一の executor agent が完結できる粒度",
-    "FNC-005: 実装に必要な文書を識別子またはパスで指定する",
-    "FNC-006: 計画書は実装完了後に破棄しうる一時的な作業ファイル",
-    "FNC-007: 差分 feature の識別子を持たず、トレーサビリティから辿って判定する",
-    "FNC-008: タスクグループ（ビルド確認・レビューの単位）"
+    "計画書は設計書から抽出したタスクを保持し、/forge:start-plan が作成し /forge:start-implement が消費する",
+    "前提として計画書のファイル形式は JSON（形式選定自体は本要件の対象外）",
+    "FNC-001: タスクは一意な識別子・優先度・依存タスクの識別子を持つ",
+    "FNC-002: 進行状態（未着手・実行中・実装済み・完了・失敗）から実行可能タスクを一意に決める",
+    "FNC-003: 要件・設計・タスクを節単位で文書検索の識別子でつなぎ、要件漏れ・設計漏れ・計画漏れ等を検出する",
+    "FNC-004: 1 タスクは単一の executor agent が他タスクを待たず完結できる粒度とする",
+    "FNC-005: タスクごとに実装に必要な文書を識別子またはパスで保持し、設計の節から求まる文書は重ねて持たない",
+    "FNC-006: 計画書は実装完了後に破棄しうる一時的な作業ファイルである",
+    "FNC-007: 差分 feature の識別子を持たず、トレーサビリティを辿って判定する",
+    "FNC-008: タスクグループは完了時点でビルドが通る単位で、選択・ビルド確認・レビューの単位となる"
   ],
   "tasks": [
-    "start-plan で計画書を作成する作業",
-    "start-implement で計画書を消費してタスクを実行する作業",
-    "計画書の形式・設計の変更",
-    "計画書の要件・設計・計画漏れの検出ロジックの実装",
+    "実装計画書の作成（start-plan）",
+    "計画書に基づく実装の実行（start-implement）",
+    "計画書の設計・スキーマ・形式の変更",
+    "タスク分解と依存関係・優先度の設定",
+    "要件漏れ・設計漏れ・計画漏れの検出ロジックの実装",
     "計画書のレビュー",
-    "タスクグループやタスクの進行状態の扱いの実装"
+    "差分 feature の判定"
   ],
   "title": "REQ-024 実装計画書 要件定義書"
 }

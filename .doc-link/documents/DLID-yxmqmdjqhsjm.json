@@ -1,31 +1,51 @@
 {
-  "applied_hash": "644193dcc8fec831dee55850bfce5f38a1c6bef00b8567a4165b186eaffc1a43",
-  "content_hash": "644193dcc8fec831dee55850bfce5f38a1c6bef00b8567a4165b186eaffc1a43",
+  "applied_hash": "f4313138ba984145aff9a7ada12012aa9ed8441067301587a92281f47632b6db",
+  "content_hash": "f4313138ba984145aff9a7ada12012aa9ed8441067301587a92281f47632b6db",
   "doc_link_id": "DLID-yxmqmdjqhsjm",
   "keywords": [
     "APP-001",
-    "application overview",
-    "requirements document",
-    "writing standard",
-    "scope",
-    "success criteria",
-    "target users",
-    "known risks",
-    "What vs How",
-    "feature index"
+    "アプリケーション概要",
+    "要件定義書",
+    "記載基準",
+    "成功基準",
+    "スコープ",
+    "対象ユーザー",
+    "利用シナリオ",
+    "主要機能一覧",
+    "用語定義"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/app_overview_writing_standard.md",
-  "purpose": "Defines the items, purposes, and writing guidelines that the application overview requirements document (APP-001) must contain, applicable to any project type.",
-  "references": [],
+  "purpose": "APP-001（アプリケーション概要要件定義書）に記載すべき項目と、各項目の目的・記載指針・必須度を、プロジェクト種別を問わず汎用的に定義する記載基準。",
+  "references": [
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/glossary_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../../docs/glossary_format.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-z571pg6rda7f",
+      "target_section_id": null
+    }
+  ],
   "sections": [
     {
       "content_hash": "0415f03d9fd54ee80f378d63b2fe3bd96ad09b9ac7273582c2fd5bc45cc30363",
       "heading": "14. 制約事項",
       "position": 16,
       "section_id": "DLID-r9k7hbebybcw"
+    },
+    {
+      "content_hash": "04fbd5170536498e6aec423f64613f12db67ab91426123c37150174df934faec",
+      "heading": "16. 用語定義",
+      "position": 18,
+      "section_id": "DLID-8azgb1zywh78"
     },
     {
       "content_hash": "0884f2a41ed0fafee6fa155ca1d1deac19ec1bc5cb71ccd69973ff1e0bcc7596",
@@ -64,34 +84,16 @@
       "section_id": "DLID-mbx86vq2f26t"
     },
     {
-      "content_hash": "2c17b5ad9f59fa1b7918827ad3b033c0993b32e1b7d6a7a35659d3f4f482a1c2",
-      "heading": "記載上の注意",
-      "position": 20,
-      "section_id": "DLID-m20cx45tap4f"
-    },
-    {
       "content_hash": "32909e7d8c64253e6740d210d86b151c8c6bd67073b50e75a408e8318ce30031",
       "heading": "6. スコープ",
       "position": 8,
       "section_id": "DLID-bnnc696bcxad"
     },
     {
-      "content_hash": "4edcc1499156b3451dd6ed7fcb5aa194f9bec72894d7421b5506dec09bc795e7",
-      "heading": "16. 用語定義",
-      "position": 18,
-      "section_id": "DLID-8azgb1zywh78"
-    },
-    {
       "content_hash": "65bd7bb0aff7277ce22c34fdcc636fa44d0edeb87d20be4dfd3e6689e2530e26",
       "heading": "2. 背景・動機",
       "position": 4,
       "section_id": "DLID-bpkt7emy375c"
-    },
-    {
-      "content_hash": "6f49c5cbc01d516036e36f8fa357d5aa781a6151b24dac6d2abcdd22bfce265f",
-      "heading": "APP概要要件定義書 記載基準",
-      "position": 0,
-      "section_id": "DLID-pahx2nvky076"
     },
     {
       "content_hash": "6f8131202bd4ccdafaaf1032eb68a33c9215a001d84d2550fb01a8fcd3391000",
@@ -104,6 +106,12 @@
       "heading": "7. 対象ユーザー",
       "position": 9,
       "section_id": "DLID-af5fwwc34fn3"
+    },
+    {
+      "content_hash": "83c5b2546c423f8aab02dff9c8345471426c7a3920d44bd3680232bc5507969e",
+      "heading": "APP概要要件定義書 記載基準",
+      "position": 0,
+      "section_id": "DLID-pahx2nvky076"
     },
     {
       "content_hash": "8a9f365be68b9a308a21a2fbd0b01cf9c6aefb6bf2b55b8ea095fd68fa8fb11d",
@@ -136,36 +144,39 @@
       "section_id": "DLID-gsxe4pz8zgw2"
     },
     {
+      "content_hash": "b7ce2b227b038456a430f52a834a2fde87847369ebd3eede24bf4118932059b7",
+      "heading": "記載項目一覧",
+      "position": 2,
+      "section_id": "DLID-cbv6ah3ysh8e"
+    },
+    {
+      "content_hash": "bc5cd13c8d6613fbb2bd8a763f4f6514ceff8f9d50cacfb83dcd63981d391784",
+      "heading": "記載上の注意",
+      "position": 20,
+      "section_id": "DLID-m20cx45tap4f"
+    },
+    {
       "content_hash": "d0c5e60a1d413ebe4f197cca30a1fb18c24a525431d5458d20f89bbb18aa0492",
       "heading": "17. 関連文書",
       "position": 19,
       "section_id": "DLID-apd6hry7q9sv"
-    },
-    {
-      "content_hash": "d5b07e693039086e941fc29cd701d7f60edd28e1e2849aedbe7c4fe726b0fe93",
-      "heading": "記載項目一覧",
-      "position": 2,
-      "section_id": "DLID-cbv6ah3ysh8e"
     }
   ],
   "summary": [
-    "Positions APP-001 as the project compass answering why, what, for whom, how used, and how to verify",
-    "Lists 17 items from overview, background, and problems to terms and related documents",
-    "Each item has a purpose, writing guideline, and required or recommended level",
-    "Covers goals with FNC traceability and verifiable success criteria",
-    "Requires scope to state both in-scope and explicitly out-of-scope items",
-    "Covers target users, supported platforms, prerequisites, and environment composition",
-    "Covers usage scenarios and the feature index pointing to FNC documents",
-    "Covers external dependencies, constraints, and known risks with impact levels",
-    "Notes to write What not How, use the user manual test, and keep no change history"
+    "APP-001 はプロジェクトの羅針盤であり、なぜ・何を・誰のため・どう使うか・正しく作れているかに答える文書",
+    "概要・背景動機・解決する問題・プロジェクトの目的・成功基準の記載指針",
+    "スコープ（対象範囲とスコープ外）・対象ユーザー・対応プラットフォーム・前提条件の記載指針",
+    "環境構成・利用シナリオ・主要機能一覧（FNC-xxx への索引）の記載指針",
+    "外部依存・制約事項・既知のリスクの記載指針（推奨項目）",
+    "用語定義は APP-001 本文に書かず、用語集（glossary_format.md）に書いて冒頭に用語集の行を置く",
+    "関連文書の記載指針と、各項目の必須度（必須・推奨）",
+    "記載上の注意: What を書き How は設計書へ、ユーザーマニュアルに書く内容かで判断、変更履歴は文書内に書かない"
   ],
   "tasks": [
-    "Writing an application overview requirements document (APP-001)",
-    "Reviewing APP-001 for missing or weak items",
-    "Deciding whether content belongs in APP-001 or a design document",
-    "Defining project scope and out-of-scope items",
-    "Writing success criteria and risks for a project",
-    "Creating requirements for a new project from scratch"
+    "APP-001（アプリケーション概要要件定義書）の新規作成",
+    "APP-001 の記載内容のレビュー",
+    "要件定義書の作成における要件と設計（What と How）の境界判断",
+    "プロジェクトの用語定義の扱いの判断"
   ],
   "title": "APP概要要件定義書 記載基準"
 }

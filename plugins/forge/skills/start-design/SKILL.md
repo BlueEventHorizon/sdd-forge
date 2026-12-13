@@ -50,7 +50,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。立ち止�
 3. **置き場に要件定義書が 1 件も無い場合**: 「要件定義書がありません。`/forge:start-requirements` で作成してください」と案内して終了する。要件定義書なしでは設計しない
 4. 特定した要件定義書のタイトル行（先頭の見出し）を Read で確認し、パスを次の「Feature の確定」に渡す
 
-**入力の用語集**: 特定した要件定義書の冒頭に用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名）があれば、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={用語集の ID}` として呼び、用語集のパスを求め、Phase 2 の入力として読む。`count` が 0 なら見つからない。2 以上なら、AskUserQuestion でどれかを尋ねる。冒頭に用語集の ID が無ければ、入力の用語集は無い
+**入力の用語集**: 特定した要件定義書の冒頭に用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名。プロジェクトの用語集と feature の用語集が並ぶことがある）があれば、ID ごとに、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={用語集の ID}` として呼び、用語集のパスを求め、Phase 2 の入力として読む。`count` が 0 なら見つからない。2 以上なら、AskUserQuestion でどれかを尋ねる。冒頭に用語集の ID が無ければ、入力の用語集は無い
 
 ### Feature の確定
 
@@ -196,14 +196,16 @@ Step 1 の承認後、設計書ファイルを作り、以降の成果物はこ�
 
 **禁止事項・よくある失敗パターン**: `design_principles_spec.md`「記載してはいけない内容」「よくある失敗パターン」節に従う（事前準備で読み込み済み）。
 
-### 2.3 設計側の用語集
+### 2.3 用語集への追加
 
-設計で新しく名付けた、特有の意味を持つ概念があるときだけ作る（無ければ作らない）。命名と表記は `document_style_guide.md` §9 に、構造は `${CLAUDE_PLUGIN_ROOT}/docs/glossary_format.md` に従う。要件の用語は再定義しない。
+設計で新しく名付けた、特有の意味を持つ概念があるときだけ行う（無ければ何もしない）。命名と表記は `document_style_guide.md` §9 に、用語集の 2 層（プロジェクトと feature）・振り分け・構造は `${CLAUDE_PLUGIN_ROOT}/docs/glossary_format.md` に従う。用語集に既にある語は、定義し直さず、そのまま使う。
 
-- **出力先**: `Skill` ツールで `doc-structure` を、`args` を `dir-of doc_type=glossary feature={feature}` として呼んで求める
-- **ID とファイル名**: `glossary_format.md`「配置と ID」に従う。採番は設計 ID と同じ手順（2.2。`next-spec-id` スキルを呼ぶ）で行う
-- **見出しの識別子**: 設計書と同じく、2.2 の「見出しの識別子」に従って得て付ける
-- **設計書との対応**: 設計書は、冒頭に用語集の行を書き（同「文書冒頭の用語集の行」）、本文では用語を `[用語]` と書く（`document_style_guide.md` §9.3）
+- **振り分け**: `glossary_format.md`「用語の振り分け」に従い、語ごとに、プロジェクトの用語集か feature の用語集かを決める
+- **置き場**: `Skill` ツールで `doc-structure` を呼ぶ。プロジェクトの用語集は `args` を `dir-of doc_type=glossary` として（feature を渡さない）、feature の用語集は `dir-of doc_type=glossary feature={feature}` として呼ぶ。feature の用語集の結果の `feature_applied` が `false` なら、その語もプロジェクトの用語集に置く
+- **加えるか作るか**: 置き場に用語集のファイルが既にあれば、そのファイルに語を加える。無ければ新しく作る。既にある語の定義は書き換えない
+- **ID とファイル名**（新しく作るとき）: `glossary_format.md`「配置と ID」に従う。採番は `next-spec-id` スキルで行う
+- **見出しの識別子**: 新しく書く見出しには、設計書と同じく、2.2 の「見出しの識別子」に従って得て付ける
+- **設計書との対応**: 設計書は、冒頭に、使う用語集の行を書き（同「文書冒頭の用語集の行」）、本文では用語を `[用語]` と書く（`document_style_guide.md` §9.3）
 
 ---
 

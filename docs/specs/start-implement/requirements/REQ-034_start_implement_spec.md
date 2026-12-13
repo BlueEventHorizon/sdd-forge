@@ -291,7 +291,7 @@ executor agent は、次を守ること。
 
 理由: 成功として扱われた結果は、完了の根拠になる。契約に反する結果が通ると、検査が無いのと同じになる。
 
-[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "1883186d6ce5 DLID-zehb6ge71vgb"
+[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "b8ad2d9893a8 DLID-zehb6ge71vgb"
 [req-001]: ../../forge/requirements/REQ-001_orchestrator_pattern.md "16677411b761 DLID-ct64b13ee182"
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

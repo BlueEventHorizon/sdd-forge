@@ -168,7 +168,7 @@ flowchart TD
 **完全性チェック項目:**
 
 - 実装戦略のフェーズ分割がタスク優先度に反映されているか
-- 要件漏れ・設計漏れ・計画漏れの候補をすべて確かめ、実装で実現する節がタスクに受けられていること（4.3 で求めた結果）
+- 要件漏れ・設計漏れの候補をすべて確かめ、計画漏れが無く、実装で実現する節がタスクに受けられていること（4.3 で求めた結果）
 - 優先度と依存関係の整合性
 
 ### Phase 5: AIレビュー DLID-fpja9extqv6d
@@ -198,7 +198,7 @@ flowchart TD
 計画書には対応表を持たせない。各タスクが実現する設計の節を `design_section_ids` で指し、要件と設計の対応は設計書に直書きした要件の節の識別子が持つ（[REQ-024][req-024] FNC-003）。
 
 - 書き出す前に、`design_section_ids` と `required_documents` の識別子を `/forge:resolve-db-ids` で解決し、種類（設計書の節か、文書か）を確かめる
-- 書き出す前に、漏れを `trace_links.py` で求める（[DES-074][des-074]「漏れの検出」）。設計漏れ・計画漏れの候補は AI が確かめ、実装で実現する節はタスクを足して解消し、タスクが実現するものではない節（基本設計の全体像など）は根拠を添えて報告する。要件漏れと要件の無い設計の候補は AI が確かめ、本物があれば設計に戻すため利用者へ報告して止まる
+- 書き出す前に、漏れを `trace_links.py` で求める（[DES-074][des-074]「漏れの検出」）。設計漏れの候補は AI が確かめ、実装で実現する節はタスクを足して解消し、タスクが実現するものではない節（基本設計の全体像など）は根拠を添えて報告する。計画漏れは候補ではなく、タスクを足して必ず解消する。要件漏れと要件の無い設計の候補は AI が確かめ、本物があれば設計に戻すため利用者へ報告して止まる
 
 ### 更新モードの既存資産確認 DLID-mv6wm17gsrvy
 
@@ -237,4 +237,4 @@ flowchart TD
 [plan-strategist]: ../../../../plugins/forge/agents/plan-strategist.md
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "752cb45d0b19 DLID-42wh7646hjhq"
-[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "1883186d6ce5 DLID-zehb6ge71vgb"
+[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "b8ad2d9893a8 DLID-zehb6ge71vgb"

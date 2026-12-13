@@ -131,7 +131,7 @@ reverse-engineering と from-figma が差分開発かどうかの判定を行わ
 - 要件定義書のドラフトを先に書き、議論で仕上げる。ドラフトには `doc_status: draft` を付け、レビューが完了して内容が確定したら外す
 - 型の判定は、ドラフトを書く前に、その時点の情報（壁打ちの内容と既存資産の確認結果）で行い、ユーザーの承認を得る。確定ではないので、議論で型が変わり置き場が変わるときは、再判定して承認を得る
 - 一時マーカー（`feature_type: temporary-feature`）は、要件定義を確定した後、AI レビューの前に、最終の型に従って 1 回だけ付ける。付けるのは差分開発型のときだけである
-- グロッサリーは、特有の意味を持つ語があるときだけ、独立したファイル（doc_type `glossary`）にする。要件定義書の冒頭に、その ID を `用語集: {ID}` と書く。ファイルの作り方は 3 モード共通で、SKILL.md の「用語集を書く」節が持つ
+- グロッサリーは、特有の意味を持つ語があるときだけ、独立したファイル（doc_type `glossary`）に書く。用語集はプロジェクトの用語集と feature の用語集の 2 層で、語は使う範囲で振り分け、既にある用語集には語を加える。要件定義書の冒頭に、使う用語集の ID を `用語集: {ID}` と書く。書き方は 3 モード共通で、SKILL.md の「用語集を書く」節が持つ
 - 必要に応じて WebSearch で外部情報調査
 - 既存コード収集 agent は使わない
 - 対話原則・アンチパターン・質問テンプレートで対話品質を担保
@@ -211,4 +211,4 @@ SKILL.md への参照・戻りは不要。
 | `plugins/forge/docs/requirement_format.md`                                                  | 要件定義書テンプレート         |
 | `plugins/forge/docs/spec_design_boundary_spec.md`                                           | 要件/設計の境界ガイド          |
 
-[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "d8950f49f116 DLID-c13gr4qbk4vm"
+[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "587133704a1a DLID-c13gr4qbk4vm"

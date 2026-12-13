@@ -482,7 +482,6 @@ class AllTargetShapesIntegrationTest(unittest.TestCase):
     """
 
     W_RESOLVE_REQUEST = SCRIPT_DIR / "reviewer_resolve_request.py"
-    W_ADD_FINDING = SCRIPT_DIR / "reviewer_add_finding.py"
     W_FINISH = SCRIPT_DIR / "reviewer_finish.py"
     W_ABORT = SCRIPT_DIR / "reviewer_abort.py"
 
@@ -528,14 +527,13 @@ class AllTargetShapesIntegrationTest(unittest.TestCase):
                 # 所見を書き、封緘する
                 location = f"{self.doc}:1"
                 code, payload = _run(
-                    self.W_ADD_FINDING,
+                    self.W_FINISH,
                     *self.ids(review_id),
-                    "--location",
-                    location,
-                    stdin="本文 " + name,
+                    stdin=json.dumps(
+                        [{"location": [location], "body": "本文 " + name}]
+                    ),
                 )
-                self.assertEqual((code, payload), (0, {"finding_id": 1}))
-                self.assertEqual(_run(self.W_FINISH, *self.ids(review_id)), (0, {}))
+                self.assertEqual((code, payload), (0, {}))
 
                 # 結果のパスを得て、所見と exit を直接読む
                 result = self.read(

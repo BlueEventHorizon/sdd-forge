@@ -213,8 +213,10 @@ class ReviewSkillContractTest(unittest.TestCase):
                 )
                 return json.loads(completed.stdout)
 
-            call("reviewer_add_finding.py", "--location", f"{target}:1", stdin="所見\n")
-            call("reviewer_finish.py")
+            call(
+                "reviewer_finish.py",
+                stdin=json.dumps([{"location": [f"{target}:1"], "body": "所見\n"}]),
+            )
             call(
                 "evaluator_add_evaluation.py",
                 "--disposition",

@@ -102,7 +102,7 @@ def next_finding_id(review_path):
     return highest + 1
 
 
-def _take_finding_id(review_path):
+def take_finding_id(review_path):
     """``(finding_id, error)`` を返す。他ラウンドの結果が読めない・壊れているときは採番せず理由を返す。"""
     try:
         return next_finding_id(review_path), None
@@ -110,7 +110,7 @@ def _take_finding_id(review_path):
         return None, f"finding_id を採るための結果を読めません: {exc!r}"
 
 
-def _location_errors(locations):
+def finding_location_errors(locations):
     """位置の誤りを理由の一覧で返す。無ければ空配列。"""
     bad = review_common.non_absolute(
         [loc for loc in locations if loc != UNKNOWN_LOCATION]
@@ -183,7 +183,7 @@ def _basis_errors(basis, severity):
 
 
 def cmd_append_findings(args):
-    errors = _location_errors(args.location)
+    errors = finding_location_errors(args.location)
     if errors:
         return review_common.error(*errors)
 
@@ -206,7 +206,7 @@ def cmd_append_findings(args):
     if problem:
         return review_common.error(problem)
 
-    finding_id, problem = _take_finding_id(round_path.parent)
+    finding_id, problem = take_finding_id(round_path.parent)
     if problem:
         return review_common.error(problem)
     findings = [] if result is None else result["findings"]
@@ -277,7 +277,7 @@ def cmd_append_evaluations(args):
 
     errors = _evaluation_argument_errors(args)
     errors += _basis_errors(args.basis, args.severity)
-    errors += _location_errors(args.location or [])
+    errors += finding_location_errors(args.location or [])
 
     reason_text, problem = _read_stdin("判定の根拠")
     if problem:
@@ -312,7 +312,7 @@ def cmd_append_evaluations(args):
     finding_ids = list(args.findings)
     new_id = None
     if args.new:
-        new_id, problem = _take_finding_id(round_path.parent)
+        new_id, problem = take_finding_id(round_path.parent)
         if problem:
             return review_common.error(problem)
         finding_ids.append(new_id)

@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""reviewer が所見の結果を封緘し、正常終了を表す終了の値 ``"0"`` を書く。
+"""reviewer の所見一式を検証し、正常終了の値と一緒に公開する。
 
-reviewer 用のラッパーである。呼ぶ主体から決定論的に決まるオプション（``--kind findings``。
-``--exit`` は渡さないので ``"0"`` になる）を固定して ``seal_result.py`` を呼ぶだけで、処理を
-持たない。標準出力と終了コードは基本の script のものがそのまま返る。受け取る引数は、基本の script
-の引数から固定したオプションを除いたもの（``<project_root> <review_id> <round_number>``）である。
-所見が 0 件でも呼ぶ。reviewer の定義に、所見以外を書く口が現れないようにするためにある。
-
-本 script は REQ-029 の FNC-311・314 と REQ-027 の FNC-301・309 に沿う、DES-084 §6.6 の
-実装である。
+標準入力は ``[{"location": ["/abs/path:1"], "body": "本文"}, ...]``。
+所見なしは明示的な ``[]`` とし、入力なしを空配列には置き換えない。
 
 ## 終了コード
-
-基本の script の終了コードをそのまま返す。
 
 | code | 意味                                                         |
 | ---- | ------------------------------------------------------------ |
@@ -24,16 +16,78 @@ Usage:
     python3 reviewer_finish.py PROJECT_ROOT REVIEW_ID ROUND_NUMBER
 """
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from append_result import finding_location_errors, take_finding_id  # noqa: E402
 import review_common  # noqa: E402
-import seal_result  # noqa: E402
+
+
+def _read_findings():
+    try:
+        findings = json.load(sys.stdin)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"標準入力の所見一覧を読めません: {exc}") from exc
+    if not isinstance(findings, list):
+        raise ValueError("所見一覧は JSON 配列で渡してください")
+    for index, finding in enumerate(findings, start=1):
+        if not isinstance(finding, dict) or set(finding) != {"location", "body"}:
+            raise ValueError(f"所見 {index} は location と body を持つ必要があります")
+        locations = finding["location"]
+        if (
+            not isinstance(locations, list)
+            or not locations
+            or any(not isinstance(loc, str) or not loc for loc in locations)
+        ):
+            raise ValueError(f"所見 {index} の location は空でない位置の配列です")
+        if errors := finding_location_errors(locations):
+            raise ValueError(f"所見 {index}: {errors[0]}")
+        if not isinstance(finding["body"], str) or not finding["body"].strip():
+            raise ValueError(f"所見 {index} の body が空か文字列ではありません")
+    return findings
 
 
 def run_cli(argv=None):
-    return review_common.run_wrapper(seal_result.run_cli, ["--kind", "findings"], argv)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("project_root")
+    parser.add_argument("review_id")
+    parser.add_argument("round_number", type=int)
+    args = parser.parse_args(argv)
+    round_path = review_common.round_dir(
+        args.project_root, args.review_id, args.round_number
+    )
+    if not round_path.is_dir():
+        return review_common.error("ラウンドの置き場がありません")
+
+    try:
+        existing = review_common.load_result(round_path)
+        if existing is not None:
+            if review_common.is_sealed(existing):
+                return review_common.error("所見の結果は既に封緘済みです")
+            return review_common.error(
+                "所見の追記が残っています。新しいレビューを起動してください"
+            )
+        findings = _read_findings()
+        if findings:
+            first_id, problem = take_finding_id(round_path.parent)
+            if problem:
+                return review_common.error(problem)
+            findings = [
+                {"finding_id": finding_id, **finding}
+                for finding_id, finding in enumerate(findings, first_id)
+            ]
+        review_common.publish_json(
+            round_path / review_common.RESULT_FILE,
+            {"findings": findings, "exit": review_common.NORMAL_EXIT},
+        )
+    except (OSError, ValueError) as exc:
+        return review_common.error(f"所見の結果を公開できません: {exc}")
+
+    review_common.emit({})
+    return 0
 
 
 if __name__ == "__main__":

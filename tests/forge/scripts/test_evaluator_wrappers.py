@@ -23,7 +23,6 @@ from tests.forge.helpers import write_severity_catalog
 SCRIPT_DIR = REPO_ROOT / "plugins" / "forge" / "scripts" / "review"
 PUBLISH = SCRIPT_DIR / "publish_request.py"
 RESOLVE = SCRIPT_DIR / "resolve_review_path.py"
-R_ADD_FINDING = SCRIPT_DIR / "reviewer_add_finding.py"
 R_FINISH = SCRIPT_DIR / "reviewer_finish.py"
 R_ABORT = SCRIPT_DIR / "reviewer_abort.py"
 W_RESOLVE_INPUTS = SCRIPT_DIR / "evaluator_resolve_inputs.py"
@@ -59,16 +58,11 @@ class _Fixture(unittest.TestCase):
         code, payload = _run(PUBLISH, str(self.root), "--paths", str(target))
         self.assertEqual(code, 0, payload)
         self.review_id = payload["review_id"]
-        for i in range(self.findings_to_write):
-            code, _ = _run(
-                R_ADD_FINDING,
-                *self.ids(),
-                "--location",
-                f"{target}:{i + 1}",
-                stdin=f"所見 {i + 1}\n",
-            )
-            self.assertEqual(code, 0)
-        self.assertEqual(_run(R_FINISH, *self.ids())[0], 0)
+        findings = [
+            {"location": [f"{target}:{i}"], "body": f"所見 {i}\n"}
+            for i in range(1, self.findings_to_write + 1)
+        ]
+        self.assertEqual(_run(R_FINISH, *self.ids(), stdin=json.dumps(findings))[0], 0)
 
     def ids(self, n=1):
         return str(self.root), self.review_id, str(n)

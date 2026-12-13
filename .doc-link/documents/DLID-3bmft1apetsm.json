@@ -1,24 +1,24 @@
 {
-  "applied_hash": "f157e5df4b973ca7fa5195be6d93fa181642eb43a268f3ceb5b30307326ee98f",
-  "content_hash": "f157e5df4b973ca7fa5195be6d93fa181642eb43a268f3ceb5b30307326ee98f",
+  "applied_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
+  "content_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
   "doc_link_id": "DLID-3bmft1apetsm",
   "keywords": [
     "agent-review",
     "reviewer",
     "read-only",
-    "availability check",
+    "可用性検査",
     "retains_context",
-    "review backend",
-    "fail closed",
-    "non-persistence",
-    "custom Agent",
-    "review_id"
+    "1 ラウンド 1 Agent",
+    "review_id",
+    "非永続性",
+    "外部依存",
+    "fail closed"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-  "purpose": "Requirements for the dependency-free agent-review backend, which runs reviews via a read-only custom Agent reviewer, one Agent per round, with availability checks and no persistence.",
+  "purpose": "forge プラグイン単体でレビューを利用できるよう、同梱の read-only カスタム Agent reviewer を実行主体とする agent-review バックエンドの可用性、役割および非永続性の要件を定める。",
   "references": [
     {
       "check": {
@@ -28,7 +28,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "c60428798072",
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -42,7 +41,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "c0550380036d",
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -57,14 +55,38 @@
       "section_id": "DLID-qcs4gh1gyp7n"
     },
     {
-      "content_hash": "0f9f5666d0da0e28659241fbdf948f0517412c8cb3a5341047f79de5c1bcbbbb",
+      "content_hash": "06ca791b09f29e1087f50648270c88b16d74c5738104bcbcda39c48b0d7883df",
+      "heading": "4. 非機能要件",
+      "position": 10,
+      "section_id": "DLID-98tgf3rv1bwy"
+    },
+    {
+      "content_hash": "1ddfcf087a851b96e23f0714c72b4a6fadeabd31f8047eb61fa36db78f558911",
+      "heading": "4.2 外部依存の排除 [CRITICAL]",
+      "position": 12,
+      "section_id": "DLID-79xpgntmyf5k"
+    },
+    {
+      "content_hash": "2453de15297faba21092beb63b7c37c9e6db2672de31bddb49548905f5f44729",
+      "heading": "3.4 履歴非対応 [CRITICAL]",
+      "position": 9,
+      "section_id": "DLID-dqwr8a58ab1k"
+    },
+    {
+      "content_hash": "263e9342a240df9414ba92d46cfa8eb5fbf261dc0ba645fe0f6c0e8bebba0f64",
       "heading": "3. 機能要件",
       "position": 5,
       "section_id": "DLID-ty0msghbet5x"
     },
     {
-      "content_hash": "486f7278df660d26337d4592b53e155100d20f70b8810bcedd4632ecf965ed99",
-      "heading": "FNC-1604 可用性検査 [MANDATORY]",
+      "content_hash": "2e477829a1dc4891cd049c886d53cd1aa2b40796a26b536cf59f03294252a4a5",
+      "heading": "2. スコープ",
+      "position": 2,
+      "section_id": "DLID-24t8hs6x4ez5"
+    },
+    {
+      "content_hash": "3883f0382fea12b459e878716df79c17ee7a1fb7b058abf6419ef09cbe32330c",
+      "heading": "3.3 可用性検査 [MANDATORY]",
       "position": 8,
       "section_id": "DLID-mq7ej90kpf23"
     },
@@ -75,34 +97,22 @@
       "section_id": "DLID-60fwetem8kfn"
     },
     {
-      "content_hash": "5c5cc6fa29945db9625f87f934ae6e16a9127e4a25d1d717a0618f0346939673",
-      "heading": "REQ-016 agent-review バックエンド",
-      "position": 0,
-      "section_id": "DLID-5jcxtvv9k65q"
-    },
-    {
-      "content_hash": "6f4c34c51c0cfdc6a8a87471fd1a036826f125ef58356b9cf39a38fdae98f8e1",
-      "heading": "NFR-1601 非永続性 [CRITICAL]",
+      "content_hash": "4d60f4cedacdbb812e1a07012ff12df1f8d795aa8877b26297c11a4846094d88",
+      "heading": "4.1 非永続性 [CRITICAL]",
       "position": 11,
       "section_id": "DLID-8drr6mxazr7n"
     },
     {
-      "content_hash": "80ce93352d68694e8cd29c0f849d54fd82c942555f00cef4032a33571f53c235",
-      "heading": "FNC-1601 read-only レビュア [MANDATORY]",
-      "position": 6,
-      "section_id": "DLID-mgtyz9cxn57a"
+      "content_hash": "5230d1fd8adc90ab39a915ad91fc6c70788e85feb8f8bc4cfdc7939d23e112a6",
+      "heading": "対象外",
+      "position": 4,
+      "section_id": "DLID-31vdqj9fys9h"
     },
     {
-      "content_hash": "a3b11469a42c0eadfbd5d547c3ed50ab82b616ca6190e5a59e91093532365902",
-      "heading": "FNC-1606 履歴非対応 [CRITICAL]",
-      "position": 9,
-      "section_id": "DLID-dqwr8a58ab1k"
-    },
-    {
-      "content_hash": "a3dc511cf620dbfbf03e37231251cf4e7a5c1b8f2b3fcd2b4db8d287eaa8d474",
-      "heading": "FNC-1602 1 ラウンド 1 Agent [CRITICAL]",
-      "position": 7,
-      "section_id": "DLID-mh9ffqf4s4fx"
+      "content_hash": "758f39cdaf3920c7e674de8509e8c52a0f393d1506bca94734e21a767dbbf47f",
+      "heading": "REQ-016 agent-review バックエンド",
+      "position": 0,
+      "section_id": "DLID-5jcxtvv9k65q"
     },
     {
       "content_hash": "a7a6e3150b062b605be785d94db77494264bd8ff37e827f5651271ad50205848",
@@ -111,28 +121,10 @@
       "section_id": "DLID-9b8a30w44dmn"
     },
     {
-      "content_hash": "ad5ed5225424574a972afbec19ea968cafa83b42cb981839c4a25203c30c095b",
-      "heading": "4. 非機能要件",
-      "position": 10,
-      "section_id": "DLID-98tgf3rv1bwy"
-    },
-    {
-      "content_hash": "bd48967ec712062ec2a18225e0e1b03c62217ced73503928d82f8bc5538b2429",
-      "heading": "対象外",
-      "position": 4,
-      "section_id": "DLID-31vdqj9fys9h"
-    },
-    {
-      "content_hash": "cb02c32cc3de67c085ff10365695450aa3a151cc98cd3ce6a5fb7a10f84ae717",
-      "heading": "NFR-1603 fail closed [MANDATORY]",
-      "position": 13,
-      "section_id": "DLID-0drhsb4j2nsj"
-    },
-    {
-      "content_hash": "d361ab8f9068d15526de83828eb27e61ca7d9e1a174c33f94d79e26c6c9f6784",
-      "heading": "2. スコープ",
-      "position": 2,
-      "section_id": "DLID-24t8hs6x4ez5"
+      "content_hash": "b510056801da602868b518ef949e092c579ba856ef0a3d7c99afa6766044ae0c",
+      "heading": "3.2 1 ラウンド 1 Agent [CRITICAL]",
+      "position": 7,
+      "section_id": "DLID-mh9ffqf4s4fx"
     },
     {
       "content_hash": "d9aa898b27a9442ff171732dc4776aac5e59285402dec93bd8720b8934d967a6",
@@ -141,30 +133,32 @@
       "section_id": "DLID-7h61zq90ga5t"
     },
     {
-      "content_hash": "ebf7c39a83afa89db4f87590b78549ae381e793c90269e68a5ccce6b25cd4145",
-      "heading": "NFR-1602 外部依存の排除 [CRITICAL]",
-      "position": 12,
-      "section_id": "DLID-79xpgntmyf5k"
+      "content_hash": "dc3b623c1f72d92a4b5ad6785cacdc7ab65f99e86337b03f68e4fb0b8df48ca4",
+      "heading": "4.3 fail closed [MANDATORY]",
+      "position": 13,
+      "section_id": "DLID-0drhsb4j2nsj"
+    },
+    {
+      "content_hash": "e8fbd386018e0097daf511f984907d40866ca77ac4507ade658bffafd968c0cb",
+      "heading": "3.1 read-only レビュア [MANDATORY]",
+      "position": 6,
+      "section_id": "DLID-mgtyz9cxn57a"
     }
   ],
   "summary": [
-    "Background: default review should work without external tools, message DBs, or resident sessions",
-    "Scope: availability check, read-only reviewer Agent, retains_context declared false",
-    "Out of scope: launching reviewer, fixing targets, session continuation, history, human intervention, auto fallback",
-    "FNC-1601: reviewer is read-only; forbidden writes, git mutations, external writes; findings only via a dedicated script",
-    "FNC-1602: a fresh reviewer Agent per round, no implicit context inheritance",
-    "FNC-1604: side-effect-free availability check of the reviewer definition, read-only constraints, scripts and documents",
-    "FNC-1606: no review history persisted; no resuming under the same review_id",
-    "NFR: non-persistence, no external dependencies, fail closed on unverifiable conditions",
-    "Acceptance criteria: distinct Agents per round, tool restrictions, per-condition unavailability reasons, no leftover resources"
+    "reviewer の役割をレビュー判断に限定し、成果物や git の状態の変更、外部への書き込みを禁じ、所見は専用 script を介してのみ書き出す。",
+    "レビュー本体がラウンドごとに新しい reviewer を起動し、前ラウンドの Agent コンテキストを引き継がない。",
+    "依頼の公開前に、reviewer の定義、read-only の役割指示とツール制約、必要な script と文書を副作用なく検査する。",
+    "全条件がそろった場合だけ利用可能とし、retains_context を false と申告する。確認できない場合は不足理由を条件ごとに返し、Agent を起動しない。",
+    "レビュー履歴を永続化せず、継続を求められた場合はレビュー本体が新しい review_id で新規レビューを開始する。",
+    "forge プラグインとホストのカスタム Agent 実行機能だけを前提とし、DB、履歴ファイル、常駐プロセス、再利用セッションを作成しない。",
+    "reviewer の起動と所見の受け渡しはレビュー本体の責務とし、対象の修正やバックエンド間の自動フォールバックは対象外とする。"
   ],
   "tasks": [
-    "Implementing or modifying the agent-review backend",
-    "Designing the reviewer custom Agent and its tool constraints",
-    "Implementing the backend availability check",
-    "Reviewing review backend requirements and design documents",
-    "Writing tests for review backend acceptance criteria",
-    "Integrating a review backend with the review body"
+    "agent-review バックエンドの可用性検査と利用不可時の説明を設計・検証する",
+    "reviewer の役割定義とツール制約が read-only の要件を満たすか確認する",
+    "ラウンドをまたぐ Agent の非再利用、履歴の非永続性、外部依存の排除を受け入れ基準に照らして検証する",
+    "レビュー本体とバックエンドの責務分担を確認する"
   ],
   "title": "REQ-016 agent-review バックエンド"
 }

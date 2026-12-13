@@ -1,53 +1,25 @@
 {
-  "applied_hash": "5e005e953f6d44ae5d544b88a87af29ab7a17a2e80574b97b58cee13194da132",
-  "content_hash": "5e005e953f6d44ae5d544b88a87af29ab7a17a2e80574b97b58cee13194da132",
+  "applied_hash": "63623a0dc5b88e96b11ac849368341979ed850ec2cef2a560bb584661a951de5",
+  "content_hash": "63623a0dc5b88e96b11ac849368341979ed850ec2cef2a560bb584661a951de5",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
-    "forge:review",
-    "レビュー本体",
-    "バックエンド解決",
+    "/forge:review",
+    "agent-review",
     "retains_context",
-    "単位の編成",
-    "持ち分",
-    "終端処理",
-    "roster",
-    "評価の統合",
-    "段階的提示"
+    "resolve_targets.py",
+    "publish_units.py",
+    "roster_id",
+    "reviewer",
+    "evaluator",
+    "consult",
+    "修正の安全検証"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-066_review_body_design.md",
-  "purpose": "/forge:review 本体（バックエンド非依存部）の設計を定める。バックエンド解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、位置による振り分け、段階的提示、終端処理、新設 script の契約を規定する。",
+  "purpose": "バックエンドに依存しない /forge:review 本体について、実行主体の解決、対象の列挙と単位の編成、レビューの並行実行、評価の統合、修正の安全検証、終端処理を定める。",
   "references": [
-    {
-      "check": {
-        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-        "result": "match",
-        "scope": "docs/specs/agent-review/requirements"
-      },
-      "kind": "section",
-      "position": 38,
-      "recorded_content_hash": "a3dc511cf620",
-      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1602-1-ラウンド-1-agent-critical-dlid-mh9ffqf4s4fx",
-      "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
-      "target_section_id": "DLID-mh9ffqf4s4fx"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-        "result": "match",
-        "scope": "docs/specs/agent-review/requirements"
-      },
-      "kind": "section",
-      "position": 39,
-      "recorded_content_hash": "a3b11469a42c",
-      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md#fnc-1606-履歴非対応-critical-dlid-dqwr8a58ab1k",
-      "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
-      "target_section_id": "DLID-dqwr8a58ab1k"
-    },
     {
       "check": {
         "found_path": "docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md",
@@ -56,7 +28,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "259a88a9ae6e",
       "recorded_path": "../../consult/design/DES-078_consult_dialogue_flow_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-s3cjh3q3c0vc",
@@ -70,7 +41,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "eb96c6c44106",
       "recorded_path": "../../consult/requirements/REQ-017_consult_skill.md",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -82,23 +52,8 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 42,
-      "recorded_content_hash": "006bbbe6529d",
-      "recorded_path": "./DES-061_forge_settings_file_design.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-6m16v4qqxjf4",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
-        "result": "match",
-        "scope": "docs/specs/forge/design"
-      },
       "kind": "section",
-      "position": 36,
-      "recorded_content_hash": "e635994a2590",
+      "position": 34,
       "recorded_path": "./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -111,8 +66,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "section",
-      "position": 37,
-      "recorded_content_hash": "acc59316c8cb",
+      "position": 35,
       "recorded_path": "./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -125,8 +79,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 40,
-      "recorded_content_hash": "4f2e5e949a4b",
+      "position": 36,
       "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md#fnc-004-並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -138,37 +91,8 @@
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
-      "kind": "document",
-      "position": 41,
-      "recorded_content_hash": "c60428798072",
-      "recorded_path": "../requirements/REQ-013_review_policy.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-yg0c67zs3zky",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-        "result": "match",
-        "scope": "docs/specs/forge/requirements"
-      },
-      "kind": "section",
-      "position": 10,
-      "recorded_content_hash": "7b8684c8210d",
-      "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1320-規範の持ち込み-dlid-brb6j4xfwzr3",
-      "source_section_id": null,
-      "target_doc_id": "DLID-yg0c67zs3zky",
-      "target_section_id": "DLID-brb6j4xfwzr3"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-        "result": "match",
-        "scope": "docs/specs/forge/requirements"
-      },
       "kind": "section",
       "position": 4,
-      "recorded_content_hash": "a1f5d2fb532f",
       "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1318-レビューバックエンド軸backend-dlid-rg6pyvdzt9z1",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -182,7 +106,6 @@
       },
       "kind": "section",
       "position": 5,
-      "recorded_content_hash": "a268678c0cc7",
       "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -196,21 +119,6 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_content_hash": "ae67e36b68c2",
-      "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1313-重点観点focus-dlid-xfyh1r4gprc1",
-      "source_section_id": null,
-      "target_doc_id": "DLID-yg0c67zs3zky",
-      "target_section_id": "DLID-xfyh1r4gprc1"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-        "result": "match",
-        "scope": "docs/specs/forge/requirements"
-      },
-      "kind": "section",
-      "position": 7,
-      "recorded_content_hash": "91f1351918f0",
       "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1319-到達目標scope-dlid-ae2bp46ra1hh",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -223,8 +131,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 8,
-      "recorded_content_hash": "6e64a74ba86f",
+      "position": 7,
       "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1304-介入軸interaction-dlid-kxa86gd4s3hd",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -237,12 +144,24 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 9,
-      "recorded_content_hash": "13fa38415909",
+      "position": 8,
       "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1322-所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
       "target_section_id": "DLID-hawzjn9swphd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../requirements/REQ-013_review_policy.md#fnc-1320-規範の持ち込み-dlid-brb6j4xfwzr3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-yg0c67zs3zky",
+      "target_section_id": "DLID-brb6j4xfwzr3"
     },
     {
       "check": {
@@ -252,7 +171,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "f80d6984b473",
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -265,8 +183,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 30,
-      "recorded_content_hash": "7cb02eb172c8",
+      "position": 25,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -279,8 +196,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 31,
-      "recorded_content_hash": "ad3a916bdb9f",
+      "position": 26,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -293,8 +209,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 32,
-      "recorded_content_hash": "c7dce50d8f47",
+      "position": 27,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -307,8 +222,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 33,
-      "recorded_content_hash": "6b60b2ee0df9",
+      "position": 28,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -321,8 +235,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 34,
-      "recorded_content_hash": "29c734dd512f",
+      "position": 29,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -335,8 +248,33 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 35,
-      "recorded_content_hash": "e402349a1384",
+      "position": 31,
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": "DLID-t7m65wsdcyk3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 32,
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#63-seal_resultpy---kind-evaluations-dlid-k2tbafyrt5gs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": "DLID-k2tbafyrt5gs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 33,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -350,7 +288,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "8c2b6feac5f9",
       "recorded_path": "../../review/design/DES-084_reviewer_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -363,8 +300,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 25,
-      "recorded_content_hash": "b72398c5886b",
+      "position": 20,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -377,8 +313,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 26,
-      "recorded_content_hash": "4b901166af13",
+      "position": 21,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -391,8 +326,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 27,
-      "recorded_content_hash": "25728014f371",
+      "position": 22,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -405,8 +339,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 28,
-      "recorded_content_hash": "993fa52e1863",
+      "position": 23,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -419,8 +352,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 29,
-      "recorded_content_hash": "c2d644ec0d6a",
+      "position": 24,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -428,17 +360,16 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
         "result": "match",
-        "scope": "docs/specs/review/requirements"
+        "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 11,
-      "recorded_content_hash": "ff06929520a5",
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2",
+      "position": 30,
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df",
       "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-fd7bv2"
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "DLID-dxmkn50sg9df"
     },
     {
       "check": {
@@ -447,22 +378,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 12,
-      "recorded_content_hash": "4b36826e2a3e",
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-305-依頼はレビューの間変えない-dlid-exx76kevyb9g",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-exx76kevyb9g"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 13,
-      "recorded_content_hash": "1ae5ca2b9e8e",
+      "position": 10,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -475,8 +391,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 14,
-      "recorded_content_hash": "d148424617de",
+      "position": 11,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-312-本体はレビューを進行させる-dlid-yet8ka1bmhgx",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -489,8 +404,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 15,
-      "recorded_content_hash": "160c24cd1ce8",
+      "position": 12,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -503,8 +417,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 16,
-      "recorded_content_hash": "2eb7540c7854",
+      "position": 13,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-203-全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -517,8 +430,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 17,
-      "recorded_content_hash": "c4bf10076cb0",
+      "position": 14,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-403-関連は文書は意味の検索でコードは構造で求める-dl-mtw257",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -531,8 +443,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 18,
-      "recorded_content_hash": "ad7991cab633",
+      "position": 15,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-405-単位ごとに独立した-reviewer-と-evaluator-の往復として回す-dl-2f5yf8",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -545,8 +456,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 19,
-      "recorded_content_hash": "d1a061492d12",
+      "position": 16,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-406-分割検索統合は本体の責務である-dl-qavcdy",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -559,8 +469,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 20,
-      "recorded_content_hash": "79c806828a52",
+      "position": 17,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-408-全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -573,36 +482,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 21,
-      "recorded_content_hash": "e9faea20ba6b",
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-409-統合後の所見と評価は単位の-review_id-との組で識別する-dl-7xp60z",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-7xp60z"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 22,
-      "recorded_content_hash": "d99934e4f45e",
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-410-吟味提示修正は全単位を合わせた集合に対して行う-dl-y3xbe9",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-y3xbe9"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 23,
-      "recorded_content_hash": "7f15684119a1",
+      "position": 18,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-411-終端と失敗は全単位を合わせて判断する-dl-gc8dt7",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -615,8 +495,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 24,
-      "recorded_content_hash": "622728e3f94c",
+      "position": 19,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-412-残る見落としを既知の限界として記録する-dl-1stdzw",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -625,22 +504,22 @@
   ],
   "sections": [
     {
+      "content_hash": "046f4dfda9383b768982d14eb04de7ba32557661c760c5c109446408eef13920",
+      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
+      "position": 11,
+      "section_id": "DLID-jg72kdyjkt0w"
+    },
+    {
       "content_hash": "05cb2cb1d2bd71d10e3423902c3bfe33e7441583cbf9eb8c204929bfbe189539",
       "heading": "4.1 単位を編成して公開し、起動する（UC-01・UC-11・UC-12）",
       "position": 37,
       "section_id": "dl-8knp54"
     },
     {
-      "content_hash": "09cb8ecdd10c195fe18a48d3430de644a0aae3327fc8bb50d97b7b5462f07b6f",
-      "heading": "解決の手順",
-      "position": 4,
-      "section_id": "DLID-xmqbtc1xsfa0"
-    },
-    {
-      "content_hash": "0d635fd8bd72cd7fd2c6dee2407643adbbbf22a9c4de52f4f19be48bfa5a5803",
-      "heading": "3.5 依頼固有の情報を載せる 2 軸",
-      "position": 14,
-      "section_id": "DLID-3xy9rwpkdrkp"
+      "content_hash": "104de71669210176ef08ab840cf73d72e30c8d19ec66e8a44adf54d6a367a3e9",
+      "heading": "5. 使用する既存コンポーネント",
+      "position": 40,
+      "section_id": "DLID-1b971y195s0m"
     },
     {
       "content_hash": "10f6baee251c1eb64bfcbeed56249a3798bcaf7136f4897eca1ba327ac85cb1f",
@@ -649,10 +528,10 @@
       "section_id": "DLID-rzf87y840crn"
     },
     {
-      "content_hash": "1153892a0009d895a0c1b790812a8a92b641f0a9257c1b33943cda2a9e7ade9e",
-      "heading": "3.9 依頼はレビューの間変えない [MANDATORY]",
-      "position": 18,
-      "section_id": "DLID-9hehr7v5gymc"
+      "content_hash": "188d7acd58d7df2ac1485411300b7825a472414f0b6b73152f9b51d92e6eec12",
+      "heading": "3.13 単位の編成の規則",
+      "position": 24,
+      "section_id": "dl-cg0n0a"
     },
     {
       "content_hash": "18977bdd587eed01b473bfc444534c7bfa635cd4b16ab63e09adbf636a2cc9e0",
@@ -661,22 +540,28 @@
       "section_id": "DLID-yp2ztckzznyz"
     },
     {
+      "content_hash": "235028ff80d84fcdd28bb9547d72b9a48ca0451aca334337b24f3f514b1033e4",
+      "heading": "3.6 参照用の文書と規範の持ち込み",
+      "position": 15,
+      "section_id": "DLID-qfxtd2h1zdd5"
+    },
+    {
       "content_hash": "262e8679cfc1508a67ef5969df1e874cf32381dd731c5af3acb52a2a0e6586db",
       "heading": "3.4 対象の列挙と持ち分 [CRITICAL]",
       "position": 13,
       "section_id": "DLID-gqsp73zkpe1s"
     },
     {
-      "content_hash": "2e0ec0c8d6dfd05452c55cd52a8d0f8c5fbac04265319ead9d003b6f17bd4cd8",
-      "heading": "3.16 評価の統合",
-      "position": 34,
-      "section_id": "dl-89vqzr"
+      "content_hash": "2d6bca1b41668aa2d27fb2b14ae9d27015ab98de7f1628ebd5cfac76847ebfb5",
+      "heading": "3.1 モジュール一覧",
+      "position": 9,
+      "section_id": "DLID-54tvd1k8rpcv"
     },
     {
-      "content_hash": "2e619721a0450e34bf9e6077f373b2b20d9a7a35b14911628b69d9a4d87680fc",
-      "heading": "4.2 結果を統合して、修正し、次のラウンドへ進む（UC-02・UC-05）",
-      "position": 38,
-      "section_id": "dl-ayw79p"
+      "content_hash": "2e4882bf092ca343c8a0da6220fd72fcaaa6364e03b25578d64ea5b717d01925",
+      "heading": "2.1 バックエンドの解決 [MANDATORY]",
+      "position": 3,
+      "section_id": "DLID-64cgctfg1xh5"
     },
     {
       "content_hash": "332debeaa4157011ea7b14ea29f624af786eeb420e8f47e61943e4edcafc5e06",
@@ -685,34 +570,34 @@
       "section_id": "DLID-yct4xhx63c30"
     },
     {
-      "content_hash": "3d8e58000137fcb4ab883aad0805d5d1938dfe85619edfd209918b3c850bedb9",
-      "heading": "3.10 位置による振り分けと 2 つの確信",
-      "position": 19,
-      "section_id": "DLID-zhwtd2gd01sm"
+      "content_hash": "34cf9f506bc67a34e09492dc21e9d69cab32aa84fc7479e9fd572c0b6f14f73b",
+      "heading": "3.10a 所見と評価の対応付け",
+      "position": 21,
+      "section_id": "DLID-n54qfp6qq1te"
     },
     {
-      "content_hash": "41576f32abcf81ac836dff2593786f54a9d99a232b50f46b3569e548fbc57022",
-      "heading": "5. 使用する既存コンポーネント",
-      "position": 40,
-      "section_id": "DLID-1b971y195s0m"
+      "content_hash": "4024e8b5f841f4038573d274cfa0ee697dada3766745de2a7988f6ae2f48eab0",
+      "heading": "確信は 2 つに分かれる [CRITICAL]",
+      "position": 20,
+      "section_id": "DLID-jx92t6xpe44h"
+    },
+    {
+      "content_hash": "4623a31447a71ac438026bb31335ba8f57679c18fae5ac5ddd3a47b92bbedff5",
+      "heading": "3.12 単位の編成と実行",
+      "position": 23,
+      "section_id": "dl-j5avhh"
+    },
+    {
+      "content_hash": "4697b7e750840693619f9d7dad698d826be5b574541cc95941b49af0dd6195d8",
+      "heading": "3.15 新設 script の契約",
+      "position": 28,
+      "section_id": "dl-gk2qpt"
     },
     {
       "content_hash": "48406c4db78fee27e2eea6189012f51cd2db52cd1de5ebf0a06e56647efe6bd4",
       "heading": "結果の読み出し（M-20）",
       "position": 30,
       "section_id": "dl-shwqg0"
-    },
-    {
-      "content_hash": "52af8a1f367436e6e27970601c3a494be492f869c8a381fa2c06c1551b55e5a9",
-      "heading": "共有データ",
-      "position": 27,
-      "section_id": "dl-adj1d2"
-    },
-    {
-      "content_hash": "5311a2e98f57a572f7066187772514e73fcb334ab767a15654b5d2afefcbed14",
-      "heading": "2. アーキテクチャ概要",
-      "position": 2,
-      "section_id": "DLID-4315gh92dj84"
     },
     {
       "content_hash": "55ec0c82edc105860521829ca5117cfb3612e5eea4573282ba07a8cb599ebe89",
@@ -727,10 +612,10 @@
       "section_id": "DLID-v0aba3qs407x"
     },
     {
-      "content_hash": "68b5366024d50ef66a1a4df9304ab168267a7b98e264e486ce3894557cdb38e8",
-      "heading": "3. モジュール設計",
-      "position": 8,
-      "section_id": "DLID-bfqf7jvptv5x"
+      "content_hash": "6ca9fb778ce4b76f6f9d9a4ee938c09b73802237d44fcfbc679bcd88bd33033b",
+      "heading": "2. アーキテクチャ概要",
+      "position": 2,
+      "section_id": "DLID-4315gh92dj84"
     },
     {
       "content_hash": "729429b4e1302bd69250e58149aeea8aa9c83f03212aa77d050d761b9d025e10",
@@ -745,40 +630,34 @@
       "section_id": "DLID-6cwf3ek56baa"
     },
     {
+      "content_hash": "7cf6a19d95be2235dbce458e7ff61fb682e47994067c485c67cd9e3584d478bd",
+      "heading": "4. ユースケース設計",
+      "position": 36,
+      "section_id": "DLID-a03tm0nee535"
+    },
+    {
+      "content_hash": "815822ad8563702f8a4ff5814e5fa25fd9b35384e8697e35bd9f986e9cd5af98",
+      "heading": "3.10 位置による振り分けと 2 つの確信",
+      "position": 19,
+      "section_id": "DLID-zhwtd2gd01sm"
+    },
+    {
       "content_hash": "853bc982798f66cdf99d76a42052ea78d153ffaeb07380b04aac3515c17c1c02",
       "heading": "既定の候補順 [CRITICAL]",
       "position": 5,
       "section_id": "DLID-h3q1r0yjyyj6"
     },
     {
-      "content_hash": "9518b7ef1ef4e272337389f5ec0b374aea4377d013fe433fa162aa74498fd89d",
-      "heading": "3.12 単位の編成と実行",
-      "position": 23,
-      "section_id": "dl-j5avhh"
+      "content_hash": "b0a9a520e11f15d06971dc1febda536d35fc1131f4626d17ab12f470c918628c",
+      "heading": "3.1.1 base ブランチの受け渡し [CRITICAL]",
+      "position": 10,
+      "section_id": "DLID-scgn267vyecg"
     },
     {
-      "content_hash": "9959d99cb0615ab5f38aa0a34d58fd55398483e84d99c65d7aa43657d3df2cca",
-      "heading": "ラウンドを進める（M-30）",
-      "position": 31,
-      "section_id": "dl-wd1k3j"
-    },
-    {
-      "content_hash": "9ed1d0c3d78178dc5fa61248806eab4f92f00c5d620c76b8a3aaec92475aeb8e",
-      "heading": "3.10a 所見と評価の対応付け",
-      "position": 21,
-      "section_id": "DLID-n54qfp6qq1te"
-    },
-    {
-      "content_hash": "a46957ad12d6e4478168801c4b4ff7a9587dc73e098224add50e30e38b2ca17f",
-      "heading": "4. ユースケース設計",
-      "position": 36,
-      "section_id": "DLID-a03tm0nee535"
-    },
-    {
-      "content_hash": "ae4dd63eb8eaf0ca757644331c1705c64f0d586f453489f7a9f948d6a44da620",
-      "heading": "3.14 単位の一覧と共有データ",
-      "position": 25,
-      "section_id": "dl-xsvf1x"
+      "content_hash": "b15644b1a5ddc90ee70b3c279c85d80ad36ff74f68ea968ec5fef38814732900",
+      "heading": "3.3 reviewer と evaluator の結果の扱い",
+      "position": 12,
+      "section_id": "DLID-zg5qf3snjzjn"
     },
     {
       "content_hash": "b1c3275b75552df19ef18285c55405923ace343325902548842066983ddff5c4",
@@ -787,34 +666,28 @@
       "section_id": "dl-bz1afb"
     },
     {
-      "content_hash": "b39e3d49c00bbc4b09cbfe5daa3c2e9fb697ed3948e1a8876792d7781664a934",
-      "heading": "2.1 バックエンドの解決 [MANDATORY]",
-      "position": 3,
-      "section_id": "DLID-64cgctfg1xh5"
-    },
-    {
       "content_hash": "b7440f0e8c242ec78687fe1e655ed9b5ef39984dbb8c09d81fef9579c31c783d",
       "heading": "4.3 終端する（UC-03〜UC-06）",
       "position": 39,
       "section_id": "dl-awxqdx"
     },
     {
-      "content_hash": "bad638182521d207396d204d135212c2eb43019df5c8c547d1ce57242e87d8ca",
-      "heading": "網羅の検証と公開（M-12）",
-      "position": 29,
-      "section_id": "dl-17tc7p"
+      "content_hash": "ba7a989180e818e05739e63af5d6916c4f9df56f2e13708343fb8978c7ab62b6",
+      "heading": "3.5 依頼固有の情報を載せる 2 軸",
+      "position": 14,
+      "section_id": "DLID-3xy9rwpkdrkp"
     },
     {
-      "content_hash": "be7c2e721366503fb334e23f01cd7bc216b0f205bceaed0160d5ecd660dcfacd",
-      "heading": "3.1 モジュール一覧",
-      "position": 9,
-      "section_id": "DLID-54tvd1k8rpcv"
+      "content_hash": "bcc93953a96317128a516cebf04c30c2de5805eef1bb82876d64bf6c35814977",
+      "heading": "3. モジュール設計",
+      "position": 8,
+      "section_id": "DLID-bfqf7jvptv5x"
     },
     {
-      "content_hash": "c80ba858167ae4a18df7d897626970025653334645cdb05ac17d2801e8e8c0ca",
-      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
+      "content_hash": "c82a441b483ad22fdbd2e1e5b7aba46c8b956556341f2051fb5e37b4d05e1708",
+      "heading": "3.16 評価の統合",
+      "position": 34,
+      "section_id": "dl-89vqzr"
     },
     {
       "content_hash": "c88784eda4fc29d1891c2407b929ccae80112261be465c17aa5a6a56ab03907b",
@@ -823,46 +696,40 @@
       "section_id": "dl-hjf9m0"
     },
     {
-      "content_hash": "c97e7406a4baeb7910571fb9f5c4e9b578ce40efd11e2d4dff1be8ecff70b941",
-      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
-      "position": 11,
-      "section_id": "DLID-jg72kdyjkt0w"
+      "content_hash": "c9fa089351552ac7f7a0f2d2e311e584883ea0169248e02dc0977db6206136a8",
+      "heading": "解決の手順",
+      "position": 4,
+      "section_id": "DLID-xmqbtc1xsfa0"
     },
     {
-      "content_hash": "ce265411a6835c69e3af76751f5a1142df255bd6c7e309df9fc3be7d29433034",
-      "heading": "確信は 2 つに分かれる [CRITICAL]",
-      "position": 20,
-      "section_id": "DLID-jx92t6xpe44h"
+      "content_hash": "ca5074b45e4e3027ea6b06169783296176886cbcb672e4f2a81481568f4f08ca",
+      "heading": "ラウンドを進める（M-30）",
+      "position": 31,
+      "section_id": "dl-wd1k3j"
     },
     {
-      "content_hash": "cec8bf42df89d9f9793d9366e5caf51275de6035987e2027a8ccc6fee9872652",
-      "heading": "3.15 新設 script の契約",
-      "position": 28,
-      "section_id": "dl-gk2qpt"
+      "content_hash": "cb67d1d612d9c286a9b0a73ba14bca522e867fdba6d55d64399a035c6bc47535",
+      "heading": "4.2 結果を統合して、修正し、次のラウンドへ進む（UC-02・UC-05）",
+      "position": 38,
+      "section_id": "dl-ayw79p"
     },
     {
-      "content_hash": "cedaf48d8934cc2acb7b75f182c30c632966889d0affba8bc2163911c895a0a4",
-      "heading": "3.13 単位の編成の規則",
-      "position": 24,
-      "section_id": "dl-cg0n0a"
-    },
-    {
-      "content_hash": "cfbbbe8ea4f09e3d88b572be3cf0d55e6d0561f4a02ff4a8906cebe17928f4a7",
-      "heading": "3.1.1 base ブランチの受け渡し [CRITICAL]",
-      "position": 10,
-      "section_id": "DLID-scgn267vyecg"
-    },
-    {
-      "content_hash": "d3b49c31894defde9287e8839e1a055441f9faee9e21416df2d65d4c66bb5126",
-      "heading": "3.3 reviewer と evaluator の結果の扱い",
-      "position": 12,
-      "section_id": "DLID-zg5qf3snjzjn"
-    },
-    {
-      "content_hash": "e05599673e759d75fa0b875cb4e2e313a0c9f50bb02dce17798b29734c3320fb",
+      "content_hash": "d388a2d3ca32f4c7e528c6e40247dc9e60eeca05e5ec93d8a3cba126b7c13c0d",
       "heading": "2.2 `.claude/.forge.yaml` の `review` セクション",
       "position": 6,
       "section_id": "DLID-m2mj5nbts8d5"
+    },
+    {
+      "content_hash": "dfbca42148d7daa47dae823f38614742b1c4be1c7675b81752d09c5f239c562e",
+      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
+    },
+    {
+      "content_hash": "e0cac7969871c7aa1ad73540e5cf5951a2456941433cdaeef1907bb243f59770",
+      "heading": "共有データ",
+      "position": 27,
+      "section_id": "dl-adj1d2"
     },
     {
       "content_hash": "e553b83f4a83bab81f20d2b9f319c8469604d92b1363eb318572a1ccf172d7d5",
@@ -877,32 +744,40 @@
       "section_id": "DLID-9pjrcgdmq9az"
     },
     {
-      "content_hash": "ed4f1859c83316d2ba18bb5d971175c42d2d4b593e903050d358301669d4de0f",
-      "heading": "3.6 参照用の文書と規範の持ち込み",
-      "position": 15,
-      "section_id": "DLID-qfxtd2h1zdd5"
+      "content_hash": "f2e2535b8097e285ff6d8bdc13f4fa06b53efdc94ed761abc4f4b0b7ac1bbb27",
+      "heading": "網羅の検証と公開（M-12）",
+      "position": 29,
+      "section_id": "dl-17tc7p"
+    },
+    {
+      "content_hash": "fa28a57f1e50642a8c7a277011736df7dc8f369fb765cdb6be1ee57bd6ee0de4",
+      "heading": "3.9 依頼はレビューの間変えない [MANDATORY]",
+      "position": 18,
+      "section_id": "DLID-9hehr7v5gymc"
+    },
+    {
+      "content_hash": "faec95af7bd6ff99c6226b70ad52e67f4aebd8cd5ed3c48bae8032e78cf45774",
+      "heading": "3.14 単位の一覧と共有データ",
+      "position": 25,
+      "section_id": "dl-xsvf1x"
     }
   ],
   "summary": [
-    "バックエンドの解決（同名 SKILL への 1 対 1 対応、解決の手順、retains_context、既定の候補順 agent-review）と、.claude/.forge.yaml の review セクション（backend のみ、候補順を設定へ出さない）",
-    "モジュール一覧と base ブランチの受け渡し（analyze_branch_point.py・resolve_targets.py --base-branch）",
-    "終端処理の単一出口（approved・halted_with_open_findings・failure・interrupted の 4 経路）と、公開前の停止の扱い",
-    "reviewer・evaluator の結果の扱い、対象の列挙と持ち分、重点観点 focus・到達目標 scope、参照用の文書と規範の持ち込み",
-    "修正の安全検証、位置による振り分け（split_by_location.py の located / unlocated）、確信 ✅ と ☑️ の 2 つへの分離、所見と評価の対応付け",
-    "段階的提示（consult へ同一コンテキストで委譲）と、中断したレビューを再開しない・依頼はレビューの間変えない方針",
-    "単位の編成と実行（編成の規則、単位の一覧 roster と共有データ、文章量の基準 140,749 字）",
-    "新設 script の契約（measure_files.py・begin_units.py・add_unit.py・publish_units.py・resolve_units.py・advance_units.py・delete_units.py）",
-    "評価の統合（review_id と finding_id の組での識別・重複のまとめ）と設計上の判断 D-1〜D-7",
-    "ユースケース UC-01〜UC-12 とシーケンス図、使用する既存コンポーネント、テスト設計、未確定事項 TBD-002・TBD-003"
+    "明示指定、プロジェクト設定、既定候補の順でバックエンドを解決し、選んだ候補の retains_context を保持する。明示指定を満たせなければ依頼を公開しない。",
+    "対象をファイルに列挙し、持ち分ごとに規範と仕様を検索する。持ち分と参照用の文書の文章量を別々に計測して単位を編成する。",
+    "roster の下書きで単位を管理し、対象の漏れと余りを検証してから全単位の依頼を公開する。公開途中の失敗では公開済みの単位を削除する。",
+    "単位間は並行に実行し、各単位では reviewer の完了後に evaluator を起動する。依頼はラウンド間で変えず、全単位のラウンドを同時に進める。",
+    "所見は review_id と finding_id の組で識別し、同じ位置の同じ問題を指す評価は由来を残してまとめる。いずれかの単位の結果が読めなければ全体を失敗とする。",
+    "位置情報の有無の機械的な振り分けと、指摘の妥当性および修正への確信を分ける。段階的提示は consult に委譲する。",
+    "修正ごとに許可範囲の逸脱と構文破壊を検証し、ラウンド終了時に変更集合を独立に取得して検証する。",
+    "4 つの終端経路を単一の出口に集約し、要約報告後に全単位と一覧の保持物を削除する。"
   ],
   "tasks": [
-    "/forge:review 本体の設計変更・実装",
-    "レビューバックエンドの新設・接続・候補順の改訂",
-    "レビュー対象の列挙・持ち分・単位の編成の実装や修正",
-    "review 用 script（begin_units.py ほか）の実装・テスト作成",
-    "レビューの終端処理・削除漏れ・失敗の扱いの設計確認",
-    "所見と評価の統合・吟味・段階的提示の設計確認",
-    "レビュー設計文書（DES-083・DES-084）や REQ-029 との整合確認"
+    "/forge:review 本体のバックエンド解決や可用性検査との境界を設計・変更する",
+    "レビュー対象の列挙、関連文書検索、単位の分割、公開前の網羅検証を実装・検証する",
+    "reviewer と evaluator の起動順、ラウンドの進行、単位の失敗時の挙動を調べる",
+    "所見と評価の統合、consult への段階的提示、自動修正の判断を変更する",
+    "修正の安全検証、終端処理、保持物の削除をテストする"
   ],
   "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
 }

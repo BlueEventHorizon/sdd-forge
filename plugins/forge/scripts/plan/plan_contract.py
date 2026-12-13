@@ -15,44 +15,38 @@ import tempfile
 from pathlib import Path
 
 
-TOP_LEVEL_KEYS = {
-    "requirements_traceability",
-    "design_traceability",
-    "tasks",
-}
-
-#: `design_traceability[]` の必須フィールド。`requirement_ids` は
-#: `update_plan_status.py` が要件のステータスを判定する唯一の経路であり、
-#: 欠けると全タスクを completed にしても要件が pending のまま静かに残る。
-DESIGN_TRACEABILITY_REQUIRED_FIELDS = {
-    "design_id",
-    "requirement_ids",
-    "task_ids",
-}
-
-#: `requirements_traceability[]` が空でない文字列で持つフィールド。`requirement_id` は要件の
-#: 文書検索のための識別子（要件の単位が節なら節の、文書なら文書の識別子）で、要件の
-#: ステータス更新と要件の節の解決に使う。`label` は人が読む要件の名前（例: `REQ-001 FNC-001`）で、
-#: 利用者への報告に使う。識別子の形式は検査しない（解決のときに確かめる）。
-REQUIREMENT_TRACEABILITY_REQUIRED_STRINGS = ("requirement_id", "label")
+#: 計画書の top-level キー。計画書は要件との対応も要件の状態も持たない。要件と設計の対応は
+#: 設計の節に直書きされた要件の識別子、設計とタスクの対応は `tasks[].design_section_ids` が持つ
+#: （DES-074）。
+TOP_LEVEL_KEYS = {"tasks"}
 
 TASK_REQUIRED_FIELDS = {
     "task_id",
     "title",
     "priority",
     "status",
-    "design_id",
+    "design_section_ids",
     "depends_on",
     "group_id",
     "build_check",
     "description",
     "acceptance_criteria",
-    "required_reading",
+    "required_documents",
+    "required_files",
 }
+
+#: 空でない文字列の配列で持つタスクのフィールドと、1 個以上を求めるか。
+#: `design_section_ids` は実現する設計の節の文書検索の識別子、`required_documents` は
+#: 文書の識別子、`required_files` は識別子を持たないもののパス。識別子の形式は検査しない
+#: （形式は文書検索の側が決める。解決できるかは実装のときに確かめる）。
+TASK_STRING_LIST_FIELDS = (
+    ("design_section_ids", True),
+    ("required_documents", False),
+    ("required_files", False),
+)
 
 TASK_STATUS_VALUES = {"pending", "in_progress", "implemented", "completed", "failed"}
 BUILD_CHECK_VALUES = {"per_task", "skip", "on_group_complete"}
-REQUIREMENT_STATUS_VALUES = {"pending", "completed"}
 
 _GROUP_KEY_RE = re.compile(r"^(.*?)\s*\(")
 
@@ -133,45 +127,6 @@ def validate_plan_schema(data):
                     errors.append(f"tasks[{index}].task_id が重複しています: {task_id}")
                 seen_task_ids.add(task_id)
 
-    designs = data.get("design_traceability")
-    if designs is not None and not isinstance(designs, list):
-        errors.append("design_traceability は配列である必要があります")
-    elif isinstance(designs, list):
-        for index, entry in enumerate(designs):
-            if not isinstance(entry, dict):
-                errors.append(
-                    f"design_traceability[{index}] は object である必要があります"
-                )
-                continue
-            missing_fields = sorted(DESIGN_TRACEABILITY_REQUIRED_FIELDS - set(entry))
-            if missing_fields:
-                errors.append(
-                    f"design_traceability[{index}] に必須フィールドがありません: {missing_fields}"
-                )
-
-    requirements = data.get("requirements_traceability")
-    if requirements is not None and not isinstance(requirements, list):
-        errors.append("requirements_traceability は配列である必要があります")
-    elif isinstance(requirements, list):
-        for index, entry in enumerate(requirements):
-            if not isinstance(entry, dict):
-                errors.append(
-                    f"requirements_traceability[{index}] は object である必要があります"
-                )
-                continue
-            for field in REQUIREMENT_TRACEABILITY_REQUIRED_STRINGS:
-                value = entry.get(field)
-                if not isinstance(value, str) or not value.strip():
-                    errors.append(
-                        f"requirements_traceability[{index}].{field} は空でない文字列である必要があります"
-                    )
-            status = entry.get("status")
-            if status not in REQUIREMENT_STATUS_VALUES:
-                errors.append(
-                    f"requirements_traceability[{index}].status は "
-                    f"{sorted(REQUIREMENT_STATUS_VALUES)} のいずれかです（実際: {status!r}）"
-                )
-
     return errors
 
 
@@ -214,10 +169,18 @@ def validate_task(index, task):
         )
     if not isinstance(task.get("depends_on"), list):
         errors.append(f"{label}.depends_on は配列である必要があります")
-    if not isinstance(task.get("required_reading"), list):
-        errors.append(f"{label}.required_reading は配列である必要があります")
-    if task.get("design_id") is not None and not isinstance(task.get("design_id"), str):
-        errors.append(f"{label}.design_id は文字列か null である必要があります")
+    for field, non_empty in TASK_STRING_LIST_FIELDS:
+        if field not in task:
+            continue
+        value = task[field]
+        if not isinstance(value, list) or not all(
+            isinstance(item, str) and item.strip() for item in value
+        ):
+            errors.append(f"{label}.{field} は空でない文字列の配列である必要があります")
+        elif non_empty and not value:
+            errors.append(f"{label}.{field} は 1 個以上の要素を持つ必要があります")
+        elif len(set(value)) != len(value):
+            errors.append(f"{label}.{field} に重複した要素があります")
 
     return errors
 

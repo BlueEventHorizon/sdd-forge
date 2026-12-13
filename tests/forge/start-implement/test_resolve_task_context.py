@@ -65,13 +65,14 @@ class ResolveCase(unittest.TestCase):
             "title": "t",
             "priority": 70,
             "status": "in_progress",
-            "design_id": "DES-001",
+            "design_section_ids": ["dl-des001"],
             "depends_on": [],
             "group_id": None,
             "build_check": "per_task",
             "description": ["d"],
             "acceptance_criteria": None,
-            "required_reading": [],
+            "required_documents": [],
+            "required_files": [],
         }
         plan.write_text(
             json.dumps({"tasks": [task]}, ensure_ascii=False), encoding="utf-8"
@@ -88,6 +89,7 @@ class ResolveCase(unittest.TestCase):
                 "reference_code": [],
                 "additional": [],
             },
+            "design_sections": [],
             "requirement_sections": [],
             "collected_paths": ["docs/des.md", "docs/req.md", "docs/rule.md"],
             "implementation_instructions": SECRET,

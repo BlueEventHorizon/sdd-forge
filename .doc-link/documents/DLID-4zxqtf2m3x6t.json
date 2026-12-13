@@ -1,24 +1,24 @@
 {
-  "applied_hash": "8ca25ab3675813f93859c9bcf772f5587de4cfba6da12f061313bf245f60dab3",
-  "content_hash": "8ca25ab3675813f93859c9bcf772f5587de4cfba6da12f061313bf245f60dab3",
+  "applied_hash": "c5f3151a4b70a159f95c6330e0df5a5f9d6a216266c66458c8b1ef7ed6394eca",
+  "content_hash": "c5f3151a4b70a159f95c6330e0df5a5f9d6a216266c66458c8b1ef7ed6394eca",
   "doc_link_id": "DLID-4zxqtf2m3x6t",
   "keywords": [
-    "requirement レビュー基準",
-    "要件定義書",
-    "SSOT参照",
-    "チェック順",
-    "P1 P2 P3",
-    "追加 feature",
-    "temporary-feature",
-    "doc_status",
-    "create_issue",
-    "What/How 境界"
+    "要件定義書レビュー",
+    "What/How 境界",
+    "未確定事項表",
+    "非機能要件カテゴリ",
+    "文書参照記法",
+    "feature_type: temporary-feature",
+    "doc_status: not_implemented",
+    "doc_status: draft",
+    "不要な複雑化",
+    "create_issue"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_requirement.md",
-  "purpose": "要件定義書のレビューで、どの委譲先文書をどの順序で照合し、どう判定するかを定める基準。規範本体は持たず、SSOT参照・チェック順・判定ルールだけを示す。",
+  "purpose": "要件定義書のレビューで参照する規範、照合の順序、矛盾判定の例外、所見の対応方針を示す。",
   "references": [
     {
       "check": {
@@ -27,8 +27,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 9,
-      "recorded_content_hash": "3be39e634c1c",
+      "position": 10,
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -41,8 +40,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 10,
-      "recorded_content_hash": "7e02540cad74",
+      "position": 11,
       "recorded_path": "../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -55,8 +53,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 11,
-      "recorded_content_hash": "ce26fe1673d7",
+      "position": 12,
       "recorded_path": "../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -69,8 +66,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 14,
-      "recorded_content_hash": "06720cdd1c1d",
+      "position": 15,
       "recorded_path": "../document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -83,8 +79,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 15,
-      "recorded_content_hash": "a0b6ed908cac",
+      "position": 16,
       "recorded_path": "../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -97,8 +92,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 12,
-      "recorded_content_hash": "867507803b4a",
+      "position": 13,
       "recorded_path": "../frontmatter_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -111,8 +105,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 13,
-      "recorded_content_hash": "57491e78478a",
+      "position": 14,
       "recorded_path": "../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -126,7 +119,6 @@
       },
       "kind": "document",
       "position": 6,
-      "recorded_content_hash": "f4cd0d805bdd",
       "recorded_path": "../requirement_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c13gr4qbk4vm",
@@ -140,7 +132,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "8c5971b68aaf",
       "recorded_path": "../requirement_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-8y2jh2y06761",
@@ -154,7 +145,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -168,7 +158,6 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_content_hash": "590173baedb0",
       "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -182,7 +171,6 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_content_hash": "ffae88aa9596",
       "recorded_path": "../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -196,7 +184,6 @@
       },
       "kind": "section",
       "position": 3,
-      "recorded_content_hash": "f21dcf51e21d",
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -210,7 +197,6 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "e0d1a83f7e47",
       "recorded_path": "../spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -224,7 +210,6 @@
       },
       "kind": "document",
       "position": 7,
-      "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -238,14 +223,32 @@
       },
       "kind": "section",
       "position": 8,
-      "recorded_content_hash": "5e58546ca873",
-      "recorded_path": "../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th",
+      "recorded_path": "../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": "DLID-54wtgy4v71th"
+      "target_section_id": "DLID-2sm20c4wkebx"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-5qwy79z8q3p1"
     }
   ],
   "sections": [
+    {
+      "content_hash": "12d0b4cec9137823a448bb315f386127a05c6afd5465fd4c8a5ca24db6011e98",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-9m3kxp12y06x"
+    },
     {
       "content_hash": "26644b1b10bec8e629fcc2623aed00f4fd438e025882f5cd7de4c750b2015b30",
       "heading": "`recommendation: create_issue` の 3 条件",
@@ -253,47 +256,37 @@
       "section_id": "DLID-psxtsf0zwksq"
     },
     {
-      "content_hash": "41ad46026f2a6afa385cea0c39192f4c258c7343251f0226881002fbdf2509eb",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-9m3kxp12y06x"
-    },
-    {
-      "content_hash": "5d154dd7237cd0419562c0ac55334c99d602cdff589d21930156da858496bf35",
+      "content_hash": "5a7c81b5b4cde84de9b4fe1b5e472ca0b7bd1243df929cff9e84eecc8b6427af",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-ng6dkkh60wr1"
-    },
-    {
-      "content_hash": "641b45c544db4126e80193c9e0ef212de55b8bd3e1661e26a93001f9af8a6c19",
-      "heading": "requirement レビュー基準",
-      "position": 0,
-      "section_id": "DLID-xc41w976xdae"
     },
     {
       "content_hash": "83849de2cb97da54320d0a7c6695adae4702793f987d14cfca527d30de8197a1",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-rq073b3srn5w"
+    },
+    {
+      "content_hash": "9d328200a5eb4236e2408b8c0016dccae675b106b2d6edcfb76154c6a46d3790",
+      "heading": "requirement レビュー基準",
+      "position": 0,
+      "section_id": "DLID-xc41w976xdae"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
-    "SSOT参照表: requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、spec_priorities_spec.md、additive_development_spec.md、frontmatter_format.md、document_style_guide.md、プロジェクト固有 rules",
-    "P1 ルール合致のチェック順: 責務逸脱、What/How 境界、フォーマット、優先度、プロジェクト固有 rules",
-    "追加 feature の要件定義書には feature_type: temporary-feature の frontmatter が必要。初回立ち上げや軽微な追記は対象外",
-    "文書参照は document_style_guide.md の §5 と §8 で照合する",
-    "P2 矛盾・齟齬: 要件間や関連設計書との相反記述を突き合わせる",
-    "追加 feature 除外規定と doc_status 除外規定(not_implemented / draft の扱い)",
-    "P3 不要な複雑化: 構造品質の直接数値化や倒錯パターン、より少ない要件での代替案を Yes/No で判定する",
-    "判定ルールと create_issue の 3 条件(該当規定なし、再発性または客観性、明文化可能粒度)"
+    "重大度とグレーゾーンの判定は委譲先に従い、規範が重なる場合はプロジェクト固有の規範を優先する。",
+    "P1 では要件定義書の責務、What/How の境界、フォーマットと必須項目、非機能要件カテゴリ、プロジェクト固有の記述規約を順に照合する。",
+    "追加 feature かは変更の実質で判定し、該当する要件定義書で feature_type: temporary-feature の付与を確認する。文書参照の記法も P1 で照合する。",
+    "P2 では要件間および関連設計書との相反記述を照合し、不足・欠落は P1 で扱う。追加 feature と旧仕様との意図的な差分は P2 矛盾としない。",
+    "doc_status: not_implemented の P2 除外は宣言された未完了の依存先に限り、doc_status: draft はレビュー未了を明示して通常どおり照合する。",
+    "P3 では構造品質の直接数値化やストーリー先行などの倒錯パターンと、より少ない要件で同じ目的を達成する代替案の有無を判定する。",
+    "所見を fix、create_issue、skip に分け、起票には該当規定なし、再発性または客観性、明文化可能粒度のすべてを求める。"
   ],
   "tasks": [
-    "要件定義書のレビュー",
-    "要件レビューの指摘の severity と recommendation の判定",
-    "レビュー基準文書の保守・改訂",
-    "追加 feature の要件定義書の frontmatter と矛盾の判定",
-    "doc_status を持つ要件定義書のレビュー"
+    "要件定義書の責務・記述形式・非機能要件・文書参照をレビューする",
+    "要件間や関連設計書との矛盾を確認し、追加 feature と文書状態の除外規定を適用する",
+    "要件レビュー所見の修正・起票・見送りを判定する"
   ],
   "title": "requirement レビュー基準"
 }

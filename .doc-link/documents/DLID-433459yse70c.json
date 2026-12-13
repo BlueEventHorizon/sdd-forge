@@ -1,25 +1,51 @@
 {
-  "applied_hash": "eb96c6c4410658930046f4f31cb25740220a225b615e0ee54210f08f4d49dcb1",
-  "content_hash": "eb96c6c4410658930046f4f31cb25740220a225b615e0ee54210f08f4d49dcb1",
+  "applied_hash": "f69198207956937cd8f2b22e42718ea65f8284379b5d279a539241b85e4afcfc",
+  "content_hash": "f69198207956937cd8f2b22e42718ea65f8284379b5d279a539241b85e4afcfc",
   "doc_link_id": "DLID-433459yse70c",
   "keywords": [
     "consult",
     "consult topic",
     "consult brief",
-    "progress table",
-    "confidence marks",
-    "review delegation",
-    "presentation state",
-    "user decision",
-    "requirements",
-    "dialogue facilitation"
+    "進捗表",
+    "提示状態",
+    "確信度",
+    "要旨と推奨案",
+    "review からの委譲",
+    "判断の取得",
+    "機密情報の非提示"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-  "purpose": "Requirements for the consult skill, which leads dialogue with users so they understand topics and give correct decisions, covering review delegation and conversational modification or creation.",
+  "purpose": "利用者が対話の全体像と個々の論点を把握し、十分に理解したうえで判断できるようにする consult スキルの責務と要件を定める。",
   "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#dm-302-finding-の構成-dlid-ef3qz6ph0ewg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-ef3qz6ph0ewg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#dm-201-evaluation-の構成-dlid-a2ppgaywcmds",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-a2ppgaywcmds"
+    },
     {
       "check": {
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
@@ -28,7 +54,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "ec990e74d6f6",
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -41,12 +66,6 @@
       "heading": "FNC-001: consult topic の受領と検証 [MANDATORY]",
       "position": 9,
       "section_id": "DLID-1k6rwj364nkv"
-    },
-    {
-      "content_hash": "0793381fbf5e63acf977add58fb9cb42333aee72dec25bc15f3a7187db46e12c",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-pq7a5hmw6n7r"
     },
     {
       "content_hash": "10e33409304da1dac4b426c20e795a79865a4c0b65b3a4755cf369c037291be0",
@@ -67,10 +86,10 @@
       "section_id": "DLID-kypk9cbr71yt"
     },
     {
-      "content_hash": "207f9c25a7328eab66ec7b5c5867d0d60cfb359a1f03749851ea7ae79eb6defa",
-      "heading": "REQ-017 consult 対話進行スキル要件定義書",
-      "position": 0,
-      "section_id": "DLID-znfqrspp37d6"
+      "content_hash": "2ac4d2a371d9025fb1d2eab995d751b493b5f1490779bcd2744c3a6435b3d69d",
+      "heading": "4. 前提条件",
+      "position": 7,
+      "section_id": "DLID-hk45708dm0w8"
     },
     {
       "content_hash": "3596c796f7f9dd044ee70804521903a497dcfde303e55cd9309aa0303708f89c",
@@ -83,6 +102,18 @@
       "heading": "5. 機能要件",
       "position": 8,
       "section_id": "DLID-jzx5j8847av4"
+    },
+    {
+      "content_hash": "406af4609b7dd39c2aae04238fdd3f5d08023b8eb45d16213a7cab0a77362c48",
+      "heading": "REQ-017 consult 対話進行スキル要件定義書",
+      "position": 0,
+      "section_id": "DLID-znfqrspp37d6"
+    },
+    {
+      "content_hash": "46233366b483bcc33523c897cd1243f9961ed66e0064600e51f9330526435a04",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-pq7a5hmw6n7r"
     },
     {
       "content_hash": "46bf6a3ce44d01772b8000f07bdf45d586e4dd43ce196bec12dcf322ec0be519",
@@ -127,16 +158,16 @@
       "section_id": "DLID-xks5x9pa6mgc"
     },
     {
+      "content_hash": "8364c9e7458453e291d83ea66544d9dbef6c4c19169dcc1c48745b839ddec789",
+      "heading": "2. 用語",
+      "position": 3,
+      "section_id": "DLID-xs89h7sy9e8e"
+    },
+    {
       "content_hash": "841f0b0381afe57e96a2d84da940b014381c2aed6bd428c3c6390c957b33aa28",
       "heading": "NFR-004: 機密情報の非提示 [MANDATORY]",
       "position": 27,
       "section_id": "DLID-mcg2thayy8d5"
-    },
-    {
-      "content_hash": "947872665da868a8c31c962dd7f084121997401f3086f28483929204851289ec",
-      "heading": "2. 用語",
-      "position": 3,
-      "section_id": "DLID-xs89h7sy9e8e"
     },
     {
       "content_hash": "9acd6e6d1f9090323b221a57b563fc4e23d45d2108ee3c4112fc4cb4195a4f67",
@@ -199,12 +230,6 @@
       "section_id": "DLID-re14qnpddq46"
     },
     {
-      "content_hash": "eafe9eccdfd121f9b0b871b66c4bc4127bc431b01139eed86d3802af2df2c70e",
-      "heading": "4. 前提条件",
-      "position": 7,
-      "section_id": "DLID-hk45708dm0w8"
-    },
-    {
       "content_hash": "f15bdbdb373433054b85fee989b1a719f6559cb84985829f5512555858d00ea1",
       "heading": "FNC-006: consult brief は簡潔にする [MANDATORY]",
       "position": 14,
@@ -218,24 +243,22 @@
     }
   ],
   "summary": [
-    "Overview of consult responsibilities: progress table, per-topic consult brief, leading the flow, capturing decisions, recording",
-    "Three usages: review delegation, dialogue-based modification, and new creation, each with its own input and display means",
-    "Glossary: evaluation, consult topic, consult brief, presentation state, dialogue usage",
-    "Scope and exclusions, including no execution of undecided matters (BL-001) and prerequisites on review JSON",
-    "FNC-001 to 004: topic intake and verification, progress list management, two-column brief of gist and recommendation, confidence marks",
-    "FNC-005 to 010: context restatement, brevity (about 10 lines), Q&A, decision capture, suspension and out-of-scope handling, user ownership of settlement",
-    "FNC-012 to 014: main Claude authors briefs, brief completed before addressing user, brief recorded via script as JSON",
-    "BL-001/002: no unapproved actions and fidelity of presentation",
-    "NFR: single place for presentation state per usage, usage-independent core, secret non-disclosure, failure visibility",
-    "Open items TBD-002 to TBD-010 such as batch threshold, brief length, recording identifiers, resumption"
+    "review から委譲される採否の対話、対話による修正、新規作成の 3 用途を分け、入力・表示・結果の扱いと review との責務境界を定める。",
+    "consult topic は委譲元から受け取るか会話の文脈から取り出し、提示前に検証する。識別子は議論の途中で変更しない。",
+    "進捗表は全論点・現在位置・前回からの変化を再掲し、結果と課題を別欄に示す。review は重要度順、対話の用途は前提となる論点から進める。",
+    "メインの claude が論点を提示する直前に consult brief を完成させ、判断対象・出典とともに、背景を含む要旨と根拠・代償を添えた推奨案を示す。",
+    "調査に基づく確信度の区別、流れた文脈の再掲、判断に必要な要点を落とさない簡潔さ、要約による意味の改変を防ぐ規律を定める。",
+    "理解を求める質疑では判断を迫らず、取り下げ・保留・対象外・中断時の未判断を見える形で残す。新規作成では論点ごとの決着を求めない。",
+    "判断は利用者が下し、委譲時は review 本体へ返す。利用者が決めていない修正・起票・commit・外部送信は行わない。",
+    "提示状態は用途ごとに一元化し、review では会話のみに持ち、対話の用途ではコンソールの概観と HTML の詳細に使う表示材料に持つ。",
+    "要旨と推奨案は提示状態と区別して論点ごとに script で JSON に記録する。review の記録識別子を定め、対話の用途の識別子と置き場は未確定とする。",
+    "共通の対話規範と用途固有の手順を分離し、機密値を提示・記録しないこと、論点把握・要旨作成・記録の失敗を利用者に伝えることを定める。"
   ],
   "tasks": [
-    "Designing or modifying the consult skill",
-    "Implementing consult scripts such as HTML generation or brief recording",
-    "Integrating review with consult delegation of finding presentation",
-    "Reviewing consult requirements and design documents",
-    "Writing consult SKILL.md and per-usage procedure documents",
-    "Running or designing dialogues with users for consultation, discussion, and sounding-board sessions"
+    "consult スキルの設計・実装・レビューで、対話の用途と責務境界を確認する",
+    "review 所見の段階的提示と採否の返却を consult へ委譲する手順を設計する",
+    "進捗表、consult brief、確信度、質疑応答と中断時の扱いを設計・検証する",
+    "コンソールと HTML の表示、提示状態と JSON 記録の分離、機密情報の非提示を設計・検証する"
   ],
   "title": "REQ-017 consult 対話進行スキル要件定義書"
 }

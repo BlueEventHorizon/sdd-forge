@@ -98,11 +98,11 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 [document_style_guide.md §9][document-style-guide-9] の違反に対する severity。レビュアーはここから finding へ転記する。
 
-| # | 違反                                                                              | severity    |
-| - | --------------------------------------------------------------------------------- | ----------- |
-| 1 | 冒頭の用語集の行に挙げた用語集の用語を、本文で `[用語]` と書いていない（§9.3）    | 🔴 critical |
-| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3） | 🔴 critical |
-| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）      | 🟢 minor    |
+| # | 違反                                                                                                        | severity    |
+| - | ----------------------------------------------------------------------------------------------------------- | ----------- |
+| 1 | 冒頭の用語集の行に挙げた用語集の用語を、§9.3 が表記を求める箇所で `[用語]` と書いていない（見出しは対象外） | 🔴 critical |
+| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3）                           | 🔴 critical |
+| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）                                | 🟢 minor    |
 
 1 と 2 を critical とするのは、読み手が用語を日常語として読む、または定義を探して見つけられず、文書の真意を取り違えるためである。同じ概念への別名は、P2 の用語不一致として扱う。
 
@@ -264,8 +264,8 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e DLID-dgkks0jxv46c"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac DLID-66d72jzybx1j"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324 DLID-66d72jzybx1j"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9 DLID-3j4sgqw8ts9b"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4 DLID-1aj260jem13f"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"

@@ -22,7 +22,7 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 ### 対象外 DLID-31vdqj9fys9h
 
-- reviewer の起動、所見の書き出しと受け渡し（レビュー本体と REQ-029 の仕事）
+- reviewer の起動、所見の書き出しと受け渡し（レビュー本体の責務）
 - 所見を受けた対象ファイルの修正
 - ラウンド間のセッション継続
 - レビュー履歴の保存と復元
@@ -31,7 +31,7 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 ## 3. 機能要件 DLID-ty0msghbet5x
 
-### FNC-1601 read-only レビュア [MANDATORY] DLID-mgtyz9cxn57a
+### 3.1 read-only レビュア [MANDATORY] DLID-mgtyz9cxn57a
 
 実行主体は、レビュー判断だけを役割とするカスタム Agent `reviewer` である。`reviewer` は次の操作を行ってはならない。
 
@@ -42,13 +42,13 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 対象と規範を読むためのファイル参照、検索、read-only な git 照会は許可する。所見は、`reviewer` 専用の script を介してだけ書き出す。
 
-### FNC-1602 1 ラウンド 1 Agent [CRITICAL] DLID-mh9ffqf4s4fx
+### 3.2 1 ラウンド 1 Agent [CRITICAL] DLID-mh9ffqf4s4fx
 
 `reviewer` は、ラウンドごとに新しい Agent として起動される（起動するのはレビュー本体。REQ-029 FNC-302）。Agent は 1 ラウンドの結果を書き出した時点で役割を終え、次ラウンドへ再利用しない。
 
 各ラウンドの `reviewer` は、そのラウンドで読む依頼と、そこから明示的に参照される対象・規範だけを根拠に判定する。前ラウンドの Agent コンテキストを暗黙に継承しない。
 
-### FNC-1604 可用性検査 [MANDATORY] DLID-mq7ej90kpf23
+### 3.3 可用性検査 [MANDATORY] DLID-mq7ej90kpf23
 
 バックエンドは依頼を公開する前に、次の条件を副作用なく検査する。
 
@@ -58,21 +58,21 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 全条件を満たす場合だけ利用可能と返し、あわせて `retains_context` が `false` であることを申告する。不足がある場合は、条件ごとに利用者が読める説明を返し、Agent を起動しない。
 
-### FNC-1606 履歴非対応 [CRITICAL] DLID-dqwr8a58ab1k
+### 3.4 履歴非対応 [CRITICAL] DLID-dqwr8a58ab1k
 
 バックエンドはレビュー履歴を永続化しない。中断したレビューを同一 `review_id` で再開する経路を持たない。利用者がレビューの継続を求める場合、本体は新しい `review_id` で新規レビューを開始する。
 
 ## 4. 非機能要件 DLID-98tgf3rv1bwy
 
-### NFR-1601 非永続性 [CRITICAL] DLID-8drr6mxazr7n
+### 4.1 非永続性 [CRITICAL] DLID-8drr6mxazr7n
 
 `agent-review` は、DB、ファイル上の履歴、常駐プロセス、再利用セッションを作成しない。可用性検査の後に、バックエンドが所有する資源を残さない。
 
-### NFR-1602 外部依存の排除 [CRITICAL] DLID-79xpgntmyf5k
+### 4.2 外部依存の排除 [CRITICAL] DLID-79xpgntmyf5k
 
 `agent-review` の成立条件は、forge プラグインとホストが提供するカスタム Agent 実行機能だけとする。端末多重化ツール、メッセージング基盤、常駐セッション、外部デーモンを前提にしない。
 
-### NFR-1603 fail closed [MANDATORY] DLID-0drhsb4j2nsj
+### 4.3 fail closed [MANDATORY] DLID-0drhsb4j2nsj
 
 可用性、read-only 制約のいずれかを確認できない場合、利用可能として扱わない。理由を伴う利用不可として返す。
 
@@ -89,4 +89,4 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 なし。
 
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "c0550380036d DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "0cfa0f200a83 DLID-5vrs9fnet7de"

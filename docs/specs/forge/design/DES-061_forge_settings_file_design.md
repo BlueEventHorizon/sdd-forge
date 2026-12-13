@@ -63,6 +63,8 @@ foo_feature:
 
 ### 2.3 読み取り境界 DLID-cp3v4ykjemxv
 
+レビューのバックエンド解決に使う設定も、ここで定める読み取り境界を通る（DLID-48jhzzh2p007）。バックエンドの選択順や値の意味は、この入れ物では定めない。
+
 - 読み取りは共有低レベルモジュール `plugins/forge/scripts/forge_settings.py` に一元化する。
   各 script が独自に `.forge.yaml` をパースしない。複数の domain の script から使うため、特定の domain の
   ディレクトリに置かず、`scripts/` の直下に置く。

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "c0550380036d8c6923282e4024b1a0f0829352874a641ae1c98f1cc65fca7deb",
-  "content_hash": "c0550380036d8c6923282e4024b1a0f0829352874a641ae1c98f1cc65fca7deb",
+  "applied_hash": "0cfa0f200a839870365d2b4f93c8e77283ecf60e28cb7066aedbb934f0c54ffa",
+  "content_hash": "0cfa0f200a839870365d2b4f93c8e77283ecf60e28cb7066aedbb934f0c54ffa",
   "doc_link_id": "DLID-5vrs9fnet7de",
   "keywords": [
-    "review 機構",
-    "共通契約",
+    "reviewer",
+    "evaluator",
+    "分割実行",
+    "持ち分と関連文書",
     "review_id",
     "round_number",
     "finding_id",
-    "disposition",
-    "分割実行",
-    "持ち分",
+    "retains_context",
     "終了の値",
-    "retains_context"
+    "flawed_premise"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-  "purpose": "review 機構の共通契約として、レビューの進み方、対象の単位への分割と統合、agent との受け渡し、finding_id の採番、書き出しと終了の値、本体の仕事、データ構造を定める要件定義書。",
+  "purpose": "成果物の誤りを正しく見つけて直せるよう、review 本体と reviewer・evaluator が、対象を分割しても所見と評価を欠落・変形なく受け渡すための共通契約を定める。",
   "references": [
     {
       "check": {
@@ -28,7 +28,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "d359747d755f",
       "recorded_path": "../../../rules/forge_agent_data_exchange_rules.md",
       "source_section_id": null,
       "target_doc_id": "DLID-7zh3q09p2acs",
@@ -42,7 +41,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "75383cc8c6d8",
       "recorded_path": "../../../../plugins/forge/docs/deterministic_generation_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -56,7 +54,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "649d833d2f2c",
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -70,7 +67,6 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "1a533d62affd",
       "recorded_path": "../../../../plugins/forge/docs/review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -84,7 +80,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "df3632c7e7d8",
       "recorded_path": "../../../../plugins/forge/docs/spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -98,7 +93,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "ec990e74d6f6",
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -106,6 +100,12 @@
     }
   ],
   "sections": [
+    {
+      "content_hash": "05fd7224e46f3606c6e22b443f165b02c49b4388e1e828da0d76fe0b9d031aaf",
+      "heading": "REQ-029 review 機構の共通契約 要件定義書",
+      "position": 0,
+      "section_id": "DLID-r9r06hcqrvy2"
+    },
     {
       "content_hash": "08b22ebf700641b47a1dd8d5796095115e538d391fea6e8ad8a4f90c646238af",
       "heading": "対象システムの性質",
@@ -123,6 +123,18 @@
       "heading": "DM-304: パスと位置の表記",
       "position": 43,
       "section_id": "DLID-q588mmgw86pw"
+    },
+    {
+      "content_hash": "126cb7dd75deeb446ce5a301d6f86f5f91e66505151796053151b398befc74a1",
+      "heading": "要件一覧",
+      "position": 5,
+      "section_id": "DLID-nvp0wwnk9qay"
+    },
+    {
+      "content_hash": "15e1dddbeb7cebe89fbb731168cc037d22ed2fb043c91ada59e572f825d7c86c",
+      "heading": "FNC-409: 統合後の所見は、単位の `review_id` と `finding_id` の組で識別する",
+      "position": 34,
+      "section_id": "dl-7xp60z"
     },
     {
       "content_hash": "160c24cd1ce8642567eeb7862afe2ace207b2ee85b813eb36666240cd54563de",
@@ -167,12 +179,6 @@
       "section_id": "DLID-tgyfygv11b5m"
     },
     {
-      "content_hash": "34000175db6651224f1a9ff05242cd1329ad06675e45044bc8789a43a35dad3c",
-      "heading": "要件一覧",
-      "position": 5,
-      "section_id": "DLID-nvp0wwnk9qay"
-    },
-    {
       "content_hash": "3a9241d4f37e99cf6757bca2f8e834ed2d15484b5f1b1dbd171e7a53d37d7fa7",
       "heading": "FNC-401: 判断を単独の検査と関係の検査に分ける",
       "position": 26,
@@ -207,12 +213,6 @@
       "heading": "FNC-305: 依頼はレビューの間変えない",
       "position": 12,
       "section_id": "DLID-exx76kevyb9g"
-    },
-    {
-      "content_hash": "527724567bb62ca136c083ef4f34b03ce176e14046ec43c9fd6fa2aabad14c6f",
-      "heading": "REQ-029 review 機構の共通契約 要件定義書",
-      "position": 0,
-      "section_id": "DLID-r9r06hcqrvy2"
     },
     {
       "content_hash": "5d53053e6439ce61309221893259ef5834336d5e968d1738ed46acd2d6b3a768",
@@ -359,22 +359,16 @@
       "section_id": "dl-y3xbe9"
     },
     {
+      "content_hash": "daad82e148fed498570d10dfe79b68cf511d62ea51395e25949307ac89be97aa",
+      "heading": "5. 分割実行",
+      "position": 25,
+      "section_id": "dl-fd7bv2"
+    },
+    {
       "content_hash": "dc15d1fd72356a7d157117ccfc3bc8c1740644b71822043e04c5202b7d9f8bfb",
       "heading": "用語",
       "position": 3,
       "section_id": "DLID-gn3j29xp8rdv"
-    },
-    {
-      "content_hash": "e9faea20ba6ba5d7753023c834821cbc45f29f66323e5db159829eb445ed6f8e",
-      "heading": "FNC-409: 統合後の所見と評価は、単位の `review_id` との組で識別する",
-      "position": 34,
-      "section_id": "dl-7xp60z"
-    },
-    {
-      "content_hash": "ff06929520a5d187c3ad6ffb2714159bde345059c005b71787960ffa31f753e0",
-      "heading": "5. 分割実行",
-      "position": 25,
-      "section_id": "dl-fd7bv2"
     },
     {
       "content_hash": "ffebb06d5c0e2470999873aa26c5583f898bc852e940435f59d3d6970293c643",
@@ -384,24 +378,22 @@
     }
   ],
   "summary": [
-    "レビューの進み方: 単位ごとに reviewer と evaluator の往復をラウンドで回す契約の順序",
-    "受け渡し: review_id と round_number だけを運び、script が依頼を組み立てて公開する (FNC-302・303・304・305)",
-    "finding_id の script 採番: 単位内で連番、reviewer と evaluator が分け合う (FNC-313)",
-    "書き出しと終了の値: 判断確定後に書き出し、終了の値 \"0\" で成否を表す (FNC-310・311)",
-    "全 finding_id が evaluation に紐づく保証 (FNC-203)",
-    "本体の仕事、retains_context による分岐、終端条件、flawed_premise の扱い (FNC-312・316・318・204)",
-    "分割実行: 持ち分と関連文書による単位の構成、検索、割り方、検証 (FNC-401〜408)",
-    "統合: review_id との組での識別、全単位を合わせた吟味・提示・修正・終端・失敗 (FNC-409〜411)",
-    "既知の限界 (FNC-412) と、検証・エラーケース",
-    "データモデル: 依頼 DM-301、結果 DM-305、finding DM-302、evaluation DM-201、パスと位置 DM-304"
+    "単独の検査と関係の検査を区別し、全対象を全文読む持ち分と、照合に使う参照用の文書を組み合わせて単位を作る。参照用の文書が多い場合は持ち分を残したまま分割する。",
+    "review 本体が文書の関連をセマンティック検索で求め、コードをディレクトリ構造でまとめる。script は対象を列挙し、持ち分が全対象を過不足なく覆うことを検証する。",
+    "単位ごとに独立した reviewer と evaluator の往復を回す。agent には review_id と round_number だけを渡し、script が返す絶対パスから依頼や結果を直接読む。公開した依頼は再レビューでも変えない。",
+    "finding_id は script が単位内でラウンドをまたいで採番し、reviewer と evaluator の新規指摘で連番を共有する。統合後は review_id と finding_id の組で所見を識別する。",
+    "判断を確定してから書き出し、結果の exit で成否を判定する。評価を完了する時点で、そのラウンドの reviewer の全所見が評価から参照されていることを保証する。",
+    "本体は retains_context で進行を分岐し、全単位の所見・評価を吟味して一括提示・修正する。ラウンドは全単位で同期し、いずれかの単位が失敗すればレビュー全体を止める。",
+    "対応を要する評価が全単位で尽きるか利用者が終了を決めたときに全単位の保持物を削除する。flawed_premise は常に提示し、--auto でも自動修正しない。",
+    "依頼・所見・評価・結果の JSON の構成、評価分類・重大度・確信度・根拠、絶対パスと所見位置の表記を定める。",
+    "分割実行でも残る見落としを列挙し、持ち分の全文読みを実行記録で、欠陥の検出を分割しない実行との再現率比較で検証する。"
   ],
   "tasks": [
-    "review 本体 (review SKILL) の設計・実装・改修",
-    "reviewer/evaluator agent の設計・実装・改修",
-    "レビュー依頼・所見・評価の JSON を読み書きする script の設計・実装",
-    "対象の単位分割・関連文書検索・統合の設計",
-    "レビューの終端判定やエラー処理の設計",
-    "review 関連の要件定義書・設計書のレビュー"
+    "review 本体の対象列挙、持ち分の分割、関連文書の検索、全対象の網羅検証を設計・実装する。",
+    "reviewer・evaluator の起動、依頼と結果の受け渡し、finding_id の採番、評価完了時の検証を設計・実装する。",
+    "複数単位の結果の統合・提示・修正、再レビュー、終了と失敗時の扱いを変更または検証する。",
+    "依頼・所見・評価の JSON 契約と、絶対パス・位置・重大度根拠の扱いを照合する。",
+    "大規模レビューの分割効果を、全文読みの記録と欠陥の再現率で検証する。"
   ],
   "title": "REQ-029 review 機構の共通契約 要件定義書"
 }

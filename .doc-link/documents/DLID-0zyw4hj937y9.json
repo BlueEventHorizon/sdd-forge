@@ -1,23 +1,23 @@
 {
-  "applied_hash": "795f858caa34597b377a94512e81d79ba6feb66551ec4e43105a654062899d16",
-  "content_hash": "795f858caa34597b377a94512e81d79ba6feb66551ec4e43105a654062899d16",
+  "applied_hash": "1c1996e42defab58b5d287088ab6229849f4c55172c95941fc50b2dfc2531f34",
+  "content_hash": "1c1996e42defab58b5d287088ab6229849f4c55172c95941fc50b2dfc2531f34",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "design レビュー基準",
+    "設計レビュー",
+    "レビュー基準",
     "SSOT参照",
-    "チェック順",
-    "temporary-feature",
-    "doc_status",
-    "ADR",
-    "What/How 境界",
+    "P1 P2 P3",
     "recommendation",
-    "create_issue"
+    "create_issue",
+    "temporary-feature",
+    "ADR",
+    "doc_status"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "設計書レビューで照合する委譲先文書の一覧、チェック順、追加 feature・ADR・doc_status の扱い、recommendation の判定ルールを定める基準文書。判断は持たない。",
+  "purpose": "設計書をレビューする際に、どの委譲先文書をどの順で照合し、どう判定するかを定める基準。P1〜P3 の優先順位、チェック順、recommendation の判定ルールを示す。",
   "references": [
     {
       "check": {
@@ -27,7 +27,6 @@
       },
       "kind": "document",
       "position": 7,
-      "recorded_content_hash": "3be39e634c1c",
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -41,7 +40,6 @@
       },
       "kind": "section",
       "position": 8,
-      "recorded_content_hash": "7e02540cad74",
       "recorded_path": "../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -55,7 +53,6 @@
       },
       "kind": "section",
       "position": 9,
-      "recorded_content_hash": "ce26fe1673d7",
       "recorded_path": "../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -69,7 +66,6 @@
       },
       "kind": "document",
       "position": 12,
-      "recorded_content_hash": "3a31a2d6bfe3",
       "recorded_path": "../adr_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-ns59za8fens1",
@@ -83,7 +79,6 @@
       },
       "kind": "document",
       "position": 13,
-      "recorded_content_hash": "1fb15e199859",
       "recorded_path": "../adr_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-45wzpggz1set",
@@ -97,7 +92,6 @@
       },
       "kind": "document",
       "position": 6,
-      "recorded_content_hash": "157820b1afb7",
       "recorded_path": "../design_method.md",
       "source_section_id": null,
       "target_doc_id": "DLID-pdvdjb49qpr4",
@@ -111,7 +105,6 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "e590554be385",
       "recorded_path": "../design_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
@@ -125,7 +118,6 @@
       },
       "kind": "document",
       "position": 16,
-      "recorded_content_hash": "75383cc8c6d8",
       "recorded_path": "../deterministic_generation_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -139,7 +131,6 @@
       },
       "kind": "document",
       "position": 14,
-      "recorded_content_hash": "06720cdd1c1d",
       "recorded_path": "../document_style_guide.md",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -153,7 +144,6 @@
       },
       "kind": "section",
       "position": 15,
-      "recorded_content_hash": "a0b6ed908cac",
       "recorded_path": "../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
@@ -167,7 +157,6 @@
       },
       "kind": "document",
       "position": 10,
-      "recorded_content_hash": "867507803b4a",
       "recorded_path": "../frontmatter_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -181,7 +170,6 @@
       },
       "kind": "section",
       "position": 11,
-      "recorded_content_hash": "57491e78478a",
       "recorded_path": "../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -195,7 +183,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -209,7 +196,6 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_content_hash": "590173baedb0",
       "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -223,7 +209,6 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_content_hash": "ffae88aa9596",
       "recorded_path": "../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -237,7 +222,6 @@
       },
       "kind": "section",
       "position": 3,
-      "recorded_content_hash": "f21dcf51e21d",
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -251,7 +235,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "e0d1a83f7e47",
       "recorded_path": "../spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -265,7 +248,6 @@
       },
       "kind": "document",
       "position": 17,
-      "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -279,11 +261,23 @@
       },
       "kind": "section",
       "position": 18,
-      "recorded_content_hash": "5e58546ca873",
-      "recorded_path": "../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th",
+      "recorded_path": "../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": "DLID-54wtgy4v71th"
+      "target_section_id": "DLID-2sm20c4wkebx"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 19,
+      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-5qwy79z8q3p1"
     }
   ],
   "sections": [
@@ -294,48 +288,47 @@
       "section_id": "DLID-e7ps4egzqzbe"
     },
     {
-      "content_hash": "1e2a2a4a653bdac5fc4fb9edebad6679d07b14cdf9d7482af25feef372cd40aa",
-      "heading": "design レビュー基準",
-      "position": 0,
-      "section_id": "DLID-nn6q8w6wjj17"
-    },
-    {
       "content_hash": "249e7e4d462929a281fd0cd3c41ef06067cd3777f034211fa3e179a9e548fb53",
       "heading": "`recommendation: create_issue` の 3 条件",
       "position": 4,
       "section_id": "DLID-4zngvb3407g1"
     },
     {
-      "content_hash": "9f51b69582d1626ee6e4f68e10d602c4924af0bf961bcc30ca0fc313f26fe566",
+      "content_hash": "3b95e0d763eb003c637750ddd7f10b24658a55fafc40e2c7e99a9de53ede686a",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-ewtb84tz9xk9"
     },
     {
-      "content_hash": "aa037ed29a6c6e527c497f4004b26477e4f9aa331efae983540b9f76567a08a3",
+      "content_hash": "83f67ccfd340993d3371b7555fc086e9805ae1e24ef31b1d681743e3e31559ca",
+      "heading": "design レビュー基準",
+      "position": 0,
+      "section_id": "DLID-nn6q8w6wjj17"
+    },
+    {
+      "content_hash": "efd731e82ace1be76e522ca981210075279e77f1f9a822600ea7339abc5f3892",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-m1g06w2rhhgp"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
-    "P1 の委譲先は spec_design_boundary_spec.md、design_principles_spec.md、design_method.md、adr_format.md など",
-    "追加 feature の設計書は frontmatter の feature_type: temporary-feature 付与を照合する",
-    "文書参照は document_style_guide.md の §5 と §8 に照らして確認する",
-    "ADR は adr_format.md の構成と adr_principles_spec.md の運用で確認し、設計判断の転換には ADR を伴わせる",
-    "P2 は target 内部と関連要件定義書の矛盾検出で、追加 feature と doc_status の除外規定を持つ",
-    "P3 は spec_priorities_spec.md の §3.4 と §4 による不要な複雑化判定",
-    "recommendation は fix / create_issue / skip で、create_issue は 3 条件を満たす場合に限る"
+    "委譲先の SSOT 文書一覧（P1 は spec_design_boundary_spec.md・design_principles_spec.md ほか、P2 は矛盾検出、P3 は spec_priorities_spec.md）",
+    "重大度は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
+    "P1 の照合順（要件と設計の境界、設計原則、設計の手順、プロジェクト固有規約）",
+    "追加 feature 文書の frontmatter（feature_type: temporary-feature）の照合",
+    "文書参照記法と ADR 運用（adr_format.md との照合、否決の扱い）の確認",
+    "P2 矛盾・齟齬の検出と、追加 feature・doc_status による除外規定",
+    "P3 不要な複雑化を Yes/No で判定する手順",
+    "recommendation（fix / create_issue / skip）の採用条件",
+    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
   ],
   "tasks": [
     "設計書のレビュー",
     "設計レビューの review_packet 構築",
-    "追加 feature 設計書の frontmatter 確認",
-    "ADR のレビュー",
-    "設計書と要件定義書の整合性確認",
-    "レビュー指摘の recommendation 判定",
-    "レビュー基準文書の改訂"
+    "設計書レビューでの recommendation 判定",
+    "追加 feature の設計書の確認",
+    "ADR を含む文書のレビュー"
   ],
   "title": "design レビュー基準"
 }

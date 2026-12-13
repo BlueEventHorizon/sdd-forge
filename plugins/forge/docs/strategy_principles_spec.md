@@ -75,6 +75,6 @@ doc_link_id: DLID-540ak6kxrsxp
 | §3.1 この制約は実装を縛らない   | 旧実装を残してよいのは、本 feature の外が依存していて同時に壊せない場合だけ。残すなら依存が解消された時点で削除する |
 | §4 merge タイミングと手順       | merge は文書の齟齬を解消する作業であり、コードの後始末を含まない。旧実装の削除時期を merge に紐づけない             |
 
-[additive-development-spec]: additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
+[additive-development-spec]: additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
 [additive-development-spec-3]: additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
 [additive-development-spec-0]: additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j "08b33a8f9bf9 DLID-p13gsmchs01j"

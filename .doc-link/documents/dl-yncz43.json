@@ -1,0 +1,152 @@
+{
+  "applied_hash": "90c1461868bf66354e89f7da1967080b875b045e8b5af8ee864809f9e3f6088f",
+  "content_hash": "90c1461868bf66354e89f7da1967080b875b045e8b5af8ee864809f9e3f6088f",
+  "doc_link_id": "dl-yncz43",
+  "keywords": [
+    "link-requirements",
+    "要件識別子の記載",
+    "確信のある実現関係",
+    "確信の無い実現関係",
+    "実現表明の参照",
+    "要件漏れの候補",
+    "追跡表",
+    "承認",
+    "結果報告",
+    "script"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/link-requirements/requirements/REQ-038_link_requirements_spec.md",
+  "purpose": "link-requirements スキルの機能要件・エラーケース・非機能要件を定め、設計書への要件識別子の記載の補完を、起動から結果報告まで一貫して行えるようにする。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/glossary/REQ-036_sdd_forge_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xtpawf",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/link-requirements/glossary/REQ-039_link_requirements_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/link-requirements/glossary"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "../glossary/REQ-039_link_requirements_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-shz0w2",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "0615c986202d92966201eb0be90df39b9197f2a3bc30b55d182324e8f6437c8f",
+      "heading": "1.6 実現表明の参照を置き換える",
+      "position": 7,
+      "section_id": "dl-3t5k2y"
+    },
+    {
+      "content_hash": "0f87037cd2f5f2c44bb28f6558f74d5f20f90e1ebb7fde66d9e6147fd7eb1f8c",
+      "heading": "1.3 実現関係を判断する",
+      "position": 4,
+      "section_id": "dl-rk0qej"
+    },
+    {
+      "content_hash": "306c464755bc1abad5ec5e359e6d2abed8ffe3ea0e19008dd71137f83be0479e",
+      "heading": "1.5 確信の無い実現関係の承認を得る",
+      "position": 6,
+      "section_id": "dl-6ft93v"
+    },
+    {
+      "content_hash": "54909c24a0f9fee50efe02984ba8dcf5d8207008c27391678c6af857bad0bde1",
+      "heading": "1.1 起動する",
+      "position": 2,
+      "section_id": "dl-yk0pc5"
+    },
+    {
+      "content_hash": "5ca08b795879dd28b2c094db2f936f6bd36c443455ddb07e085daf13563e4095",
+      "heading": "2. エラーケース",
+      "position": 10,
+      "section_id": "dl-gmf28k"
+    },
+    {
+      "content_hash": "704e07dec067cefeb7a6e7553704a6ceb0792255494d3fc4a9393c58a56f1627",
+      "heading": "1.8 結果を報告する",
+      "position": 9,
+      "section_id": "dl-q3drg8"
+    },
+    {
+      "content_hash": "705b360e50deb4864f8fa3adc74c864cfb871399cafdc3440b816ced6f17b82b",
+      "heading": "1. 機能要件",
+      "position": 1,
+      "section_id": "dl-9v1rwr"
+    },
+    {
+      "content_hash": "8ca80bbcbb6e78247cad363b9310e94c27d1935802e24d66c260dcc4c500a16a",
+      "heading": "3. 非機能要件",
+      "position": 11,
+      "section_id": "dl-ryk3ez"
+    },
+    {
+      "content_hash": "a5e4b4e0fb4afc492d0ddc65757254a9ad316f5301b3f8f9f71dd044b9a2207a",
+      "heading": "1.2 補完の候補を得る",
+      "position": 3,
+      "section_id": "dl-s80s6j"
+    },
+    {
+      "content_hash": "a7aa083e806195281a0728a8cd40903774e9ccb82c00ea20815bbc8528b6cde8",
+      "heading": "1.4 確信のある実現関係を記載する",
+      "position": 5,
+      "section_id": "dl-16dthf"
+    },
+    {
+      "content_hash": "aa87a7ea253485dfa523397551c181a20279d1b3109a54035ec11a6e93401af3",
+      "heading": "REQ-038 要件識別子の記載の補完 要件定義書（要件）",
+      "position": 0,
+      "section_id": "dl-wp71qg"
+    },
+    {
+      "content_hash": "b0145ed51862a03aed92810f4e1c370433f9f230cb9fc69272c5dc6b25dbcb8f",
+      "heading": "1.7 書き換えの範囲",
+      "position": 8,
+      "section_id": "dl-q0avj9"
+    },
+    {
+      "content_hash": "ecc3fa212eb2e42712cb3069b5fd363f4d1c2b8eb5ab7bc21caf9e9ef766cf1b",
+      "heading": "3.1 多くの文書を扱える",
+      "position": 12,
+      "section_id": "dl-5c1bgp"
+    }
+  ],
+  "summary": [
+    "起動: 1 つの feature か全体を指定し、全体なら漏れなく補完する。start-design が案内する",
+    "候補の取得: 補完前に仕様文書の索引を更新し、feature ごとに要件漏れの候補と要件の無い設計の候補を得る",
+    "実現関係の判断: すべての要件定義書から選び、確信のある・無いに分けて根拠を持つ",
+    "確信のある実現関係は確認なしに要件識別子の記載として書く",
+    "確信の無い実現関係は一覧にして 1 回で承認を得て、承認されたものだけ書く",
+    "実現表明の参照を置き換える。追跡表は置き換わった行だけ消す",
+    "書き換えの範囲: 設計書の記載追加と参照削除だけで、要件定義書は書き換えない",
+    "結果報告: R-1 から R-5 の件数・残った候補・要件に無い機能を報告する",
+    "エラーケース: 検出の実行不能と設計書の書き換え不能は回復不能で、止まって報告する",
+    "非機能要件: 全体を 1 回で補完でき、決定論的な処理は script、AI は判断だけを行う"
+  ],
+  "tasks": [
+    "link-requirements の設計書を作成する作業",
+    "link-requirements スキルの実装",
+    "link-requirements の SKILL.md・script の作成",
+    "実装・設計のレビュー",
+    "要件漏れの検出結果の補完作業",
+    "エラー処理・結果報告の確認",
+    "テスト観点の洗い出し"
+  ],
+  "title": "REQ-038 要件識別子の記載の補完 要件定義書（要件）"
+}

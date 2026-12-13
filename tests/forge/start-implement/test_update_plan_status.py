@@ -37,22 +37,19 @@ def _task(task_id, status="pending", depends_on=None, group_id=None):
         "title": task_id,
         "priority": 50,
         "status": status,
-        "design_id": None,
+        "design_section_ids": ["dl-sec001"],
         "depends_on": depends_on or [],
         "group_id": group_id,
         "build_check": "per_task",
         "description": ["x"],
         "acceptance_criteria": None,
-        "required_reading": [],
+        "required_documents": [],
+        "required_files": [],
     }
 
 
-def _plan(tasks, requirements=None, designs=None):
-    return {
-        "requirements_traceability": requirements or [],
-        "design_traceability": designs or [],
-        "tasks": tasks,
-    }
+def _plan(tasks):
+    return {"tasks": tasks}
 
 
 def _status(plan, task_id):
@@ -89,7 +86,6 @@ class AllowedTransitionsTest(unittest.TestCase):
         self.assertEqual(_status(plan, "T3"), "implemented")
         self.assertEqual(result["updated_tasks"], {"T1": "pending"})
         self.assertEqual(result["reverted_task_ids"], [])
-        self.assertEqual(result["completed_requirement_ids"], [])
 
     def test_group_member_in_progress_to_implemented(self):
         plan, _, errors = transition_plan(
@@ -293,119 +289,14 @@ class DependencyPropagationTest(unittest.TestCase):
         self.assertEqual(result["reverted_task_ids"], ["T2"])
 
 
-def _req(requirement_id, status="pending"):
-    return {
-        "requirement_id": requirement_id,
-        "label": f"label of {requirement_id}",
-        "title": "x",
-        "design_id": "DES-001",
-        "status": status,
-    }
-
-
-def _design(requirement_ids, task_ids, design_id="DES-001"):
-    return {
-        "design_id": design_id,
-        "title": "x",
-        "requirement_ids": requirement_ids,
-        "task_ids": task_ids,
-    }
-
-
-class RequirementCompletionTest(unittest.TestCase):
-    def test_completed_when_all_linked_tasks_done(self):
-        plan = _plan(
-            [_task("T1", "in_progress"), _task("T2", "completed")],
-            requirements=[_req("REQ-001")],
-            designs=[_design(["REQ-001"], ["T1", "T2"])],
-        )
+class NoRequirementStateTest(unittest.TestCase):
+    def test_completed_returns_only_task_results(self):
+        """要件の状態は書かず、遷移したタスクの結果だけを返す。"""
+        plan = _plan([_task("T1", "in_progress")])
         updated, result, errors = transition_plan(plan, "completed", ["T1"])
         self.assertEqual(errors, [])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "completed")
-        self.assertEqual(result["completed_requirement_ids"], ["REQ-001"])
-        self.assertEqual(
-            result["completed_requirements"],
-            [{"requirement_id": "REQ-001", "label": "label of REQ-001"}],
-        )
-
-    def test_section_identifiers_complete_by_exact_match(self):
-        """要件の識別子（節の識別子）は、requirement_ids と requirement_id の一致で辿る。"""
-        plan = _plan(
-            [_task("T1", "in_progress")],
-            requirements=[_req("dl-fnc001"), _req("dl-fnc002")],
-            designs=[_design(["dl-fnc001"], ["T1"])],
-        )
-        updated, result, errors = transition_plan(plan, "completed", ["T1"])
-        self.assertEqual(errors, [])
-        self.assertEqual(result["completed_requirement_ids"], ["dl-fnc001"])
-        self.assertEqual(
-            [r["status"] for r in updated["requirements_traceability"]],
-            ["completed", "pending"],
-        )
-
-    def test_stays_pending_when_some_linked_task_incomplete(self):
-        plan = _plan(
-            [_task("T1", "in_progress"), _task("T2")],
-            requirements=[_req("REQ-001")],
-            designs=[_design(["REQ-001"], ["T1", "T2"])],
-        )
-        updated, result, _ = transition_plan(plan, "completed", ["T1"])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
-        self.assertEqual(result["completed_requirement_ids"], [])
-        self.assertEqual(result["completed_requirements"], [])
-
-    def test_requirement_without_tasks_is_not_completed(self):
-        plan = _plan(
-            [_task("T1", "in_progress")],
-            requirements=[_req("REQ-001"), _req("REQ-002")],
-            designs=[_design(["REQ-001"], ["T1"])],
-        )
-        updated, _, _ = transition_plan(plan, "completed", ["T1"])
-        statuses = {
-            r["requirement_id"]: r["status"]
-            for r in updated["requirements_traceability"]
-        }
-        self.assertEqual(statuses, {"REQ-001": "completed", "REQ-002": "pending"})
-
-    def test_requirement_with_empty_task_ids_is_not_completed(self):
-        plan = _plan(
-            [_task("T1", "in_progress")],
-            requirements=[_req("REQ-001")],
-            designs=[_design(["REQ-001"], [])],
-        )
-        updated, _, _ = transition_plan(plan, "completed", ["T1"])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
-
-    def test_tasks_linked_across_multiple_designs(self):
-        plan = _plan(
-            [_task("T1", "in_progress"), _task("T2", "pending")],
-            requirements=[_req("REQ-001")],
-            designs=[
-                _design(["REQ-001"], ["T1"], "DES-001"),
-                _design(["REQ-001"], ["T2"], "DES-002"),
-            ],
-        )
-        updated, _, _ = transition_plan(plan, "completed", ["T1"])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
-
-    def test_unknown_linked_task_blocks_completion(self):
-        plan = _plan(
-            [_task("T1", "in_progress")],
-            requirements=[_req("REQ-001")],
-            designs=[_design(["REQ-001"], ["T1", "T-GHOST"])],
-        )
-        updated, _, _ = transition_plan(plan, "completed", ["T1"])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
-
-    def test_other_modes_do_not_complete_requirements(self):
-        plan = _plan(
-            [_task("T1", "completed"), _task("T2", "pending")],
-            requirements=[_req("REQ-001")],
-            designs=[_design(["REQ-001"], ["T1"])],
-        )
-        updated, result, _ = transition_plan(plan, "in_progress", ["T2"])
-        self.assertEqual(updated["requirements_traceability"][0]["status"], "pending")
-        self.assertEqual(result["completed_requirement_ids"], [])
+        self.assertEqual(set(result), {"updated_tasks", "reverted_task_ids"})
+        self.assertEqual(set(updated), {"tasks"})
 
 
 class RunCliTest(unittest.TestCase):
@@ -466,6 +357,22 @@ class RunCliTest(unittest.TestCase):
             self.assertIsInstance(payload["errors"], list)
             self.assertNotIn("status", payload)
             self.assertEqual(plan_path.read_text(encoding="utf-8"), before)
+
+    def test_legacy_task_is_rejected_before_any_state_is_written(self):
+        for status in ("pending", "failed"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp:
+                old_task = _task("T2", status)
+                del old_task["design_section_ids"]
+                plan_path = self._write(tmp, _plan([_task("T1"), old_task]))
+                before = plan_path.read_bytes()
+
+                result = self._run(plan_path, "in_progress", "T1,T2")
+
+                self.assertEqual(result.returncode, 1)
+                errors = "\n".join(json.loads(result.stdout)["errors"])
+                self.assertIn("T2", errors)
+                self.assertIn("design_section_ids", errors)
+                self.assertEqual(plan_path.read_bytes(), before)
 
     def test_missing_plan_file_exits_1(self):
         result = self._run(Path("/nonexistent/plan.json"), "in_progress", "T1")

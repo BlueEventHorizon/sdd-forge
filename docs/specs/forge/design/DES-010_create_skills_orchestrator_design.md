@@ -29,14 +29,14 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 2.2 責務分担 DLID-vw9r909jdsj7
 
-| 役割                 | 実行場所                                             | 責務                                                                                        |
-| -------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| オーケストレータ     | メインコンテキスト                                   | 前提確認、進行管理、ユーザー対話、判断分岐                                                  |
-| 文書検索             | メインコンテキスト（Skill ツール）                   | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する      |
-| 既存コード収集 Agent | 汎用 Agent (general-purpose)                         | 既存コードの探索 → return value（markdown リスト）で返却                                    |
-| 文書作成             | メインコンテキスト                                   | 収集結果を参照し、ユーザーと対話しながら文書を作成                                          |
-| AIレビュー           | `/forge:review --files {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                           |
-| 後処理               | メインコンテキスト                                   | `/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内 |
+| 役割                 | 実行場所                                             | 責務                                                                                                                         |
+| -------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| オーケストレータ     | メインコンテキスト                                   | 前提確認、進行管理、ユーザー対話、判断分岐（DLID-z95x19p40s6p）                                                              |
+| 文書検索             | メインコンテキスト（Skill ツール）                   | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する                                       |
+| 既存コード収集 Agent | 汎用 Agent (general-purpose)                         | 既存コードの探索 → return value（markdown リスト）で返却                                                                     |
+| 文書作成             | メインコンテキスト                                   | 収集結果を参照し、ユーザーと対話しながら文書を作成                                                                           |
+| AIレビュー           | `/forge:review --files {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                                                            |
+| 後処理               | メインコンテキスト                                   | レビュー後、`/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内（DLID-cebcwgcfajye） |
 
 > **設計判断**: 文書作成はメインコンテキストで実行する。理由: ユーザーとの対話（AskUserQuestion）が頻繁に発生し、Agent ツールで起動した隔離 context（汎用 Agent・カスタム Agent のいずれも）では対話ができないため。
 
@@ -53,13 +53,13 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 | 文書検索（仕様書・ルール） | `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで呼ぶ | メインコンテキスト |
 | 既存コードの探索           | 汎用 Agent が `Grep` / `Glob` で探す                                    | 隔離 context       |
 
-文書検索に Agent を挟まない。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである。
+文書検索に Agent を挟まない（DLID-z95x19p40s6p）。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである。
 
 どの収集を行うかはスキルごとに異なる（§4）。start-design は、要件定義書を置き場から決定論的に特定するため、検索で集めるのはプロジェクトのルールだけである。
 
 ### 3.2 収集結果の受け渡し DLID-x938ggdm1j1v
 
-create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（文書のパスの一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（agent の return value は DES-022 並列 agent 出力契約に従う）。
+create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（文書のパスの一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は DES-022 並列 agent 出力契約に従う）。
 
 return value の形式（例）:
 
@@ -180,7 +180,7 @@ Phase 4: 計画書の作成・更新 [MANDATORY]
 ├── 計画書の作成・更新
 └── 完全性チェック [MANDATORY]
 
-Phase 5: AIレビュー [MANDATORY]（FNC-006 準拠: --auto モード）
+Phase 5: AIレビュー [MANDATORY]（--auto モード）
 └── /forge:review --files {差分ファイル} --auto
 
 完了処理
@@ -209,7 +209,10 @@ Phase 5: AIレビュー [MANDATORY]（FNC-006 準拠: --auto モード）
 | ----- | ----------- | ------------------- | ---------- | ---------------------------------- |
 | code  | 使わない    | ○                   | 使わない   | ソースコード探索（要件抽出の起点） |
 
-文書検索は、どのモードでも、オーケストレータが `/forge:query-db-rules` / `/forge:query-db-specs` を Skill ツールで直接呼んで、文書を特定する。interactive は事前一括収集を行わず、対話で必要になってから呼ぶ。既存の要件定義書・設計書の確認は、完全新規でないときだけ行う。
+文書検索には、オーケストレータが Skill ツールで直接呼ぶ `/forge:query-db-rules` と `/forge:query-db-specs` を使う。ルール文書は全モードで検索する。
+
+- interactive は事前一括収集を行わず、対話で必要になってから検索する。完全新規のときだけ、既存仕様の検索を省略する
+- reverse-engineering と from-figma は、完全新規かどうかにかかわらず、事前準備で既存仕様を検索する。reverse-engineering では既存の要件定義書を、from-figma では既存の要件定義書と設計書を確認する
 
 > **設計判断**: start-requirements の interactive モードでは既存コード収集 agent を使わない。
 > 要件定義は「何を実現するか」を定義する工程であり、既存実装への過度な依存は避ける（REQ-001 オーケストレータパターン要件の設計原則「What に集中」に準拠）。既存コードの確認は、関連する既存機能と影響範囲の特定に必要な範囲にとどめる。
@@ -251,5 +254,5 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - フェーズ間の中間成果物を複数 worker で共有する必要がない（収集結果は main AI コンテキストに保持し、成果物は出力先ディレクトリへ直接書き出す）
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
-[des-018]: DES-018_create_design_workflow_design.md "9f8cca63904e DLID-zfh5q9h29c8y"
-[des-017]: DES-017_create_requirements_workflow_design.md "53ad6002f211 DLID-vzcznbpypja0"
+[des-018]: DES-018_create_design_workflow_design.md "d7c8f5412742 DLID-zfh5q9h29c8y"
+[des-017]: DES-017_create_requirements_workflow_design.md "49877eab5fe2 DLID-vzcznbpypja0"

@@ -1,22 +1,24 @@
 {
-  "applied_hash": "6c5f0610b974493ce50ec4608edfeb0a8ca2933dd73e75a64b7890751c6d5cdb",
-  "content_hash": "6c5f0610b974493ce50ec4608edfeb0a8ca2933dd73e75a64b7890751c6d5cdb",
+  "applied_hash": "fc972edd5a7dd652dca233a67589b6da8b2e108f9ecd40d4cd5e060dbec91245",
+  "content_hash": "fc972edd5a7dd652dca233a67589b6da8b2e108f9ecd40d4cd5e060dbec91245",
   "doc_link_id": "DLID-c13gr4qbk4vm",
   "keywords": [
     "要件定義書",
     "デフォルトフォーマット",
-    "要件ID カタログ",
+    "要件ID",
+    "spec_type",
+    "requirement_basic",
+    "requirement_detail",
     "temporary-feature",
-    "項目の ID",
+    "feature_note",
     "エラーケース",
-    "重大度カタログ",
-    "追加 feature"
+    "重大度カタログ"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_format.md",
-  "purpose": "プロジェクト固有の要件定義書フォーマットが無いときに使う汎用フォーマットと、要件 ID カタログ、要件の単位、重大度カタログを定める。",
+  "purpose": "プロジェクト固有のフォーマットがない場合に、要件定義書の構成、識別子、frontmatter、エラーケースの書き方を示す。",
   "references": [
     {
       "check": {
@@ -26,11 +28,23 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_content_hash": "ce26fe1673d7",
       "recorded_path": "additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
       "target_section_id": "DLID-7mman45bq4r2"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "design_method.md#24-要件の参照-dl-yrgrx8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pdvdjb49qpr4",
+      "target_section_id": "dl-yrgrx8"
     },
     {
       "check": {
@@ -40,11 +54,23 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_content_hash": "cd733035f6b8",
       "recorded_path": "document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
       "target_section_id": "dl-81erxw"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "document_style_guide.md#見出しの書き方-dl-xbxsg4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "dl-xbxsg4"
     },
     {
       "check": {
@@ -54,7 +80,6 @@
       },
       "kind": "section",
       "position": 5,
-      "recorded_content_hash": "0b68837a2270",
       "recorded_path": "error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -68,7 +93,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "867507803b4a",
       "recorded_path": "frontmatter_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
@@ -82,11 +106,36 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_content_hash": "a250b8bc4909",
       "recorded_path": "frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
       "target_section_id": "DLID-k0zm5s43evq4"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/frontmatter_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "frontmatter_format.md#4-spec_type文書の種別-dl-rr8076",
+      "source_section_id": null,
+      "target_doc_id": "DLID-jtc4qnjwbdxf",
+      "target_section_id": "dl-rr8076"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/frontmatter_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "frontmatter_format.md#43-組の対応-dl-vdnfsc",
+      "source_section_id": null,
+      "target_doc_id": "DLID-jtc4qnjwbdxf",
+      "target_section_id": "dl-vdnfsc"
     },
     {
       "check": {
@@ -96,7 +145,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "e0d1a83f7e47",
       "recorded_path": "spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -110,7 +158,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -119,71 +166,79 @@
   ],
   "sections": [
     {
-      "content_hash": "23bd58b14e15bfe187187ce4623fd59f1caf1ce0a9fde256bc78d04e6342273c",
+      "content_hash": "405eb6fb270e03fa4f9e8059738b664d29733315925e60b6410f68f0ec35f0cb",
+      "heading": "要件の単位と ID",
+      "position": 4,
+      "section_id": "dl-te8hw0"
+    },
+    {
+      "content_hash": "47ddb65c9fa22ee4134babcb25b1cdfba5f29c5f3f4745ed8e65351c53dac7d1",
+      "heading": "文書の種別",
+      "position": 9,
+      "section_id": "dl-4s29tq"
+    },
+    {
+      "content_hash": "6d068df07150ad36957f2684457c5af18aa69d91fd8f4f9f5c28b9d23d24cf7e",
+      "heading": "エラーケースの書き方",
+      "position": 6,
+      "section_id": "DLID-pzsvndgxcyfb"
+    },
+    {
+      "content_hash": "6e5c1183391b19dac2e73ab8b7fab8d9232f7e995b227ca528839f9962bcaa81",
+      "heading": "基本と詳細の文書",
+      "position": 3,
+      "section_id": "dl-2y5e5p"
+    },
+    {
+      "content_hash": "7ebf3b9cae8bc07855d5dc3db12814418ea4788ddcb5c40adb8000ac888546b0",
       "heading": "追加 feature 用 frontmatter",
       "position": 1,
       "section_id": "DLID-zxhcbgbna01e"
     },
     {
-      "content_hash": "3752d660aa9014e534d54c4ef7047ad6b55938189d671a07bb1c663bd8c0ed85",
-      "heading": "要件ID カタログ",
-      "position": 2,
-      "section_id": "DLID-j4h05z7z0r5x"
-    },
-    {
-      "content_hash": "4c54ab4fc20bbea92bb8632659c3a96906a9d99e92a86bf2e99f211c140212ce",
-      "heading": "本体フォーマット",
-      "position": 4,
-      "section_id": "DLID-6qbgqbk1xcw9"
-    },
-    {
-      "content_hash": "59a45491b67985cca7df4831929a14d32c0be10df9d477ca51da4efd720f5e20",
+      "content_hash": "8173e744edec3b5f8b1dc7d4b63ec9148d4c5e6905e4432a7212723cb8f7b6f7",
       "heading": "重大度カタログ",
-      "position": 6,
+      "position": 7,
       "section_id": "DLID-6ygh93jm4py6"
     },
     {
-      "content_hash": "66d17430bc1d134aa960af011361002aa2e20591d2d4da072ef2c0eb6eac4203",
+      "content_hash": "9c702a1ab555758aebc9fb747bf1661b412afd778049aa2980fba66ea647c05f",
+      "heading": "本体フォーマット",
+      "position": 5,
+      "section_id": "DLID-6qbgqbk1xcw9"
+    },
+    {
+      "content_hash": "e795fc177b0e3ddc44fb826c4bc5c22a57a09e06dac071d0620b94bd9dd99d23",
       "heading": "要件定義書 デフォルトフォーマット",
       "position": 0,
       "section_id": "DLID-xce107ay8m4n"
     },
     {
-      "content_hash": "6d068df07150ad36957f2684457c5af18aa69d91fd8f4f9f5c28b9d23d24cf7e",
-      "heading": "エラーケースの書き方",
-      "position": 5,
-      "section_id": "DLID-pzsvndgxcyfb"
-    },
-    {
-      "content_hash": "d8de91a0af87da23eee7f14742225e59916ea4eda60bcf578f91e2a8ee7e374e",
-      "heading": "要件の単位と ID",
-      "position": 3,
-      "section_id": "dl-te8hw0"
-    },
-    {
       "content_hash": "f73b069a2a62fbe3edb750f9a466ed77e7bdb4bd974ab36871238be84f1eb211",
       "heading": "追加 feature 用 frontmatter",
-      "position": 7,
+      "position": 8,
       "section_id": "DLID-29nvbbd9e3rm"
+    },
+    {
+      "content_hash": "fac96b0444ebd5ef091648280b0143310f375b688d6c6aaf83b142ea353215e9",
+      "heading": "要件ID カタログ",
+      "position": 2,
+      "section_id": "DLID-j4h05z7z0r5x"
     }
   ],
   "summary": [
-    "追加 feature 用 frontmatter（feature_type: temporary-feature）を付ける条件と記載内容",
-    "要件 ID カタログ（APP・SCR・FNC・BL・DM・API・NFR・SEC・ERR など prefix 一覧）",
-    "文書の ID と文書内の項目の ID は別のものであること",
-    "要件の単位と ID（見出しの節が文書検索の識別子で指せる最小単位）",
-    "節内の項目に付ける項目の ID は文書内で一意にすること",
-    "本体フォーマットのテンプレート（概要・前提条件・要件一覧・エラーケース・未確定事項）",
-    "エラーケース節の分類の書き方（error_classification_spec.md §3 に従う）",
-    "追加 feature 用 frontmatter 欠如の重大度カタログ（major）"
+    "追加 feature に限り feature_type: temporary-feature と feature_note を用い、対象範囲の旧仕様の置き換えと実装後の merge を宣言する。",
+    "対象に応じて要件 ID の prefix を選び、ファイル名と H1 の文書 ID に使う。要件ごとの見出しには付けない。",
+    "前提を記す基本と個々の要件を記す詳細を分け、spec_type に requirement_basic または requirement_detail を指定する。組になる基本は同じ feature 内に置く。",
+    "設計から 1 件として指す要件は子を持たない見出しにし、節の識別子を使う。節内の項目を個別に参照する場合は、その節内で一意な項目 ID を付ける。",
+    "基本と詳細の Markdown 雛形を示し、概要・前提条件・未確定事項や、表示・操作・入出力・遷移・エラーケースの記載例を示す。",
+    "回復可能なエラーには回復の手段を、回復不能なエラーには利用者への報告内容を書く。判定できる事象はエラーケースに含めない。",
+    "追加 feature の frontmatter 欠如と、新規文書での基本・詳細の混在について、レビュー時の重大度を定める。"
   ],
   "tasks": [
-    "要件定義書の新規作成",
-    "要件定義書のレビュー",
-    "追加 feature 要件定義書の frontmatter 付与",
-    "要件の見出し・ID の切り方の決定",
-    "要件定義書のエラーケース記述",
-    "要件定義書の重大度判定"
+    "要件定義書の新規作成・改訂・フォーマットのレビュー",
+    "追加 feature の宣言と基本・詳細の文書分割",
+    "要件の見出し・識別子・エラーケースの記述"
   ],
   "title": "要件定義書 デフォルトフォーマット"
 }

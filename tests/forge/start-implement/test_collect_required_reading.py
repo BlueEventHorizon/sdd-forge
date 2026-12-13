@@ -49,51 +49,42 @@ specs:
     exclude: []
 """
 
-REQ_DOC = "docs/specs/f/requirements/REQ-001_x.md"
+DES_DOC = "docs/specs/f/design/DES-001_x_detail.md"
+REQ_DOC = "docs/specs/f/requirements/REQ-001_x_detail.md"
+#: 同じ feature の基本の文書
+DES_BASIC = "docs/specs/f/design/DES-002_basic.md"
+REQ_BASIC = "docs/specs/f/requirements/REQ-002_basic.md"
 
 
-def _task(task_id="TASK-001", design_id=None, required_reading=None):
+def _task(
+    task_id="TASK-001",
+    design_section_ids=("dl-des001",),
+    required_documents=(),
+    required_files=(),
+):
     return {
         "task_id": task_id,
         "title": task_id,
         "priority": 50,
         "status": "pending",
-        "design_id": design_id,
+        "design_section_ids": list(design_section_ids),
         "depends_on": [],
         "group_id": None,
         "build_check": "per_task",
         "description": ["x"],
         "acceptance_criteria": None,
-        "required_reading": required_reading if required_reading is not None else [],
+        "required_documents": list(required_documents),
+        "required_files": list(required_files),
     }
 
 
-def _trace(design_id, requirement_ids):
-    return {
-        "design_id": design_id,
-        "title": design_id,
-        "requirement_ids": requirement_ids,
-        "task_ids": ["TASK-001"],
-    }
-
-
-def _req(requirement_id, label):
-    return {
-        "requirement_id": requirement_id,
-        "label": label,
-        "title": "x",
-        "design_id": "DES-001",
-        "status": "pending",
-    }
-
-
-def _section_item(dlid, start, end, path=REQ_DOC, heading=None):
+def _item(dlid, path, start=1, end=1, kind="section", heading=None):
     return {
         "dlid": dlid,
         "status": "resolved",
-        "kind": "section",
+        "kind": kind,
         "path": path,
-        "heading": heading or f"FNC: x {dlid}",
+        "heading": heading if kind == "section" else None,
         "located": True,
         "start_line": start,
         "end_line": end,
@@ -115,6 +106,33 @@ def _unresolved_item(dlid, status="no_record"):
     }
 
 
+def _doc(spec_type, body):
+    front = f"---\nspec_type: {spec_type}\n---\n" if spec_type else ""
+    return front + body
+
+
+#: feature の設計書（詳細。spec_type を持たない）。節 A（2〜7 行目）は要件の節 dl-req003 を直書きし、
+#: 要件の節（dl-req001）と ADR（dl-adr001）をリンクで参照する。節 B は別の要件（dl-req002）を参照する
+DES_TEXT = _doc(
+    None,
+    """# 設計
+## 節 A dl-des001
+[REQ-001 §1][dl-req001] と [ADR][adr] に従い、dl-req003 を実現する。
+```
+[コードの中][dl-req009]
+```
+## 節 B dl-des002
+[REQ-001 §2][dl-req002]
+
+[dl-req001]: ../requirements/REQ-001_x_detail.md#a "0123abcd dl-req001"
+[dl-req002]: ../requirements/REQ-001_x_detail.md#b "0123abcd dl-req002"
+[dl-req009]: ../requirements/REQ-001_x_detail.md#z "0123abcd dl-req009"
+[adr]: ../adr/ADR-001.md "0123abcd dl-adr001"
+""",
+)
+DES_A = (2, 7)  # 節 A の行の範囲（1 始まり、終端を含む）
+
+
 class _ProjectCase(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
@@ -128,266 +146,166 @@ class _ProjectCase(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return rel
 
-    def collect(self, task, design_traceability=None, requirements=None, items=None):
-        plan = {"tasks": [task]}
-        if design_traceability is not None:
-            plan["design_traceability"] = design_traceability
-        if requirements is not None:
-            plan["requirements_traceability"] = requirements
+    def write_specs(self, requirement_type=None):
+        """feature の設計書・要件定義書と、同じ feature の基本の文書を置く。"""
+        self.write(DES_DOC, DES_TEXT)
+        self.write(DES_BASIC, _doc("design_basic", "# 基本設計\n"))
+        self.write(
+            REQ_DOC,
+            _doc(
+                requirement_type,
+                "# 要件\n## a dl-req001\n## b dl-req002\n## c dl-req003\n",
+            ),
+        )
+        self.write(REQ_BASIC, _doc("requirement_basic", "# 基本要件\n"))
+
+    def collect(self, task, items=None):
         resolved = None if items is None else {item["dlid"]: item for item in items}
         return collect_module.collect_required_reading(
-            plan, task["task_id"], str(self.root), resolved
+            {"tasks": [task]}, task["task_id"], str(self.root), resolved
         )
 
+    def all_items(self):
+        return [
+            _item("dl-des001", DES_DOC, *DES_A, heading="節 A dl-des001"),
+            _item("dl-req003", REQ_DOC, 4, 4, heading="c dl-req003"),
+            _item("dl-req001", REQ_DOC, 2, 2, heading="a dl-req001"),
+            _item("dl-adr001", "docs/specs/f/adr/ADR-001.md", kind="document"),
+        ]
 
-class CollectFunctionTest(_ProjectCase):
-    def test_required_reading_is_added_as_is(self):
-        a = self.write("docs/rules/a.md")
-        b = self.write("src/b.py")
-        result, errors = self.collect(_task(required_reading=[a, b]))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [a, b])
-        self.assertEqual(result["missing_paths"], [])
-        self.assertEqual(result["problems"], [])
 
-    def test_null_design_id_does_not_add_design_doc(self):
-        a = self.write("docs/rules/a.md")
-        self.write("docs/specs/f/design/DES-001_x.md")
-        result, errors = self.collect(_task(design_id=None, required_reading=[a]))
+class FirstPassTest(_ProjectCase):
+    def test_returns_design_sections_and_documents_to_resolve(self):
+        a = self.write("src/a.py")
+        result, errors = self.collect(
+            _task(required_documents=["DLID-glossary"], required_files=[a])
+        )
         self.assertEqual(errors, [])
+        self.assertEqual(result["ids_to_resolve"], ["dl-des001", "DLID-glossary"])
         self.assertEqual(result["paths"], [a])
-        self.assertEqual(result["design_lookup"]["status"], "not_applicable")
-
-    def test_design_doc_is_added_when_design_id_given(self):
-        a = self.write("docs/rules/a.md")
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        result, errors = self.collect(_task(design_id="DES-001", required_reading=[a]))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [a, design])
-        self.assertEqual(result["design_lookup"]["status"], "found")
         self.assertEqual(result["problems"], [])
 
-    def test_duplicates_are_removed(self):
-        a = self.write("docs/rules/a.md")
-        design = self.write("docs/specs/f/design/DES-001_x.md")
+
+class SecondPassTest(_ProjectCase):
+    def test_returns_linked_identifiers_of_the_design_section(self):
+        """節の中の直書きとリンクだけを返す。コードブロックの中・他の節のリンクは返さない。"""
+        self.write_specs()
         result, errors = self.collect(
-            _task(design_id="DES-001", required_reading=[a, design, a])
+            _task(), [_item("dl-des001", DES_DOC, *DES_A, heading="節 A dl-des001")]
         )
         self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [a, design])
-
-    def test_design_doc_not_found_is_reported(self):
-        a = self.write("docs/rules/a.md")
-        result, errors = self.collect(_task(design_id="DES-009", required_reading=[a]))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [a])
-        self.assertEqual(result["design_lookup"]["status"], "not_found")
-        self.assertEqual(len(result["problems"]), 1)
-        self.assertIn("DES-009", result["problems"][0])
-
-    def test_multiple_design_docs_are_reported(self):
-        first = self.write("docs/specs/f/design/DES-002_a.md")
-        second = self.write("docs/specs/g/design/DES-002_b.md")
-        result, errors = self.collect(_task(design_id="DES-002"))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [])
-        self.assertEqual(result["design_lookup"]["status"], "ambiguous")
         self.assertEqual(
-            sorted(result["design_lookup"]["matches"]), sorted([first, second])
+            result["ids_to_resolve"], ["dl-req003", "dl-req001", "dl-adr001"]
         )
-        self.assertIn("複数", result["problems"][0])
-
-    def test_design_named_with_hyphen_after_id_is_found(self):
-        """ID の後ろが `_` でない命名（`DES-008-content-rules.md`）でも見つかる"""
-        design = self.write("docs/specs/design/DES-008-content-rules.md")
-        result, errors = self.collect(_task(design_id="DES-008"))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [design])
-        self.assertEqual(result["design_lookup"]["status"], "found")
-
-    def test_a_longer_design_id_is_not_adopted_in_place_of_a_missing_id(self):
-        """DES-1 が無く DES-10 だけがあるとき、別 ID の文書で補わず、見つからないと報告する"""
-        self.write("docs/specs/design/DES-10_other.md")
-        result, errors = self.collect(_task(design_id="DES-1"))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [])
-        self.assertEqual(result["design_lookup"]["status"], "not_found")
-
-    def test_first_pass_returns_requirement_ids_to_resolve(self):
-        """1 回目（解決結果なし）は、要件の文書を探さず、解決すべき識別子だけを返す"""
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        self.write(REQ_DOC)
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-001", ["dl-aaa111", "dl-bbb222"])],
-        )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [design])
-        self.assertEqual(result["requirement_ids"], ["dl-aaa111", "dl-bbb222"])
+        self.assertEqual(result["paths"], [DES_DOC])
         self.assertEqual(
-            result["unresolved_requirement_ids"], ["dl-aaa111", "dl-bbb222"]
-        )
-        self.assertEqual(result["requirement_sections"], [])
-        self.assertEqual(result["problems"], [])
-
-    def test_second_pass_adds_requirement_doc_and_sections(self):
-        a = self.write("docs/rules/a.md")
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        req = self.write(REQ_DOC)
-        result, errors = self.collect(
-            _task(design_id="DES-001", required_reading=[a]),
-            design_traceability=[_trace("DES-001", ["dl-aaa111", "dl-bbb222"])],
-            requirements=[
-                _req("dl-aaa111", "REQ-001 FNC-001"),
-                _req("dl-bbb222", "REQ-001 FNC-002"),
-            ],
-            items=[
-                _section_item("dl-bbb222", 20, 30),
-                _section_item("dl-aaa111", 5, 19),
-            ],
-        )
-        self.assertEqual(errors, [])
-        # 同じ要件定義書は 1 回だけ加える
-        self.assertEqual(result["paths"], [a, design, req])
-        self.assertEqual(result["unresolved_requirement_ids"], [])
-        self.assertEqual(result["problems"], [])
-        sections = result["requirement_sections"]
-        # 計画書の順
-        self.assertEqual(
+            result["design_sections"],
             [
-                (s["requirement_id"], s["label"], s["start_line"], s["end_line"])
-                for s in sections
+                {
+                    "id": "dl-des001",
+                    "path": DES_DOC,
+                    "heading": "節 A dl-des001",
+                    "start_line": 2,
+                    "end_line": 7,
+                }
             ],
-            [
-                ("dl-aaa111", "REQ-001 FNC-001", 5, 19),
-                ("dl-bbb222", "REQ-001 FNC-002", 20, 30),
-            ],
         )
-        self.assertEqual(sections[0]["path"], req)
-        self.assertEqual(sections[0]["kind"], "section")
 
-    def test_document_requirement_has_no_heading(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        req = self.write(REQ_DOC)
-        item = {
-            "dlid": "dl-doc001",
-            "status": "resolved",
-            "kind": "document",
-            "path": req,
-            "heading": None,
-            "located": True,
-            "start_line": 1,
-            "end_line": 40,
-            "recorded_paths": [],
-        }
+    def test_required_document_must_be_a_document(self):
+        self.write_specs()
+        result, _ = self.collect(
+            _task(required_documents=["dl-req001"]),
+            self.all_items(),
+        )
+        self.assertTrue(any("文書ではなく節" in p for p in result["problems"]))
+
+    def test_design_section_must_be_a_section_of_a_design_document(self):
+        self.write_specs()
+        for item, expected in (
+            (_item("dl-des001", DES_DOC, kind="document"), "節ではなく文書"),
+            (
+                _item("dl-des001", REQ_DOC, 2, 2, heading="a"),
+                "設計書の節ではありません",
+            ),
+        ):
+            with self.subTest(expected=expected):
+                result, _ = self.collect(_task(), [item])
+                self.assertTrue(any(expected in p for p in result["problems"]), result)
+
+    def test_unresolved_design_section_is_reported(self):
+        """削除された文書を指す識別子は、タスクの前に止めるため問題に載る。"""
+        result, errors = self.collect(_task(), [_unresolved_item("dl-des001")])
+        self.assertEqual(errors, [])
+        self.assertEqual(result["ids_to_resolve"], [])
+        self.assertTrue(
+            any("dl-des001" in p and "no_record" in p for p in result["problems"])
+        )
+
+
+class ThirdPassTest(_ProjectCase):
+    def test_adds_requirement_sections_and_basic_documents(self):
+        self.write_specs()
+        glossary = self.write("docs/specs/f/glossary/g.md")
+        items = self.all_items() + [_item("DLID-glossary", glossary, kind="document")]
         result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-001", ["dl-doc001"])],
-            requirements=[_req("dl-doc001", "REQ-001")],
-            items=[item],
+            _task(required_documents=["DLID-glossary"]), items
         )
         self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [design, req])
-        self.assertEqual(result["requirement_sections"][0]["kind"], "document")
-        self.assertIsNone(result["requirement_sections"][0]["heading"])
-
-    def test_requirement_missing_from_resolved_result_is_reported(self):
-        self.write("docs/specs/f/design/DES-001_x.md")
-        self.write(REQ_DOC)
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-001", ["dl-aaa111", "dl-bbb222"])],
-            items=[_section_item("dl-aaa111", 5, 19)],
+        self.assertEqual(result["ids_to_resolve"], [])
+        self.assertEqual(result["problems"], [])
+        # ADR は要件定義書ではないので加えない
+        self.assertEqual(
+            result["paths"], [glossary, DES_DOC, REQ_DOC, DES_BASIC, REQ_BASIC]
         )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["unresolved_requirement_ids"], ["dl-bbb222"])
-        self.assertEqual(len(result["problems"]), 1)
-        self.assertIn("dl-bbb222", result["problems"][0])
-
-    def test_unresolved_requirement_is_reported_with_label(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-001", ["dl-aaa111"])],
-            requirements=[_req("dl-aaa111", "REQ-001 FNC-001")],
-            items=[_unresolved_item("dl-aaa111", "not_at_recorded_path")],
+        # 直書きした要件の節も、リンクした要件の節も載る
+        self.assertEqual(
+            [(s["id"], s["path"]) for s in result["requirement_sections"]],
+            [("dl-req003", REQ_DOC), ("dl-req001", REQ_DOC)],
         )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [design])
-        self.assertEqual(result["requirement_sections"], [])
-        self.assertEqual(len(result["problems"]), 1)
-        self.assertIn("REQ-001 FNC-001（dl-aaa111）", result["problems"][0])
-        self.assertIn("not_at_recorded_path", result["problems"][0])
+        self.assertNotIn("unclassified_documents", result)
 
-    def test_unlocated_requirement_is_reported(self):
-        self.write("docs/specs/f/design/DES-001_x.md")
-        self.write(REQ_DOC)
-        item = _section_item("dl-aaa111", None, None)
-        item["located"] = False
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-001", ["dl-aaa111"])],
-            items=[item],
-        )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["requirement_sections"], [])
-        self.assertIn("確かめられません", result["problems"][0])
+    def test_feature_without_basic_documents_is_not_a_problem(self):
+        self.write_specs()
+        (self.root / DES_BASIC).unlink()
+        (self.root / REQ_BASIC).unlink()
+        result, _ = self.collect(_task(), self.all_items())
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(result["paths"], [DES_DOC, REQ_DOC])
 
-    def test_only_the_requirements_of_this_design_are_used(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        req = self.write(REQ_DOC)
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[
-                _trace("DES-001", ["dl-aaa111"]),
-                _trace("DES-002", ["dl-bbb222"]),
-            ],
-            items=[_section_item("dl-aaa111", 5, 19)],
+    def test_basic_documents_of_other_features_are_not_paired(self):
+        # feature の外の基本の文書は、計画書の required_documents が指す
+        self.write_specs()
+        other = self.write(
+            "docs/specs/g/design/DES-009_other.md", _doc("design_basic", "# x\n")
         )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["requirement_ids"], ["dl-aaa111"])
-        self.assertEqual(result["paths"], [design, req])
+        result, _ = self.collect(_task(), self.all_items())
+        self.assertNotIn(other, result["paths"])
         self.assertEqual(result["problems"], [])
 
-    def test_requirement_doc_already_in_required_reading_is_not_duplicated(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        req = self.write(REQ_DOC)
-        result, errors = self.collect(
-            _task(design_id="DES-001", required_reading=[req]),
-            design_traceability=[_trace("DES-001", ["dl-aaa111"])],
-            items=[_section_item("dl-aaa111", 5, 19)],
+    def test_spec_type_of_the_other_kind_is_reported(self):
+        self.write_specs(requirement_type="design_detail")
+        result, _ = self.collect(_task(), self.all_items())
+        self.assertTrue(
+            any("requirement の文書の値ではありません" in p for p in result["problems"])
         )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [req, design])
 
-    def test_design_without_trace_entry_has_no_requirements(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        result, errors = self.collect(
-            _task(design_id="DES-001"),
-            design_traceability=[_trace("DES-002", ["dl-aaa111"])],
-        )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [design])
-        self.assertEqual(result["requirement_ids"], [])
-
-    def test_null_design_id_has_no_requirements(self):
-        result, errors = self.collect(
-            _task(design_id=None),
-            design_traceability=[_trace("DES-001", ["dl-aaa111"])],
-        )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [])
-        self.assertEqual(result["requirement_ids"], [])
+    def test_unresolved_link_target_is_reported(self):
+        self.write_specs()
+        items = self.all_items()
+        items[2] = _unresolved_item("dl-req001", "not_at_recorded_path")
+        result, _ = self.collect(_task(), items)
+        self.assertTrue(any("dl-req001" in p for p in result["problems"]))
 
     def test_missing_paths_are_listed(self):
-        a = self.write("docs/rules/a.md")
-        result, errors = self.collect(
-            _task(required_reading=[a, "docs/rules/none.md", "src/none.py"])
+        self.write_specs()
+        result, _ = self.collect(
+            _task(required_files=["src/none.py"]), self.all_items()
         )
-        self.assertEqual(errors, [])
-        self.assertEqual(result["missing_paths"], ["docs/rules/none.md", "src/none.py"])
-        self.assertEqual(len(result["problems"]), 1)
+        self.assertEqual(result["missing_paths"], ["src/none.py"])
+        self.assertTrue(any("実在しない" in p for p in result["problems"]))
 
+
+class TaskErrorsTest(_ProjectCase):
     def test_unknown_task_id_is_error(self):
         result, errors = collect_module.collect_required_reading(
             {"tasks": [_task("TASK-001")]}, "TASK-999", str(self.root)
@@ -395,29 +313,23 @@ class CollectFunctionTest(_ProjectCase):
         self.assertIsNone(result)
         self.assertTrue(errors)
 
-    def test_malformed_required_reading_is_error(self):
+    def test_old_format_task_is_error(self):
         task = _task()
-        task["required_reading"] = "docs/a.md"
+        del task["required_files"]
+        task["required_reading"] = []
         result, errors = self.collect(task)
         self.assertIsNone(result)
-        self.assertTrue(errors)
+        self.assertTrue(any("required_reading" in e for e in errors), errors)
 
-    def test_missing_doc_structure_is_error_when_design_id_given(self):
+    def test_missing_doc_structure_is_error(self):
         (self.root / ".doc_structure.yaml").unlink()
-        result, errors = self.collect(_task(design_id="DES-001"))
+        result, errors = self.collect(_task())
         self.assertIsNone(result)
         self.assertTrue(errors)
-
-    def test_missing_doc_structure_is_ok_when_design_id_null(self):
-        (self.root / ".doc_structure.yaml").unlink()
-        a = self.write("docs/rules/a.md")
-        result, errors = self.collect(_task(required_reading=[a]))
-        self.assertEqual(errors, [])
-        self.assertEqual(result["paths"], [a])
 
 
 class CollectCliTest(_ProjectCase):
-    def run_cli(self, plan, task_id, resolved_file=None):
+    def run_cli(self, plan, task_id, resolved_files=()):
         plan_path = self.root / "plan.json"
         plan_path.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
         argv = [
@@ -430,12 +342,12 @@ class CollectCliTest(_ProjectCase):
             "--project-root",
             str(self.root),
         ]
-        if resolved_file is not None:
+        for resolved_file in resolved_files:
             argv += ["--resolved-file", str(resolved_file)]
         return subprocess.run(argv, capture_output=True, text=True)
 
-    def write_resolved(self, items):
-        path = self.root / ".temp" / "forge" / "resolve-db-ids" / "located-x.json"
+    def write_resolved(self, name, items):
+        path = self.root / ".temp" / "forge" / "resolve-db-ids" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
             json.dumps({"items": items, "problems": []}, ensure_ascii=False),
@@ -443,72 +355,51 @@ class CollectCliTest(_ProjectCase):
         )
         return path
 
-    def test_success_exit_0_with_result_json(self):
-        a = self.write("docs/rules/a.md")
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        proc = self.run_cli(
-            {"tasks": [_task(design_id="DES-001", required_reading=[a])]}, "TASK-001"
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        out = json.loads(proc.stdout)
-        self.assertEqual(out["status"], "ok")
-        self.assertEqual(out["paths"], [a, design])
+    def test_three_passes_and_files_deleted_only_at_the_end(self):
+        self.write_specs()
+        plan = {"tasks": [_task()]}
+        out = json.loads(self.run_cli(plan, "TASK-001").stdout)
+        self.assertEqual(out["ids_to_resolve"], ["dl-des001"])
 
-    def test_resolved_file_is_read_and_deleted(self):
-        design = self.write("docs/specs/f/design/DES-001_x.md")
-        req = self.write(REQ_DOC)
-        resolved = self.write_resolved([_section_item("dl-aaa111", 5, 19)])
-        proc = self.run_cli(
-            {
-                "tasks": [_task(design_id="DES-001")],
-                "design_traceability": [_trace("DES-001", ["dl-aaa111"])],
-                "requirements_traceability": [_req("dl-aaa111", "REQ-001 FNC-001")],
-            },
-            "TASK-001",
-            resolved,
+        first = self.write_resolved("located-1.json", self.all_items()[:1])
+        proc = self.run_cli(plan, "TASK-001", [first])
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(
+            json.loads(proc.stdout)["ids_to_resolve"],
+            ["dl-req003", "dl-req001", "dl-adr001"],
         )
+        self.assertTrue(first.exists())
+
+        second = self.write_resolved("located-2.json", self.all_items()[1:])
+        proc = self.run_cli(plan, "TASK-001", [first, second])
         self.assertEqual(proc.returncode, 0, proc.stderr)
         out = json.loads(proc.stdout)
-        self.assertEqual(out["paths"], [design, req])
-        self.assertEqual(out["requirement_sections"][0]["label"], "REQ-001 FNC-001")
+        self.assertEqual(out["ids_to_resolve"], [])
         self.assertEqual(out["problems"], [])
-        self.assertFalse(resolved.exists())
+        self.assertEqual(out["paths"], [DES_DOC, REQ_DOC, DES_BASIC, REQ_BASIC])
+        self.assertFalse(first.exists())
+        self.assertFalse(second.exists())
 
     def test_unreadable_resolved_file_exit_1(self):
-        self.write("docs/specs/f/design/DES-001_x.md")
         proc = self.run_cli(
-            {"tasks": [_task(design_id="DES-001")]},
-            "TASK-001",
-            self.root / "absent.json",
+            {"tasks": [_task()]}, "TASK-001", [self.root / "absent.json"]
         )
         self.assertEqual(proc.returncode, 1)
         self.assertTrue(json.loads(proc.stdout)["errors"])
 
     def test_malformed_resolved_file_exit_1_and_is_kept(self):
-        self.write("docs/specs/f/design/DES-001_x.md")
         path = self.root / "resolved.json"
         path.write_text('{"results": []}', encoding="utf-8")
-        proc = self.run_cli({"tasks": [_task(design_id="DES-001")]}, "TASK-001", path)
+        proc = self.run_cli({"tasks": [_task()]}, "TASK-001", [path])
         self.assertEqual(proc.returncode, 1)
         self.assertIn("items", json.loads(proc.stdout)["errors"][0])
         self.assertTrue(path.exists())
-
-    def test_findings_still_exit_0(self):
-        proc = self.run_cli(
-            {"tasks": [_task(design_id="DES-009", required_reading=["nope.md"])]},
-            "TASK-001",
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        out = json.loads(proc.stdout)
-        self.assertEqual(out["missing_paths"], ["nope.md"])
-        self.assertEqual(out["design_lookup"]["status"], "not_found")
 
     def test_error_exit_1_with_errors_array(self):
         proc = self.run_cli({"tasks": [_task()]}, "TASK-999")
         self.assertEqual(proc.returncode, 1)
         out = json.loads(proc.stdout)
         self.assertEqual(out["status"], "error")
-        self.assertIsInstance(out["errors"], list)
         self.assertTrue(out["errors"])
 
     def test_unreadable_plan_exit_1(self):

@@ -139,7 +139,7 @@ specs/
 - 不具合の修正（本節冒頭の表。実装を直す場合も、文書の記述を直す場合も含む）
 - **純粋追加型の feature（§0）**: 既存の要件定義書・設計書と一切重複・矛盾せず、既存仕様への merge を予定しない新規 feature namespace。この場合、当該 feature 配下の要件定義書・設計書・計画書は §6 の一時 frontmatter を付与しない（frontmatter の意味論「旧仕様が現在の仕様より古い状態にあり、実装完了後に齟齬を解消する必要がある」が成立しないため）。**判定は配置ではなく、既存仕様との重複・矛盾の有無で行う**（§0）。トップレベル namespace の新設でも既存仕様の一部を変更するなら差分開発型であり、既存 namespace 配下のサブ機能でも既存仕様と齟齬が無いなら純粋追加型である。なお frontmatter の付与は「いずれこの文書が消える」ことを意味しない。齟齬の解消後にその文書を残すか否かは §4.2 のスコープ判断で決まる
 
-差分開発に該当する場合は、**該当する文書（要件定義書・設計書）の先頭に差分 feature 用 frontmatter を付与する**。要件定義書と設計書は、文書ごとに判定する（§0）。各種別の frontmatter 定義は [frontmatter_format.md][frontmatter-format] に集約する。計画書には付与しない（`requirements_traceability` 先の要件定義書、または `design_traceability` 先の設計書を辿れるため不要）。
+差分開発に該当する場合は、**該当する文書（要件定義書・設計書）の先頭に差分 feature 用 frontmatter を付与する**。要件定義書と設計書は、文書ごとに判定する（§0）。各種別の frontmatter 定義は [frontmatter_format.md][frontmatter-format] に集約する。計画書には付与せず、[計画書の種別判定][plan-type]に従ってタスクから辿る。
 
 ---
 
@@ -286,5 +286,6 @@ specs/
 
 追加 feature 文書の frontmatter キー定義（`feature_type`/`feature_note`/`doc_status`）は [frontmatter_format.md][frontmatter-format] を単一の真実源とする。
 
-[frontmatter-format]: frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
-[strategy-principles-spec]: strategy_principles_spec.md "3f63be26ad5c DLID-540ak6kxrsxp"
+[frontmatter-format]: frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
+[strategy-principles-spec]: strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
+[plan-type]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

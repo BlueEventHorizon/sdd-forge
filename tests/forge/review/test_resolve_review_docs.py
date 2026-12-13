@@ -32,10 +32,8 @@ ADR = (
     REPO_ROOT
     / "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md"
 )
-PLAN = (
-    REPO_ROOT
-    / "docs/specs/review-split-execution/plan/review-split-execution_plan.json"
-)
+# 種別はパスの宣言で決まり、計画書の実在や内容には依存しない。
+PLAN = REPO_ROOT / "docs/specs/sample/plan/sample_plan.json"
 CODE = REPO_ROOT / "plugins/forge/scripts/review/review_common.py"
 
 COMMON = [

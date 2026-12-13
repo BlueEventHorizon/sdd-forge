@@ -1,22 +1,23 @@
 {
-  "applied_hash": "f37213e3711eb69d0401b0aaf1484563800b32c8328f8a011f9004544a530f81",
-  "content_hash": "f37213e3711eb69d0401b0aaf1484563800b32c8328f8a011f9004544a530f81",
+  "applied_hash": "eac608d400913fe7ce3505834244d7a679011020f0a087b16f97bd02977d5807",
+  "content_hash": "eac608d400913fe7ce3505834244d7a679011020f0a087b16f97bd02977d5807",
   "doc_link_id": "DLID-1vfqj6r96sr4",
   "keywords": [
-    "context gathering",
-    "create skills",
-    "code exploration",
-    "agent return value",
-    "prompt template",
-    "query-db-specs",
-    "query-db-rules",
-    "task list"
+    "コンテキスト収集",
+    "仕様書調査",
+    "実装ルール調査",
+    "既存コード調査",
+    "/forge:query-db-specs",
+    "/forge:query-db-rules",
+    "Grep",
+    "Glob",
+    "return value"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-013_context_gathering_design.md",
-  "purpose": "Specification of context gathering tasks used by forge create-* skills: task list, agent instruction format, and how document search and code exploration are handled.",
+  "purpose": "forge の create-* スキルが行うコンテキスト収集について、調査タスクの実行主体、検索手段、出力契約、失敗時の扱いを定義する。",
   "references": [
     {
       "check": {
@@ -26,7 +27,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "4d54d89ba3a4",
       "recorded_path": "DES-010_create_skills_orchestrator_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-s1ds8dcyfn7p",
@@ -40,7 +40,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "e56703bbf534",
       "recorded_path": "../../start-implement/design/DES-088_start_implement_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f8gem0wa3ac4",
@@ -55,7 +54,7 @@
       "section_id": "DLID-jh3wrycz00ap"
     },
     {
-      "content_hash": "39542071c030908e0f198538b7b1dc1b77f3e3a66872f2b9b79dfa4aba38824f",
+      "content_hash": "459b83c89776ce4235ff2c8bff9a71212c42c3fb40799cd324e2dcf950bd6abd",
       "heading": "DES-013 コンテキスト収集タスク仕様",
       "position": 0,
       "section_id": "DLID-mq8v1rvrpd30"
@@ -73,27 +72,23 @@
       "section_id": "DLID-r3707pgmaj3v"
     },
     {
-      "content_hash": "e00260d07f564ba5a09b2e83f2bcbc43721997c233381d34c234d36b6f3e3fd1",
+      "content_hash": "b837732dc72e3eb08b70256de439248b0d196902914255f2dcaac0dec05b5414",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-d17p2rv2vwvs"
     }
   ],
   "summary": [
-    "Overview: two kinds of context gathering, document search via Skill tool and code exploration via general agent",
-    "Document search does not go through an agent",
-    "No session directory or intermediate files; agent return values held in main context",
-    "Failure rule: stop and report to the user on search failure or agent error",
-    "Task list: spec research, rule research and existing code research with executor, output and means",
-    "Agent bullet line format: path with one-line relevance reason",
-    "Per-skill matrix is owned by the orchestrator design; start-implement is out of scope",
-    "Agent instruction template of purpose, means and output contract; self-contained prompt"
+    "仕様書調査と実装ルール調査は、オーケストレータが /forge:query-db-specs と /forge:query-db-rules を直接呼び、文書パスの一覧を得る。",
+    "既存コード調査は、汎用 agent が Grep / Glob で関連ソースコード・テスト・類似実装を特定する。",
+    "既存コード調査の結果は、パスと関連理由の箇条書きを return value で受け取り、main AI コンテキストに保持する。",
+    "既存コード収集 agent への prompt は、検索目的・検索手段・出力契約から成り、セッションディレクトリや外部仕様書パスを渡さない。",
+    "文書検索の失敗や agent のエラー終了時は、後続工程へ進まず利用者に報告し、指示を待つ。",
+    "start-design、start-plan、start-requirements の適用マトリクスと agent 構成の正本は DES-010 であり、start-implement は本書の対象外である。"
   ],
   "tasks": [
-    "Defining or changing context gathering tasks",
-    "Writing prompts for existing code collection agents",
-    "Modifying create-* skill gathering phases",
-    "Reviewing agent output contracts"
+    "create-* スキルの仕様書・実装ルール・既存コードの収集手順を設計、変更、レビューする。",
+    "既存コード収集 agent の prompt と返却形式、調査が失敗した場合の停止条件を確認する。"
   ],
   "title": "DES-013 コンテキスト収集タスク仕様"
 }

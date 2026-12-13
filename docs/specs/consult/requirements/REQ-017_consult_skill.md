@@ -33,7 +33,7 @@ consult の主たる責務は、利用者との対話である。**利用者に�
 
 報告・質問への回答のように、決めることも反映することも無い対話は、対話による修正に含める。要件定義書をゼロから作る対話（`/forge:start-requirements` の対話形式）は、新規作成の典型である。
 
-レビュー所見の評価・修正・完了判定は本スキルの対象ではなく、`/forge:review` が自ら行う（REQ-013）。
+レビュー所見の評価・修正・完了判定は本スキルの対象ではなく、`/forge:review` が自ら行う。
 ただし、所見を 1 件ずつ提示して採否を得る**対話進行**は、`/forge:review` から本スキルへ**委譲**する。
 review と consult は対等なサブシステムだが、実行時には review が consult を呼び出す
 一方向の依存を持つ。両者は提示の規範（本スキルの SKILL が持つ）を共有し、
@@ -50,7 +50,7 @@ NFR-004 で定める。
 
 | 用語          | 定義                                                                                                                                                                                                                                    | 出どころ         |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| evaluation    | review の evaluator が書く判定 1 件。1 個以上の所見（finding）を引く                                                                                                                                                                    | REQ-029 DM-201   |
+| evaluation    | review の evaluator が書く判定 1 件。1 個以上の所見（finding）を引く                                                                                                                                                                    | §4               |
 | consult topic | 利用者の理解・判断を要する、consult の対話の 1 単位。review では、利用者に採否を聞く evaluation 1 件が 1 つの consult topic になる（確認なしに直した評価・位置未確定・ドロップした評価は、一覧に載せるだけで consult topic にならない） | FNC-001          |
 | consult brief | consult topic 1 件について、consult が利用者に述べる、要旨と推奨案の組                                                                                                                                                                  | FNC-003          |
 | 提示状態      | consult topic の一覧と、各 consult topic の状態・結果。置き場は用途ごとに 1 つ                                                                                                                                                          | FNC-002、NFR-001 |
@@ -85,7 +85,7 @@ consult brief の要旨と推奨案は、evaluator が書く判定の根拠（`r
 
 ## 4. 前提条件 DLID-hk45708dm0w8
 
-- review は、依頼・所見・評価を JSON で受け渡す（REQ-029）。所見は `finding_id`・`location`・`body` を持つ（DM-302）。evaluation は `finding_ids`・`disposition`・`severity`・`basis`・`reason` を持ち、`valid` のときは `confidence` と `fix_confident` を持つ（DM-201）。
+- review は、依頼・所見・評価を JSON で受け渡す。[REQ-029 の所見の構成][DLID-ef3qz6ph0ewg] は `finding_id`・`location`・`body` を含む。[REQ-029 の評価の構成][DLID-a2ppgaywcmds] は `finding_ids`・`disposition`・`severity`・`basis`・`reason` を含み、`valid` のときは `confidence` と `fix_confident` も含む。
 - review から委譲されたとき、consult は、review 本体が段階的提示へ回す evaluation を、consult topic として受け取る。
 - 対話の用途では、入力は会話の文脈にある。review の評価のような入力のファイルは無い。
 - consult は、どちらの用途でも、その会話がそのまま振る舞いを切り替える形で動く。
@@ -308,4 +308,6 @@ consult brief を作れないとき（原文へ到達できない）、および
 [three-talk]: https://wlv.openrepository.com/items/a439e902-fdde-4b52-adab-de3b3bbcc267
 [steyvers]: https://arxiv.org/abs/2401.13835
 [bansal]: https://arxiv.org/abs/2006.14779
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "ec990e74d6f6 DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
+[DLID-ef3qz6ph0ewg]: ../../review/requirements/REQ-029_review_exchange.md#dm-302-finding-の構成-dlid-ef3qz6ph0ewg "d5116b9d5f98 DLID-ef3qz6ph0ewg"
+[DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#dm-201-evaluation-の構成-dlid-a2ppgaywcmds "20ef22cf4105 DLID-a2ppgaywcmds"

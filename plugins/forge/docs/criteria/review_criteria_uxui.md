@@ -13,13 +13,13 @@ doc_link_id: DLID-e9tn4760zpw5
 
 P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み or 拡充予定)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする (review_priorities_spec.md)。
 
-| priority | path                                                                                       | doc_type   | 役割                                                                                                                |
-| -------- | ------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------- |
-| P1       | Apple HIG (`https://developer.apple.com/design/human-interface-guidelines/`)               | rules      | プラットフォーム必須要件の規範本体 (URL 参照。uxui 専用 principles 整備までの暫定。重大度カタログは未整備)          |
-| P1       | `(query-db-rules: "UI/UXレビューに関するプロジェクト固有のデザインシステム・HIG準拠規約")` | rules      | プロジェクト固有デザインシステム・HIG 準拠規約 (整備状況はプロジェクトごとに異なる。未整備時は内蔵フォールバックへ) |
-| P1       | [document_style_guide.md][document-style-guide]                                            | format     | フォールバック先。uxui 専用 principles が整備されるまでの暫定的な文書スタイル規範                                   |
-| P2       | target ファイル内部 + 関連要件・設計書                                                     | specs      | 矛盾検出 (target ファイル内および関連要件・設計書との相反記述を突合)                                                |
-| P3       | [spec_priorities_spec.md][spec-priorities-spec]                                            | principles | 不要な複雑化判定 (§3.4 / §4 倒錯パターン参照。Yes/No 判定原則、拡充後はアンチパターン重大度カタログ)                |
+| priority | path                                                                                       | doc_type   | 役割                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| P1       | Apple HIG (`https://developer.apple.com/design/human-interface-guidelines/`)               | rules      | プラットフォーム必須要件の規範本体 (URL 参照。uxui 専用 principles 整備までの暫定。重大度カタログは未整備)                    |
+| P1       | `(query-db-rules: "UI/UXレビューに関するプロジェクト固有のデザインシステム・HIG準拠規約")` | rules      | プロジェクト固有デザインシステム・HIG 準拠規約 (整備状況はプロジェクトごとに異なる。未整備時は内蔵フォールバックへ)           |
+| P1       | [document_style_guide.md][document-style-guide]                                            | format     | フォールバック先。uxui 専用 principles が整備されるまでの暫定的な文書スタイル規範                                             |
+| P2       | target ファイル内部 + 関連要件・設計書                                                     | specs      | 矛盾検出 (target ファイル内および関連要件・設計書との相反記述を突合)                                                          |
+| P3       | [spec_priorities_spec.md][spec-priorities-spec]                                            | principles | 不要な複雑化判定 (§3 主目的にしてはいけないもの / §4 倒錯パターン参照。Yes/No 判定原則、拡充後はアンチパターン重大度カタログ) |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。
 
@@ -49,8 +49,8 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "b2d14b4697ed DLID-dcec6pr177c9"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0 DLID-87csh9eqpyq5"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
-[document-style-guide]: ../document_style_guide.md "06720cdd1c1d DLID-c59znr7b8f56"
-[spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[document-style-guide]: ../document_style_guide.md "b9b3bf5d9681 DLID-c59znr7b8f56"
+[spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""計画書のタスクと要件の状態を遷移させる（DES-088 状態遷移 ST-01〜04）。計画書を書く唯一の処理。
+"""計画書のタスクの状態を遷移させる（DES-088 状態遷移 ST-01〜04）。計画書を書く唯一の処理。
 
 `/forge:start-implement` のローカル操作入口。`--to` で 5 つのモードを選ぶ。
 
@@ -16,10 +16,8 @@
 - 指定した全タスクの検査を、書く前に済ませる。1 つでも不正なら何も書かない（全か無か）
 - `failed` にするとき、指定したタスクに推移的に依存する `implemented` のタスクを `pending` に戻す。
   依存しない `implemented` は残す。戻したタスクの一覧を `reverted_task_ids` で返す
-- `completed` にしたあと、`design_traceability` から要件に紐づくタスクを求め、1 件以上あり、
-  すべてが `completed` の要件を `completed` にする。紐づくタスクが 1 件も無い要件は `completed` にしない。
-  完了にした要件を、`completed_requirement_ids`（識別子）と `completed_requirements`
-  （識別子と、人が読む名前 `label` の組）で返す
+- 要件の状態は書かない。要件が完了したかは、設計の節に直書きされた要件の識別子と、その節を指す
+  タスクの状態から必要になるたびに求める
 - 書き込みは `plan_contract.save_plan`（一時ファイルへ書いてから置き換える）で行う。排他の制御は持たない。
   並列に実行するタスク実行単位からも、呼び出し側が 1 回ずつ、前の呼び出しの完了を待って呼ぶ
 
@@ -41,7 +39,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "plan"))
-from plan_contract import load_plan, save_plan, PlanContractError  # noqa: E402
+from plan_contract import load_plan, save_plan, validate_task, PlanContractError  # noqa: E402
 
 
 MODES = ("in_progress", "implemented", "completed", "failed", "pending")
@@ -109,46 +107,12 @@ def _dependents_closure(tasks, roots):
     return found
 
 
-def _complete_requirements(plan):
-    """全紐づくタスクが completed の要件を completed にし、新たに完了にした要件を返す。
-
-    返すのは `{"requirement_id": ..., "label": ...}` の配列（計画書の順）。
-    """
-    by_id = {t["task_id"]: t for t in plan["tasks"]}
-    requirement_to_task_ids = {}
-    for entry in plan.get("design_traceability") or []:
-        if not isinstance(entry, dict):
-            continue
-        task_ids = entry.get("task_ids") or []
-        for requirement_id in entry.get("requirement_ids") or []:
-            requirement_to_task_ids.setdefault(requirement_id, set()).update(task_ids)
-
-    newly_completed = []
-    for requirement in plan.get("requirements_traceability") or []:
-        if not isinstance(requirement, dict):
-            continue
-        requirement_id = requirement.get("requirement_id")
-        linked = requirement_to_task_ids.get(requirement_id, set())
-        if not linked:
-            continue
-        if requirement.get("status") == "completed":
-            continue
-        if all(
-            by_id.get(task_id, {}).get("status") == "completed" for task_id in linked
-        ):
-            requirement["status"] = "completed"
-            newly_completed.append(
-                {"requirement_id": requirement_id, "label": requirement.get("label")}
-            )
-    return newly_completed
-
-
 def transition_plan(plan_data, to, task_ids):
     """計画書を遷移させる。入力は変更しない。
 
     (更新後の計画書 | None, 結果 | None, errors) を返す。errors があるとき計画書は None
-    （何も変更しない）。結果は `updated_tasks`（task_id から更新後の状態）・
-    `reverted_task_ids`・`completed_requirement_ids`。
+    （何も変更しない）。結果は `updated_tasks`（task_id から更新後の状態）と
+    `reverted_task_ids`。
     """
     if to not in MODES:
         return None, None, [f"--to は {list(MODES)} のいずれかです（実際: {to!r}）"]
@@ -161,12 +125,12 @@ def transition_plan(plan_data, to, task_ids):
         return None, None, ["task_id が指定されていません"]
 
     plan = copy.deepcopy(plan_data)
-    work_tasks = [
-        t
-        for t in plan["tasks"]
-        if isinstance(t, dict) and isinstance(t.get("task_id"), str)
+    indexed_tasks = [
+        (index, task)
+        for index, task in enumerate(plan["tasks"])
+        if isinstance(task, dict) and isinstance(task.get("task_id"), str)
     ]
-    by_id = {t["task_id"]: t for t in work_tasks}
+    by_id = {task["task_id"]: (index, task) for index, task in indexed_tasks}
 
     # 書く前に、指定された全タスクを検査する（全か無か）
     errors = []
@@ -175,36 +139,33 @@ def transition_plan(plan_data, to, task_ids):
         errors.append(f"計画書に存在しない task_id が指定されました: {unknown}")
     for task_id in ordered_ids:
         if task_id in by_id:
-            reason = _check_transition(by_id[task_id], to)
+            index, task = by_id[task_id]
+            reason = _check_transition(task, to)
             if reason:
                 errors.append(reason)
+            elif to == "in_progress":
+                errors.extend(
+                    f"{task_id} を開始できません: {error}"
+                    for error in validate_task(index, task)
+                )
     if errors:
         return None, None, errors
 
     for task_id in ordered_ids:
-        by_id[task_id]["status"] = to
+        by_id[task_id][1]["status"] = to
 
     reverted = []
     if to == "failed":
+        work_tasks = [task for _, task in indexed_tasks]
         dependents = _dependents_closure(work_tasks, set(ordered_ids))
         for task in work_tasks:
             if task["task_id"] in dependents and task.get("status") == "implemented":
                 task["status"] = "pending"
                 reverted.append(task["task_id"])
 
-    completed_requirements = (
-        _complete_requirements({**plan, "tasks": work_tasks})
-        if to == "completed"
-        else []
-    )
-
     result = {
         "updated_tasks": {task_id: to for task_id in ordered_ids},
         "reverted_task_ids": reverted,
-        "completed_requirement_ids": [
-            item["requirement_id"] for item in completed_requirements
-        ],
-        "completed_requirements": completed_requirements,
     }
     return plan, result, []
 

@@ -146,7 +146,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | `(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` | rules      | プロジェクト固有 文書記述ルール (規範本体 + 重大度カタログ)                                                                                                                                                          |
 | P1       | [error_classification_spec.md][error-classification-spec]                    | principles | エラーの定義・分類（回復可能・回復不能）・原因の扱い (規範本体 + 重大度カタログ)                                                                                                                                     |
 | P2       | target ファイル内部 + 関連文書間の整合性チェック対象                         | specs      | 矛盾検出 (用語不一致 / 重複記述等の相反のみ。漏れ・欠落は P2 対象外)                                                                                                                                                 |
-| P3       | [spec_priorities_spec.md][spec-priorities-spec]                              | principles | 不要な複雑化判定 (§3.4 / §4 倒錯パターン、Yes/No 判定原則)                                                                                                                                                           |
+| P3       | [spec_priorities_spec.md][spec-priorities-spec]                              | principles | 不要な複雑化判定 (§3 主目的にしてはいけないもの / §4 倒錯パターン、Yes/No 判定原則)                                                                                                                                  |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。`(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` の解決結果が 0 件の場合も、内蔵 `document_style_guide.md` のみで review_packet が構築できる。
 
@@ -158,7 +158,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 2. **P1 プロジェクト固有 rules 合致**: `(query-db-rules: "文書レビュー全般に関するプロジェクト固有の文書記述規約")` の解決結果 (存在する場合) を Read し、プロジェクト固有の文書記述ルールと対象を照合する
 3. **P1 エラーの扱い**: 対象がエラーの扱いを定めている場合、[error_classification_spec.md][error-classification-spec] を Read し、規範と照合する (握りつぶし / 判定できる事象のエラー化 / 原因ごとの値)
 4. **P2 矛盾・齟齬**: target ファイル内部、および P1 で参照した関連文書間で、同一概念への相反記述 (用語不一致 / 重複記述等) を突き合わせる (不足・欠落は P2 対象外)
-5. **P3 不要な複雑化**: [spec_priorities_spec.md §3.4][spec-priorities-spec-3-4] / §4 (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
+5. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール
 
@@ -178,14 +178,15 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "445c28b8684c"
+[review-priorities-spec]: ../review_priorities_spec.md "b2d14b4697ed"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
-[document-style-guide]: ../document_style_guide.md "06720cdd1c1d"
-[error-classification-spec]: ../error_classification_spec.md "94496cc6d044"
-[spec-priorities-spec]: ../spec_priorities_spec.md "b68b930cec1d"
-[spec-priorities-spec-3-4]: ../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th "5e58546ca873"
+[document-style-guide]: ../document_style_guide.md "b9b3bf5d9681"
+[error-classification-spec]: ../error_classification_spec.md "649d833d2f2c"
+[spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4"
+[DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb"
+[DLID-5qwy79z8q3p1]: ../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1 "b7d3a8ea6fcd"
 ```
 
 ### レビュー優先度仕様
@@ -289,11 +290,11 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 [document_style_guide.md §9][document-style-guide-9] の違反に対する severity。レビュアーはここから finding へ転記する。
 
-| # | 違反                                                                              | severity    |
-| - | --------------------------------------------------------------------------------- | ----------- |
-| 1 | 冒頭の用語集の行に挙げた用語集の用語を、本文で `[用語]` と書いていない（§9.3）    | 🔴 critical |
-| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3） | 🔴 critical |
-| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）      | 🟢 minor    |
+| # | 違反                                                                                                        | severity    |
+| - | ----------------------------------------------------------------------------------------------------------- | ----------- |
+| 1 | 冒頭の用語集の行に挙げた用語集の用語を、§9.3 が表記を求める箇所で `[用語]` と書いていない（見出しは対象外） | 🔴 critical |
+| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3）                           | 🔴 critical |
+| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）                                | 🟢 minor    |
 
 1 と 2 を critical とするのは、読み手が用語を日常語として読む、または定義を探して見つけられず、文書の真意を取り違えるためである。同じ概念への別名は、P2 の用語不一致として扱う。
 
@@ -455,8 +456,8 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "a0b6ed908cac"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e"

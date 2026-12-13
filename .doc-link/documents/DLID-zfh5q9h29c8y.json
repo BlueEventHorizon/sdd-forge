@@ -1,24 +1,24 @@
 {
-  "applied_hash": "9f8cca63904e562e873303b21254299330c54b2e86aec37a1442daf16a1ef7bf",
-  "content_hash": "9f8cca63904e562e873303b21254299330c54b2e86aec37a1442daf16a1ef7bf",
+  "applied_hash": "d7c8f5412742ccf2c9f75df2397a69798259c2e346977d4829a388c9f1ba8987",
+  "content_hash": "d7c8f5412742ccf2c9f75df2397a69798259c2e346977d4829a388c9f1ba8987",
   "doc_link_id": "DLID-zfh5q9h29c8y",
   "keywords": [
-    "start-design",
-    "設計書作成",
+    "/forge:start-design",
+    "design_method.md",
     "基本設計",
     "詳細設計",
-    "design_method.md",
-    "一時マーカー",
-    "差分開発",
-    "既存の実装との照合",
-    "/forge:review",
-    "要件定義書"
+    "設計パターン",
+    "再設計",
+    "差分開発型",
+    "feature_type: temporary-feature",
+    "trace_links.py",
+    "ADR"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-018_create_design_workflow_design.md",
-  "purpose": "/forge:start-design が要件定義書から設計書を作成するワークフローの設計を示す。事前準備から完了処理までのフェーズ、設計原則、要件に無い設計が必要になった場合の扱いを定める。",
+  "purpose": "/forge:start-design が要件定義書から基本設計・詳細設計を作り、既存仕様との照合、整合性確認、レビュー、完了処理まで進める手順と判断基準を定める。",
   "references": [
     {
       "check": {
@@ -28,31 +28,37 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "4d54d89ba3a4",
       "recorded_path": "DES-010_create_skills_orchestrator_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-074_plan_format_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "DES-074_plan_format_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-42wh7646hjhq",
       "target_section_id": null
     }
   ],
   "sections": [
     {
-      "content_hash": "0ac0592493ddf769db504ebbff21ca4ddffa7e57ba62f63f0ca39b8a7dc35f19",
-      "heading": "4. 設計原則",
-      "position": 13,
-      "section_id": "DLID-cpaed3xhcpp7"
-    },
-    {
-      "content_hash": "30045300ec5c49c22d4c16e24338ce64123771d59d4116c4f28e9cc10565d7fe",
+      "content_hash": "0c2abc16b759ff09cab656381a82f7d4b5500b1c73245337ab653bf394a591fb",
       "heading": "Phase 2: 基本設計（要件だけで）",
       "position": 6,
       "section_id": "DLID-m69z230xjq0m"
     },
     {
-      "content_hash": "396574e0cbfef8a6222c25de708bceacf35e3a210f316a714696fcb3fefa7618",
-      "heading": "Phase 1: 入力の収集",
-      "position": 5,
-      "section_id": "DLID-f0z1e8ngeqnj"
+      "content_hash": "20efb65bd4825f82747ed46089c59d8e69b643146e81e60d5bc2b7fd16488f3e",
+      "heading": "3. フェーズ詳細",
+      "position": 3,
+      "section_id": "DLID-9gr40fe33k3q"
     },
     {
       "content_hash": "4233bd00f0028a2b4530ecb3853811e0221fd22a60e8a82880f23411875b2d50",
@@ -61,22 +67,40 @@
       "section_id": "DLID-m62s7zaxsvmh"
     },
     {
-      "content_hash": "44e098becffbf57bf4002fa538494b996941fa34b559828eef570f016eaf31a2",
-      "heading": "完了処理",
-      "position": 12,
-      "section_id": "DLID-75bswzd73q1q"
+      "content_hash": "4cf36e43da208b1941a10ea1aa209135637b88aa85ff819aba6826c7d4936677",
+      "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
+      "position": 11,
+      "section_id": "DLID-ja755kw1rp0x"
     },
     {
-      "content_hash": "5415d4b5e1b1e6721a809a4721a0c78f0c9c4abaf200b11b8461016a11508eb9",
-      "heading": "要件定義書の全件反映",
-      "position": 16,
-      "section_id": "DLID-g8vxzay95hab"
+      "content_hash": "4e8561d9bdf8d0e10a4f25ccad7cd4843ed4f18411ff6dfbd35ab32b7634d791",
+      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-p687k8559rm5"
+    },
+    {
+      "content_hash": "5992d23f5e259555e3ec7a87e9eb126dc50d1fa100f2a1f311d3c28c70d115f0",
+      "heading": "4. 設計原則",
+      "position": 13,
+      "section_id": "DLID-cpaed3xhcpp7"
     },
     {
       "content_hash": "5c5c5bf41ab6b9323bc8d7083b4ff3e9b5a7599aab19885eb9ee725f1887e9de",
       "heading": "6. 関連ファイル",
       "position": 19,
       "section_id": "DLID-ymwb51h4fgs7"
+    },
+    {
+      "content_hash": "677a1e6aca37d0e1af415346335e159d075dfe8874f4e51d3720976b3f5d55ed",
+      "heading": "Phase 6: AI レビューとユーザーレビュー",
+      "position": 10,
+      "section_id": "DLID-ne34jaxpqn0q"
+    },
+    {
+      "content_hash": "6d6c9e36680211efad3ff6d041390422e24bbdc6d77e1d40221032ff2813d48e",
+      "heading": "Phase 1: 入力の収集",
+      "position": 5,
+      "section_id": "DLID-f0z1e8ngeqnj"
     },
     {
       "content_hash": "7406cda4c68352e36c02b7e8bea31adba4db05a8174dc21ccc86ccd2eeb63d3f",
@@ -91,16 +115,10 @@
       "section_id": "DLID-8kpc3embk43n"
     },
     {
-      "content_hash": "9fdc63f185e4f667182a4445ed5fd08bf2f801b95e389570ab1f26f125301558",
-      "heading": "Phase 6: AI レビューとユーザーレビュー",
-      "position": 10,
-      "section_id": "DLID-ne34jaxpqn0q"
-    },
-    {
-      "content_hash": "a986c499ecd880849dc13c960edf6e044c37007e8ae9744b107ea9697b4c0ace",
-      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-p687k8559rm5"
+      "content_hash": "a9de8fee03f991a4080c809b79427bc8147e0e7bd7362abcfb8439170bc02743",
+      "heading": "事前準備 [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-pzrr8hvm8rzf"
     },
     {
       "content_hash": "ae7be14d428d88bfbc86af05b31c11f527890eb156ed7e3643e16e5403fdad64",
@@ -109,22 +127,10 @@
       "section_id": "DLID-skyfbcp2hcf4"
     },
     {
-      "content_hash": "af6cdce6a00346b3d3eddefaa3eea693169348aa8a4557889e25057bb0077bad",
-      "heading": "Phase 5: 整合性の確認",
-      "position": 9,
-      "section_id": "DLID-15encjhkfnbk"
-    },
-    {
-      "content_hash": "b7f2fab37b0fd01117a5902394b9a06a3b49e81017c66c1b4730b40e1773295c",
-      "heading": "3. フェーズ詳細",
-      "position": 3,
-      "section_id": "DLID-9gr40fe33k3q"
-    },
-    {
-      "content_hash": "c20e84dae5a0d29097e69a2d9b280b2d10782304451d1f19739ca3a2c1e48fab",
-      "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
-      "position": 11,
-      "section_id": "DLID-ja755kw1rp0x"
+      "content_hash": "b4959dda3ea4328492b70eaa1d4b26cd083fd9d13f7c932962e6cb9812043835",
+      "heading": "要件定義書の全件反映",
+      "position": 16,
+      "section_id": "DLID-g8vxzay95hab"
     },
     {
       "content_hash": "c39494ee96556019f1cafa03e7dcea15d2b76e0a19862dc6a8d52986c5d88711",
@@ -139,42 +145,45 @@
       "section_id": "DLID-j81rapws0gk5"
     },
     {
+      "content_hash": "d10bea9e1b50cfee0b416a574dca3634f7df43315f5b1f9d4e256e3be830bd93",
+      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
+      "position": 7,
+      "section_id": "DLID-s04c2xfmj5wg"
+    },
+    {
       "content_hash": "d96d67297190b909c84e7aaac59382e73d9b3e3d51e94db97021bb02a39a4aa7",
       "heading": "既存の実装・設計パターンの活用 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-0yks7kkbwzw2"
     },
     {
-      "content_hash": "fc021540c5cb782a7fa419148c3a94dff2fb2f0bc95b1879e28ea33e9089e6ec",
-      "heading": "事前準備 [MANDATORY]",
-      "position": 4,
-      "section_id": "DLID-pzrr8hvm8rzf"
+      "content_hash": "dee167b6dc7a378535093dd715459750ff18868fac004bc9063eb878ad4c68b6",
+      "heading": "完了処理",
+      "position": 12,
+      "section_id": "DLID-75bswzd73q1q"
     },
     {
-      "content_hash": "ff15e4048a3bf158313fd8cb75a9d0df232b22b35bcb5797ee636f44ae7d149a",
-      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
-      "position": 7,
-      "section_id": "DLID-s04c2xfmj5wg"
+      "content_hash": "fe478563a2b049a882c6ff20bb4529323939f9434137248cc04e72a42d448886",
+      "heading": "Phase 5: 整合性の確認",
+      "position": 9,
+      "section_id": "DLID-15encjhkfnbk"
     }
   ],
   "summary": [
-    "概要と、基本設計・既存との照合・詳細設計・整合性の確認・レビュー・commit の流れ",
-    "フローチャート",
-    "事前準備（要件定義書の特定、Feature 名、出力先、差分開発の確認、完全新規の判定、モード判定、状態の表、規範文書の読み込み）",
-    "Phase 1 入力の収集と Phase 2 基本設計（要件だけで、承認と採番、用語集）",
-    "Phase 3 既存の実装・設計パターンとの照合と再設計、検索の失敗時の扱い、型の確定",
-    "Phase 4 詳細設計、Phase 5 整合性の確認",
-    "Phase 6 AI レビューとユーザーレビュー、完了処理",
-    "要件定義書に無い設計が必要になった場合の扱い（要件へ追記するか ADR に記録するか）",
-    "設計原則（要件から組み立てる、既存の再利用、要件の全件反映、What/How の境界）",
-    "次ステップの案内と関連ファイル"
+    "要件定義書、用語集、feature、出力先を確認し、出力先で決まるモードとプロジェクト全体や既存仕様との関係で決まる型を区別して状態を示す。",
+    "要件定義書とプロジェクトのルールを入力に design_method.md の Step 0〜4 で基本設計を行い、シナリオと基本設計の承認、設計 ID の採番を行う。",
+    "基本設計の責務・契約・共有データから既存の実装と設計パターンを探し、必要なら再設計して再承認を得る。",
+    "既存の要件定義書・設計書との照合で差分開発型と一時マーカーの要否を確かめる。検索結果を得られない場合は詳細設計に進まない。",
+    "詳細設計では修正せずに使える既存実装を再利用し、既存実装の変更・削除・統合・分割は実装戦略書の責務とする。",
+    "要件の識別子の直書きと trace_links.py による候補検出を用いて、要件の漏れや要件の無い設計を確認する。",
+    "入力に無い設計が必要になったら停止して利用者に報告し、要件への追記か、承認を ADR に記録したうえでの設計書への記載かを決める。",
+    "自己レビュー、AI レビュー、ユーザーレビューを経て仕様検索インデックスを更新し、commit/push を確認する。"
   ],
   "tasks": [
-    "start-design スキルの設計・改修",
-    "設計書作成ワークフローの確認",
-    "差分開発型・完全新規・純粋追加型の判定の確認",
-    "既存の実装との照合手順の確認",
-    "設計書のレビューと完了処理の確認"
+    "/forge:start-design のフェーズ構成、設計書作成、承認の手順を実装・改訂する。",
+    "既存の設計との重複、差分開発型、一時マーカー、要件定義への差し戻しを判定する。",
+    "設計における既存実装の再利用と実装戦略書の責務の境界を確認する。",
+    "要件と設計の対応、レビュー、完了処理を確認する。"
   ],
   "title": "DES-018 forge 設計書作成ワークフロー 設計書"
 }

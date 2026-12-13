@@ -1,24 +1,24 @@
 {
-  "applied_hash": "1c672473f103f62a499f532118418baf8a06ebbdb8747ba18d12f262ac6cbcbc",
-  "content_hash": "1c672473f103f62a499f532118418baf8a06ebbdb8747ba18d12f262ac6cbcbc",
+  "applied_hash": "8c4b8f14e696c5a15f04f37495d41769b49d0d1771ea33743fbb279bc841a641",
+  "content_hash": "8c4b8f14e696c5a15f04f37495d41769b49d0d1771ea33743fbb279bc841a641",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
-    "plan レビュー基準",
-    "計画書",
+    "計画書レビュー",
     "plan.json",
-    "SSOT参照",
-    "チェック順",
-    "P1 P2 P3",
+    "タスク粒度",
+    "受け入れ基準",
+    "依存順序",
+    "暗黙依存",
+    "トレーサビリティ",
     "追加 feature",
-    "temporary-feature",
-    "create_issue",
-    "recommendation"
+    "不要な複雑化",
+    "create_issue"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_plan.md",
-  "purpose": "計画書(plan.json)のレビューで、どの委譲先文書をどの順序で照合し、どう判定するかを定める基準。規範本体は持たず、SSOT参照・チェック順・判定ルールだけを示す。",
+  "purpose": "計画書のレビューで参照する規範、照合の順序、矛盾判定の例外、所見の対応方針を示す。",
   "references": [
     {
       "check": {
@@ -27,8 +27,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 4,
-      "recorded_content_hash": "3be39e634c1c",
+      "position": 5,
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -41,8 +40,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 5,
-      "recorded_content_hash": "7e02540cad74",
+      "position": 6,
       "recorded_path": "../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -56,11 +54,23 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "33e1e8046cdc",
       "recorded_path": "../plan_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/plan_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p",
+      "source_section_id": null,
+      "target_doc_id": "DLID-t8jcg5jkb5mj",
+      "target_section_id": "DLID-ec9yzsk5466p"
     },
     {
       "check": {
@@ -70,7 +80,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "445c28b8684c",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -84,7 +93,6 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_content_hash": "590173baedb0",
       "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -98,7 +106,6 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_content_hash": "f21dcf51e21d",
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -111,8 +118,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 6,
-      "recorded_content_hash": "b68b930cec1d",
+      "position": 7,
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -125,21 +131,27 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 7,
-      "recorded_content_hash": "5e58546ca873",
-      "recorded_path": "../spec_priorities_spec.md#34-未確定定量値の捏造-dlid-54wtgy4v71th",
+      "position": 8,
+      "recorded_path": "../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": "DLID-54wtgy4v71th"
+      "target_section_id": "DLID-2sm20c4wkebx"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-5qwy79z8q3p1"
     }
   ],
   "sections": [
-    {
-      "content_hash": "01d188c2fe7f919aaa01117ee2a83fc1e379b0e6600302a676e30e394e36bd7d",
-      "heading": "plan レビュー基準",
-      "position": 0,
-      "section_id": "DLID-yk277h9z9t3b"
-    },
     {
       "content_hash": "2676bc28ddaf91de8ca29bd7bd1094b3819e9e2721961bb51d9584dceac38b35",
       "heading": "`recommendation: create_issue` の 3 条件",
@@ -147,13 +159,7 @@
       "section_id": "DLID-8ey9p7zpj0m8"
     },
     {
-      "content_hash": "2f229cc754e352946684eed7036706807ada494e128f2eb95e3e947d1a5dab97",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-n3jvsdm4v0j1"
-    },
-    {
-      "content_hash": "37d600b2493a95fdf60ea279a12a70f70f034d5cc0572ee05203c0d4dde720ae",
+      "content_hash": "3e1c068ac917b7e0b77e7d0b36d88c944e331ffc180ec887c32f8b8f63a50fb7",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-a05t66c2p4ec"
@@ -163,25 +169,33 @@
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-8yw9833k97tn"
+    },
+    {
+      "content_hash": "8ca11e555a527a4cd16c31396d49ab2225c35c47fe8231bc514ae987ca67097e",
+      "heading": "plan レビュー基準",
+      "position": 0,
+      "section_id": "DLID-yk277h9z9t3b"
+    },
+    {
+      "content_hash": "c82df7c94f0b58fb70edd6299e75dea7eb58b09e802b8b4d4905b06c702be011",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-n3jvsdm4v0j1"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度判定と許容範囲は委譲先 principles に委ねる",
-    "SSOT参照表: plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書、spec_priorities_spec.md",
-    "P1 ルール合致のチェック順: タスク内容の原則、要件・設計との対応、プロジェクト固有 rules の順",
-    "追加 feature 判定は要件定義書または設計書の feature_type: temporary-feature で行い、計画書に frontmatter は付けない",
-    "P2 矛盾・齟齬: タスク間の依存順序矛盾や、要件・設計との相反記述を突き合わせる",
-    "追加 feature 除外規定: 旧仕様との相反は差分宣言として P2 矛盾扱いしない",
-    "P3 不要な複雑化: より少ないタスク・依存・フェーズで同じ目的を達成できるかを Yes/No で判定する",
-    "判定ルール: recommendation は fix / create_issue / skip の採用条件で決める",
-    "create_issue の 3 条件: 該当規定なし、再発性または客観性、明文化可能粒度"
+    "重大度とグレーゾーンの判定は委譲先に従い、規範が重なる場合はプロジェクト固有の規範を優先する。",
+    "P1 では plan_principles_spec.md、関連設計書・要件定義書、query-db-rules で得たプロジェクト固有の規約の順で plan.json と照合する。",
+    "計画書生成 script が保証する JSON 構造・必須フィールドは P1 の対象外で、計画書の frontmatter の欠如は指摘しない。",
+    "P2 では計画書内のタスクや依存順序、および関連設計書・要件定義書との相反記述を照合し、不足・欠落は P1 で扱う。",
+    "追加 feature の計画書と旧仕様との差分は P2 矛盾とせず、対象内部または対応する追加 feature の要件定義書・設計書との矛盾に限定する。",
+    "P3 では、より少ないタスク・依存・フェーズで目的を達成できる代替案や、過剰分割などの倒錯パターンの有無を判定する。",
+    "所見を fix、create_issue、skip に分け、起票には該当規定なし、再発性または客観性、明文化可能粒度のすべてを求める。"
   ],
   "tasks": [
-    "計画書(plan.json)のレビュー",
-    "計画書レビューの指摘の severity と recommendation の判定",
-    "レビュー基準文書の保守・改訂",
-    "追加 feature の計画書の矛盾判定",
-    "計画書レビューで create_issue にするかの判断"
+    "実装計画書を要件・設計・プロジェクト規約に照らしてレビューする",
+    "タスク間の依存順序や追加 feature の旧仕様との差分を評価する",
+    "計画書レビュー所見の修正・起票・見送りを判定する"
   ],
   "title": "plan レビュー基準"
 }

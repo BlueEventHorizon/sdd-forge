@@ -70,8 +70,6 @@ SEVERITY_MARKS = {
     "major": "🟡 major",
     "minor": "🟢 minor",
 }
-# DLID は長形式（DLID-…）と短形式（dl-…）のどちらも正規の見出しの末尾になる
-_DLID_TAIL = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+$")
 _TAG_TAIL = re.compile(r"\s+\[(?:MANDATORY|CRITICAL|IMPORTANT)\]$")
 
 # --kind evaluations だけが受け取る引数（findings で渡されたら引数の誤りとする）
@@ -142,7 +140,8 @@ def _sections_named(lines, heading):
     matched = [
         section
         for section in markdown_sections.sections(lines)
-        if _TAG_TAIL.sub("", _DLID_TAIL.sub("", section.text)) == heading
+        if _TAG_TAIL.sub("", markdown_sections.strip_identifier(section.text))
+        == heading
     ]
     return [
         lines[section.start : section.end]

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "2782ba223e7b264dbab5f596f87c8f964cc2e25ea6fb73c9ba35b688ca92edab",
-  "content_hash": "2782ba223e7b264dbab5f596f87c8f964cc2e25ea6fb73c9ba35b688ca92edab",
+  "applied_hash": "66cc3d93e1f8faf300e7bb0c0a6e3ece71b7d4535da585d7a743612de4ee92ce",
+  "content_hash": "66cc3d93e1f8faf300e7bb0c0a6e3ece71b7d4535da585d7a743612de4ee92ce",
   "doc_link_id": "DLID-8s8p9ah1hyry",
   "keywords": [
-    "agenda display",
-    "agenda_render",
-    "HTML",
-    "data-changed",
-    "severity badge",
-    "auto reload",
+    "agenda_render.py",
+    "agenda.html",
     "agenda_state.js",
+    "重大度バッジ",
+    "last_changed_fields",
+    "data-changed",
+    "自動再読み込み",
     "file://",
-    "WCAG",
-    "sessionStorage"
+    "sessionStorage",
+    "HTML エスケープ"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
-  "purpose": "Design of the agenda display layer (agenda_render.py): HTML generation, state and change highlighting, severity badges, auto-reload update scheme, and initial open trigger.",
+  "purpose": "agenda.json から人間向けのローカル HTML を生成する表示層について、一覧・詳細・変更箇所の表示と、ブラウザでの自動追従を定める。",
   "references": [
     {
       "check": {
@@ -28,7 +28,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "4d29f17e5566",
       "recorded_path": "DES-075_agenda_mechanism_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
@@ -36,17 +35,68 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
         "result": "match",
-        "scope": "docs/specs/consult/requirements"
+        "scope": "docs/specs/consult/agenda/design"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 1,
-      "recorded_content_hash": "eb96c6c44106",
-      "recorded_path": "../../requirements/REQ-017_consult_skill.md",
+      "recorded_path": "DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq",
       "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": null
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-k0e7merjnkkq"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-2zcdhf2gg9tx"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-dqgzt9xagwxw"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "DES-075_agenda_mechanism_design.md#51-遷移の必要条件fnc-008-dlid-58fjknx8x76s",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-58fjknx8x76s"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "DES-075_agenda_mechanism_design.md#81-再描画のトリガー呼び出し側から独立させる-dlid-f8rj3w7wjrzr",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-f8rj3w7wjrzr"
     },
     {
       "check": {
@@ -55,8 +105,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
-      "recorded_content_hash": "e590554be385",
+      "position": 6,
       "recorded_path": "../../../../../plugins/forge/docs/design_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
@@ -65,16 +114,10 @@
   ],
   "sections": [
     {
-      "content_hash": "02d14d360549e21ae59c56d078a3552c7ba4f2486be0259a732e20d8f2ba596e",
-      "heading": "3. テンプレートの構造",
-      "position": 5,
-      "section_id": "DLID-gmcgrtf5m2js"
-    },
-    {
-      "content_hash": "031153882b20db762717403845d843766c3a6e920f420c262fb429b1c7063714",
-      "heading": "3.1b 変更箇所は欄の粒度まで示す",
-      "position": 8,
-      "section_id": "DLID-qb5db41da4ex"
+      "content_hash": "159cc4d0f2a9a064b9ce9d7768dab0b5295b61180b06b378a36680756d849706",
+      "heading": "3.3 「状態」欄の導出（独立フィールドを持たない）",
+      "position": 10,
+      "section_id": "DLID-s0h8dynx7kf8"
     },
     {
       "content_hash": "1a1ee7fd6859f8b6dd005218c64245ef82f923abdb7c0ab68308f65335f22d9c",
@@ -89,16 +132,28 @@
       "section_id": "DLID-yrbpcez5mcmf"
     },
     {
-      "content_hash": "38508a415a30518071c29576a4c8be9c16e99011789b5d86eb86963bc0f235e5",
-      "heading": "6. 使用する既存コンポーネント",
-      "position": 16,
-      "section_id": "DLID-cajbkn0b59p6"
+      "content_hash": "39f5eb28ebb66e27fcf75d5c27285a71c397c9e8dc4a23cbdc9f29f8a675408d",
+      "heading": "2.2 初回表示のトリガー（`open` コマンド）",
+      "position": 4,
+      "section_id": "DLID-ybvr5jsha2k0"
     },
     {
-      "content_hash": "5dda8bef5d57d40e7a3497400dcec83130fbb26feaea5a522f50a538979de51b",
-      "heading": "2.1 HTML の採用理由",
-      "position": 3,
-      "section_id": "DLID-ckyqfkz34eb2"
+      "content_hash": "3e11b861360e3d5a10577c91dfc9ce59d3082fcf40e0e0dfead970a555883d45",
+      "heading": "DES-077 agenda 表示層設計書",
+      "position": 0,
+      "section_id": "DLID-e7xf3zm4rsdg"
+    },
+    {
+      "content_hash": "4b85917fff2f3a8b848daac6936190648e369aa7a933848f2bcefe39457a53d4",
+      "heading": "3.1b 変更箇所は欄の粒度まで示す",
+      "position": 8,
+      "section_id": "DLID-qb5db41da4ex"
+    },
+    {
+      "content_hash": "6617c7f6e9a94e0a6d9dbbc0fe08d6841cf844b866f105c1ae5a6e7a9a683352",
+      "heading": "4.2 採用方式: 世代番号の比較による全体再読み込み",
+      "position": 13,
+      "section_id": "DLID-s8t7ab2se581"
     },
     {
       "content_hash": "66b8ccd16966ce969c2aad2e620058b94ccad6e508d6fe27beee94fd73296ce4",
@@ -113,40 +168,34 @@
       "section_id": "DLID-5dwyjme6s6kw"
     },
     {
-      "content_hash": "749e9e3c175abe3676fe13cd288f93dfc008d4c7a529d82fd818c65c9b353c6e",
-      "heading": "4.2 採用方式: 世代番号の比較による全体再読み込み",
-      "position": 13,
-      "section_id": "DLID-s8t7ab2se581"
+      "content_hash": "7db53f6fea16566a62de223b11255c198b6e3328e1954a333663d82bf3af81d4",
+      "heading": "2.1 HTML の採用理由",
+      "position": 3,
+      "section_id": "DLID-ckyqfkz34eb2"
     },
     {
-      "content_hash": "846da80a0bdd2d5a5c5ac3550845fdf8c208a6b12770783de9cd5ffa9ac3338d",
-      "heading": "DES-077 agenda 表示層設計書",
-      "position": 0,
-      "section_id": "DLID-e7xf3zm4rsdg"
+      "content_hash": "961768e602891402ac6255ee49ed4b463b02461f285ed9b590be2bb726ba9a15",
+      "heading": "3.1a 重大度は絵文字ではなく「パステル配色 + テキストラベル」で表す",
+      "position": 7,
+      "section_id": "DLID-h3hyw6q2h0k3"
     },
     {
-      "content_hash": "8ad451cd55529ef4547c4d2cfb17185d9fe3a66ec49de1b9b505145f6f2c93d3",
+      "content_hash": "a971326d79637d4c64a1d60993a13fdfcf20858884791c926d80de81cb487580",
+      "heading": "3. テンプレートの構造",
+      "position": 5,
+      "section_id": "DLID-gmcgrtf5m2js"
+    },
+    {
+      "content_hash": "b624e7b4ae476694720b32dd58ea8ef3b4c49b25f8b3dab04f18e33777b4573d",
       "heading": "4. 表示の更新方式（自動追従）",
       "position": 11,
       "section_id": "DLID-x0zexe72k996"
     },
     {
-      "content_hash": "9941cb2427e7afea07bf00e2cf5f4eaf12b1f2c86b71279ed81c0384361424dd",
-      "heading": "3.3 「状態」欄の導出（独立フィールドを持たない）",
-      "position": 10,
-      "section_id": "DLID-s0h8dynx7kf8"
-    },
-    {
-      "content_hash": "a67f75a90aca19c0070d398292f28513269d74575e6061517e3419e4bd1a2de3",
-      "heading": "2. 生成形式と初回表示",
-      "position": 2,
-      "section_id": "DLID-gsa241gvajgp"
-    },
-    {
-      "content_hash": "c008a974028fa0b4a94b9446d28e50530a46fc41955628eb35a239cf53ccdec2",
-      "heading": "3.1a 重大度は絵文字ではなく「パステル配色 + テキストラベル」で表す",
-      "position": 7,
-      "section_id": "DLID-h3hyw6q2h0k3"
+      "content_hash": "c3c8f58b8ec2135e8b078b7a2f600d6c5ef91b94c196e5c970ce8bf294b20695",
+      "heading": "6. 使用する既存コンポーネント",
+      "position": 16,
+      "section_id": "DLID-cajbkn0b59p6"
     },
     {
       "content_hash": "d77f3a4d42fac7ba56799ca8b17a0fd61f79dbad672cee0e7791c2f549c5fbea",
@@ -155,38 +204,31 @@
       "section_id": "DLID-b4fmdbge19bc"
     },
     {
-      "content_hash": "e8bd0b0fedc018ef75b12c09c75ed568bac9605698a7cec286c10857ddb7b39b",
+      "content_hash": "e45b35c36d3ab99e4b03577e8993d28cb0c719fb45c11f442c05f510ad503fad",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-j5ckxcbfs60h"
     },
     {
-      "content_hash": "f4867c08b378085d510db22c1ab5a6ce2d67a05a48ba39b9ea52b38aad37bbc6",
-      "heading": "2.2 初回表示のトリガー（`open` コマンド）",
-      "position": 4,
-      "section_id": "DLID-ybvr5jsha2k0"
+      "content_hash": "e85e6757b7c602f1ab45940e6c077e004a40e7ab65193a8cfaccc7cca722b412",
+      "heading": "2. 生成形式と初回表示",
+      "position": 2,
+      "section_id": "DLID-gsa241gvajgp"
     }
   ],
   "summary": [
-    "Why HTML is adopted and how the first display is opened via the open command",
-    "Template structure: summary table, item cards, dl labels, anchor links",
-    "Change indication via gutter dot and field-level data-changed attributes",
-    "Severity shown as pastel color plus text label, via config.severity_field",
-    "CSS selector targets, with concrete values left to be tuned after implementation",
-    "State column derived from background, essence, and decision without a status field",
-    "Auto-follow update: agenda_state.js polling and full reload on content_version change",
-    "Scroll position preserved with sessionStorage across reloads",
-    "Test design and manual verification points",
-    "Existing components reused: discussion template and HTML escape pattern"
+    "agenda_render.py は agenda.json のみからアジェンダ表とリンクで到達できる項目カードを一つの HTML に生成し、出力値には html.escape() を使う。",
+    "ローカルの agenda.html は生成とは別に macOS の open で初回表示でき、HTML 自体は状態の保存に使わない。",
+    "重大度は config.severity_field が指定したキーを項目属性、項目直下の順で探し、パステル配色とテキストを併用したバッジで示す。",
+    "last_changed_fields から直前に変わった項目と欄を導出し、ガターのドット、一覧行と欄の data-changed 属性で示す。",
+    "一覧の状態は background・essence・decision の記入有無から求め、決着済みなら decision.outcome の自由記述を表示する。",
+    "サーバー不要の file:// 環境で script タグを差し替えて agenda_state.js を読み、世代番号が変わったときだけページ全体を再読み込みする。",
+    "自動再読み込みに伴うスクロール位置を sessionStorage で保持し、生成結果の単体テストと実ブラウザでの手動検証を分ける。"
   ],
   "tasks": [
-    "Implementing agenda_render.py",
-    "Changing agenda HTML layout or CSS",
-    "Adjusting change highlighting display",
-    "Modifying severity badge display",
-    "Changing the auto-reload mechanism",
-    "Writing render tests",
-    "Reviewing agenda display design"
+    "agenda の HTML テンプレート、一覧・項目カード、重大度や変更箇所の見せ方を実装・調整する",
+    "ローカル HTML の初回表示、自動再読み込み、スクロール位置保持を実装・検証する",
+    "議題の表示状態の導出や HTML エスケープをテストする"
   ],
   "title": "DES-077 agenda 表示層設計書"
 }

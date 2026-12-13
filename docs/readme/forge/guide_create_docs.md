@@ -116,7 +116,7 @@ Create design documents from requirements. Builds the basic design from the requ
 4. Collect project design rules (`/forge:query-db-rules`)
 5. **Basic design** (from the requirements alone): the user approves the scenario table and the basic design
 6. **Matching against existing implementations and design patterns**, and redesign
-7. **Detailed design** and consistency check (links from the detailed design to the requirements)
+7. **Detailed design** and consistency check (requirement DLIDs written directly in the design)
 8. **Review** (self-review → `/forge:review --auto` → user review)
 9. Completion flow (search-index update → commit)
 
@@ -177,67 +177,16 @@ Extract tasks from design documents and create a JSON plan.
 | Completeness | Build and test must pass at task completion              |
 | File scope   | 1 file or 2–3 closely related files                      |
 
-### Plan Structure (Minimal Complete JSON)
+### Plan Structure
 
 The plan is a JSON file named `{feature}_plan.json`. **It is not Markdown.**
-The top level has exactly three keys: `requirements_traceability` / `design_traceability` / `tasks`. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined by following `requirements_traceability` to the requirement document, or `design_traceability` to the design document: either one carrying `feature_type: temporary-feature` makes it an additive feature's plan. A script (`write_plan.py`, etc.) writes and validates the file, so the AI does not need to know the file format itself.
-
-A requirement is referenced by the DLID of the requirement's own unit — the section of that requirement's heading (or the document, when the requirement document holds a single requirement) — not by a document ID or requirement ID such as `REQ-001` / `FNC-001`, which repeat across documents. `label` is the human-readable name used in reports. At implementation time `/forge:start-implement` resolves each DLID to the current file and line range.
-
-```json
-{
-  "requirements_traceability": [
-    {
-      "requirement_id": "dl-a1b2c3",
-      "label": "REQ-001 FNC-001",
-      "title": "Requirement title",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "Design title",
-      "requirement_ids": ["dl-a1b2c3"],
-      "task_ids": ["TASK-001"]
-    }
-  ],
-  "tasks": [
-    {
-      "task_id": "TASK-001",
-      "title": "Task name",
-      "priority": 90,
-      "status": "pending",
-      "design_id": "DES-001",
-      "depends_on": [],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": ["Action item 1", "Action item 2"],
-      "acceptance_criteria": "Yes/No-judgable acceptance criteria",
-      "required_reading": ["specs/{feature}/design/DES-001_xxx.md"]
-    }
-  ]
-}
-```
-
-**Field value ranges**:
-
-- `status` (requirement): `pending` / `completed`
-- `priority`: High 70-99 / Mid 40-69 / Low 1-39
-- `status` (task): `pending` / `in_progress` / `completed`
-- `design_id`: `null` when absent (never `-`)
-- `depends_on`: array of dependency task IDs. Use `[]` when none
-- `group_id`: `null` for independent tasks, e.g. `"GROUP-001 (1/3)"`
-- `build_check`: `per_task` / `skip` / `on_group_complete`
-- `acceptance_criteria`: `null` when none
-- `required_reading`: array of required reading paths. Use `[]` when none
+It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds neither a list of requirements nor their status. A design section identifies the requirements it implements by writing their section DLIDs directly in the text. Plans carry no frontmatter. A plan belongs to an additive feature if an applicable design or requirements document carries the temporary feature marker: follow the task's design section IDs and the requirement section IDs written directly in those sections. Links to background material do not determine the plan type. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
 
 ### Key Principles
 
 - `description` should reference the design doc section, not contain implementation details
 - Dependencies must not form cycles
-- The traceability matrix must verify all requirements and designs are covered
+- Every requirement section must reach a task through a design section, and every detailed-design section must be implemented by some task
 
 ### Output
 

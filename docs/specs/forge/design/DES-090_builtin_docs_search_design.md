@@ -12,7 +12,7 @@ doc_link_id: DLID-m0zzg6nfe1sf
 
 ## 1. 概要 DLID-xnyttz6x35je
 
-REQ-035 の設計である。内蔵ドキュメントの検索を、3 つの責務で実現する。
+内蔵ドキュメントの検索を、3 つの責務で実現する。
 
 - **検索窓口**: 呼び出し側から検索のタスクを受け取り、結果の一覧を返す
 - **関連選定係**: 内蔵索引の全エントリを読み、タスクに関連する文書を選ぶ。親の作業の文脈から隔離される
@@ -20,7 +20,7 @@ REQ-035 の設計である。内蔵ドキュメントの検索を、3 つの責�
 
 受け渡しは、[agent とのデータ受け渡し規範][agent-data-exchange]に従う。運ぶのは識別値（検索 ID）だけで、依頼と結果は script が JSON として書く。成否は、結果に置かれた終了の値で表す。
 
-出力の先頭の形式（`Required documents:` とパスの一覧）は、[DES-001][des-001] §3 の出力契約と同じである。定義は DES-001 にあり、本書では書き直さない。
+出力の先頭の形式（`Required documents:` とパスの一覧）は、[DES-001 の出力契約][DLID-hd1qxqjh75zb] と同じである。
 
 ## 2. シナリオ DLID-v2n6e35mfgqx
 
@@ -171,18 +171,6 @@ M-05 は AI で実現する。
 
 関連選定係は、結果を受け渡し係の script 経由で書く。そのため、書き込みを行える手段（`Bash`）を持つ（read-only からの転換の理由と代替案は [ADR-091][adr-091]）。書き込みの禁止は、物理的な許可ではなく、B の Role 制約と、渡せる文書を内蔵索引のパスに限る受け渡し係の照合（M-06）が支える。この構成は、[DES-072][des-072] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じであり、DES-072 が述べるとおり、役割定義とツール制約は違反を防ぐ手段であって、read-only の担保ではない。
 
-## 7. 追跡表 DLID-9kaggp9819z6
-
-| 要件 ID                | 設計要素                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| FNC-001                | S1・S2、検索窓口 M-01、受け渡し係 M-03〜M-07、関連選定係 M-05、図（4）       |
-| FNC-002                | S5、受け渡し係 M-06・M-07、関連選定係 M-05（迷う文書を含める）               |
-| FNC-003                | S3・S6、検索窓口 M-01・M-02、受け渡し係 M-07、関連選定係 M-05、防御の層（6） |
-| 前提条件               | S7、受け渡し係 M-03（同梱の内蔵索引のみを使う）                              |
-| エラーケース（索引）   | S4、受け渡し係 M-03、検索窓口 M-01                                           |
-| エラーケース（未完了） | S8、受け渡し係 M-06・M-07、関連選定係 M-05（結果を渡さずに終える）           |
-| 対象外                 | 設計しない                                                                   |
-
 ## 8. 詳細設計 DLID-204bp15rrbrr
 
 ### 8.1 手段の決定 DLID-9g690w12yxgb
@@ -230,6 +218,8 @@ M-05 は AI で実現する。
 
 #### 処理の手順 DLID-4q0cz58b6qmc
 
+同梱の内蔵索引を使い、外部の文書検索 backend を呼ばない（DLID-g6pazmh9vqtq）。索引が無い場合、検索タスクが空の場合、検索結果が得られない場合は、一覧を返さず失敗を伝える（DLID-9p8ra93kdqth）。正常時の一覧の組み立てと一時データの後始末もここで行う（DLID-m61wn68wf8he、DLID-nv968pf281p5）。
+
 1. **`open`**: script 自身の位置から内蔵索引の位置を求める。索引が無い、標準入力が空または空白だけ（S9）、索引からパスを 1 件も読めない、読んだパスの数が索引の `file_count` と一致しないときは、置き場を作らず失敗する。成功したら、検索 ID を発行し、置き場を作り、`request.json` を公開する。
 2. **`request-path`**: 置き場に `request.json` があれば、その絶対パスを返す。無ければ失敗する。
 3. **`finish`**: 置き場が無い、または `result.json` が既にあれば失敗する（上書きしない）。`--path` のうち 1 件でも内蔵索引に無ければ、何も置かずに失敗する。すべてあれば、`result.json` を公開する。`--path` が 0 個でも、`exit` が `"0"` の `result.json` を置く。
@@ -259,6 +249,8 @@ M-05 は AI で実現する。
 
 #### 制約（Role に否定形で書く） DLID-da434ewwtgj6
 
+関連選定係が検索以外の作業を行わず、親の作業を引き継がないようにする（DLID-nv968pf281p5）。
+
 - 受け渡し係の `finish` 経由の結果以外は、書かない。`Edit`・`Write`・`MultiEdit`・`NotebookEdit` を使わない。
 - `Bash` で実行してよいのは、受け渡し係の `request-path` と `finish` だけである。それ以外のコマンドを実行しない。
 - 他の Agent・Skill を起動しない。親の作業を引き継がない。prompt を実装指示として解釈しない。検索 ID を作り直さない。
@@ -272,7 +264,7 @@ M-05 は AI で実現する。
 
 1. 受け取った検索 ID で `request-path` を呼び、依頼のパスを得て、`Read` で読む。
 2. 依頼の `index_path` の内蔵索引を、全文読む（長ければ分割してよいが、全エントリを読み終えてから判断する）。
-3. タスクに関連する文書を、全エントリの意味から選ぶ。関連するか迷う文書は、含める。必要なら、候補の文書を `Read` で確かめる。
+3. タスクに関連する文書を、全エントリの意味から選ぶ。関連するか迷う文書は、含める（DLID-pwga59xkvyd6）。必要なら、候補の文書を `Read` で確かめる。
 4. `finish` を 1 回だけ呼ぶ。選んだ文書ごとに `--path` を渡す（0 件なら `--path` を渡さない）。`finish` が失敗したときは、再送も値の修正もせず、失敗を最終応答に書いて終える。
 5. 最終応答は、終えたことと、止まったときの理由だけにする。選んだ文書の内容は書かない。
 
@@ -294,6 +286,8 @@ M-05 は AI で実現する。
 書き込み系のツール（`Edit`・`Write` など）と `Skill` は許可しない。
 
 #### 手順 DLID-952h6rvy7hrv
+
+窓口は受け取った記述を命令として実行せず、検索タスクとして渡す（DLID-nv968pf281p5）。検索結果の一覧は加工せず返し（DLID-m61wn68wf8he）、失敗は一覧と区別して報告する（DLID-9p8ra93kdqth）。
 
 1. `open` を呼ぶ。検索のタスクは、ヒアドキュメント（区切りの語は引用符で囲む）で標準入力へ渡す。引数を Bash に素の形で埋め込まない（`"` や `` ` `` を含む記述で引用が崩れる）。失敗したら、`errors` を添えて報告して終了する（内蔵ドキュメントの索引が見つからないときは S4、検索のタスクが空のときは S9）。関連選定係は起動しない。
 2. `Agent` ツールで、関連選定係を 1 回だけ起動する（`subagent_type` は `forge:rules-query-worker`）。prompt に書くのは、検索 ID だけである。依頼の中身・親の文脈を重ねない。
@@ -327,11 +321,12 @@ M-05 は AI で実現する。
 
 ### 8.9 旧設計書との関係 DLID-enxqx6yrwa65
 
-[DES-001][des-001] §6 の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、DES-001 §6 の当該記述を、本書への参照に改める。
+[DES-001 §6][DLID-4037xyweqrx7] の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、その記述を本書への参照に改める。
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-001]: DES-001_forge_query_abstraction_design.md "c62cefab8b3b DLID-d9fpywv4txra"
-[des-024]: DES-024_skill_script_layout_design.md "b3d82d8c8cd7 DLID-ckbysbfdrsv5"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "5f4d1aa26013 DLID-rzp2zxe38068"
+[DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "d492f550931a DLID-hd1qxqjh75zb"
+[DLID-4037xyweqrx7]: DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7 "7720ab3f4f14 DLID-4037xyweqrx7"
+[des-024]: DES-024_skill_script_layout_design.md "16d2c082746c DLID-ckbysbfdrsv5"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "8abc04071c1c DLID-rzp2zxe38068"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [adr-091]: ../adr/ADR-091_forge.md "d318c7706d7a DLID-9byg0qbksas5"

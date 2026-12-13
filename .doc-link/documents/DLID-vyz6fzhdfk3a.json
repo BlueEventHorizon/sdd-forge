@@ -1,24 +1,24 @@
 {
-  "applied_hash": "4d29f17e55662e52e1245181b9339e7e217840b1a7da6291eb5e2ea084882e5e",
-  "content_hash": "4d29f17e55662e52e1245181b9339e7e217840b1a7da6291eb5e2ea084882e5e",
+  "applied_hash": "e4d9f1edd376ccde36ff9dd53e26b734bf40647759ae578faf98ce89c88d8475",
+  "content_hash": "e4d9f1edd376ccde36ff9dd53e26b734bf40647759ae578faf98ce89c88d8475",
   "doc_link_id": "DLID-vyz6fzhdfk3a",
   "keywords": [
     "agenda",
+    "agenda_wrapper.py",
+    "agenda_store.py",
+    "agenda_schema.py",
     "agenda.json",
-    "agenda_store",
-    "agenda_wrapper",
-    "structural judgment",
-    "decision",
-    "content_version",
+    "構造判断",
+    "状態遷移",
     "last_changed_fields",
-    "consult",
-    "state transition"
+    "content_version",
+    "再描画"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
-  "purpose": "Design of the agenda mechanism: JSON-based recording, state transition rules, and automatic display regeneration for items (review findings, discussion points) handled by consult.",
+  "purpose": "CLI から受け取った議題を記録し、状態遷移と決着を判定する agenda 機構のデータ保存層、および表示層を呼び出す境界を定める。",
   "references": [
     {
       "check": {
@@ -27,8 +27,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "document",
-      "position": 2,
-      "recorded_content_hash": "2782ba223e7b",
+      "position": 1,
       "recorded_path": "DES-077_agenda_display_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -36,17 +35,81 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/consult/agenda/design/NOTES_open_design_questions.md",
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
         "result": "match",
         "scope": "docs/specs/consult/agenda/design"
       },
-      "kind": "document",
-      "position": 4,
-      "recorded_content_hash": "5800bff02e73",
-      "recorded_path": "NOTES_open_design_questions.md",
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "DES-077_agenda_display_design.md#31a-重大度は絵文字ではなくパステル配色--テキストラベルで表す-dlid-h3hyw6q2h0k3",
       "source_section_id": null,
-      "target_doc_id": "DLID-n11844q5g8qn",
-      "target_section_id": null
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-h3hyw6q2h0k3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-gmcgrtf5m2js"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "DES-077_agenda_display_design.md#33-状態欄の導出独立フィールドを持たない-dlid-s0h8dynx7kf8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-s0h8dynx7kf8"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "DES-077_agenda_display_design.md#42-採用方式-世代番号の比較による全体再読み込み-dlid-s8t7ab2se581",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-s8t7ab2se581"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "DES-077_agenda_display_design.md#5-テスト設計-dlid-ps0be4pzpnf0",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-ps0be4pzpnf0"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md#fnc-004-ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-mpxqmkdqyk0g"
     },
     {
       "check": {
@@ -54,27 +117,12 @@
         "result": "match",
         "scope": "docs/specs/consult/design"
       },
-      "kind": "document",
-      "position": 3,
-      "recorded_content_hash": "259a88a9ae6e",
-      "recorded_path": "../../design/DES-078_consult_dialogue_flow_design.md",
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../../design/DES-078_consult_dialogue_flow_design.md#8-未確定事項-dlid-3px7cfx6a0ne",
       "source_section_id": null,
       "target_doc_id": "DLID-s3cjh3q3c0vc",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-        "result": "match",
-        "scope": "docs/specs/consult/requirements"
-      },
-      "kind": "document",
-      "position": 0,
-      "recorded_content_hash": "eb96c6c44106",
-      "recorded_path": "../../requirements/REQ-017_consult_skill.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": null
+      "target_section_id": "DLID-3px7cfx6a0ne"
     },
     {
       "check": {
@@ -82,69 +130,56 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 1,
-      "recorded_content_hash": "5e005e953f6d",
-      "recorded_path": "../../../forge/design/DES-066_review_body_design.md",
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": null
+      "target_section_id": "DLID-p668xr30n7my"
     }
   ],
   "sections": [
     {
-      "content_hash": "01a89552cee4f249febf5426856a0d7d6be169994dde50dd1bc836f4768f6fd2",
-      "heading": "4.1 機密情報の扱い（NFR-005）",
-      "position": 9,
-      "section_id": "DLID-g086ebx0z4sr"
-    },
-    {
-      "content_hash": "05c7ac0083e3c94e88cd671a56a5eb47aab3427e25f5e45278ea817223c1799e",
-      "heading": "個数を 1 つに置く理由（`consult` 起点）",
-      "position": 18,
-      "section_id": "DLID-7enywg1cby7d"
-    },
-    {
-      "content_hash": "0c43b6ae005474919c39e2eba5a946782af3842672fc45292d1bb71d24755df5",
-      "heading": "7. 置き場・個数・寿命設計（NFR-003）",
-      "position": 17,
-      "section_id": "DLID-9j1zv12z3263"
-    },
-    {
-      "content_hash": "1a2db8e8451ff3b39d1c3737bc222a6686772cdf344e1deb9f881a2811b288e0",
-      "heading": "直前の更新の一意性（`last_changed_fields`）",
-      "position": 7,
-      "section_id": "DLID-2zcdhf2gg9tx"
-    },
-    {
-      "content_hash": "1b4676399179814ba85a6d04e2a50e4c30218ca114625591cfe24d4429d1a017",
+      "content_hash": "12f78c97893b63e639fe5c7aefd206886c50b903b3100b4d9a4dcd5b8a52ad31",
       "heading": "8.1 再描画のトリガー（呼び出し側から独立させる）",
       "position": 20,
       "section_id": "DLID-f8rj3w7wjrzr"
     },
     {
-      "content_hash": "1caff4d03947543d14ee93ddbf02d1bd332c8b85eba0ffb8b84c84771a6e030a",
-      "heading": "9. テスト設計",
-      "position": 21,
-      "section_id": "DLID-nv5b7c2xgds6"
+      "content_hash": "16e4951373d6f99107e48398f759a3617cb69e2a5d339d18182257fcd5bed89b",
+      "heading": "直前の更新の一意性（`last_changed_fields`）",
+      "position": 7,
+      "section_id": "DLID-2zcdhf2gg9tx"
     },
     {
-      "content_hash": "23dd0a7c90fb821938e263dda4963057c02ad4a9d6578a0161f9b83cf72b46c0",
-      "heading": "5. 状態遷移設計",
-      "position": 10,
-      "section_id": "DLID-x5ctrr7x5rx0"
+      "content_hash": "1ae0bafa1c107aeccc3b130f45c1bd969bc3f965662e5aa433c8860813b94c0f",
+      "heading": "3.2 クラス図",
+      "position": 5,
+      "section_id": "DLID-c9ves6s5g96q"
     },
     {
-      "content_hash": "2c2453a25e972c38f437760f172ff1f8c5b1329db479dbbee76724bdf5b05732",
-      "heading": "11. 使用する既存コンポーネント",
-      "position": 23,
-      "section_id": "DLID-jc0mdvna3ek6"
+      "content_hash": "23a1514641b6a47d492ab62863e2ad38a6cd738aa76c993afe6faef8fd13b236",
+      "heading": "5.2 構造判定（FNC-012）の単位",
+      "position": 13,
+      "section_id": "DLID-a46n73dhbfp7"
     },
     {
-      "content_hash": "3f378ffec9f7cde0d29ba0e2b044d57e7a15b7e8f41f00997b2f92115103e890",
+      "content_hash": "2408db9dff391d0ac8bca836a63b13eeb102272877a7ab404b28d84b35c4eba5",
       "heading": "DES-075 agenda 機構 設計書",
       "position": 0,
       "section_id": "DLID-3zd2m1y0wq5m"
+    },
+    {
+      "content_hash": "24638402f7f236e88079bda83a6c078e3b9435e698e93e586d5539e95047e96c",
+      "heading": "3.1 モジュール一覧",
+      "position": 4,
+      "section_id": "DLID-64pxgpdexpzh"
+    },
+    {
+      "content_hash": "2dcfb36900baa7afe3961fa211ef165eb274ba913a03ce58cb557f8905bd5a86",
+      "heading": "6.2 正常系のコマンド・関数呼び出し順序",
+      "position": 16,
+      "section_id": "DLID-b5kphwpnwtty"
     },
     {
       "content_hash": "46920136cdc207aa84ac6057b2bd39d057b758a184c1abd5a7a2b3e09a6a98ed",
@@ -153,46 +188,46 @@
       "section_id": "DLID-jh4wwxwmr12b"
     },
     {
-      "content_hash": "4b35d105d231cd96b7dfe23a8753b923a27fc3898c0035622428f884ad5033ff",
-      "heading": "3.1 モジュール一覧",
-      "position": 4,
-      "section_id": "DLID-64pxgpdexpzh"
+      "content_hash": "4e75f21fea7f5700c073bfe9d2581dfaf2a97cfa50aef31b4cb5efea0dd04167",
+      "heading": "6. 入力インターフェース設計（FNC-005・NFR-006）",
+      "position": 14,
+      "section_id": "DLID-qfhrzrrmv0w9"
     },
     {
-      "content_hash": "4f05657568789305fc3cd819e4e342aa16559fa9ae25f9cda2bffb5364daee8a",
+      "content_hash": "68e70a567059787ca2b7c9ac7c71f707651481101c791a8edea921dd7f9bfa31",
+      "heading": "個数を 1 つに置く理由",
+      "position": 18,
+      "section_id": "DLID-7enywg1cby7d"
+    },
+    {
+      "content_hash": "76e981bbf5f05e7ecc2f4a482803b593e9dd9dc2897dd002d24ac916e664117a",
+      "heading": "11. 使用する既存コンポーネント",
+      "position": 23,
+      "section_id": "DLID-jc0mdvna3ek6"
+    },
+    {
+      "content_hash": "857d6d9dcc23fc554eeb635ea8837700f0fca6f24336ba0ad5a4e2f30464c73e",
       "heading": "10. FNC-004 充足の測定方法",
       "position": 22,
       "section_id": "DLID-as3acm82nvgv"
     },
     {
-      "content_hash": "5c44b92b4179fd7e20517721421b2d1dab23d93ff6cf1e458c7161aeaa7a9b04",
-      "heading": "5.2 構造判定（FNC-012）の単位",
-      "position": 13,
-      "section_id": "DLID-a46n73dhbfp7"
-    },
-    {
-      "content_hash": "81b36850328d0d358e2f5b90d4134f0569b7d221f31d4759eedc68c23a77b3f3",
+      "content_hash": "86699fdd3fdb90c015f070e2c1bcc32f9be144efad599dcc42b7ace726358314",
       "heading": "2. アーキテクチャ概要",
       "position": 2,
       "section_id": "DLID-t0rx0x4p1spy"
     },
     {
-      "content_hash": "891db8ab797c525388bf1c6b0c69c7fb066f8262f433efdd12e1745a8a43b741",
-      "heading": "6.2 正常系のコマンド・関数呼び出し順序",
-      "position": 16,
-      "section_id": "DLID-b5kphwpnwtty"
+      "content_hash": "8955e00e32c13e087e72c322025e0c92f8404277fe685de15159213ac94cdc71",
+      "heading": "5.1 遷移の必要条件（FNC-008）",
+      "position": 11,
+      "section_id": "DLID-58fjknx8x76s"
     },
     {
-      "content_hash": "8e75d418dd0f0211640fd3df5e7544071ff85bc063a2d19e59d2ffc968871a2f",
-      "heading": "8. 表示生成設計（agenda:REQ-021）",
-      "position": 19,
-      "section_id": "DLID-jqxg5zgkyk5y"
-    },
-    {
-      "content_hash": "92409b59dec8237e53b3a687d081ae24f9cc0755650b9b8b57b581185717bc54",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-asm2r76v348f"
+      "content_hash": "99df02f8efd740f8b5bd06082f667b69a911a0cd1d9f91dac6b119efb404bbc5",
+      "heading": "4. データ設計（スキーマ）",
+      "position": 6,
+      "section_id": "DLID-k0e7merjnkkq"
     },
     {
       "content_hash": "9dc75cbf984a4ab2c5205fa5b0f6c0893f3cb9038685ca3b05e160c02d537fb9",
@@ -201,62 +236,70 @@
       "section_id": "DLID-dqgzt9xagwxw"
     },
     {
-      "content_hash": "a1aea596984ee291d2de62a0a4444ecfa89cf47f97442b812140c334892c3d04",
-      "heading": "4. データ設計（スキーマ）",
-      "position": 6,
-      "section_id": "DLID-k0e7merjnkkq"
-    },
-    {
-      "content_hash": "a90921987994f87adb18a00a36f2521780f9abe35d3ccd9e49c271953b406f6c",
-      "heading": "5.1 遷移の必要条件（FNC-008）",
-      "position": 11,
-      "section_id": "DLID-58fjknx8x76s"
-    },
-    {
-      "content_hash": "ad6ec68309613f7e506cce21eebc82011e841ac5e0bfae5ba1e2e61329a26d51",
-      "heading": "3.2 クラス図",
-      "position": 5,
-      "section_id": "DLID-c9ves6s5g96q"
-    },
-    {
-      "content_hash": "ecdef080b50edb68f07735087a85534546cf6342eb76cd589d18288396293dcd",
-      "heading": "3. モジュール設計",
-      "position": 3,
-      "section_id": "DLID-ce5w7w9xbz9p"
-    },
-    {
-      "content_hash": "f011f27f39a5ddd72af645de6d589c8724b27b4f490c75ab6b5379149b25091b",
+      "content_hash": "9fe72022a6d151b6fc9c7145c4d32996800af3063ffb3a3e0895694a23a37a4a",
       "heading": "6.1 `record`のセマンティクス（1 回 1 値）",
       "position": 15,
       "section_id": "DLID-vfmbeh1t5xvj"
     },
     {
-      "content_hash": "fc93db934a4a3ba9d50eaf85f59216892f25ffafcd730980a0ec236bc559cf7f",
-      "heading": "6. 入力インターフェース設計（FNC-005・NFR-006）",
-      "position": 14,
-      "section_id": "DLID-qfhrzrrmv0w9"
+      "content_hash": "a82340762b5e9a62ad33ecf8ec9daeb5643b03ebb04e4f5154fb6ea0b367f30d",
+      "heading": "8. 表示生成設計（agenda:REQ-021）",
+      "position": 19,
+      "section_id": "DLID-jqxg5zgkyk5y"
+    },
+    {
+      "content_hash": "b260702c1a0ef4da709c489a0dd77857052105777d6748b9e79cbcca5fea9b59",
+      "heading": "9. テスト設計",
+      "position": 21,
+      "section_id": "DLID-nv5b7c2xgds6"
+    },
+    {
+      "content_hash": "bd8ea7e1b4cfee6f1e2aeffc3c2b3f72a9871b01d67eed7f5f391c8e9ef76a79",
+      "heading": "5. 状態遷移設計",
+      "position": 10,
+      "section_id": "DLID-x5ctrr7x5rx0"
+    },
+    {
+      "content_hash": "c3e02cccaeb4c0098b671e360bb894a031141b96c7585205d18169814836b071",
+      "heading": "4.1 機密情報の扱い（NFR-005）",
+      "position": 9,
+      "section_id": "DLID-g086ebx0z4sr"
+    },
+    {
+      "content_hash": "d18781062473b25cdcdaef58f3bf34d83ee747185afac17dc8caa16ec13abdb3",
+      "heading": "3. モジュール設計",
+      "position": 3,
+      "section_id": "DLID-ce5w7w9xbz9p"
+    },
+    {
+      "content_hash": "e570d362d4dd203a5af39ba5b07d2837e8ea36e40e8cb795e734b1da351cb51e",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-asm2r76v348f"
+    },
+    {
+      "content_hash": "e5f5295459141083973fa401ca5aa8d95afe577675f628d92cc0e73f84a25895",
+      "heading": "7. 置き場・個数・寿命設計（NFR-003）",
+      "position": 17,
+      "section_id": "DLID-9j1zv12z3263"
     }
   ],
   "summary": [
-    "Architecture: consult calls agenda_wrapper, which calls agenda_store, which auto-invokes agenda_render",
-    "Module list and responsibilities for wrapper, store, render, schema",
-    "Data schema of agenda.json: content_version, config, structural_judgment, items, decision",
-    "State representation without status field: settled when decision by/outcome/reason are all non-empty",
-    "last_changed_fields uniqueness: only the latest write is marked across the record",
-    "Transition prerequisites and structural judgment re-requirement when adding new items",
-    "CLI input interface: start, record (one value per call), next, pending, finish",
-    "Storage location, count, and lifetime per origin (review, consult)",
-    "Automatic re-render trigger after writes and failure handling",
-    "Test design and FNC-004 measurement method"
+    "agenda_wrapper.py が入力境界、agenda_store.py が記録の読み書き、agenda_schema.py が遷移契約を担い、表示層は agenda.json の契約を共有する。",
+    "agenda.json に設定、構造判断、議題、決着、直前の変更を保存する。content_version は書き込みごとに増え、last_changed_fields は記録全体で直前の書き込みだけを表す。",
+    "項目への値追加には構造判断が必要で、decision.* の記録には更新後の項目に非空の background と essence が必要。新規項目の追加と追加後の集合に対する構造判断は一体で保存する。",
+    "独立した状態語彙を設けず、decision.by・decision.outcome・decision.reason がすべて非空なら決着済みとし、同じ条件で次項目と残件を求める。",
+    "CLI は start・record・pending・next・finish を公開する。start は combined 配列を持つ JSON を、3 形の record は 1 回につき 1 値を標準入力から受け取る。",
+    "CLI は --origin review のみを受け付け、Git ルートの .temp/forge/review/agenda.json を使う。現行の review との連動はなく、finish は全項目が決着した場合のみ記録と表示生成物を削除する。",
+    "JSON の書き込み成功後に agenda_render.py が agenda.html と agenda_state.js を再生成する。再描画に失敗しても記録を戻さず status: partial を返す。",
+    "機密情報の検知・除外・マスキングは呼び出し側が担い、保存層と表示層は受け取った値を判定しない。",
+    "保存と遷移の単体テスト、一連の CLI 操作と表示追従の統合テスト、従来の手書き方式と AI の生成文字数を比較する測定方法を定める。"
   ],
   "tasks": [
-    "Implementing agenda_wrapper, agenda_store, agenda_schema",
-    "Modifying the agenda.json schema",
-    "Changing state transition or settlement rules",
-    "Adding record forms or CLI commands",
-    "Writing tests for the agenda store",
-    "Designing consult integration with agenda",
-    "Reviewing agenda design documents"
+    "agenda の CLI 入力、JSON 保存、項目更新や新規追加を実装・変更する。",
+    "構造判断、決着条件、次項目・残件の算出、記録の削除条件を確認する。",
+    "保存層と表示層の接続、表示の再生成、再描画失敗時の挙動を確認する。",
+    "agenda の単体・統合テストを設計し、AI 生成文字数の削減を測定する。"
   ],
   "title": "DES-075 agenda 機構 設計書"
 }

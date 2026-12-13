@@ -15,8 +15,8 @@ import tempfile
 from pathlib import Path
 
 
-#: 計画書の top-level キー。計画書は要件との対応も要件の状態も持たない。要件と設計の対応の
-#: 正本は設計書のリンク、設計とタスクの対応の正本は `tasks[].design_section_ids` である
+#: 計画書の top-level キー。計画書は要件との対応も要件の状態も持たない。要件と設計の対応は
+#: 設計の節に直書きされた要件の識別子、設計とタスクの対応は `tasks[].design_section_ids` が持つ
 #: （DES-074）。
 TOP_LEVEL_KEYS = {"tasks"}
 

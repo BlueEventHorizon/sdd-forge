@@ -1,37 +1,55 @@
 {
-  "applied_hash": "5207edeee42ee4bc2ef5263d4703448ab26cec5e0f3b6d1d9474aa8f29b516d4",
-  "content_hash": "5207edeee42ee4bc2ef5263d4703448ab26cec5e0f3b6d1d9474aa8f29b516d4",
+  "applied_hash": "8ffaa2db7a4fbb6025d62420f1ecd130cf501c6b45907c80988b1fae01eb14f1",
+  "content_hash": "8ffaa2db7a4fbb6025d62420f1ecd130cf501c6b45907c80988b1fae01eb14f1",
   "doc_link_id": "DLID-40n3c780ae20",
   "keywords": [
-    "migration",
-    "version migration",
-    "pipeline",
-    "rollback",
-    "idempotence",
-    "version detection",
-    "MIGRATIONS registry",
+    "段階的マイグレーション",
+    "バージョン検出",
+    "パイプライン原則",
+    "冪等性",
+    "元データ非破壊",
+    "将来バージョンスキップ",
+    "MIGRATIONS",
     "CURRENT_VERSION",
-    "Open-Closed principle",
-    "doc_structure"
+    "apply_migrations",
+    ".doc_structure.yaml"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/version_migration_spec.md",
-  "purpose": "Specification for implementing stepwise migration of versioned data formats, defining the pipeline principle, function conventions, error handling, version detection, extension steps, and test requirements.",
+  "purpose": "バージョン付きデータ形式を、元データを壊さずに現行形式へ段階的に変換するための実装規約とテスト要件を定める。",
   "references": [],
   "sections": [
     {
-      "content_hash": "16453db23a9b6308e5422c3f66e9322752d4a5048418bc6e4c5060d6a5c29a15",
-      "heading": "エラーハンドリング",
-      "position": 4,
-      "section_id": "DLID-zgkbhw6v0ty8"
+      "content_hash": "17933ca7fb6dc51f66539070c2b1879359450c20d2578cdea3ae0ccd0638dd55",
+      "heading": "実装パターン",
+      "position": 5,
+      "section_id": "DLID-qxjgb9e7vers"
     },
     {
       "content_hash": "2d72ae29b56d1661681015b81864a4e2c09c24eba2eb219509b789b9e2a9e6cb",
       "heading": "バージョン検出",
       "position": 10,
       "section_id": "DLID-5nv98cmd3dss"
+    },
+    {
+      "content_hash": "2eb67141026aa68abce8b5d00d64b0063135247718e6d709174291fb548cecf0",
+      "heading": "バージョンマイグレーション実装仕様",
+      "position": 0,
+      "section_id": "DLID-8r9zbf3bdtc3"
+    },
+    {
+      "content_hash": "31e595ad05227672f79b81f95c982a20177dbef5345364082dfcb1a703ac5350",
+      "heading": "エラーハンドリング",
+      "position": 4,
+      "section_id": "DLID-zgkbhw6v0ty8"
+    },
+    {
+      "content_hash": "3de8ad9f4b4cbc1efc7eafb551a81696bafe0079efc070acd8d6f39bf70cb5db",
+      "heading": "テスト要件",
+      "position": 12,
+      "section_id": "DLID-efsbsbj6rwx1"
     },
     {
       "content_hash": "56cdeea5a729d79f300cf7ef5c3ba082ed7ec6231bb0d8b7b547ee4aefded6aa",
@@ -52,13 +70,7 @@
       "section_id": "DLID-gsbag2863hg6"
     },
     {
-      "content_hash": "93d9dd76fec3184531992d4fd1bc2653fe89ec4b413a083dc9b2db584ace192b",
-      "heading": "実装パターン",
-      "position": 5,
-      "section_id": "DLID-qxjgb9e7vers"
-    },
-    {
-      "content_hash": "a2e9b8f540d73e90b49266f8abdd99fcaf88a91d1df3c3994019c845ea2e4ab0",
+      "content_hash": "963d641fde967933cda25acd9f7eb5feff2147fcce033f3d2fcd085751b7dbe7",
       "heading": "基本原則",
       "position": 1,
       "section_id": "DLID-ttpgw3tfxbpw"
@@ -70,13 +82,7 @@
       "section_id": "DLID-dr4naegzybrd"
     },
     {
-      "content_hash": "b660dfd2e8f3426e9ce12cf5ddc62727aa60396751c128e51713d9c0e687c097",
-      "heading": "テスト要件",
-      "position": 12,
-      "section_id": "DLID-efsbsbj6rwx1"
-    },
-    {
-      "content_hash": "b9a96d44f26fc0e13919adb77358960525b0c24255a59235efe8c557cef2fbc0",
+      "content_hash": "bc8039c1454b366950b165d96a869cc808517a94c332a2dbee32b3ccf41990bf",
       "heading": "コアロジック",
       "position": 7,
       "section_id": "DLID-xkcz09xccnkd"
@@ -94,12 +100,6 @@
       "section_id": "DLID-0e0p9n8f3qn5"
     },
     {
-      "content_hash": "d6b69a217d71241d18f78aa6560272dadb68eeb8e73080d488d2ad74a93ff476",
-      "heading": "バージョンマイグレーション実装仕様",
-      "position": 0,
-      "section_id": "DLID-8r9zbf3bdtc3"
-    },
-    {
       "content_hash": "e399ede05d4419abc29e31a0be0401202b0cfbb8cc4ada19ec3d604c4367fe05",
       "heading": "マイグレーション関数の規約",
       "position": 3,
@@ -107,24 +107,20 @@
     }
   ],
   "summary": [
-    "Pipeline principle: each migration takes the previous step output, even when skipping versions",
-    "Migration function conventions: one input one output, idempotent, no side effects, non-destructive",
-    "Error handling: roll back to original on failure, skip future versions, treat undetected version as v1",
-    "Implementation pattern: CURRENT_VERSION constant and MIGRATIONS registry keyed by target version",
-    "Core apply_migrations logic with ascending application and rollback in Python",
-    "Migration function examples for dict data and text-based string transformation",
-    "Self-describing version detection via YAML comment, YAML field, or JSON field",
-    "Procedure for adding a new version following the Open-Closed principle",
-    "Test requirements table covering conversion, multi-step, idempotence, rollback, future version, detection failure",
-    "Implementation example: forge doc_structure migration script"
+    "各変換関数は直前のステップの出力を受け取り、バージョンを飛ばす場合も中間ステップを経由する。",
+    "変換関数は1入力1出力とし、同じ入力には同じ出力を返し、副作用を起こさず入力を直接変更しない。",
+    "変換中の例外は呼び出し元へ伝播させ、全段が成功した場合にだけ保存する。失敗時は元ファイルを変更しない。",
+    "CURRENT_VERSION と、ターゲットバージョンをキーとする MIGRATIONS を使い、apply_migrations で対象の変換を昇順に適用する。",
+    "データ内のバージョンは YAML のコメントやフィールド、JSON のフィールドに埋め込む。検出できなければ v1 として扱い、現行より新しい場合は変換しない。",
+    "フィールドの改名・削除・追加と、コメント行を保持するための文字列変換の実装例を示す。",
+    "新バージョンの追加では変換関数を新設して登録し、CURRENT_VERSION を更新する。既存の変換関数は変更しない。",
+    "単段・多段変換、冪等性、変換失敗、将来バージョンのスキップ、バージョン検出失敗のテスト要件を示す。",
+    "forge の .doc_structure.yaml を変換する実装例を示す。"
   ],
   "tasks": [
-    "Implementing a versioned data format migration",
-    "Adding a new version migration function",
-    "Writing tests for migration logic",
-    "Implementing version detection for YAML or JSON data",
-    "Reviewing migration code for rollback and idempotence",
-    "Modifying doc_structure migration script"
+    "バージョン付きデータ形式の移行処理やバージョン検出を設計・実装する。",
+    "既存のマイグレーションに新バージョンの変換を追加する。",
+    "多段変換や異常時のデータ保全に関するテストを作成・レビューする。"
   ],
   "title": "バージョンマイグレーション実装仕様"
 }

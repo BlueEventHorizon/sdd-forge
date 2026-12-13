@@ -291,7 +291,7 @@ class DependencyPropagationTest(unittest.TestCase):
 
 class NoRequirementStateTest(unittest.TestCase):
     def test_completed_returns_only_task_results(self):
-        """要件の状態は書かない（設計書のリンクとタスクの状態から求める）。"""
+        """要件の状態は書かず、遷移したタスクの結果だけを返す。"""
         plan = _plan([_task("T1", "in_progress")])
         updated, result, errors = transition_plan(plan, "completed", ["T1"])
         self.assertEqual(errors, [])

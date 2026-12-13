@@ -487,18 +487,19 @@ commit の確認フローを担うスキルが available-skills にあるとき�
 
 ### 7.3 差分開発の merge 案内
 
-7.2 で「すべて完了した」とき、または 1.3 で `units` が空かつすべてのタスクが完了だったときだけ行う。後者では 2.4 を経ていないため、`doc-structure` を、`args` を `dir-of doc_type=design feature={feature}` と `dir-of doc_type=requirement feature={feature}` として呼び、feature の設計書と要件定義書の置き場を求めて、判定の対象にする。2.4 で `design_docs` と `requirement_docs` に分類した文書（後者では上記の置き場）が、差分 feature の一時マーカー（`feature_type: temporary-feature`）を持つかを、次の script で判定する。
+7.2 で「すべて完了した」とき、または 1.3 で `units` が空かつすべてのタスクが完了だったときだけ行う。どちらの経路でも `doc-structure` を `dir-of doc_type=design feature={feature}` と `dir-of doc_type=requirement feature={feature}` で呼び、当該 feature の設計書と要件定義書の置き場を求める。タスクの必読文書は判定に使わない。
+
+置き場を解決できないときは、返された理由と、merge の要否は利用者の判断に委ねる旨を報告する。解決できたら `feature_applied` が `true` の置き場だけを次の script に渡す。両方とも `false` なら当該 feature の置き場が無いため、merge は案内しない。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths {設計書・要件定義書のパス}...
-# 1.3 から進んだときは --paths の代わりに --dirs {設計書の置き場} {要件定義書の置き場}
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --dirs "{当該 feature の置き場}" ...
 ```
 
 - **終了コード 0 かつ `any_marker` が `true`** → 差分開発である。実装を経て新旧の仕様を 1 つへ統合する段階に入ったため、報告に merge の案内を含める（`${CLAUDE_PLUGIN_ROOT}/docs/additive_development_spec.md` §4。merge は自動で実行しない）
 - **終了コード 0 かつ `any_marker` が `false`** → merge の案内は含めない
 - **終了コード 1** → JSON の `errors` をそのまま利用者に伝え、merge の要否は利用者の判断に委ねる旨を報告に含める。推測で「差分開発ではない」としない
 
-差分開発と判定したときは、7.2 の報告に続けて次を示す（示すのはユーザー入力のコマンド例であり、本スキルから merge-specs を起動しない）:
+差分開発と判定したときは、完了の報告に続けて次を示す（示すのはユーザー入力のコマンド例であり、本スキルから merge-specs を起動しない）:
 
 ```
 {feature} は差分開発です。旧仕様は実装期間中に据え置かれているため、新しい仕様と食い違っています。

@@ -1,32 +1,26 @@
 {
-  "applied_hash": "006bbbe6529de40f95f1adf62d008626cc77f9feb5fac957eed71405bd9beb69",
-  "content_hash": "006bbbe6529de40f95f1adf62d008626cc77f9feb5fac957eed71405bd9beb69",
+  "applied_hash": "98b8dc077eaf13069a83bcb1639d07312e1da3f8be4aa5e556c0f7197bf66ff0",
+  "content_hash": "98b8dc077eaf13069a83bcb1639d07312e1da3f8be4aa5e556c0f7197bf66ff0",
   "doc_link_id": "DLID-6m16v4qqxjf4",
   "keywords": [
-    ".forge.yaml",
+    ".claude/.forge.yaml",
     "forge_settings.py",
-    "settings file",
+    "プロジェクト設定",
+    "設定セクション",
+    "スキーマの所有",
+    "YAML サブセット",
     "SettingsError",
-    "YAML subset",
-    "configuration section",
-    "default behavior",
-    "forward compatibility",
-    "load",
-    "section"
+    "未知セクション",
+    "前方互換",
+    "既定動作"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
-  "purpose": "Defines the container conventions of the optional .claude/.forge.yaml settings file: placement, structure, reading boundary, error handling, and tests. Does not define individual setting values.",
+  "purpose": "プロジェクトごとに forge の挙動を調整する任意の設定ファイル .claude/.forge.yaml の配置・構造・読み取り・エラーの扱いを定める。",
   "references": [],
   "sections": [
-    {
-      "content_hash": "0d48a6480274601262a647b95b6a7a56afc75271a0a2c7de45efe28f74223684",
-      "heading": "2. 設計方針",
-      "position": 3,
-      "section_id": "DLID-4ejt5h6mzeqc"
-    },
     {
       "content_hash": "3e7113594483739a2dd5a6fcb5fd02bd69b57a235c5ac68ec0d70c2a6b15b19f",
       "heading": "2.5 ファイルの作成経路",
@@ -46,16 +40,16 @@
       "section_id": "DLID-720ywm155e0z"
     },
     {
+      "content_hash": "666c09b88050d5ad18f0d41370779f9999f2a1d64a5eb1830f9d2c73ae843ebb",
+      "heading": "2. 設計方針",
+      "position": 3,
+      "section_id": "DLID-4ejt5h6mzeqc"
+    },
+    {
       "content_hash": "824da374986ab0ce5443c1506c5bfb2d924bee781b9013ee38bfcd9a63dabd66",
       "heading": "3. テスト設計",
       "position": 9,
       "section_id": "DLID-6xapy0n0hg2c"
-    },
-    {
-      "content_hash": "84881444ec4caedf079d73202bfcf1c7feaaf1688d119b534a616c4b9fef769c",
-      "heading": "2.3 読み取り境界",
-      "position": 6,
-      "section_id": "DLID-cp3v4ykjemxv"
     },
     {
       "content_hash": "891a9a7913dca398ea1776322dcc1a5d64b82e8fa1a69032a4fd1cf9f3275afa",
@@ -64,42 +58,43 @@
       "section_id": "DLID-51xrkdgwbn4m"
     },
     {
+      "content_hash": "a823f2fc86a6b90e77dd2821975458f104ab48e598ab2ae52c5435b41b967d7b",
+      "heading": "DES-061 forge プロジェクト設定ファイル設計",
+      "position": 0,
+      "section_id": "DLID-1bdjs2zn211w"
+    },
+    {
       "content_hash": "acc59316c8cb32aed97b7709cdf82e0b97c3f69a56f1918f4e6c2a57314346b3",
       "heading": "2.2 スキーマの所有と衝突の回避",
       "position": 5,
       "section_id": "DLID-f40nzy2sq944"
     },
     {
+      "content_hash": "d33f48400ca14bca13e7dd4375f634bade55e85405d1f407e919c145d7f748bb",
+      "heading": "2.3 読み取り境界",
+      "position": 6,
+      "section_id": "DLID-cp3v4ykjemxv"
+    },
+    {
       "content_hash": "e635994a2590c7d9e84e383149591dbd22c5788660b26fd6a2be782617e99d55",
       "heading": "2.1 ファイルの規約",
       "position": 4,
       "section_id": "DLID-ygxj6xfs0h2k"
-    },
-    {
-      "content_hash": "f4adcb4b591a1f4fdb16fe361c4c86b353dc9661ad9c49c0f7e00df82e274efb",
-      "heading": "DES-061 forge プロジェクト設定ファイル設計",
-      "position": 0,
-      "section_id": "DLID-1bdjs2zn211w"
     }
   ],
   "summary": [
-    "Overview and relation to .doc_structure.yaml and .version-config.yaml",
-    "File conventions: optional, git-managed, top-level feature sections, unknown sections ignored",
-    "Schema ownership by feature design documents and section name collision avoidance",
-    "Default behavior must be defined for any new section",
-    "Reading boundary: forge_settings.py with a restricted YAML subset parser using the standard library",
-    "Public interface: load and section functions with value type rules",
-    "Error handling: missing file is normal, unparsable or unreadable is explicit SettingsError",
-    "Value validation is the responsibility of the consuming side",
-    "File creation is manual; a setup SKILL is out of scope",
-    "Test design for forge_settings.py"
+    ".claude/.forge.yaml は手書きで作成・編集し、git でチームに共有する任意ファイルとする。.doc_structure.yaml と .version-config.yaml は独立して維持する。",
+    "トップレベルを機能領域ごとの snake_case セクションとし、スキーマ・既定値・値の検証は各セクションを所有する設計が担う。",
+    "未知セクションは、ファイル全体が制約付き YAML サブセットで解析できる場合に、既知セクションの読み取りへ影響しない。",
+    "plugins/forge/scripts/forge_settings.py に読み取りを一元化し、標準ライブラリでネストした mapping・スカラー・文字列リスト・コメントを扱う。",
+    "公開 I/F は load(project_root) と section(project_root, name) に限定し、ファイルまたは対象セクションの不在は空 dict で表す。",
+    "読み取り不能・解析不能や対象セクションが mapping でない場合は SettingsError とし、解析エラーは行位置を示して設定本文の全文を出さない。",
+    "スカラーの型変換とリスト要素の文字列契約を定め、セクションの独立性、既定動作、対象外構文などのテストを示す。"
   ],
   "tasks": [
-    "Adding a new section to .claude/.forge.yaml",
-    "Reading forge settings from a script",
-    "Modifying forge_settings.py",
-    "Designing feature configuration for forge",
-    "Writing tests for the settings reader"
+    "forge のプロジェクト設定セクションを追加し、スキーマ・既定動作・所有境界を定義する",
+    "共有設定の読み取りや設定エラーの報告を実装・変更する",
+    "YAML サブセット、未知セクション、値の型、読み取り失敗のテストを設計する"
   ],
   "title": "DES-061 forge プロジェクト設定ファイル設計"
 }

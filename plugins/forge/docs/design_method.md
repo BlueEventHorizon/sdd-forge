@@ -112,7 +112,7 @@ AI のように結果が揺れる手段では、出力に何が含まれるか�
 - **タスクとの対応**: 計画書のタスクは、実現する設計の節を文書検索の識別子で指す。子を持たない見出しの節が、タスクに受けられる単位である。実装で実現する節がどのタスクにも指されていなければ、計画に落ちていない
 - **読まれ方**: タスクの必読に入った設計書は、基本設計・詳細設計ともに全文を読む。指された節はそのタスクが実現する設計の位置を示すものであり、読む範囲を限定するものではない
 - 基本設計の単位は場合によって決める。モジュール・機能の全体像のこともあれば、プロジェクト全体のアーキテクチャのこともある
-- 同じ feature のディレクトリにある基本設計の文書が、その feature の詳細設計の文書と組になる（[frontmatter_format.md §4.3][dl-vdnfsc]）。feature の外にある基本設計（プロジェクト全体など）は組にならず、読むべきタスクを計画で判断する
+- 設計書と組になる基本設計は、同じ feature 内にある（[frontmatter_format.md §4.3][dl-vdnfsc]）。feature の外にある基本設計（プロジェクト全体など）は組にならず、読むべきタスクを計画で判断する
 
 ### 2.4 要件の参照 dl-yrgrx8
 
@@ -335,5 +335,5 @@ Step 4 までに言葉で定めた設計を、実装できる厳密さまで詰�
 - 設計書の要件の識別子の直書き：タスクから設計の節を経て要件の節へ辿る経路。実装やテストが要件を漏れなく覆っているかの確認
 
 [document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "43caf0d69351 dl-81erxw"
-[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "88cafed866b1 dl-rr8076"
-[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "d5ded87c7941 dl-vdnfsc"
+[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
+[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"

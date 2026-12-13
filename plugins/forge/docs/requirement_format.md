@@ -19,7 +19,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 `feature_type: temporary-feature` を付与し、feature_note に①この文書が対象範囲における現在の仕様であり旧仕様の記述は置き換わっていること②旧仕様ファイルは書き換えず新規ファイル・新規ディレクトリへ切り出すこと③実装完了後に旧仕様との齟齬を解消する（merge）こと④同一スコープの内容は旧仕様側へ移しスコープが異なる内容は分離維持すること、の4点を記載する。frontmatter の正式な文言は [frontmatter_format.md §1.1][frontmatter-format-1-1] を参照。
 
-全文書種別（要件・設計・計画）の frontmatter 集約 SoT: [frontmatter_format.md][frontmatter-format]
+要件定義書と設計書の frontmatter の正本は [frontmatter_format.md][frontmatter-format] にある。計画書には frontmatter を付与しない。
 判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md §1][additive-development-spec-1]
 
 ---
@@ -61,7 +61,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 | 詳細 | `requirement_detail` | 個々の要件（機能要件・業務ルール・非機能要件・エラーケースなど）           | 設計書が識別子を直書きした節が読まれる |
 
 - 基本の単位は場合によって決める。プロジェクト全体の基本要件のこともあれば、モジュール・機能の要件の全体像のこともある
-- 同じ feature のディレクトリにある基本の文書が、その feature の詳細の文書と組になる（[frontmatter_format.md §4.3][dl-vdnfsc]）
+- 要件定義書と組になる基本の要件定義書は、同じ feature 内にある（[frontmatter_format.md §4.3][dl-vdnfsc]）
 - 既存の文書で、基本の内容と詳細の内容を一緒に書いているものは許容する
 - 要件定義書の、子を持たない見出しの節は、すべて要件漏れの検査で数えられる。どの設計書にも識別子が直書きされていない節は、要件漏れの候補になる。概要・用語など要件でない節も候補に出るが、要件でないと確かめて片づける（エラーではない）
 
@@ -160,12 +160,12 @@ spec_type: requirement_detail
 
 [spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
-[frontmatter-format]: frontmatter_format.md "561a19610951 DLID-jtc4qnjwbdxf"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
+[frontmatter-format]: frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
 [document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "43caf0d69351 dl-81erxw"
 [dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"
-[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "88cafed866b1 dl-rr8076"
-[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "d5ded87c7941 dl-vdnfsc"
-[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "a60c32d78b74 dl-yrgrx8"
+[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
+[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "546a43581727 dl-yrgrx8"

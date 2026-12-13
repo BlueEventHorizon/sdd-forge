@@ -167,7 +167,7 @@ class ValidatePlanSchemaTest(unittest.TestCase):
         self.assertTrue(any("tasks" in e for e in errors))
 
     def test_retired_traceability_keys_are_rejected(self):
-        """要件との対応と要件の状態は計画書に持たない（設計書のリンクとタスクの状態から求める）。"""
+        """要件と設計の対応を計画書に重ねて持たせない。"""
         for key in ("requirements_traceability", "design_traceability"):
             with self.subTest(key=key):
                 errors = plan_contract.validate_plan_schema(_valid_plan(**{key: []}))

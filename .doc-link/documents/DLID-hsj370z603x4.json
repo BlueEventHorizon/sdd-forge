@@ -1,24 +1,24 @@
 {
-  "applied_hash": "592ff7537fe8b61ddd6211e24421b315e96ae7f2df5cbe0fa0966379399ad30d",
-  "content_hash": "592ff7537fe8b61ddd6211e24421b315e96ae7f2df5cbe0fa0966379399ad30d",
+  "applied_hash": "932f15540cd5b6ef057c58ebc93f834e6964b09abf7a031002fa21bb86887753",
+  "content_hash": "932f15540cd5b6ef057c58ebc93f834e6964b09abf7a031002fa21bb86887753",
   "doc_link_id": "DLID-hsj370z603x4",
   "keywords": [
     "agenda",
-    "display layer",
-    "presentation",
-    "HTML",
-    "overview",
-    "change highlighting",
-    "generated output",
-    "record consistency",
-    "item identifier",
-    "requirements"
+    "表示層",
+    "議題項目",
+    "俯瞰可能性",
+    "残件",
+    "変更箇所の可視化",
+    "提示と記録の一致",
+    "識別子からの直接到達",
+    "生成物",
+    "HTML"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
-  "purpose": "Requirements for the agenda display layer that generates human-readable presentations from the agenda record, giving overview, change visibility, and consistency with the record.",
+  "purpose": "agenda の記録から人間が読める提示を生成する表示層を定め、記録の保存・状態管理と表示の責務を分離する。",
   "references": [
     {
       "check": {
@@ -62,12 +62,6 @@
   ],
   "sections": [
     {
-      "content_hash": "016f9d2c3085c3cb8ddcb298cdb9e5dca8b91c74b36672c571dd05803f0f241c",
-      "heading": "REQ-021 agenda 表示層 要件定義書",
-      "position": 0,
-      "section_id": "DLID-nb1h0s06p0nd"
-    },
-    {
       "content_hash": "0f9cfeab354346a83d8e3947c6d3c8ea5a3a0efe9e5efc52fdb6d4faf47007e9",
       "heading": "2.1 対象",
       "position": 5,
@@ -86,10 +80,22 @@
       "section_id": "DLID-yvvtp14pscfz"
     },
     {
+      "content_hash": "536cfb5b722495661d1a20255b447ad03da33e8d806ff90741f05dc0e6568f4e",
+      "heading": "5. 未確定事項",
+      "position": 15,
+      "section_id": "DLID-g93e2ykran8s"
+    },
+    {
       "content_hash": "55d8f7520a552a3c52f75db7d1cccfe3762dcd4007349b49365ac9de8a3c7fa3",
       "heading": "NFR-001: 提示は生成物であると読み取れる",
       "position": 14,
       "section_id": "DLID-esgfvdc3qqdb"
+    },
+    {
+      "content_hash": "5e97511b3a8e0cde1635216ed93e535590765723edd17cfedae77dc47aa1fb19",
+      "heading": "REQ-021 agenda 表示層 要件定義書",
+      "position": 0,
+      "section_id": "DLID-nb1h0s06p0nd"
     },
     {
       "content_hash": "807f663fef47518510efa335c59c3b7764b8ad5e4f125ab96ebc9ebf3daa81b4",
@@ -146,12 +152,6 @@
       "section_id": "DLID-kr6q98nabe64"
     },
     {
-      "content_hash": "ef15cf348e36770acb2c9eb344c7cbee7e5b5c328964e273f7b44f3ec2b31feb",
-      "heading": "5. 未確定事項",
-      "position": 15,
-      "section_id": "DLID-g93e2ykran8s"
-    },
-    {
       "content_hash": "fabecf0ccf661023d6c247fdf2c4f607565ae74bf938d3a929f331b754539710",
       "heading": "2. スコープ",
       "position": 4,
@@ -159,23 +159,19 @@
     }
   ],
   "summary": [
-    "Overview: separating display from storage to avoid boundary collisions in human text",
-    "Terminology follows the agenda record requirements; no new terms",
-    "Scope: presentation generated from records, overview, change visibility, consistency",
-    "Out of scope: storage, state management, timing of presentation, presentation etiquette, content correctness",
-    "FNC-001: one agenda shows all items, states, remaining count, including withdrawn items",
-    "FNC-002: changes from the last update are distinguishable",
-    "FNC-003/004: presentation generated from record; no AI direct writing; AI need not read presentations",
-    "FNC-005: direct access to an item by its identifier",
-    "NFR-001: presentation reads as a generated artifact",
-    "TBD-001 resolved: HTML adopted as the presentation format"
+    "記録の保存・状態管理はデータ保存層、提示の契機と問いの立て方は呼び出し側、提示の作法は consult の SKILL が担う。",
+    "全議題項目・各項目の状態・残件を一つのアジェンダで俯瞰でき、取り下げ・対象外の項目と扱わない理由も確認できるようにする。",
+    "直前の更新で変わった箇所を提示上で区別できるようにする。",
+    "提示は記録から生成して内容の一致を保ち、記録と提示への独立した書き込みや AI による提示の直接執筆を行わない。",
+    "AI が状態を知るために人間向けの提示を読み戻す必要がないようにする。",
+    "利用者が項目の識別子（番号）を指定して、その項目へ直接到達できるようにする。",
+    "提示自体から生成物だと判別できるようにする。",
+    "提示の形式には HTML を採用し、形式の選定理由・テンプレートの構造・更新方式は agenda:DES-077 が定める。"
   ],
   "tasks": [
-    "Designing or implementing the agenda HTML display",
-    "Reviewing agenda display requirements",
-    "Changing how consult presents agenda items",
-    "Implementing change highlighting in presentations",
-    "Writing tests for agenda presentation generation"
+    "agenda の表示層とデータ保存層・呼び出し側の責務境界を設計・確認する。",
+    "議題項目の俯瞰、更新箇所の可視化、項目への直接到達を実装・検証する。",
+    "提示と記録の一致、AI による提示の読み戻しの不要性、生成物であることの判別を確認する。"
   ],
   "title": "REQ-021 agenda 表示層 要件定義書"
 }

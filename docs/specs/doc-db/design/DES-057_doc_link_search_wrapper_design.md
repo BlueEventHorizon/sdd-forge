@@ -9,8 +9,6 @@ doc_link_id: DLID-5k6jt9qvf60d
 6 つの文書検索 wrapper（`query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-specs`、`update-db-links`、`resolve-db-ids`）は、doc-link の SKILL だけを呼んで検索・索引更新・参照の保守・識別子の解決を行う。
 検索基盤（doc-db か ToC）の選択と切り替えは doc-link が所有する。forge は、backend の順序も、可用性の判定も、doc-db との通信も持たない。
 
-[REQ-014][req-014] を実現する設計である。
-
 ## 2. 設計方針 DLID-g63kfqf53cbt
 
 ### 2.1 forge は検索基盤を知らない DLID-0y9pbwa6a15w
@@ -26,7 +24,7 @@ forge の wrapper が見るのは、doc-link が公開している結果の種�
 
 ### 2.2 doc-link の可用性は、起動できるかだけで決まる DLID-yq768xtzc2j6
 
-wrapper は、doc-link の可用性を事前に判定する処理を持たない。doc-link の SKILL を起動できなければ、導入状態の確認を促して明示エラーとし、他の手段で代替しない（[REQ-014][req-014] FNC-001）。
+wrapper は、doc-link の可用性を事前に判定する処理を持たない。doc-link の SKILL を起動できなければ、導入状態の確認を促して明示エラーとし、他の手段で代替しない（DLID-7h6e81ef5108、DLID-9zjt80f1secs）。
 
 #### バージョンを判定に使わない [CRITICAL] DLID-v5knsbhqryrz
 
@@ -34,9 +32,9 @@ wrapper は、doc-link の可用性を事前に判定する処理を持たない
 
 ### 2.3 設定の廃止 DLID-s1kgjnv5dn9t
 
-`.claude/.forge.yaml` の `doc_backend` セクションと、それを解決する処理は持たない。
+`.claude/.forge.yaml` の `doc_backend` セクションと、それを解決する処理は持たない（DLID-5m3c34j2p6sv）。
 
-- 未知のセクションは無視される規則（[DES-061][des-061]）のため、利用者のファイルに `doc_backend` が残っていても、読み込みは失敗しない。指定は効果を持たない
+- `.claude/.forge.yaml` 全体が [DES-061][des-061] の対応する YAML サブセットの範囲内なら、残っている `doc_backend` は未知のセクションとして無視され、指定は効果を持たない。`doc_backend` 内にサブセット外の構文があれば、設定ファイル全体の解析が失敗する
 - `forge_settings.py` はレビュー実行主体の解決が使うため残る。変わるのは、`doc_backend` を読む利用側が無くなることだけである
 
 ### 2.4 ToC への固定は、forge が書かず、案内する DLID-yf6pp0pcdgsv
@@ -44,7 +42,7 @@ wrapper は、doc-link の可用性を事前に判定する処理を持たない
 検索で取りこぼしを出さないことは規約である。doc-link が doc-db を使うと、結果は上位の件数に限られる。ToC に固定するには、利用者が doc-link の設定の入口（`doc-link:config-backend`）で `toc` を設定する。
 
 forge は、この設定ファイルを書かない。書くと、doc-link の内部の書式に依存し、書式の変更で壊れるためである。
-利用者向けの README が、その入口を使う手順を案内する。
+利用者向けの README が、その入口を使う手順を案内する（DLID-h379g03ajenq）。
 
 ## 3. アーキテクチャ DLID-kwfzbrhnj8yd
 
@@ -127,11 +125,11 @@ forge 内に、doc-link の索引を探索する script や、索引の生成日
 
 - **解決結果の検査は `locate_resolved_ids.py` の 1 か所だけで行う。** 結果を読む側（`start-implement` の必読収集）は、もう一度は検査しない
 - 見出しの判定は、`review/append_result.py` と同じ共通部品 `markdown_sections.py` を使う。見出しの判定を 2 か所に持たない
-- 解決できなかった DLID は、記録されたパスの外を探さず、そのとおり返す（[REQ-014][req-014] FNC-005）
+- 解決できなかった DLID は、記録されたパスの外を探さず、そのとおり返す（dl-yyhwf3）
 
 ### 3.4 参照の title の記入 dl-tetrc9
 
-`update-db-links` は、準備 CLI（`--no-format`）で category の対象を求め、doc-link の `check-links` を 1 回だけ呼ぶ。返った明細ファイルを `apply_link_titles.py` が読み、判断の要らない書き直しだけを行う（[REQ-014][req-014] FNC-006）。
+`update-db-links` は、準備 CLI（`--no-format`）で category の対象を求め、doc-link の `check-links` を 1 回だけ呼ぶ。返った明細ファイルを `apply_link_titles.py` が読み、判断の要らない書き直しだけを行う（dl-s4ksjn）。
 
 - title を持たないリンクの定義に、doc-link が示した title を書く
 - title を持つリンクのアンカーの不一致（`fragment_mismatch`）を、doc-link が示した現在のアンカーへ直す
@@ -147,13 +145,13 @@ forge 内に、doc-link の索引を探索する script や、索引の生成日
 
 query は `doc-link:query-docs` を 1 回呼ぶ。渡すのは ToC 識別キー（category の `rules` または `specs`）と検索のタスクだけである。対象指定は渡さない。doc-link は、索引を構築したときの対象指定を保存しており、それを使う。
 
-**query wrapper は索引を整備する手順を持たない**（[REQ-014][req-014] FNC-002）。索引の維持は `update-db-*`（§5）の責務である。
+**query wrapper は索引を整備する手順を持たない**。索引の維持は `update-db-*`（§5）の責務である。
 
-検索のタスクは必須である。SKILL は、`doc-link:query-docs` を呼ぶ前に、引数が空、または空白だけでないことを確かめる。空のときは、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（[REQ-014][req-014] FNC-002）。doc-link は空文字（`""`）だけを空と判定するため、SKILL が展開した後の記号だけの値（`<>` など）は通る。通れば、意味のない検索のタスクで文書を読みに行き、無関係な一覧が成功として返る。この検査は doc-link に任せられない。
+検索のタスクは必須である。SKILL は、`doc-link:query-docs` を呼ぶ前に、引数が空、または空白だけでないことを確かめる。空のときは、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（DLID-0s750xdjzg2m）。doc-link は空文字（`""`）だけを空と判定するため、SKILL が展開した後の記号だけの値（`<>` など）は通る。通れば、意味のない検索のタスクで文書を読みに行き、無関係な一覧が成功として返る。この検査は doc-link に任せられない。
 
 ### 4.2 鮮度の検査は doc-link が行う DLID-k0jbtzckvzn7
 
-doc-link は、検索の前に索引と現物の文書を照合する。古いときの扱いを、doc-link が利用者に確認し、再構築も doc-link が行う。wrapper は、この検査と確認に手を加えない（[REQ-014][req-014] BL-002）。
+doc-link は、検索の前に索引と現物の文書を照合する。古いときの扱いを、doc-link が利用者に確認し、再構築も doc-link が行う。wrapper は、この検査と確認に手を加えない（DLID-3twb17qrx0h3）。
 
 この経路の再構築では、DLID の付与（§5）が走らない。DLID の無い新しい文書は索引に入らず、doc-link がその文書を報告する。索引に入れるには `update-db-*` を実行する。
 
@@ -175,24 +173,24 @@ SKILL は、`doc-link:query-docs` の応答を次の 4 つに分ける。
 | 検索結果（文書の一覧。0 件を含む）が返った                       | 成功。出力形式へ整えて返す（§4.5）。返った通知を利用者へ伝える                                          |
 | 索引が未構築で、初回の構築が必要だと返った                       | 未整備。承認を得て、`update-db-*` に整備させる（§4.4）                                                  |
 | 利用者に確認できない文脈のため、確認の質問と選択肢を返して終えた | 検索していない。結果として扱わず、質問と選択肢を、そのまま呼び出し元へ返して終える（更新側の扱いは §5） |
-| 上のいずれでもない（検索できなかった・失敗した）                 | 障害。doc-link が返した内容を添えて明示エラーとし、他の手段で代替しない                                 |
+| 上のいずれでもない（検索できなかった・失敗した）                 | 障害。doc-link が返した内容を添えて明示エラーとし、他の手段で代替しない（DLID-gtyprj256xxk）            |
 
 **0 件は正しい結果である。** 0 件を受けて、検索対象の拡大・grep での代替を行わない。
 3 番目は、検索を行っていないので、空の結果で代えてはならない。
 
-返った通知のうち、wrapper が利用者へ伝えるのは次である（[REQ-014][req-014] FNC-004）。
+返った通知のうち、wrapper が利用者へ伝えるのは次である（DLID-77bkj6jbsh7m）。
 
 - 検索基盤の切り替えの通知。そのまま伝える
 - 索引の鮮度（最新か、古い可能性があるか）と、検索の前に再構築した事実
 - 索引に入れなかった文書（DLID が無い新しい文書など）の報告。そのまま伝える（§4.2）
-- 結果が上位の件数に限られ、取りこぼしうること（[REQ-014][req-014] BL-003）
+- 結果が上位の件数に限られ、取りこぼしうること（DLID-h379g03ajenq）
 - パスについての注意と、並びが関連度の順ではないこと
 
 doc-link が返した結果の、`documents` の並びと関連の強弱は、doc-link が決める。wrapper は並べ替えない。
 
 ### 4.4 未整備時の索引整備 DLID-3b5hjten57kb
 
-doc-link が未構築と返した場合、SKILL は次の順に処理する（[REQ-014][req-014] BL-004）。
+doc-link が未構築と返した場合、SKILL は次の順に処理する（DLID-dwmqgeyz4y0s）。
 
 1. `AskUserQuestion` で整備の承認を得る
 2. 承認された場合のみ、`update-db-*` を Skill ツールで、引数を渡さずに起動する
@@ -200,7 +198,7 @@ doc-link が未構築と返した場合、SKILL は次の順に処理する（[R
 
 承認が得られない場合は検索を行わず、未整備である事実を報告して終了する（失敗として扱わない）。整備が失敗した場合は検索せず、明示エラーとして終了する。再検索で再び未構築と返ったときは、整備を繰り返さず、明示エラーとして終了する。
 
-**件数を数えて提示しない。** 索引される件数を決めるのは doc-link であり、forge が数えた値はその件数と一致する保証を持たない（[REQ-014][req-014] BL-006）。承認は承認そのものだけを求める。
+**件数を数えて提示しない。** 索引される件数を決めるのは doc-link であり、forge が数えた値はその件数と一致する保証を持たない（DLID-ahpj1cfwhn6g）。承認は承認そのものだけを求める。
 
 **索引を整備する手順を query 側に持たない。** 索引整備の入口を 2 つ持たない。
 
@@ -216,7 +214,7 @@ doc-link が未構築と返した場合、SKILL は次の順に処理する（[R
 ### 4.5 出力形式への変換 DLID-hf2cgt2ddzbz
 
 doc-link の検索結果は、文書ごとに記録されたパスを持つ。SKILL は、そのパスを返された順のまま `format_link_result.py` へ位置引数で渡す。0 件のときは引数なしで呼ぶ。
-この CLI が、現在の作業ツリーに実在しないパスを除き（[REQ-014][req-014] BL-005）、`Required documents:` 形式の文字列を決定論的に構築する。SKILL は形式を組み立てない。
+この CLI が、現在の作業ツリーに実在しないパスを除き（DLID-6096zax3y0yw）、既存の `Required documents:` 形式の文字列を決定論的に構築する（DLID-0yq52qcna3hd）。SKILL は形式を組み立てない。
 
 ```text
 Required documents:
@@ -228,7 +226,7 @@ Required documents:
 
 ### 4.6 母集団の件数を数えない [MANDATORY] DLID-tc234ysj0x9k
 
-**forge は対象文書の件数を数えない**（[REQ-014][req-014] BL-006）。長さだけを取り出す用途であっても、`.doc_structure.yaml` から対象文書の一覧を解決して数える処理を、query 経路に置かない。
+**forge は対象文書の件数を数えない**。長さだけを取り出す用途であっても、`.doc_structure.yaml` から対象文書の一覧を解決して数える処理を、query 経路に置かない（DLID-ahpj1cfwhn6g）。
 数えた値を「上限」として扱う設計は採らない。上限が成り立つのは doc-link の除外規則が減算のみである場合に限られ、それは doc-link の公開契約に無い。
 
 件数が必要な場面では、doc-link が返した値だけを使う。DLID を書き込んだ件数の通知（§5）は、`doc-link:embed-dlid` が返した値を使う。
@@ -249,7 +247,7 @@ title は文書の中身なので、3 は 4 より前に置く。後に置くと
 2 と 4 には、1 で得た同じ対象指定（`--key {category}`・`--dirs-json`・`--exclude-json`）を渡す。`doc-link:index-docs` の完了報告は構造変換せず親へ返す。
 `doc-link:index-docs` が、検索基盤の切り替えを返した場合は、その通知を利用者へそのまま伝える（§2.1）。
 
-`doc-link:embed-dlid` または `doc-link:index-docs` が、利用者に確認できない文脈のため、確認の質問と選択肢を返して終えた場合、SKILL は、DLID の付与も索引の更新も済んでいないものとして扱う。成功として扱わず、後続の工程へ進まず、質問と選択肢をそのまま呼び出し元へ返して終了する（[REQ-014][req-014] FNC-001）。
+`doc-link:embed-dlid` または `doc-link:index-docs` が、利用者に確認できない文脈のため、確認の質問と選択肢を返して終えた場合、SKILL は、DLID の付与も索引の更新も済んでいないものとして扱う。成功として扱わず、後続の工程へ進まず、質問と選択肢をそのまま呼び出し元へ返して終了する（DLID-7h6e81ef5108）。
 
 索引入力準備 CLI は成功時に exit code `0` と `status=success`、dprint・設定解決・入力検証のいずれかが失敗した場合に exit code `20` と `status=operation_error` を返す。SKILL は exit code だけで後続へ進むかを選択し、準備失敗時は doc-link の SKILL を呼ばない。
 
@@ -264,7 +262,7 @@ doc-link は、渡した対象指定のうち一致するものが無かった�
 
 doc-link は、DLID の無い文書を索引に入れない。そのため索引の構築の前に付与する。付与は対象文書（frontmatter の `doc_link_id` と、すべての見出しの行末）を書き換える。
 
-- **書き込みの前に承認を求めない**（[REQ-014][req-014] FNC-003）。`doc-link:embed-dlid` は、起動を書き込みの承認として扱う
+- **書き込みの前に承認を求めない**（DLID-0ahk58mz1602）。`doc-link:embed-dlid` は、起動を書き込みの承認として扱う
 - DLID の無い箇所が無ければ、何も書き込まれない。毎回呼んでよい
 - 同じ DLID が複数の箇所にあるときだけ、doc-link が原本を利用者に確認する。SKILL はその確認に手を加えない
 - 書き込んだ文書と件数は、`doc-link:embed-dlid` が返した値を利用者へ通知する
@@ -359,7 +357,7 @@ sequenceDiagram
 | doc-link の索引が現物と合っていない            | doc-link が再構築の要否を利用者に確認する。SKILL は鮮度を伝える          |
 
 利用者向け通知は、doc-link が返した検索基盤の切り替え・索引の鮮度・結果が取りこぼしうること、索引の整備の有無、DLID を書き込んだ文書と件数、宣言済みで文書の無い置き場を含める。
-完了までに時間を要する索引の整備の進行状況は、doc-link が利用者に届く形で出す。
+完了までに時間を要する索引の整備の進行状況は、doc-link が利用者に届く形で出す（DLID-mnfv8m3sawfg）。
 
 ## 8. 使用する既存コンポーネント DLID-k6nd1ndm97v1
 
@@ -408,20 +406,10 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 
 ## 10. 完全性確認 DLID-j3aqsraf1arh
 
-- [REQ-014][req-014] FNC-001: doc-link への一本化と、起動できない場合の明示エラーを §2.1・§2.2・§7 に反映した。
-- [REQ-014][req-014] FNC-002: query が索引を整備する手順を持たないこと、鮮度の検査を doc-link が行うこと、未整備時のみ承認を得て整備すること、出力互換を §4 に反映した。
-- [REQ-014][req-014] FNC-003: DLID の付与と承認を求めないこと、`.doc-link/` の git 追跡を §5 に反映した。
-- [REQ-014][req-014] FNC-004: 通知を §4.3・§5・§7 に反映した。
-- [REQ-014][req-014] FNC-005: 識別子の解決と行の範囲の付与を §3.3 に反映した。
-- [REQ-014][req-014] FNC-006: 参照の title の記入と、索引の更新から呼ぶ順序を §3.4 に反映した。
-- [REQ-014][req-014] BL-001: 設定の廃止を §2.3 に反映した。
-- [REQ-014][req-014] BL-003: 取りこぼしうる場合の扱いと ToC への固定の案内を §2.4・§4.3 に反映した。
-- [REQ-014][req-014] BL-004〜BL-007: 未整備と障害の区別、パスの実在確認、母集団の件数、失敗の扱いを §4・§7 に反映した。
-- [REQ-014][req-014] NFR-001〜003: 可観測性、後方互換の廃止対象、失敗を成功として報告しないことを §2.3・§7・§9 に反映した。
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
 [req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "4af40f3fb862 DLID-0nfgax46wehg"
-[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7519ae2ffb82 DLID-n5fcf1vc0fks"
-[des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
+[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "4308e738c771 DLID-n5fcf1vc0fks"
+[des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"

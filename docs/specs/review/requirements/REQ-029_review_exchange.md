@@ -388,11 +388,11 @@ reviewer と evaluator は、渡された持ち分と参照用の文書を読む
 - 持ち分が重複することは許す（FNC-404）。持ち分から漏れること、および対象でないファイルが持ち分に入ることが失敗である。対象でないファイルを持ち分に入れると、利用者が指定していない範囲を読ませ、修正の許可範囲（対象の一覧）とも食い違う
 - 満たさないときの終了は、利用者へ報告して止まる。部分的に実行して続けない（読まれなかったファイルがあることを、レビューの成功と見分けられなくなる）
 
-#### FNC-409: 統合後の所見と評価は、単位の `review_id` との組で識別する dl-7xp60z
+#### FNC-409: 統合後の所見は、単位の `review_id` と `finding_id` の組で識別する dl-7xp60z
 
 単位ごとに別の `review_id` を持つので、`finding_id` は単位の中でしか一意でない（FNC-313）。
 
-- 統合後の所見と評価は、**単位の `review_id` と `finding_id` の組**で識別する
+- 同じ所見を引く評価が複数あっても、評価の配列にある別々の要素として扱う。所見の組が同じであることだけを理由に、評価を上書きしたり 1 件にまとめたりしない
 - 本体は、単位ごとに所見と評価を読み出す。読み出しの成否は、単位ごとに script が判定する（FNC-311）
 - 利用者への提示では、評価に、由来の単位（持ち分）を添える
 
@@ -641,4 +641,4 @@ severity を転記したカタログの節を指す。カタログに当たる�
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "1a533d62affd DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "b2d14b4697ed DLID-dcec6pr177c9"

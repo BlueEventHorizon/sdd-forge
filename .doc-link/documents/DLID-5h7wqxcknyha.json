@@ -1,24 +1,24 @@
 {
-  "applied_hash": "02eb53006efc9e453e76d1e717dbd2dde0d5104bb18d46ed158905170815783b",
-  "content_hash": "02eb53006efc9e453e76d1e717dbd2dde0d5104bb18d46ed158905170815783b",
+  "applied_hash": "66f7e0761fe27cdabcfab2a423e0d53309ae725233124026a43e95cf8e5972d4",
+  "content_hash": "66f7e0761fe27cdabcfab2a423e0d53309ae725233124026a43e95cf8e5972d4",
   "doc_link_id": "DLID-5h7wqxcknyha",
   "keywords": [
-    "parallel agent",
-    "output contract",
-    "race condition",
+    "並列 agent",
+    "出力契約",
     "return value",
     "orchestrator",
-    "shared resource",
-    "intermediate file",
-    "collection agent",
-    "file lock",
-    "anti-pattern"
+    "main context",
+    "race condition",
+    "Read-Modify-Write",
+    "中間ファイル",
+    "部分失敗",
+    "収集系 agent"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-022_parallel_agent_output_contract_design.md",
-  "purpose": "Defines the output contract for parallel agents so results return via return values rather than shared files, eliminating write race conditions by design.",
+  "purpose": "Claude Code の並列 agent が共有ファイルを上書きする競合を構造的に防ぐため、結果の受け渡し経路と agent・orchestrator の責務を定義する。",
   "references": [
     {
       "check": {
@@ -92,22 +92,34 @@
       "section_id": "DLID-c9cvqtnbfsrh"
     },
     {
-      "content_hash": "2b75ce0a9164c24efcbe94e34792e424b31eb0938b44aecb5ab002ddc0e5bb4f",
-      "heading": "3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY]",
-      "position": 8,
-      "section_id": "DLID-cbgtsrsztgb8"
-    },
-    {
       "content_hash": "47359e333d0f36ca7c5da14ecb5661e630e306f14a7bd8efaf75ba181efaab8c",
       "heading": "5.2 agent 内での Read-Modify-Write",
       "position": 15,
       "section_id": "DLID-2s5kacka2gyp"
     },
     {
+      "content_hash": "514bf7b2dc6266cf972ce996954ca36099673a229c904197fc7f81b02fecf57e",
+      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
+      "position": 0,
+      "section_id": "DLID-wca6306e5f7v"
+    },
+    {
+      "content_hash": "6a57aa94c5c7c83a57b8968712d51a30b30797d02b0c4175fbb57f2b6de99739",
+      "heading": "3. 出力契約 [MANDATORY]",
+      "position": 5,
+      "section_id": "DLID-cxm356kf6bpe"
+    },
+    {
       "content_hash": "6cf6c9581a78679f3df964131a72fa81357022fc9ca7e9042ae83068f8db5af1",
       "heading": "5.1 共有ファイルへの直接書き込み [MANDATORY]",
       "position": 14,
       "section_id": "DLID-2xjdh8ghyp3g"
+    },
+    {
+      "content_hash": "6f7d3b3cdd2efb7025a2f15e1c29c49002d77ff3ac4fae88d18c5e58dfaf9c05",
+      "heading": "3.1 基本原則",
+      "position": 7,
+      "section_id": "DLID-vqfns5n02w3z"
     },
     {
       "content_hash": "7bad4b5384cf6bbcfa7f6667f82f32ee96dc59b99f9fcbce7970e78c53d4e7f4",
@@ -134,22 +146,16 @@
       "section_id": "DLID-fserqd5yahdj"
     },
     {
-      "content_hash": "bd8c3f694777be11f1ee0d718e4e670d5ab95aa3522b87280f5d131ad10446d8",
-      "heading": "3.4 orchestrator の責務",
-      "position": 10,
-      "section_id": "DLID-t76fgnjg74rc"
+      "content_hash": "9fabdce6e968607df55095f3fcb594fc8d029af1150331352a67931dda6cfabf",
+      "heading": "3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-cbgtsrsztgb8"
     },
     {
       "content_hash": "ce453db61a111483c50278fcc812db5a7320d4a01fe82175448463b3b9e803a3",
       "heading": "3.0 適用範囲",
       "position": 6,
       "section_id": "DLID-gh3xbgge1agm"
-    },
-    {
-      "content_hash": "d0e290b24486ed0a1f8e4d2bd81f0c78cd480f6a2a1e7651670c4fffac9da632",
-      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
-      "position": 0,
-      "section_id": "DLID-wca6306e5f7v"
     },
     {
       "content_hash": "d1aae1feb50e6631b5dd8c6cdb0a74cb60dd1ad65b2beee1aafd6aeedf0b2c02",
@@ -164,34 +170,24 @@
       "section_id": "DLID-6hcgvv2gh3x1"
     },
     {
-      "content_hash": "e68e645d17630862cfe77c0ab41c73897690adce485b18f2cf404b403e994e0a",
-      "heading": "3.1 基本原則",
-      "position": 7,
-      "section_id": "DLID-vqfns5n02w3z"
-    },
-    {
-      "content_hash": "f81a42b027a7eef60c7b8dd8a49f7e541ecbe8db5bfe6779f6507c063b5cd38a",
-      "heading": "3. 出力契約 [MANDATORY]",
-      "position": 5,
-      "section_id": "DLID-cxm356kf6bpe"
+      "content_hash": "e3fafbeb83dac9d95b501a5d1bdd7bf623a8f662309dc1999c8d9ff7624f7f8d",
+      "heading": "3.4 orchestrator の責務",
+      "position": 10,
+      "section_id": "DLID-t76fgnjg74rc"
     }
   ],
   "summary": [
-    "Problem of concurrent writes to shared files by parallel agents with no locking support",
-    "Scope of the contract: result handoff to the orchestrator, not write-type agents editing their own scope",
-    "Basic principle: agents return results as return values; orchestrator integrates and writes artifacts once",
-    "Prohibition of intermediate files or session directories for result handoff, with reasons",
-    "Responsibilities of agents and of the orchestrator including partial failure handling",
-    "Application example: existing code collection in reverse-engineering",
-    "Anti-patterns: direct shared writes, read-modify-write, file locks, intermediate files",
-    "Checklist for designing new parallel agents"
+    "同一ファイルへの並列 Write や Read-Modify-Write では先に書いた結果が失われるため、共有リソースを返却経路にしない。",
+    "各 agent は自己完結した結果を Agent ツールの return value で返し、結果の受け渡し用の中間ファイルやセッションディレクトリは作らない。",
+    "orchestrator は全 agent の完了を待って main context で結果を統合し、収集系 agent の結果に基づく成果物を必要に応じて書く。",
+    "書き込み系 agent に割り当てられた範囲の成果物編集や、識別値を介して script が扱う一過性データには、この結果返却契約を適用しない。",
+    "一部の agent が結果を返さなかった場合の扱いを定義する。コンテキスト収集では後続へ進まず利用者へ報告する。",
+    "start-requirements の reverse-engineering における既存コード収集を適用例とし、アンチパターンと並列 agent 設計時の確認項目を示す。"
   ],
   "tasks": [
-    "Designing a new parallel agent",
-    "Reviewing agent result handoff design",
-    "Writing orchestrator skills that launch multiple agents",
-    "Deciding whether an agent may write files",
-    "Handling partial agent failures"
+    "並列 agent の結果返却と orchestrator による統合を設計する",
+    "収集系 agent の共有ファイル書き込みや中間ファイル経由の受け渡しをレビューする",
+    "部分失敗時の扱いや、一過性データ交換と結果返却の適用範囲を確認する"
   ],
   "title": "DES-022 並列 agent 出力契約パターン 設計書"
 }

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "fcdbb11a3887404bd4b43c9105e5c905dd66af3979db4fa8661dad77ba9a7d81",
-  "content_hash": "fcdbb11a3887404bd4b43c9105e5c905dd66af3979db4fa8661dad77ba9a7d81",
+  "applied_hash": "2ad6e7ac92c116a5c5b9c384af782148053bc1bd18d2d4aedc6ad68777a005e5",
+  "content_hash": "2ad6e7ac92c116a5c5b9c384af782148053bc1bd18d2d4aedc6ad68777a005e5",
   "doc_link_id": "DLID-0868m80sm7hy",
   "keywords": [
     "agenda",
-    "record",
-    "state transition",
-    "consult",
-    "review findings",
-    "structured input",
-    "storage format",
-    "single source of truth",
-    "structural validity",
-    "requirements"
+    "議事記録機構",
+    "議題項目",
+    "データ保存層",
+    "状態遷移",
+    "構造判定",
+    "変更情報",
+    "保存形式",
+    "記録の寿命",
+    "機密情報の非記録"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-  "purpose": "Requirements for the agenda record layer that stores discussion items and their states as a single source of truth, so humans keep an overview while AI spends minimal effort maintaining records.",
+  "purpose": "利用者がレビュー所見や議論の論点を全体として把握しつつ個別に扱えるよう、議題項目と状態の記録層を定め、記録維持に AI が使う出力量と読み取り量を減らす。",
   "references": [
     {
       "check": {
@@ -26,12 +26,25 @@
         "result": "match",
         "scope": "docs/specs/consult/agenda/design"
       },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "../design/DES-075_agenda_mechanism_design.md",
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計nfr-003-dlid-9j1zv12z3263",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
-      "target_section_id": null
+      "target_section_id": "DLID-9j1zv12z3263"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#52-構造判定fnc-012の単位-dlid-a46n73dhbfp7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-vyz6fzhdfk3a",
+      "target_section_id": "DLID-a46n73dhbfp7"
     },
     {
       "check": {
@@ -40,7 +53,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "document",
-      "position": 3,
+      "position": 6,
       "recorded_path": "../design/NOTES_open_design_questions.md",
       "source_section_id": null,
       "target_doc_id": "DLID-n11844q5g8qn",
@@ -58,6 +71,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../requirements/REQ-017_consult_skill.md#nfr-001-提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-3h0cxhatz7w5"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-yynrjazhvb1x"
     },
     {
       "check": {
@@ -79,18 +118,6 @@
       "heading": "FNC-012: 個別処理の前に構造の妥当性を判定する [MANDATORY]",
       "position": 15,
       "section_id": "DLID-5x3m6k1g1tct"
-    },
-    {
-      "content_hash": "1a491daed76c8c033d465c37bda30c64fb39b1465b2dc09bd040d14e95b20b82",
-      "heading": "2. 用語",
-      "position": 4,
-      "section_id": "DLID-f02tfrcmcj2z"
-    },
-    {
-      "content_hash": "22ff137c7e489391a6eb18da369054b6acbc2411b1ecccb5ee1a71d9fe69456b",
-      "heading": "REQ-019 議事記録機構 要件定義書",
-      "position": 0,
-      "section_id": "DLID-0fak8r53bb5k"
     },
     {
       "content_hash": "28e8c859f6defc0b421a762492623f603c10cee56b0539afcd0b4fc5e34999af",
@@ -135,10 +162,10 @@
       "section_id": "DLID-y6czm10qksc2"
     },
     {
-      "content_hash": "6407f62b294b9d324b928f7a130852ccb4b9ff775bceb847987f18cd7b6a9be4",
-      "heading": "4. 機能要件",
-      "position": 8,
-      "section_id": "DLID-pq91xamnasfx"
+      "content_hash": "6db6985749b920d126fb8a258e7dc11b2a0be862540babd50d14ac1c99ca04db",
+      "heading": "REQ-019 議事記録機構 要件定義書",
+      "position": 0,
+      "section_id": "DLID-0fak8r53bb5k"
     },
     {
       "content_hash": "79813a3dfa9ad49641c6a8697a37b24cc26ea74cf61114ecaf5bcebc76906ed2",
@@ -151,12 +178,6 @@
       "heading": "NFR-001: 保存形式は値の境界を形式自身が持つ [MANDATORY]",
       "position": 18,
       "section_id": "DLID-anc8xcrd30b5"
-    },
-    {
-      "content_hash": "93eabf5fba609291849dc6abb61f7bdd024ad46b7df10dfead56c0f93cbca782",
-      "heading": "6. 未確定事項",
-      "position": 23,
-      "section_id": "DLID-vsxb41v6bd30"
     },
     {
       "content_hash": "969976c36ced1050bc22c284f4ecd0adb216df558cd4793f982c96cb709ab342",
@@ -183,6 +204,18 @@
       "section_id": "DLID-xa1ts5q4hkhq"
     },
     {
+      "content_hash": "c9649dcdd71bf8551bd121f3811aeaf3e636092da94ca993c8aaa54150ab141e",
+      "heading": "2. 用語",
+      "position": 4,
+      "section_id": "DLID-f02tfrcmcj2z"
+    },
+    {
+      "content_hash": "cb1ca9db92715cc30b77f456928ac92d401131faa9383df613b9cef323c0bd47",
+      "heading": "6. 未確定事項",
+      "position": 23,
+      "section_id": "DLID-vsxb41v6bd30"
+    },
+    {
       "content_hash": "cbe710c342dd719ee2b48c42e03bfb3f0fe5785879b88621e4094e35dbb82a51",
       "heading": "1. 概要",
       "position": 1,
@@ -195,16 +228,22 @@
       "section_id": "DLID-y6qky6vadxwn"
     },
     {
+      "content_hash": "e12f3b36b6798331746005fc1463cbc737b842ab25dd481a4713b2a51d46432d",
+      "heading": "4. 機能要件",
+      "position": 8,
+      "section_id": "DLID-pq91xamnasfx"
+    },
+    {
+      "content_hash": "e14d9634af1e7dca6ba5c415696427233c8f26dd68d2ca7b68ee2dcb656fe977",
+      "heading": "FNC-009: 呼び出し側からの受け取り方",
+      "position": 13,
+      "section_id": "DLID-w1fwjdysx0yb"
+    },
+    {
       "content_hash": "e699be3a04127b629ca74baaf335661976f3ecd143ae3963f06cb24d683c7e49",
       "heading": "3. スコープ",
       "position": 5,
       "section_id": "DLID-szve0vvs95td"
-    },
-    {
-      "content_hash": "eb47a4d6f5b4e81773e70a1236a528c48b94937ad34c082703d1e26c5d9f8f16",
-      "heading": "FNC-009: 呼び出し側からの受け取り方",
-      "position": 13,
-      "section_id": "DLID-w1fwjdysx0yb"
     },
     {
       "content_hash": "f5b352cd76a223b1106cab827ecf19e3c3852a45ceaf660b71f3e2a5791bc426",
@@ -220,22 +259,21 @@
     }
   ],
   "summary": [
-    "Purpose and rationale: reduce AI output and reading effort spent on record upkeep",
-    "Terminology: agenda item, agenda, record, presentation, caller; the word triage is not used",
-    "Scope: record storage, state transition checks, input/output, location, count, lifetime, discarding old records",
-    "FNC-004/005: AI generates only judgment content; input is one structured handoff of a single value",
-    "FNC-006/008: operations returning next item, empty fields, remaining count; machine-readable transition preconditions",
-    "FNC-009: values received from callers (record count, identification, lifetime, severity key, state vocabulary)",
-    "FNC-010/012/013: discard legacy records; structural validity judgment before item transitions; change tracking",
-    "NFR: storage format with its own value boundaries, derived location/lifetime, testability, no secrets, visible failures",
-    "Open items TBD-003, TBD-004, TBD-006 with resolutions"
+    "記録を議題項目と状態の単一の真実源とし、人向けの提示は表示層、提示の契機と問いは呼び出し側の責務に分ける。",
+    "AI が生成するのは判断の内容と状態の指示に限り、構造化された受け渡しでは欄ごとに 1 つの値を渡す。",
+    "次に扱う項目、未記入の欄、残件を返し、機械可読な必要条件を満たさない状態遷移は不足が分かる形で拒否する。",
+    "個別の提示・決着に先立って呼び出し側が集合全体の構造を一度判定し、誤りがない場合も根拠を記録する。記録前の個別遷移は拒否する。",
+    "表示層が変更箇所を区別できるよう直前の更新情報を保持し、既存の仕分けファイルと討議ファイルは失う内容を事前に把握できる形で破棄する。",
+    "記録の置き場・個数・寿命は呼び出し側の性質から導出し、識別方法、重大度を引くキー名、状態の語彙などを機構に固定しない。",
+    "保存には形式自体が値の境界を持つものを使い、自作パーサや、人間の文章に自然に現れる記号などを境界にする方法を避ける。",
+    "機密の値は記録や提示に含めず、入出力の失敗は既定値で補わずに明示して停止する。機構には単体テストを設ける。"
   ],
   "tasks": [
-    "Designing or implementing the agenda record mechanism",
-    "Reviewing agenda-related requirements and designs",
-    "Changing /forge:consult or /forge:review agenda handling",
-    "Defining record storage format or state transition rules",
-    "Writing unit tests for the agenda mechanism"
+    "議事記録機構のデータ保存層と呼び出し側の契約を設計・レビューする",
+    "状態遷移の必要条件と集合単位の構造判定の扱いを決める",
+    "記録の保存形式、配置、寿命、失敗時の挙動を検討する",
+    "議事記録と表示層の責務を切り分ける",
+    "既存の仕分けファイル・討議ファイルの破棄を検討する"
   ],
   "title": "REQ-019 議事記録機構 要件定義書"
 }

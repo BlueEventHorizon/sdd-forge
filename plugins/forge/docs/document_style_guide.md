@@ -414,5 +414,5 @@ OS フレームワーク名（SwiftUI、UIKit、Combine 等）は固有名でも
 - 用語集にある語は、定義し直さず、そのまま使う。設計で新しく名付けた概念は、使う範囲に応じて、プロジェクトか feature の用語集に加える
 
 [adr-principles-spec]: adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
-[glossary-format]: glossary_format.md "8d59a0beec28 DLID-z571pg6rda7f"
-[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "a60c32d78b74 dl-yrgrx8"
+[glossary-format]: glossary_format.md "e399d7a26ae7 DLID-z571pg6rda7f"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "546a43581727 dl-yrgrx8"

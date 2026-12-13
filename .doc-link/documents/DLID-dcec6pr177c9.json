@@ -1,22 +1,24 @@
 {
-  "applied_hash": "1a533d62affd6ffd602267da2612df1f45dee297982f4806e064a3821a77e53a",
-  "content_hash": "1a533d62affd6ffd602267da2612df1f45dee297982f4806e064a3821a77e53a",
+  "applied_hash": "b2d14b4697ed48d8a29109bedc4953b0d9f8d0292144d84cbf06c1608c2a089e",
+  "content_hash": "b2d14b4697ed48d8a29109bedc4953b0d9f8d0292144d84cbf06c1608c2a089e",
   "doc_link_id": "DLID-dcec6pr177c9",
   "keywords": [
-    "レビュー優先度",
-    "P1 P2 P3",
+    "P1",
+    "P2",
+    "P3",
+    "priority",
     "severity",
     "重大度カタログ",
-    "review_criteria",
+    "グレーゾーン",
+    "比例性",
     "create_issue",
-    "evaluator",
-    "グレーゾーン"
+    "review_criteria_*.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/review_priorities_spec.md",
-  "purpose": "レビューが検出する観点の優先度体系（P1・P2・P3）、priority と severity の関係、重大度カタログ、create_issue の判定条件、review_criteria の構造を定める基底ポリシー。",
+  "purpose": "レビューが用いる観点の優先度体系と、重大度やグレーゾーンをどの文書で判定するかを定める。",
   "references": [
     {
       "check": {
@@ -135,6 +137,12 @@
       "section_id": "DLID-3gaw83h5yamm"
     },
     {
+      "content_hash": "2a4a4a8494513acf487832147baf6be7d94dbc3e802f9e6bbac88adca9701319",
+      "heading": "2.4 重大度カタログ（用語）",
+      "position": 9,
+      "section_id": "DLID-bqrt4frqaxj4"
+    },
+    {
       "content_hash": "2bca8a7e85214894c9b583c51cffc156f86bde2a9f621b5d7e32a8c44973da30",
       "heading": "3.3 固有 perspective の追加禁止",
       "position": 14,
@@ -165,16 +173,22 @@
       "section_id": "DLID-g8682pfvd8mq"
     },
     {
-      "content_hash": "51ce72e3b9707a7a508132b36110b4dff905903a61862727ba0fb90030811d86",
-      "heading": "2.4 重大度カタログ（用語）",
-      "position": 9,
-      "section_id": "DLID-bqrt4frqaxj4"
+      "content_hash": "4d92a906af07bcd7f98b20d7616451cc7527684be37da840272fea10f9e665d1",
+      "heading": "レビュー優先度仕様",
+      "position": 0,
+      "section_id": "DLID-93gfsh8hwgxw"
     },
     {
       "content_hash": "590173baedb0cd63ae0204451d2c16fc1f7ee99e9bac81bf1a90a82e5924b59a",
       "heading": "4. `recommendation: create_issue` の判定 3 条件",
       "position": 20,
       "section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "content_hash": "6767ab4299cc987a22dcfe6422967a508d79477d582a30bace1638f576d3c74d",
+      "heading": "2. priority と severity の関係",
+      "position": 5,
+      "section_id": "DLID-wnmqm1t1ewam"
     },
     {
       "content_hash": "6afb6ce7c982a027cc849a7f7cc46b94d7fb91258f91ae5b36c94b372f6f9844",
@@ -219,18 +233,6 @@
       "section_id": "DLID-s1h8q4608gs8"
     },
     {
-      "content_hash": "d5d2178ce0d1831a448591b4b75c547cd43658d6a33ecd36be30f0afa4fc7838",
-      "heading": "2. priority と severity の関係",
-      "position": 5,
-      "section_id": "DLID-wnmqm1t1ewam"
-    },
-    {
-      "content_hash": "d8587ff569ee6ae1c7870f4790d12e611309f1386603c659f376b40d0e47a06a",
-      "heading": "レビュー優先度仕様",
-      "position": 0,
-      "section_id": "DLID-93gfsh8hwgxw"
-    },
-    {
       "content_hash": "e5e4d545069636b9e2c90566f8eaf384659218edd2716fc1e59d3a2764782a69",
       "heading": "3.2 P3 の対象外",
       "position": 13,
@@ -256,23 +258,19 @@
     }
   ],
   "summary": [
-    "優先度の定義（P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化）",
-    "priority と severity が独立した二軸であること",
-    "severity の SoT は委譲先 principles の重大度カタログであること",
-    "文書参照・用語の重大度カタログと、該当なしの場合の minor 転記",
-    "除外規定（P2・P3 の対象外、固有 perspective の追加禁止）",
-    "fix 判定の比例性確認と、criteria が severity・グレーゾーン判定を持たないこと",
-    "失効した棄却理由に基づく所見の除外（ADR の番号を記録する）",
-    "recommendation: create_issue の判定 3 条件",
-    "各 review_criteria の固定 3 セクション構造と雛形"
+    "レビュー観点を P1 のルール合致、P2 の矛盾・齟齬、P3 の不要な複雑化に限定する。網羅性は P1 で確認し、主観的な読みやすさは P3 に含めない。",
+    "priority は観点の出所、severity は修正の緊急度を表す独立した軸であり、severity だけでは確認なしに修正できるかを決めない。",
+    "重大度とグレーゾーンの判断は委譲先 principles に置き、evaluator は重大度カタログの節を basis として渡す。",
+    "文書参照と用語の重大度カタログを持ち、規範文書のカタログに該当区分が無いことを確認した場合の minor と根拠の書き方を定める。",
+    "比例性の確認は指定の 3 類型に限り、ADR を根拠に所見を扱うときは棄却理由の前提が今も成立するかを確認する。",
+    "該当規定なし、再発性または客観性、明文化可能粒度の 3 条件をすべて満たすときだけ recommendation: create_issue とする。",
+    "review_criteria_*.md は SSOT参照・チェック順・判定ルールの 3 セクションに固定し、参照する規範が矛盾する場合はプロジェクト固有のものを内蔵規範より優先する。"
   ],
   "tasks": [
-    "コードや文書のレビュー実施",
-    "review_criteria の作成・修正",
-    "finding の severity 判定",
-    "evaluator による所見の評価",
-    "create_issue 推奨の判断",
-    "ADR を根拠にした所見の取捨"
+    "レビュー所見を P1・P2・P3 に分類し、根拠と重大度を付ける",
+    "文書参照・用語の規範違反を評価する",
+    "指摘の比例性、ADR に基づく除外、ルール追加の起票要否を判定する",
+    "review_criteria_*.md を作成・改訂する"
   ],
   "title": "レビュー優先度仕様"
 }

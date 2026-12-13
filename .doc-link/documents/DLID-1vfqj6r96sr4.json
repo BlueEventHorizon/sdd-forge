@@ -1,22 +1,24 @@
 {
-  "applied_hash": "f37213e3711eb69d0401b0aaf1484563800b32c8328f8a011f9004544a530f81",
-  "content_hash": "f37213e3711eb69d0401b0aaf1484563800b32c8328f8a011f9004544a530f81",
+  "applied_hash": "6f55033a79d959dcabe94a72973146b67bfbe6c9cfd3dce43589b7c9d86a56d5",
+  "content_hash": "6f55033a79d959dcabe94a72973146b67bfbe6c9cfd3dce43589b7c9d86a56d5",
   "doc_link_id": "DLID-1vfqj6r96sr4",
   "keywords": [
-    "context gathering",
-    "create skills",
-    "code exploration",
-    "agent return value",
-    "prompt template",
+    "コンテキスト収集",
+    "仕様書調査",
+    "実装ルール調査",
+    "既存コード調査",
     "query-db-specs",
     "query-db-rules",
-    "task list"
+    "return value",
+    "Grep",
+    "Glob",
+    "出力契約"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-013_context_gathering_design.md",
-  "purpose": "Specification of context gathering tasks used by forge create-* skills: task list, agent instruction format, and how document search and code exploration are handled.",
+  "purpose": "forge の文書作成スキルが行うコンテキスト収集について、タスクの種類、実行主体、検索手段、出力と Agent への指示を定義する。",
   "references": [
     {
       "check": {
@@ -53,10 +55,10 @@
       "section_id": "DLID-jh3wrycz00ap"
     },
     {
-      "content_hash": "39542071c030908e0f198538b7b1dc1b77f3e3a66872f2b9b79dfa4aba38824f",
-      "heading": "DES-013 コンテキスト収集タスク仕様",
-      "position": 0,
-      "section_id": "DLID-mq8v1rvrpd30"
+      "content_hash": "364604fc36b3fbc30aca8455d9a49d825721005eb1de2097466c709de2f45e66",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-d17p2rv2vwvs"
     },
     {
       "content_hash": "5f87c526ec13cdd6800c3737aa838e1b08b7bd57fad2a5f7c8e5f7fdf591006b",
@@ -65,33 +67,29 @@
       "section_id": "DLID-rq3pqqvfszw5"
     },
     {
+      "content_hash": "6376d35e790d4f8a706e6ef0b8b145a720a394f61313b5f67e15c5bd61074eeb",
+      "heading": "DES-013 コンテキスト収集タスク仕様",
+      "position": 0,
+      "section_id": "DLID-mq8v1rvrpd30"
+    },
+    {
       "content_hash": "8d19cef965bbf1b19f11448806b35cf358d43390c76aacbd2ec46ed8345c8850",
       "heading": "3. スキル別タスク適用マトリクス",
       "position": 3,
       "section_id": "DLID-r3707pgmaj3v"
-    },
-    {
-      "content_hash": "e00260d07f564ba5a09b2e83f2bcbc43721997c233381d34c234d36b6f3e3fd1",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-d17p2rv2vwvs"
     }
   ],
   "summary": [
-    "Overview: two kinds of context gathering, document search via Skill tool and code exploration via general agent",
-    "Document search does not go through an agent",
-    "No session directory or intermediate files; agent return values held in main context",
-    "Failure rule: stop and report to the user on search failure or agent error",
-    "Task list: spec research, rule research and existing code research with executor, output and means",
-    "Agent bullet line format: path with one-line relevance reason",
-    "Per-skill matrix is owned by the orchestrator design; start-implement is out of scope",
-    "Agent instruction template of purpose, means and output contract; self-contained prompt"
+    "タスクを仕様書調査、実装ルール調査、既存コード調査の 3 種類に分け、実行主体と出力を定める。",
+    "文書検索はオーケストレータが /forge:query-db-specs と /forge:query-db-rules を直接呼び、文書パスの一覧を受け取る。",
+    "既存コードは汎用 agent が Grep / Glob で探索する。結果はパスと関連理由の箇条書きの return value とし、中間ファイルを使わない。",
+    "既存コード収集 agent への指示は検索目的・検索手段・出力契約の 3 要素を含む自己完結した prompt とする。",
+    "文書検索が失敗した場合や agent がエラー終了した場合は後続工程を止め、利用者に報告する。",
+    "スキル別の適用マトリクスと agent 構成の正本を DES-010 に置き、start-implement は本仕様の対象外とする。"
   ],
   "tasks": [
-    "Defining or changing context gathering tasks",
-    "Writing prompts for existing code collection agents",
-    "Modifying create-* skill gathering phases",
-    "Reviewing agent output contracts"
+    "文書作成スキルの収集タスクについて、担当と検索手段、出力形式を確認する。",
+    "既存コード収集 agent の prompt と return value の契約を確認・変更する。"
   ],
   "title": "DES-013 コンテキスト収集タスク仕様"
 }

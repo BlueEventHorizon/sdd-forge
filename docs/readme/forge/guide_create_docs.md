@@ -180,7 +180,7 @@ Extract tasks from design documents and create a JSON plan.
 ### Plan Structure
 
 The plan is a JSON file named `{feature}_plan.json`. **It is not Markdown.**
-It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds no list of requirements and no requirement status: which requirements a design section realizes is held by the design document's links. Plans carry no frontmatter, even for additive-development features — whether a plan belongs to an additive feature is determined from the design and requirement documents its tasks reach. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
+It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds neither a list of requirements nor their status. A design section identifies the requirements it implements by writing their section DLIDs directly in the text. Plans carry no frontmatter. A plan belongs to an additive feature if an applicable design or requirements document carries the temporary feature marker: follow the task's design section IDs and the requirement section IDs written directly in those sections. Links to background material do not determine the plan type. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
 
 ### Key Principles
 

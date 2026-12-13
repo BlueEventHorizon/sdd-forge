@@ -44,7 +44,7 @@ Agent A と Agent B が同時に同一ファイルを更新すると、最後に
 
 ### 3.1 基本原則 DLID-vqfns5n02w3z
 
-**agent は結果の受け渡しに共有リソースを使わない。結果は Agent ツールの return value として orchestrator へ返す。**
+**agent は結果の受け渡しに共有リソースを使わない。結果は Agent ツールの return value として orchestrator へ返す。**（DLID-1t4eyat3jpvp）
 
 1. 各 agent は**結果そのものを return value で返す**（markdown / 構造化テキスト）
 2. orchestrator は return value を **main context に保持**し、必要なら統合する
@@ -61,7 +61,7 @@ orchestrator
 
 ### 3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY] DLID-cbgtsrsztgb8
 
-agent の結果を orchestrator へ渡すための**中間ファイル・セッションディレクトリを作らない**。
+agent の結果を orchestrator へ渡すための**中間ファイル・セッションディレクトリを作らない**（DLID-1t4eyat3jpvp）。
 
 理由:
 
@@ -81,7 +81,7 @@ agent の結果を orchestrator へ渡すための**中間ファイル・セッ�
 | 責務                  | 説明                                                                                                                    |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 全 agent の完了を待機 | `run_in_background` で起動した場合、全通知を受け取るまで待つ                                                            |
-| return value の統合   | main context で行う                                                                                                     |
+| return value の統合   | main context で行う（DLID-1t4eyat3jpvp）                                                                                |
 | 成果物への書き込み    | 収集系 agent の結果に基づく書き込みは orchestrator のみが行う（§3.0）                                                   |
 | 部分失敗の扱い        | 一部 agent が結果を返さなかった場合の方針を決める（コンテキスト収集は、後続工程へ進まず利用者に報告する。DES-010 §3.5） |
 
@@ -145,4 +145,4 @@ Claude Code の Agent 環境ではファイルロック（`flock` 等）の信�
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-010]: DES-010_create_skills_orchestrator_design.md "4d54d89ba3a4 DLID-s1ds8dcyfn7p"
+[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"

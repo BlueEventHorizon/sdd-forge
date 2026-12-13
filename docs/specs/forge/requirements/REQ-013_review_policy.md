@@ -395,7 +395,7 @@ criteria から判断を除去するための前提として、principles 側を
 | TBD-1303 | uxui 種別の委譲先ルール文書の整備（HIG・デザインシステム規約等）。FNC-1311 の拡充対象 5 文書に uxui 系は含まれないため別途整備が必要 |
 | TBD-1304 | ルール未整備プロジェクトでの動作確認手段（forge 内蔵ルールのみで一定の検出が成立するかを検証する方法）                               |
 
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "c0550380036d DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "0cfa0f200a83 DLID-5vrs9fnet7de"
 [req-029-fnc311]: ../../review/requirements/REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "1ae5ca2b9e8e DLID-54wxyg89kwrs"
 [req-029-fnc317]: ../../review/requirements/REQ-029_review_exchange.md#fnc-317-依頼は対象の種別を載せない-dlid-yf6ggq88393d "676eb4c33637 DLID-yf6ggq88393d"
 [req-029-fnc402]: ../../review/requirements/REQ-029_review_exchange.md#fnc-402-対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "614d9d343127 dl-n8abzy"
@@ -407,5 +407,5 @@ criteria から判断を除去するための前提として、principles 側を
 [req-029-fnc203]: ../../review/requirements/REQ-029_review_exchange.md#fnc-203-全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "2eb7540c7854 DLID-e1znbm6339cf"
 [req-029-fnc302]: ../../review/requirements/REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "3104bfe27f80 DLID-tgyfygv11b5m"
 [req-029-dm305]: ../../review/requirements/REQ-029_review_exchange.md#dm-305-結果の構成-dlid-egkqafq162sq "0992ad7ad9cb DLID-egkqafq162sq"
-[des-066]: ../design/DES-066_review_body_design.md "5b3968cb72af DLID-2becz9x7x407"
-[des-061]: ../design/DES-061_forge_settings_file_design.md "006bbbe6529d DLID-6m16v4qqxjf4"
+[des-066]: ../design/DES-066_review_body_design.md "3e62377ce172 DLID-2becz9x7x407"
+[des-061]: ../design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"

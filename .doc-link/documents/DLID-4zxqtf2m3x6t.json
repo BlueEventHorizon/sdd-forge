@@ -1,24 +1,24 @@
 {
-  "applied_hash": "55472bcd33d190a9b049bcbb684bd699dc4bd3fe5d45c6574225698ecda96387",
-  "content_hash": "55472bcd33d190a9b049bcbb684bd699dc4bd3fe5d45c6574225698ecda96387",
+  "applied_hash": "c5f3151a4b70a159f95c6330e0df5a5f9d6a216266c66458c8b1ef7ed6394eca",
+  "content_hash": "c5f3151a4b70a159f95c6330e0df5a5f9d6a216266c66458c8b1ef7ed6394eca",
   "doc_link_id": "DLID-4zxqtf2m3x6t",
   "keywords": [
-    "requirement レビュー基準",
-    "要件定義書",
-    "SSOT 参照",
-    "P1 P2 P3",
-    "追加 feature",
-    "temporary-feature",
-    "doc_status",
+    "要件定義書レビュー",
     "What/How 境界",
-    "recommendation",
-    "review_priorities_spec.md"
+    "未確定事項表",
+    "非機能要件カテゴリ",
+    "文書参照記法",
+    "feature_type: temporary-feature",
+    "doc_status: not_implemented",
+    "doc_status: draft",
+    "不要な複雑化",
+    "create_issue"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_requirement.md",
-  "purpose": "要件定義書をレビューするときの観点と照合順を、委譲先文書の一覧と P1・P2・P3 のチェック順、判定ルールとして示す。規範本体は持たず、重大度は委譲先 principles に従う。",
+  "purpose": "要件定義書のレビューで参照する規範、照合の順序、矛盾判定の例外、所見の対応方針を示す。",
   "references": [
     {
       "check": {
@@ -256,10 +256,10 @@
       "section_id": "DLID-psxtsf0zwksq"
     },
     {
-      "content_hash": "4924f2ec9f3082a222ad4e7ffb8c87c2c367e2a16cd1d2efc75af6a971965cbb",
-      "heading": "requirement レビュー基準",
-      "position": 0,
-      "section_id": "DLID-xc41w976xdae"
+      "content_hash": "5a7c81b5b4cde84de9b4fe1b5e472ca0b7bd1243df929cff9e84eecc8b6427af",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-ng6dkkh60wr1"
     },
     {
       "content_hash": "83849de2cb97da54320d0a7c6695adae4702793f987d14cfca527d30de8197a1",
@@ -268,29 +268,25 @@
       "section_id": "DLID-rq073b3srn5w"
     },
     {
-      "content_hash": "d402fd278dc1d44ca9d1cd43015e011e676b066a21b95a16f5320c36085be3f6",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-ng6dkkh60wr1"
+      "content_hash": "9d328200a5eb4236e2408b8c0016dccae675b106b2d6edcfb76154c6a46d3790",
+      "heading": "requirement レビュー基準",
+      "position": 0,
+      "section_id": "DLID-xc41w976xdae"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "P1 で照合する委譲先文書の一覧（requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、frontmatter_format.md、document_style_guide.md ほか）",
-    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
-    "追加 feature の要件定義書に feature_type: temporary-feature の frontmatter が付いているかの照合",
-    "文書参照の記法を document_style_guide.md §5 と照合する",
-    "追加 feature の P2 除外規定（旧仕様との相反は差分宣言として矛盾扱いしない）",
-    "doc_status 除外規定（not_implemented と draft の扱い）",
-    "recommendation の採用条件（fix・create_issue・skip）",
-    "create_issue の 3 条件（該当規定なし、再発性または客観性、明文化可能粒度）"
+    "重大度とグレーゾーンの判定は委譲先に従い、規範が重なる場合はプロジェクト固有の規範を優先する。",
+    "P1 では要件定義書の責務、What/How の境界、フォーマットと必須項目、非機能要件カテゴリ、プロジェクト固有の記述規約を順に照合する。",
+    "追加 feature かは変更の実質で判定し、該当する要件定義書で feature_type: temporary-feature の付与を確認する。文書参照の記法も P1 で照合する。",
+    "P2 では要件間および関連設計書との相反記述を照合し、不足・欠落は P1 で扱う。追加 feature と旧仕様との意図的な差分は P2 矛盾としない。",
+    "doc_status: not_implemented の P2 除外は宣言された未完了の依存先に限り、doc_status: draft はレビュー未了を明示して通常どおり照合する。",
+    "P3 では構造品質の直接数値化やストーリー先行などの倒錯パターンと、より少ない要件で同じ目的を達成する代替案の有無を判定する。",
+    "所見を fix、create_issue、skip に分け、起票には該当規定なし、再発性または客観性、明文化可能粒度のすべてを求める。"
   ],
   "tasks": [
-    "要件定義書のレビュー",
-    "要件レビュー基準の整備・改訂",
-    "レビュー指摘の recommendation 判定",
-    "追加 feature の要件定義書の矛盾判定",
-    "doc_status を持つ要件定義書のレビュー"
+    "要件定義書の責務・記述形式・非機能要件・文書参照をレビューする",
+    "要件間や関連設計書との矛盾を確認し、追加 feature と文書状態の除外規定を適用する",
+    "要件レビュー所見の修正・起票・見送りを判定する"
   ],
   "title": "requirement レビュー基準"
 }

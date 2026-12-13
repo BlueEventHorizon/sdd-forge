@@ -6,26 +6,27 @@ doc_link_id: DLID-8s8p9ah1hyry
 
 ## 1. 概要 DLID-j5ckxcbfs60h
 
-agenda:REQ-021 が定める表示層（`agenda_render.py`）の設計。データ保存層・状態遷移・CLI 設計は親設計書 [DES-075][des-075]（agenda 機構全体。agenda:REQ-019 / consult:REQ-017 も対応）が持つ。本文書は[DES-075][des-075] §8 から分離した（表示層の実装詳細が量的に増え、単一ファイルが肥大化したため。design_principles_spec.md「階層構造ガイドライン」）。
+データ保存層・状態遷移・CLI 設計は親設計書 [DES-075][des-075] が持ち、本書は agenda の表示層（`agenda_render.py`）を扱う。ここで生成する HTML は、現行の `review`・`consult` の提示状態とは別である。
 
 ## 2. 生成形式と初回表示 DLID-gsa241gvajgp
 
 ### 2.1 HTML の採用理由 DLID-ckyqfkz34eb2
 
-HTML を採用する（識別子からの直接到達（FNC-005）をアンカーリンク `#item-01` で実現できる。[consult:REQ-017][req-017] §1.2 が示す 3 つの理由——大量情報の整理・番号指定ジャンプ・コンソールノイズからの分離——のうち後 2 つは HTML でのみ満たせる）。
+HTML を採用する。項目の一覧と詳細を同じページに置け、アンカーリンク `#item-01` で識別子から項目に直接到達できる（DLID-wfxec5hcjrpq）。
 
 ### 2.2 初回表示のトリガー（`open` コマンド） DLID-ybvr5jsha2k0
 
-**consult は `agenda_wrapper.py start` 実行直後、Bash で start の応答に含まれる `path` から `agenda.html` の場所を求め、ブラウザで自動的に開く。**
+`agenda_wrapper.py start` は記録のパスを返し、表示物は同じディレクトリに生成される。ブラウザで開く操作は生成とは別である。macOS では、生成した `agenda.html` を `open` で開ける。
 
 - **理由**: OS 標準の `open`（macOS）1 コマンドで、ローカルファイルをブラウザで開ける。専用の提示手段を追加せずに済み、既存の「サーバー不要・`file://` 前提」の設計方針を変えずに満たせる
-- **2 回目以降は `open` を呼ばない**: `record` の度に `open` を呼ぶと、ブラウザによっては重複タブが開く。初回に開いたタブは §4 の自動追従によって最新状態に追従する
+- 初回に開いたタブは §4 の自動追従によって最新状態に追従するため、`record` のたびに開き直す必要はない
 
 ## 3. テンプレートの構造 DLID-gmcgrtf5m2js
 
-既存 `plugins/forge/skills/consult/assets/discussion_file_template.md` が持つ構造（アジェンダ表 + `## [ID] 項目名` の項目節）を、レンダリング出力の構造としてそのまま引き継ぐ。ただし本テンプレートは**保存形式ではなく表示専用**（agenda:REQ-019 NFR-001 が禁じるのは「保存に使うこと」であり、読み戻さない生成専用の表示は対象外）。
+出力はアジェンダ表と項目カードからなる。`config.identity` が `review` の場合、本文の見出しは `review`（CSS が接頭ラベルを付ける）、タブのタイトルは `アジェンダ: review` とする。HTML は表示専用であり、状態の保存には使わない。
 
 ```html
+<!-- head: <title>アジェンダ: {identity}</title> -->
 <main><!-- 行長を抑えるコンテンツ幅コンテナ -->
 <header>
 <h1>{identity}</h1><!-- 「アジェンダ」の接頭ラベルは CSS（h1::before）が付ける -->
@@ -55,8 +56,10 @@ HTML を採用する（識別子からの直接到達（FNC-005）をアンカ�
 </main>
 ```
 
-- **FNC-003（提示と記録の一致）**: `agenda_render.py` は `agenda.json` の内容のみから HTML 文字列を組み立てる。AI が HTML を直接書く経路を持たない
-- 出力値は `html.escape()` を通す（`json_to_html.py` の既存パターンを踏襲）
+- アジェンダ表で項目全体と各項目の状態を示し、同じ提示内のカードで詳細を示す（DLID-ccxz0c24ryz8）
+- `agenda_render.py` は `agenda.json` の内容のみから HTML 文字列を組み立てる。AI が HTML を直接書く経路を持たない（DLID-kr6q98nabe64）
+- 生成元と生成時点を示す注記をヘッダに置く（DLID-esgfvdc3qqdb）
+- 出力値は `html.escape()` を通す（§6）
 
 ### 3.1 状態表示は背景全面ではなく「ガターのドット 1 点」に集約する DLID-yrbpcez5mcmf
 
@@ -73,7 +76,7 @@ HTML を採用する（識別子からの直接到達（FNC-005）をアンカ�
 - きつい原色は避ける（利用者の要望）
 - 具体的な配色の値（色コード）は本設計書で確定しない。実装後に生成された `agenda.html` を見ながら利用者と調整する（§3.2 と同じ扱い）
 
-**中立性原則との整合**: agenda 機構は呼び出し側固有の項目属性のキー名・値の意味を解釈しない（FNC-009）。したがって `agenda_render.py` は `severity` というキー名を決め打ちでバッジ表示するのではなく、**`config.severity_field`（[DES-075][des-075] §4）が指定するキー名**を参照する。`severity_field` が未指定（`null`）の場合、バッジは表示しない。
+**中立性原則との整合**: `agenda_render.py` は `severity` というキー名を決め打ちせず、**`config.severity_field`（[DES-075 §4][DLID-k0e7merjnkkq]）が指定するキー名**を参照してバッジを表示する。`severity_field` が未指定（`null`）の場合、バッジは表示しない。
 
 **値は 2 箇所を探す**。`items[].fields` の中を先に見て、そこに無い（または空の）場合は項目の直下を見る。呼び出し側が属性を `fields` にまとめるか項目の直下に置くかは呼び出し側の都合であり、表示層はどちらでも同じバッジを出す。両方に無ければバッジを出さない。
 
@@ -81,13 +84,13 @@ HTML を採用する（識別子からの直接到達（FNC-005）をアンカ�
 <span class="severity-badge" data-severity="{severity}">{severity}</span>
 ```
 
-- `data-severity` の値（`critical`/`major`/`minor` 等）は呼び出し側が渡した文字列そのままであり、agenda 側はこの値の意味（重大度の順序等）を解釈しない。CSS 側は `data-severity` の値ごとにパステル配色を対応させる（例: `[data-severity="critical"] { ... }`）が、これは表示層が呼び出し側の語彙に依存する数少ない箇所であり、[DES-075][des-075] §5.1 の状態遷移契約（`agenda_schema.py`の`required_fields_for()`/`validate()`。語彙の意味に立ち入らない）とは異なるレイヤーの話である
+- `data-severity` の値（`critical`/`major`/`minor` 等）は呼び出し側が渡した文字列そのままであり、agenda 側はこの値の意味（重大度の順序等）を解釈しない。CSS の配色は表示上の対応であり、記録側の受理条件には関与しない
 
 ### 3.1b 変更箇所は欄の粒度まで示す DLID-qb5db41da4ex
 
-§3.1 のドットは「**どの項目**が変わったか」を示す。加えて、その項目の「**どの欄**が変わったか」を欄そのものの見た目で示す（FNC-002「直前の更新で変わった箇所が、提示上で他と区別できること」）。
+§3.1 のドットは「**どの項目**が変わったか」を示す。加えて、その項目の「**どの欄**が変わったか」を欄そのものの見た目で示す（DLID-8tpfwph5wzfj）。
 
-- 記録側が持つ `last_changed_fields`（[DES-075][des-075] §4「直前の更新の一意性」）の**フィールド名**を使う。表示層はこの配列が空かどうかだけでなく、中身の名前を見る
+- [DES-075 の直前の更新][DLID-2zcdhf2gg9tx] が定める `last_changed_fields` の**フィールド名**を使う。表示層はこの配列が空かどうかだけでなく、中身の名前を見る
 - 名前は入れ子表記に対応させる。`decision.by` が変わったなら「決着」欄（`decision`）が変わったものとして扱う。表示上の 1 欄が記録上の複数フィールドに対応するのは決着欄だけである
 - 変わった欄は `<dt>` と `<dd>` の双方へ `data-changed="true"` を付ける。付かない側（変化が無い欄）を既定とする
 - アジェンダ表（`#agenda-summary`）の該当項目の行にも `<tr data-changed="true">` を付ける。項目カードまで下りなくても、俯瞰の段階でどの行が動いたかが分かる
@@ -115,23 +118,23 @@ HTML を採用する（識別子からの直接到達（FNC-005）をアンカ�
 
 ### 3.3 「状態」欄の導出（独立フィールドを持たない） DLID-s0h8dynx7kf8
 
-[DES-075][des-075] §4「状態の表現」の通り、項目は独立した状態フィールドを持たない。アジェンダ表（`#agenda-summary`）の「状態」欄、および項目節の表示は、`background`・`essence`・`decision`の記入有無から次の状態遷移で導出する（consult:REQ-017 FNC-002が区別を要求する4状態と対応する）。
+[DES-075 の状態の表現][DLID-dqgzt9xagwxw] の通り、項目は独立した状態フィールドを持たない。アジェンダ表（`#agenda-summary`）の「状態」欄は、`background`・`essence`・`decision` の記入有無から導出する（DLID-ccxz0c24ryz8）。
 
 ```mermaid
 stateDiagram-v2
     [*] --> 未着手
-    未着手 --> 進行中: 背景・本質が記入される
-    進行中 --> 決着または棄却: 結論（decision）の3値がそろう
-    決着または棄却 --> [*]
+    未着手 --> 進行中: 背景または本質が記入される
+    進行中 --> 決着済み: 結論（decision）の3値がそろう
+    決着済み --> [*]
 ```
 
-| 状態       | 判定条件（`agenda_render.py`が`agenda.json`を読んで導出）     | 表示文言                                                                                                               |
-| ---------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 未着手     | `background`・`essence`のいずれも空                           | 「未着手」                                                                                                             |
-| 進行中     | `background`・`essence`のいずれかが非空で、まだ決着していない | 「進行中」                                                                                                             |
-| 決着／棄却 | `decision`の3値（`by`・`outcome`・`reason`）がすべて空でない  | `decision.outcome`の内容をそのまま表示（「決着」「棄却」等、呼び出し側の自由記述。agenda機構は内容の意味を解釈しない） |
+| 状態     | 判定条件（`agenda_render.py`が`agenda.json`を読んで導出）       | 表示文言                                                               |
+| -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 未着手   | `background`・`essence`のいずれも空                             | 「未着手」                                                             |
+| 進行中   | `background`・`essence`のいずれかが非空で、まだ決着していない   | 「進行中」                                                             |
+| 決着済み | `decision` の 3 値（`by`・`outcome`・`reason`）がすべて空でない | `decision.outcome` の自由記述を表示する。agenda はその意味を解釈しない |
 
-判定は`background`→`essence`→`decision`の順に記入されるという、consultの対話進行（1 回の呼び出しで 1 つの値を加える。[DES-075][des-075] §6.2）と対応しており、この順序を逆行する記入（`decision`のみ先に記入する等）は`agenda_schema.py`の状態遷移契約（[DES-075][des-075] §5.1。`decision`を含む差分パッチは`background`/`essence`の非空を要求する）により拒否される。
+表示は書き込み順を見ない。[DES-075 §5.1][DLID-58fjknx8x76s] が要求するのは、`decision` の値を加える時点で `background` と `essence` が両方とも非空であることだけであり、背景と本質の先後や決着の 3 値の順序は定めない。
 
 ## 4. 表示の更新方式（自動追従） DLID-x0zexe72k996
 
@@ -143,7 +146,7 @@ stateDiagram-v2
 
 ### 4.2 採用方式: 世代番号の比較による全体再読み込み DLID-s8t7ab2se581
 
-`agenda_render.py` は書き込み成功時（[DES-075][des-075] §8.1 のトリガー）に、次の 2 ファイルを毎回まるごと再生成する。
+`agenda_render.py` は記録側のトリガー（[DES-075 §8.1][DLID-f8rj3w7wjrzr]）で、次の 2 ファイルを毎回まるごと再生成する。
 
 | ファイル          | 内容                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -155,7 +158,7 @@ stateDiagram-v2
 1. 数秒ごとに `agenda_state.js` を §4.1 の手法（`<script src="agenda_state.js?t=<timestamp>">` の差し替え。クエリはブラウザキャッシュ回避のため）で読み込む
 2. 読み込んだ `contentVersion` が、自ページに埋め込まれた世代番号と**同じ**なら何もしない。**異なる**なら `location.reload()` でページ全体を再読み込みする
 
-世代番号には `agenda.json` の `content_version`（[DES-075][des-075] §3.2。書き込みごとに増える整数）をそのまま使う。世代番号が変わらない限り再読み込みが起きないため、「読んでいる最中に定期リロードでページ先頭へ戻される」ことはない。
+世代番号には `agenda.json` の `content_version`（[DES-075 §4][DLID-k0e7merjnkkq]。書き込みごとに増える整数）をそのまま使う。世代番号が変わらない限り再読み込みが起きないため、「読んでいる最中に定期リロードでページ先頭へ戻される」ことはない。
 
 **部分更新（DOM の差し替え）は持たない**。`agenda_wrapper.py` が公開する `start` / `record` はいずれも store の書き込み系関数を呼ぶ操作であり、常に全項目の再表示が要る。「本文を変えずに軽量な状態フラグだけを更新する」という書き込みが存在しないため、全体再読み込みと部分更新を使い分ける複雑さに見合う利得が無い。
 
@@ -174,11 +177,12 @@ stateDiagram-v2
 
 ## 6. 使用する既存コンポーネント DLID-cajbkn0b59p6
 
-| コンポーネント           | ファイルパス                                                      | 用途                                                                                    |
-| ------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| 討議ファイルテンプレート | `plugins/forge/skills/consult/assets/discussion_file_template.md` | 表示テンプレートへリライトして転用（移行手順は実装戦略書が持つ。[DES-075][des-075] §1） |
-| HTML エスケープパターン  | `.claude/skills/prepare-figma/scripts/json_to_html.py`            | `agenda_render.py` の `html.escape()` 使用箇所の参考                                    |
+HTML のエスケープには Python 標準ライブラリの `html.escape()` を使う。
 
-[des-075]: DES-075_agenda_mechanism_design.md "4d29f17e5566 DLID-vyz6fzhdfk3a"
-[req-017]: ../../requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
+[des-075]: DES-075_agenda_mechanism_design.md "882f19b72e0a DLID-vyz6fzhdfk3a"
+[DLID-k0e7merjnkkq]: DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq "99df02f8efd7 DLID-k0e7merjnkkq"
+[DLID-2zcdhf2gg9tx]: DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx "16e4951373d6 DLID-2zcdhf2gg9tx"
+[DLID-dqgzt9xagwxw]: DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw "9dc75cbf984a DLID-dqgzt9xagwxw"
+[DLID-58fjknx8x76s]: DES-075_agenda_mechanism_design.md#51-遷移の必要条件fnc-008-dlid-58fjknx8x76s "8955e00e32c1 DLID-58fjknx8x76s"
+[DLID-f8rj3w7wjrzr]: DES-075_agenda_mechanism_design.md#81-再描画のトリガー呼び出し側から独立させる-dlid-f8rj3w7wjrzr "12f78c97893b DLID-f8rj3w7wjrzr"
 [design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"

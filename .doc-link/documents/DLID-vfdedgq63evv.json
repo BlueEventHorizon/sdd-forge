@@ -1,24 +1,24 @@
 {
-  "applied_hash": "49079c26d04d8b964b8eb511ae4297beb98c01882bf98570329db203f9775519",
-  "content_hash": "49079c26d04d8b964b8eb511ae4297beb98c01882bf98570329db203f9775519",
+  "applied_hash": "2b71df06703106ba7e87bf90cbdae84a2abe167a671826606ef0a4e75c0b0720",
+  "content_hash": "2b71df06703106ba7e87bf90cbdae84a2abe167a671826606ef0a4e75c0b0720",
   "doc_link_id": "DLID-vfdedgq63evv",
   "keywords": [
-    "doc_structure",
-    "migration",
-    "versioning",
+    ".doc_structure.yaml",
+    "doc_structure_version",
+    "段階的マイグレーション",
     "CURRENT_VERSION",
     "MIGRATIONS",
-    "migrate_doc_structure",
-    "check_doc_structure",
+    "migrate_doc_structure.py",
+    "check_doc_structure.py",
+    "resolve_doc_structure.py",
     "setup-doc-structure",
-    "dry-run",
-    "COMMON-REQ-001"
+    "ユーザー設定の保持"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-016_doc_structure_version_management_design.md",
-  "purpose": "Design for versioning and migrating .doc_structure.yaml: version marker, stepwise text-based migration registry, migration script CLI, and setup-doc-structure call flow.",
+  "purpose": ".doc_structure.yaml のバージョン識別と旧形式から現行形式への段階的マイグレーション、および設定を安全に引き継ぐための責務分担を定める。",
   "references": [
     {
       "check": {
@@ -26,12 +26,12 @@
         "result": "match",
         "scope": "docs/specs/common/requirements"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_path": "../../common/requirements/COMMON-REQ-001_versioned_migration.md",
+      "recorded_path": "../../common/requirements/COMMON-REQ-001_versioned_migration.md#設計パターン-dlid-frf6wff13ap4",
       "source_section_id": null,
       "target_doc_id": "DLID-dqkf6wa1z2cp",
-      "target_section_id": null
+      "target_section_id": "DLID-frf6wff13ap4"
     },
     {
       "check": {
@@ -55,16 +55,22 @@
       "section_id": "DLID-85y47efzs6d5"
     },
     {
-      "content_hash": "0a2eb0333775e56f310295ad4f26206dd762ac8ecc0a6d74afd2ebe4f6ba497a",
-      "heading": "CLI インターフェース",
-      "position": 18,
-      "section_id": "DLID-n7p83kcr1743"
+      "content_hash": "0ec22c917b9aa5f1c7a0b40141b8b59696dc2c269afc4857b516a7978a622707",
+      "heading": "MIGRATIONS レジストリ",
+      "position": 7,
+      "section_id": "DLID-7hfd7apr9759"
     },
     {
-      "content_hash": "239feebf5282a627390dc0e44c8530a12a3c115f4d14712c8d614d285a4b37f0",
-      "heading": "バージョン識別子",
-      "position": 2,
-      "section_id": "DLID-073rb28bwvev"
+      "content_hash": "1462eb0ecbf99652c413baa3608ad7876253a3428ac392399451edae0d5285e4",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "DLID-jsh7ymjq4ctb"
+    },
+    {
+      "content_hash": "15e767123b65eea83152fa317c524d7dea36d70ee2ed185ba3829c26ded58d33",
+      "heading": "CURRENT_VERSION 定数",
+      "position": 6,
+      "section_id": "DLID-yd1kh5vgjdpp"
     },
     {
       "content_hash": "26659493a0bd1260bdae14f68fa454a8696d526764789d323ea44520e27b65a3",
@@ -79,34 +85,46 @@
       "section_id": "DLID-qybg2ntza657"
     },
     {
-      "content_hash": "4677b88d202d636b01718d05cfb1a739a2e62859223a94a443fe033c636a30fe",
-      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
-      "position": 0,
-      "section_id": "DLID-k4yt74q513zs"
+      "content_hash": "375d9dec963d5724f3a55dd96c3ad4608167dd03ae840cf1b2e025a34076cb96",
+      "heading": "data の型: str（テキスト操作）",
+      "position": 11,
+      "section_id": "DLID-vyb83697bdvv"
     },
     {
-      "content_hash": "5465f1118d1b7dd3cf51091b20a28b299c71a41231994a12ca1e6165e82ba68b",
+      "content_hash": "386c920df701bf520d7eb92458bb28ab84d0b6e2702ca57db1cef73aa436613d",
+      "heading": "マイグレーションフロー",
+      "position": 5,
+      "section_id": "DLID-8hgbevz33jfr"
+    },
+    {
+      "content_hash": "427787906b00adcbea29ab38a54fe77248965cef1002a4d3b2c22444d6599994",
+      "heading": "バージョン識別子",
+      "position": 2,
+      "section_id": "DLID-073rb28bwvev"
+    },
+    {
+      "content_hash": "5337a28d27d6b815e4de4fb291955139d89a11e25ffea9b0d07c22998114e0bd",
       "heading": "マイグレーション方式",
       "position": 4,
       "section_id": "DLID-7rqkv2xxzyk8"
     },
     {
-      "content_hash": "5fc2c1dbd535276ec4368c680a99436cc856b71d990b102d1005ae278faf2e03",
-      "heading": "マイグレーション追加手順",
-      "position": 9,
-      "section_id": "DLID-0xpfh4dyky1p"
+      "content_hash": "57877ed66ff48a702a9f1d9bd1a528522208d3d30a3c7a56c3fcdd2ed05ddfe9",
+      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
+      "position": 0,
+      "section_id": "DLID-k4yt74q513zs"
+    },
+    {
+      "content_hash": "5d4e9d141591c64fb9e8abebab66edcbd7c9605df1fead994d4b17ee06f3e1ba",
+      "heading": "書き出しの責務分担",
+      "position": 20,
+      "section_id": "DLID-3pte09120gy1"
     },
     {
       "content_hash": "60f2657984cb50f6663ef39cbec380a81853ba4c110e5c689c3a5ccdcfa840e1",
       "heading": "migrate_v1_to_v2 の変換仕様",
       "position": 14,
       "section_id": "DLID-5v5s8q90j07f"
-    },
-    {
-      "content_hash": "7271238086880033617f1b76385c0fa13d2e70c6d799831afbcef20551324cd1",
-      "heading": "エラーハンドリング",
-      "position": 8,
-      "section_id": "DLID-n3q514qr4yqb"
     },
     {
       "content_hash": "7b2ffb0e4b1d411296526cdbd8e32ff6d874cafa338f5414f1aae8e02c11fe94",
@@ -121,16 +139,16 @@
       "section_id": "DLID-ywvqdyc08sjr"
     },
     {
-      "content_hash": "885f1c79c61be44f43cb134784ff9b12dadeef08840aaccad72842aa6333449c",
-      "heading": "マイグレーションフロー",
-      "position": 5,
-      "section_id": "DLID-8hgbevz33jfr"
+      "content_hash": "8fd6bd0fe98b59bbf6aa3babe399d8067178942e36a0ae2e31c6c995de872e1f",
+      "heading": "実装上の設計判断",
+      "position": 10,
+      "section_id": "DLID-y0787g0dwmfh"
     },
     {
-      "content_hash": "9935cd6a0b9a417e6e94cd51f85c43e9bd94224b808aa78fc8355a888de91015",
-      "heading": "MIGRATIONS レジストリ",
-      "position": 7,
-      "section_id": "DLID-7hfd7apr9759"
+      "content_hash": "97294a4556e51de68eabd915ee9a05ed6001399ab956036c6320d6ab50da317c",
+      "heading": "出力仕様",
+      "position": 19,
+      "section_id": "DLID-r2mckrv3eqz3"
     },
     {
       "content_hash": "a468c0c4e047c096e3054e7f64666e2b7dda4448f8f9911800f17a0f5ec9ee55",
@@ -139,10 +157,10 @@
       "section_id": "DLID-6x6g57m5xw8y"
     },
     {
-      "content_hash": "a6e83c8a53775dca7c99ca93c483c9ce156a329a593b97bf06f67c5c69099ec5",
-      "heading": "マイグレーションスクリプト",
-      "position": 16,
-      "section_id": "DLID-wa9dw98yxv8z"
+      "content_hash": "aa65838144ce6ec68592d59f1cbbdc4de84d51ed1e4712296fcc0e5a93c5e9eb",
+      "heading": "マイグレーション追加手順",
+      "position": 9,
+      "section_id": "DLID-0xpfh4dyky1p"
     },
     {
       "content_hash": "bc734d6e988156238005b69634a3d889e2deb0901b261ba5d049ed71c54483aa",
@@ -151,28 +169,16 @@
       "section_id": "DLID-jykgp085c2xq"
     },
     {
-      "content_hash": "d16b2e318ce8fc83bb71313eae777c96969eb7c5386392296ce24229dcdb5235",
-      "heading": "実装上の設計判断",
-      "position": 10,
-      "section_id": "DLID-y0787g0dwmfh"
+      "content_hash": "ccf0844d9987eebe84ef585bd0dbdb42ead9aa34ed93011984a566e4861f512f",
+      "heading": "エラーハンドリング",
+      "position": 8,
+      "section_id": "DLID-n3q514qr4yqb"
     },
     {
-      "content_hash": "d377aca988eae440ee44d7cd5aa5f94a76e35edbce7c300c8ddf41855b07cdc4",
-      "heading": "出力仕様",
-      "position": 19,
-      "section_id": "DLID-r2mckrv3eqz3"
-    },
-    {
-      "content_hash": "d508f6283bb28b25719dc5e97aa13b2e159875556d53e05f95685b876d2ad4c4",
-      "heading": "書き出しの責務分担",
-      "position": 20,
-      "section_id": "DLID-3pte09120gy1"
-    },
-    {
-      "content_hash": "d65e0cfbb284bef5a06f289e304c7b9fbf955d483a06eaf9e2fcaf5ccc000c52",
-      "heading": "CURRENT_VERSION 定数",
-      "position": 6,
-      "section_id": "DLID-yd1kh5vgjdpp"
+      "content_hash": "e40a50dbf712721198b2ad80ee8b688818407ff880f5f4a1a2a28d1cf17a06c4",
+      "heading": "マイグレーションスクリプト",
+      "position": 16,
+      "section_id": "DLID-wa9dw98yxv8z"
     },
     {
       "content_hash": "eb39d9d28d78ba049a7505e623fd0aad76a023df9e2d9fcfda6fa101e1fc83e3",
@@ -181,36 +187,26 @@
       "section_id": "DLID-w2s47vk06a3m"
     },
     {
-      "content_hash": "f3b57215f3dd39c5e32e32a1e8efe989285e8f47de324f28ef9601332e071e11",
-      "heading": "概要",
-      "position": 1,
-      "section_id": "DLID-jsh7ymjq4ctb"
-    },
-    {
-      "content_hash": "fa37b9d8eec98eb40df2df061c2efa2e517cb66db1dea37af0171207ca39f3f4",
-      "heading": "data の型: str（テキスト操作）",
-      "position": 11,
-      "section_id": "DLID-vyb83697bdvv"
+      "content_hash": "f070b907056a1cc7e5fac26d66f72e1eaea4fd075f6754a5340c0bc16e3c3248",
+      "heading": "CLI インターフェース",
+      "position": 18,
+      "section_id": "DLID-n7p83kcr1743"
     }
   ],
   "summary": [
-    "Version identifier as a YAML comment (doc_structure_version X.Y) and major/minor meaning",
-    "Stepwise migration flow with CURRENT_VERSION constant and MIGRATIONS registry",
-    "Error handling rules: no silent fallback, newer versions skipped, detection failure treated as v1",
-    "Procedure for adding a new migration function",
-    "Design decision to use str text operations because no stdlib YAML parser exists",
-    "Reuse of version detection from resolve_doc_structure.py",
-    "Conversion specs for v1 to v2 and v2 to v3",
-    "migrate_doc_structure.py CLI modes (default, --dry-run, --check), output and exit codes",
-    "check_doc_structure.py output and the three-way branching flow in setup-doc-structure",
-    "User settings preserved during migration and version detection API"
+    "ファイル先頭の doc_structure_version コメントで版を記録し、破壊的変更はメジャー、後方互換の追加はマイナーを上げる。",
+    "検出したメジャーから CURRENT_VERSION まで MIGRATIONS の変換を昇順に適用する。検出失敗は v1 とし、現行より新しい版は変換しない。",
+    "冪等で副作用のない変換関数を YAML 生テキストの操作で実装し、変換関数の例外は伝播させる。",
+    "v1 から v2 への構造変換と、v2 から v3 への文書検索 backend 内部フィールドの除去を定め、非空のユーザー設定を保持する。",
+    "migrate_doc_structure.py の通常実行、--dry-run、--check の標準出力と終了コードを定め、元ファイルの書き出しは呼び出し元に委ねる。",
+    "setup-doc-structure が check_doc_structure.py の結果から未作成・読込エラー・既存設定を分岐し、必要ならユーザーに変換を確認する。",
+    "resolve_doc_structure.py の get_version と get_major_version、および --version によるバージョン検出 API を示す。"
   ],
   "tasks": [
-    "Modifying .doc_structure.yaml migration logic",
-    "Adding a new doc_structure version migration",
-    "Editing migrate_doc_structure.py or check_doc_structure.py",
-    "Changing the setup-doc-structure skill flow",
-    "Reviewing doc_structure format version compatibility"
+    ".doc_structure.yaml の破壊的変更や新しいマイグレーションを設計・追加する。",
+    "旧版設定の変換結果とユーザー設定の保持条件を確認する。",
+    "setup-doc-structure の既存設定検査やマイグレーション確認の分岐を実装・検証する。",
+    "バージョン検出 API やマイグレーション CLI の出力・終了コードを確認する。"
   ],
   "title": "DES-016 .doc_structure.yaml バージョン管理設計"
 }

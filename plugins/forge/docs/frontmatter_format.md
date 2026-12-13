@@ -29,7 +29,7 @@ feature_note:
 
 ### 1.2 計画書（frontmatter を付与しない） DLID-zbs6pkr4ph7r
 
-計画書には frontmatter を付与しない。計画書のタスクは、実現する設計の節を文書検索の識別子で指している。その節を持つ設計書、またはその設計書が直書き・リンクする要件の節を持つ要件定義書の**いずれか**が §1.1 の `feature_type: temporary-feature` を持つかどうかで、当該計画書が追加 feature のものかを辿って判定できる（型は文書ごとに判定され、設計だけが差分開発型のこともある）。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、[計画書の種別判定][plan-type]に従い、タスクが指す設計の節から §1.1 の `feature_type: temporary-feature` を辿って判定する。型は文書ごとに判定され、設計だけが差分開発型のこともある。
 
 ---
 
@@ -116,7 +116,8 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 要件と設計の対応を数える処理は、`spec_type` によらない。要件定義書と設計書の、子を持たない見出しの節をすべて数える。
 
-[additive-development-spec]: additive_development_spec.md "ec570f333c5d DLID-cyrk9xr8vcap"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "8d635118f9e8 DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "df6024d65c97 DLID-c13gr4qbk4vm"
-[design-method]: design_method.md "c3ce797ca50d DLID-pdvdjb49qpr4"
+[additive-development-spec]: additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
+[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
+[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "1523f31504b1 DLID-pdvdjb49qpr4"
+[plan-type]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

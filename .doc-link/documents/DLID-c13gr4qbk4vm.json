@@ -1,24 +1,24 @@
 {
-  "applied_hash": "587133704a1aa2a93fbf004dd7bc453f5b5b9dac09b81487e713c0a659198b38",
-  "content_hash": "587133704a1aa2a93fbf004dd7bc453f5b5b9dac09b81487e713c0a659198b38",
+  "applied_hash": "fc972edd5a7dd652dca233a67589b6da8b2e108f9ecd40d4cd5e060dbec91245",
+  "content_hash": "fc972edd5a7dd652dca233a67589b6da8b2e108f9ecd40d4cd5e060dbec91245",
   "doc_link_id": "DLID-c13gr4qbk4vm",
   "keywords": [
     "要件定義書",
     "デフォルトフォーマット",
+    "要件ID",
+    "spec_type",
     "requirement_basic",
     "requirement_detail",
-    "要件 ID",
     "temporary-feature",
+    "feature_note",
     "エラーケース",
-    "重大度",
-    "見出しの識別子",
-    "要件漏れ"
+    "重大度カタログ"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_format.md",
-  "purpose": "プロジェクト固有の要件定義書フォーマットが無いときに使う汎用フォーマットを定め、基本と詳細の文書の分け方、要件の単位と ID、本体の書式、違反時の重大度を示す。",
+  "purpose": "プロジェクト固有のフォーマットがない場合に、要件定義書の構成、識別子、frontmatter、エラーケースの書き方を示す。",
   "references": [
     {
       "check": {
@@ -166,12 +166,6 @@
   ],
   "sections": [
     {
-      "content_hash": "23bd58b14e15bfe187187ce4623fd59f1caf1ce0a9fde256bc78d04e6342273c",
-      "heading": "追加 feature 用 frontmatter",
-      "position": 1,
-      "section_id": "DLID-zxhcbgbna01e"
-    },
-    {
       "content_hash": "405eb6fb270e03fa4f9e8059738b664d29733315925e60b6410f68f0ec35f0cb",
       "heading": "要件の単位と ID",
       "position": 4,
@@ -190,6 +184,18 @@
       "section_id": "DLID-pzsvndgxcyfb"
     },
     {
+      "content_hash": "6e5c1183391b19dac2e73ab8b7fab8d9232f7e995b227ca528839f9962bcaa81",
+      "heading": "基本と詳細の文書",
+      "position": 3,
+      "section_id": "dl-2y5e5p"
+    },
+    {
+      "content_hash": "7ebf3b9cae8bc07855d5dc3db12814418ea4788ddcb5c40adb8000ac888546b0",
+      "heading": "追加 feature 用 frontmatter",
+      "position": 1,
+      "section_id": "DLID-zxhcbgbna01e"
+    },
+    {
       "content_hash": "8173e744edec3b5f8b1dc7d4b63ec9148d4c5e6905e4432a7212723cb8f7b6f7",
       "heading": "重大度カタログ",
       "position": 7,
@@ -202,16 +208,10 @@
       "section_id": "DLID-6qbgqbk1xcw9"
     },
     {
-      "content_hash": "aa9f68a08c940c81afeddcd13214b5a304d6d3fff209679e8664d107c85a26c7",
+      "content_hash": "e795fc177b0e3ddc44fb826c4bc5c22a57a09e06dac071d0620b94bd9dd99d23",
       "heading": "要件定義書 デフォルトフォーマット",
       "position": 0,
       "section_id": "DLID-xce107ay8m4n"
-    },
-    {
-      "content_hash": "bab674c68809aebfc9b017a6367ed2a5ec75eed47608d36e791fa0b814b1e432",
-      "heading": "基本と詳細の文書",
-      "position": 3,
-      "section_id": "dl-2y5e5p"
     },
     {
       "content_hash": "f73b069a2a62fbe3edb750f9a466ed77e7bdb4bd974ab36871238be84f1eb211",
@@ -227,22 +227,18 @@
     }
   ],
   "summary": [
-    "追加 feature 用 frontmatter（feature_type: temporary-feature）を付ける条件と記載内容",
-    "要件 ID カタログ（APP・SCR・FNC・NFR・GLS 等の prefix と用途）",
-    "基本（requirement_basic）と詳細（requirement_detail）の文書の分け方と読まれ方",
-    "要件漏れの検査で子を持たない見出しの節が数えられること",
-    "要件の単位と ID：見出しの節を最小単位とし、項目 ID は節内で一意にする",
-    "基本の文書と詳細の文書の本体フォーマット（markdown の雛形）",
-    "エラーケース節の書き方と分類",
-    "重大度カタログ（追加 feature 用 frontmatter 欠如、文書の種別の混在）"
+    "追加 feature に限り feature_type: temporary-feature と feature_note を用い、対象範囲の旧仕様の置き換えと実装後の merge を宣言する。",
+    "対象に応じて要件 ID の prefix を選び、ファイル名と H1 の文書 ID に使う。要件ごとの見出しには付けない。",
+    "前提を記す基本と個々の要件を記す詳細を分け、spec_type に requirement_basic または requirement_detail を指定する。組になる基本は同じ feature 内に置く。",
+    "設計から 1 件として指す要件は子を持たない見出しにし、節の識別子を使う。節内の項目を個別に参照する場合は、その節内で一意な項目 ID を付ける。",
+    "基本と詳細の Markdown 雛形を示し、概要・前提条件・未確定事項や、表示・操作・入出力・遷移・エラーケースの記載例を示す。",
+    "回復可能なエラーには回復の手段を、回復不能なエラーには利用者への報告内容を書く。判定できる事象はエラーケースに含めない。",
+    "追加 feature の frontmatter 欠如と、新規文書での基本・詳細の混在について、レビュー時の重大度を定める。"
   ],
   "tasks": [
-    "要件定義書の新規作成",
-    "要件定義書の構成・見出しの設計",
-    "要件定義書のレビュー",
-    "追加 feature の要件定義書の作成",
-    "要件漏れの検査結果の確認",
-    "設計書から要件の節を参照する作業"
+    "要件定義書の新規作成・改訂・フォーマットのレビュー",
+    "追加 feature の宣言と基本・詳細の文書分割",
+    "要件の見出し・識別子・エラーケースの記述"
   ],
   "title": "要件定義書 デフォルトフォーマット"
 }

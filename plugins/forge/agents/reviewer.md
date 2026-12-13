@@ -159,11 +159,11 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "1a533d62affd"
+[review-priorities-spec]: ../review_priorities_spec.md "b2d14b4697ed"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
-[document-style-guide]: ../document_style_guide.md "aa9675512a7f"
+[document-style-guide]: ../document_style_guide.md "8a315401edf8"
 [error-classification-spec]: ../error_classification_spec.md "649d833d2f2c"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb"
@@ -271,11 +271,11 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 [document_style_guide.md §9][document-style-guide-9] の違反に対する severity。レビュアーはここから finding へ転記する。
 
-| # | 違反                                                                              | severity    |
-| - | --------------------------------------------------------------------------------- | ----------- |
-| 1 | 冒頭の用語集の行に挙げた用語集の用語を、本文で `[用語]` と書いていない（§9.3）    | 🔴 critical |
-| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3） | 🔴 critical |
-| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）      | 🟢 minor    |
+| # | 違反                                                                                                        | severity    |
+| - | ----------------------------------------------------------------------------------------------------------- | ----------- |
+| 1 | 冒頭の用語集の行に挙げた用語集の用語を、§9.3 が表記を求める箇所で `[用語]` と書いていない（見出しは対象外） | 🔴 critical |
+| 2 | 冒頭の用語集の行に挙げた用語集のいずれにも無い語を、`[用語]` と書いている（§9.3）                           | 🔴 critical |
+| 3 | 命名の考え方に反する名前（意味の広すぎる語・処理名と状態名の不一致等。§9.2）                                | 🟢 minor    |
 
 1 と 2 を critical とするのは、読み手が用語を日常語として読む、または定義を探して見つけられず、文書の真意を取り違えるためである。同じ概念への別名は、P2 の用語不一致として扱う。
 
@@ -437,7 +437,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "fa61d0714f9e"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104"
 [document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "91c8100c19b7"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"

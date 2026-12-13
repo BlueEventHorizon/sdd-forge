@@ -1,24 +1,24 @@
 {
-  "applied_hash": "88e3f4ae007de4adc8bf474ee22c5e7536e5a4e57afa6d41743ff9494bf8857a",
-  "content_hash": "88e3f4ae007de4adc8bf474ee22c5e7536e5a4e57afa6d41743ff9494bf8857a",
+  "applied_hash": "49877eab5fe2f8b07586bae1269d21276e00a7102725b1ff4b750887a9019330",
+  "content_hash": "49877eab5fe2f8b07586bae1269d21276e00a7102725b1ff4b750887a9019330",
   "doc_link_id": "DLID-vzcznbpypja0",
   "keywords": [
-    "start-requirements",
-    "要件定義書",
+    "/forge:start-requirements",
     "interactive",
     "reverse-engineering",
     "from-figma",
-    "ディスパッチャー",
-    "ワークフロー",
-    "一時マーカー",
-    "差分開発",
-    "グロッサリー"
+    "要件定義書",
+    "ドラフト駆動",
+    "Figma MCP",
+    "差分開発型",
+    "feature_type: temporary-feature",
+    "ToC 更新"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-017_create_requirements_workflow_design.md",
-  "purpose": "/forge:start-requirements の 3 モード（interactive / reverse-engineering / from-figma）と、ディスパッチャーとしての SKILL.md の責務、各ワークフローの Phase 構成、設計原則を定める設計書。",
+  "purpose": "/forge:start-requirements が入力源の異なる三つのモードで要件定義書を作成するための、ディスパッチャーの責務と各ワークフローの手順を定める。",
   "references": [
     {
       "check": {
@@ -42,16 +42,16 @@
       "section_id": "DLID-h5g67a7v5s41"
     },
     {
-      "content_hash": "06832ea40c548e8b6275261fba5dd77bb31573e2edefe3321f27e5d2420c4de1",
-      "heading": "ワークフローの自己完結性",
-      "position": 14,
-      "section_id": "DLID-ytmg6ewt2ye5"
+      "content_hash": "2d37a29aa9604036bbe4e633963937195b89ee00da89600d1c9916a6daabbefc",
+      "heading": "interactive モード（対話型）",
+      "position": 8,
+      "section_id": "DLID-hxa1da4n9evs"
     },
     {
-      "content_hash": "0d1c33ea91765f68686c6511d849bc5b502a8b406472ac669fa780dedaf94bbd",
-      "heading": "3. フローチャート",
-      "position": 4,
-      "section_id": "DLID-bqpawv5raw0d"
+      "content_hash": "40a3df8403787c9c8f33fbdfd4d06c094a953ec45b9cf6e875efcb18a990ef44",
+      "heading": "5. モード別ワークフロー",
+      "position": 7,
+      "section_id": "DLID-2egtpemde2xx"
     },
     {
       "content_hash": "476cf41fdb7b13325089dbdbd0bf022d4c2e90312ab963967cb1088dcdf6536f",
@@ -66,10 +66,16 @@
       "section_id": "DLID-qny8c0ssq28r"
     },
     {
-      "content_hash": "51cc5420d884f07f90c67bd128fc099f971a065dfa7635a8107a28a310d9b0d5",
-      "heading": "6. 設計原則",
-      "position": 11,
-      "section_id": "DLID-zzx8h40tmksr"
+      "content_hash": "4ae1ad8c912663e4828431613eb34d413d9dfbdbf66f30fb9a1ca21ac1547daa",
+      "heading": "4. SKILL.md（ディスパッチャー）の責務",
+      "position": 5,
+      "section_id": "DLID-e7pgg49m7f7f"
+    },
+    {
+      "content_hash": "53b33c7bb84e6a361530cf02ff141bc3186547f5aeb7512c361413cf91a7ef51",
+      "heading": "コンテキスト収集はモード別に最適化",
+      "position": 13,
+      "section_id": "DLID-pwbp5m0kmqzs"
     },
     {
       "content_hash": "6a0be2c3f00ac913d90c7e6165bbc0f7b5af5bf6359d8e2af54fe14ef23fe260",
@@ -90,22 +96,16 @@
       "section_id": "DLID-qj4c19xy9ecw"
     },
     {
-      "content_hash": "7f94315c48d02dde30836089126bcfb20a105fc1115a64e606975e7926748076",
-      "heading": "コンテキスト収集はモード別に最適化",
-      "position": 13,
-      "section_id": "DLID-pwbp5m0kmqzs"
+      "content_hash": "83279d1cffafbbbca7a21715c284795626ec34aac88d5d8addf6aa2d819c4e63",
+      "heading": "3. フローチャート",
+      "position": 4,
+      "section_id": "DLID-bqpawv5raw0d"
     },
     {
-      "content_hash": "83012411f19f529b3a45ec1fc52c81ad1c81dc5be2838e523eab66a79ab04f99",
-      "heading": "5. モード別ワークフロー",
-      "position": 7,
-      "section_id": "DLID-2egtpemde2xx"
-    },
-    {
-      "content_hash": "928123a635cef64a35c0a8621da980fe362f5ba50c39efeda6742e503f33b0c2",
-      "heading": "reverse-engineering モード（ソース解析）",
-      "position": 9,
-      "section_id": "DLID-6dy52vz8qty2"
+      "content_hash": "9919fe3a4b93a8dfb0b1fad95652e4f9dcf6a32d795e05eb582582b17efa913d",
+      "heading": "DES-017 forge 要件定義書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-pnpgkrxav1r0"
     },
     {
       "content_hash": "9c3ad78df5cf14f5ded4eddb89d7948c384c382d59cef16088b35cad4ef18ba7",
@@ -114,50 +114,43 @@
       "section_id": "DLID-4kazj857n6p2"
     },
     {
-      "content_hash": "bff930c080f925c77273c8b85ca6ffd50dbb1142397f4b96c309042442b54e42",
+      "content_hash": "a178c1f4a6e6024d13d7b8fc2493d18d63bbccc052dedaa67580ad5bf5ddf8ba",
+      "heading": "reverse-engineering モード（ソース解析）",
+      "position": 9,
+      "section_id": "DLID-6dy52vz8qty2"
+    },
+    {
+      "content_hash": "afe0e4b386037da0776faa3113c0c97e2a5c7c12bb28e9b0446314498fc7a494",
+      "heading": "6. 設計原則",
+      "position": 11,
+      "section_id": "DLID-zzx8h40tmksr"
+    },
+    {
+      "content_hash": "c9e7429d98fb654abc2f074e7bb2675c8ddf7d2d3c7aa685aa60fd261485ac4d",
+      "heading": "ワークフローの自己完結性",
+      "position": 14,
+      "section_id": "DLID-ytmg6ewt2ye5"
+    },
+    {
+      "content_hash": "e8ac90210c3298646e7e0e3cddad6a43b2ac762a35a1332e9c5ce12d059a2bb3",
       "heading": "from-figma モード（Figma 取り込み）",
       "position": 10,
       "section_id": "DLID-g5t25ywp037n"
-    },
-    {
-      "content_hash": "c2f29603a88085c15c3dd7ccd60c805fde8e8b6eafbefa8d51227dd2dfcb3952",
-      "heading": "DES-017 forge 要件定義書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-pnpgkrxav1r0"
-    },
-    {
-      "content_hash": "de23c09f5e5952e2719bcf680edb737ffb464f8bdab937c6979d3a2ec6c41adf",
-      "heading": "interactive モード（対話型）",
-      "position": 8,
-      "section_id": "DLID-hxa1da4n9evs"
-    },
-    {
-      "content_hash": "fc412c73efb75fa96583821b4e92c253098444a1f97496e06fc8b750a4bff2ee",
-      "heading": "4. SKILL.md（ディスパッチャー）の責務",
-      "position": 5,
-      "section_id": "DLID-e7pgg49m7f7f"
     }
   ],
   "summary": [
-    "概要と設計方針（SKILL.md はディスパッチャー、ワークフローは自己完結、interactive はドラフト駆動）",
-    "ファイル構成（SKILL.md と docs 配下の 3 つのワークフローファイル）",
-    "モード分岐のフローチャート（mermaid）",
-    "SKILL.md の責務（モード選択、フィーチャー概念の把握、ワークフローへの委譲）",
-    "全モード共通の規則: 要件定義書を書く直前の決定（完全新規の判定、型の判定、feature・出力先・ファイル名）",
-    "interactive モードの Phase 0〜5 と設計上の特徴（ドラフト、一時マーカー、グロッサリー）",
-    "reverse-engineering モードの Phase 1〜5",
-    "from-figma モードの Phase 1〜5 と前提条件（Figma MCP）",
-    "設計原則（What に集中、コンテキスト収集のモード別最適化、ワークフローの自己完結性、ID 体系）",
-    "関連ファイル一覧"
+    "SKILL.md がモードを選んで feature の概念を把握し、モード固有のワークフローファイルへ制御を委譲する。",
+    "interactive は既存資産を確認する必要があるかを完全新規の判定で決め、ドラフトを先に書き、必要に応じて調査しながら対話で仕上げる。",
+    "interactive では完全新規でない場合に純粋追加型か差分開発型かの承認を得て、最終的に差分開発型ならレビュー前に一時マーカーを付ける。",
+    "reverse-engineering は事前にルール・仕様・コードを収集し、既存アプリのソース解析から要件を抽出する。",
+    "from-figma は Figma MCP を確認し、デザインから要件と二層のデザイントークンを作成し、静的アセットを整理する。",
+    "各モードで、採番とファイル作成の直前に feature・出力先・ファイル名を決定する。",
+    "各ワークフローは品質確認、AI レビュー、ToC 更新、コミット確認まで自己完結し、要件定義書には実現することを記述する。"
   ],
   "tasks": [
-    "/forge:start-requirements スキルの改修",
-    "要件定義書作成ワークフローの設計変更",
-    "interactive モードのワークフロー編集",
-    "reverse-engineering モードのワークフロー編集",
-    "from-figma モードのワークフロー編集",
-    "要件定義書を書く直前の決定の規則の確認",
-    "差分開発型・純粋追加型の判定手順の確認"
+    "対話・既存コード・Figma を起点とする要件定義の手順と成果物を確認する。",
+    "要件定義書の出力先決定、差分開発型の判定、ドラフトや一時マーカーの取り扱いを変更または検証する。",
+    "要件定義書作成スキルのモード分岐と完了処理を保守する。"
   ],
   "title": "DES-017 forge 要件定義書作成ワークフロー 設計書"
 }

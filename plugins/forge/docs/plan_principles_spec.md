@@ -113,9 +113,9 @@ doc_link_id: DLID-t8jcg5jkb5mj
 
 **書かないもの**: 次のものは `design_section_ids` から求められ、実装のときに必ず読まれる。計画書に重ねて書かない。
 
-- `design_section_ids` が指す設計の節
-- その節が識別子を直書きしている要件の節
-- その節を持つ設計書と、その設計書が直書きする要件の節を持つ要件定義書の、組になる基本の文書（同じ feature の、`spec_type` が `_basic` の文書。[frontmatter_format.md §4.3][dl-vdnfsc]）
+- `design_section_ids` が指す設計の節を持つ設計書
+- その設計の節に識別子が直書きされた要件の節、またはその節が本文で依拠するリンクの参照先となる要件の節・要件定義書
+- 上記の設計書・要件定義書と組になる基本の文書（同じ feature の、`spec_type` が `_basic` の文書。[frontmatter_format.md §4.3][dl-vdnfsc]）
 
 feature の外にある基本の文書（プロジェクト全体の基本設計など）は求められない。タスクが読むべきなら、`required_documents` に書く。どのタスクが読むべきかは場合によるので、タスクごとに判断する。
 
@@ -386,9 +386,9 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 ### 追加 feature の計画書 DLID-ec9yzsk5466p
 
-計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`tasks[].design_section_ids` が指す節を持つ設計書、またはその設計書が直書きする要件の節を持つ要件定義書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。
+計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`tasks[].design_section_ids` が指す節を持つ設計書、またはその**設計の節**に識別子が直書きされた要件の節を持つ要件定義書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。必読の収集に使う依拠リンクは、計画種別の判定には使わない。
 
-[document-style-guide]: document_style_guide.md "aa9675512a7f DLID-c59znr7b8f56"
-[document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "7705d489685e DLID-0gzkyaxt9ppf"
+[document-style-guide]: document_style_guide.md "8a315401edf8 DLID-c59znr7b8f56"
+[document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "547a5b5e728b DLID-0gzkyaxt9ppf"
 [additive-development-spec-3-1]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"
-[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "d5ded87c7941 dl-vdnfsc"
+[dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"

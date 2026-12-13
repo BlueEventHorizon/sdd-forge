@@ -1,24 +1,24 @@
 {
-  "applied_hash": "b3d82d8c8cd79c0c23b4a0661bd7b22030ecf692652dc2ba9fa9be750f065428",
-  "content_hash": "b3d82d8c8cd79c0c23b4a0661bd7b22030ecf692652dc2ba9fa9be750f065428",
+  "applied_hash": "16d2c082746ceb15927f8ff3c684f2988e5d1f7bdb4f5b5a48618a50754b2bb5",
+  "content_hash": "16d2c082746ceb15927f8ff3c684f2988e5d1f7bdb4f5b5a48618a50754b2bb5",
   "doc_link_id": "DLID-ckbysbfdrsv5",
   "keywords": [
-    "wrapper",
     "SKILL.md",
-    "script layout",
-    "fixed context adapter",
-    "dependency direction",
-    "public contract",
-    "low-level script",
-    "intentional duplication",
-    "naming convention",
-    "composite adapter"
+    "ローカル操作入口",
+    "共有低レベル script",
+    "固定文脈アダプタ",
+    "操作契約アダプタ",
+    "I/O アダプタ",
+    "複合操作アダプタ",
+    "一方向依存",
+    "公開契約",
+    "適合レビュー"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-024_skill_script_layout_design.md",
-  "purpose": "Defines the placement and contract design of SKILL.md and scripts: one-way dependency, local operation entry adapters, placement criteria, naming, and test principles.",
+  "purpose": "SKILL.md の意味的判断と script の決定論的処理を分離し、ローカル操作入口の設置判断・配置・命名・公開契約と一方向の依存関係を定める。",
   "references": [
     {
       "check": {
@@ -39,12 +39,12 @@
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_path": "../requirements/REQ-003_skill_script_separation.md",
+      "recorded_path": "../requirements/REQ-003_skill_script_separation.md#fnc-002-入力の責務分類-dlid-n8d8fqs0gzgd",
       "source_section_id": null,
       "target_doc_id": "DLID-bgxgcq0pvkm7",
-      "target_section_id": null
+      "target_section_id": "DLID-n8d8fqs0gzgd"
     }
   ],
   "sections": [
@@ -55,7 +55,7 @@
       "section_id": "DLID-bzfx52xdyed5"
     },
     {
-      "content_hash": "0a1d5544aabf570386d522c4cbbdcfd315e514bd3099e3bc22ce4b90a8479b3d",
+      "content_hash": "0d8c3e44f6626902273d39431f1bed2967fb04e98949168071728f4bdf0ebd68",
       "heading": "8.1 適合レビューの契機",
       "position": 24,
       "section_id": "DLID-6dhmmv0s1t7z"
@@ -67,16 +67,28 @@
       "section_id": "DLID-xq3c5wwxnjnn"
     },
     {
-      "content_hash": "2b34b7a697dbc621abaa0fc8849942c0d18cf1ee878f6625cf9822ea68daa0fe",
+      "content_hash": "1844d1b949d6986850190c615388bb2ea1d55b42c39ce4fe4119790cea95d8ec",
       "heading": "2.6 意図的な重複の設計意図 [MANDATORY]",
       "position": 8,
       "section_id": "DLID-00vbhxbe2q55"
     },
     {
-      "content_hash": "2f874f432b4259d2a6c818af9e1d3154dffd2ab0ea65a798f865d835205b2dce",
+      "content_hash": "2391ca13be66d522770fd531895810e22c564a174dcf583730733ac6161d280a",
       "heading": "2. SKILL ローカル操作入口の型",
       "position": 2,
       "section_id": "DLID-2tjek8814kq6"
+    },
+    {
+      "content_hash": "276d99c218ce2f4d9923ee91d5352dc35db23622b76ef2d231c64bcf4b56412b",
+      "heading": "2.1 固定文脈アダプタ",
+      "position": 3,
+      "section_id": "DLID-cgteh9v523ve"
+    },
+    {
+      "content_hash": "33d447cf345e38d791fe9aa124882ad90d6e5d81a06ff4a5bef57786d3f7e9c2",
+      "heading": "5. SKILL.md 側の記述ルール",
+      "position": 14,
+      "section_id": "DLID-zs2n08bcxy43"
     },
     {
       "content_hash": "4872ec1d8d4fac481a902fdf4dc86ce6eea7e22db023d8e2f52fddcae3b0725a",
@@ -85,22 +97,16 @@
       "section_id": "DLID-1h7bv6sywsb8"
     },
     {
-      "content_hash": "490c3d15d81f36f5143c4736b6d0bee82bca4d15d61d578c8647c4b13dcf5d5b",
-      "heading": "3. 配置基準",
-      "position": 9,
-      "section_id": "DLID-nv2mw41tdbhm"
+      "content_hash": "5078475b8737c40d9b9de3c0d4312b74c4016b3b0e5d3a9b521295162cc82676",
+      "heading": "DES-024 SKILL.md と script の配置・契約設計",
+      "position": 0,
+      "section_id": "DLID-8apgjbg4ne1q"
     },
     {
-      "content_hash": "5e190a61aa4412128d690710b65825a311e6d4ba765b686b069f998ed3638609",
+      "content_hash": "670d6481af83afcc5d5ae36f2178c4c76a1ad551f13bd52cf89301aa0d8da45f",
       "heading": "3.1 script の配置",
       "position": 10,
       "section_id": "DLID-4e35kcws6dgt"
-    },
-    {
-      "content_hash": "768c4f22818a7c78c160ecd1ac6f7cb471133cc0252f9bd46282f20bed0f0b16",
-      "heading": "2.2 操作契約アダプタ",
-      "position": 4,
-      "section_id": "DLID-kkp4fjbdb71x"
     },
     {
       "content_hash": "7e7d80c66dd96020292048c5141b49d3edd8ea36527d885a0eedfa09785fd785",
@@ -133,22 +139,22 @@
       "section_id": "DLID-ntkk973pe0yk"
     },
     {
-      "content_hash": "9480cc8fce16192020e54b12515e99835e8d67be3dffe14b99e4c80fa0341d10",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-q7n29w40cw5f"
-    },
-    {
       "content_hash": "9aa10a94a8edd7b81f27013596b0d74c0606b67e9dde2802c807be724ff9e0c3",
       "heading": "3.2 共有ラッパー層を作らない",
       "position": 11,
       "section_id": "DLID-5aebdxr6kv4h"
     },
     {
-      "content_hash": "a606963df52715c93ea950422640ca6d5c320653a64d4c7d666baef246577307",
-      "heading": "8. テスト原則",
-      "position": 23,
-      "section_id": "DLID-ca0k2pa0kw2y"
+      "content_hash": "9ded9182ba90e4a6c4469c3dedd58d8e3b25287972c7f0b4abf661a08bfdaac5",
+      "heading": "2.2 操作契約アダプタ",
+      "position": 4,
+      "section_id": "DLID-kkp4fjbdb71x"
+    },
+    {
+      "content_hash": "aa4f3c0d7c79bb869e8ed8d6f94c3ae0f6f583fef03d3fd279a6b4c224ca792a",
+      "heading": "3. 配置基準",
+      "position": 9,
+      "section_id": "DLID-nv2mw41tdbhm"
     },
     {
       "content_hash": "b0ea646d988c88e187c2e81d557dc9e7ba69860933c1e375f37fab707e1ac086",
@@ -163,16 +169,16 @@
       "section_id": "DLID-ktv8t16tyj0s"
     },
     {
+      "content_hash": "b586d7dc38bc9bc334104ac904b37ab5ba840495ef079af73cfd37be51883952",
+      "heading": "8. テスト原則",
+      "position": 23,
+      "section_id": "DLID-ca0k2pa0kw2y"
+    },
+    {
       "content_hash": "c81b7cf6d8d0a40a5e6d40393ab8f0b88a40a0ab1c850d248c567a6d82773d63",
       "heading": "7. 実装テンプレート",
       "position": 19,
       "section_id": "DLID-6j9q9vrr78nc"
-    },
-    {
-      "content_hash": "d361d682998e395c6fad4a317174c37c3f8ea342675f64a73f68d1420baf4f45",
-      "heading": "DES-024 SKILL.md と script の配置・契約設計",
-      "position": 0,
-      "section_id": "DLID-8apgjbg4ne1q"
     },
     {
       "content_hash": "d96b90b7d06557717a4ff2d7e1c381da9399932ff579b33e8019d26e7ed50268",
@@ -187,43 +193,31 @@
       "section_id": "DLID-zehbnfj9v155"
     },
     {
-      "content_hash": "edb3f680ed6116eb6c3d991770ccd61d48e9ccbbdba0ea694eeed5011cc400ad",
-      "heading": "5. SKILL.md 側の記述ルール",
-      "position": 14,
-      "section_id": "DLID-zs2n08bcxy43"
-    },
-    {
       "content_hash": "efcfb83b0eb645c626a089497aac7efe28c88926a86051c9a9aa93ee9bb76d22",
       "heading": "6. モジュール一覧と依存方向",
       "position": 15,
       "section_id": "DLID-wza8svy73scd"
     },
     {
-      "content_hash": "ffa11da86d043828f8ba8feae0bd57bd9b836cb621124290e2026432b8af38f7",
-      "heading": "2.1 固定文脈アダプタ",
-      "position": 3,
-      "section_id": "DLID-cgteh9v523ve"
+      "content_hash": "f588bcc8f2ee159293ab14b793363ba0cc98f7cbb147f63f3049bb9e93fa4536",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-q7n29w40cw5f"
     }
   ],
   "summary": [
-    "One-way dependency from SKILL.md to SKILL-local scripts to shared low-level scripts to external files",
-    "Types of SKILL-local entry adapters: fixed-context, operation-contract, I/O, and composite",
-    "Criteria for when to create or not create a wrapper",
-    "Intentional duplication rationale: reduces AI judgment and keeps shared areas generic",
-    "Placement rules for low-level and SKILL-local scripts; no shared wrapper layer",
-    "Public contract stability for local entry points",
-    "Naming rules for operation scripts",
-    "Rules for describing script calls in SKILL.md",
-    "Implementation templates and stderr stage contract",
-    "Test principles, conformance review triggers, and rejected alternatives"
+    "SKILL.md は意図解釈・進行管理・対話を担い、script は固定値の適用・変換・検証を担う。AI に未決定の意味的選択が残るかで境界を判定する。",
+    "固定文脈・操作契約・I/O・複合操作の各アダプタを定義し、単なる改名や引数形式の変換ではラッパーを作らない。",
+    "単一 SKILL の操作入口と実体ロジックは plugins/forge/skills/{skill}/scripts/ に、再利用する汎用ロジックは plugins/forge/scripts/{domain}/ に配置する。",
+    "ローカル操作入口における類似した呼び出し契約は意図的に分離し、共有ラッパー層を設けず、低レベル CLI の追加引数を自動公開しない。",
+    "SKILL.md が直接呼ぶ入口のパス・引数・stdout・stderr・exit code を公開契約とし、ローカルラッパーだけが呼ぶ低レベル CLI は内部契約とする。",
+    "呼び出しを場面ごとに一意に確定する。順序付き位相の明示モードを許容し、外部 SKILL を起動する場合は固定値を起動箇所にリテラルで記述する。",
+    "操作名に基づくファイル命名、アダプタの実装テンプレート、許可・拒否テストと適合レビューの契機を示す。"
   ],
   "tasks": [
-    "Adding or changing a script called from SKILL.md",
-    "Creating a SKILL-local wrapper script",
-    "Moving scripts between shared and SKILL-local areas",
-    "Writing tests for wrapper scripts",
-    "Reviewing SKILL.md for conformance with script layout",
-    "Changing shared low-level CLI arguments"
+    "SKILL.md に script や外部 SKILL の呼び出しを追加・変更する",
+    "SKILL ローカル script を新設・削除・共有領域に移動する",
+    "共有低レベル CLI の operation や引数を変更し、公開契約とテストを点検する"
   ],
   "title": "DES-024 SKILL.md と script の配置・契約設計"
 }

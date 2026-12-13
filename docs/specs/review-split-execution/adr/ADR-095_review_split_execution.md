@@ -79,7 +79,7 @@ reviewer と evaluator は、定義が求める規範を読まない。記録し
 - 写しは起動時の文脈に入るだけで、reviewer が写しの規範を適用して所見を出すかどうかは、reviewer の判断に残る
 - 種別ごとの文書は写さないため、その文書を読むかどうかは、agent の判断に残る。対象ごとの一覧を script が返すことで、読む動機を見えるようにしている
 
-[req-029-split]: ../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2 "ff06929520a5 dl-fd7bv2"
-[des-066-split]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "9518b7ef1ef4 dl-j5avhh"
-[des-066-rule]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "cedaf48d8934 dl-cg0n0a"
+[req-029-split]: ../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2 "daad82e148fe dl-fd7bv2"
+[des-066-split]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "4623a31447a7 dl-j5avhh"
+[des-066-rule]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "188d7acd58d7 dl-cg0n0a"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "7e771d33863e DLID-1t0vpykg6nq6"

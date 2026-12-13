@@ -9,7 +9,7 @@ doc_link_id: DLID-d9fpywv4txra
 forge は文書検索（ルール・仕様の発見）と索引更新を、外部プラグイン doc-link
 （[BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)）に委譲する。
 forge 自身は検索・索引生成を実装せず、`plugins/forge/skills/` 配下の 4 つのラッパー SKILL が
-doc-link の SKILL を呼んで実行する。検索基盤（doc-db か ToC）の選択は doc-link が所有する。
+doc-link の SKILL を呼んで実行する。検索基盤（doc-db か ToC）の選択は doc-link が所有する（DLID-5m3c34j2p6sv）。
 
 本設計が所有するのは、4 SKILL の抽象（スキル一覧・引数・出力契約・SKILL 契約）である。
 doc-link との接し方と各経路の処理は [DES-057][des-057] が所有する。
@@ -19,22 +19,26 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-| Skill 名                 | 役割                                                     | category              | user-invocable |
-| ------------------------ | -------------------------------------------------------- | --------------------- | -------------- |
-| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                       | rules                 | true           |
-| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                         | specs                 | true           |
-| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                 | rules                 | true           |
-| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                   | specs                 | true           |
-| `/forge:update-db-links` | 参照の検査と、title の無いリンクの定義への title の記入  | specs / rules（引数） | true           |
-| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する | （問わない）          | false          |
+文書検索・索引更新・参照の保守・識別子の解決を行う入口を次に示す（DLID-7h6e81ef5108）。
 
-各 SKILL は category を固定する。category は doc-link の ToC 識別キーになる（[DES-057][des-057] §4.1・§5）。
+| Skill 名                 | 役割                                                             | category                       | user-invocable |
+| ------------------------ | ---------------------------------------------------------------- | ------------------------------ | -------------- |
+| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                               | rules                          | true           |
+| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                                 | specs                          | true           |
+| `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                         | rules                          | true           |
+| `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                           | specs                          | true           |
+| `/forge:update-db-links` | 参照を検査し、title の記入・アンカーと表示名の節番号の修正を行う | specs または rules（必須引数） | true           |
+| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する         | 指定しない                     | false          |
+
+検索・索引更新の 4 SKILL は category を固定し、doc-link 呼び出しの ToC 識別キーに使う（[DES-057][des-057] §4.1・§5）。
+`update-db-links` は category を固定せず、引数で受け取った category を参照検査の ToC 識別キーに使う（[DES-057][des-057] §3.4）。
+`resolve-db-ids` は category を引数に取らず、渡された識別子を category に関係なく解決する（[DES-057][des-057] §3.3）。
 
 検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
-create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書と設計書の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。category を固定しない（識別子はどの category の文書のものでも解決できる）。
+create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書と設計書の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。
 
-各 SKILL の `scripts/` 配下の SKILL 固有 wrapper は、category を固定し、当該 SKILL が必要とする操作だけを
-公開する（wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
+索引更新 2 SKILL の `scripts/` 配下にある索引入力準備 wrapper は、固定の category で共有 CLI を呼び、当該 SKILL が必要とする操作だけを
+公開する。検索 2 SKILL は、category に依存しない結果整形 CLI を直接呼ぶ（DLID-n8d8fqs0gzgd、DLID-hs0258njy1sb。wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
 
 ---
 
@@ -46,23 +50,23 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 | -------- | ---- | -------------------------------- |
 | `{task}` | 必須 | 検索クエリ（タスク記述・自然文） |
 
-`{task}` が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーとする（[REQ-014][req-014] FNC-002）。親の文脈から補わない。検索していないので、空の結果で代えない。
+`{task}` が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーとする。親の文脈から補わない。検索していないので、空の結果で代えない（DLID-0s750xdjzg2m）。
 
 ### 実行フロー DLID-zz92w9m4ase9
 
 1. `doc-link:query-docs` を 1 回呼ぶ。検索基盤の選択、索引の鮮度の検査、古いときの再構築の確認は、
-   doc-link が行う（[DES-057][des-057] §4.1〜§4.3）。
+   doc-link が行う（DLID-3twb17qrx0h3。[DES-057][des-057] §4.1〜§4.3）。
 2. 返った検索結果を、出力形式へ整える（[DES-057][des-057] §4.5）。
 
-   **query は索引を整備する手順を持たない**（[REQ-014][req-014] FNC-002）。索引の維持は update 系（§4）の責務である。
+   **query は索引を整備する手順を持たない**（DLID-0s750xdjzg2m）。索引の維持は update 系（§4）の責務である。
    索引が未整備で検索が成立しない場合のみ、承認を得たうえで、update 系 SKILL へ整備を委譲する
-   （[DES-057][des-057] §4.4）。
-3. doc-link の SKILL を起動できなければ、導入状態の確認を促して明示エラーとする。grep 等による代替検索は行わない。
+   （DLID-dwmqgeyz4y0s。[DES-057][des-057] §4.4）。
+3. doc-link の SKILL を起動できなければ、導入状態の確認を促して明示エラーとする。grep 等による代替検索は行わない（DLID-7h6e81ef5108）。
 
 ### 出力契約 DLID-hd1qxqjh75zb
 
 応答の先頭は `Required documents:` 形式のパスリスト（プロジェクトルート相対）。この形式は script が構築し、
-SKILL は自分で組み立てない。
+SKILL は自分で組み立てない（DLID-0s750xdjzg2m、DLID-0yq52qcna3hd、DLID-n8d8fqs0gzgd）。
 この形式は検索基盤によらない（NFR-002 の互換性は [REQ-014][req-014] が規定する）。
 
 ### SKILL 契約 [MANDATORY] DLID-t4aqg7pynjpc
@@ -82,19 +86,19 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 ### 実行フロー DLID-96j4qec7pz12
 
-update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
+本節の索引更新 2 スキルは引数を受け付けない（DLID-0yq52qcna3hd）。
 
 1. 索引入力を準備する（dprint の適用と、`.doc_structure.yaml` からの対象指定の解決）。
-2. `doc-link:embed-dlid` で、対象文書に DLID を付与する。
-3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057][des-057] §3.4）。title は文書の中身なので、索引の構築より前に書く。
-4. `doc-link:index-docs` で、索引を構築する（[DES-057][des-057] §5）。
+2. `doc-link:embed-dlid` で、対象文書に DLID を付与する（DLID-0ahk58mz1602）。
+3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057][des-057] §3.4）。title は文書の中身なので、索引の構築より前に書く（dl-s4ksjn）。
+4. `doc-link:index-docs` で、索引を構築する（DLID-0ahk58mz1602。[DES-057][des-057] §5）。
 
 `allowed-tools: Read, Bash, Skill`。
 
 ### desired-state DLID-gxf4s9c3mwx4
 
 対象集合の正は `.doc_structure.yaml` である。渡した対象指定が当該の索引の完全な desired state であり、
-含まれないパスは索引から切り離される。
+含まれないパスは索引から切り離される（DLID-ahpj1cfwhn6g）。
 
 ---
 
@@ -127,5 +131,5 @@ update 系は引数を受け付けない（[REQ-014][req-014] NFR-002）。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "22fbe61e3949 DLID-5k6jt9qvf60d"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "5887a0b2f591 DLID-5k6jt9qvf60d"
 [req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "4af40f3fb862 DLID-0nfgax46wehg"

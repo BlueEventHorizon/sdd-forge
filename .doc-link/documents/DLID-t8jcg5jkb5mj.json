@@ -1,24 +1,24 @@
 {
-  "applied_hash": "5d376b9085bbbc01a86605f9cc3a50ac87a5bd887822933fc4290d2d51511f69",
-  "content_hash": "5d376b9085bbbc01a86605f9cc3a50ac87a5bd887822933fc4290d2d51511f69",
+  "applied_hash": "3eef41786de3ad4e204875e4fea0960bf889f595f5cf56ddbff5072c1260d0ac",
+  "content_hash": "3eef41786de3ad4e204875e4fea0960bf889f595f5cf56ddbff5072c1260d0ac",
   "doc_link_id": "DLID-t8jcg5jkb5mj",
   "keywords": [
-    "計画書",
-    "tasks",
+    "実装計画書",
     "design_section_ids",
+    "トレーサビリティ",
     "required_documents",
     "required_files",
     "タスクグループ",
     "build_check",
     "depends_on",
-    "トレーサビリティ",
-    "受け入れ基準"
+    "受け入れ基準",
+    "単体テスト"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/plan_principles_spec.md",
-  "purpose": "プロジェクト固有のルールが無い場合に使う、計画書（JSON）の汎用作成原則。構成・設計の節の指し方・タスク粒度・必読・グループ化・依存・受け入れ基準・テスト・トレーサビリティ・重大度を定める。",
+  "purpose": "プロジェクト固有のルールがない場合に、実装計画書の構成とタスク設計の原則を示し、次に着手できるタスクを一意に決められるようにする。",
   "references": [
     {
       "check": {
@@ -81,6 +81,18 @@
       "section_id": "DLID-ses1djywd1s3"
     },
     {
+      "content_hash": "058c86b076568788db08c856aec3b6ad87832fec428ce444ea92fd168046e1c1",
+      "heading": "追加 feature の計画書",
+      "position": 38,
+      "section_id": "DLID-ec9yzsk5466p"
+    },
+    {
+      "content_hash": "131d699af8c6bdb2f62f38f0780e3337b9776a5a66c9a7c863527a780cf5f903",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
+    },
+    {
       "content_hash": "1a4e578f4086affc5ee4185640684f4ac764b32596fc149e0fbdd2707e373f3b",
       "heading": "依存関係管理",
       "position": 35,
@@ -117,6 +129,12 @@
       "section_id": "DLID-mdkq79c4qd6p"
     },
     {
+      "content_hash": "40c313d6e3dc47aa0b5df0679489522a10ef66b0d2bf27f984be16f4204d331e",
+      "heading": "重大度カタログ",
+      "position": 29,
+      "section_id": "DLID-mpf05ws34t7a"
+    },
+    {
       "content_hash": "464d8cb0ed102140442ab779f80a2ec4f3e85d485cc3afd97a59766e1137e5d0",
       "heading": "設計の節の指し方 [CRITICAL]",
       "position": 5,
@@ -133,18 +151,6 @@
       "heading": "規範",
       "position": 27,
       "section_id": "DLID-nd1nmnd49a3w"
-    },
-    {
-      "content_hash": "4fbd55724ab1e8ed831cdaaaddd4f6a8137ea9cc1fbc1f1260ce5f012dfe6787",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
-    },
-    {
-      "content_hash": "51edcfb2dba2eeccc632740427632cc8583f9eaddbcc861721d5c5b703dbf4e8",
-      "heading": "重大度カタログ",
-      "position": 29,
-      "section_id": "DLID-mpf05ws34t7a"
     },
     {
       "content_hash": "5371d496a7747499559c7a63affa97d954276085b0b1ed6af3a959973147b7c1",
@@ -187,12 +193,6 @@
       "heading": "タスクの粒度",
       "position": 6,
       "section_id": "DLID-r8sd382mhd5n"
-    },
-    {
-      "content_hash": "7f6908c1465ece766789a1e28b5574d0ef8f88f017258e90c282c213dc63e695",
-      "heading": "追加 feature の計画書",
-      "position": 38,
-      "section_id": "DLID-ec9yzsk5466p"
     },
     {
       "content_hash": "937de0b041f80931e67033bc5c241a67959687e73f2d1124c99854702241aa2c",
@@ -279,7 +279,7 @@
       "section_id": "DLID-c56jyqmjpqne"
     },
     {
-      "content_hash": "da45498db7088ad5424f4a948c7f2775798cb7469c57473e30937f2bcdecfdc1",
+      "content_hash": "d6ff1ef0d4061fc3bf80dae2ecee29f1961cef12be72b0fc03e5dbd6e991d0a4",
       "heading": "必読のフィールドの仕様",
       "position": 8,
       "section_id": "DLID-j3d40t180zkp"
@@ -310,26 +310,22 @@
     }
   ],
   "summary": [
-    "計画書の定義: 責務・書かないもの・存在期間・JSON 形式",
-    "タスク ID と優先度の範囲",
-    "構成ルール: tasks だけを持ち、要件・設計・計画を節の識別子でつなぐ",
-    "設計の節の指し方: tasks[].design_section_ids に識別子を並べる",
-    "タスクの粒度と、やるべき内容の記載原則",
-    "必読のフィールド: required_documents と required_files の仕様",
-    "タスクグループ: 判定基準・記載方法・互換コードを書かない規則・早期検証",
-    "依存関係管理・並列実行・暗黙依存の検出",
-    "受け入れ基準規範とテスト規範",
-    "トレーサビリティ規範と重大度カタログ"
+    "計画書は tasks だけを持つ {feature}_plan.json とし、実装戦略書と tasks/ は計画書と同じライフサイクルで扱う。",
+    "タスク ID と数値優先度を使い、1 回の Agent 実行で完結する単位に分け、設計書の実装詳細は転記しない。",
+    "要件と設計は節の識別子の直書きで、設計とタスクは tasks[].design_section_ids でつなぎ、要件の完了状態は保存せず必要時に求める。",
+    "追加の必読資料は required_documents に文書の識別子、required_files に識別子を持たないファイルの相対パスを記載する。実装戦略書と用語集も該当する場合に加える。",
+    "グループ化の要否はビルド可否と目的の共通性から判断し、group_id と build_check で表す。最小の動作確認可能な単位で早期検証し、途中だけを通す互換コードは原則含めない。",
+    "depends_on に暗黙の先行関係も明記し、循環依存を確認する。依存がなくグループに属さないタスクは並列実行候補とする。",
+    "受け入れ基準は Yes/No で判定可能にし、実行コードの単体テストは同じタスクに、統合テストや E2E テストは結合対象の後に置く。",
+    "子を持たない見出しの節を数え、設計を経てタスクに届かない要件や、タスクが実現しないままの設計を検出する。",
+    "構成、粒度、必読、グループ化、依存関係、テスト、トレーサビリティの違反時の重大度を定める。",
+    "追加 feature か否かは対応する設計書または要件定義書の feature_type: temporary-feature で判定し、計画書自身に frontmatter は付けない。"
   ],
   "tasks": [
-    "計画書の作成（start-plan）",
-    "計画書のレビュー・修正",
-    "タスクの分割・粒度の決定",
-    "タスクグループ化とビルド確認の設定",
-    "依存関係（depends_on）の整理",
-    "受け入れ基準・単体テストの設計",
-    "要件漏れ・設計漏れ・計画漏れの検査",
-    "実装タスクの実行（start-implement）"
+    "実装計画書の作成・更新・レビュー",
+    "タスク分割、グループ化、優先度・依存関係・並列実行候補の整理",
+    "要件から設計、タスクへの対応と漏れの検証",
+    "タスクの必読資料、受け入れ基準、テストの設計"
   ],
   "title": "計画書 作成原則"
 }

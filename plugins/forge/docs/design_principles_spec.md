@@ -278,11 +278,11 @@ Mermaid 構文リファレンス:
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[document-style-guide]: document_style_guide.md "8a315401edf8 DLID-c59znr7b8f56"
-[design-method]: design_method.md "1523f31504b1 DLID-pdvdjb49qpr4"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
+[document-style-guide]: document_style_guide.md "b9b3bf5d9681 DLID-c59znr7b8f56"
+[design-method]: design_method.md "5c9f38129917 DLID-pdvdjb49qpr4"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
 [spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
-[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "c4df56d2b625 DLID-erf6ew4vws5y"
+[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "904dceb8df5e DLID-erf6ew4vws5y"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"

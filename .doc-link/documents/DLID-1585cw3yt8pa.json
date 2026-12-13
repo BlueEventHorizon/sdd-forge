@@ -1,15 +1,15 @@
 {
-  "applied_hash": "eee20316163efc6ac34121245d9d26d1c445b9abf9499318679995718af0c365",
-  "content_hash": "eee20316163efc6ac34121245d9d26d1c445b9abf9499318679995718af0c365",
+  "applied_hash": "1cac4ec247b3b2594062c3a253d4081dd94c66e33eb82e8988d67cd3bbd9af70",
+  "content_hash": "1cac4ec247b3b2594062c3a253d4081dd94c66e33eb82e8988d67cd3bbd9af70",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "/forge:start-plan",
     "forge:plan-strategist",
-    "strategy_exchange.py",
-    "計画書",
     "実装戦略",
-    "タスク分割",
-    "差分開発",
+    "計画書更新",
+    "strategy_exchange.py",
+    "write_plan.py",
+    "trace_links.py",
     "design_section_ids",
     "required_documents",
     "完全性チェック"
@@ -18,7 +18,7 @@
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
-  "purpose": "設計書をもとに実装戦略を策定し、タスクを抽出して計画書を作成・更新する /forge:start-plan の工程と責務を定める。",
+  "purpose": "設計書をもとに実装戦略を策定し、タスクを抽出して計画書を新規作成・更新する /forge:start-plan の工程、役割分担、出力の検証を定義する。",
   "references": [
     {
       "check": {
@@ -113,7 +113,7 @@
       "section_id": "DLID-9gebcqqx39a4"
     },
     {
-      "content_hash": "4b862bd00b1ca491880935e6d56e6fce3800c38c1680dc114ce6d7cde49e2b45",
+      "content_hash": "410a3b61ec80bb44f154ceb499aa45a7cde2b3997a2bc1f9e73e5c724bf1d9d2",
       "heading": "3. フェーズ詳細",
       "position": 5,
       "section_id": "DLID-ak08wk3hkraz"
@@ -143,22 +143,22 @@
       "section_id": "DLID-10n4ke3bkt22"
     },
     {
+      "content_hash": "70af7005a69b6f149e4475f041d9e93ac65d00b4ac62f1611111892b644194de",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
+    },
+    {
       "content_hash": "7902b53c263ff03d8a5069524d0de0b581ab32cf76b2dd15cd5ce307bf9064ce",
       "heading": "Agent との受け渡し",
       "position": 3,
       "section_id": "DLID-mzg8wps2vabt"
     },
     {
-      "content_hash": "9edc5d6fa60952bd525a2fac8aed041c4c846ef4a9ba7a7ea945545bf340a005",
+      "content_hash": "7ee14bc80652e727f35cd6605241f7ddfd9594bbdce20c715a9d6875a77b3a8c",
       "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
       "position": 9,
       "section_id": "DLID-dnrsdv26yzjb"
-    },
-    {
-      "content_hash": "a64fa2ecec542f784f53260118d98a3c76c696695b42cab3b83979ba81c0cb5d",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "a9fc3ec0dc6e94928b7769b9eba78d2b45badf98d2b62bd5523a4879153ab6ac",
@@ -207,27 +207,22 @@
       "heading": "5. 次ステップの案内",
       "position": 17,
       "section_id": "DLID-5w7dw564h4ar"
-    },
-    {
-      "content_hash": "fd47aa82ba234e07349ddf89dd39fe713bed4ad5a95082991d9e34d9b67acfb0",
-      "heading": "6. 関連ファイル",
-      "position": 18,
-      "section_id": "DLID-n1396f9y4n1k"
     }
   ],
   "summary": [
-    "前提確認後、オーケストレータが仕様とルールを検索して読み込む。設計書は必須、要件定義書は任意。",
-    "一時マーカーで差分開発を判定し、関連する既存仕様を検索する。検索が失敗した場合や行われなかった場合は後続へ進まない。",
-    "forge:plan-strategist は関連する既存仕様と実装も読み、戦略書だけを書く。差分開発では既存実装と新仕様の不一致、およびその処置を記載する。",
-    "strategy_exchange.py で戦略策定の依頼と終了の値を受け渡す。オーケストレータが戦略書の承認を得て、修正要望に対応する。",
-    "更新時は既存計画書とタスクの状態を確認し、承認済みの戦略に沿って 1 Agent が完結できる粒度でタスクを抽出・分割する。",
-    "design_section_ids と required_documents の識別子を解決し、仕様とタスクの対応漏れを確認してから write_plan.py で計画書を書き出す。",
-    "作成差分を AI レビューし、仕様検索インデックスの更新、commit/push の確認へ進む。"
+    "オーケストレータが仕様書とルールを検索し、必須の設計書と任意の要件定義書を読み、関連する既存仕様を収集する。",
+    "feature_type: temporary-feature を文書から判定し、差分開発の戦略書に既存実装と新仕様の不一致および各項目の処置を記す。",
+    "forge:plan-strategist は依頼に挙がった文書と既存コードを読み、依頼が指定する戦略書だけを書く。",
+    "strategy_exchange.py が output_dir と feature を識別値として依頼と終了の値を仲介し、成否にかかわらず記録を片付ける。",
+    "戦略書は計画書に進む前にユーザー承認を得る。更新時は既存計画書の反映状況、未着手タスク、完了済みタスクとの整合性を確かめる。",
+    "戦略に基づき 1 Agent で完結する単位にタスクを分け、戦略書を required_files、入力文書が指す用語集を required_documents に含める。",
+    "design_section_ids と required_documents の識別子を検証し、trace_links.py で漏れを調べて、write_plan.py で計画書を書き出す。",
+    "作成差分を /forge:review でレビューし、/forge:update-db-specs で索引を更新して、/anvil:commit による commit/push の確認に進む。"
   ],
   "tasks": [
-    "/forge:start-plan の作成・更新フローを実装または改訂する",
-    "実装戦略 Agent への委譲、受け渡し、ユーザー承認の動作を確認する",
-    "計画書のタスク分割、必読資料、トレーサビリティの検査手順を確認する"
+    "/forge:start-plan の新規作成・更新フローを実装、変更、レビューする。",
+    "実装戦略を委譲する Agent とオーケストレータの受け渡し、承認、失敗時の処理を確認する。",
+    "計画タスクの粒度、必読資料、設計とのトレーサビリティ、完全性チェックを確認する。"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

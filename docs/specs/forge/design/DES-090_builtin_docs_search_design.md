@@ -20,7 +20,7 @@ doc_link_id: DLID-m0zzg6nfe1sf
 
 受け渡しは、[agent とのデータ受け渡し規範][agent-data-exchange]に従う。運ぶのは識別値（検索 ID）だけで、依頼と結果は script が JSON として書く。成否は、結果に置かれた終了の値で表す。
 
-出力の先頭の形式（`Required documents:` とパスの一覧）は、[DES-001][des-001] §3 の出力契約と同じである。定義は DES-001 にあり、本書では書き直さない。
+出力の先頭の形式（`Required documents:` とパスの一覧）は、[DES-001 の出力契約][DLID-hd1qxqjh75zb] と同じである。
 
 ## 2. シナリオ DLID-v2n6e35mfgqx
 
@@ -321,10 +321,11 @@ M-05 は AI で実現する。
 
 ### 8.9 旧設計書との関係 DLID-enxqx6yrwa65
 
-[DES-001][des-001] §6 の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、DES-001 §6 の当該記述を、本書への参照に改める。
+[DES-001 §6][DLID-4037xyweqrx7] の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、その記述を本書への参照に改める。
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-001]: DES-001_forge_query_abstraction_design.md "a2beb557db6b DLID-d9fpywv4txra"
+[DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "d492f550931a DLID-hd1qxqjh75zb"
+[DLID-4037xyweqrx7]: DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7 "7720ab3f4f14 DLID-4037xyweqrx7"
 [des-024]: DES-024_skill_script_layout_design.md "16d2c082746c DLID-ckbysbfdrsv5"
 [des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "8abc04071c1c DLID-rzp2zxe38068"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

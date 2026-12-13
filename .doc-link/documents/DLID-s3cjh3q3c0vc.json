@@ -1,15 +1,15 @@
 {
-  "applied_hash": "a5d017423e02fbbe9c3447249e280da64ab0c97b6513df70a20710aa7b733cd0",
-  "content_hash": "a5d017423e02fbbe9c3447249e280da64ab0c97b6513df70a20710aa7b733cd0",
+  "applied_hash": "f0cdfdb1221d2897f8ec19d1550f0bec876548f9587a40ab040be525962646cb",
+  "content_hash": "f0cdfdb1221d2897f8ec19d1550f0bec876548f9587a40ab040be525962646cb",
   "doc_link_id": "DLID-s3cjh3q3c0vc",
   "keywords": [
     "consult",
+    "review",
     "consult topic",
     "consult brief",
     "進捗表",
-    "レビューの委譲",
-    "採否",
     "確信度",
+    "評価JSON",
     "record_review_brief.py",
     "review_handling.md",
     "ハードリンク"
@@ -18,8 +18,22 @@
     "result": "success"
   },
   "path": "docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md",
-  "purpose": "review から委譲された consult について、利用者がレビュー評価の採否を判断できるよう、進捗の提示、論点ごとの調査・記録・説明、判断結果の返却を設計する。",
-  "references": [],
+  "purpose": "利用者がレビュー評価の採否を判断できるよう、review から委譲された consult の対話進行、論点の提示と記録、review 固有の処理の分離を設計する。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "../requirements/REQ-017_consult_skill.md#2-用語-dlid-xs89h7sy9e8e",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-xs89h7sy9e8e"
+    }
+  ],
   "sections": [
     {
       "content_hash": "0a1f99d469f66cec72548c4025c924c43e6d99a14aa0f2438550385995a9c52f",
@@ -46,6 +60,12 @@
       "section_id": "DLID-3hqhhdqret9k"
     },
     {
+      "content_hash": "1e0b18c50d497ea43799fc3625ea3ab37e5c9222afbb53cca6370fd7f5768612",
+      "heading": "8. 未確定事項",
+      "position": 22,
+      "section_id": "DLID-3px7cfx6a0ne"
+    },
+    {
       "content_hash": "22729341e8bb71c0fca76a653b1c04e9a1bc3dd46ae865f77929023208439e28",
       "heading": "3. 責務（構造）",
       "position": 3,
@@ -58,10 +78,16 @@
       "section_id": "DLID-gaksjsvs0k82"
     },
     {
-      "content_hash": "4952525fbb3f9fd4b363570bbb99749bcb406c286ac72a74e9250e4757b95cb5",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-f8cv16gcxs6r"
+      "content_hash": "2e17294a795d61e14defd9bf6ce0306fe50d27643f41fec20f3dc3b1641b8054",
+      "heading": "5. 契約",
+      "position": 9,
+      "section_id": "DLID-kv4rvx8m1ngp"
+    },
+    {
+      "content_hash": "3b452aa4ed485739ec88dfb250cab5bf189feb6057d34a2dd4db1d216ca99fcd",
+      "heading": "5.1 共有データ定義",
+      "position": 10,
+      "section_id": "DLID-kcgqer3adsq2"
     },
     {
       "content_hash": "4b572cec7fa6222449d3485676d14b48f785de4bb6466227c5d90cc18538fb26",
@@ -70,22 +96,28 @@
       "section_id": "DLID-5r23ffe4wbyw"
     },
     {
-      "content_hash": "60b48815461432d3cb992000edee3b7b30248c7e01dc8d7303041740d963c441",
-      "heading": "5. 契約",
-      "position": 9,
-      "section_id": "DLID-kv4rvx8m1ngp"
-    },
-    {
       "content_hash": "6dcc48a3485cc957d3af530efaf180c6061999f208c72bb8a3ef30ebcab3fa08",
       "heading": "7. 追跡表",
       "position": 21,
       "section_id": "DLID-1qzf16xnkvds"
     },
     {
+      "content_hash": "708ba63ae41789930f52e92080278f7fbfadfeb61aa02d1128b7437817ecbbe0",
+      "heading": "DES-078 consult 対話進行フロー設計書",
+      "position": 0,
+      "section_id": "DLID-pmmymvrc1vrq"
+    },
+    {
       "content_hash": "848b2f79c9f9c3a5b109b42d58e26cd4d08c030a624d649ead802bc733068e59",
       "heading": "4.2 consult topic の提示と記録（S-02・S-05・S-06・S-07・S-08・S-13）",
       "position": 8,
       "section_id": "DLID-byg88wrxvf2c"
+    },
+    {
+      "content_hash": "89a15244d7393424ebd861da40f83ed5209b6b013abe3d2f5368565ea088c56b",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-f8cv16gcxs6r"
     },
     {
       "content_hash": "8ecacb0d0e20d08bb832deaf14c627d7333b00981e2b673f0b88e1f16a969d47",
@@ -106,18 +138,6 @@
       "section_id": "DLID-ejr8kg6wgm8f"
     },
     {
-      "content_hash": "b197fff38bfccca452ecbd8aaa1d607df6421c1c13f837c2deb9b1279d60bd26",
-      "heading": "DES-078 consult 対話進行フロー設計書",
-      "position": 0,
-      "section_id": "DLID-pmmymvrc1vrq"
-    },
-    {
-      "content_hash": "b8be2de88b50d3dd89befaceec60da388cdfa03776098e81f031d9a208827096",
-      "heading": "8. 未確定事項",
-      "position": 22,
-      "section_id": "DLID-3px7cfx6a0ne"
-    },
-    {
       "content_hash": "c601667d1bd40cf621d5ec8fe9b971faa367fc70eabcf7af4041c9ccc8b96961",
       "heading": "4. 振る舞い",
       "position": 6,
@@ -134,12 +154,6 @@
       "heading": "6.7 テストの観点",
       "position": 19,
       "section_id": "DLID-2p3r3qz8p2jh"
-    },
-    {
-      "content_hash": "dd3b762299c1da3e3b7d3405598c324a2dcd78b2f2919f908124a8b21c87a463",
-      "heading": "5.1 共有データ定義",
-      "position": 10,
-      "section_id": "DLID-kcgqer3adsq2"
     },
     {
       "content_hash": "ef4da4fa7779e22b835089fba0aceb7cd2efe763d8357d074832388595d1f572",
@@ -161,20 +175,19 @@
     }
   ],
   "summary": [
-    "全件を進捗表に載せ、現在位置と前回からの変更を再掲しながら、採否を聞く consult topic を重要度順に扱う。提示状態は会話にのみ保持する。",
-    "メインの claude が原文を調査し、要旨と推奨案を合わせて 10 行程度にまとめる。判断を左右する主張に確信度を付け、機密情報の値は書かない。",
-    "論点ごとに consult brief を完成させ、記録を試みてから提示する。記録に失敗した場合は利用者に伝え、提示は続ける。",
-    "利用者の判断で決着し、中断時は判断済みの結果と未判断件数を返す。撤回した論点は取り下げとして残し、新規論点を追加しても既存の識別子は変えない。",
-    "対話進行と brief作成は consult の SKILL に置き、報告のみの評価、表示形式、まとめて直す申し出、結果返却などの review 固有手順は docs/review_handling.md に分ける。",
-    "record_review_brief.py は評価JSON の中身を読まず、その親ディレクトリに要旨と推奨案を別々の値として記録する。通し番号を採り、ハードリンクで完成した記録を上書きせず公開する。",
-    "記録 script の引数・終了コード・記録形式と、本文の保持、採番競合、不正引数、失敗時の一時ファイル処理のテスト観点を定める。",
-    "review からの委譲以外の対話については、表示材料の形式、HTML を作る script、コンソールの概観、手順文書を未確定とする。"
+    "全論点の進捗表を更新・再掲し、現在位置と前回からの変更を区別して、重要度順に論点を扱う。",
+    "メインの claude が原文や根拠を調査し、確信度を添えた要旨と推奨案を作成・記録してから提示する。",
+    "決着は利用者が決め、途中で終える場合は未判断件数を区別して返す。誤った論点は取り下げ、新しい論点は既存の識別子を変えずに追加する。",
+    "対話進行と brief作成、review 固有の記録書込を分け、表示形式や報告のみの評価の扱い、採否の返却を review_handling.md に置く。",
+    "record_review_brief.py の入出力、評価JSON と同じディレクトリに置く JSON 記録の構造、要旨と推奨案の受け渡しを定める。",
+    "記録は通し番号を採り、ハードリンクで上書きせず公開する。記録に失敗したときは利用者に伝え、brief の提示は続ける。",
+    "記録書込の正常系・異常系・採番競合のテストと、AI が作る consult brief の点検方法を示す。",
+    "review から委譲される場合以外の対話用途は未確定事項として分ける。"
   ],
   "tasks": [
-    "consult のレビュー論点一覧、現在位置、変更行、採否判断の進行を設計・検証する",
-    "consult brief の調査、要旨・推奨案の提示、確信度の付け方を見直す",
-    "review から consult への委譲、報告のみの評価、まとめて直す申し出、結果返却を改修する",
-    "record_review_brief.py の JSON 記録、採番競合、失敗時の処理を実装・テストする"
+    "review から consult への委譲と、採否・決着状況の返却を設計・変更する。",
+    "論点一覧、進捗表、要旨と推奨案の提示順序や表示形式を実装・検証する。",
+    "consult brief の JSON 記録、ファイル受け渡し、失敗時の扱いを実装・テストする。"
   ],
   "title": "DES-078 consult 対話進行フロー設計書"
 }

@@ -218,13 +218,13 @@ flowchart TB
 
 #### target 種別ごとに読む文書 DLID-jwh82yyg7928
 
-判定の手順と、種別ごとに上乗せする観点文書の対応は、`plugins/forge/docs/criteria/review_target_types.md` に置く（DLID-61hb0xx1e7p1）。同じ判定と対応を他の主体も使うので、置き場を 1 つにする。reviewer は、この文書の対応を次の 2 つの形で受け取る。
+判定の手順と、種別ごとに上乗せする観点文書の対応は、[review_target_types.md][review-target-types] に置く（DLID-61hb0xx1e7p1）。同じ判定と対応を他の主体も使うので、置き場を 1 つにする。reviewer は、この文書の対応を次の 2 つの形で受け取る。
 
 - **全 target 種別に共通の文書:** `reviewer.md` が、同文書の §2 が挙げる文書の写しを持つ。写しは原本から機械生成し（`.claude/skills/update-agent-norms/`）、原本との一致を lint が検査する。読むかどうかを reviewer の判断に任せないための構成である
 - **種別ごとの文書:** `resolve_review_docs.py` が同文書の表から読み、対象ごとの一覧として返す（§6.9）。同文書の対応を script に写さない
 
 - **書くもの:** 判定の手順（`adr` を design として扱うことを含む）と「種別ごとに上乗せする観点文書」、すべての種別に当てる共通の文書。種別ごとの内蔵規範・プロジェクト固有の規約・突き合わせる対象は、各観点文書が持つので写さない。
-- **観点文書の置き場に置く理由:** 種別を判定する目的が、上乗せする観点文書を選ぶことだからである（[forge_document_type_roles.md][forge-document-type-roles]）。
+- **観点文書の置き場に置く理由:** 種別を判定する目的が、上乗せする観点文書を選ぶことだからである。
 - **参照の記法:** 内蔵文書は `${CLAUDE_PLUGIN_ROOT}/docs/` 配下の固定パスで直接参照する。プロジェクト固有の文書は依頼の `references` が運ぶ（[forge_doc_access_principle.md][forge-doc-access-principle]）。
 
 #### 所見を渡す DLID-6jbtz4bz8ax6
@@ -248,7 +248,7 @@ flowchart TB
         └── ...
 ```
 
-置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。`review_id` は単位ごとに 1 つで、単位ごとに上の置き場がある。単位の一覧の置き場（`<roster_id>/`）が `.temp/forge/review/` の直下に並ぶ（[DES-066 §3.14][des-066-s3-14]）。依頼（`review_request.json`）は単位に 1 つ置き、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイル（`review_focus.txt`・`review_scope.txt`）は、`<review_id>/` の下ではなく、`.temp/forge/review/` の直下に置く（§6.1）。
+置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。`review_id` は単位ごとに 1 つで、単位ごとに上の置き場がある。単位の一覧の置き場（`<roster_id>/`）が `.temp/forge/review/` の直下に並ぶ。依頼（`review_request.json`）は単位に 1 つ置き、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイル（`review_focus.txt`・`review_scope.txt`）は、`<review_id>/` の下ではなく、`.temp/forge/review/` の直下に置く（§6.1）。
 
 ### 5.2 依頼（`review_request.json`） DLID-c44w3621c3ve
 
@@ -474,15 +474,15 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[des-066]: ../../forge/design/DES-066_review_body_design.md "3e62377ce172 DLID-2becz9x7x407"
-[forge-document-type-roles]: ../../../rules/forge_document_type_roles.md "7b634212b043 DLID-mmxpd4dms815"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "63623a0dc5b8 DLID-2becz9x7x407"
+[review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "acae2d234671 DLID-4wshmhbcgynm"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "7e771d33863e DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [req-029-fnc-302]: ../requirements/REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "3104bfe27f80 DLID-tgyfygv11b5m"
 [req-029-fnc-303]: ../requirements/REQ-029_review_exchange.md#fnc-303-入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd "9eb83dba5067 DLID-h1phx6rya2yd"
 [req-029-fnc-312]: ../requirements/REQ-029_review_exchange.md#fnc-312-本体はレビューを進行させる-dlid-yet8ka1bmhgx "d148424617de DLID-yet8ka1bmhgx"
-[des-083-s3]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "2fe1a63d2e8b DLID-ybezw5b732bv"
+[des-083-s3]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "199acd7a9f82 DLID-ybezw5b732bv"
 [des-083-s4-2]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "bfbdd995245d DLID-dd5jby3vryxp"
 [req-029-fnc-314]: ../requirements/REQ-029_review_exchange.md#fnc-314-扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "5d53053e6439 DLID-h9m7w3pfay3q"
 [des-066-s3-15]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
@@ -495,7 +495,6 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [req-027-fnc-307]: ../requirements/REQ-027_reviewer.md#fnc-307-対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "db35b81c6580 DLID-e5f36xyzh6me"
 [req-027-fnc-308]: ../requirements/REQ-027_reviewer.md#fnc-308-target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "0d86930be03f DLID-61hb0xx1e7p1"
 [req-027-fnc-315]: ../requirements/REQ-027_reviewer.md#fnc-315-reviewer-が挙げるエラー値-dlid-38bnbha783nq "1c8896c57ba2 DLID-38bnbha783nq"
-[des-066-s3-14]: ../../forge/design/DES-066_review_body_design.md#314-単位の一覧と共有データ-dl-xsvf1x "ae4dd63eb8ea dl-xsvf1x"
 [des-066-s3-13]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "188d7acd58d7 dl-cg0n0a"
 [req-029-dm-302]: ../requirements/REQ-029_review_exchange.md#dm-302-finding-の構成-dlid-ef3qz6ph0ewg "d5116b9d5f98 DLID-ef3qz6ph0ewg"
 [req-029-dm-301]: ../requirements/REQ-029_review_exchange.md#dm-301-依頼の構成-dlid-vkhhnwm47d31 "a93bfc7803d4 DLID-vkhhnwm47d31"

@@ -159,13 +159,13 @@ spec_type: requirement_detail
 | 新しく作る要件定義書で、基本の内容と個々の要件を 1 つの文書に混ぜた | 🟢 minor       | 性質の違う内容が混ざり、読む単位が曖昧になる |
 
 [spec-priorities-spec]: spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "2913d07337e0 DLID-h9h90g9wcy8f"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
 [frontmatter-format-1-1]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
-[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "43caf0d69351 dl-81erxw"
+[document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "7b29347e805a dl-81erxw"
 [dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"
 [dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"
-[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "546a43581727 dl-yrgrx8"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "2b5227d0b4be dl-yrgrx8"

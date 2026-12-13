@@ -8,7 +8,7 @@ doc_link_id: DLID-mzeyx39mfryw
 
 evaluator が評価を書くまでと、本体が所見・評価を読んで吟味し、ラウンドを進めて終えるまで（S10〜S20）の設計を定める。レビューの開始から reviewer の区間までは [DES-084][des-084] が持つ。
 
-**evaluator は reviewer と同じ仕組みで動く。** 受け渡し・入力パスの解決と JSON の直接読み出し・target 種別の判定・確定後に 1 件ずつ渡すこと・終了の値は、DES-084 が reviewer について定めるものと同一である。本書が定めるのは、reviewer と異なる 3 点である。
+**evaluator は reviewer と同じ仕組みで動く。** 受け渡し・入力パスの解決と JSON の直接読み出し・target 種別の判定・確定後に 1 件ずつ渡すこと・終了の値は、reviewer と共通である。本書が定めるのは、reviewer と異なる 3 点である。
 
 | 段   | reviewer                               | evaluator                                                                                    | 本書 |
 | ---- | -------------------------------------- | -------------------------------------------------------------------------------------------- | ---- |
@@ -30,7 +30,7 @@ evaluator が評価を書くまでと、本体が所見・評価を読んで吟�
 
 ## 2. シーケンス DLID-k8330d17mc44
 
-evaluator の区間と、本体が所見・評価を扱う区間（S10〜S18）、ラウンドの進行と保持物の削除（S19・S20）である。図の S 番号は [DES-084 §2][des-084-s2] と同じである。S5〜S19 はラウンドごとに繰り返し、S5〜S9 は reviewer の区間（[DES-084 §2][des-084-s2]）である。S10・S17・S18 は script を呼ばない（AI の判断、または起動である）。「書く」は script が JSON を書く処理、「直接読む」は AI が JSON を読む処理で、どちらも自分の処理である。
+evaluator の区間と、本体が所見・評価を扱う区間（S10〜S18）、ラウンドの進行と保持物の削除（S19・S20）である。図の S 番号は [DES-084 §2][des-084-s2] と同じである。S5〜S19 はラウンドごとに繰り返し、S5〜S9 は reviewer の区間である。S10・S17・S18 は script を呼ばない（AI の判断、または起動である）。「書く」は script が JSON を書く処理、「直接読む」は AI が JSON を読む処理で、どちらも自分の処理である。
 
 ```mermaid
 sequenceDiagram
@@ -79,7 +79,7 @@ sequenceDiagram
 
 ## 3. クラス図 DLID-ybezw5b732bv
 
-本体・evaluator と、その間を取り持つ JSON・script の関係である。§2 のシーケンスの登場人物に合わせ、本体は S10〜S20 で evaluator を起こし、所見と評価を扱い、ラウンドを進めて終える処理を描く。reviewer 側の処理は [DES-084][des-084] が持つので、ここには描かない。点線は script が JSON を読む処理、太線は AI が JSON を直接読む処理、実線は script が JSON を書く処理を表す。
+本体・evaluator と、その間を取り持つ JSON・script の関係である。§2 のシーケンスの登場人物に合わせ、本体は S10〜S20 で evaluator を起こし、所見と評価を扱い、ラウンドを進めて終える処理を描く。点線は script が JSON を読む処理、太線は AI が JSON を直接読む処理、実線は script が JSON を書く処理を表す。
 
 ```mermaid
 flowchart LR
@@ -159,10 +159,9 @@ flowchart LR
 | 基本の script の一覧と、共通の約束                   | [DES-084 §6.1][des-084-s6-1]・[§6.6][des-084-s6-6] |
 | `finding_id` の採番                                  | [DES-084 §5.5][des-084-s5-5]、本書 §5.2            |
 | 終了の値と成否                                       | [DES-084 §5.4][des-084-s5-4]                       |
-| target 種別を判定する                                | [DES-084 §4.2][des-084-s4-2]                       |
-| target 種別ごとに読む文書                            | [DES-084 §4.2][des-084-s4-2]                       |
+| target 種別の判定と、種別ごとに読む文書              | [DES-084 §4.2][des-084-s4-2]・[§6.9][des-084-s6-9] |
 
-対象の読み方は同じである（対象のすべてを読む。下記「対象のすべてを読み、所見を判定する」）。`evaluator.md` が持つ項目は [REQ-026 FNC-208][req-026-fnc-208] が定め、`reviewer.md` と並びは対応するが、中身が異なるのは「評価として何を述べるか」とメタ観点である。target 種別の判定と読む文書は、reviewer と同じ構成（共通の規範の写しを定義が持ち、種別ごとの文書は `resolve_review_docs.py` が返す一覧を、所見の有無によらずすべて読む。[DES-084 §4.2][des-084-s4-2]・[§6.9][des-084-s6-9]）で得る。`resolve_review_docs.py` へは、対象の全件のパスを 1 回で渡す。evaluator のラッパーは、第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。
+対象の読み方は同じである（対象のすべてを読む。下記「対象のすべてを読み、所見を判定する」）。`evaluator.md` が持つ項目は [REQ-026 FNC-208][req-026-fnc-208] が定め、`reviewer.md` と並びは対応するが、中身が異なるのは「評価として何を述べるか」とメタ観点である。共通の規範の写しは定義が持つ。種別ごとの文書は `resolve_review_docs.py` が返す一覧を、所見の有無によらずすべて読む。`resolve_review_docs.py` へは、対象の全件のパスを 1 回で渡す。evaluator のラッパーは、第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。
 
 **2 つの主体を別の仕組みで動かさない。** 分ければ、同じ問題への答えが 2 つになり、片方だけが直される。
 
@@ -499,7 +498,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | 条件                                                                                                                                                                                                                                                                                   | 根拠                                              |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | 当該ラウンドの所見の結果が、正常に封緘されていない                                                                                                                                                                                                                                     | [REQ-026 DM-202][req-026-dm-202]                  |
-| 評価の結果が封緘済み                                                                                                                                                                                                                                                                   | [REQ-029 FNC-310][req-029-fnc-310]                |
+| 評価の結果が封緘済み                                                                                                                                                                                                                                                                   | 共通の動作（本節冒頭）                            |
 | `--findings` も `--new` も無い                                                                                                                                                                                                                                                         | [REQ-029 DM-201][req-029-dm-201]（1 個以上）      |
 | `--findings` の番号が、当該ラウンドの所見にも、当該ラウンドの評価に既にある新規指摘の番号にも無い（その番号を `errors` に入れる）                                                                                                                                                      | [REQ-029 FNC-203][req-029-fnc-203]                |
 | 新規指摘の番号を含む（`--new`、または既にある新規指摘の番号を引く）のに `--location` が無い。含まないのに `--location` がある                                                                                                                                                          | [REQ-029 DM-201][req-029-dm-201]                  |
@@ -626,20 +625,20 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | [REQ-026 FNC-201][req-026-fnc-201] の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026][req-026] TBD-001 を継承）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
-[req-026]: ../requirements/REQ-026_evaluator_perspective.md "28f97486b3b3 DLID-p1v5z5mme4tw"
-[des-084]: DES-084_reviewer_design.md "cbaa75b5a2e7 DLID-j50s0xwkwx00"
+[req-026]: ../requirements/REQ-026_evaluator_perspective.md "e154a761ed39 DLID-p1v5z5mme4tw"
+[des-084]: DES-084_reviewer_design.md "a1561f85f66e DLID-j50s0xwkwx00"
 [review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "b2d14b4697ed DLID-dcec6pr177c9"
 [des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "4623a31447a7 dl-j5avhh"
 [des-084-s2]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
 [req-029-fnc-311]: ../requirements/REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "1ae5ca2b9e8e DLID-54wxyg89kwrs"
 [req-029-fnc-318]: ../requirements/REQ-029_review_exchange.md#fnc-318-レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "47c1d5fe16fc DLID-985bfy86h0pz"
 [des-084-s3]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "045e509b10a3 DLID-wvq7y3ksxx2n"
-[req-026-fnc-208]: ../requirements/REQ-026_evaluator_perspective.md#fnc-208-evaluator-の定義が持つ中身-dlid-047nk4rzb4gn "564e69363bb1 DLID-047nk4rzb4gn"
-[des-084-s5-1]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "a32265780c1b DLID-h8dbr8frdfq0"
+[req-026-fnc-208]: ../requirements/REQ-026_evaluator_perspective.md#fnc-208-evaluator-の定義が持つ中身-dlid-047nk4rzb4gn "2f30ed9f1ed7 DLID-047nk4rzb4gn"
+[des-084-s5-1]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "1857ffb8a774 DLID-h8dbr8frdfq0"
 [des-084-s6-1]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "78a18aa9e551 DLID-jmxtvwpmaq9a"
 [des-084-s5-5]: DES-084_reviewer_design.md#55-finding_id-dlid-a41tadb2jvsq "3e72ed697dad DLID-a41tadb2jvsq"
 [des-084-s5-4]: DES-084_reviewer_design.md#54-終了の値と成否-dlid-00ybm2nj7t3f "51b6a2ff6073 DLID-00ybm2nj7t3f"
-[des-084-s4-2]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "3dafa324c9d2 DLID-9g02qf2eewvf"
+[des-084-s4-2]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "0de746db6195 DLID-9g02qf2eewvf"
 [des-084-s6-9]: DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
 [req-027-fnc-307]: ../requirements/REQ-027_reviewer.md#fnc-307-対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "db35b81c6580 DLID-e5f36xyzh6me"
 [req-027-fnc-308]: ../requirements/REQ-027_reviewer.md#fnc-308-target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "0d86930be03f DLID-61hb0xx1e7p1"
@@ -654,7 +653,6 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [req-029-dm-301]: ../requirements/REQ-029_review_exchange.md#dm-301-依頼の構成-dlid-vkhhnwm47d31 "a93bfc7803d4 DLID-vkhhnwm47d31"
 [req-029-dm-302]: ../requirements/REQ-029_review_exchange.md#dm-302-finding-の構成-dlid-ef3qz6ph0ewg "d5116b9d5f98 DLID-ef3qz6ph0ewg"
 [req-029-dm-201]: ../requirements/REQ-029_review_exchange.md#dm-201-evaluation-の構成-dlid-a2ppgaywcmds "20ef22cf4105 DLID-a2ppgaywcmds"
-[req-029-fnc-310]: ../requirements/REQ-029_review_exchange.md#fnc-310-書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "d7b063c8cf40 DLID-x4jjtafe7tcd"
 [req-029-fnc-314]: ../requirements/REQ-029_review_exchange.md#fnc-314-扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "5d53053e6439 DLID-h9m7w3pfay3q"
 [req-029-fnc-312]: ../requirements/REQ-029_review_exchange.md#fnc-312-本体はレビューを進行させる-dlid-yet8ka1bmhgx "d148424617de DLID-yet8ka1bmhgx"
 [des-084-s4-1]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "8ef4089e98b6 DLID-2kbjb8vdva8t"

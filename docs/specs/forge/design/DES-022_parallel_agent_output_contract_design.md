@@ -99,7 +99,7 @@ orchestrator
   orchestrator が結果を統合し、必要なファイルを Read して後続工程へ進む
 ```
 
-コンテキスト収集で agent を起動するのは、この 1 箇所だけである。仕様書・ルールの検索は検索スキルをオーケストレータが直接呼び、agent を挟まないので、本契約の対象ではない（[DES-010][des-010] §3.1・§4）。タスクの内容・返却形式は DES-013 が定める。
+コンテキスト収集で agent を起動するのは、この 1 箇所だけである。仕様書・ルールの検索は検索スキルをオーケストレータが直接呼び、agent を挟まないので、本契約の対象ではない。タスクの内容・返却形式は [DES-013 §2][DLID-jh3wrycz00ap] が定める。
 
 ---
 
@@ -145,4 +145,4 @@ Claude Code の Agent 環境ではファイルロック（`flock` 等）の信�
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
+[DLID-jh3wrycz00ap]: DES-013_context_gathering_design.md#2-タスク一覧-dlid-jh3wrycz00ap "09f369126b62 DLID-jh3wrycz00ap"

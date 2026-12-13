@@ -182,7 +182,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
-[document-style-guide]: ../document_style_guide.md "8a315401edf8"
+[document-style-guide]: ../document_style_guide.md "b9b3bf5d9681"
 [error-classification-spec]: ../error_classification_spec.md "649d833d2f2c"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb"
@@ -457,7 +457,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
 [document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "91c8100c19b7"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"
 [adr-usage-spec]: adr_usage_spec.md "b87fce46708e"

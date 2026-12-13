@@ -143,6 +143,8 @@ flowchart TD
 **入力**: Phase 2 で確定した設計書パス（1 件以上）・要件定義書パス（あれば）+ 計画書ルールの検索結果のルール文書パス + Phase 2 で検索した関連する既存の仕様書のパス
 **出力**: `{output_dir}/{feature}_strategy.md`（Agent が直接書く）。orchestrator が受け取るのは成否と戦略書のパスだけ
 
+戦略書の構成と判断基準は [実装戦略の原則][strategy-principles-spec] に従う。
+
 差分開発型（要件定義書・設計書が `feature_type: temporary-feature` を持つ）の場合、戦略書は既存実装と新仕様の不一致と、各々への処置（修正 / 削除 / 新規作成 / 統合 / 分割）を含む。要件定義書を入力に含めるのは、差分開発型かどうかの判定と新旧の突き合わせに要るためである。
 
 ### Phase 4: 計画書の作成・更新 DLID-9gebcqqx39a4
@@ -219,22 +221,9 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 ---
 
-## 6. 関連ファイル DLID-n1396f9y4n1k
-
-| ファイル                                                                            | 説明                                        |
-| ----------------------------------------------------------------------------------- | ------------------------------------------- |
-| [start-plan SKILL.md][start-plan-skill]                                             | スキル仕様                                  |
-| [plan-strategist.md][plan-strategist]                                               | 実装戦略 Agent の役割・制約・策定手順・出力 |
-| [strategy_exchange.py](../../../../plugins/forge/scripts/plan/strategy_exchange.py) | 実装戦略の依頼と終了の値の受け渡し          |
-| [strategy_principles_spec.md][strategy-principles-spec]                             | 実装戦略書の定義と原則                      |
-| [DES-074][des-074]                                                                  | 計画書の形式と要件・設計・計画の漏れ検査    |
-| [plan_principles_spec.md][plan-principles-spec]                                     | 計画書作成原則ガイド                        |
-
 [des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"
-[start-plan-skill]: ../../../../plugins/forge/skills/start-plan/SKILL.md
-[plan-strategist]: ../../../../plugins/forge/agents/plan-strategist.md
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "bb0debc5e106 DLID-42wh7646hjhq"

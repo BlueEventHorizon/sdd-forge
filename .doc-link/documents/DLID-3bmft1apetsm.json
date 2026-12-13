@@ -1,6 +1,6 @@
 {
-  "applied_hash": "02c3925335972aa1ee84c18b676d74813e233198a9e8d4bccd8f92c0e12ec927",
-  "content_hash": "02c3925335972aa1ee84c18b676d74813e233198a9e8d4bccd8f92c0e12ec927",
+  "applied_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
+  "content_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
   "doc_link_id": "DLID-3bmft1apetsm",
   "keywords": [
     "agent-review",
@@ -9,16 +9,16 @@
     "可用性検査",
     "retains_context",
     "1 ラウンド 1 Agent",
-    "履歴非対応",
-    "fail closed",
+    "review_id",
     "非永続性",
-    "外部依存の排除"
+    "外部依存",
+    "fail closed"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-  "purpose": "外部依存なしで動く agent-review バックエンドが満たすべき要件（read-only の reviewer Agent、1 ラウンド 1 Agent、可用性検査、履歴非対応、非永続性、fail closed）を定め、プラグイン単体でのレビュー開始を成立させる。",
+  "purpose": "forge プラグイン単体でレビューを利用できるよう、同梱の read-only カスタム Agent reviewer を実行主体とする agent-review バックエンドの可用性、役割および非永続性の要件を定める。",
   "references": [
     {
       "check": {
@@ -79,10 +79,10 @@
       "section_id": "DLID-ty0msghbet5x"
     },
     {
-      "content_hash": "2f9d99630c6b9ed2954d10d1b1cd646af400f08fccad7149901b1f536d866a12",
-      "heading": "REQ-016 agent-review バックエンド",
-      "position": 0,
-      "section_id": "DLID-5jcxtvv9k65q"
+      "content_hash": "2e477829a1dc4891cd049c886d53cd1aa2b40796a26b536cf59f03294252a4a5",
+      "heading": "2. スコープ",
+      "position": 2,
+      "section_id": "DLID-24t8hs6x4ez5"
     },
     {
       "content_hash": "3883f0382fea12b459e878716df79c17ee7a1fb7b058abf6419ef09cbe32330c",
@@ -103,6 +103,18 @@
       "section_id": "DLID-8drr6mxazr7n"
     },
     {
+      "content_hash": "5230d1fd8adc90ab39a915ad91fc6c70788e85feb8f8bc4cfdc7939d23e112a6",
+      "heading": "対象外",
+      "position": 4,
+      "section_id": "DLID-31vdqj9fys9h"
+    },
+    {
+      "content_hash": "758f39cdaf3920c7e674de8509e8c52a0f393d1506bca94734e21a767dbbf47f",
+      "heading": "REQ-016 agent-review バックエンド",
+      "position": 0,
+      "section_id": "DLID-5jcxtvv9k65q"
+    },
+    {
       "content_hash": "a7a6e3150b062b605be785d94db77494264bd8ff37e827f5651271ad50205848",
       "heading": "対象",
       "position": 3,
@@ -113,18 +125,6 @@
       "heading": "3.2 1 ラウンド 1 Agent [CRITICAL]",
       "position": 7,
       "section_id": "DLID-mh9ffqf4s4fx"
-    },
-    {
-      "content_hash": "bd48967ec712062ec2a18225e0e1b03c62217ced73503928d82f8bc5538b2429",
-      "heading": "対象外",
-      "position": 4,
-      "section_id": "DLID-31vdqj9fys9h"
-    },
-    {
-      "content_hash": "d361ab8f9068d15526de83828eb27e61ca7d9e1a174c33f94d79e26c6c9f6784",
-      "heading": "2. スコープ",
-      "position": 2,
-      "section_id": "DLID-24t8hs6x4ez5"
     },
     {
       "content_hash": "d9aa898b27a9442ff171732dc4776aac5e59285402dec93bd8720b8934d967a6",
@@ -146,22 +146,19 @@
     }
   ],
   "summary": [
-    "背景と目的: 外部ツールや常駐セッションなしで、同梱の read-only カスタム Agent reviewer をレビュー実行主体にする",
-    "スコープ: 可用性検査、reviewer の read-only 性、retains_context が false である申告が対象",
-    "対象外: reviewer の起動と所見の受け渡し、対象の修正、セッション継続、履歴の保存と復元、バックエンド間の自動フォールバック",
-    "read-only レビュア: ファイル変更、git 変更、外部書き込み、成果物を変更し得るコマンドの実行を禁じ、所見は専用 script 経由でのみ書き出す",
-    "1 ラウンド 1 Agent: ラウンドごとに新しい Agent を起動し、前ラウンドのコンテキストを暗黙に継承しない",
-    "可用性検査: reviewer の定義、read-only の制約と役割指示、呼ぶ script と読む文書の存在を副作用なく検査する",
-    "履歴非対応: レビュー履歴を永続化せず、同一 review_id での再開経路を持たない",
-    "非機能要件: DB・履歴ファイル・常駐プロセスを作らない非永続性、外部依存の排除、確認できなければ利用不可とする fail closed",
-    "受け入れ基準 5 項目: Agent の非再利用、ツール制約、検査内容、retains_context の申告、検査後に資源が残らないこと"
+    "reviewer の役割をレビュー判断に限定し、成果物や git の状態の変更、外部への書き込みを禁じ、所見は専用 script を介してのみ書き出す。",
+    "レビュー本体がラウンドごとに新しい reviewer を起動し、前ラウンドの Agent コンテキストを引き継がない。",
+    "依頼の公開前に、reviewer の定義、read-only の役割指示とツール制約、必要な script と文書を副作用なく検査する。",
+    "全条件がそろった場合だけ利用可能とし、retains_context を false と申告する。確認できない場合は不足理由を条件ごとに返し、Agent を起動しない。",
+    "レビュー履歴を永続化せず、継続を求められた場合はレビュー本体が新しい review_id で新規レビューを開始する。",
+    "forge プラグインとホストのカスタム Agent 実行機能だけを前提とし、DB、履歴ファイル、常駐プロセス、再利用セッションを作成しない。",
+    "reviewer の起動と所見の受け渡しはレビュー本体の責務とし、対象の修正やバックエンド間の自動フォールバックは対象外とする。"
   ],
   "tasks": [
-    "agent-review バックエンドの設計・実装",
-    "reviewer Agent の役割定義とツール制約の作成・変更",
-    "可用性検査の実装・テスト",
-    "レビューバックエンドの契約（retains_context）の確認",
-    "agent-review 要件のレビューと受け入れ確認"
+    "agent-review バックエンドの可用性検査と利用不可時の説明を設計・検証する",
+    "reviewer の役割定義とツール制約が read-only の要件を満たすか確認する",
+    "ラウンドをまたぐ Agent の非再利用、履歴の非永続性、外部依存の排除を受け入れ基準に照らして検証する",
+    "レビュー本体とバックエンドの責務分担を確認する"
   ],
   "title": "REQ-016 agent-review バックエンド"
 }

@@ -158,7 +158,7 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 
 **表示に用いる形式そのものが誤りなのではない。** 誤りは 1 つの成果物に保存と表示を兼ねさせたことである。読み戻さない生成専用であれば、提示が表示向けの形式であることは問題にならない。
 
-本節は forge:REQ-001 の文書フォーマット選定基準（機械的なパース・更新が必要な文書は YAML、自由記述・図表を含む文書は Markdown）と同じ判断を、作業記録へ適用したものである。同基準は成果物文書を例に挙げており、一時的な作業記録を射程に含むかが文面から読み取れないため、本節で明示する。
+値の境界を形式自身が持つ条件は、一時的な作業記録にも適用する。具体的な保存形式は設計で決める。
 
 ### NFR-003: 置き場・個数・寿命は導出根拠を持つ DLID-9qsb2ca8mxkc
 
@@ -195,7 +195,7 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 > 保存形式の選定（旧 TBD-001）・FNC-004 の測定方法（旧 TBD-002）は HOW（設計判断）のため要件定義書から削除し、[design/NOTES_open_design_questions.md][notes-open-design-questions] へ引き継いだ。派生課題の切り出し可否（旧 TBD-005・決着: 別Issueへ）は本文書の外の決定であり、削除した。
 
 [spec-priorities-spec]: ../../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[req-021]: REQ-021_agenda_display.md "932f15540cd5 DLID-hsj370z603x4"
+[req-021]: REQ-021_agenda_display.md "81736acdd614 DLID-hsj370z603x4"
 [DLID-3h0cxhatz7w5]: ../../requirements/REQ-017_consult_skill.md#nfr-001-提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5 "b5d1a8c7c58a DLID-3h0cxhatz7w5"
 [DLID-yynrjazhvb1x]: ../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x "4bd3d42bbbd1 DLID-yynrjazhvb1x"
 [DLID-9j1zv12z3263]: ../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計nfr-003-dlid-9j1zv12z3263 "e5f529545914 DLID-9j1zv12z3263"

@@ -6,9 +6,9 @@ doc_link_id: DLID-vyz6fzhdfk3a
 
 ## 1. 概要 DLID-asm2r76v348f
 
-agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱い、表示層の設計は [DES-077][des-077] が持つ。
+agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱う。表示層との境界は §8 を参照。
 
-現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-066 §3.11][DLID-p668xr30n7my]）。[REQ-017 の提示状態の要件][DLID-3h0cxhatz7w5] と [DES-078 §6.1][DLID-c8y8tv3k6evc] が区別するように、`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
+現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-066 §3.11][DLID-p668xr30n7my]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
 
 保存形式は、構文自体が値の境界を持つ JSON（標準ライブラリ `json` のみ）を採用する（DLID-anc8xcrd30b5）。PyYAML は外部依存のため採らず、TOML は標準ライブラリで書き込みができないため採らない。
 
@@ -260,7 +260,7 @@ python3 agenda_wrapper.py --origin review finish
 - **構造判断は項目パッチではなくレコード直下（`AgendaRecord.structural_judgment`。§3.2）へ書く**。専用の呼び出しを持ち、項目への値の記録とは経路が分かれる
 - **入力の形式を検査しない**（許可キー集合・型検証を持たない）。入れ物を組み立てるのが script である以上、形が壊れるのはバグであり、実行時の検査で受け止める対象ではない。状態遷移の必要条件（§5.1）は形式検査ではないので残る
 - `last_changed_fields`（§4）は、渡された名前をそのまま（例: `decision.by`）記録する
-- **理由（FNC-004との対応）**: 全フィールドを毎回書き直すフルオブジェクト方式は、一部だけを変える更新でもAIに無関係なフィールドの再送を強いる。これは「記録の維持にAIが使う出力量を減らす」という本機構の存在意義（agenda:REQ-019 §1.1）に反する
+- **理由（FNC-004との対応）**: 全フィールドを毎回書き直すフルオブジェクト方式は、一部だけを変える更新でもAIに無関係なフィールドの再送を強いる。これは「記録の維持にAIが使う出力量を減らす」という本機構の目的に反する
 - **理由（AIが渡し方を組み立てない）**: 複数の値を 1 回で渡すには値を区切る書式が要り、その書式を AI が組み立てることになる。1 回 1 値にすれば区切りそのものが不要になる
 
 ### 6.2 正常系のコマンド・関数呼び出し順序 DLID-b5kphwpnwtty
@@ -341,7 +341,7 @@ sequenceDiagram
 
 ## 10. FNC-004 充足の測定方法 DLID-as3acm82nvgv
 
-agenda:REQ-019 FNC-004（記録の維持に AI が使う出力量・読み取り量が、現行より減っていること）の充足を、次の手順で測定する（[NOTES_open_design_questions.md][notes-open-design-questions] 旧 TBD-002 の決着）。
+[REQ-019 の AI 生成量の要件][DLID-mpxqmkdqyk0g] の充足を、次の手順で測定する。この測定には、AI が読み取った量を含めない。
 
 - **比較対象**: 討議ファイルの書式を AI が手動で組み立てて維持する従来方式。会話にだけ提示状態を持つ現行の `review` は、この比較対象ではない
 - **測定単位**: 1 項目を決着させるまでに AI が生成した文字数（コンソール出力 + ファイルへの書き込み内容の合計。ツール呼び出しの引数文字列を含む）
@@ -355,12 +355,10 @@ agenda:REQ-019 FNC-004（記録の維持に AI が使う出力量・読み取り
 
 [DLID-p668xr30n7my]: ../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my "e553b83f4a83 DLID-p668xr30n7my"
 [des-077]: DES-077_agenda_display_design.md "66cc3d93e1f8 DLID-8s8p9ah1hyry"
+[DLID-mpxqmkdqyk0g]: ../requirements/REQ-019_agenda_record.md#fnc-004-ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g "79813a3dfa9a DLID-mpxqmkdqyk0g"
 [DLID-h3hyw6q2h0k3]: DES-077_agenda_display_design.md#31a-重大度は絵文字ではなくパステル配色--テキストラベルで表す-dlid-h3hyw6q2h0k3 "961768e60289 DLID-h3hyw6q2h0k3"
 [DLID-gmcgrtf5m2js]: DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js "a971326d7963 DLID-gmcgrtf5m2js"
 [DLID-s0h8dynx7kf8]: DES-077_agenda_display_design.md#33-状態欄の導出独立フィールドを持たない-dlid-s0h8dynx7kf8 "159cc4d0f2a9 DLID-s0h8dynx7kf8"
 [DLID-s8t7ab2se581]: DES-077_agenda_display_design.md#42-採用方式-世代番号の比較による全体再読み込み-dlid-s8t7ab2se581 "6617c7f6e9a9 DLID-s8t7ab2se581"
 [DLID-ps0be4pzpnf0]: DES-077_agenda_display_design.md#5-テスト設計-dlid-ps0be4pzpnf0 "66b8ccd16966 DLID-ps0be4pzpnf0"
-[DLID-3h0cxhatz7w5]: ../../requirements/REQ-017_consult_skill.md#nfr-001-提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5 "b5d1a8c7c58a DLID-3h0cxhatz7w5"
-[DLID-c8y8tv3k6evc]: ../../design/DES-078_consult_dialogue_flow_design.md#61-手段-dlid-c8y8tv3k6evc "0f57b32afe14 DLID-c8y8tv3k6evc"
-[DLID-3px7cfx6a0ne]: ../../design/DES-078_consult_dialogue_flow_design.md#8-未確定事項-dlid-3px7cfx6a0ne "b8be2de88b50 DLID-3px7cfx6a0ne"
-[notes-open-design-questions]: NOTES_open_design_questions.md "5800bff02e73 DLID-n11844q5g8qn"
+[DLID-3px7cfx6a0ne]: ../../design/DES-078_consult_dialogue_flow_design.md#8-未確定事項-dlid-3px7cfx6a0ne "1e0b18c50d49 DLID-3px7cfx6a0ne"

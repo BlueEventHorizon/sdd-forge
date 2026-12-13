@@ -52,7 +52,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 ### FNC-002: 進行状態の保持と再開 DLID-mp22ejtsg74g
 
-各タスクの進行状態（値と意味は REQ-024 FNC-002 が定める）を、計画書に持つこと。進行状態を書くのは、オーケストレータだけとすること。
+各タスクの進行状態（値と意味は §5.1）を、計画書に持つこと。進行状態を書くのは、オーケストレータだけとすること。
 
 - 実装を始める前に、そのタスクを実行中にすること
 - 起動したとき、実行中のタスクが残っている場合は、前回の残りか、別の実行が進行中かを利用者に確認すること。前回の残りであれば、FNC-003 に従い、実行中のまま残ったタスクだけを失敗にすること。別の実行が進行中であれば、起動を中止して終了すること
@@ -103,7 +103,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 タスクグループの、ビルドが通る単位であることと、途中のメンバーはビルドが通らなくてよいことは、[REQ-024][req-024] FNC-008 が定める。そのうえで、次を満たすこと。
 
 - 構成は、ビルドが通る単位であることに加え、実装の意味や目的が共通する範囲でまとめること。意味や目的が共通する範囲でまとめるのは、実装とレビューの効率のためであり、ビルドが通る単位であることを満たしたうえでの、ベストエフォートとする。大きいほど良いのではない。意味や目的が共通しない範囲へ広げると、効率が下がる。効率には、早期検証の効率を含む
-- タスクの粒度（REQ-024 FNC-004）は、同じタスクグループの先行メンバーが実装済みであれば満たされる
+- [REQ-024 のタスク粒度][DLID-scen8h18by0s] は、同じタスクグループの先行メンバーが実装済みであれば満たされる
 - メンバーは、実装に成功したとき、実装済みにすること
 - 全メンバーが実装済みになってから、タスクグループのレビューを 1 回で行うこと。範囲外の項目から、同じタスクグループの担当分を差し引くこと。精査が浅くなるときは、分けてよい
 - 最終確認に通ったとき、全メンバーをまとめて完了にすること
@@ -112,7 +112,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 ### FNC-007: レビューの依頼と結果の扱い DLID-bqxhr7x7ef9m
 
-レビューには、今回の到達目標（REQ-013 FNC-1319）、規範（同 FNC-1320）、並行状態にある文書（[REQ-025][req-025] FNC-003）を渡すこと。
+レビューには、今回の[到達目標][DLID-ae2bp46ra1hh]、[規範][DLID-brb6j4xfwzr3]、[並行状態にある文書][DLID-d6svge2n3372]を渡すこと。
 
 - レビューは、確信のある所見だけを確認なしに修正し、確信の無い所見は利用者へ提示する形で起動すること
 - レビューの修正でファイルが変わったとき、検証（ビルド・テスト）を再実行し、成功してから完了にすること
@@ -182,21 +182,21 @@ executor agent は、次を守ること。
 
 値の型は、型名で示す。基本型は、文字列・整数・列挙とする。パスは、プロジェクトルートからの相対パスを表す文字列とし、「パス文字列」と書く。配列は「X の配列」、`null` を許すときは「X または null」と書く。構造を持つ値には型名を付け、使う場所では型名で参照する。
 
-| 型名                 | 意味                                         | 定義           |
-| -------------------- | -------------------------------------------- | -------------- |
-| `Plan`               | 計画書。`{feature}_plan.json` に JSON で保存 | 5.1（DES-074） |
-| `Task`               | 計画書のタスク 1 件                          | 5.1（DES-074） |
-| `TaskContext`        | executor agent に渡す、そのタスク専用の指示  | 5.2            |
-| `ScopeOutItem`       | 範囲外の項目 1 件                            | 5.2            |
-| `RequiredReading`    | 種別ごとに分けた必読文書                     | 5.2            |
-| `SectionLocation`    | 文書の中の節 1 つの位置                      | 5.2            |
-| `VerificationPlan`   | 検証（ビルド・テスト）の要否                 | 5.2            |
-| `TaskResult`         | executor agent が返す結果                    | 5.3            |
-| `VerificationResult` | 検証（ビルド・テスト）の結果                 | 5.3            |
+| 型名                 | 意味                                         | 定義 |
+| -------------------- | -------------------------------------------- | ---- |
+| `Plan`               | 計画書。`{feature}_plan.json` に JSON で保存 | 5.1  |
+| `Task`               | 計画書のタスク 1 件                          | 5.1  |
+| `TaskContext`        | executor agent に渡す、そのタスク専用の指示  | 5.2  |
+| `ScopeOutItem`       | 範囲外の項目 1 件                            | 5.2  |
+| `RequiredReading`    | 種別ごとに分けた必読文書                     | 5.2  |
+| `SectionLocation`    | 文書の中の節 1 つの位置                      | 5.2  |
+| `VerificationPlan`   | 検証（ビルド・テスト）の要否                 | 5.2  |
+| `TaskResult`         | executor agent が返す結果                    | 5.3  |
+| `VerificationResult` | 検証（ビルド・テスト）の結果                 | 5.3  |
 
 ### 5.1 計画書 DLID-ppp5y146x3t9
 
-`Plan`・`Task` の構造（キー・フィールド・型・列挙値）は、[DES-074][des-074] が定める。進行状態の値の意味は、[REQ-024][req-024] FNC-002 が定める。
+`Plan`・`Task` の構造（キー・フィールド・型・列挙値）は、[DES-074][des-074] が定める。進行状態の値の意味は、[REQ-024 の実行可能タスク][DLID-150tzdrybmq1] が定める。
 
 ### 5.2 タスクコンテキスト DLID-7wdbxtr8ge9j
 
@@ -296,5 +296,9 @@ executor agent は、次を守ること。
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
-[req-025]: ../../forge/requirements/REQ-025_additive_development_spec.md "42dfdd57d5cb DLID-8aaxgj88j28q"
 [des-074]: ../../forge/design/DES-074_plan_format_design.md "bb0debc5e106 DLID-42wh7646hjhq"
+[DLID-scen8h18by0s]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#fnc-004-タスクの粒度-dlid-scen8h18by0s "e6c89ec08559 DLID-scen8h18by0s"
+[DLID-150tzdrybmq1]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#fnc-002-実行可能タスクの一意な決定-dlid-150tzdrybmq1 "f0150b25d9f4 DLID-150tzdrybmq1"
+[DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#fnc-1319-到達目標scope-dlid-ae2bp46ra1hh "91f1351918f0 DLID-ae2bp46ra1hh"
+[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#fnc-1320-規範の持ち込み-dlid-brb6j4xfwzr3 "7b8684c8210d DLID-brb6j4xfwzr3"
+[DLID-d6svge2n3372]: ../../forge/requirements/REQ-025_additive_development_spec.md#fnc-003-仕様の適用者への伝達-dlid-d6svge2n3372 "b6e6be706f5a DLID-d6svge2n3372"

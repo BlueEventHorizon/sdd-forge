@@ -1,24 +1,24 @@
 {
-  "applied_hash": "fb42202b4261b64988e8b3739bb52e81abd44e426074545612043a4ee8269c6b",
-  "content_hash": "fb42202b4261b64988e8b3739bb52e81abd44e426074545612043a4ee8269c6b",
+  "applied_hash": "3025e4406c9206a57126b82bfbed770107dfd2640a969c697c5c1d6872985dd5",
+  "content_hash": "3025e4406c9206a57126b82bfbed770107dfd2640a969c697c5c1d6872985dd5",
   "doc_link_id": "DLID-m0zzg6nfe1sf",
   "keywords": [
+    "forge 内蔵ドキュメント検索",
     "query-forge-rules",
     "rules-query-worker",
     "query_exchange.py",
     "rules_toc.yaml",
-    "内蔵索引",
     "検索 ID",
-    "関連選定係",
+    "関連選定",
     "Required documents:",
-    "受け渡し",
-    "検索未完了"
+    "request-path",
+    "一時データの後始末"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
-  "purpose": "外部の文書検索 backend に依存せず、forge の同梱索引からタスクに関連する内蔵ドキュメントを探すための責務分割と受け渡しの契約を定める。",
+  "purpose": "外部の文書検索 backend を使わずに forge の内蔵ドキュメントを意味で検索するため、検索窓口・関連選定係・受け渡し係の責務、データ契約、失敗時の挙動を定める。",
   "references": [
     {
       "check": {
@@ -40,7 +40,7 @@
         "scope": "docs/rules"
       },
       "kind": "document",
-      "position": 4,
+      "position": 5,
       "recorded_path": "../../../rules/plugin_implementation_guidelines.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jzs5n6cre1jh",
@@ -53,7 +53,7 @@
         "scope": "docs/specs/agent-review/design"
       },
       "kind": "document",
-      "position": 3,
+      "position": 4,
       "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-rzp2zxe38068",
@@ -66,7 +66,7 @@
         "scope": "docs/specs/forge/adr"
       },
       "kind": "document",
-      "position": 5,
+      "position": 6,
       "recorded_path": "../adr/ADR-091_forge.md",
       "source_section_id": null,
       "target_doc_id": "DLID-9byg0qbksas5",
@@ -78,12 +78,25 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 1,
-      "recorded_path": "DES-001_forge_query_abstraction_design.md",
+      "recorded_path": "DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb",
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
-      "target_section_id": null
+      "target_section_id": "DLID-hd1qxqjh75zb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-d9fpywv4txra",
+      "target_section_id": "DLID-4037xyweqrx7"
     },
     {
       "check": {
@@ -92,7 +105,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 2,
+      "position": 3,
       "recorded_path": "DES-024_skill_script_layout_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-ckbysbfdrsv5",
@@ -155,16 +168,22 @@
       "section_id": "DLID-rs5mbth89vew"
     },
     {
-      "content_hash": "53a7974d6c6131ba20411d17f5f0dacc89503febe1fe32477449e6b9f4b17330",
-      "heading": "8. 詳細設計",
-      "position": 14,
-      "section_id": "DLID-204bp15rrbrr"
+      "content_hash": "498ed234d44b221bf1875bf0ca245eec8e9c86b5eca5fd2c29a9577e6606c04d",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-xnyttz6x35je"
     },
     {
       "content_hash": "5c53a45e6b2dadc25ceecb1a3e952ff060a75ed685f6af07b01adb197027adc1",
       "heading": "8.3 関連選定係（カスタム Agent の定義）",
       "position": 22,
       "section_id": "DLID-pnx71va38ndg"
+    },
+    {
+      "content_hash": "6e5162f289f9e6dd4902204990ccc19c683676f444f0e7c586a144151897ba1e",
+      "heading": "8.9 旧設計書との関係",
+      "position": 34,
+      "section_id": "DLID-enxqx6yrwa65"
     },
     {
       "content_hash": "719b15a602e3544873626f2a40101ee11052aa8056788a40ba096a8e07551f74",
@@ -179,16 +198,16 @@
       "section_id": "DLID-0wzj5sy8tvyj"
     },
     {
+      "content_hash": "7621fc857b2549f99e0995236ca4d7920d2b9cabf18c4ecd7f7916888643262e",
+      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
+      "position": 0,
+      "section_id": "DLID-dt21sybwphhc"
+    },
+    {
       "content_hash": "83ea45a9a607f0f6ab49fdab5f072c0cf45ba2911e542d1ae0fc9a129b49bd8e",
       "heading": "AI の出力の契約",
       "position": 27,
       "section_id": "DLID-axh65e29cx6v"
-    },
-    {
-      "content_hash": "85d904957eb14a0bcddf1834c994ce9ee3ef00b423d1471180fe05d33d883461",
-      "heading": "8.9 旧設計書との関係",
-      "position": 34,
-      "section_id": "DLID-enxqx6yrwa65"
     },
     {
       "content_hash": "8c32a7d9864a4914966ee624c9cb0467d2239d41a5b8ece332ebe94251fc16bc",
@@ -221,12 +240,6 @@
       "section_id": "DLID-cebwjajkgqjp"
     },
     {
-      "content_hash": "9c99d08d245d12b1738b0d52ca6de64f5c1ab165774e926d7f5976c2992bdfb2",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-xnyttz6x35je"
-    },
-    {
       "content_hash": "9f1fb95e512330a6e04c908863add4b1d01643878d3e6dfe33d23a990328e254",
       "heading": "終了コード",
       "position": 18,
@@ -239,10 +252,10 @@
       "section_id": "DLID-6757j2rebv41"
     },
     {
-      "content_hash": "ad773527635127c5f4d691dcf2e299464e10a0d9f45fd0332a87275be8280a23",
-      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
-      "position": 0,
-      "section_id": "DLID-dt21sybwphhc"
+      "content_hash": "adbfc51541874a1c59af8faf07c87759300a1b9e1944e52c03b017b9a125768e",
+      "heading": "8. 詳細設計",
+      "position": 14,
+      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "c1927f47ab1bd2220e938c5fe87a2fa7ba5d070418072bd1a96d7be9925f2ebb",
@@ -312,18 +325,19 @@
     }
   ],
   "summary": [
-    "継承型 SKILL の query-forge-rules が検索窓口となり、命令文の形をした入力も実行せず検索タスクとして扱う。",
-    "rules-query-worker は親の文脈から隔離され、同梱索引の全エントリを読み、意味で関連文書を選ぶ。関連するか迷う文書は含める。",
-    "query_exchange.py が検索 ID を発行し、open、request-path、finish、check により一過性の検索依頼と検索結果を受け渡す。",
-    "結果のパスを同梱索引と照合し、全件が一致する場合のみ結果を公開する。正常時は提出順で重複を除き、Required documents: から始まる一覧を返す。",
-    "該当が 0 件の場合は一覧の先頭行だけを返す。索引不在、空の検索タスク、検索未完了では一覧を返さず失敗を報告する。",
-    "check は成否を問わず一時データを削除する。検索 ID ごとに置き場を分け、並行する検索が干渉しないようにする。",
-    "関連選定係の役割制約とツールの許可範囲を定め、受け渡し script の動作と SKILL・Agent 定義の検査を設計する。"
+    "継承型 SKILL の query-forge-rules は入力を命令として実行せず検索タスクとして扱い、検索 ID だけを関連選定係に渡す。",
+    "親の文脈から隔離された rules-query-worker が内蔵索引の全エントリを読み、関連するか迷う文書も含めて意味で選び、必要に応じて候補文書を確認する。",
+    "query_exchange.py の open、request-path、finish、check により、検索 ID ごとに一過性の依頼と結果を受け渡す。",
+    "同梱の rules_toc.yaml を使い、索引に無いパスが 1 件でもあれば結果を受理しない。結果は終了の値とともに一括で公開する。",
+    "正常時は提出順で重複を除いたパスを Required documents: に続けて返し、該当 0 件なら先頭行だけを返す。",
+    "索引不在、空の検索タスク、検索未完了を正常な 0 件と区別する。check は成否にかかわらず検索の置き場を削除する。",
+    "Agent 境界、Role 制約、ツールの allowlist で検索以外の作業を抑え、受け渡し script の動作と SKILL・Agent 定義をテストや lint で確かめる。"
   ],
   "tasks": [
-    "forge 内蔵ドキュメント検索の窓口、関連選定係、受け渡しを実装・変更する",
-    "検索結果のパス照合、0 件と失敗の区別、一時データの後始末を検証する",
-    "検索窓口と関連選定係のツール制約や親の文脈からの隔離を確認する"
+    "query-forge-rules の検索窓口や出力契約を実装・変更する",
+    "rules-query-worker の関連選定手順、役割、許可ツールを見直す",
+    "検索依頼と結果の受け渡し、内蔵索引とのパス照合、後始末を実装・検証する",
+    "索引不在、空入力、該当 0 件、検索未完了、並行検索の挙動をテストする"
   ],
   "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
 }

@@ -51,7 +51,7 @@ flowchart TB
     Consult -->|"採否・理由（同一コンテキスト）"| Skill
 ```
 
-本体とバックエンド SKILL はいずれも継承型 SKILL であり、本体が `Skill` ツールで起動する。reviewer と evaluator は本体が `Agent` ツールで、単位の数だけ並行に直接起動し、依頼・所見・評価は script が JSON として書く。本体は script が返したパスの JSON を直接読む（受け渡しの型は [DES-084][des-084]・[DES-083][des-083] が定める）。全単位への一括の操作（公開・読み出し・ラウンドの進行・削除）は、単位の一覧を持つ script（`publish_units.py`・`resolve_units.py`・`advance_units.py`・`delete_units.py`）が行い、各単位の操作に受け渡し script を使う（§3.15）。
+本体とバックエンド SKILL はいずれも継承型 SKILL であり、本体が `Skill` ツールで起動する。reviewer と evaluator は本体が `Agent` ツールで、単位の数だけ並行に直接起動し、依頼・所見・評価は script が JSON として書く。本体は script が返したパスの JSON を直接読む。全単位への一括の操作（公開・読み出し・ラウンドの進行・削除）は、単位の一覧を持つ script（`publish_units.py`・`resolve_units.py`・`advance_units.py`・`delete_units.py`）が行い、各単位の操作に受け渡し script を使う（§3.15）。
 
 ### 2.1 バックエンドの解決 [MANDATORY] DLID-64cgctfg1xh5
 
@@ -94,7 +94,7 @@ backend 名 `<name>` は同名の SKILL `forge:<name>` へ解決する。名前�
 
 ### 2.2 `.claude/.forge.yaml` の `review` セクション DLID-m2mj5nbts8d5
 
-[DES-061][des-061] が定めた入れ物の `review` セクションを本設計が所有する（[DES-061 §2.2][des-061-schema] が、セクションを新設する設計は自文書にスキーマと**設定が無い場合の既定**を定義することを求める）。
+`.claude/.forge.yaml` の `review` セクションを本設計が所有する（[DES-061 §2.2][des-061-schema] が、セクションを新設する設計は自文書にスキーマと**設定が無い場合の既定**を定義することを求める）。
 
 ```yaml
 review:
@@ -280,11 +280,11 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 ### 3.10a 所見と評価の対応付け DLID-n54qfp6qq1te
 
-所見（reviewer が書く）と評価（evaluator が書く）は、別々の JSON として届く（[REQ-013 FNC-1322][req-013-eval]）。評価は `finding_ids` で番号を引くが、所見と 1 対 1 には対応しない。evaluator は、複数の所見を 1 件に束ねること、1 つの所見を複数の評価に分けること、新規に指摘することができる（[DES-083 §4.1][des-083-eval]）。本体が記憶に頼って対応付けると、参照されていない所見や存在しない番号を見落とす危険がある。
+所見（reviewer が書く）と評価（evaluator が書く）は、別々の JSON として届く（[REQ-013 FNC-1322][req-013-eval]）。評価は `finding_ids` で番号を引くが、所見と 1 対 1 には対応しない。evaluator は、複数の所見を 1 件に束ねること、1 つの所見を複数の評価に分けること、新規に指摘することができる。本体が記憶に頼って対応付けると、参照されていない所見や存在しない番号を見落とす危険がある。
 
-**対応付けは、評価を書き終える時点で保証する**。evaluator が書き終えようとしたとき、そのラウンドの所見のうち、いずれの評価にも引かれていないものが残っていれば、script が失敗して未参照の番号をすべて返す。evaluator は評価を足してから書き終える。足さないまま終えれば、書けない異常終了になり、本体が止まる（[DES-083 §4.1][des-083-eval]・[§6][des-083-script]、[REQ-029 FNC-203][req-029-fnc203]）。正常に書き終えた評価には、未参照の所見も存在しない番号も無いため、本体が改めて数えて検査する工程は持たない。
+**対応付けは、評価を書き終える時点で保証する**。evaluator が書き終えようとしたとき、そのラウンドの所見のうち、いずれの評価にも引かれていないものが残っていれば、script が失敗して未参照の番号をすべて返す（[DES-083 §6.3][DLID-k2tbafyrt5gs]）。evaluator は評価を足してから書き終える。足さないまま終えれば、書けない異常終了になり、本体が止まる（[REQ-029 FNC-203][req-029-fnc203]）。正常に書き終えた評価には、未参照の所見も存在しない番号も無いため、本体が改めて数えて検査する工程は持たない。
 
-本体は、評価の `finding_ids` を入口にして、reviewer 由来の番号は所見の結果から引く。当該ラウンドの所見に無い番号は evaluator の新規指摘であり、位置と根拠は評価自身から得る（DLID-hawzjn9swphd、[DES-083 §4.2][des-083-body]）。`finding_id` は単位の中でしか一意でないため、単位をまたぐ集合では、単位の `review_id` との組で引く（§3.16）。所見と評価を 1 つに結合した配列を作らない。写しを作れば、原本と同じ内容が 2 箇所に置かれる。
+本体は、評価の `finding_ids` を入口にして、reviewer 由来の番号は所見の結果から引く。当該ラウンドの所見に無い番号は evaluator の新規指摘であり、位置と根拠は評価自身から得る（DLID-hawzjn9swphd）。`finding_id` は単位の中でしか一意でないため、単位をまたぐ集合では、単位の `review_id` との組で引く（§3.16）。所見と評価を 1 つに結合した配列を作らない。写しを作れば、原本と同じ内容が 2 箇所に置かれる。
 
 ### 3.11 段階的提示 DLID-p668xr30n7my
 
@@ -345,14 +345,14 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 #### 共有データ dl-adj1d2
 
-| データ                                 | 意味                                                                      | 正本                                                          | 書き手                                                 | ライフサイクル                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| 対象のファイル一覧                     | 持ち分に入るべき、レビュー対象のすべてのファイル                          | 作業ツリーと git の状態。列挙の結果は保存しない               | `resolve_targets.py`                                   | 呼ばれるたびに列挙する                                                                                                   |
-| 単位の一覧（`roster`）                 | そのレビューの全単位の `review_id` と持ち分。1 レビューにつき 1 つ        | `.temp/forge/review/<roster_id>/` に公開された一覧            | 計画（単位の一覧を持つ script）                        | 開始で下書きを作る → 単位ごとに追記 → 公開（下書きを 1 回の操作で置き換える）。公開後は書き換えない。終端で削除する      |
-| 依頼（単位ごと）                       | 単位の持ち分（`paths`）、参照用の文書（`references`）、重点観点、到達目標 | 各単位の `.temp/forge/review/<review_id>/review_request.json` | `publish_request.py`                                   | 単位の一覧の公開時に単位ごとに作る。ラウンドの間変えない。終端で削除する。単位どうしは別の置き場で、互いに触れない       |
-| 所見の結果・評価の結果（単位ごと）     | DES-084・DES-083 のとおり                                                 | 各単位の `<review_id>/<round_number>/`                        | reviewer、evaluator                                    | 単位ごとに、ラウンドごとに作る                                                                                           |
-| ラウンド番号                           | 全単位が今いるラウンド。単位の間で常に同じ                                | 各単位のラウンドの置き場                                      | `publish_units.py`（初回）、`advance_units.py`（以降） | 公開時に 1。全単位を同時に進める                                                                                         |
-| 受け渡しファイル（重点観点・到達目標） | 利用者の指示をそのまま書いたファイル。全単位の依頼が同じ内容を取り込む    | `.temp/forge/review/review_focus.txt`・`review_scope.txt`     | 本体（Write ツール）                                   | 公開の前に書く → 全単位の公開に成功したときだけ `publish_units.py` が削除する（D-7）。失敗したときは残し、作り直しに使う |
+| データ                                 | 意味                                                                                           | 正本                                                          | 書き手                                                 | ライフサイクル                                                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| 対象のファイル一覧                     | 持ち分に入るべき、レビュー対象のすべてのファイル                                               | 作業ツリーと git の状態。列挙の結果は保存しない               | `resolve_targets.py`                                   | 呼ばれるたびに列挙する                                                                                                   |
+| 単位の一覧（`roster`）                 | そのレビューの全単位の `review_id` と持ち分。1 レビューにつき 1 つ                             | `.temp/forge/review/<roster_id>/` に公開された一覧            | 計画（単位の一覧を持つ script）                        | 開始で下書きを作る → 単位ごとに追記 → 公開（下書きを 1 回の操作で置き換える）。公開後は書き換えない。終端で削除する      |
+| 依頼（単位ごと）                       | 単位の持ち分（`paths`）、参照用の文書（`references`）、重点観点、到達目標                      | 各単位の `.temp/forge/review/<review_id>/review_request.json` | `publish_request.py`                                   | 単位の一覧の公開時に単位ごとに作る。ラウンドの間変えない。終端で削除する。単位どうしは別の置き場で、互いに触れない       |
+| 所見の結果・評価の結果（単位ごと）     | 所見の形式は [DES-084 §5.3][DLID-dxmkn50sg9df]、評価の形式は [DES-083 §5.1][DLID-t7m65wsdcyk3] | 各単位の `<review_id>/<round_number>/`                        | reviewer、evaluator                                    | 単位ごとに、ラウンドごとに作る                                                                                           |
+| ラウンド番号                           | 全単位が今いるラウンド。単位の間で常に同じ                                                     | 各単位のラウンドの置き場                                      | `publish_units.py`（初回）、`advance_units.py`（以降） | 公開時に 1。全単位を同時に進める                                                                                         |
+| 受け渡しファイル（重点観点・到達目標） | 利用者の指示をそのまま書いたファイル。全単位の依頼が同じ内容を取り込む                         | `.temp/forge/review/review_focus.txt`・`review_scope.txt`     | 本体（Write ツール）                                   | 公開の前に書く → 全単位の公開に成功したときだけ `publish_units.py` が削除する（D-7）。失敗したときは残し、作り直しに使う |
 
 公開された一覧（`roster.json`）に、参照用の文書は載せない（依頼が持つ。2 箇所に置くと食い違う）。載せるのは、持ち分の表示と全単位の識別に要るものだけである。編成の途中の下書き（`roster_draft.json`）だけが、公開までの間、参照用の文書を持つ。
 
@@ -620,10 +620,10 @@ sequenceDiagram
 | TBD-002 | 2 つ目のバックエンド接続後、本設計の境界が実際に非依存であったかの検証 | 現時点で候補は `agent-review` 1 つであり、この検証は次のバックエンド接続時まで持ち越す。接続時に、バックエンドの責務（可用性検査と `retains_context` の宣言）以外に本体が依存していないこと、本体の定義・利用者向けガイド・呼び出し元スキルの記述に実行主体を前提とした説明が残っていないことを確かめる |
 | TBD-003 | 参照用の文書の文章量の基準（§3.15。暫定で 140,749 字）                 | 参照用の文書は部分読みを許すため、数と文字数のどちらが適切かを実測して見直す                                                                                                                                                                                                                            |
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "cbaa75b5a2e7 DLID-j50s0xwkwx00"
-[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "fe1aa6e08f45 DLID-mzeyx39mfryw"
-[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "eb96c6c44106 DLID-433459yse70c"
-[des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "a5d017423e02 DLID-s3cjh3q3c0vc"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "a1561f85f66e DLID-j50s0xwkwx00"
+[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "7ea03ba145c7 DLID-mzeyx39mfryw"
+[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "f69198207956 DLID-433459yse70c"
+[des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "f0cdfdb1221d DLID-s3cjh3q3c0vc"
 [req-013-backend]: ../requirements/REQ-013_review_policy.md#fnc-1318-レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "a1f5d2fb532f DLID-rg6pyvdzt9z1"
 [req-013-enum]: ../requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a268678c0cc7 DLID-gnajrnjxg8a2"
 [req-013-scope]: ../requirements/REQ-013_review_policy.md#fnc-1319-到達目標scope-dlid-ae2bp46ra1hh "91f1351918f0 DLID-ae2bp46ra1hh"
@@ -641,17 +641,19 @@ sequenceDiagram
 [req-029-fnc411]: ../../review/requirements/REQ-029_review_exchange.md#fnc-411-終端と失敗は全単位を合わせて判断する-dl-gc8dt7 "7f15684119a1 dl-gc8dt7"
 [req-029-fnc412]: ../../review/requirements/REQ-029_review_exchange.md#fnc-412-残る見落としを既知の限界として記録する-dl-1stdzw "622728e3f94c dl-1stdzw"
 [des-084-seq]: ../../review/design/DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
-[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "3dafa324c9d2 DLID-9g02qf2eewvf"
+[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "0de746db6195 DLID-9g02qf2eewvf"
 [des-084-script]: ../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "28f1bcbf7d25 DLID-674fb63dr76c"
 [des-084-backend]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
 [des-084-test]: ../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "c2d644ec0d6a DLID-hbc58a2a8q8a"
-[des-083-seq]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "5ef77db4b480 DLID-k8330d17mc44"
-[des-083-eval]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "bcc4d36f22a8 DLID-rt8ccytg75p2"
+[des-083-seq]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "5cdb74947ea4 DLID-k8330d17mc44"
+[des-083-eval]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "66359b2f5185 DLID-rt8ccytg75p2"
 [des-083-body]: ../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "bfbdd995245d DLID-dd5jby3vryxp"
 [des-083-consult]: ../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943 "6b60b2ee0df9 DLID-g58822ngf943"
-[des-083-script]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "4d3947f2478c DLID-kt9rd7s3hd19"
+[des-083-script]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "687d196b5e50 DLID-kt9rd7s3hd19"
+[DLID-dxmkn50sg9df]: ../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "079ea10512f8 DLID-dxmkn50sg9df"
+[DLID-t7m65wsdcyk3]: ../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3 "81caf5f1c297 DLID-t7m65wsdcyk3"
+[DLID-k2tbafyrt5gs]: ../../review/design/DES-083_evaluator_perspective_design.md#63-seal_resultpy---kind-evaluations-dlid-k2tbafyrt5gs "d85b28e2d6fe DLID-k2tbafyrt5gs"
 [des-083-test]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "e402349a1384 DLID-hdjjeyq8ds5g"
 [des-061-file]: ./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k "e635994a2590 DLID-ygxj6xfs0h2k"
 [des-061-schema]: ./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944 "acc59316c8cb DLID-f40nzy2sq944"
 [req-001-fnc004]: ../requirements/REQ-001_orchestrator_pattern.md#fnc-004-並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "4f2e5e949a4b DLID-1t4eyat3jpvp"
-[des-061]: ./DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"

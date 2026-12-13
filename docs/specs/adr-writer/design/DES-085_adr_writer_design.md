@@ -359,8 +359,8 @@ sequenceDiagram
 
 [reference]: ../../../rules/plugin_claude_code_reference.md "c78f488a3ced DLID-d384sm5xwctj"
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "eee20316163e DLID-1585cw3yt8pa"
+[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "1cac4ec247b3 DLID-1585cw3yt8pa"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "66f7e0761fe2 DLID-5h7wqxcknyha"
+[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "cf68b2e36a57 DLID-5h7wqxcknyha"
 [common-req-002-error-handling-policy]: ../../common/requirements/COMMON-REQ-002_error_handling_policy.md "1fe6b5d5aa31 DLID-4wn8sb8y1f80"
 [req-003]: ../../forge/requirements/REQ-003_skill_script_separation.md "3b1c5409fe80 DLID-bgxgcq0pvkm7"

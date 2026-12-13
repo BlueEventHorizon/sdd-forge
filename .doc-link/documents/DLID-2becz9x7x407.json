@@ -1,24 +1,24 @@
 {
-  "applied_hash": "3e62377ce172030608e40c1f8da5db90c5b846d6a69e20eea804bfd8731ce369",
-  "content_hash": "3e62377ce172030608e40c1f8da5db90c5b846d6a69e20eea804bfd8731ce369",
+  "applied_hash": "63623a0dc5b88e96b11ac849368341979ed850ec2cef2a560bb584661a951de5",
+  "content_hash": "63623a0dc5b88e96b11ac849368341979ed850ec2cef2a560bb584661a951de5",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
     "/forge:review",
     "agent-review",
     "retains_context",
-    "レビュー単位",
-    "持ち分の網羅",
+    "resolve_targets.py",
+    "publish_units.py",
     "roster_id",
-    "reviewer と evaluator",
-    "評価の統合",
-    "修正の安全検証",
-    "終端処理の単一出口"
+    "reviewer",
+    "evaluator",
+    "consult",
+    "修正の安全検証"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-066_review_body_design.md",
-  "purpose": "/forge:review のバックエンド非依存部について、対象の列挙と単位の編成から、所見・評価の統合、修正、終端処理までの責務と契約を定める。",
+  "purpose": "バックエンドに依存しない /forge:review 本体について、実行主体の解決、対象の列挙と単位の編成、レビューの並行実行、評価の統合、修正の安全検証、終端処理を定める。",
   "references": [
     {
       "check": {
@@ -52,21 +52,8 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 34,
-      "recorded_path": "./DES-061_forge_settings_file_design.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-6m16v4qqxjf4",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
-        "result": "match",
-        "scope": "docs/specs/forge/design"
-      },
       "kind": "section",
-      "position": 31,
+      "position": 34,
       "recorded_path": "./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -79,7 +66,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "section",
-      "position": 32,
+      "position": 35,
       "recorded_path": "./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -92,7 +79,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 33,
+      "position": 36,
       "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md#fnc-004-並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -261,7 +248,33 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 30,
+      "position": 31,
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": "DLID-t7m65wsdcyk3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 32,
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#63-seal_resultpy---kind-evaluations-dlid-k2tbafyrt5gs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": "DLID-k2tbafyrt5gs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 33,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -344,6 +357,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
       "target_section_id": "DLID-hbc58a2a8q8a"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "section",
+      "position": 30,
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": "DLID-dxmkn50sg9df"
     },
     {
       "check": {
@@ -544,6 +570,12 @@
       "section_id": "DLID-yct4xhx63c30"
     },
     {
+      "content_hash": "34cf9f506bc67a34e09492dc21e9d69cab32aa84fc7479e9fd572c0b6f14f73b",
+      "heading": "3.10a 所見と評価の対応付け",
+      "position": 21,
+      "section_id": "DLID-n54qfp6qq1te"
+    },
+    {
       "content_hash": "4024e8b5f841f4038573d274cfa0ee697dada3766745de2a7988f6ae2f48eab0",
       "heading": "確信は 2 つに分かれる [CRITICAL]",
       "position": 20,
@@ -568,12 +600,6 @@
       "section_id": "dl-shwqg0"
     },
     {
-      "content_hash": "52af8a1f367436e6e27970601c3a494be492f869c8a381fa2c06c1551b55e5a9",
-      "heading": "共有データ",
-      "position": 27,
-      "section_id": "dl-adj1d2"
-    },
-    {
       "content_hash": "55ec0c82edc105860521829ca5117cfb3612e5eea4573282ba07a8cb599ebe89",
       "heading": "全保持物の削除（M-40）",
       "position": 32,
@@ -586,10 +612,10 @@
       "section_id": "DLID-v0aba3qs407x"
     },
     {
-      "content_hash": "61dc2113e50cf368557a78af3a8a71c19167acd16c874b92a697bc944e867e82",
-      "heading": "3. モジュール設計",
-      "position": 8,
-      "section_id": "DLID-bfqf7jvptv5x"
+      "content_hash": "6ca9fb778ce4b76f6f9d9a4ee938c09b73802237d44fcfbc679bcd88bd33033b",
+      "heading": "2. アーキテクチャ概要",
+      "position": 2,
+      "section_id": "DLID-4315gh92dj84"
     },
     {
       "content_hash": "729429b4e1302bd69250e58149aeea8aa9c83f03212aa77d050d761b9d025e10",
@@ -622,12 +648,6 @@
       "section_id": "DLID-h3q1r0yjyyj6"
     },
     {
-      "content_hash": "ae4dd63eb8eaf0ca757644331c1705c64f0d586f453489f7a9f948d6a44da620",
-      "heading": "3.14 単位の一覧と共有データ",
-      "position": 25,
-      "section_id": "dl-xsvf1x"
-    },
-    {
       "content_hash": "b0a9a520e11f15d06971dc1febda536d35fc1131f4626d17ab12f470c918628c",
       "heading": "3.1.1 base ブランチの受け渡し [CRITICAL]",
       "position": 10,
@@ -658,10 +678,10 @@
       "section_id": "DLID-3xy9rwpkdrkp"
     },
     {
-      "content_hash": "be49a518e6caf6fe12e90cf96f5b8f8721f599d7c3acddf3dec6ed681cdedeb3",
-      "heading": "3.10a 所見と評価の対応付け",
-      "position": 21,
-      "section_id": "DLID-n54qfp6qq1te"
+      "content_hash": "bcc93953a96317128a516cebf04c30c2de5805eef1bb82876d64bf6c35814977",
+      "heading": "3. モジュール設計",
+      "position": 8,
+      "section_id": "DLID-bfqf7jvptv5x"
     },
     {
       "content_hash": "c82a441b483ad22fdbd2e1e5b7aba46c8b956556341f2051fb5e37b4d05e1708",
@@ -682,12 +702,6 @@
       "section_id": "DLID-xmqbtc1xsfa0"
     },
     {
-      "content_hash": "ca04e2e8a593a06d66c2ded0f18557d4f69d275f689ffe04d4b7281a5d8b8b42",
-      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
-    },
-    {
       "content_hash": "ca5074b45e4e3027ea6b06169783296176886cbcb672e4f2a81481568f4f08ca",
       "heading": "ラウンドを進める（M-30）",
       "position": 31,
@@ -700,10 +714,22 @@
       "section_id": "dl-ayw79p"
     },
     {
-      "content_hash": "e05599673e759d75fa0b875cb4e2e313a0c9f50bb02dce17798b29734c3320fb",
+      "content_hash": "d388a2d3ca32f4c7e528c6e40247dc9e60eeca05e5ec93d8a3cba126b7c13c0d",
       "heading": "2.2 `.claude/.forge.yaml` の `review` セクション",
       "position": 6,
       "section_id": "DLID-m2mj5nbts8d5"
+    },
+    {
+      "content_hash": "dfbca42148d7daa47dae823f38614742b1c4be1c7675b81752d09c5f239c562e",
+      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
+    },
+    {
+      "content_hash": "e0cac7969871c7aa1ad73540e5cf5951a2456941433cdaeef1907bb243f59770",
+      "heading": "共有データ",
+      "position": 27,
+      "section_id": "dl-adj1d2"
     },
     {
       "content_hash": "e553b83f4a83bab81f20d2b9f319c8469604d92b1363eb318572a1ccf172d7d5",
@@ -724,35 +750,34 @@
       "section_id": "dl-17tc7p"
     },
     {
-      "content_hash": "f53491d5b70e339ef51101668fc76ffba413f3692c6e87542922f902929677bb",
-      "heading": "2. アーキテクチャ概要",
-      "position": 2,
-      "section_id": "DLID-4315gh92dj84"
-    },
-    {
       "content_hash": "fa28a57f1e50642a8c7a277011736df7dc8f369fb765cdb6be1ee57bd6ee0de4",
       "heading": "3.9 依頼はレビューの間変えない [MANDATORY]",
       "position": 18,
       "section_id": "DLID-9hehr7v5gymc"
+    },
+    {
+      "content_hash": "faec95af7bd6ff99c6226b70ad52e67f4aebd8cd5ed3c48bae8032e78cf45774",
+      "heading": "3.14 単位の一覧と共有データ",
+      "position": 25,
+      "section_id": "dl-xsvf1x"
     }
   ],
   "summary": [
-    "明示指定・設定・既定の候補順に従うバックエンド解決、可用性検査の責務、retains_context の宣言、利用不可時の fail closed を定める。",
-    "レビュー対象をファイルに列挙して持ち分に分け、持ち分ごとに規範と仕様を検索し、文章量に応じて単位を編成する。",
-    "全対象と持ち分の和集合を照合し、漏れや余りがなければ単位ごとの依頼を公開する。重点観点と到達目標は別項目として全単位に渡す。",
-    "単位の一覧の下書きと公開済みデータの構造、および全単位の公開・結果取得・ラウンド進行・削除を担う script の契約を定める。",
-    "単位間では並行に、各単位内では reviewer に続いて evaluator を起動する。いずれかの単位の失敗で全体を止め、再レビューでも公開済みの依頼を変えない。",
-    "所見は review_id と finding_id の組で識別し、同じ位置の同じ問題を指す評価は由来の単位を保持してまとめる。",
-    "位置情報の有無と、指摘の妥当性・修正方法への確信を区別し、自動修正と consult による段階的提示を振り分ける。",
-    "所見ごとの修正後に許可範囲の逸脱や構文破壊を検出し、ラウンド終了時には変更集合を独立に取得して検証する。",
-    "レビューの終端を単一出口に集約し、要約報告後に全単位の保持物を削除する。公開前に止まる場合は、その地点で下書きを削除する。"
+    "明示指定、プロジェクト設定、既定候補の順でバックエンドを解決し、選んだ候補の retains_context を保持する。明示指定を満たせなければ依頼を公開しない。",
+    "対象をファイルに列挙し、持ち分ごとに規範と仕様を検索する。持ち分と参照用の文書の文章量を別々に計測して単位を編成する。",
+    "roster の下書きで単位を管理し、対象の漏れと余りを検証してから全単位の依頼を公開する。公開途中の失敗では公開済みの単位を削除する。",
+    "単位間は並行に実行し、各単位では reviewer の完了後に evaluator を起動する。依頼はラウンド間で変えず、全単位のラウンドを同時に進める。",
+    "所見は review_id と finding_id の組で識別し、同じ位置の同じ問題を指す評価は由来を残してまとめる。いずれかの単位の結果が読めなければ全体を失敗とする。",
+    "位置情報の有無の機械的な振り分けと、指摘の妥当性および修正への確信を分ける。段階的提示は consult に委譲する。",
+    "修正ごとに許可範囲の逸脱と構文破壊を検証し、ラウンド終了時に変更集合を独立に取得して検証する。",
+    "4 つの終端経路を単一の出口に集約し、要約報告後に全単位と一覧の保持物を削除する。"
   ],
   "tasks": [
-    "/forge:review 本体の進行・責務分割を実装または変更する",
-    "レビューバックエンドを追加し、候補順と可用性検査の契約を確認する",
-    "レビュー対象の列挙、関連文書検索、単位の編成や網羅の検証を変更する",
-    "複数単位の評価統合、段階的提示、自動修正の条件を確認する",
-    "ラウンド進行・失敗時の報告・保持物の削除について契約テストを設計する"
+    "/forge:review 本体のバックエンド解決や可用性検査との境界を設計・変更する",
+    "レビュー対象の列挙、関連文書検索、単位の分割、公開前の網羅検証を実装・検証する",
+    "reviewer と evaluator の起動順、ラウンドの進行、単位の失敗時の挙動を調べる",
+    "所見と評価の統合、consult への段階的提示、自動修正の判断を変更する",
+    "修正の安全検証、終端処理、保持物の削除をテストする"
   ],
   "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
 }

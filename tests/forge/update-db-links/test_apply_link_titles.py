@@ -84,6 +84,31 @@ class ApplyLinkTitlesTest(unittest.TestCase):
         self.assertEqual(out["written"][0]["anchor_fixed"], False)
         self.assertEqual(out["skipped"], [])
 
+    def test_decoded_target_matches_without_changing_the_encoded_path(self):
+        self.doc.write_text("[b]: ./Design%20Notes.md#old%20anchor\n", encoding="utf-8")
+        code, out = self.run_cli(
+            [
+                _finding(
+                    1,
+                    "./Design Notes.md#old anchor",
+                    resolved_path="docs/Design Notes.md",
+                    current_anchor="new-anchor",
+                )
+            ]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(out["skipped"], [])
+        self.assertEqual(
+            self.lines()[0], '[b]: ./Design%20Notes.md#new-anchor "abc123 dl-b00001"'
+        )
+
+    def test_does_not_confuse_encoded_hash_in_path_with_fragment_separator(self):
+        self.doc.write_text("[b]: a.md#b\n", encoding="utf-8")
+        code, out = self.run_cli([_finding(1, "a.md#b", resolved_path="docs/a.md#b")])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(out["skipped"]), 1)
+        self.assertEqual(self.lines()[0], "[b]: a.md#b")
+
     def test_fixes_anchor_together_with_title(self):
         code, out = self.run_cli(
             [_finding(6, "c.md#old-anchor", current_anchor="new-anchor-dl-c00001")]
@@ -244,6 +269,18 @@ class FragmentAndDisplayTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(out["anchors_fixed"], [])
         self.assertIn("title が無い", out["skipped"][0]["reason"])
+
+    def test_fragment_mismatch_keeps_encoded_path_and_existing_title(self):
+        self.write_source('[dl-sec001]: ../req/Design%20Notes.md#old "h dl-sec001"\n')
+        finding = self.mismatch(1, "../req/Design Notes.md#old", "new")
+        finding["resolved_path"] = "docs/req/Design Notes.md"
+        code, out = self.run_cli([finding])
+        self.assertEqual(code, 0)
+        self.assertEqual(out["skipped"], [])
+        self.assertEqual(
+            self.source.read_text(encoding="utf-8"),
+            '[dl-sec001]: ../req/Design%20Notes.md#new "h dl-sec001"\n',
+        )
 
     def test_display_number_follows_the_fixed_anchor(self):
         """アンカーを直したリンクの表示名の番号を、指し先の見出しの今の番号へ直す"""

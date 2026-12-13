@@ -358,6 +358,22 @@ class RunCliTest(unittest.TestCase):
             self.assertNotIn("status", payload)
             self.assertEqual(plan_path.read_text(encoding="utf-8"), before)
 
+    def test_legacy_task_is_rejected_before_any_state_is_written(self):
+        for status in ("pending", "failed"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp:
+                old_task = _task("T2", status)
+                del old_task["design_section_ids"]
+                plan_path = self._write(tmp, _plan([_task("T1"), old_task]))
+                before = plan_path.read_bytes()
+
+                result = self._run(plan_path, "in_progress", "T1,T2")
+
+                self.assertEqual(result.returncode, 1)
+                errors = "\n".join(json.loads(result.stdout)["errors"])
+                self.assertIn("T2", errors)
+                self.assertIn("design_section_ids", errors)
+                self.assertEqual(plan_path.read_bytes(), before)
+
     def test_missing_plan_file_exits_1(self):
         result = self._run(Path("/nonexistent/plan.json"), "in_progress", "T1")
         self.assertEqual(result.returncode, 1)

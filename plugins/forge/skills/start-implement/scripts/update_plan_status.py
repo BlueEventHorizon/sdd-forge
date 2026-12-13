@@ -39,7 +39,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "plan"))
-from plan_contract import load_plan, save_plan, PlanContractError  # noqa: E402
+from plan_contract import load_plan, save_plan, validate_task, PlanContractError  # noqa: E402
 
 
 MODES = ("in_progress", "implemented", "completed", "failed", "pending")
@@ -125,12 +125,12 @@ def transition_plan(plan_data, to, task_ids):
         return None, None, ["task_id が指定されていません"]
 
     plan = copy.deepcopy(plan_data)
-    work_tasks = [
-        t
-        for t in plan["tasks"]
-        if isinstance(t, dict) and isinstance(t.get("task_id"), str)
+    indexed_tasks = [
+        (index, task)
+        for index, task in enumerate(plan["tasks"])
+        if isinstance(task, dict) and isinstance(task.get("task_id"), str)
     ]
-    by_id = {t["task_id"]: t for t in work_tasks}
+    by_id = {task["task_id"]: (index, task) for index, task in indexed_tasks}
 
     # 書く前に、指定された全タスクを検査する（全か無か）
     errors = []
@@ -139,17 +139,24 @@ def transition_plan(plan_data, to, task_ids):
         errors.append(f"計画書に存在しない task_id が指定されました: {unknown}")
     for task_id in ordered_ids:
         if task_id in by_id:
-            reason = _check_transition(by_id[task_id], to)
+            index, task = by_id[task_id]
+            reason = _check_transition(task, to)
             if reason:
                 errors.append(reason)
+            elif to == "in_progress":
+                errors.extend(
+                    f"{task_id} を開始できません: {error}"
+                    for error in validate_task(index, task)
+                )
     if errors:
         return None, None, errors
 
     for task_id in ordered_ids:
-        by_id[task_id]["status"] = to
+        by_id[task_id][1]["status"] = to
 
     reverted = []
     if to == "failed":
+        work_tasks = [task for _, task in indexed_tasks]
         dependents = _dependents_closure(work_tasks, set(ordered_ids))
         for task in work_tasks:
             if task["task_id"] in dependents and task.get("status") == "implemented":

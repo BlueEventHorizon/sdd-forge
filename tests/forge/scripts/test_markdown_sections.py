@@ -77,6 +77,22 @@ class SectionsTest(unittest.TestCase):
     def test_heading_text_strips_hashes_and_surrounding_spaces(self):
         self.assertEqual([s.text for s in ms.sections(["##   A b  "])], ["A b"])
 
+    def test_atx_indentation_preserves_sections_and_ignores_code_indentation(self):
+        lines = [
+            "  ## A dl-sec001",
+            "    ## code",
+            "\t## code",
+            "   ### Child dl-sec002",
+            "本文 dl-req001",
+            " ## B dl-sec003",
+        ]
+        sections = ms.sections(lines)
+        self.assertEqual(
+            [(s.identifier, s.start_line, s.end_line) for s in sections],
+            [("dl-sec001", 1, 5), ("dl-sec002", 4, 5), ("dl-sec003", 6, 6)],
+        )
+        self.assertEqual(ms.direct_identifiers(lines), [("dl-req001", 4)])
+
     def test_lines_with_newlines_are_accepted(self):
         lines = ["# A\n", "body\n", "# B\n"]
         section = _by_text(lines, "A")[0]

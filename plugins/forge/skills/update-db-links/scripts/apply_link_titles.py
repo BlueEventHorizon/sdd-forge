@@ -47,6 +47,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import markdown_sections  # noqa: E402
@@ -93,6 +94,22 @@ def _new_target(target, current_anchor):
     if not current_anchor:
         return target
     return target.split("#", 1)[0] + "#" + current_anchor
+
+
+def _matches_target(target, finding, source, project_root):
+    """明細と同じ復号済みの宛先かを確かめる。書き戻すときは元のパス表記を使う。"""
+    try:
+        decoded = unquote(target, errors="strict")
+        path = unquote(target.partition("#")[0], errors="strict")
+    except UnicodeDecodeError:
+        return False
+    if decoded != finding.get("target"):
+        return False
+    resolved = finding.get("resolved_path")
+    if isinstance(resolved, str):
+        # 復号済みの `target` だけでは、パス中の `%23` とフラグメントの区切りを区別できない。
+        return (source.parent / path).resolve() == (project_root / resolved).resolve()
+    return target == decoded
 
 
 def _plan(finding):
@@ -191,7 +208,7 @@ def _apply_findings(texts, project_root, findings, sync):
             if match.group(3):
                 _skip(skipped, source, line, "既に title がある（書き換えない）")
                 continue
-            if match.group(2) != finding.get("target"):
+            if not _matches_target(match.group(2), finding, path, project_root):
                 _skip(
                     skipped,
                     source,
@@ -249,7 +266,7 @@ def _apply_findings(texts, project_root, findings, sync):
                     "title が無い（指し先の節が識別子で確定していない）",
                 )
                 continue
-            if match.group(2) != finding.get("target"):
+            if not _matches_target(match.group(2), finding, path, project_root):
                 _skip(
                     skipped,
                     source,

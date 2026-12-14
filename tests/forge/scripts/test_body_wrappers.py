@@ -17,6 +17,7 @@ from pathlib import Path
 
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 SCRIPT_DIR = REPO_ROOT / "plugins" / "forge" / "scripts" / "review"
 PUBLISH = SCRIPT_DIR / "publish_request.py"
@@ -49,6 +50,7 @@ class _Fixture(unittest.TestCase):
         self.root = Path(self._tmp.name).resolve()
         self.target = self.root / "a.md"
         self.target.write_text("# a\n", encoding="utf-8")
+        self.basis = write_severity_catalog(self.root)
         code, out = _run(PUBLISH, str(self.root), "--paths", str(self.target))
         self.assertEqual(code, 0, out)
         self.review_id = json.loads(out)["review_id"]
@@ -58,10 +60,11 @@ class _Fixture(unittest.TestCase):
 
     def write_findings(self):
         code, _ = _run(
-            R_ADD_FINDING, *self.ids(), "--location", f"{self.target}:1", stdin="所見\n"
+            R_FINISH,
+            *self.ids(),
+            stdin=json.dumps([{"location": [f"{self.target}:1"], "body": "所見\n"}]),
         )
         self.assertEqual(code, 0)
-        self.assertEqual(_run(R_FINISH, *self.ids())[0], 0)
 
     def write_evaluations(self):
         code, out = _run(
@@ -71,6 +74,8 @@ class _Fixture(unittest.TestCase):
             "valid",
             "--severity",
             "major",
+            "--basis",
+            self.basis,
             "--findings",
             "1",
             "--confidence",
@@ -119,6 +124,8 @@ class MatchesBaseScriptTest(_Fixture):
             "invalid",
             "--severity",
             "minor",
+            "--basis",
+            self.basis,
             "--findings",
             "1",
             stdin="x\n",

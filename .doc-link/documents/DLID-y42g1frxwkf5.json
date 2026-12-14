@@ -1,23 +1,24 @@
 {
-  "applied_hash": "36bb4e693dd264882bdf365d105a1c732d80dc4b59f06f37ffa27ab8d508e20d",
-  "content_hash": "36bb4e693dd264882bdf365d105a1c732d80dc4b59f06f37ffa27ab8d508e20d",
+  "applied_hash": "69ef48e23cc087f3fbcc3e4aef1605ae3667813469cc497b108a2301348ccd75",
+  "content_hash": "69ef48e23cc087f3fbcc3e4aef1605ae3667813469cc497b108a2301348ccd75",
   "doc_link_id": "DLID-y42g1frxwkf5",
   "keywords": [
     "reviewer",
-    "target type",
-    "review criteria",
-    "findings",
+    "target 種別",
     "target_unreadable",
-    "doc_structure",
-    "paths base_branch diff",
-    "criteria documents",
-    "uxui"
+    "観点文書",
+    "レビュー観点",
+    "resolve_doc_structure.py",
+    ".doc_structure.yaml",
+    "所見",
+    "review_criteria",
+    "REQ-029"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-027_reviewer.md",
-  "purpose": "Requirements defining the reviewer behavior: how it reads targets, determines target type, which documents it uses per type, what findings it returns, and its single error value.",
+  "purpose": "reviewer が依頼の対象をどう読み、target 種別をどう判定し、種別ごとにどの文書を読み、何を所見として返すか、および挙げうるエラー値を定める要件定義書。",
   "references": [
     {
       "check": {
@@ -27,11 +28,114 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "d635cdb8307b",
       "recorded_path": "REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-tgyfygv11b5m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-310-書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-x4jjtafe7tcd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-54wxyg89kwrs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-314-扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-h9m7w3pfay3q"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "REQ-029_review_exchange.md#dm-301-依頼の構成-dlid-vkhhnwm47d31",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-vkhhnwm47d31"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-402-対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-n8abzy"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-408-全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-rsrve1"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "REQ-029_review_exchange.md#fnc-317-依頼は対象の種別を載せない-dlid-yf6ggq88393d",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-yf6ggq88393d"
     },
     {
       "check": {
@@ -41,7 +145,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "75383cc8c6d8",
       "recorded_path": "../../../../plugins/forge/docs/deterministic_generation_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -55,7 +158,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "94496cc6d044",
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -69,7 +171,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "e0d1a83f7e47",
       "recorded_path": "../../../../plugins/forge/docs/spec_design_boundary_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
@@ -83,7 +184,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "b68b930cec1d",
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -98,28 +198,34 @@
       "section_id": "DLID-zrv1z7gs5bbv"
     },
     {
-      "content_hash": "0c0828cfa0ec2c25a2d75194e20af3a5b86889578af612fb2b55ea8d3088190f",
-      "heading": "要件一覧",
-      "position": 4,
-      "section_id": "DLID-ecm5f8yjvq4k"
+      "content_hash": "0d3afdb98f6ac4055bebac0e5c5a2badc9227c08cc6d5eb87c95a8598b3dfab6",
+      "heading": "FNC-309: reviewer が所見として返すもの",
+      "position": 12,
+      "section_id": "DLID-15zpka7ar2n2"
     },
     {
-      "content_hash": "1a5df9a796f4aa9f2e59b1a56a9a4a01b30f186948887de7f7b552eda81505c1",
-      "heading": "1. 作業",
-      "position": 7,
-      "section_id": "DLID-9r4c9bh8hx4d"
+      "content_hash": "0d86930be03f37e8efba66405d7812bafa184241415ed77384a7be62429c62d9",
+      "heading": "FNC-308: target 種別ごとに扱う文書",
+      "position": 10,
+      "section_id": "DLID-61hb0xx1e7p1"
     },
     {
-      "content_hash": "2c30765e033d844b115dd3d78c1019a0b32f20c1f90735cf623ef5cc4ff72fd0",
+      "content_hash": "0dfadd17b5a276a3e877a5ee648f2a3d861ac9bca6e16d699a89d08f9058ea2d",
+      "heading": "0. reviewer の定義が持つもの",
+      "position": 5,
+      "section_id": "DLID-nvca6537fs6z"
+    },
+    {
+      "content_hash": "15118cd451ab58bd8395a4840ac9a04b65b94eedfb216e95641daa8575488225",
       "heading": "FNC-301: reviewer の定義が持つ中身",
       "position": 6,
       "section_id": "DLID-2qvrx06zm1vg"
     },
     {
-      "content_hash": "3104f7b9bc0bef5e54c2a7e33e5906ae4b84bb83f8ae4b9e15270ef7de0a853f",
-      "heading": "0. reviewer の定義が持つもの",
-      "position": 5,
-      "section_id": "DLID-nvca6537fs6z"
+      "content_hash": "1c8896c57ba27c815cc617a4141e2fc64722fd3a700f97589d40c33e7dba467d",
+      "heading": "FNC-315: reviewer が挙げるエラー値",
+      "position": 13,
+      "section_id": "DLID-38bnbha783nq"
     },
     {
       "content_hash": "349203b417e61cada5e95c41df5156b00927eb5bfb113a8ddaeebb4234535a16",
@@ -128,40 +234,34 @@
       "section_id": "DLID-zqty73pb6rzv"
     },
     {
-      "content_hash": "5289655391f5b9d111ddf7e4b1f48378d862cfd9a7b0a07cd4990907040c8d82",
-      "heading": "FNC-315: reviewer が挙げるエラー値",
-      "position": 13,
-      "section_id": "DLID-38bnbha783nq"
-    },
-    {
-      "content_hash": "85239b275c2d6816d09b19025b81859e397482567501f8d6c6bc114fd60d0228",
-      "heading": "2. 出力",
-      "position": 11,
-      "section_id": "DLID-dsq473b4eaxa"
-    },
-    {
-      "content_hash": "ae11fedb0f831363f74a548eed751ba36b875db9192a89ed792d9e52a6a22a63",
+      "content_hash": "4f370ad496bd651f3200ac42e4ddcd4812f5320639beb58930e1b7959165ce3b",
       "heading": "FNC-306: 対象を読む",
       "position": 8,
       "section_id": "DLID-v2m03ahq2mbc"
     },
     {
-      "content_hash": "c521c4a6023f1a6ab6cf098faf211a72d7f68302419c93aa525dda0c59b097f3",
-      "heading": "FNC-307: 対象ごとに target 種別を判定する",
-      "position": 9,
-      "section_id": "DLID-e5f36xyzh6me"
+      "content_hash": "66e55dd31d5040d08d6847d311c8348efa34611b64d8c0d353f93cdaed8e1a6b",
+      "heading": "2. 出力",
+      "position": 11,
+      "section_id": "DLID-dsq473b4eaxa"
     },
     {
-      "content_hash": "c9b83964cf0d636cbc5d3297ac4883c038de077c5b024d796b077cc3ea17646d",
+      "content_hash": "7272d1c3ed97ecfc9f0365327a372cb618748c18cde3320b12e00c16352dd649",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-ecm5f8yjvq4k"
+    },
+    {
+      "content_hash": "82f78eff7a925a79dfbe5fdea780eccfb3b1685e7b37f9681573d3c0ead84733",
       "heading": "REQ-027 reviewer の入力・作業・出力の契約 要件定義書",
       "position": 0,
       "section_id": "DLID-xyv3gbcyfz3e"
     },
     {
-      "content_hash": "d549faccc2295c667dfbb3738a37b05c59796fb259362c94e2ebc940a00df035",
-      "heading": "FNC-309: reviewer が所見として返すもの",
-      "position": 12,
-      "section_id": "DLID-15zpka7ar2n2"
+      "content_hash": "a5d5a4b23a69c30381ff1abd18eac5b6f69d3defbeaff045291ea2af7f5e7c60",
+      "heading": "1. 作業",
+      "position": 7,
+      "section_id": "DLID-9r4c9bh8hx4d"
     },
     {
       "content_hash": "d79a5566e02d42ecc51c0f7748c38a275ec3aa04a54b8ea0d1936e9d218603ca",
@@ -170,30 +270,32 @@
       "section_id": "DLID-c1d7z47szkfc"
     },
     {
-      "content_hash": "e9a0d2ef344e11bd3ec513f148dcf6e28f7aee22e782eb69e09b283d53f0b742",
-      "heading": "FNC-308: target 種別ごとに扱う文書",
-      "position": 10,
-      "section_id": "DLID-61hb0xx1e7p1"
+      "content_hash": "db35b81c65800d0c321f402d384ba658b7dc03d1a35c7bcb1593f6ce33b88de7",
+      "heading": "FNC-307: 対象ごとに target 種別を判定する",
+      "position": 9,
+      "section_id": "DLID-e5f36xyzh6me"
     }
   ],
   "summary": [
-    "Reviewer purpose: find errors without omission using norms suited to the target",
-    "Scope: reviewer-specific behavior; common exchange contract is delegated; secret detection is out of scope",
-    "FNC-301: contents of the reviewer definition, including script usage and request item handling",
-    "FNC-306: reading targets by shape (paths, base_branch, diff), including deletions and renames",
-    "FNC-307: target type determination into code, requirement, design, plan, uxui via doc structure config then file reading",
-    "FNC-308: documents per target type, common set plus type-specific criteria, norms, project rules and cross-check targets",
-    "FNC-309: findings are returned only when present; zero findings means normal completion",
-    "FNC-315: the only error value is target_unreadable; unreadable documents get no error value",
-    "Undetermined target type is reviewed with common documents only, not an error"
+    "reviewer は対象に合った規範で読み、誤りを見落とさずに挙げる。本書は reviewer 固有の振る舞いだけを定める",
+    "受け渡し・採番・書き出し・終了の値・データ構造は共通契約 REQ-029 が定め、本書は繰り返さない",
+    "FNC-301: reviewer の定義が持つ中身（script の呼び方・依頼項目の扱い・対象の読み方・種別判定基準・所見の述べ方）",
+    "FNC-306: 依頼の targets の paths を全文読む。対象の確定・ディレクトリ展開・差分確定は本体の仕事で reviewer はしない",
+    "FNC-307: code / requirement / design / plan / uxui の 5 種別を判定する。先に .doc_structure.yaml を script で解決し、決まらないものだけファイルを読む",
+    "名前だけで種別を当てない。判定できない対象は全 target 種別に共通の文書だけで見る（エラーにしない）",
+    "FNC-308: 全 target 種別に共通の文書と、種別ごとのレビュー観点・内蔵規範・プロジェクト固有・突き合わせ対象の対応表",
+    "FNC-309: 所見が無ければ 1 件も渡さない。reviewer は交換可能で契約を分岐させない",
+    "FNC-315: 挙げうるエラー値は target_unreadable の 1 つだけ。文書が読めないことや種別判定不能にはエラー値を与えない",
+    "機密情報の混入確認は本書の対象外で、レビューとは別の検査工程とする"
   ],
   "tasks": [
-    "Writing or revising the reviewer agent definition",
-    "Reviewing the reviewer requirements document",
-    "Changing the mapping of target types to criteria documents",
-    "Implementing target type resolution in resolve_doc_structure",
-    "Adding or changing review criteria documents",
-    "Handling reviewer error values and unreadable targets"
+    "reviewer agent の定義・プロンプトの作成と改修",
+    "target 種別の判定ロジックの設計・実装",
+    "resolve_doc_structure.py の種別解決の改修",
+    "種別ごとに読むレビュー観点文書・規範文書の対応の変更",
+    "reviewer のエラー値と終了の扱いの設計",
+    "REQ-027 および reviewer の要件のレビュー",
+    "review 機構の共通契約との整合確認"
   ],
   "title": "REQ-027 reviewer の入力・作業・出力の契約 要件定義書"
 }

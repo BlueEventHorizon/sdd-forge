@@ -8,9 +8,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 作成原則: [plan_principles_spec.md][plan-principles-spec]
 
-本文書は、計画書の形式と、複数のスキルが共有する `feature_marker.py` の並行状態判定の契約を定義する開発文書である（配布物ではない）。AI はランタイムでこの文書を読まない。計画書を消費する `start-implement` の script の契約は、[DES-088][des-088] が定める。
-
-要件: [REQ-024 実装計画書 要件定義書][req-024]
+本文書は、計画書の形式と、複数のスキルが共有する `feature_marker.py` の並行状態判定の契約・`add_feature_marker.py` の一時マーカーの書き込みの契約を定義する開発文書である（配布物ではない）。AI はランタイムでこの文書を読まない。計画書を消費する `start-implement` の script の契約は、[DES-088][des-088] が定める。
 
 ## フォーマット選定理由 DLID-24jey4ez4zdd
 
@@ -27,12 +25,13 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 追加 feature の計画書（frontmatter を付与しない） DLID-bj51jfdsfh51
 
-計画書には frontmatter を付与しない。追加 feature に属する計画書かどうかは、`requirements_traceability` が参照する要件定義書の `feature_type: temporary-feature` frontmatter で辿って判定する。計画書自体に重複してマーカーを持たせる必要はない。
+計画書には frontmatter を付与しない（DLID-38kgmvzsazpq、DLID-p6k9tmr74b91）。差分 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す設計の節を辿り、その節を持つ設計書、またはその節に直書きされた要件の節を持つ要件定義書のいずれかに、`feature_type: temporary-feature` があるかで判定する。
 
-トップレベルキーは `requirements_traceability` / `design_traceability` / `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
+要件への依拠リンクは実現関係ではなく、計画種別の判定には使わない。実装前の必読収集では、直書きと依拠リンクの両方を使う（[DES-088][des-088] §6.3）。
 
-frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
-判定基準・旧仕様の置き換え・merge 手順: [additive_development_spec.md][additive-development-spec] §1 適用条件
+トップレベルキーは `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
+
+差分開発の適用条件（§1）、実装期間中の旧仕様の扱い（§2）、merge の時期と手順（§4）は [additive_development_spec.md][additive-development-spec] が定める。
 
 ---
 
@@ -42,63 +41,34 @@ frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 
 ```json
 {
-  "requirements_traceability": [
-    {
-      "requirement_id": "REQ-001",
-      "title": "要件のタイトル",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "設計書のタイトル",
-      "requirement_ids": ["REQ-001"],
-      "task_ids": ["TASK-001", "TASK-002"]
-    }
-  ],
   "tasks": [
     {
       "task_id": "TASK-001",
       "title": "タスクのタイトル",
       "priority": 90,
       "status": "pending",
-      "design_id": "DES-001",
+      "design_section_ids": ["dl-a1b2c3", "dl-d4e5f6"],
       "depends_on": [],
       "group_id": null,
       "build_check": "per_task",
       "description": ["やるべきこと 1", "やるべきこと 2", "やるべきこと 3"],
       "acceptance_criteria": "受け入れ基準の記述",
-      "required_reading": ["path/to/design.md", "path/to/rule.md"]
+      "required_documents": ["DLID-0123456789ab"],
+      "required_files": ["path/to/feature_strategy.md", "src/foo.py"]
     }
   ]
 }
 ```
 
+計画書は、要件との対応も、要件の状態も持たない。要件と設計の対応の正本は設計書の直書き、設計とタスクの対応の正本は `design_section_ids` である。要件の状態は、要件の節の識別子を直書きしている設計の節を受けるタスクの状態から、必要なときに求める（DLID-psw6bs9prnas）。対応の持ち方は [plan_principles_spec.md][plan-principles-spec] に従う。
+
 ---
 
 ## フィールド定義 DLID-azv7wrdbxj39
 
-### requirements_traceability DLID-c0a320cz03de
-
-| フィールド     | 型     | 必須 | 説明                    |
-| -------------- | ------ | ---- | ----------------------- |
-| requirement_id | string | Yes  | 要件ID                  |
-| title          | string | Yes  | 要件のタイトル          |
-| design_id      | string | Yes  | 対応する設計ID          |
-| status         | enum   | Yes  | `pending` / `completed` |
-
-### design_traceability DLID-zfmpsg19gvba
-
-| フィールド      | 型       | 必須 | 説明                    |
-| --------------- | -------- | ---- | ----------------------- |
-| design_id       | string   | Yes  | 設計ID                  |
-| title           | string   | Yes  | 設計書のタイトル        |
-| requirement_ids | string[] | Yes  | 対応する要件ID の配列   |
-| task_ids        | string[] | Yes  | 対応するタスクID の配列 |
-
 ### tasks DLID-90ptpxe2910n
+
+タスクの識別・優先度・依存を `task_id`・`priority`・`depends_on` で表し（DLID-nm82ax96h21w）、進行状態を `status` で表す（DLID-150tzdrybmq1）。タスクグループとビルド確認の時点は `group_id`・`build_check` で表す（DLID-xbe5cg11v3b0）。設計の節から求められない必読文書とファイルは `required_documents`・`required_files` で指す（DLID-kzaq593wnrbw）。
 
 | フィールド          | 型          | 必須 | 説明                                                                                                                |
 | ------------------- | ----------- | ---- | ------------------------------------------------------------------------------------------------------------------- |
@@ -106,13 +76,16 @@ frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 | title               | string      | Yes  | タスクのタイトル                                                                                                    |
 | priority            | integer     | Yes  | 優先度 1-99                                                                                                         |
 | status              | enum        | Yes  | `pending` / `in_progress` / `implemented` / `completed` / `failed`                                                  |
-| design_id           | string/null | Yes  | 対応する設計ID。なければ `null`                                                                                     |
+| design_section_ids  | string[]    | Yes  | このタスクが実現する設計の節の、文書検索の識別子の配列。1 個以上。文書 ID・パス・見出しの名前は使わない             |
 | depends_on          | string[]    | Yes  | 依存するタスクID の配列。なければ `[]`                                                                              |
 | group_id            | string/null | Yes  | タスクグループの ID と通し番号（`GROUP-001 (1/3)`）。独立したタスクは `null`                                        |
 | build_check         | enum        | Yes  | `per_task`（完了時にビルドを確認）/ `skip`（確認しない）/ `on_group_complete`（タスクグループの最後のタスクで確認） |
 | description         | string[]    | Yes  | やるべき内容の配列（1項目 = 1行）                                                                                   |
 | acceptance_criteria | string/null | Yes  | 受け入れ基準。なければ `null`                                                                                       |
-| required_reading    | string[]    | Yes  | 必読文書パスの配列。なければ `[]`                                                                                   |
+| required_documents  | string[]    | Yes  | `design_section_ids` から求められない必読の文書（用語集・ルール等）の、文書の識別子の配列。なければ `[]`            |
+| required_files      | string[]    | Yes  | 文書の識別子を持たない必読のもの（実装戦略書・コード等）の、プロジェクトルートからの相対パスの配列。なければ `[]`   |
+
+識別子の形式（`DLID-` か `dl-` で始まるか等）は、計画書の検査では確かめない。形式は文書検索の側が決めるものであり、解決できるかは実装のときに識別子を解決して確かめる。
 
 ---
 
@@ -132,13 +105,35 @@ frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 
 ---
 
-## `feature_marker.py` の並行状態判定の契約 DLID-59s7z6h118sr
+## 漏れの検出 dl-pq6kpx
 
-要件: [REQ-025 差分開発の仕組み 要件定義書][req-025] FNC-003（仕様の適用者への伝達）・FNC-005（識別できない場合の扱い）
+`plugins/forge/scripts/plan/trace_links.py` が、feature を単位に節の識別子をたどり、要件・設計・計画の漏れと、要件の無い設計を検出する（DLID-psw6bs9prnas）。`start-design`（要件漏れ・要件の無い設計）と `start-plan`（すべて）が使う。
+
+要件と設計の対応は、設計書の本文に直書きした要件の節の識別子が持つ（`design_method.md` §2.4）。`trace_links.py` は、全 feature の設計書の本文を字句で読み、直書きを探す。見出しの行・frontmatter・リファレンスリンクの定義の行とラベル・コードブロックの中の識別子は、直書きとして数えない。リンクは要件の中身に依拠する参照であり、要件を実現することの表明ではないためである。直書きは、それを含むもっとも内側の節が受けたものとする。
+
+| 漏れ           | 母集団                         | 判定                                                                         |
+| -------------- | ------------------------------ | ---------------------------------------------------------------------------- |
+| 要件漏れ       | feature の要件定義書の、葉の節 | どの設計書（全 feature）にも識別子が直書きされていない（候補）               |
+| 要件の無い設計 | feature の設計書の、葉の節     | 要件定義書の節（全 feature）の識別子を 1 つも直書きしていない（候補）        |
+| 設計漏れ       | 要件の無い設計と同じ           | どのタスクの `design_section_ids` にも無い（候補）                           |
+| 計画漏れ       | 要件漏れでない要件の節         | その節を直書きしている設計の節が、どのタスクの `design_section_ids` にも無い |
+
+葉の節は、子の見出しを持たない節である。母集団は、文書の種別（`spec_type`）や、基本と詳細を分けて書いているかによらない。
+
+- 要件漏れ・要件の無い設計・設計漏れは候補である。要件でない節（概要・用語など）は要件漏れに、特定の要件を実現しない節（基本設計の全体像・全体に共通の約束・テスト設計など）は要件の無い設計に、タスクが実現するものではない節（基本設計の全体像など）は設計漏れに入るので、当否は呼び出し元の AI が要件と設計を読んで確かめる
+- feature の設計書に直書きされた識別子のうち、要件定義書の節の識別子でないもの（どの文書にも無い、または要件定義書の節でない）は、候補ではなく誤りとして返す。要件定義書の節なら、子の見出しを持つ節も受け付ける
+- feature をまたいで数える。ある feature の設計書が、別の feature の要件を実現することがあるためである
+- 照合は節の識別子の完全一致とする。設計の節の親や子を、直書きしている節として数えない。漏れの側に倒すためである
+- 基本設計の節の直書きも、要件を受ける設計の節として数える。基本設計だけで受ける要件は、その基本設計の節をタスクの `design_section_ids` に入れて受ける
+- 見出しに識別子が無い節・識別子を持つ節の外にある直書き・読めない文書は、漏れの判定を確かにできない事実として返す。黙って漏れに数えたり外したりしない
+
+---
+
+## `feature_marker.py` の並行状態判定の契約 DLID-59s7z6h118sr
 
 ### frontmatter の解析 DLID-5yq8gcm2pq9m
 
-文書先頭の YAML frontmatter（`---` で囲まれたブロック）から `feature_type` の値を取り出す。標準ライブラリのみで実装する（PyYAML 禁止）。この解析は複数の SKILL が再利用する汎用処理のため、共有低レベル script（`plugins/forge/scripts/doc_structure/feature_marker.py`）に置く。`/forge:start-implement` は、必読文書とレビューの規範のうち並行状態にある文書を求めるために、`/forge:start-design` は、入力の要件定義書の一時マーカーの有無を判定するために、同じ script を使う。
+文書先頭の YAML frontmatter（`---` で囲まれたブロック）から `feature_type` の値を取り出す（DLID-p6k9tmr74b91）。標準ライブラリのみで実装する（PyYAML 禁止）。この解析は複数の SKILL が再利用する汎用処理のため、共有低レベル script（`plugins/forge/scripts/doc_structure/feature_marker.py`）に置く。`/forge:start-implement` は、必読文書とレビューの規範のうち並行状態にある文書を求めるために、`/forge:start-design` は、入力の要件定義書の一時マーカーの有無を判定するために、同じ script を使う。
 
 判定は次の 3 値のいずれかになる。
 
@@ -157,11 +152,19 @@ frontmatter 定義: [frontmatter_format.md][frontmatter-format] §1.3
 
 **キーの順序で判定結果が変わってはならない。** `frontmatter_format.md` §2.3 は `feature_type` と `doc_status` の併記を許可し、キーの順序を制約していない。`feature_note` はリスト値を持つため後続行がインデントされるが、これも `feature_type` の抽出に影響してはならない。規約が許可している書式のいずれかで解析が失敗する実装は、この契約に違反する。
 
-解析失敗は「並行状態にない」と区別する（REQ-025 FNC-005）。並行状態にあるかを判定できないまま実装へ進むと、実装者は旧仕様に従って実装しうる。呼び出し側は、判定できないとき、先へ進まずに、対象のパスと理由を伝える。
+解析失敗は「並行状態にない」と区別する（DLID-en3j2psrybjm）。並行状態にあるかを判定できないまま実装へ進むと、実装者は旧仕様に従って実装しうる。呼び出し側は、判定できないとき、先へ進まずに、対象のパスと理由を伝える。
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "33e1e8046cdc DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "59241ebe17cb DLID-f8gem0wa3ac4"
-[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "f1c15e9bfe0d DLID-zehb6ge71vgb"
-[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "867507803b4a DLID-jtc4qnjwbdxf"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "3be39e634c1c DLID-cyrk9xr8vcap"
-[req-025]: ../requirements/REQ-025_additive_development_spec.md "a78dcb08e87b DLID-8aaxgj88j28q"
+### 一時マーカーの書き込み dl-ke96gq
+
+並行状態を機械可読にするマーカー（DLID-p6k9tmr74b91）は、AI の Edit に任せない。位置・綴り・重複・既存の frontmatter（`doc_link_id` 等）との共存は決定論的に決まるため、共有 script（`plugins/forge/scripts/doc_structure/add_feature_marker.py`）が書く。`/forge:start-requirements`（要件定義書）と `/forge:start-design`（設計書）が、マーカーを付ける箇所でこの script を呼ぶ。
+
+- 付与する文言の正本は [frontmatter_format.md][frontmatter-format] §1.1 である。要件定義書と設計書で同じ文言を使うので、script は文書の種別を受け取らない。§1.1 の yaml ブロックを読んで書き込み、文言を複製しない
+- 既存の frontmatter があればその内側へ足し、無ければ先頭に新設する。付与済みの文書には何もしない（冪等）
+- 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
+- 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
+
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "006c82f58984 DLID-f8gem0wa3ac4"
+[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "b8ad2d9893a8 DLID-zehb6ge71vgb"
+[frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"

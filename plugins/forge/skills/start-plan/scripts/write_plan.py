@@ -18,6 +18,7 @@ from plan_contract import (  # noqa: E402
     save_plan,
     validate_plan_schema,
 )
+from plan_inspection import inspect_plan  # noqa: E402
 
 
 def _emit(payload):
@@ -36,7 +37,7 @@ def run_cli(argv=None):
         _emit({"status": "error", "errors": errors})
         return 20
 
-    errors = validate_plan_schema(raw)
+    errors = validate_plan_schema(raw) or inspect_plan(raw)
     if errors:
         _emit({"status": "error", "errors": errors})
         return 20

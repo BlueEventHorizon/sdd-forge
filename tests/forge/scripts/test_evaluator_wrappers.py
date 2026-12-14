@@ -18,11 +18,11 @@ from pathlib import Path
 
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 SCRIPT_DIR = REPO_ROOT / "plugins" / "forge" / "scripts" / "review"
 PUBLISH = SCRIPT_DIR / "publish_request.py"
 RESOLVE = SCRIPT_DIR / "resolve_review_path.py"
-R_ADD_FINDING = SCRIPT_DIR / "reviewer_add_finding.py"
 R_FINISH = SCRIPT_DIR / "reviewer_finish.py"
 R_ABORT = SCRIPT_DIR / "reviewer_abort.py"
 W_RESOLVE_INPUTS = SCRIPT_DIR / "evaluator_resolve_inputs.py"
@@ -54,19 +54,15 @@ class _Fixture(unittest.TestCase):
         target = self.root / "a.md"
         target.write_text("# a\n", encoding="utf-8")
         self.target = target
+        self.basis = write_severity_catalog(self.root)
         code, payload = _run(PUBLISH, str(self.root), "--paths", str(target))
         self.assertEqual(code, 0, payload)
         self.review_id = payload["review_id"]
-        for i in range(self.findings_to_write):
-            code, _ = _run(
-                R_ADD_FINDING,
-                *self.ids(),
-                "--location",
-                f"{target}:{i + 1}",
-                stdin=f"所見 {i + 1}\n",
-            )
-            self.assertEqual(code, 0)
-        self.assertEqual(_run(R_FINISH, *self.ids())[0], 0)
+        findings = [
+            {"location": [f"{target}:{i}"], "body": f"所見 {i}\n"}
+            for i in range(1, self.findings_to_write + 1)
+        ]
+        self.assertEqual(_run(R_FINISH, *self.ids(), stdin=json.dumps(findings))[0], 0)
 
     def ids(self, n=1):
         return str(self.root), self.review_id, str(n)
@@ -80,6 +76,9 @@ class _Fixture(unittest.TestCase):
         return json.loads(Path(payload["path"]).read_text(encoding="utf-8"))
 
     def add(self, reason, *options, n=1):
+        """評価を 1 件追記する。``--basis`` を渡さない呼び出しには、カタログの節を補う。"""
+        if "--basis" not in options:
+            options = (*options, "--basis", self.basis)
         return _run(W_ADD_EVALUATION, *self.ids(n), *options, stdin=reason)
 
     def add_valid(self, reason, *findings):
@@ -215,11 +214,39 @@ class AddEvaluationTest(_Fixture):
         self.assertEqual(new["finding_ids"], [3])
         self.assertEqual(new["location"], [f"{self.target}:9"])
 
-    def test_disposition_and_severity_are_required(self):
+    def test_disposition_severity_and_basis_are_required(self):
         self.assertEqual(self.add("x", "--severity", "minor", "--findings", "1")[0], 2)
         self.assertEqual(
             self.add("x", "--disposition", "invalid", "--findings", "1")[0], 2
         )
+        code, _ = _run(
+            W_ADD_EVALUATION,
+            *self.ids(),
+            "--disposition",
+            "invalid",
+            "--severity",
+            "minor",
+            "--findings",
+            "1",
+            stdin="x",
+        )
+        self.assertEqual(code, 2)
+
+    def test_basis_that_does_not_hold_the_severity_is_rejected_and_writes_nothing(self):
+        code, payload = self.add(
+            "x",
+            "--disposition",
+            "invalid",
+            "--severity",
+            "minor",
+            "--basis",
+            f"{self.root / 'no_such.md'}#{'重大度カタログ'}",
+            "--findings",
+            "1",
+        )
+        self.assertEqual(code, 1)
+        self.assertTrue(payload["errors"])
+        self.assertEqual(self.resolve_evaluations()[0], 1)
 
     def test_values_outside_the_vocabulary_are_rejected(self):
         code, _ = self.add(
@@ -288,6 +315,7 @@ class CannotWriteFindingsTest(_Fixture):
                 "finding_ids",
                 "disposition",
                 "severity",
+                "basis",
                 "reason",
                 "confidence",
                 "fix_confident",

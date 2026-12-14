@@ -31,8 +31,6 @@ _SPEC.loader.exec_module(check_startup)
 
 def _plan(*statuses):
     return {
-        "requirements_traceability": [],
-        "design_traceability": [],
         "tasks": [
             {"task_id": f"TASK-{i:03d}", "status": s}
             for i, s in statuses_enumerated(statuses)
@@ -152,7 +150,7 @@ class StartupStateTest(unittest.TestCase):
             check_startup.determine_startup_state(self.plan_path)
 
     def test_missing_tasks_is_error(self):
-        self._write({"design_traceability": []})
+        self._write({})
         with self.assertRaises(check_startup.InvalidPlanError):
             check_startup.determine_startup_state(self.plan_path)
 

@@ -4,8 +4,8 @@
 review 本体が依頼を組み立てて公開する script が、次を満たすことを検証する。
 
 - targets の 3 形（paths / base_branch / diff）を、渡した順に並べる。paths は展開しない
-- references の重複を除く。focus / scope は変形せずに保持し、成功時に入力ファイルを削除する
-- 絶対パスでない --paths / --references を拒む。失敗時に作りかけを残さず、入力ファイルを消さない
+- references の重複を除く。focus / scope は変形せずに保持し、成功時にも入力ファイルを削除しない
+- 絶対パスでない --paths / --references を拒む。失敗時に作りかけを残さない。入力ファイルは成功時にも失敗時にも消さない
 - 標準出力は識別値だけで、依頼の本文を載せない
 - 依頼は 1 回の操作で公開し、公開後に書き換えない
 """
@@ -224,12 +224,15 @@ class PublishRequestTest(unittest.TestCase):
         self.assertEqual(request["focus"], "重点")
         self.assertNotIn("scope", request)
 
-    def test_input_files_are_deleted_on_success(self):
+    def test_input_files_are_kept_on_success(self):
         focus = self._write_input("review_focus.txt", "重点")
         scope = self._write_input("review_scope.txt", "目標")
-        self._publish("--diff", "--focus-file", str(focus), "--scope-file", str(scope))
-        self.assertFalse(focus.exists())
-        self.assertFalse(scope.exists())
+        code, _ = self._publish(
+            "--diff", "--focus-file", str(focus), "--scope-file", str(scope)
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(focus.read_text(encoding="utf-8"), "重点")
+        self.assertEqual(scope.read_text(encoding="utf-8"), "目標")
 
     def test_unreadable_focus_file_fails_without_leftovers(self):
         scope = self._write_input("review_scope.txt", "目標")

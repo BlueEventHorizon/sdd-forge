@@ -29,13 +29,14 @@ def _valid_task(**overrides):
         "title": "Foo を実装する",
         "priority": 50,
         "status": "pending",
-        "design_id": None,
+        "design_section_ids": ["dl-sec001"],
         "depends_on": [],
         "group_id": None,
         "build_check": "per_task",
         "description": ["Foo を作る"],
         "acceptance_criteria": None,
-        "required_reading": [],
+        "required_documents": [],
+        "required_files": [],
     }
     task.update(overrides)
     return task
@@ -43,8 +44,6 @@ def _valid_task(**overrides):
 
 def _valid_plan(**overrides):
     plan = {
-        "requirements_traceability": [],
-        "design_traceability": [],
         "tasks": [_valid_task()],
     }
     plan.update(overrides)
@@ -164,30 +163,15 @@ class ValidatePlanSchemaTest(unittest.TestCase):
         self.assertTrue(errors)
 
     def test_missing_top_level_key_is_reported(self):
-        plan = _valid_plan()
-        del plan["design_traceability"]
-        errors = plan_contract.validate_plan_schema(plan)
-        self.assertTrue(any("design_traceability" in e for e in errors))
+        errors = plan_contract.validate_plan_schema({})
+        self.assertTrue(any("tasks" in e for e in errors))
 
-    def test_design_traceability_without_requirement_ids_is_reported(self):
-        """requirement_ids が無いと要件のステータス更新が辿る経路が途切れる。"""
-        plan = _valid_plan(
-            design_traceability=[{"design_id": "DES-001", "task_ids": ["TASK-001"]}]
-        )
-        errors = plan_contract.validate_plan_schema(plan)
-        self.assertTrue(any("requirement_ids" in e for e in errors))
-
-    def test_design_traceability_with_required_fields_is_accepted(self):
-        plan = _valid_plan(
-            design_traceability=[
-                {
-                    "design_id": "DES-001",
-                    "requirement_ids": ["FNC-001"],
-                    "task_ids": ["TASK-001"],
-                }
-            ]
-        )
-        self.assertEqual(plan_contract.validate_plan_schema(plan), [])
+    def test_retired_traceability_keys_are_rejected(self):
+        """要件と設計の対応を計画書に重ねて持たせない。"""
+        for key in ("requirements_traceability", "design_traceability"):
+            with self.subTest(key=key):
+                errors = plan_contract.validate_plan_schema(_valid_plan(**{key: []}))
+                self.assertTrue(any(key in e for e in errors), errors)
 
     def test_unknown_top_level_key_is_reported(self):
         plan = _valid_plan(extra_key="not allowed")
@@ -259,31 +243,49 @@ class ValidatePlanSchemaTest(unittest.TestCase):
         errors = plan_contract.validate_plan_schema(plan)
         self.assertTrue(any("depends_on" in e for e in errors))
 
-    def test_task_required_reading_must_be_list(self):
-        task = _valid_task(required_reading="not a list")
-        plan = _valid_plan(tasks=[task])
-        errors = plan_contract.validate_plan_schema(plan)
-        self.assertTrue(any("required_reading" in e for e in errors))
+    def test_task_string_list_fields_reject_non_lists_and_blank_items(self):
+        for field in ("design_section_ids", "required_documents", "required_files"):
+            for bad in ("dl-x", [1], [""], ["  "], None):
+                with self.subTest(field=field, value=bad):
+                    errors = plan_contract.validate_plan_schema(
+                        _valid_plan(tasks=[_valid_task(**{field: bad})])
+                    )
+                    self.assertTrue(any(f"{field} は" in e for e in errors), errors)
 
-    def test_task_design_id_must_be_string_or_null(self):
-        task = _valid_task(design_id=123)
-        plan = _valid_plan(tasks=[task])
-        errors = plan_contract.validate_plan_schema(plan)
-        self.assertTrue(any("design_id" in e for e in errors))
-
-    def test_requirement_traceability_invalid_status_is_reported(self):
-        plan = _valid_plan(
-            requirements_traceability=[
-                {
-                    "requirement_id": "REQ-001",
-                    "title": "x",
-                    "design_id": None,
-                    "status": "bogus",
-                }
-            ]
+    def test_task_design_section_ids_must_not_be_empty(self):
+        """実現する設計の節を持たないタスクは、設計漏れ・計画漏れを数えられない。"""
+        errors = plan_contract.validate_plan_schema(
+            _valid_plan(tasks=[_valid_task(design_section_ids=[])])
         )
-        errors = plan_contract.validate_plan_schema(plan)
-        self.assertTrue(any("requirements_traceability[0].status" in e for e in errors))
+        self.assertTrue(
+            any("design_section_ids は 1 個以上" in e for e in errors), errors
+        )
+
+    def test_task_required_documents_and_files_may_be_empty(self):
+        plan = _valid_plan(
+            tasks=[_valid_task(required_documents=[], required_files=[])]
+        )
+        self.assertEqual(plan_contract.validate_plan_schema(plan), [])
+
+    def test_task_string_list_fields_reject_duplicates(self):
+        for field, value in (
+            ("design_section_ids", ["dl-a", "dl-a"]),
+            ("required_documents", ["DLID-a", "DLID-a"]),
+            ("required_files", ["a.py", "a.py"]),
+        ):
+            with self.subTest(field=field):
+                errors = plan_contract.validate_plan_schema(
+                    _valid_plan(tasks=[_valid_task(**{field: value})])
+                )
+                self.assertTrue(any(f"{field} に重複" in e for e in errors), errors)
+
+    def test_task_retired_fields_are_rejected(self):
+        for field, value in (("design_id", "DES-001"), ("required_reading", [])):
+            with self.subTest(field=field):
+                errors = plan_contract.validate_plan_schema(
+                    _valid_plan(tasks=[_valid_task(**{field: value})])
+                )
+                self.assertTrue(any(field in e for e in errors), errors)
 
 
 class NormalizeGroupKeyTest(unittest.TestCase):

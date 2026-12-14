@@ -325,7 +325,15 @@ graph LR
 
 #### 一時マーカーの付与 DLID-yt29b0spt2qe
 
-要件定義を確定したら、AI レビューの前に、最終の型を確かめる。差分開発型のときだけ、`feature_type: temporary-feature`（`frontmatter_format.md` §1.1 の文言。`requirement_format.md` の追加 feature 用 frontmatter）を、要件定義書の先頭に付ける。完全新規と純粋追加型には付けない。
+要件定義を確定したら、AI レビューの前に、最終の型を確かめる。差分開発型のときだけ、次の script で、一時マーカー（`feature_type: temporary-feature` と `feature_note`。文言は `frontmatter_format.md` §1.1）を要件定義書の frontmatter へ書き込む。完全新規と純粋追加型には付けない。Edit で自分で書かない。
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {要件定義書のパス}
+```
+
+- **終了コード 0**: マーカーが付いている（書き込んだ後に読み取れることを script が検証済み）
+- **終了コード 1**: 付与できていない。JSON の `errors` をそのまま利用者へ伝える。原因が文書の frontmatter なら直してやり直す。それ以外（付与する文言の定義側の不具合、書き込みの取り消し等）は直さず、報告して止まる。推測で「付いた」としない
+- **終了コード 2**: 引数を受理できていない。呼び出しの誤りなので、パスを直してやり直す
 
 付与は、確定後に 1 回だけ行う。議論の途中では付けない。
 

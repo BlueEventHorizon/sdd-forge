@@ -7,10 +7,10 @@
 ## モード
 
 - `--candidates --plan-path <計画書> --unit <task_id,...>`: 範囲外の候補を列挙する。
-  タスク実行単位に含まれない、`completed` でないタスクのうち、単位のタスクと同じ
-  `design_id`（`null` を除く）を持つもの、単位のタスクが `depends_on` に含めるもの、
+  タスク実行単位に含まれない、`completed` でないタスクのうち、単位のタスクと同じ設計の節の
+  識別子を `design_section_ids` に 1 つ以上持つもの、単位のタスクが `depends_on` に含めるもの、
   単位のタスクを `depends_on` に含めるものを、`task_id`・`title`・`description` で返す。
-  設計 ID も依存も共有しないタスクは、今回の変更と関わりが無いため返さない。
+  設計の節も依存も共有しないタスクは、今回の変更と関わりが無いため返さない。
 - `--review-text --input-file <入力 JSON>`: レビュー用の本文を合成する。入力は
   `.temp/forge/` 配下のプロジェクトルート相対パスで、読んだ後に削除される。
 
@@ -90,6 +90,14 @@ def _single_line(label, value, required):
     return stripped
 
 
+def _section_ids(task):
+    """タスクの `design_section_ids` のうち文字列のものの集合（形の誤りは計画書を作る側が検査する）。"""
+    value = task.get("design_section_ids")
+    if not isinstance(value, list):
+        return set()
+    return {item for item in value if isinstance(item, str)}
+
+
 def list_candidates(plan_data, unit_task_ids):
     """範囲外の候補（task_id・title・description）を計画書の順で返す。"""
     if not isinstance(plan_data, dict):
@@ -113,7 +121,9 @@ def list_candidates(plan_data, unit_task_ids):
         )
 
     unit = set(unit_task_ids)
-    design_ids = {by_id[t].get("design_id") for t in unit} - {None}
+    section_ids = set()
+    for task_id in unit:
+        section_ids.update(_section_ids(by_id[task_id]))
     depended_by_unit = set()
     for task_id in unit:
         depended_by_unit.update(by_id[task_id].get("depends_on") or [])
@@ -123,9 +133,7 @@ def list_candidates(plan_data, unit_task_ids):
         task_id = task.get("task_id")
         if task_id in unit or task.get("status") == "completed":
             continue
-        shares_design = (
-            task.get("design_id") is not None and task.get("design_id") in design_ids
-        )
+        shares_design = bool(section_ids & _section_ids(task))
         is_dependency = task_id in depended_by_unit
         is_dependent = bool(unit & set(task.get("depends_on") or []))
         if shares_design or is_dependency or is_dependent:

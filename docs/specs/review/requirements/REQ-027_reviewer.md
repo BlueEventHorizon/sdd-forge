@@ -40,13 +40,13 @@ reviewer の仕事は、依頼を得て対象を読み、レビュー観点を�
 
 #### FNC-301: reviewer の定義が持つ中身 DLID-2qvrx06zm1vg
 
-agent の定義が何を持つかという形は共通契約が定める（[REQ-029][req-029] FNC-314）。本節は、そのうち reviewer に固有の中身を定める。
+agent の定義が何を持つかという形は共通契約が定める（[REQ-029 FNC-314][req-029-fnc-314]）。本節は、そのうち reviewer に固有の中身を定める。
 
 | 持つもの                                           | 中身                                                      |
 | -------------------------------------------------- | --------------------------------------------------------- |
 | script の呼び方                                    | 依頼のパスを得る script・所見を渡す script を、どう呼ぶか |
 | 依頼の各項目の扱い                                 | 項目が何であり、どう扱うか。値を持たないときにどう扱うか  |
-| 対象の読み方                                       | `targets` の形ごとに異なる（FNC-306）                     |
+| 対象の読み方                                       | 持ち分のファイルをどう読むか（FNC-306）                   |
 | target 種別の判定基準と、target 種別ごとに読む文書 | FNC-307・FNC-308                                          |
 | 所見として何を述べるか                             | 何を問題として挙げ、どこまで書くか                        |
 
@@ -56,28 +56,22 @@ agent の定義が何を持つかという形は共通契約が定める（[REQ-
 
 #### FNC-306: 対象を読む DLID-v2m03ahq2mbc
 
-対象の読み方は `targets` の形で決まる。形の定義は共通契約が持つ（[REQ-029][req-029] DM-301）。
+reviewer は、依頼の `targets` が持つ `paths`（持ち分のファイル）を全文読む。形の定義は共通契約が持つ（[REQ-029 DM-301][req-029-dm-301]）。
 
-| `targets` の形 | 読み方                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `paths`        | 挙げられたファイルを全文読む。ディレクトリが挙げられている場合は、配下のファイルを reviewer 自身が列挙して全文読む |
-| `base_branch`  | 基点から分岐して以降の全変更を、reviewer 自身が差分から確定する。対象の一覧は渡されない                            |
-| `diff`         | 未コミット変更のすべてを、reviewer 自身が差分から確定する。対象の一覧は渡されない                                  |
-
-**差分から確定する場合、削除とリネームも変更の一部である。** 追加・変更だけを見ると、消えた規範・契約・テストと、残ったファイルから消えた対象への参照が見落とされる。
+reviewer は対象を確定しない。ディレクトリの展開も、差分からの確定もしない。本体が対象を列挙して持ち分に分け、依頼に載せる（[REQ-029 FNC-402][req-029-fnc-402]・[FNC-408][req-029-fnc-408]）。
 
 #### FNC-307: 対象ごとに target 種別を判定する DLID-e5f36xyzh6me
 
-reviewer は対象ごとに target 種別を判定する。依頼は種別を運ばない（[REQ-029][req-029] FNC-317）。
+reviewer は対象ごとに target 種別を判定する。依頼は種別を運ばない（[REQ-029 FNC-317][req-029-fnc-317]）。
 
 判定する target 種別は **code / requirement / design / plan / uxui** の 5 つとする。ADR は design として扱う。
 
 判定の材料は 2 つあり、**先に設定を引いて種別を決め、決まらないものと細分が要るものだけファイルを読む**。
 
-| 材料                         | 何が決まるか                                                                                                                                                                                 | 取得の仕方                                                                                                                                                                                                                                                        |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.doc_structure.yaml` の宣言 | 文書が requirement / design / plan のどれか。プロジェクトが specs のパスと種別の対応を宣言している                                                                                           | **script が解決する。** `plugins/forge/scripts/doc_structure/resolve_doc_structure.py` を改修し、パスを与えて種別を返す口を設ける（新設しない。同 script が既に `.doc_structure.yaml` の解決を担っており、別 script にすると同じ設定を解釈する箇所が 2 つになる） |
-| ファイルそのもの             | 設定で決まらないものは、ソースコードか否か。requirement / design と分かった文書は、UI を扱う文書（デザイントークン・UI コンポーネント・画面・UX 評価、設計書の UI 設計）であれば uxui とする | reviewer が読む                                                                                                                                                                                                                                                   |
+| 材料                         | 何が決まるか                                                                                                                                                                                 | 取得の仕方                                                                                                                                                                                                                                                                                                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.doc_structure.yaml` の宣言 | 文書が requirement / design / plan のどれか。プロジェクトが specs のパスと種別の対応を宣言している                                                                                           | **script が解決する。** `plugins/forge/scripts/doc_structure/resolve_doc_structure.py` を改修し、パスを与えて種別を返す口を設ける（新設しない。同 script が既に `.doc_structure.yaml` の解決を担っており、別 script にすると同じ設定を解釈する箇所が 2 つになる）。reviewer へは、対象の全件を 1 回で受け取り、種別と読む文書の一覧を返す script が、この口を使って渡す |
+| ファイルそのもの             | 設定で決まらないものは、ソースコードか否か。requirement / design と分かった文書は、UI を扱う文書（デザイントークン・UI コンポーネント・画面・UX 評価、設計書の UI 設計）であれば uxui とする | reviewer が読む                                                                                                                                                                                                                                                                                                                                                         |
 
 **設定にも実体にも当たらずに、名前だけで target 種別を当ててはならない。** 設定が宣言している対応を使うことは、これに当たらない。
 
@@ -87,7 +81,7 @@ reviewer は対象ごとに target 種別を判定する。依頼は種別を運
 
 #### FNC-308: target 種別ごとに扱う文書 DLID-61hb0xx1e7p1
 
-target 種別ごとに、reviewer が扱うものを次のとおり定める。内蔵文書は固定の位置にあり、reviewer が直接読む。プロジェクト固有の文書は依頼の `references` が運ぶ（[REQ-029][req-029] DM-301）。
+target 種別ごとに、reviewer が扱うものを次のとおり定める。内蔵文書は固定の位置にある。「全 target 種別に共通」の文書は、reviewer の定義が原本から機械生成した写しを持ち、reviewer は起動時の文脈から得る（読み飛ばせない）。種別ごとの文書は、script が返す一覧のとおりに reviewer が読む。プロジェクト固有の文書は依頼の `references` が運ぶ（[REQ-029 DM-301][req-029-dm-301]）。
 
 **「全 target 種別に共通」の文書はすべての対象に適用する。target 種別が決まった対象には、その種別の文書を上乗せする。**
 
@@ -145,7 +139,7 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 | プロジェクト固有 | デザインシステム・HIG 準拠規約                        |
 | 突き合わせ対象   | 対象ファイル内部 / 関連要件定義書・設計書             |
 
-- 観点文書から規範への委譲は観点文書の側が持つ。ここで定めるのは**何を読み、何と突き合わせるか**であり、規範の中身を再掲しない
+- 観点文書から規範への委譲は観点文書の側が持つ。ここで定めるのは**何を読み、何と突き合わせるか**であり、規範の中身を本書に再掲しない（定義が持つ写しは原本から機械生成し、原本と一致することを lint が検査する）
 - 「プロジェクト固有」の欄は、依頼が運ぶ文書のうちその target 種別で用いるものを示す
 - この対応が変わるときは、対応する観点文書・規範文書の変更と同じ機会に本書も直す
 
@@ -153,14 +147,14 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 
 #### FNC-309: reviewer が所見として返すもの DLID-15zpka7ar2n2
 
-reviewer は対象を読んで得た所見を渡す。渡し方・書き出す時機・終了の値は共通契約が定める（[REQ-029][req-029] FNC-302・FNC-310・FNC-311）。本節は reviewer が何を返すかを定める。
+reviewer は対象を読んで得た所見を渡す。渡し方・書き出す時機・終了の値は共通契約が定める（[REQ-029 FNC-302][req-029-fnc-302]・[FNC-310][req-029-fnc-310]・[FNC-311][req-029-fnc-311]）。本節は reviewer が何を返すかを定める。
 
 - **所見が無い場合は 1 件も渡さない。** 「指摘なし」を表すのは、所見 0 件で正常に終えたことである
 - **reviewer は交換可能であり、どの reviewer であってもこの契約を分岐させない**
 
 #### FNC-315: reviewer が挙げるエラー値 DLID-38bnbha783nq
 
-終了の値で成否を表す仕組みは共通契約が定める（[REQ-029][req-029] FNC-311）。**reviewer が挙げうるエラー値は次の 1 つだけである。**
+終了の値で成否を表す仕組みは共通契約が定める（[REQ-029 FNC-311][req-029-fnc-311]）。**reviewer が挙げうるエラー値は次の 1 つだけである。**
 
 | エラー値            | 意味                                         | 由来    |
 | ------------------- | -------------------------------------------- | ------- |
@@ -172,9 +166,17 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 **target 種別が判定できないことはエラーに含めない。** その対象は FNC-308 の「全 target 種別に共通」の文書だけで見る（FNC-307）ため、正常終了の範囲である。
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e0d1a83f7e47 DLID-h9h90g9wcy8f"
-[req-029]: REQ-029_review_exchange.md "d635cdb8307b DLID-5vrs9fnet7de"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
+[req-029]: REQ-029_review_exchange.md "0cfa0f200a83 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "b68b930cec1d DLID-f9ny9e932trv"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "94496cc6d044 DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[req-029-fnc-314]: REQ-029_review_exchange.md#fnc-314-扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "5d53053e6439 DLID-h9m7w3pfay3q"
+[req-029-dm-301]: REQ-029_review_exchange.md#dm-301-依頼の構成-dlid-vkhhnwm47d31 "a93bfc7803d4 DLID-vkhhnwm47d31"
+[req-029-fnc-402]: REQ-029_review_exchange.md#fnc-402-対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "614d9d343127 dl-n8abzy"
+[req-029-fnc-408]: REQ-029_review_exchange.md#fnc-408-全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "79c806828a52 dl-rsrve1"
+[req-029-fnc-317]: REQ-029_review_exchange.md#fnc-317-依頼は対象の種別を載せない-dlid-yf6ggq88393d "676eb4c33637 DLID-yf6ggq88393d"
+[req-029-fnc-302]: REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "3104bfe27f80 DLID-tgyfygv11b5m"
+[req-029-fnc-310]: REQ-029_review_exchange.md#fnc-310-書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "d7b063c8cf40 DLID-x4jjtafe7tcd"
+[req-029-fnc-311]: REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "1ae5ca2b9e8e DLID-54wxyg89kwrs"

@@ -76,11 +76,10 @@ class ReviewerDefinitionContractTest(unittest.TestCase):
 
     def _materialize(self, line, project_root, review_id):
         """定義に書かれた呼び方のプレースホルダを実値に置き換え、引数の列にする。"""
-        line = line.replace("<<'FINDING'", "")
+        line = line.replace("<<'FINDINGS'", "")
         line = line.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN_ROOT))
         line = line.replace("${CLAUDE_PROJECT_DIR}", str(project_root))
         line = line.replace("{review_id}", review_id).replace("{round_number}", "1")
-        line = line.replace("{location}", "位置未確定")
         line = line.replace("{path}", "docs/specs/review/plan/tasks/TASK-005.json")
         argv = shlex.split(line)
         self.assertEqual(argv[0], "python3")
@@ -108,10 +107,9 @@ class ReviewerDefinitionContractTest(unittest.TestCase):
             set(self._documented_commands()),
             {
                 "reviewer_resolve_request",
-                "reviewer_add_finding",
                 "reviewer_finish",
                 "reviewer_abort",
-                "resolve_doc_structure",
+                "resolve_review_docs",
             },
         )
 
@@ -138,19 +136,20 @@ class ReviewerDefinitionContractTest(unittest.TestCase):
             self.assertTrue(
                 Path(run("reviewer_resolve_request", finishing)["path"]).is_file()
             )
+            findings = [{"location": ["位置未確定"], "body": "本文\n"}]
             self.assertEqual(
-                run("reviewer_add_finding", finishing, "本文\n"), {"finding_id": 1}
+                run("reviewer_finish", finishing, json.dumps(findings)), {}
             )
-            self.assertEqual(run("reviewer_finish", finishing), {})
             self.assertEqual(run("reviewer_abort", aborting), {})
 
-        # resolve_doc_structure.py は、本リポジトリの設定を引く（プロジェクトルートは実在する場所）
-        argv = self._materialize(commands["resolve_doc_structure"], REPO_ROOT, "unused")
+        # resolve_review_docs.py は、本リポジトリの設定を引く（プロジェクトルートは実在する場所）
+        argv = self._materialize(commands["resolve_review_docs"], REPO_ROOT, "unused")
         completed = subprocess.run(argv, capture_output=True, text=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         payload = json.loads(completed.stdout)
-        self.assertEqual(payload["status"], "ok")
-        self.assertIn("doc_type", payload)
+        for key in ("common", "items", "conditional", "read"):
+            self.assertIn(key, payload)
+        self.assertIn("kind", payload["items"][0])
 
 
 if __name__ == "__main__":

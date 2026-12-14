@@ -12,8 +12,6 @@ doc_link_id: DLID-pcket5v36c0g
 
 ## 1. 概要 DLID-a4ca7y4rr10y
 
-[REQ-030][req-030] の How を定める。
-
 ADR ライターは、3 つの部品からなる。
 
 - 入口の継承型 SKILL `write-adr`: 依頼を組み立て、Agent を起動し、判定で分岐し、完了処理を行う
@@ -87,7 +85,7 @@ Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・
 
 同じ feature の決定は、すべて 1 つの ADR ファイルに書き、決定ごとにファイルを分けない。読み手が「検討済みか」を引くとき、開くファイルが 1 つで済む。ファイル名に番号（`ADR-{NNN}`）を持たせるのは、ファイル名で指定し、検索できるようにするためである。番号は、ファイルを最初に作るときに 1 回だけ決める。
 
-否決は、同じ決定の節の書き直しで扱う。別の ADR を作らず、失効の印も付けない。旧い案は、同じ節の「検討した代替案」へ移す。誤った理由を残しても、読み手は間違った理由を読むだけであり、ADR を可変にしたのは、書き損じを書き直して正すためだからである。
+否決は、同じ決定の節の書き直しで扱う。別の ADR を作らず、失効の印も付けない。旧い案は、同じ節の「検討した代替案」へ移す（DLID-xcdagmc2276d）。誤った理由を残しても、読み手は間違った理由を読むだけであり、ADR を可変にしたのは、書き損じを書き直して正すためだからである。
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
@@ -133,6 +131,8 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 無い                      | `{adr_dir}/{adr_id}_{feature}.md`。`--adr-id` が必須。`{feature}` は、feature 名の `-` を `_` に直した値 |
 | 2 つ以上ある              | 失敗する。同じ feature の ADR は 1 つのファイルに書く決定に反する状態であり、どれに書くかを推測しない    |
 
+この表で、既存ファイルの再利用と新規に作る場合の記載先を一意にする（DLID-wjkg452rsrd7）。
+
 #### サブコマンド DLID-yctkbv77yrp2
 
 | サブコマンド   | 呼ぶ主体 | 動作                                                                                                |
@@ -156,6 +156,8 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | `related_docs`    | 関連する文書の絶対パスの配列                                                                                           |
 
 自由記述の値（`decision` など）は、コマンド引数ではなく、利用者の会話から整理して Write ツールで書いた入力ファイルから読む。コマンド引数にすると、改行・引用符・バッククォートが変形するためである。値は生成・要約・改変せずに置く。
+
+これらのフィールドで、類型別の依頼内容を受け取る（DLID-ar8p74szay64）。
 
 #### `open` の入力 DLID-fppevddrxwt2
 
@@ -197,9 +199,9 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 #### 終了コードと出力 DLID-tpejtgtgt8fd
 
-終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（[COMMON-REQ-002][common-req-002-error-handling-policy]）。
+終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）（DLID-bx8nv5ret6re）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（DLID-b45vs0dhdp44、DLID-25n54tq8nqbe）。キャッチの境界は [COMMON-REQ-002][common-req-002-error-handling-policy] に従う。
 
-判定の `rejected` と `insufficient` はエラーではなく、判定できる結果であり、終了コードは `0` である。
+判定の `rejected` と `insufficient` はエラーではなく、判定できる結果であり、終了コードは `0` である（DLID-z0vyz6ngyrd4）。
 
 ### 3.3 `adr-writer` Agent DLID-20trhab84r93
 
@@ -207,22 +209,22 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | tools    | `Read` / `Grep` / `Glob` / `Bash` / `Write` / `Edit`。`Agent`・`Skill`・`AskUserQuestion` は持たない                                                                                                    |
 | model    | `inherit`                                                                                                                                                                                               |
-| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない                                                                                                                              |
+| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない（DLID-dp503jwc4awz）                                                                                                         |
 | Bash     | 受け渡しの script（`request-path`、`finish`）だけ                                                                                                                                                       |
 | 必読     | `adr_principles_spec.md`、`adr_format.md`、`document_style_guide.md`。呼び出し元は渡さない                                                                                                              |
 | 入力     | 識別値の 2 つ（`adr_dir`、`request_id`）だけ。依頼の中身は、識別値を `request-path` へ渡して得た絶対パスのファイルを直接読んで知る。フィールドは[依頼のフィールド](#依頼のフィールド-dlid-afdnjpjctb81) |
 | 出力     | return value に、棄却と不足のときだけ、理由を自然文で書く。作成のときは書かない。ADR の本文は載せない。判定は `finish` で 1 回だけ記録する                                                              |
-| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く                                                                                                       |
+| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く（DLID-f9vadqr43cqf）                                                                                  |
 
 吟味の基準は、規範文書（`adr_principles_spec.md`「吟味の基準」）が持つ。Agent 定義は、その節に従うことと、類型ごとの扱い（下表）だけを持ち、基準の本文を再掲しない。
 
-| 類型     | 吟味                                                                                                                 | 判定               |
-| -------- | -------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| 承認記録 | 義務の記録が成立しているか（要件へ戻せない理由・利用者の承認の引用）。棄却しない                                     | 作成 / 不足        |
-| 判断記録 | 規範の基準で、棄却・修正して記載・不足を判定する。記載するときは、ADR ファイルに新しい決定の節を足す                 | 作成 / 棄却 / 不足 |
-| 更新     | 対象の決定の節と変更を読み、同じ節を書き直す。旧い案は、同じ節の代替案へ、正しい理由とともに移す。旧い理由は残さない | 作成 / 棄却 / 不足 |
+| 類型     | 吟味                                                                                                                                         | 判定               |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| 承認記録 | 義務の記録が成立しているか（要件へ戻せない理由・利用者の承認の引用）。棄却しない（DLID-mtgp61h294t5）                                        | 作成 / 不足        |
+| 判断記録 | 規範の基準で、棄却・修正して記載・不足を判定する。記載するときは、ADR ファイルに新しい決定の節を足す（DLID-wehhvy4ycz0f、DLID-2wpx8qqypk32） | 作成 / 棄却 / 不足 |
+| 更新     | 対象の決定の節と変更を読み、同じ節を書き直す。旧い案は、同じ節の代替案へ、正しい理由とともに移す。旧い理由は残さない                         | 作成 / 棄却 / 不足 |
 
-記載するときは、書く前に、書こうとする各文が依頼の内容か読んだ文書に根拠を持つかを 1 文ずつ確かめる。根拠の無い文は書かず、棄却理由の根拠が無ければ「不足」へ改める。根拠の基準は、規範文書（`adr_principles_spec.md`「吟味の基準」）が持つ。
+記載するときは、書く前に、書こうとする各文が依頼の内容か読んだ文書に根拠を持つかを 1 文ずつ確かめる。根拠の無い文は書かず、棄却理由の根拠が無ければ「不足」へ改める（DLID-8edvc3mcrn84）。根拠の基準は、規範文書（`adr_principles_spec.md`「吟味の基準」）が持つ。
 
 ### 3.4 `write-adr` SKILL DLID-q099rj29v2kh
 
@@ -238,9 +240,9 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 1. **出力先の解決**: `doc-structure` スキルの「出力先ディレクトリの解決」手順で、文書種別 `adr`、feature `{feature}` の出力先を求める。種別の宣言が無ければ、同手順の引き継ぎに従う
 2. **内容の整理**: 呼び出し元の会話から、決定・文脈・検討した代替案と棄却理由・関連する文書を整理し、Write ツールで入力ファイルへ書く。承認記録では、利用者の承認の発言を逐語で引用する。更新では、対象の決定の節と、変更の内容と理由を書く。会話に無い情報は、利用者に確認する
-3. **採番**: `next-spec-id` スキルを、プレフィックス `ADR`・共有するプレフィックス `ADR,DES` を渡して呼び、`next_id` を得る。ADR ファイルがまだ無いときだけ、記載先の名前に使われる。`duplicates` が空でなければ、利用者に提示する。採番は `docs/specs/` 全体で共有される
+3. **採番**: `next-spec-id` スキルを、プレフィックス `ADR`・共有するプレフィックス `ADR,DES` を渡して呼び、`next_id` を得る（DLID-fvz7rvqb0sac）。ADR ファイルがまだ無いときだけ、記載先の名前に使われる。`duplicates` が空でなければ、利用者に提示する。採番は `docs/specs/` 全体で共有される
 4. **依頼の公開**: `adr_exchange.py open` を実行し、`request_id` を得る
-5. **Agent の起動**: Agent ツールで `forge:adr-writer` を起動する。prompt に書くのは、識別値（`adr_dir`、`request_id`）だけである
+5. **Agent の起動**: Agent ツールで `forge:adr-writer` を起動する。prompt に書くのは、識別値（`adr_dir`、`request_id`）だけである（DLID-q2kg3vm2crbt）
 6. **判定の取得**: `adr_exchange.py check` を実行する。失敗なら、Agent の return value を添えて利用者へ報告し、再実行か中止かを確認する。再実行は 2 からやり直す（`check` が依頼を削除し、`open` が入力ファイルを削除しているため）。棄却と不足の理由は、Agent の return value から読み取る
 7. **判定による分岐**:
 
@@ -250,11 +252,13 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 棄却 | 理由を利用者へ提示して終える。ADR ファイルには何も書かれていない                                          |
 | 不足 | 理由（足りない情報）を利用者に確認して補い、2 からやり直す                                                |
 
-8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う
+8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
 
-呼び出し元（`start-design`）は、`--defer-finish` を固定の値として、起動箇所にリテラルで書く（[REQ-003][req-003] FNC-006）。
+呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003][req-003] FNC-006 の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
 
 ### 3.5 規範文書 DLID-83k0wa2c0p2y
+
+書き手向けの規範を所管文書に置き、読み手向けの義務は別に定める（DLID-rsgy1q6vazgh）。
 
 | 文書                        | 変更                                                                                                                                                                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -355,9 +359,8 @@ sequenceDiagram
 
 [reference]: ../../../rules/plugin_claude_code_reference.md "c78f488a3ced DLID-d384sm5xwctj"
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[req-030]: ../requirements/REQ-030_adr_writer.md "5145154553b8 DLID-7gyjj06rtab7"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "dcf01b441a6b DLID-1585cw3yt8pa"
+[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "1cac4ec247b3 DLID-1585cw3yt8pa"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "02eb53006efc DLID-5h7wqxcknyha"
+[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "cf68b2e36a57 DLID-5h7wqxcknyha"
 [common-req-002-error-handling-policy]: ../../common/requirements/COMMON-REQ-002_error_handling_policy.md "1fe6b5d5aa31 DLID-4wn8sb8y1f80"
 [req-003]: ../../forge/requirements/REQ-003_skill_script_separation.md "3b1c5409fe80 DLID-bgxgcq0pvkm7"

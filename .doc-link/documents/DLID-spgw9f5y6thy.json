@@ -1,24 +1,22 @@
 {
-  "applied_hash": "a7ceb082eeaf2fc01a25b780782c10f4b5859351a4c129478374ed4c7a1dfc3a",
-  "content_hash": "a7ceb082eeaf2fc01a25b780782c10f4b5859351a4c129478374ed4c7a1dfc3a",
+  "applied_hash": "af27a128c8ac100de365055e0df7a6dff5495c375c609c7a51097054f88b962c",
+  "content_hash": "af27a128c8ac100de365055e0df7a6dff5495c375c609c7a51097054f88b962c",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
-    "code review",
-    "review criteria",
-    "SSOT reference",
-    "priority P1 P2 P3",
-    "create_issue",
+    "code レビュー基準",
+    "SSOT参照",
+    "チェック順",
     "recommendation",
-    "severity catalog",
+    "create_issue",
+    "重大度カタログ",
     "query-db-rules",
-    "anti-patterns",
-    "deterministic generation"
+    "forge_anti_patterns.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_code.md",
-  "purpose": "Defines the code review criteria: which delegated SSOT documents to check by priority, the check order, and the rules for choosing fix, create_issue or skip recommendations.",
+  "purpose": "code レビューで照合する委譲先文書の一覧、チェック順、recommendation の判定ルールを定め、レビューの判断を持たず委譲先 principles へ導くための基準文書。",
   "references": [
     {
       "check": {
@@ -27,8 +25,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
-      "recorded_content_hash": "75383cc8c6d8",
+      "position": 3,
       "recorded_path": "../deterministic_generation_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -41,8 +38,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
-      "recorded_content_hash": "0e4a099e332f",
+      "position": 4,
       "recorded_path": "../forge_anti_patterns.md",
       "source_section_id": null,
       "target_doc_id": "DLID-wkh7nt1wrds7",
@@ -56,20 +52,39 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "458b42b8deb4",
       "recorded_path": "../review_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-f90s4ys839cy"
     }
   ],
   "sections": [
-    {
-      "content_hash": "02fb97d119b0707467cf8cabaf2aee8f92c9b943aba8cadaf7db63d12fdf628a",
-      "heading": "code レビュー基準",
-      "position": 0,
-      "section_id": "DLID-txgrjrgwkxrs"
-    },
     {
       "content_hash": "128e555241713685c995bb99cc9d4cf3315438d544d3c712b7996f6afd712d30",
       "heading": "1. SSOT参照",
@@ -83,35 +98,40 @@
       "section_id": "DLID-bekxrdnrhpqz"
     },
     {
+      "content_hash": "642803e8ecd5fab6b94b0018465a01537a9a2ae75ef7af735b34f63d309ef9b3",
+      "heading": "code レビュー基準",
+      "position": 0,
+      "section_id": "DLID-txgrjrgwkxrs"
+    },
+    {
+      "content_hash": "6ff9b9c06f56edc100c61795d6ea29d3ba8ede2b382d4e56b975ec0c2cec9762",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-xye42s3bmpb8"
+    },
+    {
       "content_hash": "9b4af8dcf23d5cd839c2af1d2ecd2da16ff36f94a9337c074a21a7af66c9f528",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-5jxvea20ckbt"
-    },
-    {
-      "content_hash": "d8f82df94c717f312a85ab12f8a912958736f15416d0a58f4ff00bc8c5c62245",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-xye42s3bmpb8"
     }
   ],
   "summary": [
-    "Header stating the SoT is the review priorities spec and that severity comes from delegated principles",
-    "SSOT reference table listing P1/P2/P3 delegated documents for code review",
-    "P1 sources: project rules via query-db-rules, related design docs, deterministic generation spec",
-    "P2 consistency check between design docs and target code",
-    "P3 unnecessary complexity check via the anti-patterns document",
-    "Check order for P1 rule match, P2 contradictions, P3 complexity",
-    "Judgment rules table for fix, create_issue and skip recommendations",
-    "Three conditions required for create_issue: no existing rule, recurrence or objectivity, writable granularity",
-    "Fallback to built-in rules when delegated rules are missing"
+    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
+    "severity は委譲先 principles の重大度カタログから取得する",
+    "P1 の委譲先は、プロジェクト固有の rules、関連設計書、deterministic_generation_spec.md",
+    "P2 は関連設計書と実装の整合性チェック、P3 は forge_anti_patterns.md による不要な複雑化判定",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
+    "recommendation は fix / create_issue / skip の 3 種で採用条件を定める",
+    "create_issue の 3 条件は、該当規定なし・再発性または客観性・明文化可能粒度"
   ],
   "tasks": [
-    "Reviewing code against project rules and design documents",
-    "Building a review packet for code review",
-    "Deciding the recommendation (fix, create_issue, skip) for a code review finding",
-    "Deciding whether a finding qualifies for an issue",
-    "Editing or maintaining the code review criteria"
+    "code レビューの実施",
+    "code レビューの review_packet 構築",
+    "レビュー指摘の recommendation 判定",
+    "create_issue 起票の可否判断",
+    "レビュー基準文書の改訂"
   ],
   "title": "code レビュー基準"
 }

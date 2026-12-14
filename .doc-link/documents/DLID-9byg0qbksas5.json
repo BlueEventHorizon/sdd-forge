@@ -3,14 +3,14 @@
   "content_hash": "d318c7706d7a3ec17b875e24b6cfd6bcd5c75d545b34e22668e328dec5829907",
   "doc_link_id": "DLID-9byg0qbksas5",
   "keywords": [
-    "relevance selector",
-    "built-in docs search",
-    "Bash tool",
-    "read-only agent",
-    "agent data exchange",
-    "JSON via script",
-    "exit value",
+    "関連選定係",
     "rules-query-worker",
+    "Bash",
+    "read-only",
+    "内蔵ドキュメント検索",
+    "agent データ受け渡し規範",
+    "JSON",
+    "終了の値",
     "ADR",
     "DES-090"
   ],
@@ -18,7 +18,7 @@
     "result": "success"
   },
   "path": "docs/specs/forge/adr/ADR-091_forge.md",
-  "purpose": "Records the decision to change the built-in docs search relevance selector from a read-only agent returning results by value to one holding Bash and exchanging JSON results via a script.",
+  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only から Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その理由・代替案・影響を記録する。",
   "references": [
     {
       "check": {
@@ -28,7 +28,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "d359747d755f",
       "recorded_path": "../../../rules/forge_agent_data_exchange_rules.md",
       "source_section_id": null,
       "target_doc_id": "DLID-7zh3q09p2acs",
@@ -42,7 +41,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "ef29f0fe6897",
       "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-rzp2zxe38068",
@@ -56,7 +54,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "02eb53006efc",
       "recorded_path": "../design/DES-022_parallel_agent_output_contract_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5h7wqxcknyha",
@@ -70,7 +67,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "ecbe6c8ae7b1",
       "recorded_path": "../design/DES-090_builtin_docs_search_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-m0zzg6nfe1sf",
@@ -84,7 +80,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "5370df3da8b4",
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -130,21 +125,21 @@
     }
   ],
   "summary": [
-    "Context: the old read-only selector design conflicted with the agent data exchange rule requiring script-written JSON",
-    "Why the decision lives in a design doc rather than going back to requirements, with the user approval quoted",
-    "Decision: give the selector Bash and pass results through a script as JSON with an exit value",
-    "Write prohibition is enforced by Role constraints and the handoff script checking paths against the built-in index",
-    "Configuration matches the DES-072 reviewer, a read-only custom agent with Bash",
-    "Rejected alternative: keep read-only with return values as an exception to the exchange rule, and why it was rejected",
-    "Impacts: the exchange pattern now matches other agents, and write safety no longer relies on tool permissions",
-    "Links to DES-090 sections 6, 8.3, 8.9 and to REQ-035"
+    "コンテキスト: 従来の read-only 設計と、agent データ受け渡し規範が求める script 経由の受け渡しとの食い違い",
+    "要件へ戻さず設計書に書く理由と、利用者の承認の引用",
+    "決定: 関連選定係の tools に Bash を持たせ、結果を script 経由の JSON で受け渡す",
+    "受け渡しは検索 ID だけを運び、依頼と結果は script が JSON で書き、成否は終了の値で表す",
+    "書き込みの禁止は Role 制約と受け渡し係の照合（内蔵索引のパスに限る）が支える",
+    "構成は DES-072 の reviewer と同じ",
+    "代替案: read-only のまま return value で返す案と、その棄却理由",
+    "影響: 受け渡しの型が他の agent と揃う"
   ],
   "tasks": [
-    "Designing or changing the built-in docs search relevance selector agent",
-    "Reviewing proposals to return the selector to read-only with return-value results",
-    "Designing agents that exchange data through scripts and JSON",
-    "Deciding the tools configuration (Bash or not) for read-only agents",
-    "Writing or reviewing DES-090 and REQ-035 related changes"
+    "内蔵ドキュメント検索の関連選定係の設計・変更",
+    "agent の tools 構成（Bash の有無）の判断",
+    "agent と script の間のデータ受け渡しの設計",
+    "read-only に戻す提案のレビュー",
+    "DES-090 の実装・レビュー"
   ],
   "title": "ADR-091 forge の決定記録"
 }

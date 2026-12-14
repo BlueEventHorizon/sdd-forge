@@ -1,0 +1,347 @@
+{
+  "applied_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
+  "content_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
+  "doc_link_id": "dl-7b21gs",
+  "keywords": [
+    "review の分割実行",
+    "単位の編成",
+    "持ち分",
+    "roster.json",
+    "review_id",
+    "評価統合",
+    "publish_units.py",
+    "measure_files.py",
+    "網羅の検証",
+    "REQ-036"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
+  "purpose": "REQ-036 を実現する review の分割実行の設計。対象を持ち分に分けて単位を編成し、単位ごとに reviewer と evaluator を回し、結果を統合して終端する流れと script の契約を定める。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
+        "result": "match",
+        "scope": "docs/specs/agent-review/requirements"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_content_hash": "f157e5df4b97",
+      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-3bmft1apetsm",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/design"
+      },
+      "kind": "document",
+      "position": 4,
+      "recorded_content_hash": "259a88a9ae6e",
+      "recorded_path": "../../consult/design/DES-078_consult_dialogue_flow_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s3cjh3q3c0vc",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-047_fix_safety_guardrails_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_content_hash": "dacd34651643",
+      "recorded_path": "../../forge/design/DES-047_fix_safety_guardrails_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-fpfqhpad552k",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 5,
+      "recorded_content_hash": "481e5624b8c9",
+      "recorded_path": "../../forge/design/DES-066_review_body_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-2becz9x7x407",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_content_hash": "16677411b761",
+      "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ct64b13ee182",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/requirements"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_content_hash": "9834657d3a22",
+      "recorded_path": "../requirements/REQ-036_review_split_execution.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-w7qz2q",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "document",
+      "position": 6,
+      "recorded_content_hash": "9f13a1bcc4de",
+      "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-mzeyx39mfryw",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/design/DES-084_reviewer_design.md",
+        "result": "match",
+        "scope": "docs/specs/review/design"
+      },
+      "kind": "document",
+      "position": 7,
+      "recorded_content_hash": "90cd46356caa",
+      "recorded_path": "../../review/design/DES-084_reviewer_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-j50s0xwkwx00",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "08f833530445acc0a244ff8d33217ed0f05df9c9b193a70dc8af90c88c1b19b9",
+      "heading": "4.2 結果を統合して、修正し、次のラウンドへ進む（E-04、E-05、A-03）",
+      "position": 8,
+      "section_id": "dl-zqpa62"
+    },
+    {
+      "content_hash": "0e81944cd199aa96769be4e8d334157f036763f1de29e3b92846c012801a092b",
+      "heading": "3.2 クラス図",
+      "position": 5,
+      "section_id": "dl-gzh2sm"
+    },
+    {
+      "content_hash": "14a2c381eb8b7108faeaae88397446551600761e071b56fe9f1c821a205c666a",
+      "heading": "10.3 script の契約",
+      "position": 20,
+      "section_id": "dl-5z3e2q"
+    },
+    {
+      "content_hash": "1f3ba58a94cd0f86f163367eb97cc76a6ac8a290c12bc6570f809d778ce866b8",
+      "heading": "4.3 終端する（E-06）",
+      "position": 9,
+      "section_id": "dl-tv0nnh"
+    },
+    {
+      "content_hash": "23ec51ccaff6543a8796745b801e716ae33fc8546c18bdd9ed6bd7c6a56b7840",
+      "heading": "8. 未確定事項",
+      "position": 15,
+      "section_id": "dl-n4yqch"
+    },
+    {
+      "content_hash": "293350f72439168f90c3b02679576703a3f308f6ceb02c864a2f58085b3aee48",
+      "heading": "DES-094 review の分割実行 設計書",
+      "position": 0,
+      "section_id": "dl-ymxwbk"
+    },
+    {
+      "content_hash": "31600f457ed851bdbafa49c122c4f9871cbc6cd543ec6360593ea2264e053e63",
+      "heading": "10.4.1 網羅の検証と公開（M-12・M-13・M-14）",
+      "position": 22,
+      "section_id": "dl-zbvz9a"
+    },
+    {
+      "content_hash": "397a927b2fd6c932d06de80ca9e4e3221be7d2107f817f3717e8af7e98476ac4",
+      "heading": "10. 詳細設計",
+      "position": 17,
+      "section_id": "dl-f2rsvh"
+    },
+    {
+      "content_hash": "3da22e7d6bbb161d06f8c89206bea48841530524644a02d0a18322eed75d4798",
+      "heading": "3.1 クラス定義",
+      "position": 4,
+      "section_id": "dl-sqj6pk"
+    },
+    {
+      "content_hash": "4b5e413000f5b86cdbbf1b4a57767815f44ee71e0664e4003b1b3d9d156cbdbe",
+      "heading": "3. 責務とクラス",
+      "position": 3,
+      "section_id": "dl-p1rajt"
+    },
+    {
+      "content_hash": "58ba1790abbcca3c4309ea4ae6792f48ab0cf5e722ddeb7b125ddb4db38405c0",
+      "heading": "11. 追跡表",
+      "position": 30,
+      "section_id": "dl-nsdjw8"
+    },
+    {
+      "content_hash": "71abd4ea69a5a752da8933ae23f390ba0c7227b1306c7f873f4cbdd705a1305f",
+      "heading": "4.1 単位を編成して公開し、起動する（E-01〜E-03、A-01、A-02、O-01）",
+      "position": 7,
+      "section_id": "dl-mkgjmc"
+    },
+    {
+      "content_hash": "7e085f60aef32a07a30f5ffb1605c85b29ead6bffc2d72b158a3ce450ca9aea1",
+      "heading": "7. 設計上の判断",
+      "position": 14,
+      "section_id": "dl-x2d26p"
+    },
+    {
+      "content_hash": "808307d7e6141f399a12dc874f6c0397433daa1256eb24e30e397b9fa05e2b15",
+      "heading": "10.2 単位の一覧のデータ",
+      "position": 19,
+      "section_id": "dl-fdegf4"
+    },
+    {
+      "content_hash": "8acf57d053faed97bd56655a6fc795d434fcd9c66aa6ddb0cbec295bdef2e42b",
+      "heading": "10.4.5 文章量の計測（M-02）",
+      "position": 26,
+      "section_id": "dl-sckj48"
+    },
+    {
+      "content_hash": "93679628420f5b3a11186114c6956efbba3b42d25a6bf1954bcd97cd0a74bc24",
+      "heading": "4. 振る舞い",
+      "position": 6,
+      "section_id": "dl-7vd5s2"
+    },
+    {
+      "content_hash": "942b11ed60f71a02cdae6e4fe6aa2add3f9b3a4edea82d4fb3c33cfe40303a86",
+      "heading": "10.4.2 結果の読み出し（M-20・M-21）",
+      "position": 23,
+      "section_id": "dl-hg5k8y"
+    },
+    {
+      "content_hash": "9c85d598f25cccf684e55c4275e13754ac4b5f9c67f347122ee2238362768545",
+      "heading": "5. 共有データ定義",
+      "position": 10,
+      "section_id": "dl-s951rw"
+    },
+    {
+      "content_hash": "9ca3f789bab05e1f2707c9f30c85ca2f7179f797d5e904b48ecd8e32a74e9213",
+      "heading": "9. 使用する既存コンポーネントと、変えないもの",
+      "position": 16,
+      "section_id": "dl-dw8344"
+    },
+    {
+      "content_hash": "b34afc176cd368993bfe20888ae79bad4033c75f8883ae83992859bda9601949",
+      "heading": "6. モジュール表",
+      "position": 11,
+      "section_id": "dl-adxczj"
+    },
+    {
+      "content_hash": "b42767c0065744a5297c0321f4ab4d9eb49f40f2ee8be901a38782c8ed8ca51b",
+      "heading": "6.2 単位の編成の規則",
+      "position": 13,
+      "section_id": "dl-8pmpjt"
+    },
+    {
+      "content_hash": "b9b72ebabbe8699e0cd0d32f13c47f7d8e2c3e762e76060c72662e2938ee9569",
+      "heading": "10.5 編成の手順（AI。M-50）",
+      "position": 27,
+      "section_id": "dl-z42wj7"
+    },
+    {
+      "content_hash": "bcf574ab9b442abe8e6b12476a5b8b7639344a1a9de899f32aa9c7a89d18c9fc",
+      "heading": "10.4.4 全保持物の削除（M-40）",
+      "position": 25,
+      "section_id": "dl-1t93kn"
+    },
+    {
+      "content_hash": "c8b559925cccff802d2b29b787e8ced8b199074dc682a71869ffb19f2ad39e95",
+      "heading": "2. シナリオ表",
+      "position": 2,
+      "section_id": "dl-yr19g2"
+    },
+    {
+      "content_hash": "dc9913199b75bc35b15c4631c8c83210717f441ce232635ede1d689ca4afc0d9",
+      "heading": "10.1 共通の約束",
+      "position": 18,
+      "section_id": "dl-fj86gh"
+    },
+    {
+      "content_hash": "de56d753f8de26e79378af791a63de01b0b48ae7308e6d7bd4652c305d9ed885",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "dl-2r9vk2"
+    },
+    {
+      "content_hash": "e3165c2888fcc73c48b0623d6e9d7375d6e69181e34880196c57463652402b69",
+      "heading": "10.7 テスト",
+      "position": 29,
+      "section_id": "dl-j8x7g4"
+    },
+    {
+      "content_hash": "e78c382ec4d3ba5f7e65c34d36de37548c8d4e41d0d310e57c3652717829c461",
+      "heading": "6.1 契約と内部の処理",
+      "position": 12,
+      "section_id": "dl-vhec5j"
+    },
+    {
+      "content_hash": "f07ca0f5bbdcd827ad39ae2d500dc8ee6ee95f7944e2874d959361e024f90780",
+      "heading": "10.4.3 ラウンドを進める（M-30）",
+      "position": 24,
+      "section_id": "dl-9bjg7y"
+    },
+    {
+      "content_hash": "f172ef1db6579988a1a54fb8ba36c02544879e7080ba2744b93b16563ef25c65",
+      "heading": "10.4 処理の詳細",
+      "position": 21,
+      "section_id": "dl-6yp3dp"
+    },
+    {
+      "content_hash": "fe214a997484551b5fd8b50f99a43ad97ae98c71d7be421bba283518457ea675",
+      "heading": "10.6 reviewer・evaluator・本体の指示の変更点",
+      "position": 28,
+      "section_id": "dl-zcsqeg"
+    }
+  ],
+  "summary": [
+    "旧設計（DES-066・DES-083・DES-084）の記述との差分と、シナリオ表（S-01〜S-03、E-01〜E-06、A-01〜A-03、O-01）",
+    "責務とクラス定義（レビュー進行、計画係、結果読出係、後始末係、評価統合など）とクラス図",
+    "単位の編成・公開・起動、結果の統合・修正・次ラウンド、終端の 3 つのシーケンス",
+    "共有データ定義（単位の一覧、単位ごとの依頼、所見・評価の結果、ラウンド番号、受け渡しファイル）",
+    "モジュール表（M-01〜M-61）と、単位の編成の規則（持ち分へのまとめ方・検索・文章量による分割）",
+    "設計上の判断 D-1〜D-7（持ち分ごとの検索、一括操作の script 化、publish_request.py が入力ファイルを削除しない点など）",
+    "未確定事項 TBD-001・TBD-002（文章量の基準 140,749 字）",
+    "詳細設計: 新設 script の引数・出力・失敗の契約、網羅の検証と全か無かの公開、結果の読み出し、ラウンド進行、削除",
+    "reviewer・evaluator・SKILL.md の指示の変更点と、テストの観点",
+    "要件 ID とシナリオ・責務・モジュールの追跡表"
+  ],
+  "tasks": [
+    "review の分割実行の実装（新設 script と SKILL.md の書き換え）",
+    "単位の編成規則・持ち分と参照用の文書の扱いの確認",
+    "begin_units.py・add_unit.py・publish_units.py など script のテスト作成",
+    "reviewer・evaluator の指示（references の読み方）の変更",
+    "review の設計書・実装のレビュー",
+    "publish_request.py の入力ファイル削除の変更（D-7）の確認",
+    "旧設計書（DES-066・DES-083・DES-084）との merge 作業",
+    "文章量の基準（TBD-001・TBD-002）の見直し"
+  ],
+  "title": "DES-094 review の分割実行 設計書"
+}

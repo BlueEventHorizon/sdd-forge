@@ -126,6 +126,28 @@ class DiffModeTest(unittest.TestCase):
         self.assertIn("tracked_untracked.txt", result["files"])
         self.assertNotIn("ignored.txt", result["files"])
 
+    def test_work_area_is_excluded_when_not_gitignored(self):
+        """`.temp/` を無視していないプロジェクトでも、作業置き場の一時物は対象に混ざらない。
+
+        本体が置く下書き・受け渡しファイルが対象に混ざると、網羅の検証が必ず漏れで止まる。
+        """
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_root = Path(tmpdir)
+            _init_repo(project_root)
+            _write(project_root, "base.txt", "base\n")
+            _commit_all(project_root, "initial commit")
+
+            _write(project_root, "base.txt", "changed\n")
+            _write(project_root, ".temp/forge/review/x/roster_draft.json", "{}\n")
+            _write(project_root, ".temp/forge/review/review_scope.txt", "scope\n")
+            # `.temp` で始まるだけの別の名前は、作業置き場ではない
+            _write(project_root, ".temporary/keep.txt", "keep\n")
+
+            result = resolve_targets_mod.resolve_targets("diff", project_root, None)
+
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(set(result["files"]), {"base.txt", ".temporary/keep.txt"})
+
     def test_deleted_file_is_excluded(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             project_root = Path(tmpdir)
@@ -272,6 +294,24 @@ class BranchModeResolutionTest(unittest.TestCase):
 class BranchModeTargetsTest(unittest.TestCase):
     """branch モード: merge-base 以降の commit 済み + 未 commit + 未追跡の統合列挙。"""
 
+    def test_committed_paths_are_preserved_exactly(self):
+        names = {"  a.md", "b.md  ", "設計.md", "line\nbreak.md", "line\rbreak.md"}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_root = Path(tmpdir)
+            _init_repo(project_root)
+            _write(project_root, "base.txt")
+            _commit_all(project_root, "initial commit")
+            _git(["switch", "-c", "feature"], project_root)
+            for name in names:
+                _write(project_root, name)
+            _write(project_root, "ordinary.md")
+            _commit_all(project_root, "add files on feature")
+
+            result = resolve_targets_mod.resolve_targets("branch", project_root, None)
+
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(set(result["files"]), names | {"ordinary.md"})
+
     def test_committed_and_uncommitted_changes_are_combined(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             project_root = Path(tmpdir)
@@ -295,6 +335,24 @@ class BranchModeTargetsTest(unittest.TestCase):
         self.assertEqual(
             set(result["files"]), {"committed.py", "uncommitted.py", "untracked.py"}
         )
+
+    def test_work_area_files_are_excluded_even_when_committed_or_untracked(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_root = Path(tmpdir)
+            _init_repo(project_root, initial_branch="main")
+            _write(project_root, "base.txt", "base\n")
+            _commit_all(project_root, "initial commit")
+
+            _git(["checkout", "-b", "feature"], project_root)
+            _write(project_root, "committed.py", "print(1)\n")
+            _write(project_root, ".temp/committed.json", "{}\n")
+            _commit_all(project_root, "add files on feature")
+            _write(project_root, ".temp/forge/review/review_scope.txt", "scope\n")
+
+            result = resolve_targets_mod.resolve_targets("branch", project_root, None)
+
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["files"], ["committed.py"])
 
     def test_no_resolvable_base_branch_is_error(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -653,6 +711,22 @@ class DirsModeTest(unittest.TestCase):
 
             result = resolve_targets_mod.resolve_targets(
                 "dirs", project_root, None, "docs"
+            )
+
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["files"], ["docs/a.md"])
+
+    def test_work_area_under_a_listed_dir_is_excluded(self):
+        """`.temp/` を `.gitignore` に入れていなくても、作業置き場の一時物は含まれない。"""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_root = Path(tmpdir)
+            _init_repo(project_root)
+            _write(project_root, "docs/a.md", "a\n")
+            _commit_all(project_root, "initial commit")
+            _write(project_root, ".temp/forge/review/x/roster_draft.json", "{}\n")
+
+            result = resolve_targets_mod.resolve_targets(
+                "dirs", project_root, None, "docs,.temp"
             )
 
         self.assertEqual(result["status"], "ok")

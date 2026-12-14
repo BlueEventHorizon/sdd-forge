@@ -4,17 +4,27 @@ doc_link_id: DLID-z571pg6rda7f
 
 # 用語集 デフォルトフォーマット DLID-42d51easw9qm
 
-用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md][document-style-guide] §9 に従う。
+用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][document-style-guide-9] に従う。
 
 ---
 
 ## 配置と ID DLID-wc2vmnt3a0w3
 
 - doc_type は `glossary` とする（[doc_structure_format.md][doc-structure-format]）
-- 要件側の用語集は、要件定義書と同じ ID 体系で採番する。プロジェクトに要件 ID の体系が無いときは、[requirement_format.md][requirement-format] の要件ID カタログの `GLS` を使う
-- 設計側の用語集は、設計書と同じ ID 体系で採番する（設計書の既定は `DES`）
+- 用語集は 2 層である。プロジェクトの用語集（プロジェクトに 1 つ。feature を持たない置き場に置く）と、feature の用語集（feature ごとに、要るときだけ 1 つ。その feature の置き場に置く）
+- 用語集は、要件定義書と同じ ID 体系で採番する。プロジェクトに要件 ID の体系が無いときは、[requirement_format.md][requirement-format] の要件ID カタログの `GLS` を使う
 - 採番は、`next-spec-id` スキルで行う（要件定義書・設計書と同じ）。手で番号を決めない
-- ファイル名は `{用語集 ID}_{name}_glossary.md` とする。`{name}` は英語のスネークケースで、その用語集が対象とする範囲を表す名前にする
+- ファイル名は `{用語集 ID}_{name}_glossary.md` とする。`{name}` は英語のスネークケースで、その用語集が対象とする範囲（プロジェクト名、または feature 名）を表す名前にする
+
+## 用語の振り分け dl-zrh54x
+
+用語を、使う範囲で 2 層の用語集に振り分ける。要件で生まれた語か、設計で生まれた語かでは分けない。
+
+- プロジェクト全体で使う語は、プロジェクトの用語集に置く。どちらに置くか迷う語も、プロジェクトの用語集に置く
+- 1 つの feature だけで使う語は、その feature の用語集に置く
+- feature の用語集の語を、別の feature でも使うことになったら、その語をプロジェクトの用語集へ移す（写さない）
+- feature の用語集では、プロジェクトの用語集にある語を定義し直さない。同じ語の定義が 2 か所にあると、意味が食い違ったときにどちらが正かが分からなくなる
+- 語を加える作業の中で、既にある語の定義を書き換えない。既にある語の定義を変えるのは、その語の意味を変えると決めたときだけである
 
 ## 文書冒頭の用語集の行 DLID-e67dws213kme
 
@@ -28,8 +38,8 @@ doc_link_id: DLID-z571pg6rda7f
 [{ラベル}]: {用語集への相対パス}
 ```
 
-- 設計書は、設計側の用語集の ID に続けて、入力の要件定義書の冒頭にある用語集の ID を書く
-- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md][document-style-guide] §5.1 の系統 (3)）。リンクの定義は文書末尾に置く
+- 書くのは、その文書が使う用語集（プロジェクトの用語集と、その feature の用語集）の ID である。プロジェクトの用語集を先に書く
+- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (3)）。リンクの定義は文書末尾に置く
 - 用語集の ID は、リンクの表示名から取り出せる（`[GLS-001][gls-001]` なら `GLS-001`）
 - 用語集が無い文書には、この行を書かない
 
@@ -38,9 +48,9 @@ doc_link_id: DLID-z571pg6rda7f
 ```markdown
 # {用語集 ID} {対象} 用語集
 
-| 用語     | 定義                                    | 前提の用語 | 使わない言い換え       |
-| -------- | --------------------------------------- | ---------- | ---------------------- |
-| 確定 Foo | 承認を経た Foo。下書きの Foo を含まない | Foo        | 最終 Foo、公開済み Foo |
+| 用語         | 定義                                    | 前提の用語 | 使わない言い換え                 |
+| ------------ | --------------------------------------- | ---------- | -------------------------------- |
+| 承認済み Foo | 承認を経た Foo。下書きの Foo を含まない | Foo        | 確定 Foo、最終 Foo、公開済み Foo |
 ```
 
 | 列               | 書くこと                                                                                        |
@@ -50,6 +60,7 @@ doc_link_id: DLID-z571pg6rda7f
 | 前提の用語       | 定義の理解に必要な、別の用語。前提の用語を先の行に定義する。無ければ `なし`                     |
 | 使わない言い換え | 同じ概念を指すが、使わない別名。本文でこれが現れたら、用語の取り違えとして扱う。無ければ `なし` |
 
-[document-style-guide]: document_style_guide.md "335c3c0eb320 DLID-c59znr7b8f56"
-[doc-structure-format]: doc_structure_format.md "776f3c99a799 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "c05edc5d1de7 DLID-c13gr4qbk4vm"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
+[doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
+[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"

@@ -4,9 +4,9 @@
 evaluator 用のラッパーである。呼ぶ主体から決定論的に決まるオプション（``--kind evaluations``）を
 固定して ``append_result.py`` を呼ぶだけで、処理を持たない。標準出力と終了コードは基本の script の
 ものがそのまま返る。受け取る引数は、基本の script の引数から固定したオプションを除いたもの
-（``<project_root> <review_id> <round_number> --disposition D --severity V [--findings N ...]
+（``<project_root> <review_id> <round_number> --disposition D --severity V --basis B [--findings N ...]
 [--new] [--location L ...] [--confidence C] [--fix-confident true|false]``。判定の根拠は標準入力）
-である。値の検査（引く番号の実在、``location`` の有無、確信度の制約）は基本の script が行う。
+である。値の検査（引く番号の実在、``location`` の有無、確信度の制約、``--basis`` が指す重大度カタログの実在）は基本の script が行う。
 evaluator の定義に、所見（``--kind findings``）を書く口が現れないようにするためにある。
 
 本 script は REQ-029 の FNC-310・313・203・314 と REQ-026 の FNC-206 に沿う、DES-083 §6.1・§6.2 の
@@ -20,11 +20,11 @@ evaluator の定義に、所見（``--kind findings``）を書く口が現れな
 | ---- | --------------------------------------------------------------------------------------------------------- |
 | 0    | 追記した（標準出力は、``--new`` の評価は採った ``finding_id``、他は ``{}``）                              |
 | 1    | 区別のないエラー（標準出力の ``errors`` に理由。何も書かない）                                              |
-| 2    | 引数を受理できない（``argparse``。``--disposition`` や ``--severity`` が無い、``--kind`` を渡した場合を含む） |
+| 2    | 引数を受理できない（``argparse``。``--disposition``・``--severity``・``--basis`` が無い、``--kind`` を渡した場合を含む） |
 
 Usage:
     python3 evaluator_add_evaluation.py PROJECT_ROOT REVIEW_ID ROUND_NUMBER \\
-        --disposition D --severity V [--findings N [N ...]] [--new] [--location L [L ...]] \\
+        --disposition D --severity V --basis B [--findings N [N ...]] [--new] [--location L [L ...]] \\
         [--confidence C] [--fix-confident {true,false}] < reason.txt
 """
 
@@ -39,6 +39,7 @@ import review_common  # noqa: E402
 PASSED_OPTIONS = (
     ("--disposition", {"choices": append_result.DISPOSITIONS, "required": True}),
     ("--severity", {"choices": append_result.SEVERITIES, "required": True}),
+    ("--basis", {"required": True}),
     ("--findings", {"nargs": "+", "action": "extend", "type": int, "default": []}),
     ("--new", {"action": "store_true"}),
     ("--location", {"nargs": "+", "action": "extend"}),

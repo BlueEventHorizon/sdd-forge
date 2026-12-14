@@ -1,25 +1,51 @@
 {
-  "applied_hash": "8447df198f9e2bc861864f5d8d4dfda3c48c253594a3f599ba4b6631f7d64492",
-  "content_hash": "8447df198f9e2bc861864f5d8d4dfda3c48c253594a3f599ba4b6631f7d64492",
+  "applied_hash": "c6042879807269c00a531739db2721cfd538a2ae308d1fa814b681cb610376a0",
+  "content_hash": "c6042879807269c00a531739db2721cfd538a2ae308d1fa814b681cb610376a0",
   "doc_link_id": "DLID-yg0c67zs3zky",
   "keywords": [
-    "review policy",
-    "reviewer",
-    "evaluator",
+    "レビューポリシー",
+    "/forge:review",
+    "優先度体系 P1 P2 P3",
     "criteria",
-    "severity",
-    "confidence",
-    "auto-fix",
-    "backend",
-    "focus and scope",
-    "finding verification"
+    "対象軸",
+    "介入軸",
+    "確信 自動修正",
+    "backend 可用性検査",
+    "retains_context",
+    "evaluator 独立評価"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-  "purpose": "Defines the review policy requirements for forge: document-centered review priorities, review as observations not instructions, CLI axes, confidence-based auto-fix, backends, and finding verification.",
+  "purpose": "forge の /forge:review が従うレビューポリシーの要件を定める。観点の優先度体系、対象軸・介入軸、確信に基づく自動修正、バックエンド軸、所見の独立評価などの要件を示す。",
   "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 13,
+      "recorded_path": "../design/DES-061_forge_settings_file_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-6m16v4qqxjf4",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 12,
+      "recorded_path": "../design/DES-066_review_body_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-2becz9x7x407",
+      "target_section_id": null
+    },
     {
       "check": {
         "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
@@ -28,11 +54,153 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "d635cdb8307b",
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-54wxyg89kwrs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-302-入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-tgyfygv11b5m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#dm-305-結果の構成-dlid-egkqafq162sq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-egkqafq162sq"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-317-依頼は対象の種別を載せない-dlid-yf6ggq88393d",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-yf6ggq88393d"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-402-対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-n8abzy"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-408-全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-rsrve1"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-304-値は変形せずに受け渡される-dlid-q0ssnejpxx6r",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-q0ssnejpxx6r"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-ev812da28dh4"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-318-レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-985bfy86h0pz"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-403-関連は文書は意味の検索でコードは構造で求める-dl-mtw257",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-mtw257"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-203-全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-e1znbm6339cf"
     }
   ],
   "sections": [
@@ -43,40 +211,28 @@
       "section_id": "DLID-j9rnhfn8fnkz"
     },
     {
+      "content_hash": "13fa384159098be6d807d3bebf2acab45ecb541e785473351afafc33891e966b",
+      "heading": "FNC-1322: 所見評価の独立検証と、全所見が評価に紐づくことの機械的な保証",
+      "position": 20,
+      "section_id": "DLID-hawzjn9swphd"
+    },
+    {
       "content_hash": "1474beb23963dd25ec73a9534da52e698bf533c5299fe531e0a7eb3dbfdfe0d8",
       "heading": "バックエンドの解決順 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-48jhzzh2p007"
     },
     {
-      "content_hash": "2831e4ffdcfd23a9cb8299e30634eae40985bd28398dc2dc24a99c1bce5deac3",
-      "heading": "確信が自動修正の可否を決める [MANDATORY]",
-      "position": 12,
-      "section_id": "DLID-xetkzas7c28z"
-    },
-    {
-      "content_hash": "2c6ddf015a2c8e4bf13d236212d871327736e828869e26f6c0a1c0f497b95934",
-      "heading": "1.2 設計時点での情報完全性 [CRITICAL]",
-      "position": 3,
-      "section_id": "DLID-ah9s3fxqrs21"
+      "content_hash": "2024eed9ec31ab87431dc54267c91a73a07131f5acd470e0b0ed5e03441ca06b",
+      "heading": "3. 適用対象",
+      "position": 29,
+      "section_id": "DLID-wg15jjn9pgcq"
     },
     {
       "content_hash": "319bd413c90ad7df39b1853dc09169a7c2bea8a91ba1e99fe1edd87dac94bb7a",
       "heading": "FNC-1306: ルール抜け落ち発見時の Issue 化",
       "position": 23,
       "section_id": "DLID-yt8pafsnntw9"
-    },
-    {
-      "content_hash": "40814c38df6a6b831924951b0dbf19a43e8ef7b4c022321cd13e074e5c226451",
-      "heading": "1. 背景",
-      "position": 1,
-      "section_id": "DLID-9f72b9c2xprr"
-    },
-    {
-      "content_hash": "46842c4928ae9df7def3c1703db9baf367ddd9d62795db6831e945da570111cd",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "46bbd2f3de540dc8f7f9dfd79d26f4c17d9d9cc12862d7ebd5a1c194e8fba700",
@@ -91,22 +247,16 @@
       "section_id": "DLID-rzhfmwn43h2m"
     },
     {
-      "content_hash": "5328c977b229f8a2e59c335ba825a22373e20c460f8c94ca5e0dc85d3cb0009c",
-      "heading": "1.4 レビューの位置づけ [CRITICAL]",
-      "position": 5,
-      "section_id": "DLID-k7qh170y65d3"
-    },
-    {
       "content_hash": "5b9990a31a4306a1a76b0f8f40c7f7a65f142d2b2bb676c025b6a39dae2d2d63",
       "heading": "FNC-1314: 文書参照の恒久観点化",
       "position": 21,
       "section_id": "DLID-m83167k8pae9"
     },
     {
-      "content_hash": "6a4384abded14dba4aafc3f58d991523635a165f589e8f043ba50d5b26d12d0b",
-      "heading": "入出力契約 [CRITICAL]",
-      "position": 16,
-      "section_id": "DLID-qh457m7rp5gt"
+      "content_hash": "5be064d2050e4349c013ade9060304c48076b266cd43bd0e8cca5aea6a2e0879",
+      "heading": "4. 未確定事項",
+      "position": 30,
+      "section_id": "DLID-v7j94vn4p00z"
     },
     {
       "content_hash": "6b0b94b8333eef9c90912be64981a6c17a091b23037d56d556cda9f1077fbe5c",
@@ -115,28 +265,34 @@
       "section_id": "DLID-zqzjjznzrcm6"
     },
     {
+      "content_hash": "6e64a74ba86f33b67deac8cabf7bf68ef8bb7ba3549f025fe1eeb4e636809397",
+      "heading": "FNC-1304: 介入軸（interaction）",
+      "position": 11,
+      "section_id": "DLID-kxa86gd4s3hd"
+    },
+    {
+      "content_hash": "70db023943564d4d7f89207d16e26bef98d103db5763183904eb356e8ef22057",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
+    },
+    {
       "content_hash": "75349a2d1ad558e28b573e167e469058356d7c0d84010229bb1b509b20bce940",
       "heading": "1.1 思想転換 — ドキュメント主義への純化",
       "position": 2,
       "section_id": "DLID-xzacd9rakfpz"
     },
     {
-      "content_hash": "7a8b7dbf4010f0e23c9218f660c2be76701d7d378b0007f9b9fd5152c57d3687",
-      "heading": "4. 未確定事項",
-      "position": 30,
-      "section_id": "DLID-v7j94vn4p00z"
+      "content_hash": "7b8684c8210de0604f19a5b113f67adaf8efa51ade27f71a24d1b22275ec34cc",
+      "heading": "FNC-1320: 規範の持ち込み",
+      "position": 18,
+      "section_id": "DLID-brb6j4xfwzr3"
     },
     {
-      "content_hash": "8aa75e9b70b47449de2dfff473ad217c23800a1d258022fb239e070fa0bf31cf",
-      "heading": "FNC-1303: 対象指定（対象軸）",
-      "position": 9,
-      "section_id": "DLID-vqtmmp15h1py"
-    },
-    {
-      "content_hash": "922d982b9de78080f98ec159b1e0fa11db7688078c06d90271fa11420f91d018",
-      "heading": "FNC-1312: 対象指定の粒度保存 [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-gnajrnjxg8a2"
+      "content_hash": "91f1351918f0beed9956469de2c0b51ab1f4b817d8e65434a09e31524999ed60",
+      "heading": "FNC-1319: 到達目標（scope）",
+      "position": 17,
+      "section_id": "DLID-ae2bp46ra1hh"
     },
     {
       "content_hash": "98fb64ce28294102e950cc12c30bf82c139ac51d5408860401bb02eb43d69b1c",
@@ -145,22 +301,22 @@
       "section_id": "DLID-fktvvgbgsrcx"
     },
     {
-      "content_hash": "9a509c115040c04cd99dea90a64e5fd88e3621114c6da2d33a78da3c4a59df04",
-      "heading": "FNC-1313: 重点観点（focus）",
-      "position": 13,
-      "section_id": "DLID-xfyh1r4gprc1"
-    },
-    {
-      "content_hash": "9f38d2f6dac176854d2b0951bb520f6810a467911d61e5b971ed88148bb799f4",
-      "heading": "FNC-1319: 到達目標（scope）",
-      "position": 17,
-      "section_id": "DLID-ae2bp46ra1hh"
-    },
-    {
       "content_hash": "9fe3b1763e158bbd38a78da303c97c5065d8ac18ee36132c17b7b41ad64a8509",
       "heading": "FNC-1305: forge 内蔵ルールのフォールバック",
       "position": 22,
       "section_id": "DLID-bdafadn70vtb"
+    },
+    {
+      "content_hash": "a1f5d2fb532f25e89c0a94b19d87f49772096b350653c13af0de755db418c356",
+      "heading": "FNC-1318: レビューバックエンド軸（backend）",
+      "position": 14,
+      "section_id": "DLID-rg6pyvdzt9z1"
+    },
+    {
+      "content_hash": "a268678c0cc72dd842958af2b6446d9efff9b984cb7ce8c3ea53751cd93a1a79",
+      "heading": "FNC-1312: 対象は、本体が列挙して持ち分として渡す [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-gnajrnjxg8a2"
     },
     {
       "content_hash": "a67cd0150318b4baa90b279f124be6480348f067ed32a04831805ccca9fa3db4",
@@ -169,40 +325,40 @@
       "section_id": "DLID-5npderh0vzee"
     },
     {
-      "content_hash": "ac3bb5c56079c600fecfcf781f64477127d01f750bc7b0fff68bfc810a7c550a",
+      "content_hash": "abf77b23dc921ce2faf3d56206233697c7ec825ee10a0af283de1fedfb097e0b",
+      "heading": "入出力契約 [CRITICAL]",
+      "position": 16,
+      "section_id": "DLID-qh457m7rp5gt"
+    },
+    {
+      "content_hash": "ae67e36b68c26b35d18588c2ee274ce34799c1446cb27110ba3d5636577ad6e6",
+      "heading": "FNC-1313: 重点観点（focus）",
+      "position": 13,
+      "section_id": "DLID-xfyh1r4gprc1"
+    },
+    {
+      "content_hash": "b1becd98e1c7dc8392d7b2985a31fed41b785318c1f59761013d1e604360adcd",
       "heading": "REQ-013 レビューポリシー要件",
       "position": 0,
       "section_id": "DLID-g9zybdhxpjnd"
     },
     {
-      "content_hash": "bebbf417538f9a7f1e5af335175abaacdd979dfd26fb815eb3859307b27e5766",
-      "heading": "FNC-1304: 介入軸（interaction）",
-      "position": 11,
-      "section_id": "DLID-kxa86gd4s3hd"
-    },
-    {
-      "content_hash": "cb5d5e445587899100565ee3271e957943e8b2e00b311e0fd1020bcdd67a1550",
-      "heading": "FNC-1318: レビューバックエンド軸（backend）",
-      "position": 14,
-      "section_id": "DLID-rg6pyvdzt9z1"
-    },
-    {
-      "content_hash": "ceeaf134cb6935c1992272cf3461a85b42145cbc85b4ae5f485649625e229329",
-      "heading": "3. 適用対象",
-      "position": 29,
-      "section_id": "DLID-wg15jjn9pgcq"
-    },
-    {
-      "content_hash": "cf57d8010b7aea66f1f8dfa02bab0847ec9fefd1d3aa57e35e7778649551d9f6",
+      "content_hash": "b9cd9813d94dd79314aaf3eecbaffbed54bba07e0fc2aa1ea8d6cea4abdb6a70",
       "heading": "FNC-1321: 全所見の自己検証",
       "position": 19,
       "section_id": "DLID-5b0xje4t2263"
     },
     {
-      "content_hash": "ddb835e2e3b151c6186f3f1cf30917bb2a5c9e959577043e8f8863e7be1072c6",
-      "heading": "FNC-1322: 所見評価の独立検証と、全所見が評価に紐づくことの機械的な保証",
-      "position": 20,
-      "section_id": "DLID-hawzjn9swphd"
+      "content_hash": "bb3076c14aa81f59c7f034cf6604caece6de79ee88f66ca5be108d8cdf00cb8c",
+      "heading": "1.4 レビューの位置づけ [CRITICAL]",
+      "position": 5,
+      "section_id": "DLID-k7qh170y65d3"
+    },
+    {
+      "content_hash": "cf218b2ae4aeb3d4aaa0984ab70f348a25864238d9e8cb775cd894226be60949",
+      "heading": "確信が自動修正の可否を決める [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-xetkzas7c28z"
     },
     {
       "content_hash": "e1a8af73ab06a4e300bc958bf294d24b5cb6d3d66f612436af746d3ca529774d",
@@ -217,32 +373,45 @@
       "section_id": "DLID-gr748jvn5yc7"
     },
     {
-      "content_hash": "ee67e06c9fdbec782ed82ad7939f6095b327a3f4c2aa12db3be572b07c2ae0d7",
-      "heading": "FNC-1320: 規範の持ち込み",
-      "position": 18,
-      "section_id": "DLID-brb6j4xfwzr3"
+      "content_hash": "e6d4c1a1cf4e74e06e157dc2e497b6f6cd558377e4ba9f68238db1f29543db66",
+      "heading": "FNC-1303: 対象指定（対象軸）",
+      "position": 9,
+      "section_id": "DLID-vqtmmp15h1py"
+    },
+    {
+      "content_hash": "f26dd562e9e55d451a96d0b2a99eeaf1ba8ebc4818f8c5d6049ff6548ed5f7e4",
+      "heading": "1.2 設計時点での情報完全性 [CRITICAL]",
+      "position": 3,
+      "section_id": "DLID-ah9s3fxqrs21"
+    },
+    {
+      "content_hash": "fdbfa7ec5afb2f9a7656e4b3cc8a47cb353802e23be39f2d84490312217e49d2",
+      "heading": "1. 背景",
+      "position": 1,
+      "section_id": "DLID-9f72b9c2xprr"
     }
   ],
   "summary": [
-    "Background and philosophy: review purified into document matching, with complete information available at design time",
-    "Review position: findings are observations, and the main body decides adoption; severity does not decide adoption",
-    "FNC-1301/1302/1309: priorities P1 rule match, P2 contradiction, P3 unnecessary complexity; criteria hold no judgment and a fixed 3-section structure",
-    "FNC-1303/1312/1310: target axes diff, branch, files, dirs; granularity preserved; CLI structure without positional arguments",
-    "FNC-1304: interaction axes interactive and auto; confidence marks decide auto-fix, not severity",
-    "FNC-1313/1319/1320: focus, scope, and project rules or specs passed in by callers",
-    "FNC-1318: backend axis with resolution order, availability check, retains_context, finding location, failure handling, cleanup",
-    "FNC-1321/1322: reviewer self-verification and independent evaluator assessment with mechanical linkage of findings",
-    "FNC-1305/1306/1311/1314: built-in rule fallback, Issue creation for missing rules, principles severity catalog, document reference viewpoint",
-    "Applicability table and open items TBD-1302 to TBD-1304"
+    "背景と思想転換: レビューをドキュメントとの突合に純化し、設計時点で判断基準を明示する",
+    "レビューの位置づけ: 結果は気づきであり、採否は本体が決める。品質は入力の適正さで決まる",
+    "FNC-1301・FNC-1302・FNC-1309: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の 3 観点と、判断を持たない criteria の固定 3 セクション構造",
+    "FNC-1303・FNC-1312: 対象軸（--diff / --branch / --files / --dirs）と、本体が script で列挙して持ち分として渡す仕組み",
+    "FNC-1304: 介入軸（--interactive / --auto）と、重大度ではなく確信（✅・☑️・無印）で自動修正の可否を決める規則",
+    "FNC-1313・FNC-1319・FNC-1320: 重点観点（--focus）、到達目標（--scope）、規範の持ち込み（--project-rules / --project-specs）",
+    "FNC-1318: バックエンド軸（--backend）、解決順、可用性検査、retains_context、所見の位置、失敗の扱いと後始末",
+    "FNC-1321・FNC-1322: reviewer の自己検証と、evaluator による独立評価・全所見が評価に紐づく機械的保証",
+    "FNC-1305・FNC-1306・FNC-1314: 内蔵ルールのフォールバック、ルール抜け落ち時の Issue 化 3 条件、文書参照の恒久観点化",
+    "FNC-1310・FNC-1311・適用対象・未確定事項: CLI 構造、principles の重大度カタログ化、影響範囲、TBD-1302〜TBD-1304"
   ],
   "tasks": [
-    "Designing or modifying the review skill",
-    "Writing or revising review_criteria documents",
-    "Implementing reviewer or evaluator agents",
-    "Implementing a review backend",
-    "Deciding auto-fix behavior for review findings",
-    "Handling review CLI flags and argument interpretation",
-    "Extending principles with severity catalogs"
+    "/forge:review の SKILL.md を設計・実装・改修する作業",
+    "reviewer・evaluator の定義を書く、または変更する作業",
+    "review_criteria_*.md の構造や内容を作成・見直す作業",
+    "レビューバックエンドを追加する、または可用性検査を実装する作業",
+    "レビューの対象列挙や持ち分への分割の仕様を確認する作業",
+    "--auto の自動修正の可否や確信の扱いを決める作業",
+    "レビュー優先度規約や principles の重大度カタログを整備する作業",
+    "ルール抜け落ちを Issue 化するか判断する作業"
   ],
   "title": "REQ-013 レビューポリシー要件"
 }

@@ -30,18 +30,28 @@ JSON を標準出力へ返す。標準ライブラリのみ使用する（`git` 
 渡せないと、依頼本文の差分範囲と allowlist が別々の base を起点にして食い違い、
 範囲内のファイルへの修正が allowlist 逸脱として上がる。
 
+diff / branch / dirs が git から列挙する対象には、プロジェクトルート直下の作業置き場
+（`.temp/`）配下のファイルを含めない（実行中の一時物であり、レビュー対象ではない）。
+`files` は利用者が明示したパスなので、そのまま扱う。
+
 対象 0 件・不在パスは status: error を返す。パスはすべて
 プロジェクトルート相対で返す。
 """
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 DEFAULT_BASE_CANDIDATES = ["develop", "main", "master"]
+
+# プロジェクトの作業置き場。レビューの下書き・受け渡しファイルなど、実行中に置かれる一時物が
+# 入る。レビューの対象ではないので、git から列挙する経路（diff / branch / dirs）では除く。
+# `.gitignore` に入れていないプロジェクトでは、未追跡ファイルとして混ざるため。
+WORK_AREA = ".temp"
 
 _DEFAULT_BASE_BRANCH_RE = re.compile(r"^\s*default_base_branch\s*:\s*(.+?)\s*$")
 
@@ -53,12 +63,12 @@ def _run_git(args, project_root: Path):
             ["git", *args],
             cwd=str(project_root),
             capture_output=True,
-            text=True,
             check=False,
         )
     except OSError as exc:
         return 1, "", f"git 実行に失敗しました: {exc}"
-    return result.returncode, result.stdout, result.stderr
+    # ファイル名に含まれる改行・CR もそのまま残す（text=True の改行変換を使わない）。
+    return result.returncode, os.fsdecode(result.stdout), os.fsdecode(result.stderr)
 
 
 def _strip_quotes(value: str) -> str:
@@ -182,6 +192,11 @@ def _parse_porcelain_status_z(stdout: str) -> list[str]:
     return sorted(files)
 
 
+def _exclude_work_area(files):
+    """プロジェクトルート直下の作業置き場（`.temp/`）配下のファイルを除く。"""
+    return [f for f in files if Path(f).parts[:1] != (WORK_AREA,)]
+
+
 def get_diff_targets(project_root: Path):
     """diff モード: 未 commit 変更（staged + unstaged）+ 未追跡ファイルを列挙する。"""
     code, stdout, stderr = _run_git(
@@ -189,7 +204,7 @@ def get_diff_targets(project_root: Path):
     )
     if code != 0:
         raise RuntimeError(f"git status の実行に失敗しました: {stderr.strip()}")
-    return _parse_porcelain_status_z(stdout)
+    return _exclude_work_area(_parse_porcelain_status_z(stdout))
 
 
 def get_branch_targets(project_root: Path, base_ref: str):
@@ -206,17 +221,17 @@ def get_branch_targets(project_root: Path, base_ref: str):
         raise RuntimeError("git merge-base が空の結果を返しました")
 
     code, stdout, stderr = _run_git(
-        ["diff", "--name-only", f"{merge_base}...HEAD"], project_root
+        ["diff", "--name-only", "-z", f"{merge_base}...HEAD"], project_root
     )
     if code != 0:
         raise RuntimeError(f"git diff の実行に失敗しました: {stderr.strip()}")
-    committed_files = [line.strip() for line in stdout.splitlines() if line.strip()]
+    committed_files = [path for path in stdout.split("\0") if path]
 
     uncommitted_files = get_diff_targets(project_root)
 
     combined = set(committed_files) | set(uncommitted_files)
     # 削除済みでワークツリーに存在しないファイルはレビュー（Read）できないため除外する
-    existing = [f for f in combined if (project_root / f).is_file()]
+    existing = [f for f in _exclude_work_area(combined) if (project_root / f).is_file()]
     return sorted(existing)
 
 
@@ -237,7 +252,9 @@ def get_dir_targets(project_root: Path, dirs: list[str]):
 
     candidates = {entry for entry in stdout.split("\0") if entry}
     # 削除済みでワークツリーに存在しないファイルはレビュー（Read）できないため除外する
-    existing = [f for f in candidates if (project_root / f).is_file()]
+    existing = [
+        f for f in _exclude_work_area(candidates) if (project_root / f).is_file()
+    ]
     return sorted(existing)
 
 

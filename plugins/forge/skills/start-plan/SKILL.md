@@ -228,9 +228,9 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 3. 同一フェーズ内で依存関係を整理（依存される側から先に実装）
 4. 並列実行可能なタスクを識別（依存関係がないタスク群）
 
-**実装戦略書の必読化**: すべてのタスクの `required_reading` に `{output_dir}/{feature}_strategy.md` を含める。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにするため。
+**実装戦略書の必読化**: すべてのタスクの `required_files` に `{output_dir}/{feature}_strategy.md` を含める（戦略書は索引の対象外で、文書の識別子を持たない）。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにするため。
 
-**用語集の必読化**: 入力の設計書・要件定義書の冒頭にある用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名）ごとに、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={ID}` として呼んでパスを求め、すべてのタスクの `required_reading` に含める。executor が `[用語]` を日常の意味で読まないようにするため。冒頭に用語集の ID が無い文書からは、何も加えない。
+**用語集の必読化**: 入力の設計書・要件定義書の冒頭にある用語集の ID（`用語集: [{ID}][{ラベル}]`。ID はリンクの表示名）ごとに、`Skill` ツールで `doc-structure` を、`args` を `find-in doc_type=glossary name={ID}` として呼んでパスを求め、その文書の frontmatter の `doc_link_id`（文書の識別子）を、すべてのタスクの `required_documents` に含める。executor が `[用語]` を日常の意味で読まないようにするため。冒頭に用語集の ID が無い文書からは、何も加えない。
 
 **タスクの粒度・グループ化**: タスク・グループとも「1つの Agent 実行で完結する」単位であることを基準とする。詳細な判定基準は `plan_principles_spec.md`「タスクの粒度」「タスクグループ」節に従う（事前準備で読み込み済み）。
 
@@ -246,11 +246,29 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **「やるべき内容」の記載原則・依存関係管理**: `plan_principles_spec.md`「『やるべき内容』の記載原則」「依存関係管理」節に従う（事前準備で読み込み済み）。依存関係は各タスクの `depends_on` 配列に落とし込み、計画書本体には依存関係マップを含めない。
 
+**設計の節の指し方**: `plan_principles_spec.md`「対応の持ち方」「設計の節の指し方」「必読のフィールドの仕様」に従う（事前準備で読み込み済み）。各タスクの `design_section_ids` に、そのタスクが実現する設計の節の識別子（見出しの行末にあるもの）を、文書に書かれたとおりに 1 個以上書く。計画書には要件を書かない（要件と設計の対応は設計書の直書きが持つ）。識別子が付いていない設計書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID・パス・見出しの名前で代えない。`design_section_ids` から求められる文書（設計の節・その節が直書き・リンクする要件の節・組になる基本の文書）を、`required_documents` に重ねて書かない。feature の外にある基本の文書（プロジェクト全体の基本設計など）は求められないので、タスクが読むべきかをタスクごとに判断し、読むべきなら `required_documents` に書く。
+
 **候補 JSON の組み立てと書き込み**:
 
-1. **候補 JSON を組み立てる**: `requirements_traceability` / `design_traceability` / `tasks` の 3 キーを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` を辿って判定できる。`frontmatter_format.md` §1.3 参照）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
-2. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
-3. **生成 script を 1 回実行する**。script が構造検証（3 キーのみ・`tasks[]` 必須フィールド・enum 値等）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
+1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書の `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
+2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。返された `path` のファイルを Read し、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
+3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
+4. **漏れを確かめる**: 要件・設計・計画の対応を、節の識別子でたどって求める。
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
+     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json" \
+     --scope-paths {当該 feature の入力文書のパス…}
+   ```
+
+   `--scope-paths` には 2.1 で計画の入力と確定した当該 feature の要件定義書・設計書のパスを渡す。2.3 の参照用の既存仕様は渡さない。パスから feature が分からない文書は、この指定で検査対象に加わる。
+
+   - 終了コード 1 のときは、`errors` を報告して止まる
+   - `design_omissions`（どのタスクにも受けられていない設計の節。設計漏れの候補）と `plan_omissions`（直書きしている設計の節がどのタスクにも無い要件の節）があれば、設計書を読んで確かめる。実装で実現する設計の節と、`plan_omissions` の要件の節は、それを受けるタスクを候補 JSON に足し、手順 2 からやり直す。`plan_omissions` は候補ではなく、根拠を添えて片づけない。基本設計の全体像など、タスクが実現するものではない設計の節だけを、根拠を添えて利用者への報告に載せる。計画書の中で要件や実現すべき設計の節を外さない
+   - `requirement_omissions`（どの設計書にも直書きされていない、要件定義書の節。要件漏れの候補）と `unknown_identifiers`（設計書に直書きされた、要件定義書の節ではない識別子）があれば、要件定義書と設計書を読んで確かめる。概要・用語など要件でない節は、そう確かめて片づける。設計に落ちていない要件や、誤った識別子があれば、計画書では直せないので、利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
+   - `unsupported_design_sections`（要件の識別子を直書きしていない設計の節。要件の無い設計の候補）は、設計の工程で確かめられているはずのものである。要件の無い設計だと判断したものがあれば、利用者へ報告して止まる
+   - `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する
+5. **生成 script を 1 回実行する**。script が構造検証（`tasks` だけを持つこと・`tasks[]` 必須フィールド・enum 値等）と計画書の検査（依存の自己参照・存在しない先行・循環、`design_section_ids` の欠落）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/write_plan.py" \
@@ -269,15 +287,14 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 ### 4.4 完全性チェック
 
-計画書のスキーマ検査（3 キー構成・`tasks[]` 必須フィールド・enum 値）は 4.3 の script が行うため、AI は以下の**計画品質検査**（意味的な妥当性）のみを確認する:
+計画書のスキーマ検査と依存の構造の検査は 4.3 の script が行うため、AI は以下の**計画品質検査**（意味的な妥当性）のみを確認する:
 
-- [ ] すべての `tasks[].required_reading` に `{output_dir}/{feature}_strategy.md` が含まれている
-- [ ] 入力の設計書・要件定義書の冒頭に用語集の ID がある場合、すべての `tasks[].required_reading` にその用語集のパスが含まれている
+- [ ] すべての `tasks[].required_files` に `{output_dir}/{feature}_strategy.md` が含まれている
+- [ ] 入力の設計書・要件定義書の冒頭に用語集の ID がある場合、すべての `tasks[].required_documents` にその用語集の文書の識別子が含まれている
 - [ ] 実装戦略のフェーズ分割がタスクの優先度に反映されているか
-- [ ] 要件トレーサビリティマトリクスが全要件を網羅しているか
-- [ ] 設計トレーサビリティマトリクスが全設計書をカバーしているか
-- [ ] 全設計書がタスクに反映されているか
-- [ ] 依存関係に循環がないか
+- [ ] 設計の節を、文書 ID・パス・見出しの名前ではなく、節の文書検索のための識別子で指しているか（4.3 の 2 で、すべて節として解決できたか）
+- [ ] 4.3 の 4 で、設計漏れの候補をすべて確かめ、計画漏れを残さず、実装で実現する節がすべてタスクに受けられ、要件漏れの候補と要件の無い設計の候補をすべて確かめたか（`plan_principles_spec.md`「トレーサビリティ規範」）。基本設計だけで受ける要件は、その要件を直書きしている基本設計の節をタスクの `design_section_ids` に入れて受ける
+- [ ] 漏れの判定を確かにできない事実（`problems`）と、タスクが実現するものではないと判断した設計の節とその根拠を、利用者へ報告したか
 
 ---
 

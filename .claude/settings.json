@@ -38,6 +38,7 @@
       "Bash(git config *)",
       "Bash(git rebase *)",
 
+      "Bash(cd *)",
       "Bash(chown *)",
       "Bash(sudo *)",
       "Bash(kill *)",
@@ -204,16 +205,7 @@
     "Stop": [
       {
         "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/usr/bin/afplay --volume 0.3 /System/Library/Sounds/Glass.aiff"
-          },
-          {
-            "type": "command",
-            "command": "osascript -e 'display notification \"処理が完了しました\" with title \"Claude Code\" sound name \"Glass\"'"
-          }
-        ]
+        "hooks": []
       }
     ],
     "Notification": [

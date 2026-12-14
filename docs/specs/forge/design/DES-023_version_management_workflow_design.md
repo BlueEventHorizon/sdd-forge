@@ -349,6 +349,8 @@ _update_changelog_header(content, old_version, new_version)
 
 ### 4.1 setup-version-config ワークフロー DLID-k0dh70epjye1
 
+プロジェクトのスキャンは script に任せ、スキャン結果から作った設定草案の採否は SKILL が利用者と確認する（DLID-dw219hekkvt3、DLID-n8d8fqs0gzgd）。
+
 ```
 Step 1: 既存 .version-config.yaml の確認
     ↓ (存在しない or 再生成)
@@ -423,11 +425,11 @@ Step 10: git 操作（auto_commit/auto_tag が有効な場合。タグ名は §2
 3. **タグが存在しない場合**: CHANGELOG.md の前バージョンエントリ日付から `git log --after="{date}" --pretty=format:"%s" --no-merges`
 4. **いずれもない場合**: `git log --oneline -30 --no-merges` で直近のコミットを取得し、AskUserQuestion で範囲を確認
 
-AI がコミットメッセージを Conventional Commits 形式で分類し、意味のある単位でグループ化して CHANGELOG エントリを生成する。空テンプレート（`-` のみ）は禁止。
+AI がコミットメッセージを Conventional Commits 形式で分類し、意味のある単位でグループ化して CHANGELOG エントリを生成する（DLID-n8d8fqs0gzgd）。空テンプレート（`-` のみ）は禁止。
 
 #### Step 6 の詳細 DLID-pq5y545fa42z
 
-version_file と各 sync_file に対して、対応する **I/O アダプタ** を呼び出す。I/O アダプタは内部で `update_version_files.py` を `capture_output` 付きで呼び、成功時 (`rc==0` かつ stdout 非空) に対象ファイルへ書き戻す責務を持つ。低レベル `update_version_files.py` は引き続き stdout-only（NFR-01）で、本ワークフローから直接呼ばない。
+version_file と各 sync_file に対して、下表で一意に決まる **I/O アダプタ** を呼び出す（DLID-1x48xq4bt7ma）。I/O アダプタは内部で `update_version_files.py` を `capture_output` 付きで呼び、成功時 (`rc==0` かつ stdout 非空) に対象ファイルへ書き戻す責務を持つ（DLID-dw219hekkvt3、DLID-n8d8fqs0gzgd）。低レベル `update_version_files.py` は引き続き stdout-only（NFR-01）で、本ワークフローから直接呼ばない。
 
 | 対象                                   | ラッパー                       | 低レベルへの追加引数             |
 | -------------------------------------- | ------------------------------ | -------------------------------- |

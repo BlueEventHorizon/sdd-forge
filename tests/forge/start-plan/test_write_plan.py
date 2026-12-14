@@ -24,35 +24,20 @@ SCRIPT = (
 
 def valid_plan_candidate(**overrides):
     candidate = {
-        "requirements_traceability": [
-            {
-                "requirement_id": "REQ-001",
-                "title": "Foo",
-                "design_id": "DES-001",
-                "status": "pending",
-            }
-        ],
-        "design_traceability": [
-            {
-                "design_id": "DES-001",
-                "title": "Foo",
-                "requirement_ids": ["REQ-001"],
-                "task_ids": ["TASK-001"],
-            }
-        ],
         "tasks": [
             {
                 "task_id": "TASK-001",
                 "title": "Foo を実装する",
                 "priority": 70,
                 "status": "pending",
-                "design_id": "DES-001",
+                "design_section_ids": ["dl-sec001"],
                 "depends_on": [],
                 "group_id": None,
                 "build_check": "per_task",
                 "description": ["Foo を作る"],
                 "acceptance_criteria": None,
-                "required_reading": [],
+                "required_documents": [],
+                "required_files": [],
             }
         ],
     }
@@ -101,11 +86,29 @@ class RunCliTest(unittest.TestCase):
             finally:
                 input_path.unlink(missing_ok=True)
 
+    def test_inspection_violation_is_rejected(self):
+        """構造は妥当でも、依存が循環する計画書は書かない（plan_inspection の検査）。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            output_path = Path(tmp) / "foo_plan.json"
+            cyclic = valid_plan_candidate()
+            cyclic["tasks"][0]["depends_on"] = ["TASK-001"]
+            input_path = self._write_input("test_write_plan_cycle.json", cyclic)
+            try:
+                result = self._run(str(input_path.relative_to(REPO_ROOT)), output_path)
+                self.assertEqual(result.returncode, 20)
+                payload = json.loads(result.stdout)
+                self.assertTrue(
+                    any("自分自身" in e for e in payload["errors"]), payload
+                )
+                self.assertFalse(output_path.exists())
+            finally:
+                input_path.unlink(missing_ok=True)
+
     def test_invalid_schema_still_deletes_input_and_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             output_path = Path(tmp) / "foo_plan.json"
             broken = valid_plan_candidate()
-            del broken["design_traceability"]
+            del broken["tasks"][0]["design_section_ids"]
             input_path = self._write_input("test_write_plan_invalid.json", broken)
             try:
                 result = self._run(str(input_path.relative_to(REPO_ROOT)), output_path)

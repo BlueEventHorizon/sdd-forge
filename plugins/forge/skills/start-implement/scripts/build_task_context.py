@@ -7,7 +7,8 @@
 
 タスクコンテキストは、executor agent に渡す、そのタスク専用の JSON（`TaskContext`）である。
 計画書のタスク 1 件に、候補入力の値と、script が決める値（`verification.build`・
-`spec_authority`）を加えて作る。他のタスクの情報を含めず、渡された値を変形しない。
+`spec_authority`）を加えて作る。タスクの `required_documents`・`required_files` は、種別ごとに
+分けた `required_reading` に置き換わる。他のタスクの情報を含めず、渡された値を変形しない。
 
 置き場は、計画書と同じディレクトリの `tasks/{context_id}.json`。計画書・実装戦略書と同じ
 ライフサイクルで扱い、全タスク完了時の存廃の確認で一緒に残すか消す。`context_id` は
@@ -31,6 +32,9 @@
 要求する）。`collected_paths` は RD-01 が集めたパス（土台と補い）で、`required_reading` の
 種別分けの検査にだけ使い、タスクコンテキストへは書かない。`verification` は `tests` と
 `tests_reason` だけを持つ（`build` は計画書の `build_check` から決める）。
+`design_sections`・`requirement_sections` は、RD-01 が返した設計の節・要件の節の位置
+（`collect_required_reading.py` の同名の値）をそのまま置いたもので、タスクコンテキストへそのまま
+書く。設計の節が直書き・リンクする要件の節が無ければ、`requirement_sections` は空配列である。
 
 ## 拒否（書かずに、標準出力の `errors` に自然文で返す）
 
@@ -38,6 +42,8 @@
 - `tests` が `required` 以外で `tests_reason` が空、`required` で理由がある
 - `required_reading` が `RequiredReading` の形でない
 - `collected_paths` のパスが、どの種別にも無い・複数の種別にある
+- `design_sections`・`requirement_sections` の要素の形が不正、またはそのパスが `required_reading` の
+  どの種別にも無い
 - `required_reading` のパスが実在しない
 - 並行状態を判定できない文書がある（`requirement_docs` / `design_docs` / `additional`）
 - 計画書・タスク・`build_check` が不正、`task_id` が一致しない、識別値・計画書パスが不正
@@ -198,6 +204,46 @@ def _check_required_reading(value, errors):
             _check_string_list(f"required_reading.{name}", value[name], errors)
 
 
+#: 節の位置（`SectionLocation`）のフィールド
+_SECTION_FIELDS = {"id", "path", "heading", "start_line", "end_line"}
+_SECTION_LISTS = ("design_sections", "requirement_sections")
+
+
+def _is_line_number(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 1
+
+
+def _check_sections(name, value, errors):
+    """節の位置の配列の形を検査する。値は変形しない。"""
+    if not isinstance(value, list):
+        errors.append(f"{name} は配列である必要があります")
+        return
+    for index, entry in enumerate(value):
+        label = f"{name}[{index}]"
+        entry_errors = _field_set_errors(label, entry, _SECTION_FIELDS)
+        errors.extend(entry_errors)
+        if entry_errors:
+            continue
+        for field in ("id", "path", "heading"):
+            _check_nonempty_string(f"{label}.{field}", entry[field], errors)
+        start, end = entry["start_line"], entry["end_line"]
+        if not (_is_line_number(start) and _is_line_number(end) and start <= end):
+            errors.append(
+                f"{label} の start_line / end_line は 1 以上の整数で、start_line <= end_line です"
+            )
+
+
+def _check_sections_in_reading(candidate_raw, required_reading, errors):
+    """節を持つ文書が、`required_reading` のいずれかの種別に入っているか検査する。"""
+    paths = {path for _, path in _kind_paths(required_reading)}
+    for name in _SECTION_LISTS:
+        for index, entry in enumerate(candidate_raw[name]):
+            if entry["path"] not in paths:
+                errors.append(
+                    f"{name}[{index}].path が required_reading のどの種別にもありません: {entry['path']}"
+                )
+
+
 def _check_verification(value, errors):
     errors.extend(_field_set_errors("verification", value, VERIFICATION_FIELDS))
     if not isinstance(value, dict):
@@ -293,6 +339,8 @@ def validate_candidate(raw, expected_task_id):
     _check_single_line("scope_in", raw.get("scope_in"), errors)
     _check_scope_out(raw.get("scope_out"), errors)
     _check_required_reading(raw.get("required_reading"), errors)
+    for name in _SECTION_LISTS:
+        _check_sections(name, raw.get(name), errors)
     _check_string_list("collected_paths", raw.get("collected_paths"), errors)
     _check_nonempty_string(
         "implementation_instructions", raw.get("implementation_instructions"), errors
@@ -339,6 +387,7 @@ def build_task_context(project_root, plan_path, task_id, candidate_raw):
 
     reading = candidate_raw["required_reading"]
     _check_classification(reading, candidate_raw["collected_paths"], errors)
+    _check_sections_in_reading(candidate_raw, reading, errors)
     missing = _check_paths_exist(project_root, reading, errors)
     build = _decide_build(task)
     spec_authority, authority_errors = _resolve_spec_authority(
@@ -353,7 +402,11 @@ def build_task_context(project_root, plan_path, task_id, candidate_raw):
         "tests": candidate_raw["verification"]["tests"],
         "tests_reason": candidate_raw["verification"]["tests_reason"],
     }
-    context = dict(task)
+    context = {
+        name: value
+        for name, value in task.items()
+        if name not in ("required_documents", "required_files")
+    }
     context.update(
         {
             "scope_in": candidate_raw["scope_in"],
@@ -361,6 +414,8 @@ def build_task_context(project_root, plan_path, task_id, candidate_raw):
             "required_reading": {
                 name: reading[name] for name in _REQUIRED_READING_ORDER
             },
+            "design_sections": candidate_raw["design_sections"],
+            "requirement_sections": candidate_raw["requirement_sections"],
             "implementation_instructions": candidate_raw["implementation_instructions"],
             "verification": verification,
             "spec_authority": spec_authority,

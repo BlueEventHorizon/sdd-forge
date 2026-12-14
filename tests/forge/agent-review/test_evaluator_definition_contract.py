@@ -1,6 +1,6 @@
 """evaluator.md の契約テスト（DES-083 §7 の契約テスト対象）。
 
-定義が持つ script の呼び方が、ラッパー（evaluator_*）と resolve_doc_structure.py の実際の引数と
+定義が持つ script の呼び方が、ラッパー（evaluator_*）と resolve_review_docs.py の実際の引数と
 一致することを確かめる。定義の呼び方を一時ディレクトリで実際に実行する。
 Claude Code の実 Agent 起動は unittest の検証対象にしない。
 
@@ -17,6 +17,7 @@ import unittest
 from pathlib import Path
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
 SCRIPT_DIR = PLUGIN_ROOT / "scripts" / "review"
@@ -44,6 +45,8 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
         line = line.replace("<<'REASON'", "")
         line = line.replace("${CLAUDE_PLUGIN_ROOT}", str(PLUGIN_ROOT))
         line = line.replace("${CLAUDE_PROJECT_DIR}", str(project_root))
+        if "{basis}" in line:
+            line = line.replace("{basis}", write_severity_catalog(project_root))
         line = line.replace("{review_id}", review_id).replace("{round_number}", "1")
         for placeholder, value in (
             ("{disposition}", "valid"),
@@ -83,8 +86,11 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
         )
         review_id = json.loads(completed.stdout)["review_id"]
         for script, extra, stdin in (
-            ("reviewer_add_finding.py", ["--location", f"{target}:1"], "所見\n"),
-            ("reviewer_finish.py", [], ""),
+            (
+                "reviewer_finish.py",
+                [],
+                json.dumps([{"location": [f"{target}:1"], "body": "所見\n"}]),
+            ),
         ):
             subprocess.run(
                 [
@@ -111,7 +117,7 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
                 "evaluator_resolve_inputs",
                 "evaluator_add_evaluation",
                 "evaluator_finish",
-                "resolve_doc_structure",
+                "resolve_review_docs",
             },
         )
 
@@ -136,12 +142,13 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
                 self._run_documented(commands, "evaluator_finish", root, review_id), {}
             )
 
-        argv = self._materialize(commands["resolve_doc_structure"], REPO_ROOT, "unused")
+        argv = self._materialize(commands["resolve_review_docs"], REPO_ROOT, "unused")
         completed = subprocess.run(argv, capture_output=True, text=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         payload = json.loads(completed.stdout)
-        self.assertEqual(payload["status"], "ok")
-        self.assertIn("doc_type", payload)
+        for key in ("common", "items", "conditional", "read"):
+            self.assertIn(key, payload)
+        self.assertIn("kind", payload["items"][0])
 
     def test_every_documented_option_exists_in_the_wrapper(self):
         """本文が挙げる ``--xxx`` が、ラッパーの実際の引数に存在すること（--new / --location を含む）。"""
@@ -160,12 +167,7 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
         helps += subprocess.run(
             [
                 sys.executable,
-                str(
-                    PLUGIN_ROOT
-                    / "scripts"
-                    / "doc_structure"
-                    / "resolve_doc_structure.py"
-                ),
+                str(PLUGIN_ROOT / "scripts" / "review" / "resolve_review_docs.py"),
                 "--help",
             ],
             capture_output=True,
@@ -189,8 +191,9 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
             "evaluator_finish",
         ):
             self.assertRegex(commands[name], r'\.py" "\$\{CLAUDE_PROJECT_DIR\}" ', name)
-        self.assertIn(
-            '--project-root "${CLAUDE_PROJECT_DIR}"', commands["resolve_doc_structure"]
+        self.assertRegex(
+            commands["resolve_review_docs"],
+            r'\.py" "\$\{CLAUDE_PROJECT_DIR\}" --paths ',
         )
 
 

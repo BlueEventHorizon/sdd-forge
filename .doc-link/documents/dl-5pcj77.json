@@ -1,0 +1,120 @@
+{
+  "applied_hash": "39b659c465617a0c4d94cd9bb33d3d629e1afcc4714698d31196fe4bb25a878b",
+  "content_hash": "39b659c465617a0c4d94cd9bb33d3d629e1afcc4714698d31196fe4bb25a878b",
+  "doc_link_id": "dl-5pcj77",
+  "keywords": [
+    "link-requirements",
+    "要件識別子の記載",
+    "実現関係",
+    "要件漏れの候補",
+    "要件の無い設計の候補",
+    "実現表明の参照",
+    "設計書",
+    "feature",
+    "doc-link",
+    "スコープ"
+  ],
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/link-requirements/requirements/REQ-037_link_requirements_overview_spec.md",
+  "purpose": "既存の設計書に要件識別子の記載を補うスキル link-requirements の全体像として、概要・対象システムの性質・前提条件・スコープ・未確定事項を定める。",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/glossary/REQ-036_sdd_forge_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xtpawf",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/link-requirements/glossary/REQ-039_link_requirements_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/link-requirements/glossary"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "../glossary/REQ-039_link_requirements_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-shz0w2",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "3259184a22d4c73752922c80800b0ddcdb6705702b1df766374375347970ee0a",
+      "heading": "5. 未確定事項",
+      "position": 7,
+      "section_id": "dl-kwsskc"
+    },
+    {
+      "content_hash": "35b36f215a42011724ee11e9fb6e0ed573bbca19a052fa3b978498058713fabc",
+      "heading": "4. スコープ",
+      "position": 4,
+      "section_id": "dl-qmmtar"
+    },
+    {
+      "content_hash": "5bc25e2b0003fa1dad0c39562fc6a2cb3323598b25e8dd8ec7df9463cc10d08f",
+      "heading": "3. 前提条件",
+      "position": 3,
+      "section_id": "dl-f6zts7"
+    },
+    {
+      "content_hash": "7ae1c8e785d4a5359231b1fc51c59c5cafe1ba74491b4bfdaec4eef5f2c622fa",
+      "heading": "2. 対象システムの性質",
+      "position": 2,
+      "section_id": "dl-hta2jv"
+    },
+    {
+      "content_hash": "ae2675c682154f158e031f6ea4b79c6932bba7eb4c9b5885e9a35676db409313",
+      "heading": "REQ-037 要件識別子の記載の補完 要件定義書（全体）",
+      "position": 0,
+      "section_id": "dl-me2m58"
+    },
+    {
+      "content_hash": "b41c0f4ba05faee3c393df5ca49fd815f0222554f9fbb3f7b39a78f6dcc33e5e",
+      "heading": "4.2 対象外",
+      "position": 6,
+      "section_id": "dl-rm62yp"
+    },
+    {
+      "content_hash": "b458b63b5f7bd61b4fe824524270a9a5ae286eb4098172b2ac80a2dcd01d2051",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "dl-1tcmkm"
+    },
+    {
+      "content_hash": "f68b87a618a0e6bf3bf1f4d4ceee9921652bacd12cc8e31a2aa7e6716f0d3566",
+      "heading": "4.1 対象",
+      "position": 5,
+      "section_id": "dl-anr8fq"
+    }
+  ],
+  "summary": [
+    "概要: 要件識別子の記載を補うスキル link-requirements を提供する",
+    "背景: 記載の無い設計書ではほぼすべての要件の節が要件漏れの候補に出て、漏れの検出が働かない",
+    "効果: 確信のある実現関係は確認なしに書かれ、利用者は確信の無い実現関係だけを判断する",
+    "効果: 補完後に残る候補は、本当の漏れと、要件でない節・特定の要件を実現しない節だけになる",
+    "対象システムの性質: ローカルで動く開発用プラグインのスキルで、書き換えるのは設計書だけ",
+    "前提条件: doc-link と forge の要件の漏れの検出が使える",
+    "対象: feature ごとの補完と、実現表明の参照の置き換え、結果の報告",
+    "対象外: 要件定義書の書き換え、設計書の分割、依拠するリンクの削除、それ以外の本文の書き換え",
+    "未確定事項: 該当なし"
+  ],
+  "tasks": [
+    "link-requirements スキルの要件を把握する作業",
+    "link-requirements の設計書を作成する作業",
+    "link-requirements の設計書・実装のレビュー",
+    "設計書への要件識別子の記載の補完",
+    "要件漏れの候補を整理する作業",
+    "スコープ・対象外の判断をする作業"
+  ],
+  "title": "REQ-037 要件識別子の記載の補完 要件定義書（全体）"
+}

@@ -26,6 +26,7 @@ from pathlib import Path
 
 
 from tests import REPO_ROOT
+from tests.forge.helpers import write_severity_catalog
 
 SCRIPT_DIR = REPO_ROOT / "plugins" / "forge" / "scripts" / "review"
 APPEND = SCRIPT_DIR / "append_result.py"
@@ -448,6 +449,7 @@ class _EvaluationFixture(_ReviewFixture):
 
     def setUp(self):
         super().setUp()
+        self.basis = write_severity_catalog(self.root)
         self.append(1, body="所見 1")
         self.append(1, body="所見 2")
         self.seal(1)
@@ -468,6 +470,9 @@ class _EvaluationFixture(_ReviewFixture):
         return json.loads(self.eval_path(n).read_text(encoding="utf-8"))
 
     def evaluate(self, n=1, *args, reason="根拠", cwd=None):
+        """評価を 1 件追記する。``--basis`` を渡さない呼び出しには、カタログの節を補う。"""
+        if "--basis" not in args:
+            args = (*args, "--basis", self.basis)
         return _run(
             APPEND,
             str(self.root),
@@ -531,6 +536,7 @@ class AppendEvaluationsTest(_EvaluationFixture):
                         "finding_ids": [1],
                         "disposition": "valid",
                         "severity": "major",
+                        "basis": self.basis,
                         "reason": "根拠 A",
                         "confidence": "confirmed",
                         "fix_confident": True,
@@ -544,6 +550,7 @@ class AppendEvaluationsTest(_EvaluationFixture):
                 "finding_ids",
                 "disposition",
                 "severity",
+                "basis",
                 "reason",
                 "confidence",
                 "fix_confident",
@@ -573,7 +580,8 @@ class AppendEvaluationsTest(_EvaluationFixture):
         self.assertEqual(code, 0)
         evaluation = self.evaluations(1)["evaluations"][0]
         self.assertEqual(
-            set(evaluation), {"finding_ids", "disposition", "severity", "reason"}
+            set(evaluation),
+            {"finding_ids", "disposition", "severity", "basis", "reason"},
         )
 
     def test_every_non_valid_disposition_is_accepted(self):
@@ -887,6 +895,8 @@ class AppendEvaluationsTest(_EvaluationFixture):
                 "invalid",
                 "--severity",
                 "minor",
+                "--basis",
+                self.basis,
                 "--findings",
                 "1",
             ],
@@ -1109,6 +1119,148 @@ class SealEvaluationsTest(_EvaluationFixture):
         self.seal_evaluations(1, cwd=str(other))
         self.assertTrue(self.eval_path(1).is_file())
         self.assertFalse((other / ".temp").exists())
+
+
+class AppendEvaluationBasisTest(_EvaluationFixture):
+    """``--basis``（重大度カタログの節）の検査。誤りは何も書かずに終了コード 1 で拒む。"""
+
+    def write_catalog(self, text, name="other.md"):
+        path = self.root / name
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def invalid(self, basis, severity="minor"):
+        return self.evaluate(
+            1,
+            "--disposition",
+            "invalid",
+            "--severity",
+            severity,
+            "--basis",
+            basis,
+            "--findings",
+            "1",
+        )
+
+    def test_basis_is_required(self):
+        code, _ = _run(
+            APPEND,
+            str(self.root),
+            self.review_id,
+            "1",
+            "--kind",
+            "evaluations",
+            "--disposition",
+            "invalid",
+            "--severity",
+            "minor",
+            "--findings",
+            "1",
+            stdin="x",
+        )
+        self.assertEqual(code, 2)
+        self.assertFalse(self.eval_path(1).exists())
+
+    def test_findings_kind_does_not_accept_basis(self):
+        code, _ = _run(
+            APPEND,
+            str(self.root),
+            self.review_id,
+            "1",
+            "--kind",
+            "findings",
+            "--location",
+            self.loc,
+            "--basis",
+            self.basis,
+            stdin="x",
+        )
+        self.assertEqual(code, 2)
+
+    def test_each_severity_is_accepted_when_the_section_has_its_row(self):
+        for severity in ("critical", "major", "minor"):
+            with self.subTest(severity=severity):
+                self.assertEqual(self.invalid(self.basis, severity)[0], 0)
+
+    def test_basis_is_stored_in_the_evaluation(self):
+        self.invalid(self.basis)
+        self.assertEqual(self.evaluations(1)["evaluations"][0]["basis"], self.basis)
+
+    def test_short_dlid_and_tag_are_stripped_from_the_heading(self):
+        # 短形式の DLID（dl-…）と、その手前のタグ（[MANDATORY]）を外して見出しを照合する
+        path = self.write_catalog(
+            "### 2.5 重大度カタログ（該当なし） [MANDATORY] dl-wkj9ww\n\n"
+            "| 条件 | 重大度 |\n| --- | --- |\n| 当たる区分が無い | 🟢 minor |\n"
+        )
+        basis = f"{path}#2.5 重大度カタログ（該当なし）"
+        self.assertEqual(self.invalid(basis)[0], 0)
+
+    def test_error_document_does_not_exist(self):
+        outcome = self.invalid(f"{self.root / 'none.md'}#重大度カタログ")
+        errors = self.assert_rejected_and_nothing_written(outcome)
+        self.assertTrue(any("読めません" in e for e in errors))
+
+    def test_error_relative_path(self):
+        errors = self.assert_rejected_and_nothing_written(
+            self.invalid("catalog.md#重大度カタログ")
+        )
+        self.assertTrue(any("絶対パス" in e for e in errors))
+
+    def test_error_malformed_basis(self):
+        for basis in ("カタログだけ", f"{self.root / 'catalog.md'}#", "#見出し"):
+            with self.subTest(basis=basis):
+                self.assert_rejected_and_nothing_written(self.invalid(basis))
+
+    def test_error_heading_does_not_exist(self):
+        errors = self.assert_rejected_and_nothing_written(
+            self.invalid(f"{self.root / 'catalog.md'}#存在しない見出し")
+        )
+        self.assertTrue(any("見出しが文書にありません" in e for e in errors))
+
+    def test_error_severity_row_is_not_in_the_section(self):
+        path = self.write_catalog(
+            "## カタログ\n\n| 違反 | severity |\n| - | - |\n| a | 🟢 minor |\n"
+        )
+        errors = self.assert_rejected_and_nothing_written(
+            self.invalid(f"{path}#カタログ", "critical")
+        )
+        self.assertTrue(any("🔴 critical" in e for e in errors))
+
+    def test_the_mark_must_be_in_a_table_row(self):
+        path = self.write_catalog("## カタログ\n\n地の文に 🟢 minor と書いた。\n")
+        self.assert_rejected_and_nothing_written(self.invalid(f"{path}#カタログ"))
+
+    def test_a_row_in_the_next_section_of_the_same_level_does_not_count(self):
+        path = self.write_catalog(
+            "## カタログ\n\n| a | 🟡 major |\n\n## 次の節\n\n| b | 🟢 minor |\n"
+        )
+        self.assert_rejected_and_nothing_written(self.invalid(f"{path}#カタログ"))
+
+    def test_a_row_in_a_subsection_counts(self):
+        path = self.write_catalog(
+            "## カタログ\n\n導入\n\n### 小節\n\n| b | 🟢 minor |\n\n## 次の節\n"
+        )
+        self.assertEqual(self.invalid(f"{path}#カタログ")[0], 0)
+
+    def test_heading_level_is_not_compared(self):
+        path = self.write_catalog("#### 2.5 カタログ\n\n| b | 🟢 minor |\n")
+        self.assertEqual(self.invalid(f"{path}#2.5 カタログ")[0], 0)
+
+    def test_a_heading_inside_a_code_block_is_not_a_heading(self):
+        path = self.write_catalog("```\n## カタログ\n| b | 🟢 minor |\n```\n")
+        self.assert_rejected_and_nothing_written(self.invalid(f"{path}#カタログ"))
+
+    def test_the_same_heading_twice_passes_when_either_section_has_the_row(self):
+        path = self.write_catalog(
+            "## カタログ\n\n| a | 🟡 major |\n\n## カタログ\n\n| b | 🟢 minor |\n"
+        )
+        self.assertEqual(self.invalid(f"{path}#カタログ")[0], 0)
+
+    def test_range_rows_count_for_both_ends(self):
+        path = self.write_catalog("## カタログ\n\n| a | 🔴 critical 〜 🟡 major |\n")
+        for severity in ("critical", "major"):
+            with self.subTest(severity=severity):
+                self.assertEqual(self.invalid(f"{path}#カタログ", severity)[0], 0)
 
 
 if __name__ == "__main__":

@@ -65,7 +65,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/update_plan_status.py" \
 | `failed`      | 失敗                                                                  |
 | `pending`     | 失敗をクリアして未着手に戻す。利用者がそう指示したときだけ使う（1.2） |
 
-- 終了コード 0: 遷移して計画書を書いた。標準出力に更新後の状態（`updated_tasks`）と、`failed` のときに未着手へ戻したタスク（`reverted_task_ids`）、`completed` のときに完了になった要件（`completed_requirement_ids`）が載る。紐づくタスクがすべて完了した要件は、script が完了にする
+- 終了コード 0: 遷移して計画書を書いた。標準出力に更新後の状態（`updated_tasks`）と、`failed` のときに未着手へ戻したタスク（`reverted_task_ids`）が載る。計画書は要件の状態を持たない
 - 終了コード 1: 遷移は起きていない（計画書は変更されていない）。`errors` を利用者へ報告する。続行しない
 
 **並列に実行しているタスク実行単位からも、本 script は 1 回ずつ直列に呼ぶ。** 同じメッセージで複数の呼び出しを並べない。前の呼び出しの完了（終了コードを得たこと）を待ってから、次を呼ぶ。排他の制御は script が持たないため、並べると互いの更新を取りこぼす。
@@ -135,7 +135,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/select_tasks.py" --plan-path "{計画書パ
 
 選ばれるのは、実行可能なタスクだけである（待つタスクは枠を占めず、実行中・実装済み・失敗・完了は選ばれない）。この判定を自分でやり直さない。
 
-- **`units` が空**: 実行可能なタスクが無い事実を利用者に知らせて終了する
+- **`units` が空**: 実行可能なタスクが無い事実を利用者に知らせる。そのうえで、計画書を Read し、すべてのタスクが完了かを確かめる（読むだけで、書き換えない）。すべて完了なら、7.3 へ進む（実装が完成した状態であり、完了にした実行が本起動かどうかによらない）。完了でないタスク（実行中・失敗・先行の未完了）が残るときは、7.3 へ進まず終了する。状態を読めないときは、7.3 へ進まず、その旨を報告して終了する
 - **`units` が空でない**: 選択結果（各タスク実行単位の `kind`・`group_key`・`task_ids`・`done_task_ids`）を、実行の前に利用者へ提示する。承認は求めず、提示したうえでそのまま次へ進む
 
 完了したタスクに依存するタスクは、実行可能になった後の、次の起動の選択で選ばれる。完了を本スキルの中で覚えておく必要は無い。
@@ -165,19 +165,29 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/select_tasks.py" --plan-path "{計画書パ
 
 `--to in_progress --task "{task_id}"` で、そのタスクを実行中にする（前述の状態遷移の規則に従う）。実装を始める前に必ず行う。
 
+script がタスクの構造を拒否した場合は、状態を変更せずに停止する。`design_section_ids` が無い旧形式の計画書なら、`/forge:start-plan` の更新モードで現行形式へ直してから再開するよう案内する。
+
 2.2 以降の準備でエラーが起きたとき（必読文書を読めない・土台の文書が実在しない・文脈作成が拒否した）は、executor agent に任せず、エラーの扱いに従う。実行中にしてから準備に入るため、そのタスクを失敗にできる。
 
 ### 2.2 必読文書の収集と補い
 
-土台を script で集める。
+土台を script で集める。計画書のタスクは、実現する設計の節と必読の文書を、文書検索のための識別子で指す。識別子から文書と節の位置を得るのは `/forge:resolve-db-ids` であるため、script と解決を交互に、最大 3 回呼ぶ（設計の節と必読の文書 → 設計の節が参照する文書 → 結果）。
 
-```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/collect_required_reading.py" \
-  --plan-path "{計画書パス}" --task-id "{task_id}" --project-root "${CLAUDE_PROJECT_DIR}"
-```
+1. script を呼ぶ。`--resolved-file` には、それまでに `/forge:resolve-db-ids` が返した `path`（解決結果のファイル）を、**すべて**並べる（1 回目は付けない）
 
-- 終了コード 0: 標準出力の `paths`（重複を除いた土台のパス。計画書の必読文書、設計書、設計に対応する要件定義書）を得る。`problems` が空でないとき（設計書・要件定義書が見つからない・複数見つかる・実在しないパスがある）は、任せる前にエラーとして扱う。省略しない
-- 終了コード 1: `errors` に従い、エラーの扱いへ進む
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/collect_required_reading.py" \
+     --plan-path "{計画書パス}" --task-id "{task_id}" --project-root "${CLAUDE_PROJECT_DIR}" \
+     [--resolved-file "{1 つ目の path}" --resolved-file "{2 つ目の path}"]
+   ```
+
+   - 終了コード 0: 標準出力の `ids_to_resolve` が空でなければ 2 へ、空なら 3 へ進む
+   - 終了コード 1: `errors` に従い、エラーの扱いへ進む
+
+2. 識別子を解決する: Skill ツールで `/forge:resolve-db-ids` を、`ids_to_resolve` の値を空白区切りで並べた引数で 1 回起動する。返った `path` を控え、1 へ戻る。中身を読んで転記しない。明示エラーで終わったとき、または script を 3 回呼んでも `ids_to_resolve` が空にならないときは、エラーの扱いへ進む
+
+3. 最後の出力から、`paths`（重複を除いた土台のパス。必読の文書とファイル、設計書、設計の節が参照する要件定義書、それらと組になる基本の文書）と、`design_sections`（設計の節の位置）・`requirement_sections`（要件の節の位置）を得る。解決結果のファイルは script が削除している
+   - `problems` が空でないとき（識別子を解決できない・位置を確かめられない、設計の節が設計書の節でない、実在しないパスがある）は、任せる前にエラーとして扱う。省略しない。識別子を解決できないときは、索引が古い可能性を添え、`/forge:update-db-specs` で索引を最新にしてから再実行するよう案内する。ファイル名や grep で文書を探して補わない
 
 次に、**補い**（既存コードと、タスクに応じた実装ルール）を、AI が探す。
 
@@ -237,7 +247,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/derive_scope.py" --candidates \
 
 executor agent に渡すタスクコンテキストを、script に作らせる。
 
-1. 候補入力を組み立てる。形は `${CLAUDE_SKILL_DIR}/templates/task_context_input.json` のとおりである（フィールドの集合が一致しなければ拒否される）。`scope_in` / `scope_out` は 2.5、`required_reading` は 2.4、`collected_paths` は収集したパスの一覧（種別分けの検査にだけ使われる）、`implementation_instructions` と `verification.tests` / `verification.tests_reason` は 2.6 の結果を、そのまま置く
+1. 候補入力を組み立てる。形は `${CLAUDE_SKILL_DIR}/templates/task_context_input.json` のとおりである（フィールドの集合が一致しなければ拒否される）。`scope_in` / `scope_out` は 2.5、`required_reading` は 2.4、`design_sections` と `requirement_sections` は 2.2 の土台の結果の同名の値（値を変えずにそのまま。要件の節が無いときは空配列）、`collected_paths` は収集したパスの一覧（種別分けの検査にだけ使われる）、`implementation_instructions` と `verification.tests` / `verification.tests_reason` は 2.6 の結果を、そのまま置く
 2. Write ツールで、`.temp/forge/start-implement/task-context-${CLAUDE_SESSION_ID}-{task_id}.candidate.json` へ書く（シェルコマンドへ埋め込まない）
 3. script を 1 回実行する。候補入力のファイルは、成否に関わらず script が削除する
 
@@ -420,10 +430,10 @@ args: --diff --auto --scope "{到達目標の本文}" --project-rules {ルール
 
 `gap` が 1 つも無ければ合格とする。1 つでもあれば不合格とする。
 
-| 結果   | 動作                                                                                                                                                                                                                                         |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 合格   | `--to completed --task "{task_id}[,{task_id}...]"` で完了にする。タスクグループは、全メンバーを 1 回の呼び出しにまとめる。標準出力の更新後の状態と、完了になった要件（`completed_requirement_ids`）を、利用者へ報告する。そのあと Phase 7 へ |
-| 不合格 | 不足を利用者に示し、エラーとして扱い、失敗にする。タスクグループは、不足のあるメンバーだけを失敗にする。エラーの扱いに従う                                                                                                                   |
+| 結果   | 動作                                                                                                                                                                                      |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 合格   | `--to completed --task "{task_id}[,{task_id}...]"` で完了にする。タスクグループは、全メンバーを 1 回の呼び出しにまとめる。標準出力の更新後の状態を、利用者へ報告する。そのあと Phase 7 へ |
+| 不合格 | 不足を利用者に示し、エラーとして扱い、失敗にする。タスクグループは、不足のあるメンバーだけを失敗にする。エラーの扱いに従う                                                                |
 
 ---
 
@@ -479,17 +489,19 @@ commit の確認フローを担うスキルが available-skills にあるとき�
 
 ### 7.3 差分開発の merge 案内
 
-7.2 で「すべて完了した」ときだけ行う。2.4 で `design_docs` と `requirement_docs` に分類した文書が、差分 feature の一時マーカー（`feature_type: temporary-feature`）を持つかを、次の script で判定する。
+7.2 で「すべて完了した」とき、または 1.3 で `units` が空かつすべてのタスクが完了だったときだけ行う。どちらの経路でも `doc-structure` を `dir-of doc_type=design feature={feature}` と `dir-of doc_type=requirement feature={feature}` で呼び、当該 feature の設計書と要件定義書の置き場を求める。タスクの必読文書は判定に使わない。
+
+置き場を解決できないときは、返された理由と、merge の要否は利用者の判断に委ねる旨を報告する。解決できたら `feature_applied` が `true` の置き場だけを次の script に渡す。両方とも `false` なら当該 feature の置き場が無いため、merge は案内しない。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths {設計書・要件定義書のパス}...
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --dirs "{当該 feature の置き場}" ...
 ```
 
 - **終了コード 0 かつ `any_marker` が `true`** → 差分開発である。実装を経て新旧の仕様を 1 つへ統合する段階に入ったため、報告に merge の案内を含める（`${CLAUDE_PLUGIN_ROOT}/docs/additive_development_spec.md` §4。merge は自動で実行しない）
 - **終了コード 0 かつ `any_marker` が `false`** → merge の案内は含めない
 - **終了コード 1** → JSON の `errors` をそのまま利用者に伝え、merge の要否は利用者の判断に委ねる旨を報告に含める。推測で「差分開発ではない」としない
 
-差分開発と判定したときは、7.2 の報告に続けて次を示す（示すのはユーザー入力のコマンド例であり、本スキルから merge-specs を起動しない）:
+差分開発と判定したときは、完了の報告に続けて次を示す（示すのはユーザー入力のコマンド例であり、本スキルから merge-specs を起動しない）:
 
 ```
 {feature} は差分開発です。旧仕様は実装期間中に据え置かれているため、新しい仕様と食い違っています。

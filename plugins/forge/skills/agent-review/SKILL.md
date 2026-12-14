@@ -25,13 +25,12 @@ Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read し�
 1. 定義ファイルが存在し、名前が `reviewer` である
 2. frontmatter の `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール（`Write` / `Edit` / Notebook 編集）・Agent 起動・Skill 起動を含まない
 3. `model: inherit` と `permissionMode: plan` がある
-4. Role が read-only の禁止列挙（対象の作成・編集・削除の禁止、対象を変更し得るコマンドの禁止、修正・commit・push の禁止、他 Agent・Skill 起動の禁止、外部サービスへの書き込みの禁止）と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由（`reviewer_add_finding` / `reviewer_finish` / `reviewer_abort`）と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
+4. Role が read-only の禁止列挙（対象の作成・編集・削除の禁止、対象を変更し得るコマンドの禁止、修正・commit・push の禁止、他 Agent・Skill 起動の禁止、外部サービスへの書き込みの禁止）と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由（`reviewer_finish` / `reviewer_abort`）と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
 5. reviewer が呼ぶ script と読む文書が、プラグイン内に存在する
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_resolve_request.py`
-   - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_add_finding.py`
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_finish.py`
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_abort.py`
-   - `${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/resolve_doc_structure.py`
+   - `${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py`
    - `${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md`
 
 **条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、reviewer が差分・ブランチ対象を自分で確定し、所見を書き出す script を呼ぶために必要だからです（これを外すと差分・ブランチ対象のレビューも所見の書き出しも成立しません）。

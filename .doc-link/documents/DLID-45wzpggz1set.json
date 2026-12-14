@@ -1,23 +1,24 @@
 {
-  "applied_hash": "1fb15e199859ddffbd22f99b13017278aa493f8bfbdbb97fa536be4005283f05",
-  "content_hash": "1fb15e199859ddffbd22f99b13017278aa493f8bfbdbb97fa536be4005283f05",
+  "applied_hash": "4ac3a4e2682f8b18b9120ee4993d259db87c5c40d70fecb73b14f15115b68f41",
+  "content_hash": "4ac3a4e2682f8b18b9120ee4993d259db87c5c40d70fecb73b14f15115b68f41",
   "doc_link_id": "DLID-45wzpggz1set",
   "keywords": [
     "ADR",
-    "architecture decision record",
-    "screening criteria",
-    "rejected alternatives",
-    "mutable document",
-    "severity catalog",
-    "ID numbering",
-    "scope box",
-    "decision reversal"
+    "アーキテクチャ決定記録",
+    "検討した代替案",
+    "棄却理由",
+    "決定の否決",
+    "節番号",
+    "スコープ欄",
+    "next-spec-id",
+    "重大度カタログ",
+    "/forge:write-adr"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/adr_principles_spec.md",
-  "purpose": "Defines norms for creating and revising ADRs: what to record and not record, screening criteria, mutability, handling reversed decisions, placement and numbering, and severity of violations.",
+  "purpose": "ADR（アーキテクチャ決定記録）を作る・直すときの運用原則を定め、ADR の対象範囲、吟味の基準、可変文書としての扱い、配置と ID 採番、違反時の重大度を示す。",
   "references": [
     {
       "check": {
@@ -27,7 +28,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "3a31a2d6bfe3",
       "recorded_path": "adr_format.md",
       "source_section_id": null,
       "target_doc_id": "DLID-ns59za8fens1",
@@ -41,7 +41,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "b87fce46708e",
       "recorded_path": "adr_usage_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-m77gjek2tw2b",
@@ -55,7 +54,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "e590554be385",
       "recorded_path": "design_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
@@ -67,13 +65,38 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 4,
-      "recorded_content_hash": "335c3c0eb320",
-      "recorded_path": "document_style_guide.md",
+      "recorded_path": "document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn",
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
-      "target_section_id": null
+      "target_section_id": "DLID-xqbx08m9fhrn"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-66d72jzybx1j"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "dl-81erxw"
     },
     {
       "check": {
@@ -81,27 +104,26 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 3,
-      "recorded_content_hash": "e0d1a83f7e47",
-      "recorded_path": "spec_design_boundary_spec.md",
+      "recorded_path": "spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y",
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
-      "target_section_id": null
+      "target_section_id": "DLID-erf6ew4vws5y"
     }
   ],
   "sections": [
+    {
+      "content_hash": "00a4d5a226ace445ee3a8c7cfd34dedf656048977a2d3bd4acfd43d36074a3a7",
+      "heading": "書く対象・書かない対象",
+      "position": 3,
+      "section_id": "DLID-1yeq7vcn25rx"
+    },
     {
       "content_hash": "1f454f1dc5f0b77be3aa6de43f9a532c194aa686d7bed287722a95d1967f221c",
       "heading": "決定の否決：同じ節を書き直す",
       "position": 7,
       "section_id": "DLID-7sz8sjb88w6n"
-    },
-    {
-      "content_hash": "3ae729441c4fa0d9896676642db45f1fe8ceb23680e1b4c1d990a410889bf20f",
-      "heading": "ADR（アーキテクチャ決定記録）運用原則",
-      "position": 0,
-      "section_id": "DLID-baw3nkzf4q55"
     },
     {
       "content_hash": "4f77395677847bdf1886225272dab9baadc26bcb900869fb5490ce4480dc4cb5",
@@ -116,28 +138,28 @@
       "section_id": "DLID-cnjkzn06efrj"
     },
     {
-      "content_hash": "728984d6f6c5bb889cca2f770355a085498471cc83230b7fe3dea4eb4f993b56",
-      "heading": "ADR の定義",
-      "position": 1,
-      "section_id": "DLID-fzs3bawx79d4"
-    },
-    {
       "content_hash": "7a05964de5206b430c391fbe9b60723d15c2fc15fdacb083da9c43f67df85043",
       "heading": "受益者",
       "position": 2,
       "section_id": "DLID-43r8smkp3t4c"
     },
     {
-      "content_hash": "82641aa6fa61568213580946afccf45b937f39799f513ed67d7c5c7d565d781b",
+      "content_hash": "9696d238b9255e839211a8831e06f5442b57dc1261c1bc7b36fd98a74eac3ae2",
+      "heading": "ADR の定義",
+      "position": 1,
+      "section_id": "DLID-fzs3bawx79d4"
+    },
+    {
+      "content_hash": "b2476107a1c0a08dd3c1aff036be3c3a8c265776bac39f050eddf64cd03e53b8",
       "heading": "可変文書である",
       "position": 6,
       "section_id": "DLID-xtdmx1rvvkgq"
     },
     {
-      "content_hash": "971c933cd7b05ed8e1a27c5a8b01d13d3829abc3ac6348536e68aa7aa21b96c3",
-      "heading": "書く対象・書かない対象",
-      "position": 3,
-      "section_id": "DLID-1yeq7vcn25rx"
+      "content_hash": "b768ae70d666296050d9c5c252fdebead19c8ade95885d0a406be29d8facd65d",
+      "heading": "ADR（アーキテクチャ決定記録）運用原則",
+      "position": 0,
+      "section_id": "DLID-baw3nkzf4q55"
     },
     {
       "content_hash": "c02bab79afcf1b64b56d8760b3acdc8c4099b6e03e560d16ee996711c977af8a",
@@ -159,24 +181,25 @@
     }
   ],
   "summary": [
-    "ADR definition: responsibility, exceptions, lifetime, and revision approach",
-    "Primary beneficiary is an AI about to propose an alternative already considered",
-    "What to write: only when a plausible proposal is likely and its error is not evident elsewhere",
-    "Do not copy specs or rules into ADRs; link to them by reference",
-    "Conditions for the optional scope box",
-    "Screening criteria table: reject, fix and record, or insufficient",
-    "Mutable document: rewrite sections, keep numbers, no history sections",
-    "Reversed decisions rewrite the same section, never add a new ADR",
-    "Placement, one file per feature, and numbering via next-spec-id",
-    "Gray-zone tolerance table and severity catalog"
+    "ADR の責務・書かないもの・例外・存在期間・改訂の定義",
+    "主たる受益者は提案しようとする AI であり、検討した代替案の棄却理由を厚く書くこと",
+    "ADR に書く対象を絞る 2 条件と、仕様・ルールの本文を写さない原則",
+    "スコープ欄を書く条件（別の要件・設計が並立し決定範囲が判別できないとき）",
+    "ADR にしたい内容を棄却・修正して記載・不足に判定する吟味の基準",
+    "ADR は可変文書であり、節番号を変えず、変遷ログ節を作らない",
+    "決定の否決は同じ節を書き直し、旧い案を検討した代替案へ移す",
+    "配置（feature ごとに 1 ファイル）と next-spec-id スキルによる ID 採番",
+    "グレーゾーンの許容・不許容の範囲",
+    "違反パターンごとの重大度カタログ"
   ],
   "tasks": [
-    "Deciding whether content deserves an ADR",
-    "Writing or updating an ADR",
-    "Reviewing an ADR for norm violations",
-    "Handling a reversed or corrected decision",
-    "Numbering and placing a new ADR file",
-    "Judging severity of ADR defects"
+    "ADR を新規作成する作業",
+    "既存の ADR を更新・書き直す作業",
+    "ADR にしたい内容が記載に値するかを吟味する作業",
+    "決定の撤回・転換・訂正を ADR に反映する作業",
+    "ADR のレビューと重大度の判定",
+    "ADR の配置先の決定と ID 採番",
+    "設計判断の変更を ADR に反映するかの判断"
   ],
   "title": "ADR（アーキテクチャ決定記録）運用原則"
 }

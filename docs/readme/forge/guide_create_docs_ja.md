@@ -92,7 +92,7 @@ start-requirements → start-design → start-plan → start-implement
 
 ## start-design
 
-要件定義書から設計書を作成する。要件定義書だけから上流の設計を組み立て、その後に既存の実装・設計パターンと照合して、修正せずに使える既存の実装を再利用する。
+要件定義書から設計書を作成する。要件定義書だけから基本設計を組み立て、その後に既存の実装・設計パターンと照合して、修正せずに使える既存の実装を再利用する。
 
 ```
 /forge:start-design [feature] [--requirement <path|ID|name>]
@@ -114,16 +114,16 @@ start-requirements → start-design → start-plan → start-implement
 2. Feature 名の確定（特定した要件定義書のパスから決める。引数と食い違えば確認する）
 3. **状態の表の提示**: 型（完全新規・純粋追加型・差分開発型）・出力先の設計書の有無・feature・要件定義書（一時マーカーの有無）を表で示す。型が未定なら「未定」と示し、照合の後に確定したら表を更新する。「出力先に設計書なし（新規作成モード）」は出力先ディレクトリの状態であり、完全新規を意味しない
 4. プロジェクト設計ルールの収集（`/forge:query-db-rules`）
-5. **上流の設計**（要件だけで）: シナリオ表と上流の設計でユーザーが承認する
+5. **基本設計**（要件だけで）: シナリオ表と基本設計でユーザーが承認する
 6. **既存の実装・設計パターンとの照合と再設計**
-7. **詳細設計**と整合性の確認（追跡表）
+7. **詳細設計**と整合性の確認（要件の識別子の直書き）
 8. **レビュー**（自己レビュー → `/forge:review --auto` → ユーザーレビュー）
 9. 完了処理（検索インデックス更新 → commit）
 
 ### 設計原則
 
-- **要件から組み立てる**: 既存の実装・設計パターンを出発点にせず、要件定義書とプロジェクトのルールだけから上流の設計を作る
-- **既存資産の活用**: 上流の設計の後に既存を読み、修正せずに使える既存コンポーネントがあれば新規作成せず活用する
+- **要件から組み立てる**: 既存の実装・設計パターンを出発点にせず、要件定義書とプロジェクトのルールだけから基本設計を作る
+- **既存資産の活用**: 基本設計の後に既存を読み、修正せずに使える既存コンポーネントがあれば新規作成せず活用する
 - **What/How の境界**: 要件（何を作るか）と設計（どう作るか）を明確に分離する
 - **トレーサビリティ**: 全要件が設計のどこに反映されているかを追跡可能にする
 
@@ -177,64 +177,16 @@ start-requirements → start-design → start-plan → start-implement
 | 完結性     | タスク完了時にビルド・テスト成功が条件     |
 | ファイル数 | 1 ファイル or 密接に関連する 2〜3 ファイル |
 
-### 計画書の構造（最小完全 JSON）
+### 計画書の構造
 
 計画書は JSON 形式の `{feature}_plan.json`。**Markdown ではない**。
-top-level は `requirements_traceability` / `design_traceability` / `tasks` の 3 キーのみ。計画書には追加開発時も frontmatter を付与しない（追加 feature の計画書かは、`requirements_traceability` が参照する要件定義書、または `design_traceability` が参照する設計書の、いずれかの `feature_type: temporary-feature` で判定する）。計画書ファイルへの書き込みと構造検証は script（`write_plan.py` 等）が行うため、AI はファイル形式そのものを意識する必要はない。
-
-```json
-{
-  "requirements_traceability": [
-    {
-      "requirement_id": "REQ-001",
-      "title": "要件のタイトル",
-      "design_id": "DES-001",
-      "status": "pending"
-    }
-  ],
-  "design_traceability": [
-    {
-      "design_id": "DES-001",
-      "title": "設計書のタイトル",
-      "requirement_ids": ["REQ-001"],
-      "task_ids": ["TASK-001"]
-    }
-  ],
-  "tasks": [
-    {
-      "task_id": "TASK-001",
-      "title": "タスク名",
-      "priority": 90,
-      "status": "pending",
-      "design_id": "DES-001",
-      "depends_on": [],
-      "group_id": null,
-      "build_check": "per_task",
-      "description": ["やるべきこと 1", "やるべきこと 2"],
-      "acceptance_criteria": "受け入れ基準の記述",
-      "required_reading": ["specs/{feature}/design/DES-001_xxx.md"]
-    }
-  ]
-}
-```
-
-**フィールドの値域**:
-
-- `status`（要件）: `pending` / `completed`
-- `priority`: 高 70-99・中 40-69・低 1-39
-- `status`（タスク）: `pending` / `in_progress` / `completed`
-- `design_id`: 設計書なしは `null`（`-` ではない）
-- `depends_on`: 依存タスク ID 配列。なければ `[]`
-- `group_id`: 独立タスクは `null`、`"GROUP-001 (1/3)"` 等
-- `build_check`: `per_task` / `skip` / `on_group_complete`
-- `acceptance_criteria`: なければ `null`
-- `required_reading`: 必読文書パスの配列。なければ `[]`
+計画書はタスクの一覧である。各タスクは、実現する設計の節を DLID で指す。`DES-001` のような文書 ID やパスは、文書の統合・改名で黙って外れるため使わない。計画書は要件の一覧も要件の状態も持たない。設計の節が実現する要件は、その本文に要件の節の DLID を直書きして示す。計画書には frontmatter を付与せず、タスクが指す設計の節と、そこに直書きされた要件の節を辿り、いずれかの文書に一時マーカーがあるかで追加 feature かを判定する。説明のためのリンクは、計画種別の判定に使わない。計画書の書き込みと検査は script（`write_plan.py` 等）が行うため、利用者も AI も JSON を手で書かない。
 
 ### 重要な原則
 
 - `description` は設計書の該当セクションを特定できるレベルにとどめる（実装詳細は書かない）
 - 依存関係に循環がないか確認
-- トレーサビリティマトリクスで全要件・全設計が反映されていることを検証
+- すべての要件の節が設計の節を経てタスクに届き、詳細設計のすべての節がいずれかのタスクに実現されていることを確かめる
 
 ### 出力
 

@@ -49,20 +49,24 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 
 タスクコンテキストは JSON で、このタスク専用に作られている。他のタスクの情報は含まない。
 
-| フィールド                    | 意味                                                                                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `task_id`                     | このタスクの ID。結果の `task_id` に、そのまま書く                                                                                               |
-| `title` / `description`       | タスクの題と、やるべき内容（1 項目 1 行の配列）                                                                                                  |
-| `acceptance_criteria`         | 受け入れ基準。`null` でなければ、満たすことを実装の終了条件に加える                                                                              |
-| `scope_in`                    | 今回到達すべき範囲（1 行）                                                                                                                       |
-| `scope_out`                   | 範囲外の項目の配列。各要素は `item`（項目）・`owner_task_id`（担当タスク）・`reason`（分離されている理由）。ここに挙がった項目には手を付けない   |
-| `required_reading`            | 種別ごとに分けた必読文書（下記）                                                                                                                 |
-| `implementation_instructions` | タスク固有の実装の指示                                                                                                                           |
-| `verification`                | 検証の要否（下記）                                                                                                                               |
-| `spec_authority`              | 並行状態にある文書（新旧 2 つの仕様が同時に存在し、その文書が新しい側であるもの）のパスの配列。**必ず存在する**。該当が無ければ空配列            |
-| 上記以外                      | 計画書のタスクのフィールド（`priority`・`status`・`design_id`・`depends_on`・`group_id`・`build_check`）。実装の判断材料として参照するだけである |
+| フィールド                    | 意味                                                                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `task_id`                     | このタスクの ID。結果の `task_id` に、そのまま書く                                                                                                        |
+| `title` / `description`       | タスクの題と、やるべき内容（1 項目 1 行の配列）                                                                                                           |
+| `acceptance_criteria`         | 受け入れ基準。`null` でなければ、満たすことを実装の終了条件に加える                                                                                       |
+| `scope_in`                    | 今回到達すべき範囲（1 行）                                                                                                                                |
+| `scope_out`                   | 範囲外の項目の配列。各要素は `item`（項目）・`owner_task_id`（担当タスク）・`reason`（分離されている理由）。ここに挙がった項目には手を付けない            |
+| `required_reading`            | 種別ごとに分けた必読文書（下記）                                                                                                                          |
+| `design_sections`             | このタスクが実現する設計の節の位置の配列（下記）                                                                                                          |
+| `requirement_sections`        | `design_sections` の節が直書き・リンクする要件の節の位置の配列（下記）。無ければ空配列                                                                    |
+| `implementation_instructions` | タスク固有の実装の指示                                                                                                                                    |
+| `verification`                | 検証の要否（下記）                                                                                                                                        |
+| `spec_authority`              | 並行状態にある文書（新旧 2 つの仕様が同時に存在し、その文書が新しい側であるもの）のパスの配列。**必ず存在する**。該当が無ければ空配列                     |
+| 上記以外                      | 計画書のタスクのフィールド（`priority`・`status`・`design_section_ids`・`depends_on`・`group_id`・`build_check`）。実装の判断材料として参照するだけである |
 
 `required_reading` の種別は、`design_docs`（設計書）・`requirement_docs`（要件定義書）・`strategy_doc`（実装戦略書。無ければ `null`）・`rule_docs`（実装ルール）・`reference_code`（参照する既存コード）・`additional`（上のどれにも当たらない文書）である。パスはプロジェクトルート相対である。
+
+`design_sections` と `requirement_sections` の各要素は、節 1 つの位置である。`id`（節の、文書検索の識別子）・`path`（節を持つ文書のパス。`required_reading` のいずれかの種別に含まれる）・`heading`（節の見出し）・`start_line` / `end_line`（1 始まりの行の範囲。`end_line` の行を含む）を持つ。どの記述がこのタスクの根拠かを示すだけであり、範囲だけを読めばよいという意味ではない。文書は全文を読む。
 
 `verification` は次の 4 つを持つ。
 
@@ -81,14 +85,14 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 
 ### Step 1: タスクコンテキストを読む
 
-`resolve_task_context.py` でパスを得て、Read する。`task_id`・`description`・`acceptance_criteria`・`scope_in`・`scope_out`・`implementation_instructions`・`verification`・`spec_authority` を把握する。
+`resolve_task_context.py` でパスを得て、Read する。`task_id`・`description`・`acceptance_criteria`・`scope_in`・`scope_out`・`design_sections`・`requirement_sections`・`implementation_instructions`・`verification`・`spec_authority` を把握する。
 
 ### Step 2: 必読文書を読む
 
 `required_reading` が挙げる文書を、**全文**読む。見出しや一部だけで済ませない。優先度順は次のとおり。
 
-1. `design_docs`: タスクの直接の根拠。最優先
-2. `requirement_docs`: 仕様の確認用。関連する仕様が離れた場所にあることがある
+1. `design_docs`: タスクの直接の根拠。最優先。`design_sections` が示す範囲が、このタスクが実現する設計である
+2. `requirement_docs`: 仕様の確認用。`requirement_sections` が示す範囲が、このタスクの要件である。関連する仕様が離れた場所にあることがあるため、範囲の外も読む
 3. `strategy_doc`: 全体の戦略・段階の意図・リスクへの対策。`null` なら読まない
 4. `rule_docs`: 実装ルール・コーディング規約
 5. `reference_code`: 既存の関連コード。量が多いときは、実装に直接関連する部分を優先する

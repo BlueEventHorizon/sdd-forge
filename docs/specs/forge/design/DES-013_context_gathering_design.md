@@ -8,10 +8,10 @@ doc_link_id: DLID-1vfqj6r96sr4
 
 forge の create-\* スキルが使用するコンテキスト収集タスクの仕様を定義する。
 
-コンテキスト収集は 2 種類ある。文書検索は、オーケストレータが `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで直接呼ぶ。既存コードの探索は、各 SKILL.md（またはモード別ワークフロー文書）にインラインで定義した prompt で汎用 agent を Agent ツールで起動し、agent の **return value**（markdown bullet list）を main AI コンテキストに直接保持する（DES-022 並列 agent 出力契約）。
+コンテキスト収集は 2 種類ある。文書検索は、オーケストレータが `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで直接呼ぶ。既存コードの探索は、各 SKILL.md（またはモード別ワークフロー文書）にインラインで定義した prompt で汎用 agent を Agent ツールで起動し、agent の **return value**（markdown bullet list）を main AI コンテキストに直接保持する。
 
-- 文書検索に Agent を挟まない（理由は [DES-010][des-010] §3.1）
-- セッションディレクトリ・中間ファイルは使わない
+- 文書検索に Agent を挟まない（DLID-z95x19p40s6p。理由は [DES-010][des-010] §3.1）
+- 既存コードの探索結果は return value で受け取り、セッションディレクトリ・中間ファイルは使わない（DLID-1t4eyat3jpvp）
 - 文書検索が失敗したとき、または agent がエラー終了したときは、後続工程へ進まず、利用者に報告して指示を待つ（[DES-010][des-010] §3.5）
 
 ---
@@ -42,5 +42,5 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 
 セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（REQ-001 FNC-003）。
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "2129dbe03f23 DLID-s1ds8dcyfn7p"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "59241ebe17cb DLID-f8gem0wa3ac4"
+[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "006c82f58984 DLID-f8gem0wa3ac4"

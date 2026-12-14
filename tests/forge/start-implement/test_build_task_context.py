@@ -40,6 +40,18 @@ RULE = "docs/rules/plugin_implementation_guidelines.md"
 CODE = "src/foo.py"
 
 
+def valid_section(**overrides):
+    section = {
+        "id": "dl-fnc001",
+        "path": REQ,
+        "heading": "FNC-001: Foo dl-fnc001",
+        "start_line": 3,
+        "end_line": 9,
+    }
+    section.update(overrides)
+    return section
+
+
 def valid_candidate(**overrides):
     candidate = {
         "task_id": "TASK-001",
@@ -59,6 +71,10 @@ def valid_candidate(**overrides):
             "reference_code": [CODE],
             "additional": [],
         },
+        "design_sections": [
+            valid_section(id="dl-des001", path=DES, heading="Foo の処理 dl-des001")
+        ],
+        "requirement_sections": [valid_section()],
         "collected_paths": [DES, REQ, STRATEGY, RULE, CODE],
         "implementation_instructions": "fm_to_pending.py を新規作成し、\n既存パターンに倣う",
         "verification": {"tests": "required", "tests_reason": None},
@@ -73,13 +89,14 @@ def valid_plan_task(task_id="TASK-001", **overrides):
         "title": "fm_to_pending の実装",
         "priority": 70,
         "status": "in_progress",
-        "design_id": "DES-001",
+        "design_section_ids": ["dl-des001"],
         "depends_on": [],
         "group_id": None,
         "build_check": "per_task",
         "description": ["fm_to_pending.py を新規作成"],
         "acceptance_criteria": None,
-        "required_reading": [],
+        "required_documents": [],
+        "required_files": [],
     }
     task.update(overrides)
     return task
@@ -311,19 +328,39 @@ class ValidateCandidateTest(unittest.TestCase):
             "implementation_instructions",
         )
 
+    def test_sections_shape(self):
+        for name in ("design_sections", "requirement_sections"):
+            for bad, fragment in (
+                ("x", f"{name} は配列"),
+                ([{"id": "dl-a"}], "必須フィールド"),
+                ([valid_section(extra=1)], "未知フィールド"),
+                ([valid_section(label="REQ-001")], "未知フィールド"),
+                ([valid_section(id="")], ".id"),
+                ([valid_section(path="")], ".path"),
+                ([valid_section(heading=None)], "heading"),
+                ([valid_section(start_line=0)], "start_line"),
+                ([valid_section(start_line=10, end_line=9)], "start_line"),
+                ([valid_section(end_line=True)], "start_line"),
+            ):
+                with self.subTest(name=name, bad=bad):
+                    self.assert_rejected(valid_candidate(**{name: bad}), fragment)
+
 
 class CreateContextTest(ProjectCase):
     def test_builds_task_context_shape(self):
         self.write_plan(
             [
                 valid_plan_task(
-                    acceptance_criteria="基準", required_reading=["docs/x.md"]
+                    acceptance_criteria="基準",
+                    required_documents=["DLID-doc001"],
+                    required_files=["docs/x.md"],
                 )
             ]
         )
         context, errors = self.build()
         self.assertEqual(errors, [])
-        # Task の全フィールド + 加えた 6 つ（required_reading は型が置き換わる）
+        # Task の全フィールド + 加えた 8 つ（required_documents・required_files は
+        # required_reading に置き換わる）
         self.assertEqual(
             list(context),
             [
@@ -331,15 +368,17 @@ class CreateContextTest(ProjectCase):
                 "title",
                 "priority",
                 "status",
-                "design_id",
+                "design_section_ids",
                 "depends_on",
                 "group_id",
                 "build_check",
                 "description",
                 "acceptance_criteria",
-                "required_reading",
                 "scope_in",
                 "scope_out",
+                "required_reading",
+                "design_sections",
+                "requirement_sections",
                 "implementation_instructions",
                 "verification",
                 "spec_authority",
@@ -359,6 +398,28 @@ class CreateContextTest(ProjectCase):
             },
         )
         self.assertNotIn("collected_paths", context)
+        self.assertEqual(context["requirement_sections"], [valid_section()])
+        self.assertEqual(
+            context["design_sections"], valid_candidate()["design_sections"]
+        )
+
+    def test_requirement_sections_may_be_empty(self):
+        context, errors = self.build(valid_candidate(requirement_sections=[]))
+        self.assertEqual(errors, [])
+        self.assertEqual(context["requirement_sections"], [])
+
+    def test_section_must_be_in_required_reading(self):
+        for name in ("design_sections", "requirement_sections"):
+            with self.subTest(name=name):
+                candidate = valid_candidate(
+                    **{name: [valid_section(path="docs/requirements/REQ-999.md")]}
+                )
+                context, errors = self.build(candidate)
+                self.assertIsNone(context)
+                self.assertTrue(
+                    any(f"{name}[0].path が required_reading" in e for e in errors),
+                    errors,
+                )
 
     def test_values_are_not_transformed(self):
         """渡された値は、空白・改行を含めて、そのまま置く。"""

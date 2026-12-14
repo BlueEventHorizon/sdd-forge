@@ -2,7 +2,7 @@
 
 Claude Code plugins for **Spec-Driven Development** — write specs first, then let AI implement and review with full context.
 
-**Marketplace version: 0.1.7**
+**Marketplace version: 0.2.0**
 
 The marketplace ships the **forge** plugin. forge's search skills use an external document-search plugin. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
@@ -38,7 +38,7 @@ flowchart LR
 
 | Plugin    | Version | Description                                                                                              |
 | --------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| **forge** | 0.1.7   | AI-powered document lifecycle tool. Create, review, and auto-fix requirements/design/plan docs and code. |
+| **forge** | 0.2.0   | AI-powered document lifecycle tool. Create, review, and auto-fix requirements/design/plan docs and code. |
 
 > **Document search is an external dependency**: it is not part of forge. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
@@ -74,6 +74,8 @@ flowchart LR
 | Review         | review             | Code / documents             | Findings + fixes             |
 
 #### Getting Started
+
+If a plan from before forge 0.2.0 lacks `design_section_ids`, update it with `/forge:start-plan` before resuming with `/forge:start-implement`.
 
 ```bash
 # 1. Project setup (first time only)

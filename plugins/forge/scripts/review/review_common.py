@@ -108,6 +108,7 @@ def result_problem(round_path, file_name, label, round_number):
     """結果が正常に終えた状態かを DES-084 §5.4 の表で判定し、正常でなければ理由を返す。正常なら ``None``。
 
     結果の有無と ``exit`` の組（正常 / エラー値 / ``exit`` が無い / 結果が無い）を判定する。
+    結果の状態だけを返し、agent の実行状態は判定しない。
     ``label`` は理由に載せる結果の呼び名（例: ``所見の結果``）である。
     """
     try:
@@ -115,9 +116,9 @@ def result_problem(round_path, file_name, label, round_number):
     except (OSError, ValueError) as exc:
         return f"{label}を読めません: {exc}"
     if result is None:
-        return f"{label}がありません（書き出されないまま終えました）: round_number={round_number}"
+        return f"{label}がありません: round_number={round_number}"
     if not is_sealed(result):
-        return f"{label}が封緘されていません（書き出しの途中で終えました）: round_number={round_number}"
+        return f"{label}が封緘されていません: round_number={round_number}"
     if result["exit"] != NORMAL_EXIT:
         return f"{label}がエラーで終えています: {json.dumps(result['exit'], ensure_ascii=False)}"
     return None

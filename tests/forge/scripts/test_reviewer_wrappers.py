@@ -58,6 +58,17 @@ class _Fixture(unittest.TestCase):
     def resolve_findings(self, n=1):
         return _run(RESOLVE, *self.ids(n), "--kind", "findings")
 
+    def findings_path(self, n=1):
+        return (
+            self.root
+            / ".temp"
+            / "forge"
+            / "review"
+            / self.review_id
+            / str(n)
+            / "review_result.json"
+        )
+
     def add(self, body, *locations, n=1):
         return _run(W_ADD_FINDING, *self.ids(n), "--location", *locations, stdin=body)
 
@@ -89,11 +100,8 @@ class AddFindingTest(_Fixture):
         code, payload = self.add("二件目", str(self.target) + ":2-3", "位置未確定")
         self.assertEqual((code, payload), (0, {"finding_id": 2}))
 
-        self.assertEqual(_run(W_FINISH, *self.ids())[0], 0)
-        code, payload = self.resolve_findings()
-        self.assertEqual(code, 0)
-        result = json.loads(Path(payload["path"]).read_text(encoding="utf-8"))
-        self.assertEqual(result["exit"], "0")
+        result = json.loads(self.findings_path().read_text(encoding="utf-8"))
+        self.assertNotIn("exit", result)
         self.assertEqual([f["finding_id"] for f in result["findings"]], [1, 2])
         self.assertEqual(result["findings"][0]["body"], body)
         self.assertEqual(
@@ -102,8 +110,11 @@ class AddFindingTest(_Fixture):
 
     def test_writes_nothing_but_findings(self):
         """書かれるのは所見だけである（severity・評価の欄を持たない）。"""
-        self.add("本文", str(self.target) + ":1")
-        _run(W_FINISH, *self.ids())
+        _run(
+            W_FINISH,
+            *self.ids(),
+            stdin=json.dumps([{"body": "本文", "location": [f"{self.target}:1"]}]),
+        )
         _, payload = self.resolve_findings()
         result = json.loads(Path(payload["path"]).read_text(encoding="utf-8"))
         self.assertEqual(set(result), {"findings", "exit"})
@@ -131,7 +142,7 @@ class AddFindingTest(_Fixture):
         self.assertTrue(payload["errors"])
 
     def test_cannot_append_after_sealing(self):
-        _run(W_FINISH, *self.ids())
+        _run(W_FINISH, *self.ids(), stdin="[]")
         code, payload = self.add("本文", "位置未確定")
         self.assertEqual(code, 1)
         self.assertTrue(payload["errors"])
@@ -139,7 +150,7 @@ class AddFindingTest(_Fixture):
 
 class FinishTest(_Fixture):
     def test_zero_findings_is_a_normal_exit(self):
-        code, payload = _run(W_FINISH, *self.ids())
+        code, payload = _run(W_FINISH, *self.ids(), stdin="[]")
         self.assertEqual((code, payload), (0, {}))
         code, payload = self.resolve_findings()
         self.assertEqual(code, 0)
@@ -155,10 +166,42 @@ class FinishTest(_Fixture):
         self.assertEqual(code, 2)
 
     def test_second_seal_fails(self):
-        _run(W_FINISH, *self.ids())
-        code, payload = _run(W_FINISH, *self.ids())
+        _run(W_FINISH, *self.ids(), stdin="[]")
+        code, payload = _run(W_FINISH, *self.ids(), stdin="[]")
         self.assertEqual(code, 1)
         self.assertTrue(payload["errors"])
+
+    def test_missing_or_invalid_batch_cannot_make_a_normal_result(self):
+        valid = {
+            "body": '改行\nと "引用符" と `記号`',
+            "location": [f"{self.target}:1"],
+        }
+        second = {"body": "二件目", "location": ["位置未確定"]}
+        invalid = dict(valid, body="")
+        for stdin in ("", "[", json.dumps([valid, invalid])):
+            with self.subTest(stdin=stdin):
+                code, payload = _run(W_FINISH, *self.ids(), stdin=stdin)
+                self.assertEqual(code, 1)
+                self.assertTrue(payload["errors"])
+                self.assertFalse(self.findings_path().exists())
+                self.assertEqual(self.resolve_findings()[0], 1)
+        code, payload = _run(W_FINISH, *self.ids(), stdin=json.dumps([valid, second]))
+        self.assertEqual((code, payload), (0, {}))
+        code, payload = self.resolve_findings()
+        self.assertEqual(code, 0)
+        findings = json.loads(Path(payload["path"]).read_text(encoding="utf-8"))
+        self.assertEqual(
+            findings,
+            {
+                "findings": [{"finding_id": 1, **valid}, {"finding_id": 2, **second}],
+                "exit": "0",
+            },
+        )
+
+    def test_legacy_partial_result_cannot_be_sealed_as_zero(self):
+        self.assertEqual(self.add("本文", f"{self.target}:1")[0], 0)
+        self.assertEqual(_run(W_FINISH, *self.ids(), stdin="[]")[0], 1)
+        self.assertEqual(self.resolve_findings()[0], 1)
 
 
 class AbortTest(_Fixture):

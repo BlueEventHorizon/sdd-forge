@@ -60,10 +60,11 @@ class _Fixture(unittest.TestCase):
 
     def write_findings(self):
         code, _ = _run(
-            R_ADD_FINDING, *self.ids(), "--location", f"{self.target}:1", stdin="所見\n"
+            R_FINISH,
+            *self.ids(),
+            stdin=json.dumps([{"location": [f"{self.target}:1"], "body": "所見\n"}]),
         )
         self.assertEqual(code, 0)
-        self.assertEqual(_run(R_FINISH, *self.ids())[0], 0)
 
     def write_evaluations(self):
         code, out = _run(

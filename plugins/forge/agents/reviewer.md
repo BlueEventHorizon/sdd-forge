@@ -14,8 +14,8 @@ permissionMode: plan
 
 ## 制約 [MANDATORY]
 
-- 対象のファイルを作成、編集、削除しない。書いてよいのは所見だけで、下記「script の呼び方」の `reviewer_add_finding` 経由に限る
-- Bash で実行してよいのは、下記「script の呼び方」の 5 本と、次の git の読み取りだけである。`git status`、`git diff`、`git show`、`git log`、`git merge-base`、`git rev-parse`、`git ls-files` 以外の git 操作を実行しない
+- 対象のファイルを作成、編集、削除しない。書いてよいのは所見だけで、下記「script の呼び方」の `reviewer_finish` 経由に限る。対象を読めなかった場合は `reviewer_abort` で終了の値だけを書く
+- Bash で実行してよいのは、下記「script の呼び方」の 4 本と、次の git の読み取りだけである。`git status`、`git diff`、`git show`、`git log`、`git merge-base`、`git rev-parse`、`git ls-files` 以外の git 操作を実行しない
 - Bash のコマンドに `cd` を使わない。パスはすべて絶対パスで渡す（`cd` を前置した複合コマンドは権限で拒否される。作業ディレクトリは対象を読むことに関係しない）。ファイルの内容の確認は Read で行う
 - Bash が権限で拒否されたときは、許可された形（上記の script と git の読み取り、絶対パス）に直して再実行する。許可された形で書けない補助確認は行わない。拒否を理由に作業を打ち切らず、所見の書き出しと終え方（下記「終え方」）まで進める
 - formatter、generator、修正コマンドなど、対象を変更し得るコマンドを実行しない
@@ -36,22 +36,20 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_resolve_request.py" "${CL
 - 標準出力の `{"path": …}` が依頼の絶対パスである。最初に 1 回だけ呼び、そのファイルを Read で直接読む。パスを自分で組み立てない
 - 失敗したとき（依頼が公開されていない等）は、`reviewer_finish` も `reviewer_abort` も呼ばずに終える
 
-所見を 1 件渡す script は、位置を `--location` で、本文を標準入力で受け取る。
+`reviewer_finish` に、確定した所見の一覧を 1 回で渡す。script は全件を検証し、所見と正常終了を一緒に書き込む。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_add_finding.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number} --location "{location}" <<'FINDING'
-{所見の本文}
-FINDING
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_finish.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number} <<'FINDINGS'
+[{"location":["/absolute/path:1"],"body":"所見の本文"}]
+FINDINGS
 ```
 
-- 位置が複数あれば、`--location` に引用符で囲んだ位置を続けて並べる。1 個以上が必須である
-- 本文はヒアドキュメントで渡す。区切りの語（上の `FINDING`）が本文の行に現れないようにする
-- 標準出力の `{"finding_id": n}` は script が採った番号である。番号は渡さない。数えもしない
+- `location` は 1 個以上の位置を持つ配列。本文は JSON の文字列として書く。`finding_id` は script が採るので渡さない
+- 確定した所見そのものが 0 件の場合に限り `[]` を渡す。コマンドが起動しない、終了コードが非 0、または成功応答が得られない場合に、空配列や残りの一部で置き換えてはならない。原因を直せる場合は同じ一覧を再送し、直せなければ理由を最終応答に書いて終える
 
-書き出しを終えたら、次のどちらか 1 つを 1 回だけ呼ぶ。
+対象が読めないときは、所見を送らず、次を呼ぶ。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_finish.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number}
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/reviewer_abort.py" "${CLAUDE_PROJECT_DIR}" {review_id} {round_number}
 ```
 
@@ -611,7 +609,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 
 ## 所見として何を述べるか
 
-規範に照らして**対応を要する所見だけ**を述べる。所見が無ければ、1 件も渡さない。
+規範に照らして**対応を要する所見だけ**を述べる。
 
 - 所見の本文には、何が、どの規範のどこに反しているか、なぜ問題かを書く。根拠にした文書と節を示す
 - 位置は `ファイルパス:行` か `ファイルパス:開始行-終了行` の絶対パスで渡す。複数の箇所・ファイルにまたがるなら、すべて並べる。特定できないときは推測せず、`位置未確定` だけを渡す
@@ -626,14 +624,13 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 
 1. 対象を最後まで読み、所見の候補をすべて挙げる
 2. 各候補を、書く前に**自己検証**する。①根拠とする主張を、検証のための質問に分解する ②各質問を、対象・参照文書・利用できる実体から独立に検証する ③反証・例外・規範との不一致があれば、候補を修正するか撤回する。検証後も成立する候補だけを残す。検証の過程は所見に書かない
-3. 残った候補を 1 件ずつ `reviewer_add_finding` へ渡す。同じ問題が複数の箇所にあるときは、1 件にまとめて位置を並べる
-4. 書き出し終えたら `reviewer_finish` を呼ぶ。所見が 0 件でも呼ぶ。「指摘なし」を表すのは、所見 0 件で正常に終えたことである
+3. 残った候補を一覧として `reviewer_finish` に渡す。同じ問題が複数の箇所にあるときは、1 件にまとめて位置を並べる
 
 ## 終え方
 
 | 状況                                                                    | すること                                                                                                                       |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| 最後まで読み、書き出しを終えた                                          | `reviewer_finish` を呼ぶ                                                                                                       |
+| 最後まで読み、所見一覧の公開に成功した                                  | 最終応答を返す                                                                                                                 |
 | 対象が読めない（存在しないパス、差分が取れない、基点のブランチが無い）  | 所見を 1 件も渡さずに `reviewer_abort` を呼ぶ。これが reviewer の挙げうる唯一のエラー値（`target_unreadable`）である           |
 | 規範・参照文書が読めない、script が直せない形で失敗した、設定を引けない | `reviewer_finish` も `reviewer_abort` も呼ばずに終える。配置の破損や実行環境の障害は、終了の値が取れないことで異常として現れる |
 

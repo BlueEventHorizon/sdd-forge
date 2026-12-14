@@ -95,7 +95,6 @@ class AgentReviewTest(unittest.TestCase):
         expected = {
             "agents/reviewer.md",
             "scripts/review/reviewer_resolve_request.py",
-            "scripts/review/reviewer_add_finding.py",
             "scripts/review/reviewer_finish.py",
             "scripts/review/reviewer_abort.py",
             "scripts/review/resolve_review_docs.py",
@@ -125,7 +124,6 @@ class AgentReviewTest(unittest.TestCase):
             "他の Agent または Skill を起動しない",
             "外部サービスへ書き込まない",
             "`git status`、`git diff`、`git show`、`git log`、`git merge-base`、`git rev-parse`、`git ls-files`",
-            "reviewer_add_finding",
             "reviewer_finish",
             "reviewer_abort",
         ):
@@ -172,7 +170,6 @@ class AgentReviewTest(unittest.TestCase):
     def test_reviewer_keeps_common_reply_contract(self):
         """所見は script 経由で渡し、位置の表記と終了の値の呼び分けを述べていること。"""
         for phrase in (
-            "reviewer_add_finding",
             "reviewer_finish",
             "reviewer_abort",
             "ファイルパス:行",

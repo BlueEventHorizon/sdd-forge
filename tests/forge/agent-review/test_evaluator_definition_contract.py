@@ -86,8 +86,11 @@ class EvaluatorDefinitionContractTest(unittest.TestCase):
         )
         review_id = json.loads(completed.stdout)["review_id"]
         for script, extra, stdin in (
-            ("reviewer_add_finding.py", ["--location", f"{target}:1"], "所見\n"),
-            ("reviewer_finish.py", [], ""),
+            (
+                "reviewer_finish.py",
+                [],
+                json.dumps([{"location": [f"{target}:1"], "body": "所見\n"}]),
+            ),
         ):
             subprocess.run(
                 [

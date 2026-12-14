@@ -153,6 +153,32 @@ class ResolveUnitsTest(unittest.TestCase):
         )
         self.assertNotIn("evaluations", unit)
 
+    def test_unavailable_evaluation_does_not_assert_agent_has_stopped(self):
+        self.complete_all()
+        evaluation = self.base / "rev-b" / "1" / "evaluate_result.json"
+        evaluation.unlink()
+        for state, expected in (
+            ("missing", "評価の結果がありません"),
+            ("unsealed", "評価の結果が封緘されていません"),
+        ):
+            with self.subTest(state=state):
+                if state == "unsealed":
+                    self.write_result("rev-b", evaluation.name, {"evaluations": []})
+                code, payload, _ = self.resolve()
+                self.assertEqual(code, 1)
+                self.assertNotIn("actionable_total", payload)
+                self.assertEqual(
+                    payload["errors"],
+                    [
+                        f"unit_index=2 review_id=rev-b {side}: {expected}: round_number=1"
+                        for side in ("evaluations", "actionable")
+                    ],
+                )
+        self.complete("rev-b", ["valid"])
+        code, payload, _ = self.resolve()
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["actionable_total"], 2)
+
     def test_lists_failures_of_every_unit(self):
         self.write_roster()
         self.complete("rev-a", ["valid"])

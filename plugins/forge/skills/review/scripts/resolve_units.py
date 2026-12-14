@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """単位の一覧の全単位について、所見・評価の結果を読み出せるかを判定し、パスと件数を返す（DES-066 §3.15 M-20・M-21）。
 
+呼び出し元が全単位の完了を確認してから呼ぶ。この script は agent の実行状態を判定しない。
+
 ``roster.json`` の各単位（``unit_index`` の昇順）について、既存の ``body_resolve_findings.py``・
 ``body_resolve_evaluations.py``・``count_actionable.py`` を ``<project_root> <review_id> <round_number>``
 で呼ぶ。1 つの単位・1 つの側が失敗しても残りを続けて判定し、失敗を全部集める。全単位を ``units``

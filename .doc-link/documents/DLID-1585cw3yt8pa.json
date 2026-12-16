@@ -1,24 +1,24 @@
 {
-  "applied_hash": "1cac4ec247b3b2594062c3a253d4081dd94c66e33eb82e8988d67cd3bbd9af70",
-  "content_hash": "1cac4ec247b3b2594062c3a253d4081dd94c66e33eb82e8988d67cd3bbd9af70",
+  "applied_hash": "618a93ce7c91e64ef31f77fd9e2c6e3b6d6daf57dea1dd3fb841fea587db2584",
+  "content_hash": "618a93ce7c91e64ef31f77fd9e2c6e3b6d6daf57dea1dd3fb841fea587db2584",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
-    "/forge:start-plan",
-    "forge:plan-strategist",
+    "start-plan",
+    "計画書",
     "実装戦略",
-    "計画書更新",
-    "strategy_exchange.py",
-    "write_plan.py",
-    "trace_links.py",
-    "design_section_ids",
-    "required_documents",
-    "完全性チェック"
+    "plan-strategist",
+    "strategy_exchange",
+    "タスク粒度",
+    "完全性チェック",
+    "トレーサビリティ",
+    "差分開発",
+    "orchestrator"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
-  "purpose": "設計書をもとに実装戦略を策定し、タスクを抽出して計画書を新規作成・更新する /forge:start-plan の工程、役割分担、出力の検証を定義する。",
+  "purpose": "/forge:start-plan が設計書から実装戦略を策定し、タスクを抽出して計画書を作成する流れ（Agent への委譲、受け渡し、各 Phase、設計原則）を定める設計書。",
   "references": [
     {
       "check": {
@@ -101,24 +101,6 @@
   ],
   "sections": [
     {
-      "content_hash": "0aaa13a46d310de086b00b89a9a06e077f3195e3dd5d36f4c968574e690dc1f0",
-      "heading": "4. 設計原則",
-      "position": 13,
-      "section_id": "DLID-bzn0chka2s5q"
-    },
-    {
-      "content_hash": "2c8d5ef6ebcc104ed6cca478e62f53bbfd800f84cd245387299b2b4dbcdf6bab",
-      "heading": "Phase 4: 計画書の作成・更新",
-      "position": 10,
-      "section_id": "DLID-9gebcqqx39a4"
-    },
-    {
-      "content_hash": "410a3b61ec80bb44f154ceb499aa45a7cde2b3997a2bc1f9e73e5c724bf1d9d2",
-      "heading": "3. フェーズ詳細",
-      "position": 5,
-      "section_id": "DLID-ak08wk3hkraz"
-    },
-    {
       "content_hash": "4ca7584cc95ffb7f3043980da37eeb73e3a6fe8f6c520f0bd228525bbd590665",
       "heading": "前提確認フェーズ [MANDATORY]",
       "position": 6,
@@ -143,10 +125,16 @@
       "section_id": "DLID-10n4ke3bkt22"
     },
     {
-      "content_hash": "70af7005a69b6f149e4475f041d9e93ac65d00b4ac62f1611111892b644194de",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
+      "content_hash": "59353443c68d5a6e8ea3fb59aeea2cd48c6016ed72e86c9a6944d93df7b0e5ee",
+      "heading": "タスクは Agent 実行単位で分割 [MANDATORY]",
+      "position": 14,
+      "section_id": "DLID-6p5tttv2ejmx"
+    },
+    {
+      "content_hash": "650a2d211fa3482c0bcd1f7dc2b320827261e6f66fe6df175b59cfd7210cb733",
+      "heading": "3. フェーズ詳細",
+      "position": 5,
+      "section_id": "DLID-ak08wk3hkraz"
     },
     {
       "content_hash": "7902b53c263ff03d8a5069524d0de0b581ab32cf76b2dd15cd5ce307bf9064ce",
@@ -159,6 +147,12 @@
       "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
       "position": 9,
       "section_id": "DLID-dnrsdv26yzjb"
+    },
+    {
+      "content_hash": "8c7d4525bb03bce2bc66b564def8baca624ef44665f907424bb79cbb9dcf87c8",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "a9fc3ec0dc6e94928b7769b9eba78d2b45badf98d2b62bd5523a4879153ab6ac",
@@ -185,12 +179,6 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
-      "content_hash": "c010bfec71579d35c6bfbb1f69c3f762ef2553d3c375c5a8950dcf5184423a8e",
-      "heading": "タスクは Agent 実行単位で分割 [MANDATORY]",
-      "position": 14,
-      "section_id": "DLID-6p5tttv2ejmx"
-    },
-    {
       "content_hash": "ea7efe0932c91f3663a7419c87533b16efc854f5fc398a754be9dcb4b791e2a3",
       "heading": "Phase 1: コンテキスト収集 [MANDATORY]",
       "position": 7,
@@ -203,6 +191,18 @@
       "section_id": "DLID-yk1afykxtqtw"
     },
     {
+      "content_hash": "ee9065774d6dd63ea79052a34bdf77fbddcbcde0ec4685aec9289dd7bc04798c",
+      "heading": "Phase 4: 計画書の作成・更新",
+      "position": 10,
+      "section_id": "DLID-9gebcqqx39a4"
+    },
+    {
+      "content_hash": "f03247cc8739c3413762fb6ab76f15bc3b2d4b514e04ae5c557473bebf56bd45",
+      "heading": "4. 設計原則",
+      "position": 13,
+      "section_id": "DLID-bzn0chka2s5q"
+    },
+    {
       "content_hash": "f94eb88079000afb23044d8a9970127aad1920be1f8161b6f84e22a68168a6c8",
       "heading": "5. 次ステップの案内",
       "position": 17,
@@ -210,19 +210,24 @@
     }
   ],
   "summary": [
-    "オーケストレータが仕様書とルールを検索し、必須の設計書と任意の要件定義書を読み、関連する既存仕様を収集する。",
-    "feature_type: temporary-feature を文書から判定し、差分開発の戦略書に既存実装と新仕様の不一致および各項目の処置を記す。",
-    "forge:plan-strategist は依頼に挙がった文書と既存コードを読み、依頼が指定する戦略書だけを書く。",
-    "strategy_exchange.py が output_dir と feature を識別値として依頼と終了の値を仲介し、成否にかかわらず記録を片付ける。",
-    "戦略書は計画書に進む前にユーザー承認を得る。更新時は既存計画書の反映状況、未着手タスク、完了済みタスクとの整合性を確かめる。",
-    "戦略に基づき 1 Agent で完結する単位にタスクを分け、戦略書を required_files、入力文書が指す用語集を required_documents に含める。",
-    "design_section_ids と required_documents の識別子を検証し、trace_links.py で漏れを調べて、write_plan.py で計画書を書き出す。",
-    "作成差分を /forge:review でレビューし、/forge:update-db-specs で索引を更新して、/anvil:commit による commit/push の確認に進む。"
+    "概要: 文書取得、実装戦略策定、タスク抽出・分割、計画書作成、AIレビュー、人間承認の流れ",
+    "Agent への委譲: 実装戦略はカスタム Agent forge:plan-strategist、AIレビューは /forge:review。文書収集は orchestrator が直接行う",
+    "Agent との受け渡し: 識別値 output_dir と feature、依頼 JSON、戦略書、終了の値、片付けの規則",
+    "strategy_exchange.py の 4 サブコマンド（open / request-path / finish / check）の動作と呼ぶ主体",
+    "フローチャート: 前提確認から Phase 1〜5、update-db-specs、commit までの全体の流れ",
+    "Phase 1〜2: 要件定義書・設計書・ルールの検索と読み込み、追加開発の判定、関連する既存仕様書の検索",
+    "Phase 3: 実装戦略の策定、戦略書のユーザー承認、差分開発型での処置",
+    "Phase 4〜5: 計画書の作成・更新、タスク粒度、完全性チェック、AIレビュー、完了処理",
+    "設計原則: タスクは Agent 実行単位で分割、トレーサビリティの確保、更新モードの既存資産確認",
+    "次ステップの案内: /forge:start-implement {feature}"
   ],
   "tasks": [
-    "/forge:start-plan の新規作成・更新フローを実装、変更、レビューする。",
-    "実装戦略を委譲する Agent とオーケストレータの受け渡し、承認、失敗時の処理を確認する。",
-    "計画タスクの粒度、必読資料、設計とのトレーサビリティ、完全性チェックを確認する。"
+    "/forge:start-plan スキルの設計・改修",
+    "計画書の作成・更新ワークフローの実装",
+    "forge:plan-strategist Agent の改修",
+    "strategy_exchange.py の変更・レビュー",
+    "タスク抽出・分割と完全性チェックの設計",
+    "計画書のトレーサビリティ（design_section_ids）の設計"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

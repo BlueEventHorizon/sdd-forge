@@ -118,6 +118,6 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 [additive-development-spec]: additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
 [additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
-[design-method]: design_method.md "5c9f38129917 DLID-pdvdjb49qpr4"
+[requirement-format]: requirement_format.md "7047807ba320 DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "4a2a902c56b1 DLID-pdvdjb49qpr4"
 [plan-type]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
-  "content_hash": "75497b55b814bdcb01ef1bae27d8b7fe1bc984919b9247b7c92250e3009c7903",
+  "applied_hash": "268e4dfeff871f6af43d4fafab2d6c5165c416251087819590953f8b4d9d8e32",
+  "content_hash": "268e4dfeff871f6af43d4fafab2d6c5165c416251087819590953f8b4d9d8e32",
   "doc_link_id": "DLID-3bmft1apetsm",
   "keywords": [
     "agent-review",
     "reviewer",
     "read-only",
-    "可用性検査",
     "retains_context",
+    "可用性検査",
     "1 ラウンド 1 Agent",
-    "review_id",
-    "非永続性",
-    "外部依存",
-    "fail closed"
+    "履歴非対応",
+    "fail closed",
+    "レビューバックエンド",
+    "外部依存の排除"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-  "purpose": "forge プラグイン単体でレビューを利用できるよう、同梱の read-only カスタム Agent reviewer を実行主体とする agent-review バックエンドの可用性、役割および非永続性の要件を定める。",
+  "purpose": "外部依存なしで動く agent-review バックエンドの要件を定める。read-only の reviewer Agent、1 ラウンド 1 Agent、可用性検査、retains_context の申告、履歴非対応、fail closed を規定する。",
   "references": [
     {
       "check": {
@@ -26,12 +26,12 @@
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md",
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
-      "target_section_id": null
+      "target_section_id": "DLID-rg6pyvdzt9z1"
     },
     {
       "check": {
@@ -40,20 +40,27 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-tgyfygv11b5m"
     }
   ],
   "sections": [
-    {
-      "content_hash": "0140ded4e8f0e88c805854e1f26566323ad41b7ef04840a477a378672175d5e2",
-      "heading": "1. 背景と目的",
-      "position": 1,
-      "section_id": "DLID-qcs4gh1gyp7n"
-    },
     {
       "content_hash": "06ca791b09f29e1087f50648270c88b16d74c5738104bcbcda39c48b0d7883df",
       "heading": "4. 非機能要件",
@@ -67,16 +74,16 @@
       "section_id": "DLID-79xpgntmyf5k"
     },
     {
+      "content_hash": "2114b69d5d8eb3d328700ed30f66536463f649391cf035538b2dec8b0a6bae0c",
+      "heading": "3.2 1 ラウンド 1 Agent [CRITICAL]",
+      "position": 7,
+      "section_id": "DLID-mh9ffqf4s4fx"
+    },
+    {
       "content_hash": "2453de15297faba21092beb63b7c37c9e6db2672de31bddb49548905f5f44729",
       "heading": "3.4 履歴非対応 [CRITICAL]",
       "position": 9,
       "section_id": "DLID-dqwr8a58ab1k"
-    },
-    {
-      "content_hash": "263e9342a240df9414ba92d46cfa8eb5fbf261dc0ba645fe0f6c0e8bebba0f64",
-      "heading": "3. 機能要件",
-      "position": 5,
-      "section_id": "DLID-ty0msghbet5x"
     },
     {
       "content_hash": "2e477829a1dc4891cd049c886d53cd1aa2b40796a26b536cf59f03294252a4a5",
@@ -109,7 +116,13 @@
       "section_id": "DLID-31vdqj9fys9h"
     },
     {
-      "content_hash": "758f39cdaf3920c7e674de8509e8c52a0f393d1506bca94734e21a767dbbf47f",
+      "content_hash": "7ee29cdc3b312df44094443b05e858685461d68d776ab4b80f0b9a2f4266e2fd",
+      "heading": "3. 機能要件",
+      "position": 5,
+      "section_id": "DLID-ty0msghbet5x"
+    },
+    {
+      "content_hash": "82892948711479a4fd2d76cc8e8977ccd2c3653fda42ae90c655060bea8f746c",
       "heading": "REQ-016 agent-review バックエンド",
       "position": 0,
       "section_id": "DLID-5jcxtvv9k65q"
@@ -119,12 +132,6 @@
       "heading": "対象",
       "position": 3,
       "section_id": "DLID-9b8a30w44dmn"
-    },
-    {
-      "content_hash": "b510056801da602868b518ef949e092c579ba856ef0a3d7c99afa6766044ae0c",
-      "heading": "3.2 1 ラウンド 1 Agent [CRITICAL]",
-      "position": 7,
-      "section_id": "DLID-mh9ffqf4s4fx"
     },
     {
       "content_hash": "d9aa898b27a9442ff171732dc4776aac5e59285402dec93bd8720b8934d967a6",
@@ -139,6 +146,12 @@
       "section_id": "DLID-0drhsb4j2nsj"
     },
     {
+      "content_hash": "df62b607c36441a17e6e2b3b4679ca65e0df371fbba192a6d2178df1ca1e149b",
+      "heading": "1. 背景と目的",
+      "position": 1,
+      "section_id": "DLID-qcs4gh1gyp7n"
+    },
+    {
       "content_hash": "e8fbd386018e0097daf511f984907d40866ca77ac4507ade658bffafd968c0cb",
       "heading": "3.1 read-only レビュア [MANDATORY]",
       "position": 6,
@@ -146,19 +159,23 @@
     }
   ],
   "summary": [
-    "reviewer の役割をレビュー判断に限定し、成果物や git の状態の変更、外部への書き込みを禁じ、所見は専用 script を介してのみ書き出す。",
-    "レビュー本体がラウンドごとに新しい reviewer を起動し、前ラウンドの Agent コンテキストを引き継がない。",
-    "依頼の公開前に、reviewer の定義、read-only の役割指示とツール制約、必要な script と文書を副作用なく検査する。",
-    "全条件がそろった場合だけ利用可能とし、retains_context を false と申告する。確認できない場合は不足理由を条件ごとに返し、Agent を起動しない。",
-    "レビュー履歴を永続化せず、継続を求められた場合はレビュー本体が新しい review_id で新規レビューを開始する。",
-    "forge プラグインとホストのカスタム Agent 実行機能だけを前提とし、DB、履歴ファイル、常駐プロセス、再利用セッションを作成しない。",
-    "reviewer の起動と所見の受け渡しはレビュー本体の責務とし、対象の修正やバックエンド間の自動フォールバックは対象外とする。"
+    "背景と目的: 外部ツールや常駐セッションを要さず、同梱の read-only カスタム Agent reviewer で REQ-013 のバックエンド契約を満たす",
+    "スコープ: 可用性検査、reviewer の read-only 性、retains_context が false である申告を対象とする",
+    "対象外: reviewer の起動と所見の受け渡し、対象の修正、セッション継続、履歴の保存、人間の途中介入、自動フォールバック",
+    "read-only レビュア: ファイル変更、git 変更、外部書き込み、成果物を変えるコマンドの実行を禁止し、所見は専用 script だけで書き出す",
+    "1 ラウンド 1 Agent: ラウンドごとに新しい Agent を起動し、前ラウンドのコンテキストを継承しない",
+    "可用性検査: reviewer の定義、read-only の制約と指示、script と文書の存在を副作用なく検査し、不足は条件ごとに説明する",
+    "履歴非対応: 履歴を永続化せず、同一 review_id での再開経路を持たない。継続は新しい review_id で行う",
+    "非機能要件: 非永続性、外部依存の排除、fail closed",
+    "受け入れ基準: 2 ラウンドで異なる Agent が起動されること、ツール制約、検査結果、retains_context の申告、資源が残らないこと"
   ],
   "tasks": [
-    "agent-review バックエンドの可用性検査と利用不可時の説明を設計・検証する",
-    "reviewer の役割定義とツール制約が read-only の要件を満たすか確認する",
-    "ラウンドをまたぐ Agent の非再利用、履歴の非永続性、外部依存の排除を受け入れ基準に照らして検証する",
-    "レビュー本体とバックエンドの責務分担を確認する"
+    "agent-review バックエンドの設計・実装",
+    "reviewer Agent の役割定義とツール制約の作成・変更",
+    "レビューバックエンドの可用性検査の実装",
+    "レビュー機能のバックエンド契約（retains_context）の確認",
+    "agent-review 要件の文書レビュー",
+    "受け入れ基準に基づくテスト作成"
   ],
   "title": "REQ-016 agent-review バックエンド"
 }

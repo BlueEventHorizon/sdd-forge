@@ -8,7 +8,7 @@ doc_link_id: DLID-3bmft1apetsm
 
 既定のレビューを開始するために、外部ツール、メッセージ DB、常駐セッションを準備する必要があると、プラグイン単体での利用が成立しない。
 
-`agent-review` は、プラグインに同梱した read-only カスタム Agent `reviewer` をレビュー実行主体とし、外部依存なしでバックエンドの契約（可用性検査と `retains_context` の宣言。[REQ-013][req-013] FNC-1318）を満たす。ラウンドを越える状態を持たず、レビュー対象の変更、履歴の保存、常駐資源の管理を行わない。
+`agent-review` は、プラグインに同梱した read-only カスタム Agent `reviewer` をレビュー実行主体とし、外部依存なしでバックエンドの契約（可用性検査と `retains_context` の宣言。[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）を満たす。ラウンドを越える状態を持たず、レビュー対象の変更、履歴の保存、常駐資源の管理を行わない。
 
 reviewer の起動と所見の受け渡しは、レビュー本体が直接行う（[REQ-029][req-029]）。
 
@@ -44,7 +44,7 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 ### 3.2 1 ラウンド 1 Agent [CRITICAL] DLID-mh9ffqf4s4fx
 
-`reviewer` は、ラウンドごとに新しい Agent として起動される（起動するのはレビュー本体。REQ-029 FNC-302）。Agent は 1 ラウンドの結果を書き出した時点で役割を終え、次ラウンドへ再利用しない。
+`reviewer` は、ラウンドごとに新しい Agent として起動される（起動するのはレビュー本体。[REQ-029 入力は `review_id` と `round_number` で受け渡す][DLID-tgyfygv11b5m]）。Agent は 1 ラウンドの結果を書き出した時点で役割を終え、次ラウンドへ再利用しない。
 
 各ラウンドの `reviewer` は、そのラウンドで読む依頼と、そこから明示的に参照される対象・規範だけを根拠に判定する。前ラウンドの Agent コンテキストを暗黙に継承しない。
 
@@ -88,5 +88,6 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 なし。
 
-[req-013]: ../../forge/requirements/REQ-013_review_policy.md "c60428798072 DLID-yg0c67zs3zky"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "0cfa0f200a83 DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
+[DLID-rg6pyvdzt9z1]: ../../forge/requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
+[DLID-tgyfygv11b5m]: ../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"

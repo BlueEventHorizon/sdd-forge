@@ -136,6 +136,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths 
 - **`${CLAUDE_PLUGIN_ROOT}/docs/spec_design_boundary_spec.md`** — 要件・設計の境界ガイド
 - **`${CLAUDE_PLUGIN_ROOT}/docs/spec_priorities_spec.md`** — 要件・設計で優先する価値観（構造品質の定量化禁止など）
 - **`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`** — 文書スタイル指針（タグ・見出し・参照記法・用語）
+- **`${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md`** — 文書の管理規範（識別・参照・連鎖・発見）
 
 ---
 
@@ -176,7 +177,7 @@ Skill ツールで `/forge:query-db-rules {feature} 設計` を起動し、設�
 
 Step 1 の承認後、設計書ファイルを作り、以降の成果物はこのファイルに書く。
 
-設計 ID はプロジェクトのルールに従う（ルールがない場合は `DES-XXX` 形式を推奨）。必ず `Skill` ツールで `next-spec-id` を、`args` を `DES ADR,DES` として呼び、次の連番を取得する（第 1 引数が発行するプレフィックス、第 2 引数が通し番号を共有するプレフィックス）。手動での番号決定は禁止。
+`Skill` ツールで `next-spec-id` を、`args` を `DES ADR,DES` として呼び、次の連番を取得する（第 1 引数が発行するプレフィックス、第 2 引数が通し番号を共有するプレフィックス）。
 
 返された `next_id` をファイル名・設計 ID として使用する。`duplicates` が空でない場合は警告を表示する（`duplicates` には「異なるファイルが同じ ID / 共有番号を主張している」実際の衝突のみが報告される。同一履歴由来の複数ブランチ出現はノイズとして除外済みのため、空でなければ必ずユーザーに提示する）。
 

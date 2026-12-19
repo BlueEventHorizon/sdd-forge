@@ -13,7 +13,7 @@ doc-link の SKILL を呼んで実行する。検索基盤（doc-db か ToC）�
 
 本設計が所有するのは、4 SKILL の抽象（スキル一覧・引数・出力契約・SKILL 契約）である。
 doc-link との接し方と各経路の処理は [DES-057][des-057] が所有する。
-設定ファイルの入れ物の規約は DES-061 が所有する。
+設定ファイルの入れ物の規約は [DES-061][des-061] が所有する。
 
 ---
 
@@ -67,7 +67,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 応答の先頭は `Required documents:` 形式のパスリスト（プロジェクトルート相対）。この形式は script が構築し、
 SKILL は自分で組み立てない（DLID-0s750xdjzg2m、DLID-0yq52qcna3hd、DLID-n8d8fqs0gzgd）。
-この形式は検索基盤によらない（NFR-002 の互換性は [REQ-014][req-014] が規定する）。
+この形式は検索基盤によらない（[REQ-014 後方互換性][DLID-0yq52qcna3hd]）。
 
 ### SKILL 契約 [MANDATORY] DLID-t4aqg7pynjpc
 
@@ -131,5 +131,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "5887a0b2f591 DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "4af40f3fb862 DLID-0nfgax46wehg"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "c321fe2e12a9 DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "fdd6a6d42e50 DLID-0nfgax46wehg"
+[DLID-0yq52qcna3hd]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
+[des-061]: DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"

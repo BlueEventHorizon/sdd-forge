@@ -1,24 +1,22 @@
 {
-  "applied_hash": "1fe6b5d5aa31d206017882f91f88c0199edeb83eb421b911f86e1bd367c72985",
-  "content_hash": "1fe6b5d5aa31d206017882f91f88c0199edeb83eb421b911f86e1bd367c72985",
+  "applied_hash": "52abca69598fd2ce6c0ed6e0f70fa1daafa8d8a8a13250b49c950a0e6384caf1",
+  "content_hash": "52abca69598fd2ce6c0ed6e0f70fa1daafa8d8a8a13250b49c950a0e6384caf1",
   "doc_link_id": "DLID-4wn8sb8y1f80",
   "keywords": [
-    "error handling",
-    "silent fallback",
+    "エラーハンドリング",
+    "サイレントフォールバック",
     "except Exception",
-    "exception catching",
-    "internal bug",
-    "external-cause error",
-    "pure function",
-    "error reporting",
-    "propagate exceptions",
-    "Python scripts"
+    "外部要因エラー",
+    "内部バグ",
+    "純粋関数",
+    "例外の伝播",
+    "バグ隠蔽"
   ],
   "last_check": {
     "result": "success"
   },
-  "path": "docs/specs/common/requirements/COMMON-REQ-002_error_handling_policy.md",
-  "purpose": "Defines the error handling policy that forbids silent fallbacks hiding internal bugs and permits catching only external-cause errors with specific exception types.",
+  "path": "docs/specs/common/requirements/REQ-042_error_handling_policy.md",
+  "purpose": "例外処理で不具合を隠蔽することを防ぐため、サイレントフォールバックを禁止し、キャッチを外部要因のエラーに限る方針を定める。",
   "references": [
     {
       "check": {
@@ -60,16 +58,16 @@
       "section_id": "DLID-cz46ayq7h2k0"
     },
     {
-      "content_hash": "3637330a3a8941172950d7813dec46af717298fd346103f98ca5059b24a11128",
-      "heading": "COMMON-REQ-002: エラーハンドリングポリシー要件定義書",
-      "position": 0,
-      "section_id": "DLID-z46jypeanhsk"
-    },
-    {
       "content_hash": "41583e13be4a934acb87eb14d11ec6d9cb6edc21918a6e296445428991368d0d",
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-p43yb503sb0z"
+    },
+    {
+      "content_hash": "602effdde4edb20dff507ef699b2163e871f9697239662a5c8080960dd6510ac",
+      "heading": "REQ-042: エラーハンドリングポリシー要件定義書",
+      "position": 0,
+      "section_id": "DLID-z46jypeanhsk"
     },
     {
       "content_hash": "648275fd496944d2ad00a3eec373fed7cb70b4d77348ede3634d3a640960a4d9",
@@ -90,6 +88,12 @@
       "section_id": "DLID-daxvqr7qcjz2"
     },
     {
+      "content_hash": "a6856f8e76aa30ad4ee0fbfb5f2f742925dc91bef25d0bcca016a5b39c5bcdda",
+      "heading": "適用済み箇所",
+      "position": 16,
+      "section_id": "DLID-3f0bxhhh0zd4"
+    },
+    {
       "content_hash": "c006af1d77550427c2510695be51b6060a28252963d30c8644acbe247ae52871",
       "heading": "FR-01: 例外キャッチの原則",
       "position": 6,
@@ -100,12 +104,6 @@
       "heading": "背景",
       "position": 3,
       "section_id": "DLID-b2w8fb18430d"
-    },
-    {
-      "content_hash": "d4f2b8914b7a26fc8850226e9742c0c7999d777b5bd4579503a9bac889b95b61",
-      "heading": "適用済み箇所",
-      "position": 16,
-      "section_id": "DLID-3f0bxhhh0zd4"
     },
     {
       "content_hash": "e52effaba177d6889a1e1aee5a170d8160c37e3fed73136e1a11bc8efc0e48df",
@@ -139,23 +137,22 @@
     }
   ],
   "summary": [
-    "Overview and scope: applies to all Python scripts and SKILL.md files",
-    "Terminology: external-cause error, internal bug, silent fallback",
-    "FR-01: catch only external-cause errors; ban bare except and except Exception; propagate internal bugs",
-    "FR-02: allowed catches for file I/O, network errors, type conversion, and HTTP server request handling",
-    "FR-03: caught errors must be reported to the caller; format defined by the script error output rules",
-    "FR-04: pure functions must not use try/except rollback; guarantee behavior with tests",
-    "Design patterns with correct and forbidden Python code examples",
-    "Decision flowchart for handling a raised exception",
-    "Table of versions and places where the policy was already applied"
+    "概要と適用範囲（全 Python スクリプトと SKILL.md）、背景のコミット",
+    "用語定義（外部要因エラー、内部バグ、サイレントフォールバック）",
+    "FR-01 例外キャッチの原則（包括的キャッチの禁止、内部バグは伝播）",
+    "FR-02 許容される例外キャッチ（ファイル I/O、ネットワーク、型変換、HTTP サーバー）",
+    "FR-03 エラー報告（呼び出し元へ届ける、形式は script のエラー出力が定める）",
+    "FR-04 純粋関数の例外はバグであり、ロールバックしない",
+    "設計パターン（正しいパターンと禁止パターンのコード例）",
+    "判断フローチャート",
+    "適用済み箇所の一覧"
   ],
   "tasks": [
-    "Writing or modifying Python scripts that handle exceptions",
-    "Reviewing code for silent fallback or broad except clauses",
-    "Writing SKILL.md instructions involving error handling",
-    "Designing error reporting in plugin scripts",
-    "Implementing pure functions such as migrations",
-    "Writing tests for error handling behavior"
+    "Python スクリプトの例外処理の実装",
+    "try/except を含むコードのレビュー",
+    "SKILL.md のエラー処理の記述",
+    "純粋関数やマイグレーション関数のエラー設計",
+    "サイレントフォールバックの除去"
   ],
-  "title": "COMMON-REQ-002: エラーハンドリングポリシー要件定義書"
+  "title": "REQ-042: エラーハンドリングポリシー要件定義書"
 }

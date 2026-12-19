@@ -8,7 +8,7 @@ doc_link_id: DLID-9byg0qbksas5
 
 ### 1.1 コンテキスト DLID-4d5ynpb3kd0m
 
-従来の関連選定係（`rules-query-worker`）と、DES-001 の内蔵検索に関する記述は、関連選定係に `Bash` を持たせない read-only の設計であり、lint がそれを検査していた。一方、[agent データ受け渡し規範][agent-data-exchange]は、識別値だけを運び、依頼と結果は script が JSON として書き、成否は結果に置かれた終了の値で表すことを求める。この型を使うには、関連選定係が script を呼ぶ手段（`Bash`）を持つ必要がある。
+従来の関連選定係（`rules-query-worker`）と、[DES-001][des-001] の内蔵検索に関する記述は、関連選定係に `Bash` を持たせない read-only の設計であり、lint がそれを検査していた。一方、[agent データ受け渡し規範][agent-data-exchange]は、識別値だけを運び、依頼と結果は script が JSON として書き、成否は結果に置かれた終了の値で表すことを求める。この型を使うには、関連選定係が script を呼ぶ手段（`Bash`）を持つ必要がある。
 
 収集系の agent が成果物を書かず、結果を return value で返す設計が既存の設計書（[DES-022][des-022]）にある。そのため、将来の設計者・AI・reviewer が「read-only に戻し、結果は return value で返せばよい」と提案する見込みが高い。この提案が誤りであることは、コード・ルール・仕様を読むだけでは分からない。
 
@@ -30,9 +30,9 @@ doc_link_id: DLID-9byg0qbksas5
 
 ### 1.3 検討した代替案 DLID-kt22z81n4t27
 
-| 代替案                                                                                                                   | 棄却理由                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（実装戦略・ADR・レビュー）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、DES-072 の reviewer と同じ層（Role 制約と受け渡し係の照合）で支える |
+| 代替案                                                                                                                   | 棄却理由                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（実装戦略・ADR・レビュー）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、[DES-072][des-072] の reviewer と同じ層（Role 制約と受け渡し係の照合）で支える |
 
 ### 1.4 影響 DLID-4rm0pqtv0j81
 
@@ -41,7 +41,8 @@ doc_link_id: DLID-9byg0qbksas5
 - 上記以外に、渡された内容から導ける影響は示されていない
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "cf68b2e36a57 DLID-5h7wqxcknyha"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "8abc04071c1c DLID-rzp2zxe38068"
-[des-090]: ../design/DES-090_builtin_docs_search_design.md "3025e4406c92 DLID-m0zzg6nfe1sf"
-[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "a3ff9ee668e2 DLID-vr7dyvw3y5qz"
+[des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "27d663e18e86 DLID-rzp2zxe38068"
+[des-090]: ../design/DES-090_builtin_docs_search_design.md "4f3930b41fb5 DLID-m0zzg6nfe1sf"
+[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "6972c9f2a005 DLID-vr7dyvw3y5qz"
+[des-001]: ../design/DES-001_forge_query_abstraction_design.md "920e46496982 DLID-d9fpywv4txra"

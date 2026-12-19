@@ -7,14 +7,10 @@ ADR は「その提案は検討済みで、こういう理由で採らなかっ�
 
 検査するもの:
 
-- 参照の実在: マークダウンリンクのリンク先ファイル、リンクに添えた `§X.Y`、
-  および `ADR-NNN §X.Y` 形式の参照の宛先
+- 参照の実在: マークダウンリンクのリンク先ファイルと、リンクに添えた `§X.Y`
 - 書式の維持: feature ごとに 1 つの ADR ファイル、決定ごとの節（`## N.`）と
   4 つの小節（`### N.1`〜`### N.4`）、旧書式（メタデータ表・ステータス履歴節）と
   失効マーカーへの逆戻り
-
-`ADR-NNN §X.Y` は ADR の外（コード・テスト・他の文書）からも書かれうるため、
-リポジトリ全体を走査する。節番号が動けば、そうした参照は宛先を失う。
 
 ADR が 1 件も無い状態では走査対象が空になり、検査はすべて通る。検査ロジックは
 `adr_rules.py` にある。
@@ -25,13 +21,11 @@ ADR が 1 件も無い状態では走査対象が空になり、検査はすべ�
 
 from __future__ import annotations
 
-import re
 import unittest
 from pathlib import Path
 
 from lint import REPO_ROOT
 from lint.adr_rules import (
-    ADR_SECTION_REF_RE,
     SECTION_RE,
     TRAILING_SECTION_RE,
     adr_dirs_with_multiple_files,
@@ -43,10 +37,6 @@ from lint.adr_rules import (
 )
 
 SPECS_DIR = REPO_ROOT / "docs" / "specs"
-
-#: `ADR-NNN §X.Y` 形式の参照を走査する対象。`.claude/` は生成物なので除く。
-CROSS_REF_ROOTS = ("docs", "plugins", "tests", "lint")
-CROSS_REF_SUFFIXES = (".md", ".py", ".sh")
 
 
 def adr_files() -> list[Path]:
@@ -104,45 +94,6 @@ class TestADRReferenceIntegrity(unittest.TestCase):
             [],
             broken,
             "リンクに添えた節番号が参照先に存在しない:\n" + "\n".join(broken),
-        )
-
-    def test_adr_section_references_resolve(self):
-        """`ADR-NNN §X.Y` 形式の参照の宛先が実在すること（リポジトリ全体）。"""
-        by_number: dict[str, Path] = {}
-        for path in adr_files():
-            m = re.match(r"ADR-(\d{3})_", path.name)
-            if m:
-                by_number[m.group(1)] = path
-
-        headings_cache: dict[str, set[str]] = {}
-        self_path = Path(__file__).resolve()
-        broken: list[str] = []
-
-        for root in CROSS_REF_ROOTS:
-            for path in sorted((REPO_ROOT / root).rglob("*")):
-                if not path.is_file() or path.suffix not in CROSS_REF_SUFFIXES:
-                    continue
-                if path.resolve() == self_path:
-                    continue
-                try:
-                    text = path.read_text(encoding="utf-8")
-                except (UnicodeDecodeError, OSError):
-                    continue
-                for lineno, line in enumerate(text.splitlines(), 1):
-                    for number, section in ADR_SECTION_REF_RE.findall(line):
-                        target = by_number.get(number)
-                        rel = path.relative_to(REPO_ROOT)
-                        if target is None:
-                            broken.append(f"{rel}:{lineno} -> ADR-{number}（不在）")
-                            continue
-                        if number not in headings_cache:
-                            headings_cache[number] = heading_numbers(target)
-                        if section not in headings_cache[number]:
-                            broken.append(f"{rel}:{lineno} -> ADR-{number} §{section}")
-        self.assertEqual(
-            [],
-            broken,
-            "`ADR-NNN §X.Y` 形式の参照が宛先を失っている:\n" + "\n".join(broken),
         )
 
 

@@ -296,7 +296,7 @@ def record_structural_judgment(path: str | Path, note: str) -> dict:
     if not agenda_schema.is_non_empty(note):
         return {
             "status": "error",
-            "message": "構造判断の記述が空です（DES-075 §4: `recorded` は非空の記述を伴う呼び出しでのみ立つ）",
+            "message": "構造判断の記述が空です（`recorded` は非空の記述を伴う呼び出しでのみ立つ）",
         }
 
     try:
@@ -331,7 +331,7 @@ def record_item_value(path: str | Path, item_id: Any, name: str, value: Any) -> 
     if name in _RESERVED_VALUE_NAMES or name.split(".", 1)[0] in _AGENDA_OWNED_KEYS:
         return {
             "status": "error",
-            "message": f"{name} は値の名前として指定できません（DES-075 §6.1）",
+            "message": f"{name} は値の名前として指定できません",
         }
 
     record, items, error = _load_items(path)
@@ -384,7 +384,7 @@ def record_new_item(path: str | Path, note: str) -> dict:
     if not agenda_schema.is_non_empty(note):
         return {
             "status": "error",
-            "message": "構造判断の記述が空です（DES-075 §5.1a: 伴わなければ項目・判定ともに保存しない）",
+            "message": "構造判断の記述が空です（伴わなければ項目・判定ともに保存しない）",
         }
 
     record, items, error = _load_items(path)

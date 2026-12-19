@@ -1,24 +1,24 @@
 {
-  "applied_hash": "4e195f68f0130d1dbd4e778e24ee3391dafb3a53261b1bbfc2332e615a0d584b",
-  "content_hash": "4e195f68f0130d1dbd4e778e24ee3391dafb3a53261b1bbfc2332e615a0d584b",
+  "applied_hash": "0265c799a3c163ae3158128c36d3506b44c5eb8a25eb918d59dc02ecfead5305",
+  "content_hash": "0265c799a3c163ae3158128c36d3506b44c5eb8a25eb918d59dc02ecfead5305",
   "doc_link_id": "DLID-s1ds8dcyfn7p",
   "keywords": [
-    "オーケストレータパターン",
-    "コンテキスト収集",
+    "オーケストレータ",
     "start-design",
     "start-plan",
     "start-requirements",
+    "コンテキスト収集",
+    "return value",
     "query-db-specs",
     "query-db-rules",
-    "既存コード収集 Agent",
-    "return value",
-    "reverse-engineering"
+    "reverse-engineering",
+    "セッションディレクトリ"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
-  "purpose": "start-design、start-plan、start-requirements を共通のオーケストレータパターンで構成するため、責務分担とコンテキスト収集、スキル別の適用方法を定める。",
+  "purpose": "start-design / start-plan / start-requirements の 3 スキルを、共通のコンテキスト収集フレームワークを持つオーケストレータとして構成する設計を定める設計書。",
   "references": [
     {
       "check": {
@@ -44,6 +44,32 @@
       "recorded_path": "DES-018_create_design_workflow_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-zfh5q9h29c8y",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-022_parallel_agent_output_contract_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 2,
+      "recorded_path": "DES-022_parallel_agent_output_contract_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5h7wqxcknyha",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "document",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ct64b13ee182",
       "target_section_id": null
     }
   ],
@@ -85,12 +111,6 @@
       "section_id": "DLID-5t4zehyzcgv3"
     },
     {
-      "content_hash": "228312367988eaa993822c163ad7bd291aaaf14b12ea2772d88f804d627db0d5",
-      "heading": "3.2 収集結果の受け渡し",
-      "position": 7,
-      "section_id": "DLID-x938ggdm1j1v"
-    },
-    {
       "content_hash": "2a9a106d92fa2b429196a36a5700ace6410c6241a258a6414aafe509099700a4",
       "heading": "reverse-engineering のコンテキスト収集シーケンス",
       "position": 20,
@@ -103,13 +123,19 @@
       "section_id": "DLID-7r2d232cbg8r"
     },
     {
-      "content_hash": "3fdc112b07dd40bd4fa43a227ec44db0d7a7ceacbd12b85de7a7abebeb948e89",
+      "content_hash": "3677179bbae5ca03dbcfbc08697c7e529172a64863158f08c26625453e3f6ac0",
+      "heading": "4.3 start-requirements",
+      "position": 18,
+      "section_id": "DLID-nrgfa8zy309t"
+    },
+    {
+      "content_hash": "3cf4ec427281abcafe102f633c3a8b17f8cf258c3950ca82ab74cd042dd245e8",
       "heading": "3.3 既存コード収集 agent の指示方式",
       "position": 8,
       "section_id": "DLID-xjfj833rxmmz"
     },
     {
-      "content_hash": "3ffd6008d86ca45cf463673f139fd93f694b0b892ce61033ebc171533c9c3826",
+      "content_hash": "45ae81ff21441e792cac1a3e3641151dc72f54eee8a3586df169050c3826e35a",
       "heading": "既存コード収集 agent の適用マトリクス",
       "position": 19,
       "section_id": "DLID-a7qcmtpn4jjb"
@@ -127,7 +153,31 @@
       "section_id": "DLID-ecx9m53ymvs3"
     },
     {
-      "content_hash": "5b65c5391b18e122cf7712633fef903a23ca0ef24a940885a81813305ea92e87",
+      "content_hash": "56fbddaa67c8457dfe7ec4b07696ad0c008b0ebbd4477c3cadb370067cda5b85",
+      "heading": "3. 共通コンテキスト収集フレームワーク",
+      "position": 5,
+      "section_id": "DLID-594p7wtejzgg"
+    },
+    {
+      "content_hash": "7a74588c1d3e21cf2688e419cde7c4d47b6e9d40176188fdb086d696ad76f89d",
+      "heading": "インライン prompt による自己完結性の確保",
+      "position": 9,
+      "section_id": "DLID-8hqa0500qbvd"
+    },
+    {
+      "content_hash": "8220d90284c8b68e5bdda9164b4b62cee44b466673249dc1a9e62bec6b4162e4",
+      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
+      "position": 0,
+      "section_id": "DLID-dr1pscmyyp6b"
+    },
+    {
+      "content_hash": "94263ca46edd5ec3fc1c4779e4f1778ff334e914c7e3bad9e2feaa98040c573a",
+      "heading": "3.2 収集結果の受け渡し",
+      "position": 7,
+      "section_id": "DLID-x938ggdm1j1v"
+    },
+    {
+      "content_hash": "9dbbef5e9f59d39157c591e1b9273ba79522a1fa733bb95ff9df6ad83b44b909",
       "heading": "4. スキル別設計",
       "position": 12,
       "section_id": "DLID-jsc1res7bbed"
@@ -157,30 +207,6 @@
       "section_id": "DLID-bt8tcf4e4pbr"
     },
     {
-      "content_hash": "d00bcf153090e4a95a8c291d3b744e098f0f36f4f0475e2ffdc9acd9eae1dffa",
-      "heading": "3. 共通コンテキスト収集フレームワーク",
-      "position": 5,
-      "section_id": "DLID-594p7wtejzgg"
-    },
-    {
-      "content_hash": "da468fa1ec0dbf737efa70920c25d6820320a1ce6304cd492243c72620e926cb",
-      "heading": "4.3 start-requirements",
-      "position": 18,
-      "section_id": "DLID-nrgfa8zy309t"
-    },
-    {
-      "content_hash": "e1546a8982ac9db3e5582b5fe81026e9e1010480d055e9af6243db4e3985d870",
-      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
-      "position": 0,
-      "section_id": "DLID-dr1pscmyyp6b"
-    },
-    {
-      "content_hash": "e541f81144802624f8349053c7043f08628f5f3f2e9e8e048b52faa28353d22b",
-      "heading": "インライン prompt による自己完結性の確保（FNC-003 準拠）",
-      "position": 9,
-      "section_id": "DLID-8hqa0500qbvd"
-    },
-    {
       "content_hash": "f84a5d6cf092120377c1c52e2fa0c642e67f9c05b3996c351288a0f09b30cfb9",
       "heading": "フェーズ構成",
       "position": 16,
@@ -188,20 +214,24 @@
     }
   ],
   "summary": [
-    "オーケストレータは前提確認、進行管理、ユーザー対話、文書作成をメインコンテキストで行う。",
-    "文書検索は /forge:query-db-specs と /forge:query-db-rules を直接呼び、既存コードの探索は必要な場合だけ汎用 Agent に委譲する。",
-    "文書検索のパス一覧とコード探索の return value はメインコンテキストに保持し、セッションディレクトリは使わない。",
-    "検索や探索の失敗、索引未整備による検索見送りでは停止して報告し、正常な 0 件はそのまま後続へ進む。",
-    "start-design は入力収集時に要件定義書を会話の文脈から特定し、プロジェクトルールを検索する。既存実装の探索は基本設計後の照合で行う。",
-    "start-plan は対象 Feature の要件定義書と設計書、計画書ルール、関連する既存仕様を収集し、既存コードは探索しない。",
-    "start-requirements は全モードでルールを検索し、既存仕様の検索時期と範囲をモード別に変える。既存コード収集 Agent は reverse-engineering だけで使う。",
-    "差分のレビューと自動修正を /forge:review に委譲し、レビュー後に ToC 更新、commit/push の確認、完了案内を行う。"
+    "3 スキルは review と同じオーケストレータパターンで構成する",
+    "責務分担: オーケストレータ・文書検索・既存コード収集 Agent・文書作成・AIレビュー・後処理",
+    "文書作成はユーザー対話が要るためメインコンテキストで行う",
+    "文書検索は Agent を挟まず /forge:query-db-specs / /forge:query-db-rules を直接呼ぶ",
+    "収集結果は return value としてメインコンテキストに保持し、セッションディレクトリを使わない",
+    "既存コード収集 agent はインライン prompt で自己完結させる",
+    "収集失敗時は後続工程へ進まず利用者に報告する。0 件は正しい結果",
+    "start-design の入力の収集（要件定義書とルール）",
+    "start-plan のフェーズ構成と収集の適用マトリクス",
+    "start-requirements のモード別収集と reverse-engineering のシーケンス"
   ],
   "tasks": [
-    "start-design、start-plan、start-requirements のワークフローを設計・更新する",
-    "文書検索と既存コード探索の責務分担、結果の受け渡し、失敗時の停止を見直す",
-    "要件定義のモードごとに既存仕様・コード探索の適用範囲を確認する",
-    "文書作成後のレビューと ToC 更新の連携を確認する"
+    "start-design の SKILL を変更する",
+    "start-plan の SKILL を変更する",
+    "start-requirements の SKILL を変更する",
+    "コンテキスト収集の失敗時の扱いを設計する",
+    "既存コード収集 agent の指示を作成する",
+    "オーケストレータ構成の設計をレビューする"
   ],
   "title": "DES-010 create-* スキル オーケストレータ化設計書"
 }

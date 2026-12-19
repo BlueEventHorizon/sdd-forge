@@ -28,7 +28,7 @@ forge スキルは多くの作業工程を持つ（文書収集・分析・実�
 
 ## 2. 要件 DLID-ytz307nbp2t6
 
-### FNC-001: オーケストレータ設計 DLID-z95x19p40s6p
+### オーケストレータ設計 DLID-z95x19p40s6p
 
 forge の user-invocable スキルはオーケストレータとして設計する。
 
@@ -37,7 +37,7 @@ forge の user-invocable スキルはオーケストレータとして設計す�
 - 文書検索（仕様書・ルール）は query スキルへ委譲する。オーケストレータが Skill ツールで直接呼び、間に Agent を挟まない。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである
 - オーケストレータの SKILL.md には「何を委譲するか」を書き、「どう実行するか」は書かない
 
-### FNC-003: 参照文書の自己完結性 DLID-svjw8ytshy64
+### 参照文書の自己完結性 DLID-svjw8ytshy64
 
 agent に渡す参照文書（ガイド・フォーマット定義等）は自己完結型とする。
 
@@ -46,14 +46,14 @@ agent に渡す参照文書（ガイド・フォーマット定義等）は自�
 - `plugins/forge/docs/` に配置する（プロジェクト固有文書にオーバーライドされない真実）
 - **例外**: 特定スキル専用の観点定義（他オーケストレーターが直接参照しない文書）は、当該スキルの `docs/` ディレクトリに配置してよい
 
-### FNC-004: 並列実行可能な構造とデータの受け渡し DLID-1t4eyat3jpvp
+### 並列実行可能な構造とデータの受け渡し DLID-1t4eyat3jpvp
 
 独立した調査・実行工程は並列実行できる構造にする。
 
 - コード探索・タスク実行は互いに独立
-- 文書検索（仕様書・ルール）は並列実行の対象外である。オーケストレータが query スキルを順に呼ぶ（FNC-001）
+- 文書検索（仕様書・ルール）は並列実行の対象外である。オーケストレータが query スキルを順に呼ぶ（[オーケストレータ設計][DLID-z95x19p40s6p]）
 - 各 agent は結果を return value として返す。結果の受け渡しに共有リソース・中間ファイルを使わないことで、共有リソースへの競合書き込みを防ぐ（並列 agent 出力契約）
-- 書き込み系の agent が**担当範囲の成果物を編集すること自体は上記の対象外**。担当範囲の分離の方法は、当該スキルの要件が定める（`start-implement` は [REQ-034][req-034] FNC-010・FNC-011）
+- 書き込み系の agent が**担当範囲の成果物を編集すること自体は上記の対象外**。担当範囲の分離の方法は、当該スキルの要件が定める（`start-implement` は [REQ-034 並列実行][DLID-a2mpk1n5sdge]・[REQ-034 executor agent の制約][DLID-67va750s8sbq]）
 - オーケストレータが全 agent の結果を収集・統合して次の工程に渡す
 
 受け渡しの規定:
@@ -62,7 +62,7 @@ agent に渡す参照文書（ガイド・フォーマット定義等）は自�
 - **例外**: 1 回の処理の間だけ存在するデータは、識別値だけを渡し、script が書いた JSON のパスを読む型で受け渡す（[forge_agent_data_exchange_rules.md][forge-agent-data-exchange-rules]）。並列に起動する agent の結果の返却は、上記のとおり return value である
 - **プロンプト経由のデータ受け渡しは最小限にする**。渡すのはパス・種別・フラグ等の構造化引数に限り、文書やコードの本文をプロンプトへ貼り付けない（agent は渡されたパスを自ら Read する）
 
-### FNC-005: 文書フォーマットの選定基準 DLID-47mx8a943xcd
+### 文書フォーマットの選定基準 DLID-47mx8a943xcd
 
 forge が生成・管理する文書のフォーマットは、文書の性質に応じて選定する。
 
@@ -77,7 +77,7 @@ JSON は機械処理の確実性を保証するが、mermaid 等の埋め込み�
 Markdown は表現力が高いが、AI によるパースが不確実（テーブル列幅崩れ・`<br>` 改行等）。
 文書の主要な消費者（機械 vs 人間）に応じて適切なフォーマットを選択する。
 
-### FNC-006: 共通完了処理フロー DLID-cebcwgcfajye
+### 共通完了処理フロー DLID-cebcwgcfajye
 
 文書生成系オーケストレーター（start-requirements, start-design, start-plan）は成果物作成後に以下の完了処理を実行する。
 
@@ -85,12 +85,12 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 2. `/forge:update-db-specs` — ToC 更新
 3. `/anvil:commit` — commit/push 確認
 
-> **注記**: start-implement の完了処理は、[REQ-034][req-034] FNC-013 が定める。
+> **注記**: start-implement の完了処理は、[REQ-034 完了後の流れ][DLID-gvpe8h2qq3mj] が定める。
 
 - 独立した finalize スキルは設けない。完了処理は各オーケストレーターが直接実行する
 - review は `--auto` モードで実行し、人間レビューは review ワークフロー内で処理される
 
-### FNC-007: ユーザー入力の解釈は AI が行う DLID-tadfv5fhkz3d
+### ユーザー入力の解釈は AI が行う DLID-tadfv5fhkz3d
 
 オーケストレーターが受け取るユーザー入力（コマンド引数等）の解釈は、スクリプトではなく AI が直接行う。
 
@@ -103,11 +103,15 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 
 ## 3. 適用対象 DLID-0wz5a4q3pg07
 
-| スキル                                         | オーケストレータ化 | データの受け渡し方法（FNC-004）                                                                                                                                         |
+| スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                                                       |
 | ---------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | review                                         | 済み               | reviewer・evaluator が script 経由で書いた所見と評価のパスを得て、本体が直接読み、吟味・修正する                                                                        |
 | start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（パスの一覧）。agent を起動する工程は agent の return value（`start-plan` の実装戦略の策定は、識別値で渡し、script が成否を判定する） |
 | start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す                                 |
 
-[req-034]: ../../start-implement/requirements/REQ-034_start_implement_spec.md "01a48493e18e DLID-ypd7r1j5ga4n"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[DLID-z95x19p40s6p]: #オーケストレータ設計-dlid-z95x19p40s6p
+[DLID-67va750s8sbq]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#executor-agent-の制約-dlid-67va750s8sbq "5989c255b369 DLID-67va750s8sbq"
+[DLID-a2mpk1n5sdge]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#並列実行-dlid-a2mpk1n5sdge "b6025a2bba31 DLID-a2mpk1n5sdge"
+[DLID-gvpe8h2qq3mj]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#完了後の流れ-dlid-gvpe8h2qq3mj "785c3aa10971 DLID-gvpe8h2qq3mj"
+[DLID-1t4eyat3jpvp]: #並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp

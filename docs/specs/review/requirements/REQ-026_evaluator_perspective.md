@@ -8,7 +8,7 @@ doc_link_id: DLID-p1v5z5mme4tw
 
 evaluator は、所見を独立に検証し、誤った指摘を退け、本当の原因を示す。利用者は、誤った指摘に振り回されず、根本から効率よく直せる。
 
-`forge:REQ-013` FNC-1322 は、所見を返した reviewer とは別の agent（evaluator）による独立評価を課している。しかし現状の evaluator は reviewer と同じ観点文書を同じ向きで読むため、reviewer と同じ誤りを繰り返すことがある。
+[REQ-013 所見評価の独立検証][DLID-hawzjn9swphd] は、所見を返した reviewer とは別の agent（evaluator）による独立評価を課している。しかし現状の evaluator は reviewer と同じ観点文書を同じ向きで読むため、reviewer と同じ誤りを繰り返すことがある。
 
 **本書は evaluator の振る舞いを定める。** 中心は、reviewer とは異なる層（指摘の奥にある本質・対象文書の情報）を見るメタ観点と、それを評価としてどう述べるかである。
 
@@ -24,11 +24,11 @@ evaluator は、所見を独立に検証し、誤った指摘を退け、本当�
 
 evaluator だけが使う用語を定める。finding・finding_id・evaluation・disposition・結果など、本体も認識する用語は [REQ-029][req-029] が定める。
 
-| 用語     | 定義                                                                                                                                     |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| メタ観点 | evaluator が `disposition` を判定する際の手がかり（FNC-201）。レビュー観点が対象を照らす規範であるのに対し、メタ観点は判定そのものを疑う |
+| 用語     | 定義                                                                                                                                                                                                 |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| メタ観点 | evaluator が `disposition` を判定する際の手がかり（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）。レビュー観点が対象を照らす規範であるのに対し、メタ観点は判定そのものを疑う |
 
-**`disposition` の値の集合と、各値が何を意味するかは共通契約が定める**（[REQ-029][req-029] DM-201）。本書が定めるのは、evaluator が**どうやってその値を選ぶか**である（FNC-201）。
+**`disposition` の値の集合と、各値が何を意味するかは共通契約が定める**（[REQ-029 evaluation の構成][DLID-a2ppgaywcmds]）。本書が定めるのは、evaluator が**どうやってその値を選ぶか**である（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）。
 
 ## 要件一覧 DLID-f2pg54enw9nt
 
@@ -36,9 +36,9 @@ evaluator の仕事は、対象のすべてを読んで所見の当否を判定�
 
 ### 0. evaluator の定義が持つもの DLID-dtpfs3mwd46p
 
-#### FNC-208: evaluator の定義が持つ中身 DLID-047nk4rzb4gn
+#### evaluator の定義が持つ中身 DLID-047nk4rzb4gn
 
-agent の定義が何を持つかという形は共通契約が定める（[REQ-029][req-029] FNC-314）。本節は、そのうち evaluator に固有の中身を定める。
+agent の定義が何を持つかという形は共通契約が定める（[REQ-029 扱いと呼び方はそれぞれの定義が持つ][DLID-h9m7w3pfay3q]）。本節は、そのうち evaluator に固有の中身を定める。
 
 | 持つもの                                    | 中身                                                                                                                    |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -46,16 +46,16 @@ agent の定義が何を持つかという形は共通契約が定める（[REQ-
 | 入力の各項目の扱い                          | 依頼の項目が何であり、どう扱うか。**所見をどう読むか**                                                                  |
 | 対象の読み方                                | **所見の有無によらず、対象のすべてを全文読む**。そのうえで所見を判定する                                                |
 | target 種別の判定基準と、種別ごとに読む文書 | reviewer と同じもの。共通の規範は定義が持つ写し、種別ごとの文書は script の一覧のとおりに、所見の有無によらずすべて読む |
-| メタ観点                                    | FNC-201 の 5 つ                                                                                                         |
+| メタ観点                                    | [evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つ                                             |
 | 評価として何を述べるか                      | `disposition` をどう判定するか、`reason` に何を書くか                                                                   |
 
-**対象は、所見の有無によらず、すべて全文読む。** 読む範囲を所見が決めない。所見は判定の対象であり、読む範囲の手がかりではない。対象を読まなければ、所見の見落としも誤読も判定できず、FNC-206 の新規指摘も生じない。reviewer と同じ対象を読み直すことは重複ではなく、独立した検証のために必要なことである。reviewer と異なるのは、読んだ結果で何を作るか（reviewer は所見を作り、evaluator は所見の当否を判定して見落としを新規に指摘する）である（FNC-209）。
+**対象は、所見の有無によらず、すべて全文読む。** 読む範囲を所見が決めない。所見は判定の対象であり、読む範囲の手がかりではない。対象を読まなければ、所見の見落としも誤読も判定できず、[evaluator は reviewer の見落としを新規に指摘できる][DLID-ydyn01vdpd85] の新規指摘も生じない。reviewer と同じ対象を読み直すことは重複ではなく、独立した検証のために必要なことである。reviewer と異なるのは、読んだ結果で何を作るか（reviewer は所見を作り、evaluator は所見の当否を判定して見落としを新規に指摘する）である（[evaluator が評価として返すもの][DLID-4cwy5kqnhnv0]）。
 
 **target 種別の判定と、種別ごとに読む文書は reviewer と同じものを用いる。** evaluator は読む対象のファイルごとに種別を判定し、その種別に対応する観点文書を読む。判定の基準は [REQ-027 の種別判定][DLID-e5f36xyzh6me]、文書の対応は [REQ-027 の種別ごとの文書][DLID-61hb0xx1e7p1] が定める。
 
 ### 1. 作業 DLID-400vabqahndv
 
-#### FNC-201: evaluator は指摘の奥にある本質・対象情報を疑う DLID-yx9mk48pma60
+#### evaluator は指摘の奥にある本質・対象情報を疑う DLID-yx9mk48pma60
 
 evaluator は `disposition` を判定する際、次の 5 つを**メタ観点**として考える。網羅を課すものではなく、態度として持つ。
 
@@ -71,65 +71,78 @@ evaluator は `disposition` を判定する際、次の 5 つを**メタ観点**
 
 evaluator は自身の判断を見た目だけ整えるために、成立しないと分かっている根拠を作り出してはならない。
 
-#### FNC-206: evaluator は reviewer の見落としを新規に指摘できる DLID-ydyn01vdpd85
+#### evaluator は reviewer の見落としを新規に指摘できる DLID-ydyn01vdpd85
 
 evaluator は、reviewer が返した finding のどれとも対応しない問題を発見した場合、その問題に finding_id を採番して、それを参照する evaluation として新規に指摘してよい。
 
-- **採番は script が行う。** 新規指摘の ID がどこから始まり、その出自がどう分かるかは共通契約が定める（[REQ-029][req-029] FNC-313）
-- 参照先の finding が存在しないため、`location` を自ら明示する（同 DM-201）
+- **採番は script が行う。** 新規指摘の ID がどこから始まり、その出自がどう分かるかは共通契約が定める（[REQ-029 finding_id は script が採番する][DLID-q8epb0ynrd23]）
+- 参照先の finding が存在しないため、`location` を自ら明示する（同 [REQ-029 evaluation の構成][DLID-a2ppgaywcmds]）
 - 新規指摘の `disposition` は `valid` とする。evaluator が自ら成立すると判断して挙げた指摘であり、退ける判定（`invalid` 等）は当たらない
 
 ### 2. 出力 DLID-jbp0nefgh62m
 
-#### FNC-209: evaluator が評価として返すもの DLID-4cwy5kqnhnv0
+#### evaluator が評価として返すもの DLID-4cwy5kqnhnv0
 
-evaluator は判定した評価を渡す。渡し方・書き出す時機・終了の値は共通契約が定める（[REQ-029][req-029] FNC-302・FNC-310・FNC-311）。本節は evaluator が何を返すかを定める。
+evaluator は判定した評価を渡す。渡し方・書き出す時機・終了の値は共通契約が定める（[REQ-029 入力は `review_id` と `round_number` で受け渡す][DLID-tgyfygv11b5m]・[REQ-029 書き出しは判断を確定させた後に行う][DLID-x4jjtafe7tcd]・[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。本節は evaluator が何を返すかを定める。
 
-**確定後に書き出す規則は evaluator でとくに重要である。** 複数の所見を 1 件の評価で束ねる（FNC-201）には全所見を見てから評価を確定する必要があり、判断しながら逐次書き出すと束ねる評価が書けない。
+**確定後に書き出す規則は evaluator でとくに重要である。** 複数の所見を 1 件の評価で束ねる（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）には全所見を見てから評価を確定する必要があり、判断しながら逐次書き出すと束ねる評価が書けない。
 
-- **所見が 0 件でも、評価が 0 件とは限らない。** 所見が指していない問題は、所見の有無にかかわらず新規に指摘できる（FNC-206）
+- **所見が 0 件でも、評価が 0 件とは限らない。** 所見が指していない問題は、所見の有無にかかわらず新規に指摘できる（[evaluator は reviewer の見落としを新規に指摘できる][DLID-ydyn01vdpd85]）
 - **所見の有無によらず、依頼の `targets` が指す対象のすべてと、種別ごとに読む文書を自分で読んでから、評価を決める。** 読む対象を絞らず、読まずに評価を決めてはならない。所見が 0 件のときの evaluator の独立した検証は、対象を読んで新規に指摘するものが無いと確かめることだからである
 - 所見も新規に指摘するものも無ければ、評価は 0 件とする。この場合も終了の値を渡す
 - 評価が 0 件で終了の値が `"0"` であることが「評価すべき所見も、新規に指摘するものも無かった」を表す
 
-#### FNC-319: evaluator はエラー値を持たない DLID-rsk8xcyqgs2d
+#### evaluator はエラー値を持たない DLID-rsk8xcyqgs2d
 
-終了の値で成否を表す仕組みは共通契約が定める（[REQ-029][req-029] FNC-311）。**evaluator が挙げうるエラー値は 1 つも無い。** 正常終了の `"0"` だけを渡す。
+終了の値で成否を表す仕組みは共通契約が定める（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。**evaluator が挙げうるエラー値は 1 つも無い。** 正常終了の `"0"` だけを渡す。
 
 evaluator が出会うエラーは、いずれも、エラー値を与える条件（[error_classification_spec.md][error-classification-spec] §5）を満たさない。
 
 | エラーに見えるもの                  | なぜエラー値にしないか                                                                                                                   |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | 所見が指す箇所が読めない            | **判定材料であり、エラーではない。** 指摘が成立しないことを意味するため、`invalid` または `misunderstanding` として評価できる（同 §2.1） |
-| 依頼・所見へ到達できない            | script が感知して失敗し、evaluator は始まらない（DM-202）                                                                                |
+| 依頼・所見へ到達できない            | script が感知して失敗し、evaluator は始まらない（[evaluator の入力][DLID-bgse98q4gaj3]）                                                 |
 | target 種別に対応する文書が読めない | 原因が配置の破損（バグ）か実行環境の障害であり、原因ごとの値は作らない（同 §4）                                                          |
 
-**失敗しないという意味ではない。** 書けない異常終了（落ちた・黙って終えた・起動に失敗した）は起こりうる。それは終了の値が取れないことで表され、値を定義して申告するものではない（[REQ-029][req-029] FNC-311）。
+**失敗しないという意味ではない。** 書けない異常終了（落ちた・黙って終えた・起動に失敗した）は起こりうる。それは終了の値が取れないことで表され、値を定義して申告するものではない（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。
 
 ### データモデル DLID-p4cd48fr9qby
 
-#### DM-202: evaluator の入力 DLID-bgse98q4gaj3
+#### evaluator の入力 DLID-bgse98q4gaj3
 
 evaluator は依頼と、reviewer が返した所見を読む。専用の入力ファイルを持たない。
 
-| 読むもの | 構成                                          |
-| -------- | --------------------------------------------- |
-| 依頼     | 共通契約が定める（[REQ-029][req-029] DM-301） |
-| 所見     | 同 DM-302。0 件のこともある                   |
+| 読むもの | 構成                                                             |
+| -------- | ---------------------------------------------------------------- |
+| 依頼     | 共通契約が定める（[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）      |
+| 所見     | 同 [REQ-029 finding の構成][DLID-ef3qz6ph0ewg]。0 件のこともある |
 
 **2 つを 1 つに束ねた入力ファイルを作らない。** 写しを作れば、原本と同じ内容が 2 箇所に置かれる。依頼は公開後に書き換えられず、結果は上書きされないため、別々に読んでも組がずれない。
 
-**レビューが正常に終わっていなければ、所見へ到達できない。** そこで止まり、評価に入れない（同 FNC-311）。
+**レビューが正常に終わっていなければ、所見へ到達できない。** そこで止まり、評価に入れない（同 [REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。
 
 ## 未確定事項 DLID-wm4hb98xb73k
 
-| ID      | 内容                                                                                                 | 期限   |
-| ------- | ---------------------------------------------------------------------------------------------------- | ------ |
-| TBD-001 | メタ観点 5 項目（FNC-201）のうち、evaluator が実際に実行できるかは未検証。実効性の検証は実装後に行う | 実装後 |
+| ID      | 内容                                                                                                                                                             | 期限   |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| TBD-001 | メタ観点 5 項目（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）のうち、evaluator が実際に実行できるかは未検証。実効性の検証は実装後に行う | 実装後 |
 
-[req-029]: REQ-029_review_exchange.md "0cfa0f200a83 DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[DLID-e5f36xyzh6me]: REQ-027_reviewer.md#fnc-307-対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "db35b81c6580 DLID-e5f36xyzh6me"
-[DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#fnc-308-target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "0d86930be03f DLID-61hb0xx1e7p1"
+[DLID-e5f36xyzh6me]: REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "7467b290f991 DLID-e5f36xyzh6me"
+[DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[DLID-yx9mk48pma60]: #evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60
+[DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "df553f2e136f DLID-a2ppgaywcmds"
+[DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
+[DLID-4cwy5kqnhnv0]: #evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0
+[DLID-ydyn01vdpd85]: #evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85
+[DLID-q8epb0ynrd23]: REQ-029_review_exchange.md#finding_id-は-script-が採番する-dlid-q8epb0ynrd23 "9ee40ec5129d DLID-q8epb0ynrd23"
+[DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-x4jjtafe7tcd]: REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "f05e9d1939ac DLID-x4jjtafe7tcd"
+[DLID-tgyfygv11b5m]: REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-bgse98q4gaj3]: #evaluator-の入力-dlid-bgse98q4gaj3
+[DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
+[DLID-ef3qz6ph0ewg]: REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
+[DLID-hawzjn9swphd]: ../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "5eb2255ad7ea DLID-hawzjn9swphd"

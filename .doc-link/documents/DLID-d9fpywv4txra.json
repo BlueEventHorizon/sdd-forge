@@ -1,24 +1,24 @@
 {
-  "applied_hash": "a2beb557db6bf362c8d7d7dca4e03bf0cbc1788481381fe473f397a3cfa99292",
-  "content_hash": "a2beb557db6bf362c8d7d7dca4e03bf0cbc1788481381fe473f397a3cfa99292",
+  "applied_hash": "920e46496982609258601fb4a588f9599c69166e9e171d2e05c6234c94819eb7",
+  "content_hash": "920e46496982609258601fb4a588f9599c69166e9e171d2e05c6234c94819eb7",
   "doc_link_id": "DLID-d9fpywv4txra",
   "keywords": [
-    "doc-link",
     "query-db-rules",
     "query-db-specs",
     "update-db-rules",
     "update-db-specs",
     "update-db-links",
     "resolve-db-ids",
+    "doc-link",
     "Required documents:",
-    ".doc_structure.yaml",
-    "desired-state"
+    "継承型検索 SKILL",
+    ".doc_structure.yaml"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
-  "purpose": "forge が文書検索と索引更新を doc-link に委譲する際の、ラッパー SKILL の役割・引数・出力・実行契約を定める。",
+  "purpose": "forge が文書検索と索引更新を doc-link へ委譲する際の、4 つのラッパー SKILL の抽象（スキル一覧・引数・出力契約・SKILL 契約）を定める設計書。",
   "references": [
     {
       "check": {
@@ -71,14 +71,40 @@
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0yq52qcna3hd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 5,
+      "recorded_path": "DES-061_forge_settings_file_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-6m16v4qqxjf4",
+      "target_section_id": null
     }
   ],
   "sections": [
     {
-      "content_hash": "089b06f8f33432fb9ed2f0d0e41a59ef08b0928bee6c8971b7b6dc39debfa463",
-      "heading": "3. query 系（query-db-rules / query-db-specs）",
-      "position": 3,
-      "section_id": "DLID-znnpebr7dff1"
+      "content_hash": "3bedeca09b69824beb3e2e117b77f8249f2b0b0dbd2cc32d5ca5102dbc210694",
+      "heading": "出力契約",
+      "position": 6,
+      "section_id": "DLID-hd1qxqjh75zb"
     },
     {
       "content_hash": "4078473b16610f0ac6bf867a418523969fe2105897115fcb7ebf14b1e811487c",
@@ -93,16 +119,22 @@
       "section_id": "DLID-t4aqg7pynjpc"
     },
     {
+      "content_hash": "59257fcea14b74aa7c11be12a3ea3752a5d39e40c5cce108142728c1a8bb45c2",
+      "heading": "3. query 系（query-db-rules / query-db-specs）",
+      "position": 3,
+      "section_id": "DLID-znnpebr7dff1"
+    },
+    {
+      "content_hash": "5b7eb076a39f023eece307404db4b4398a7dfd5873803c2e8207170b1fc21b92",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-ydzpz760snsr"
+    },
+    {
       "content_hash": "7720ab3f4f1412ae4e23da57fd306e522cd93d707c68c0d8054fdb309da4262b",
       "heading": "6. テスト",
       "position": 12,
       "section_id": "DLID-4037xyweqrx7"
-    },
-    {
-      "content_hash": "a6ec3f7b52516b2252eb6543e0bf1e69766bffc8823220a3e6b7960780480dcf",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "ad38b2b9797a05745c29cf573436b6dcdd17c3ecc7cee2a5d89f2b539a2dcf7d",
@@ -123,10 +155,10 @@
       "section_id": "DLID-rss6sm014v22"
     },
     {
-      "content_hash": "d492f550931a7cbf3b722d16a33144ac2238f383f0c5e433b37794a5cd74e52c",
-      "heading": "出力契約",
-      "position": 6,
-      "section_id": "DLID-hd1qxqjh75zb"
+      "content_hash": "c896771cd5ba72e92c2be572ac5b1129179d601cda51d39f6864ac54276d8e64",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
     },
     {
       "content_hash": "dedfd81de28cfb140eaa1ac65380234c0c7cfde24145a62be9d0263104280f71",
@@ -141,12 +173,6 @@
       "section_id": "DLID-pp87841fj7g2"
     },
     {
-      "content_hash": "e8783822b8a596574057adb0716171e7c4f5bb48040359cbfe446415d9e1cb59",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-ydzpz760snsr"
-    },
-    {
       "content_hash": "fcff05b63bd2b68ab56a1fe2a222add8d6a77f106d8e5cb7208655a40a603ec1",
       "heading": "実行フロー",
       "position": 9,
@@ -154,17 +180,24 @@
     }
   ],
   "summary": [
-    "ルールと仕様の検索・索引更新は category を固定し、参照保守は category を引数で受け、識別子の解決は category を受け取らない。",
-    "検索は必須のタスク記述を受け取り、空白だけなら明示エラーとし、親の文脈による補完や代替検索を行わない。",
-    "検索基盤の選択と索引の鮮度判定は doc-link が担い、検索結果はスクリプトが Required documents: 形式の相対パス一覧へ整形する。",
-    "検索は継承型 SKILL とし、索引の整備が必要で検索が成立しない場合だけ、承認を得て更新側へ委譲する。",
-    "索引更新は引数を取らず、対象指定の解決と整形、DLID 付与、参照の title の記入、索引構築の順で進める。",
-    ".doc_structure.yaml を対象集合の正本とし、渡した対象指定に含まれないパスは索引から切り離す。",
-    "参照保守では title・アンカー・表示名の節番号を扱い、識別子の解決では文書パスと行の範囲を返す。"
+    "forge は検索・索引生成を実装せず、ラッパー SKILL が doc-link の SKILL を呼ぶ",
+    "スキル一覧: query-db-rules / query-db-specs / update-db-rules / update-db-specs / update-db-links / resolve-db-ids",
+    "query 系の引数 {task}、空のときは明示エラーとし親の文脈から補わない",
+    "query 系の実行フロー: doc-link:query-docs を 1 回呼び、結果を整形する。索引整備は update 系の責務",
+    "出力契約: Required documents: 形式のパスリストを script が構築する",
+    "SKILL 契約: 継承型検索 SKILL、allowed-tools、args は検索キーワードと短いタスク記述に限定",
+    "update 系の実行フロー: 索引入力の準備、embed-dlid、update-db-links、index-docs の順",
+    "desired-state: 対象集合の正は .doc_structure.yaml",
+    "前提: doc-link の SKILL を起動できること",
+    "テストと lint の一覧"
   ],
   "tasks": [
-    "文書検索・索引更新ラッパーの引数、出力、呼び出し権限を変更または検証する。",
-    "検索不能時のエラー処理や、索引整備・参照保守・識別子解決の責務を確認する。"
+    "query-db-rules / query-db-specs の SKILL を作成・修正する",
+    "update-db-rules / update-db-specs の SKILL を作成・修正する",
+    "update-db-links / resolve-db-ids を変更する",
+    "文書検索ラッパーの出力契約を確認する",
+    "doc-link 連携の設計をレビューする",
+    "検索関連のテストや lint を追加・変更する"
   ],
   "title": "DES-001 文書検索ラッパー（forge → doc-link）設計書"
 }

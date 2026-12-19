@@ -1,6 +1,6 @@
 {
-  "applied_hash": "e399d7a26ae78fb77d3e65fd000bf05d22592fcbb4711d46370a715164519a59",
-  "content_hash": "e399d7a26ae78fb77d3e65fd000bf05d22592fcbb4711d46370a715164519a59",
+  "applied_hash": "7ea42bcef57c7d9b545ecb0accd6bf4891b555e30028678f7b3ba64e0b2f9427",
+  "content_hash": "7ea42bcef57c7d9b545ecb0accd6bf4891b555e30028678f7b3ba64e0b2f9427",
   "doc_link_id": "DLID-z571pg6rda7f",
   "keywords": [
     "用語集",
@@ -10,27 +10,14 @@
     "使わない言い換え",
     "next-spec-id",
     "feature",
-    "採番"
+    "フォーマット"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/glossary_format.md",
-  "purpose": "用語集のファイルの構造・ID・命名・配置を定め、用語の振り分けと、文書冒頭の用語集の行、本体の表フォーマットを規定する。",
+  "purpose": "用語集ファイルの構造・ID・命名・配置と、用語を 2 層の用語集へ振り分ける規則、文書冒頭の用語集の行の書式を定めるデフォルトフォーマット。",
   "references": [
-    {
-      "check": {
-        "found_path": "plugins/forge/docs/doc_structure_format.md",
-        "result": "match",
-        "scope": "plugins/forge/docs"
-      },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "doc_structure_format.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-cbr02jpbxfcs",
-      "target_section_id": null
-    },
     {
       "check": {
         "found_path": "plugins/forge/docs/document_style_guide.md",
@@ -43,58 +30,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
       "target_section_id": "DLID-8e3fnkg4dw54"
-    },
-    {
-      "check": {
-        "found_path": "plugins/forge/docs/document_style_guide.md",
-        "result": "match",
-        "scope": "plugins/forge/docs"
-      },
-      "kind": "section",
-      "position": 1,
-      "recorded_path": "document_style_guide.md#9-用語-dlid-dgkks0jxv46c",
-      "source_section_id": null,
-      "target_doc_id": "DLID-c59znr7b8f56",
-      "target_section_id": "DLID-dgkks0jxv46c"
-    },
-    {
-      "check": {
-        "found_path": "plugins/forge/docs/requirement_format.md",
-        "result": "match",
-        "scope": "plugins/forge/docs"
-      },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "requirement_format.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-c13gr4qbk4vm",
-      "target_section_id": null
     }
   ],
   "sections": [
     {
-      "content_hash": "3145a2c55f14952502f879466769f4044c4c7a69c395a28e5d99bb0c8d321a02",
+      "content_hash": "326ee18a8eb011e069ed63d047694ebf7af61a5f86cc968333201ee92cf2cac8",
       "heading": "文書冒頭の用語集の行",
       "position": 3,
       "section_id": "DLID-e67dws213kme"
     },
     {
-      "content_hash": "339f8f8996819502c898350bfb4fcaf6bb768f6bdf7254133a4adb32b325258e",
-      "heading": "用語集 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-42d51easw9qm"
+      "content_hash": "75048db2d098d37e518aaa4e39a39ad601d9fc8642dac66e6b502de02eb64c4a",
+      "heading": "本体フォーマット",
+      "position": 4,
+      "section_id": "DLID-1dx3mwg7gq3g"
     },
     {
-      "content_hash": "62f9e2dd0590f1ca62214b7da174e130e00528edd571b870dd0d39d9294fcb2f",
+      "content_hash": "776dce790372c352d9da2c26e0d9f99e7fbc6442c010f3d043286abfdc42f5c7",
       "heading": "配置と ID",
       "position": 1,
       "section_id": "DLID-wc2vmnt3a0w3"
     },
     {
-      "content_hash": "b28315cbda7d3f35d54331cb312e05d33cd0ba75ce9ebd63ad74e874164c021f",
-      "heading": "本体フォーマット",
-      "position": 4,
-      "section_id": "DLID-1dx3mwg7gq3g"
+      "content_hash": "d11a138d9074654cd196878e2caca582a5b09d9387c494be00f948cec3ac9c66",
+      "heading": "用語集 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-42d51easw9qm"
     },
     {
       "content_hash": "da5d7644ebe7e969d066b58229b90d10214e97091ebf1513068c47c5001b6069",
@@ -104,19 +65,20 @@
     }
   ],
   "summary": [
-    "doc_type は glossary、用語集は 2 層（プロジェクトと feature）",
-    "用語集の ID は next-spec-id スキルで採番し、ファイル名は {用語集 ID}_{name}_glossary.md",
-    "用語の振り分け: 使う範囲で 2 層に分け、迷えばプロジェクトの用語集",
-    "既にある語の定義を書き換えない規則",
-    "文書冒頭の用語集の行の書き方（リファレンスリンク）",
-    "本体フォーマットの表（用語・定義・前提の用語・使わない言い換え）"
+    "doc_type は glossary とし、用語集は プロジェクト用と feature 用の 2 層とする",
+    "用語集の ID は要件定義書と同じ形で、next-spec-id スキルで採番する",
+    "ファイル名は {用語集 ID}_{name}_glossary.md とする",
+    "用語の振り分け規則（全体で使う語はプロジェクト用、迷う語もプロジェクト用、複数 feature で使う語は移す）",
+    "既にある語の定義は、意味を変えると決めたときだけ書き換える",
+    "用語集を使う文書のタイトル直後に、用語集の ID をリファレンスリンクで 1 行書く",
+    "本体フォーマットは、用語・定義・前提の用語・使わない言い換えの 4 列の表"
   ],
   "tasks": [
     "用語集を新規作成する",
-    "用語集へ用語を追加する",
+    "用語集に語を追加・更新する",
+    "用語をプロジェクトと feature のどちらの用語集に置くか決める",
     "要件定義書・設計書の冒頭に用語集の行を書く",
-    "用語をプロジェクトと feature の用語集へ振り分ける",
-    "用語集のレビュー"
+    "用語集の書式をレビューする"
   ],
   "title": "用語集 デフォルトフォーマット"
 }

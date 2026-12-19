@@ -76,6 +76,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。不明点�
 
 - `${CLAUDE_PLUGIN_ROOT}/skills/start-uxui-design/docs/design_philosophy.md` — デザイン哲学の統合フレームワーク（3 層モデル）。全てのデザイン判断の基盤
 - `${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md` — 文書スタイル指針（タグ・見出し・参照記法・用語）
+- `${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md` — 文書の管理規範（識別・参照・連鎖・発見）
 
 その他の知識ベース（`apple_design_principles.md`、プラットフォームガイド、テンプレート）はワークフロー内で Phase 別に JIT 読み込みする。一括読み込みしない。
 

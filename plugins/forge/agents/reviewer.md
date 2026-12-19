@@ -157,11 +157,11 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "b2d14b4697ed"
+[review-priorities-spec]: ../review_priorities_spec.md "c2c9f57f3a6c"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d"
-[document-style-guide]: ../document_style_guide.md "b9b3bf5d9681"
+[document-style-guide]: ../document_style_guide.md "394f9b3256e1"
 [error-classification-spec]: ../error_classification_spec.md "649d833d2f2c"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb"
@@ -350,7 +350,7 @@ ADR は「その案は検討済みで、こういう理由で採らなかった�
 ADR を根拠に所見を書く、または所見を落とすときは次に従う。
 
 - **棄却理由が依拠する前提が今も成立しているか**を確かめる。成立していなければ ADR を根拠にしない
-- ADR を根拠に finding を落とした場合は、**その ADR の番号（ファイルの番号と節番号。例: `ADR-NNN §N`）を記録する**（判断を後から追跡できるようにするため。読み手の義務は [adr_usage_spec.md][adr-usage-spec]）
+- ADR を根拠に finding を落とした場合は、**根拠にした ADR の決定の節の識別子（DLID）を記録する**（判断を後から追跡できるようにするため。読み手の義務は [adr_usage_spec.md][adr-usage-spec]）
 
 ---
 
@@ -434,12 +434,12 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - グレーゾーン判定 (`false positive に注意` 形式の警告ブロック)
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
-[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491"
 [document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4"
-[adr-usage-spec]: adr_usage_spec.md "b87fce46708e"
+[adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8"
 ````
 
 ### 比例性の原則（過剰設計の抑止）
@@ -615,7 +615,7 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - 位置は `ファイルパス:行` か `ファイルパス:開始行-終了行` の絶対パスで渡す。複数の箇所・ファイルにまたがるなら、すべて並べる。特定できないときは推測せず、`位置未確定` だけを渡す
 - **重大度（severity）を付けない。本文にも重大度のマーカーを書かない。** 重大度は evaluator が、違反している規範文書の重大度カタログから決める。あなたの仕事ではない
 - 不足・欠落の検出や、「シンプルさ」「読みやすさ」のような主観評価は、レビュー観点が定める対象に限る。観点文書の規定を超えて所見にしない
-- **ADR を根拠にするとき**: 過去の ADR の棄却理由を根拠に所見を書く、または対象外として所見を書かないときは、その棄却理由が依拠する前提が今も成立しているかを確かめる。成立していなければ ADR を根拠にしない。根拠にして所見を書いたときは所見本文に、所見を書かなかったときは最終応答に、ADR の番号（ファイルの番号と節番号。例: `ADR-NNN §N`）を書く。規定は、上記「共通の規範」の review_priorities_spec.md の「失効した棄却理由に基づく所見の除外」が持つ
+- **ADR を根拠にするとき**: 過去の ADR の棄却理由を根拠に所見を書く、または対象外として所見を書かないときは、その棄却理由が依拠する前提が今も成立しているかを確かめる。成立していなければ ADR を根拠にしない。根拠にして所見を書いたときは所見本文に、所見を書かなかったときは最終応答に、根拠にした ADR の決定の節の識別子（DLID）を書く。規定は、上記「共通の規範」の review_priorities_spec.md の「失効した棄却理由に基づく所見の除外」が持つ
 - **比例性**: 防御の追加や品質改善を求める所見は、書く前に、上記「共通の規範」の scope_proportionality_spec.md の適用対象かを確かめる。同文書が定める類型（カタストロフィックな外部要因への防御・発生経路を具体化できない、または極めてまれで起きても通常の手順で収まる投機的な防御実装・根拠のない品質改善）に当たるものは、同文書の確認を満たさないなら所見にしない。同文書 §2.1 の除外（明示された要件・設計・ルールへの違反、通常の運用で起きる実行時リスク、条件を満たす重篤な実害）には適用しない。実害の種類だけでは §2.1 の除外に当たらない。判定に迷うときは、同文書 §5 に従う
 
 ## 所見を渡す [MANDATORY]

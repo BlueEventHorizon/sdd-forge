@@ -91,7 +91,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## status の遷移 DLID-42csqzcr792e
 
-`status` の値は、上の表のとおりである。各値の意味は [REQ-024][req-024] FNC-002 が、許される遷移と失敗の波及は [DES-088][des-088] 6.3 が定める。
+`status` の値は、上の表のとおりである。各値の意味は [REQ-024 実行可能タスクの一意な決定][DLID-150tzdrybmq1] が、許される遷移と失敗の波及は [DES-088][des-088] 6.3 が定める。
 
 ---
 
@@ -164,7 +164,7 @@ doc_link_id: DLID-42wh7646hjhq
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "006c82f58984 DLID-f8gem0wa3ac4"
-[req-024]: ../requirements/REQ-024_implementation_plan_spec.md "b8ad2d9893a8 DLID-zehb6ge71vgb"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "277afee1af13 DLID-f8gem0wa3ac4"
 [frontmatter-format]: ../../../../plugins/forge/docs/frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
+[DLID-150tzdrybmq1]: ../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"

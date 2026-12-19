@@ -3,22 +3,22 @@
   "content_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
   "doc_link_id": "DLID-fs55bq3pe0nd",
   "keywords": [
-    "responsibility declaration",
-    "inherited SKILL",
-    "fork SKILL",
-    "context isolation",
-    "uv exclude-newer",
-    "PEP 723 metadata",
-    "uv run --locked",
+    "ADR-089",
+    "継承型 SKILL",
+    "責務宣言",
+    "fork 型 SKILL",
+    "exclude-newer",
     "exclude-newer-package",
-    "lockfile",
-    "ADR-089"
+    "uv run --locked",
+    "PEP 723",
+    "[tool.uv]",
+    "pyproject.toml"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/common/adr/ADR-089_common.md",
-  "purpose": "Records decisions to keep the inherited-SKILL responsibility declaration norm and to declare uv exclude-newer in metadata rather than command options, with context, rationale and rejected alternatives.",
+  "purpose": "継承型 SKILL の責務宣言の規範を残す決定と、公開直後の版を取り込まない uv の設定をメタデータに宣言する決定を、背景・決め手・棄却した代替案とともに記録する。",
   "references": [],
   "sections": [
     {
@@ -89,25 +89,24 @@
     }
   ],
   "summary": [
-    "ADR collecting decisions for the common area",
-    "Decision 1: keep the responsibility declaration norm at the top of inherited-type SKILLs even though no problem currently occurs",
-    "Rationale: inherited SKILLs lack fork-boundary isolation, so the declaration is the substitute defense against taking over the parent conversation's other work",
-    "Scope of the declaration norm covers all inherited SKILLs, not only those invoked from other SKILLs",
-    "Rejected for decision 1: deleting the norm because no problem occurs; limiting scope to SKILLs invoked by other SKILLs",
-    "Decision 2: declare uv exclude-newer in PEP 723 script metadata or pyproject.toml [tool.uv], not as command options",
-    "Rationale: metadata declaration keeps lock and uv run --locked consistent without flags; exclude-newer-package also works",
-    "Rejected for decision 2: passing --exclude-newer to uv add/lock, which makes uv run --locked fail with lockfile needs to be updated",
-    "Experimental findings are verified only on uv 0.13.5 on macOS",
-    "Each decision has context, decision, alternatives considered and impact sections"
+    "ADR-089 は common 領域の 2 件の決定を記録する",
+    "決定 1: 継承型 SKILL の冒頭に責務宣言を書く規範を、問題が起きていなくても削除しない",
+    "fork 型 SKILL は公式の不具合のため採用せず、全 SKILL が継承型で親の context を引き継ぐ",
+    "責務宣言は fork 境界による隔離の代わりの防御で、適用範囲はすべての継承型 SKILL",
+    "棄却案: 規範ごと削除する案、対象を他の SKILL から起動されるものに限る案",
+    "決定 2: exclude-newer は、コマンドのオプションではなく PEP 723 メタデータか pyproject.toml の [tool.uv] に宣言する",
+    "メタデータに宣言すると、ロックと uv run --locked がフラグ無しで整合する。exclude-newer-package も同様に通った",
+    "棄却案: uv add / uv lock に --exclude-newer を付ける運用は、同じ指定なしの uv run --locked が失敗する",
+    "挙動は uv 0.13.5（macOS）の実験で確かめた結果で、他の版は未確認",
+    "各決定の影響の節には、渡された内容から導ける影響は示されていないと記されている"
   ],
   "tasks": [
-    "Writing or reviewing SKILL.md for inherited-type skills",
-    "Deciding whether to delete or relax the responsibility declaration norm",
-    "Proposing to fork-type SKILL adoption or isolation changes",
-    "Configuring uv exclude-newer for scripts or pyproject.toml",
-    "Writing PEP 723 script metadata with tool.uv settings",
-    "Updating uv lockfiles or running uv run --locked",
-    "Reviewing proposals that cite ADR-089 as rejection basis"
+    "SKILL.md を新規作成・改訂するときの責務宣言の確認",
+    "継承型 SKILL の責務宣言の規範の削除や縮小の提案を検討するとき",
+    "script の PEP 723 メタデータに uv の依存設定を書くとき",
+    "pyproject.toml の [tool.uv] を設定・変更するとき",
+    "uv の exclude-newer 運用の見直しやレビュー",
+    "uv run --locked が lockfile needs to be updated で失敗した原因の調査"
   ],
   "title": "ADR-089 common の決定記録"
 }

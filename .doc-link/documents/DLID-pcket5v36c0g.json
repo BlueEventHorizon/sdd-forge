@@ -1,24 +1,24 @@
 {
-  "applied_hash": "cf08dd1752e8e8364caacdb18c0c12b06f83c86f01881da2dd795fd2dee31be7",
-  "content_hash": "cf08dd1752e8e8364caacdb18c0c12b06f83c86f01881da2dd795fd2dee31be7",
+  "applied_hash": "5aa1fbeab55b1cb1f408933745909f71b24160e347af13f87f3b43c57413ce24",
+  "content_hash": "5aa1fbeab55b1cb1f408933745909f71b24160e347af13f87f3b43c57413ce24",
   "doc_link_id": "DLID-pcket5v36c0g",
   "keywords": [
-    "ADR ライター",
+    "ADR",
     "write-adr",
     "adr-writer",
     "adr_exchange.py",
     "承認記録",
     "判断記録",
-    "ADR の更新",
-    "request_id",
+    "カスタム Agent",
+    "記載先の決定",
     "baseline_sha256",
-    "--defer-finish"
+    "DES-085"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/adr-writer/design/DES-085_adr_writer_design.md",
-  "purpose": "ADR の承認記録・判断記録・更新を扱うライターについて、入口のスキル、隔離された Agent、受け渡しスクリプトの責務と連携、記載先、判定、完了処理、テストを設計する。",
+  "purpose": "ADR ライター（SKILL write-adr、カスタム Agent adr-writer、受け渡し script adr_exchange.py）の構成・責務・設計判断・モジュール・ユースケース・テスト方針を定める設計書。",
   "references": [
     {
       "check": {
@@ -48,13 +48,13 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/common/requirements/COMMON-REQ-002_error_handling_policy.md",
+        "found_path": "docs/specs/common/requirements/REQ-042_error_handling_policy.md",
         "result": "match",
         "scope": "docs/specs/common/requirements"
       },
       "kind": "document",
       "position": 5,
-      "recorded_path": "../../common/requirements/COMMON-REQ-002_error_handling_policy.md",
+      "recorded_path": "../../common/requirements/REQ-042_error_handling_policy.md",
       "source_section_id": null,
       "target_doc_id": "DLID-4wn8sb8y1f80",
       "target_section_id": null
@@ -91,12 +91,12 @@
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 6,
-      "recorded_path": "../../forge/requirements/REQ-003_skill_script_separation.md",
+      "recorded_path": "../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb",
       "source_section_id": null,
       "target_doc_id": "DLID-bgxgcq0pvkm7",
-      "target_section_id": null
+      "target_section_id": "DLID-hs0258njy1sb"
     },
     {
       "check": {
@@ -114,12 +114,6 @@
   ],
   "sections": [
     {
-      "content_hash": "09f5b92e1c3debfde77818c6b24bcbe0f2cb693a75efa949a6ac93d1973b6419",
-      "heading": "3. モジュール設計",
-      "position": 10,
-      "section_id": "DLID-gmfmpyeh6gcc"
-    },
-    {
       "content_hash": "0bd7a19fd379fefd30f6d9702e977abce31369346822f79dfd0f046a3d462e77",
       "heading": "検査",
       "position": 18,
@@ -130,12 +124,6 @@
       "heading": "`open` の入力",
       "position": 17,
       "section_id": "DLID-fppevddrxwt2"
-    },
-    {
-      "content_hash": "1a87d7093548cb36b78f869f7e191d0d5ebc8a5d5cec6b14e70428afe8e5be2c",
-      "heading": "DES-085 ADR ライター 設計書",
-      "position": 0,
-      "section_id": "DLID-6v2tm05rfrxk"
     },
     {
       "content_hash": "2767d6dc7fc3f2164ec3e268120e657bf13e829eb13e88184b73b0ef82a1675c",
@@ -156,6 +144,12 @@
       "section_id": "DLID-506m30wbwkpe"
     },
     {
+      "content_hash": "4086f4a7a56c1a67c40bc65fa99d9e837cf34e729e97925d2761e675237b3676",
+      "heading": "3.2 `adr_exchange.py`",
+      "position": 12,
+      "section_id": "DLID-0c5xt8c0hd3v"
+    },
+    {
       "content_hash": "4751fe17a031c334d13fb8da1e5f10882d18dbf0e9e45a5e6df7d91e4f33df79",
       "heading": "3.3 `adr-writer` Agent",
       "position": 20,
@@ -166,12 +160,6 @@
       "heading": "サブコマンド",
       "position": 15,
       "section_id": "DLID-yctkbv77yrp2"
-    },
-    {
-      "content_hash": "54ab03057c001aa3238d0fa0bea347ca083dd0052498f0a5f8baa6f10bd33203",
-      "heading": "終了コードと出力",
-      "position": 19,
-      "section_id": "DLID-tpejtgtgt8fd"
     },
     {
       "content_hash": "5cfe248f4f772707231e5f6d2fb7ca486226fb7081eb15ca31075823d55990bb",
@@ -192,6 +180,12 @@
       "section_id": "DLID-j8ws7xdq02yy"
     },
     {
+      "content_hash": "7f968de79dcdee9761c80298ede14e074377abb272adfc6e38f4feed8148fb03",
+      "heading": "3. モジュール設計",
+      "position": 10,
+      "section_id": "DLID-gmfmpyeh6gcc"
+    },
+    {
       "content_hash": "87bd516f7d8b13522b060f677fd4ab98120c7c9b2b7eb1cfdae3e30d0172eb65",
       "heading": "Agent にする理由",
       "position": 5,
@@ -210,16 +204,16 @@
       "section_id": "DLID-t44kffx8ndn2"
     },
     {
-      "content_hash": "9dc6112c32d0f83cb453f0f581d28edef0f75a8a723cbadb75a8058bc5857b33",
-      "heading": "3.4 `write-adr` SKILL",
-      "position": 21,
-      "section_id": "DLID-q099rj29v2kh"
-    },
-    {
       "content_hash": "9df9cac70687bca8c1ce4960963c9c35b1bde41c728a87bfbdbd389309b10249",
       "heading": "2. アーキテクチャ",
       "position": 2,
       "section_id": "DLID-3c8ddx1ay951"
+    },
+    {
+      "content_hash": "a192ea681cea6f2306ef7e493d0ed902dc5023002cc62ef8b6c091f4ff07cdfe",
+      "heading": "終了コードと出力",
+      "position": 19,
+      "section_id": "DLID-tpejtgtgt8fd"
     },
     {
       "content_hash": "ad82cf013735b67bd8390d5428f25dd7bdc90b2d2886134da619ceb5e0688e2b",
@@ -240,6 +234,12 @@
       "section_id": "DLID-bjr6bz0fjtwp"
     },
     {
+      "content_hash": "bb74523f2a9aa947ad7cabf5b5f2487a20343c2205b55f854a9c9f972801c551",
+      "heading": "DES-085 ADR ライター 設計書",
+      "position": 0,
+      "section_id": "DLID-6v2tm05rfrxk"
+    },
+    {
       "content_hash": "be2622b116bc9541afaab6c56b12f25d6c7710b592151068b0e24ea1b4e16d71",
       "heading": "2.1 責務",
       "position": 3,
@@ -252,16 +252,16 @@
       "section_id": "DLID-c38fbs9k94gk"
     },
     {
-      "content_hash": "d4f42c4f2faad9e769f930b212dfeec78090a6aa37f53146effd8048a31fb23d",
-      "heading": "3.5 規範文書",
-      "position": 22,
-      "section_id": "DLID-83k0wa2c0p2y"
-    },
-    {
       "content_hash": "d8dca6f58aebced4cb52795612f7db16a138620e294f107e696c637e11b63eac",
       "heading": "ADR の本文は Agent が直接書く",
       "position": 8,
       "section_id": "DLID-vv2cn0yss8w4"
+    },
+    {
+      "content_hash": "e5dc41385f7f1441dd33aa4b09b3fd67f23634e09bf45046f7d22ceab2f3e399",
+      "heading": "3.5 規範文書",
+      "position": 22,
+      "section_id": "DLID-83k0wa2c0p2y"
     },
     {
       "content_hash": "e9f9e0d14272c6ca05068769664cdaab73034f93b0ae822bf8690c72cd20866f",
@@ -270,10 +270,10 @@
       "section_id": "DLID-a4ca7y4rr10y"
     },
     {
-      "content_hash": "f470585296409d3b894fe35463f14fa4abfce2571e77340b198565fadf868a6e",
-      "heading": "3.2 `adr_exchange.py`",
-      "position": 12,
-      "section_id": "DLID-0c5xt8c0hd3v"
+      "content_hash": "ecfe44ffc58fd8c6186fd9879c2ee254e5f6747c91a85194626a0be73284d2d8",
+      "heading": "3.4 `write-adr` SKILL",
+      "position": 21,
+      "section_id": "DLID-q099rj29v2kh"
     },
     {
       "content_hash": "f5bea44bdb53def1923b433c442f0482735e1bd49cb1da443d450e41690f7f3c",
@@ -289,20 +289,26 @@
     }
   ],
   "summary": [
-    "write-adr が依頼を組み立て、隔離された adr-writer が吟味して ADR 本文を書き、adr_exchange.py が依頼と判定を管理する。",
-    "feature ごとに 1 つの ADR ファイルを使い、番号は新規作成時に決める。決定が否決された場合は同じ節を書き直し、旧案を代替案へ移す。",
-    "Agent の起動時に渡すのは adr_dir と request_id だけで、依頼本文は公開されたファイルから読む。自由記述はファイルを介して改変せずに渡す。",
-    "adr_exchange.py は open、request-path、finish、check を提供し、記載先の決定、依頼の公開、判定の記録、依頼と判定の後始末を担う。",
-    "finish は created・rejected・insufficient と ADR ファイルの有無や内容ハッシュの対応を検査する。棄却・不足の理由だけを Agent が自然文で返す。",
-    "承認記録では利用者の承認の引用などを確認し、判断記録では規範に照らして吟味する。更新は既存の決定の節を対象とする。",
-    "write-adr は出力先解決・採番・判定による分岐を担い、作成後はレビュー・仕様索引更新・コミット確認を行う。--defer-finish で完了処理を呼び出し元に委ねる。",
-    "書き手の吟味基準と書式、読み手の義務を分け、受け渡しの単体テスト、Agent の権限制約と文面の lint、吟味の手動評価テストを設計する。"
+    "3 部品構成（write-adr SKILL・adr-writer Agent・adr_exchange.py）と、識別値だけを運ぶ受け渡しの考え方",
+    "設計判断: Agent にする理由、入口を SKILL にする理由、feature ごとに 1 つの ADR ファイル、本文は Agent が直接書く、返すのは判定だけ",
+    "adr_exchange.py の設計: 識別値と置き場、記載先の決定表、open / request-path / finish / check、依頼のフィールド、入力ファイル",
+    "検査: open の引数検査と、finish での判定と ADR ファイルの状態の対応検査",
+    "終了コード 0・1・2 と出力 JSON の契約、rejected / insufficient は終了コード 0 の判定",
+    "adr-writer Agent の tools・書き込み範囲・必読文書・入出力と、類型別（承認記録・判断記録・更新）の吟味と判定",
+    "write-adr SKILL の引数と処理の流れ（出力先の解決・内容の整理・採番・依頼の公開・Agent 起動・判定による分岐・完了処理）",
+    "規範文書（adr_principles_spec.md、adr_usage_spec.md、adr_format.md、doc_structure_format.md）の変更内容",
+    "ユースケース UC-01〜06、シーケンス図、エラーフロー",
+    "テスト設計: 単体テスト、lint、文面の検査、評価テスト"
   ],
   "tasks": [
-    "ADR ライターのスキル・Agent・受け渡しスクリプトを実装または変更する",
-    "start-design からの承認記録と完了処理の分担を設計・検証する",
-    "ADR の配置・採番・同一節の更新と異常時の扱いを確認する",
-    "ADR の作成・棄却・不足や Agent の書き込み制約のテストを設計する"
+    "write-adr SKILL の実装・改修",
+    "adr-writer Agent の定義の実装・改修",
+    "adr_exchange.py の実装・テスト",
+    "ADR ファイルの記載先・採番・配置の判断",
+    "start-design からの ADR 承認記録の依頼の実装",
+    "ADR 関連の規範文書・書式の改訂",
+    "ADR ライターの lint・評価テストの作成",
+    "ADR ライターの設計レビュー"
   ],
   "title": "DES-085 ADR ライター 設計書"
 }

@@ -19,7 +19,6 @@ REF_DEF_RE = re.compile(
 #: リンク直後に続く `§X.Y`（`§5.2 / §5.6` のように複数続くことがある）。
 TRAILING_SECTION_RE = re.compile(r"\A(?:\s*§\d+(?:\.\d+)*(?:\s*/)?)+")
 SECTION_RE = re.compile(r"§(\d+(?:\.\d+)*)")
-ADR_SECTION_REF_RE = re.compile(r"ADR-(\d{3})\s*§(\d+(?:\.\d+)*)")
 HEADING_NUM_RE = re.compile(r"^#{2,6}\s+(\d+(?:\.\d+)*)\.?\s")
 INVALIDATION_RE = re.compile(r"⚠️失効")
 # 見出しの行末に機械的に付与される文書検索用の識別子。見出しの名前には含めない

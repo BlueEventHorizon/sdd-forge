@@ -64,6 +64,11 @@ allowed-tools: Read, Write, Glob, Grep, Bash, AskUserQuestion
 
 - 手順文書: `${CLAUDE_SKILL_DIR}/docs/creation_handling.md`
 
+**文書を書く・直すとき（対話による修正・新規作成の共通）の必読**。書く前に Read する。
+
+- `${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md` — 文書スタイル指針
+- `${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md` — 文書の管理規範
+
 用途に依らない記録のルールは次のとおり。記録するかどうかと記録の手順は、手順文書が持つ。
 
 - 記録する用途では、各論点の consult brief（要旨と推奨案）を、調べて作り終えたら記録し、そのあとで述べる

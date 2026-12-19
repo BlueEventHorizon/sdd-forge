@@ -1,24 +1,24 @@
 {
-  "applied_hash": "b772e33d4a025dfadf2a57391e0d3142a2aa5559964da9349fd37d461434466b",
-  "content_hash": "b772e33d4a025dfadf2a57391e0d3142a2aa5559964da9349fd37d461434466b",
+  "applied_hash": "b00a9b7108f73663bf668ae1227b255d9ae1f8608cda0cacec590be06b2ca27e",
+  "content_hash": "b00a9b7108f73663bf668ae1227b255d9ae1f8608cda0cacec590be06b2ca27e",
   "doc_link_id": "DLID-yxmqmdjqhsjm",
   "keywords": [
-    "APP-001",
-    "アプリケーション概要要件定義書",
+    "APP概要",
+    "要件定義書",
     "記載基準",
-    "必須度",
     "成功基準",
-    "スコープ外",
+    "スコープ",
+    "対象ユーザー",
+    "前提条件",
     "利用シナリオ",
-    "FNC-ID",
-    "用語集",
-    "What と How"
+    "用語定義",
+    "既知のリスク"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/app_overview_writing_standard.md",
-  "purpose": "プロジェクトの種別を問わず、APP-001（アプリケーション概要要件定義書）に記載する項目と、その目的・記載指針・必須度を定める。",
+  "purpose": "アプリケーション概要要件定義書に記載すべき項目と、各項目の目的・記載指針を、プロジェクトの種別を問わず汎用的に適用できる形で定義する。",
   "references": [
     {
       "check": {
@@ -42,16 +42,10 @@
       "section_id": "DLID-r9k7hbebybcw"
     },
     {
-      "content_hash": "0884f2a41ed0fafee6fa155ca1d1deac19ec1bc5cb71ccd69973ff1e0bcc7596",
-      "heading": "本文書の位置づけ",
-      "position": 1,
-      "section_id": "DLID-rjafxrk7erwr"
-    },
-    {
-      "content_hash": "0cb4d6c19d750f64e8a1ab55f39f4c4eef62703d5125b1bde22205f5db9b4efc",
-      "heading": "12. 主要機能一覧",
-      "position": 14,
-      "section_id": "DLID-f7r0r8n9q436"
+      "content_hash": "07ca17eea71b61de166bd806d54ccdf8de7f2c744ee8d0a69e57feb577597d9a",
+      "heading": "16. 用語定義",
+      "position": 18,
+      "section_id": "DLID-8azgb1zywh78"
     },
     {
       "content_hash": "0e682797dfab79d613c268de12418a4e152fb3e6a8144c0a8bd2b48f0e8098df",
@@ -96,10 +90,22 @@
       "section_id": "DLID-3wq4g0b465v1"
     },
     {
+      "content_hash": "7d25325e7aba2593be0af2da6c84aa1497533e376c4e0da25fdb49482bba9381",
+      "heading": "記載上の注意",
+      "position": 19,
+      "section_id": "DLID-m20cx45tap4f"
+    },
+    {
       "content_hash": "7d43ce28f513347710cd77c3ba8dad7de80239d5ed0eb689e3fcafcfa3bd70c9",
       "heading": "7. 対象ユーザー",
       "position": 9,
       "section_id": "DLID-af5fwwc34fn3"
+    },
+    {
+      "content_hash": "81d04c0208c5c04c857e0e79a93388c5351a8bd6dbba0ff2bd6b963db73ba48e",
+      "heading": "APP概要要件定義書 記載基準",
+      "position": 0,
+      "section_id": "DLID-pahx2nvky076"
     },
     {
       "content_hash": "8a9f365be68b9a308a21a2fbd0b01cf9c6aefb6bf2b55b8ea095fd68fa8fb11d",
@@ -132,43 +138,40 @@
       "section_id": "DLID-gsxe4pz8zgw2"
     },
     {
-      "content_hash": "bc5cd13c8d6613fbb2bd8a763f4f6514ceff8f9d50cacfb83dcd63981d391784",
-      "heading": "記載上の注意",
-      "position": 19,
-      "section_id": "DLID-m20cx45tap4f"
-    },
-    {
-      "content_hash": "c0a47eb379ee1d3e7636443ac76465452be50552443d66e99a7854de3d5a363f",
-      "heading": "16. 用語定義",
-      "position": 18,
-      "section_id": "DLID-8azgb1zywh78"
-    },
-    {
-      "content_hash": "c105515ed138c7f4019a7b796d2be7c8fb6dba8e6806a5e845719029b85e7b25",
+      "content_hash": "bbada79a6573a7d824cb5e98afa2e7e5ea7f78d47c4ca489bcf10c6bf2ea5144",
       "heading": "記載項目一覧",
       "position": 2,
       "section_id": "DLID-cbv6ah3ysh8e"
     },
     {
-      "content_hash": "fdcfab880a3c88b1d909f1f6c66afb361c5c24558c11dd9d5da1a7e582b27793",
-      "heading": "APP概要要件定義書 記載基準",
-      "position": 0,
-      "section_id": "DLID-pahx2nvky076"
+      "content_hash": "e9906702e9f0ac3c1d19f79ecc77da10cd56011634d207c6fbab947c9e036a64",
+      "heading": "本文書の位置づけ",
+      "position": 1,
+      "section_id": "DLID-rjafxrk7erwr"
+    },
+    {
+      "content_hash": "f7c1a09e1b687f6f899221eb51a970ae6c4429e5112ceafe4bb419437826004e",
+      "heading": "12. 主要機能一覧",
+      "position": 14,
+      "section_id": "DLID-f7r0r8n9q436"
     }
   ],
   "summary": [
-    "APP-001 は新規参加者がプロジェクトの全体像を把握し、意思決定の根拠を追跡できるようにする。",
-    "概要・背景と動機・解決する問題・プロジェクトの目的を記載し、目的には FNC-ID を紐づけ、成功基準は合否を判定できる条件にする。",
-    "対象範囲とスコープ外を分け、対象ユーザーの前提知識、対応プラットフォーム、利用前に準備すべき前提条件を明記する。",
-    "環境構成では構成要素の関係を概念レベルで示し、利用シナリオは番号付き手順、主要機能一覧は個別の機能要件定義書（FNC-xxx）への索引とする。",
-    "外部依存と利用不能時の影響、制約事項とその理由、既知のリスクとその影響度・対策の記載を推奨する。",
-    "曖昧な用語やプロジェクト固有の用語は本文ではなく用語集に定義し、APP-001 の冒頭に用語集の行を書く。",
-    "APP-001 は What を記述し、How は設計書へ、個別の詳細は FNC/DM/BL 等へ委ねる。変更の経緯は CHANGELOG.md と git 履歴で追跡する。"
+    "文書の位置づけ（なぜ・何を・誰のために・どう使うか・正しく作れているかに答える羅針盤）",
+    "概要・背景・動機・解決する問題の記載指針",
+    "プロジェクトの目的と成功基準（検証可能な表現）",
+    "スコープ（対象範囲とスコープ外）と対象ユーザー",
+    "対応プラットフォームと前提条件の違い",
+    "環境構成・利用シナリオ・主要機能一覧",
+    "外部依存・制約事項・既知のリスク（推奨項目）",
+    "用語定義は用語集に書き、本文では定義しない",
+    "記載上の注意（What のみ記述、ユーザーマニュアル判断基準、変更履歴を書かない）"
   ],
   "tasks": [
-    "APP-001 の新規作成や改訂にあたり、記載項目と必須度を確認する。",
-    "目的と機能要件の対応、成功基準の検証可能性、スコープ外の明示を確認する。",
-    "記載内容を APP-001、設計書、個別の要件文書、用語集のどこに置くか判断する。"
+    "アプリケーション概要要件定義書の作成",
+    "アプリケーション概要要件定義書のレビュー",
+    "要件定義書の記載項目の過不足確認",
+    "対話型要件定義でのドラフト作成"
   ],
   "title": "APP概要要件定義書 記載基準"
 }

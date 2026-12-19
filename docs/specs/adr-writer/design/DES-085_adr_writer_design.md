@@ -199,7 +199,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 #### 終了コードと出力 DLID-tpejtgtgt8fd
 
-終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）（DLID-bx8nv5ret6re）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（DLID-b45vs0dhdp44、DLID-25n54tq8nqbe）。キャッチの境界は [COMMON-REQ-002][common-req-002-error-handling-policy] に従う。
+終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）（DLID-bx8nv5ret6re）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（DLID-b45vs0dhdp44、DLID-25n54tq8nqbe）。キャッチの境界は [REQ-042][req-042] に従う。
 
 判定の `rejected` と `insufficient` はエラーではなく、判定できる結果であり、終了コードは `0` である（DLID-z0vyz6ngyrd4）。
 
@@ -254,7 +254,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
 
-呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003][req-003] FNC-006 の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
+呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003 SKILL ローカル操作境界][DLID-hs0258njy1sb] の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
 
 ### 3.5 規範文書 DLID-83k0wa2c0p2y
 
@@ -263,7 +263,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 文書                        | 変更                                                                                                                                                                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `adr_principles_spec.md`    | 定義の核（優れた方式がありそうなのに採らなかった）、「誰が見ても正しい方式は書かない」、吟味の基準（書く内容は、渡された内容と読んだ文書に根拠のあるものだけ）、配置（feature ごとに 1 つの ADR ファイル）、否決の取り込み、失効の廃止、重大度カタログの更新 |
-| `adr_usage_spec.md`（新規） | 読み手向けの義務（棄却理由が依拠する前提の確認、ADR の番号の併記、拘束力を持たないこと）                                                                                                                                                                     |
+| `adr_usage_spec.md`（新規） | 読み手向けの義務（棄却理由が依拠する前提の確認、根拠にした決定の節の識別子の併記、拘束力を持たないこと）                                                                                                                                                     |
 | `adr_format.md`             | ADR ファイルの書式。決定ごとの節（`## N.`）と、4 つの小節。失効マーカーの廃止。ID への言及の記法                                                                                                                                                             |
 | `doc_structure_format.md`   | 推奨する文書種別に `adr` を足す                                                                                                                                                                                                                              |
 
@@ -359,8 +359,8 @@ sequenceDiagram
 
 [reference]: ../../../rules/plugin_claude_code_reference.md "c78f488a3ced DLID-d384sm5xwctj"
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "1cac4ec247b3 DLID-1585cw3yt8pa"
+[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "618a93ce7c91 DLID-1585cw3yt8pa"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "cf68b2e36a57 DLID-5h7wqxcknyha"
-[common-req-002-error-handling-policy]: ../../common/requirements/COMMON-REQ-002_error_handling_policy.md "1fe6b5d5aa31 DLID-4wn8sb8y1f80"
-[req-003]: ../../forge/requirements/REQ-003_skill_script_separation.md "3b1c5409fe80 DLID-bgxgcq0pvkm7"
+[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
+[req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "52abca69598f DLID-4wn8sb8y1f80"
+[DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"

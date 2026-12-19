@@ -83,7 +83,7 @@ class AdrExchangeSourceTest(unittest.TestCase):
             self.assertIn(code, text)
 
     def test_no_blanket_exception_catch(self):
-        """内部バグを握りつぶさない（COMMON-REQ-002）。"""
+        """内部バグを握りつぶさない（REQ-042）。"""
         text = ADR_EXCHANGE.read_text(encoding="utf-8")
         self.assertNotIn("except Exception", text)
         self.assertNotIn("except:", text)

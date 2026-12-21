@@ -57,13 +57,13 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
 
-[review-priorities-spec]: ../review_priorities_spec.md "b2d14b4697ed DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
 [review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0 DLID-87csh9eqpyq5"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596 DLID-dg3kght5a0w7"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
 [requirement-principles-spec]: ../requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
-[requirement-format]: ../requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
+[requirement-format]: ../requirement_format.md "d9778743e4a5 DLID-c13gr4qbk4vm"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
 [DLID-5qwy79z8q3p1]: ../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1 "b7d3a8ea6fcd DLID-5qwy79z8q3p1"
@@ -72,5 +72,5 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [additive-development-spec-1]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
 [frontmatter-format]: ../frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
 [frontmatter-format-2]: ../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7 "57491e78478a DLID-t8x7fvx8m2b7"
-[document-style-guide]: ../document_style_guide.md "b9b3bf5d9681 DLID-c59znr7b8f56"
-[document-style-guide-5]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324 DLID-66d72jzybx1j"
+[document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
+[document-style-guide-5]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"

@@ -30,15 +30,15 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 <main><!-- 行長を抑えるコンテンツ幅コンテナ -->
 <header>
 <h1>{identity}</h1><!-- 「アジェンダ」の接頭ラベルは CSS（h1::before）が付ける -->
-<!-- 生成物であることを示す注記（NFR-001） -->
+<!-- 生成物であることを示す注記 -->
 <p class="generated-notice">この提示は agenda_render.py によって {generated_at} に生成された。手編集しても保存されない。</p>
 </header>
 
-<table id="agenda-summary"><!-- ID/項目/重要度/状態/結果・課題 の一覧。FNC-001。
+<table id="agenda-summary"><!-- ID/項目/重要度/状態/結果・課題 の一覧。
   状態セルは <span class="status-pill" data-status="{状態表示文言}"> で包む（§3.3）。
   直前に変わった項目の行は <tr data-changed="true"> とする（§3.1b） --></table>
 
-<section id="item-01" data-changed="{is_last_changed}"><!-- FNC-005: アンカーリンク到達点。項目カード -->
+<section id="item-01" data-changed="{is_last_changed}"><!-- アンカーリンク到達点。項目カード -->
   <div class="gutter"><span class="state-dot changed"></span></div><!-- §3.1: 状態表示はガターのドット 1 点に集約する -->
   <h2>
     <span class="item-no">[01]</span>{title}<!-- title は必須ではない。空なら id を表示して項目を識別できるようにする -->
@@ -63,10 +63,10 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 
 ### 3.1 状態表示は背景全面ではなく「ガターのドット 1 点」に集約する DLID-yrbpcez5mcmf
 
-変更箇所（FNC-002）の強調は、**カード左側の余白（ガター）に置く小さなドット 1 点に色を集約する**方式で表す（カード全体の背景色 + 左ボーダーによる強調は採らない）。
+変更箇所（[REQ-021 変更箇所の可視化][DLID-8tpfwph5wzfj]）の強調は、**カード左側の余白（ガター）に置く小さなドット 1 点に色を集約する**方式で表す（カード全体の背景色 + 左ボーダーによる強調は採らない）。
 
 - **理由**: カード全体を塗ると、severity バッジ（§3.1a）の配色と合わせて色の意味が重なり、画面が騒がしくなる。ガターの小さなドットに絞ることで、状態が「今どうなっているか」を示す信号を 1 箇所に限定できる
-- 「対話中」の表示（`.state-dot.current`）は廃止した——agenda:REQ-019はこの機構を要求しておらず、人間は生きた対話そのものから「今何を話しているか」を把握でき、別途表示層へ伝える必要がない（設計判断。要件文書自体は変更していない）
+- 「対話中」の表示（`.state-dot.current`）は廃止した——[REQ-019][req-019]はこの機構を要求しておらず、人間は生きた対話そのものから「今何を話しているか」を把握でき、別途表示層へ伝える必要がない（設計判断。要件文書自体は変更していない）
 
 ### 3.1a 重大度は絵文字ではなく「パステル配色 + テキストラベル」で表す DLID-h3hyw6q2h0k3
 
@@ -102,19 +102,19 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 
 どのセレクタが何をスタイリングするかは設計事項として以下に固定する。**具体的な値（色コード・px サイズ等）は本設計書で確定しない**——実装後に生成された `agenda.html` を実際に見て、利用者と調整しながら決める（[design_principles_spec.md][design-principles-spec]「実行後に人間が体感して決める値」と同じ扱い）。
 
-| セレクタ                                         | 適用対象                                              | 備考                                                                                                                                                                                                                |
-| ------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `body`, `main`                                   | 全体のベースフォント・行間・背景色・コンテンツ幅      | 落ち着いたトーンとする（きつい原色は避ける）。ワイド画面で行長が伸びすぎないよう本文幅を制限する                                                                                                                    |
-| `h1`, `h2`                                       | タイトル階層（アジェンダ全体タイトル / 項目タイトル） | 階層が視覚的に区別できる程度の差（フォントサイズ・太さ）。「アジェンダ」の接頭ラベルは `h1::before` が付ける                                                                                                        |
-| `.generated-notice`                              | 生成物であることを示す注記（§2.1 NFR-001）            | 本文より控えめな見た目（例: 小さめ・薄い色）にして目立たせすぎない                                                                                                                                                  |
-| `#agenda-summary`                                | アジェンダ表（ID/項目/重要度/状態/結果・課題）        | 罫線・余白で表として読みやすくする                                                                                                                                                                                  |
-| `.status-pill[data-status]`                      | アジェンダ表の「状態」欄（§3.3）                      | パステル配色のピル + テキストラベル。値は状態表示文言そのままで、未知の値は既定の配色にフォールバックする（severity バッジと同じ扱い）                                                                              |
-| `.state-dot.changed`（`section` 内のガター要素） | 変更箇所の状態表示（§3.1）                            | ガターに置く小さいドットのみに色を使う。カード背景・ボーダーは塗らない                                                                                                                                              |
-| `dt[data-changed]`, `dd[data-changed]`           | 直前に変わった欄（§3.1b）                             | 淡い背景色 + 左端の帯（`border-left`）。帯の分だけ本文が動かないよう負のマージンで位置を戻す。ラベルチップは濃い色へ振る                                                                                            |
-| `#agenda-summary tbody tr[data-changed]`         | 直前に変わった項目の一覧行（§3.1b）                   | 淡い背景色 + 先頭セルの帯（`box-shadow: inset`）。hover の配色を上書きしない                                                                                                                                        |
-| `.severity-badge[data-severity]`                 | 重大度バッジ（§3.1a）                                 | パステル配色（低彩度・高明度）+ テキストラベルを併用する。色だけに意味を依存させない（[WCAG 2.2 達成基準 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)）                                                       |
-| `section`                                        | 項目ごとの区切り（アンカーリンク到達点）              | 項目を独立したカード（面）として区切る。状態によらず常にニュートラル                                                                                                                                                |
-| `dt`, `dt.label-recommend`, `dt.label-decision`  | 問題/背景/本質/推奨/決着のラベルチップ                | 背景色 + 白抜き文字のチップ。均等割付で引き伸ばさない（利用者の要望）。ラベル列と本文列は分離し、縦走査で欄を比較できるようにする。問題・推奨（任意フィールド）は記入があるときだけ行を出す（空のチップを並べない） |
+| セレクタ                                         | 適用対象                                                                                       | 備考                                                                                                                                                                                                                |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `body`, `main`                                   | 全体のベースフォント・行間・背景色・コンテンツ幅                                               | 落ち着いたトーンとする（きつい原色は避ける）。ワイド画面で行長が伸びすぎないよう本文幅を制限する                                                                                                                    |
+| `h1`, `h2`                                       | タイトル階層（アジェンダ全体タイトル / 項目タイトル）                                          | 階層が視覚的に区別できる程度の差（フォントサイズ・太さ）。「アジェンダ」の接頭ラベルは `h1::before` が付ける                                                                                                        |
+| `.generated-notice`                              | 生成物であることを示す注記（§2.1 [REQ-021 提示は生成物であると読み取れる][DLID-esgfvdc3qqdb]） | 本文より控えめな見た目（例: 小さめ・薄い色）にして目立たせすぎない                                                                                                                                                  |
+| `#agenda-summary`                                | アジェンダ表（ID/項目/重要度/状態/結果・課題）                                                 | 罫線・余白で表として読みやすくする                                                                                                                                                                                  |
+| `.status-pill[data-status]`                      | アジェンダ表の「状態」欄（§3.3）                                                               | パステル配色のピル + テキストラベル。値は状態表示文言そのままで、未知の値は既定の配色にフォールバックする（severity バッジと同じ扱い）                                                                              |
+| `.state-dot.changed`（`section` 内のガター要素） | 変更箇所の状態表示（§3.1）                                                                     | ガターに置く小さいドットのみに色を使う。カード背景・ボーダーは塗らない                                                                                                                                              |
+| `dt[data-changed]`, `dd[data-changed]`           | 直前に変わった欄（§3.1b）                                                                      | 淡い背景色 + 左端の帯（`border-left`）。帯の分だけ本文が動かないよう負のマージンで位置を戻す。ラベルチップは濃い色へ振る                                                                                            |
+| `#agenda-summary tbody tr[data-changed]`         | 直前に変わった項目の一覧行（§3.1b）                                                            | 淡い背景色 + 先頭セルの帯（`box-shadow: inset`）。hover の配色を上書きしない                                                                                                                                        |
+| `.severity-badge[data-severity]`                 | 重大度バッジ（§3.1a）                                                                          | パステル配色（低彩度・高明度）+ テキストラベルを併用する。色だけに意味を依存させない（[WCAG 2.2 達成基準 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)）                                                       |
+| `section`                                        | 項目ごとの区切り（アンカーリンク到達点）                                                       | 項目を独立したカード（面）として区切る。状態によらず常にニュートラル                                                                                                                                                |
+| `dt`, `dt.label-recommend`, `dt.label-decision`  | 問題/背景/本質/推奨/決着のラベルチップ                                                         | 背景色 + 白抜き文字のチップ。均等割付で引き伸ばさない（利用者の要望）。ラベル列と本文列は分離し、縦走査で欄を比較できるようにする。問題・推奨（任意フィールド）は記入があるときだけ行を出す（空のチップを並べない） |
 
 ### 3.3 「状態」欄の導出（独立フィールドを持たない） DLID-s0h8dynx7kf8
 
@@ -138,7 +138,7 @@ stateDiagram-v2
 
 ## 4. 表示の更新方式（自動追従） DLID-x0zexe72k996
 
-**開いているブラウザタブは、記録の更新を検知して自動的に全体を再読み込みする。**利用者に手動リロードを求めない（`record` は議論の進行中に繰り返し発生する操作であり、その度の手動リロードは agenda:REQ-021 FNC-002 の趣旨「利用者に差分を探させない」を実運用で損なうため）。
+**開いているブラウザタブは、記録の更新を検知して自動的に全体を再読み込みする。**利用者に手動リロードを求めない（`record` は議論の進行中に繰り返し発生する操作であり、その度の手動リロードは agenda:[REQ-021 変更箇所の可視化][DLID-8tpfwph5wzfj] の趣旨「利用者に差分を探させない」を実運用で損なうため）。
 
 ### 4.1 技術的根拠: `<script src>` タグの動的差し替え DLID-5dwyjme6s6kw
 
@@ -179,10 +179,13 @@ stateDiagram-v2
 
 HTML のエスケープには Python 標準ライブラリの `html.escape()` を使う。
 
-[des-075]: DES-075_agenda_mechanism_design.md "e4d9f1edd376 DLID-vyz6fzhdfk3a"
-[DLID-k0e7merjnkkq]: DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq "99df02f8efd7 DLID-k0e7merjnkkq"
-[DLID-2zcdhf2gg9tx]: DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx "16e4951373d6 DLID-2zcdhf2gg9tx"
-[DLID-dqgzt9xagwxw]: DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw "9dc75cbf984a DLID-dqgzt9xagwxw"
-[DLID-58fjknx8x76s]: DES-075_agenda_mechanism_design.md#51-遷移の必要条件fnc-008-dlid-58fjknx8x76s "8955e00e32c1 DLID-58fjknx8x76s"
-[DLID-f8rj3w7wjrzr]: DES-075_agenda_mechanism_design.md#81-再描画のトリガー呼び出し側から独立させる-dlid-f8rj3w7wjrzr "12f78c97893b DLID-f8rj3w7wjrzr"
+[des-075]: DES-075_agenda_mechanism_design.md "b01e28e71dfb DLID-vyz6fzhdfk3a"
+[DLID-k0e7merjnkkq]: DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq "1a75da43af0d DLID-k0e7merjnkkq"
+[DLID-2zcdhf2gg9tx]: DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx "45c9b0539019 DLID-2zcdhf2gg9tx"
+[DLID-dqgzt9xagwxw]: DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw "43815dc298a2 DLID-dqgzt9xagwxw"
+[DLID-58fjknx8x76s]: DES-075_agenda_mechanism_design.md#51-遷移の必要条件-dlid-58fjknx8x76s "b5db36a54e13 DLID-58fjknx8x76s"
+[DLID-f8rj3w7wjrzr]: DES-075_agenda_mechanism_design.md#81-再描画のトリガー呼び出し側から独立させる-dlid-f8rj3w7wjrzr "26129a3c7f7d DLID-f8rj3w7wjrzr"
 [design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
+[DLID-8tpfwph5wzfj]: ../requirements/REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj "de39c1002054 DLID-8tpfwph5wzfj"
+[DLID-esgfvdc3qqdb]: ../requirements/REQ-021_agenda_display.md#提示は生成物であると読み取れる-dlid-esgfvdc3qqdb "1dbca8a78ec8 DLID-esgfvdc3qqdb"
+[req-019]: ../requirements/REQ-019_agenda_record.md "dfa47f1a626c DLID-0868m80sm7hy"

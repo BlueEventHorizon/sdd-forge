@@ -1,30 +1,24 @@
 {
-  "applied_hash": "5f3e63bd9cc378806cfc9ced206071858b56e2fd029afd1b20a99f24504395f8",
-  "content_hash": "5f3e63bd9cc378806cfc9ced206071858b56e2fd029afd1b20a99f24504395f8",
+  "applied_hash": "d6aeaea5911b0490f2fe36282437f0b179d39261168744ba238458e36a86e364",
+  "content_hash": "d6aeaea5911b0490f2fe36282437f0b179d39261168744ba238458e36a86e364",
   "doc_link_id": "DLID-3c038need73s",
   "keywords": [
-    "document system",
-    "document ID",
-    "PREFIX-NNN",
-    "numbering",
+    "文書体系",
+    "文書識別子",
+    "プレフィックス",
+    "採番",
     "next-spec-id",
     ".doc_structure.yaml",
-    "cross-component spec",
-    "ID collision"
+    "横断仕様",
+    "ID 衝突"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-028_document_system.md",
-  "purpose": "Requirements defining the document system: kinds of documents, how they are identified, where they are placed, and how they are referenced, to prevent duplication, ID collisions and unfindable documents.",
+  "purpose": "プロジェクトが扱う文書の体系（種類・識別・配置・参照）を定め、同内容の散在、識別子の衝突、配置の揺れを防ぐ要件定義書。",
   "references": [],
   "sections": [
-    {
-      "content_hash": "10b1c690bf99c6d1fdf784fc31f4e6889f894d650448c0a18e05e50b7980996e",
-      "heading": "FNC-002: 横断仕様の識別",
-      "position": 6,
-      "section_id": "DLID-71nad8shfq0h"
-    },
     {
       "content_hash": "1398ed41f520dcb298d0e01a888177d3f4d1c0f3a05dd1b478afcfa74131fe8e",
       "heading": "2. 前提条件",
@@ -32,14 +26,8 @@
       "section_id": "DLID-4xfd23b7215j"
     },
     {
-      "content_hash": "18b09d39f225903ba9c7789d921a3ae3f23b4a701cadc8d086b2bcd300977c5b",
-      "heading": "3. 機能要件",
-      "position": 4,
-      "section_id": "DLID-eb2r31mf04h3"
-    },
-    {
-      "content_hash": "2f54213d950c285a8f0d75e6674af272df730aab20e4b19594216fa98dc8b4d9",
-      "heading": "FNC-003: 識別子の採番",
+      "content_hash": "2beef9cbb55fce629fb129d0f7f1dcef931af26363a4e3f1438e90de08a2219a",
+      "heading": "識別子の採番",
       "position": 7,
       "section_id": "DLID-fvz7rvqb0sac"
     },
@@ -56,39 +44,52 @@
       "section_id": "DLID-fwpfhdk9wthe"
     },
     {
-      "content_hash": "a9f4793c63fe8bae9d9f7bd0e8bcdc694a0cac06aa4ecadf73703cf3bf931019",
-      "heading": "FNC-001: 文書識別子",
-      "position": 5,
-      "section_id": "DLID-enjjhqzg4xdq"
+      "content_hash": "63f968536899b838e8e7fc27478cf1ccafe23612353c0e38a441e7a4ce50bcca",
+      "heading": "横断仕様の識別",
+      "position": 6,
+      "section_id": "DLID-71nad8shfq0h"
     },
     {
-      "content_hash": "ae026f0198bfd44cb7f7ae76fbb680f59f04d1b220e300e046a479ffe28a0a95",
-      "heading": "REQ-028 文書体系 要件定義書",
-      "position": 0,
-      "section_id": "DLID-dvawqe4s1g87"
+      "content_hash": "71c319b20f785f5e361b4e51b56ce17ab50fa6bdbd78b99d95fdf6a443d7206f",
+      "heading": "3. 機能要件",
+      "position": 4,
+      "section_id": "DLID-eb2r31mf04h3"
     },
     {
       "content_hash": "c3352a610922d1f2dd66d169dc39633c84c02fa3b3a51c02914b09826df9bb1e",
       "heading": "4. 未確定事項",
       "position": 8,
       "section_id": "DLID-5rbge5sv006h"
+    },
+    {
+      "content_hash": "f270e788b127fc922aee0054a75eb5b0013d1ea4dd9c28746d0932ed8cb2166e",
+      "heading": "REQ-028 文書体系 要件定義書",
+      "position": 0,
+      "section_id": "DLID-dvawqe4s1g87"
+    },
+    {
+      "content_hash": "fdd845a67a157c7d360fa3deccac629e9493aa65a655555f034d652ff19befa6",
+      "heading": "文書識別子",
+      "position": 5,
+      "section_id": "DLID-enjjhqzg4xdq"
     }
   ],
   "summary": [
-    "Overview of why a document system is needed",
-    "Target system nature: internal development support scope",
-    "Premises: placement declared by .doc_structure.yaml, IDs issued by next-spec-id",
-    "FNC-001: document identifiers as PREFIX-NNN with global numbering",
-    "FNC-002: identifying and placing cross-component specifications",
-    "FNC-003: ID numbering must go through the skill, never manual",
-    "Open items: none"
+    "どの種類の文書が存在し、どう識別・配置・参照するかを規定する",
+    "前提として文書の配置は .doc_structure.yaml が宣言する",
+    "前提として文書 ID の採番は forge の next-spec-id スキルが行う",
+    "ID を持つ文書は {PREFIX}-{NNN} の形のプレフィックスと番号の組で識別される",
+    "番号はグローバルで、プレフィックスが異なれば別の番号列とする",
+    "複数コンポーネントで共有する仕様は特定コンポーネントに属さない形で識別・配置できる",
+    "新規の文書 ID は手動で決めず、スキルを経由して採番する",
+    "番号重複や並行ブランチでの ID 衝突を防ぐことが理由である"
   ],
   "tasks": [
-    "Creating a new requirement or design document",
-    "Assigning a document ID",
-    "Deciding where to place a document",
-    "Placing shared cross-component specifications",
-    "Reviewing document structure rules"
+    "新規文書の ID 採番",
+    "文書の配置場所の決定",
+    "文書体系の設計",
+    "横断仕様の作成と配置",
+    "文書参照の整合性確認"
   ],
   "title": "REQ-028 文書体系 要件定義書"
 }

@@ -1,34 +1,34 @@
 {
-  "applied_hash": "2b71df06703106ba7e87bf90cbdae84a2abe167a671826606ef0a4e75c0b0720",
-  "content_hash": "2b71df06703106ba7e87bf90cbdae84a2abe167a671826606ef0a4e75c0b0720",
+  "applied_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
+  "content_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
   "doc_link_id": "DLID-vfdedgq63evv",
   "keywords": [
     ".doc_structure.yaml",
     "doc_structure_version",
-    "段階的マイグレーション",
+    "マイグレーション",
     "CURRENT_VERSION",
     "MIGRATIONS",
     "migrate_doc_structure.py",
     "check_doc_structure.py",
     "resolve_doc_structure.py",
     "setup-doc-structure",
-    "ユーザー設定の保持"
+    "バージョン管理"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-016_doc_structure_version_management_design.md",
-  "purpose": ".doc_structure.yaml のバージョン識別と旧形式から現行形式への段階的マイグレーション、および設定を安全に引き継ぐための責務分担を定める。",
+  "purpose": ".doc_structure.yaml のバージョン識別子、マイグレーション方式、migrate_doc_structure.py の CLI と setup-doc-structure からの呼び出しフロー、ユーザー設定の保持ルールを定める設計書。",
   "references": [
     {
       "check": {
-        "found_path": "docs/specs/common/requirements/COMMON-REQ-001_versioned_migration.md",
+        "found_path": "docs/specs/common/requirements/REQ-041_versioned_migration.md",
         "result": "match",
         "scope": "docs/specs/common/requirements"
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../../common/requirements/COMMON-REQ-001_versioned_migration.md#設計パターン-dlid-frf6wff13ap4",
+      "recorded_path": "../../common/requirements/REQ-041_versioned_migration.md#設計パターン-dlid-frf6wff13ap4",
       "source_section_id": null,
       "target_doc_id": "DLID-dqkf6wa1z2cp",
       "target_section_id": "DLID-frf6wff13ap4"
@@ -49,6 +49,12 @@
   ],
   "sections": [
     {
+      "content_hash": "010b3aa75f92d349b08569d491a90d11d2fc571437e201c5849e39cc52fd16b1",
+      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
+      "position": 0,
+      "section_id": "DLID-k4yt74q513zs"
+    },
+    {
       "content_hash": "0514c4d14a5e766dccba6a37fa8c87f8bde9f8eb419d01a84e3b13277ac4f0bd",
       "heading": "v1 形式の構造",
       "position": 13,
@@ -59,6 +65,12 @@
       "heading": "MIGRATIONS レジストリ",
       "position": 7,
       "section_id": "DLID-7hfd7apr9759"
+    },
+    {
+      "content_hash": "127742253d4aa00d45e5befaa0cae0f64d548fced5377228ddb299e5bfad9230",
+      "heading": "マイグレーション追加手順",
+      "position": 9,
+      "section_id": "DLID-0xpfh4dyky1p"
     },
     {
       "content_hash": "1462eb0ecbf99652c413baa3608ad7876253a3428ac392399451edae0d5285e4",
@@ -85,12 +97,6 @@
       "section_id": "DLID-qybg2ntza657"
     },
     {
-      "content_hash": "375d9dec963d5724f3a55dd96c3ad4608167dd03ae840cf1b2e025a34076cb96",
-      "heading": "data の型: str（テキスト操作）",
-      "position": 11,
-      "section_id": "DLID-vyb83697bdvv"
-    },
-    {
       "content_hash": "386c920df701bf520d7eb92458bb28ab84d0b6e2702ca57db1cef73aa436613d",
       "heading": "マイグレーションフロー",
       "position": 5,
@@ -101,18 +107,6 @@
       "heading": "バージョン識別子",
       "position": 2,
       "section_id": "DLID-073rb28bwvev"
-    },
-    {
-      "content_hash": "5337a28d27d6b815e4de4fb291955139d89a11e25ffea9b0d07c22998114e0bd",
-      "heading": "マイグレーション方式",
-      "position": 4,
-      "section_id": "DLID-7rqkv2xxzyk8"
-    },
-    {
-      "content_hash": "57877ed66ff48a702a9f1d9bd1a528522208d3d30a3c7a56c3fcdd2ed05ddfe9",
-      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
-      "position": 0,
-      "section_id": "DLID-k4yt74q513zs"
     },
     {
       "content_hash": "5d4e9d141591c64fb9e8abebab66edcbd7c9605df1fead994d4b17ee06f3e1ba",
@@ -139,12 +133,6 @@
       "section_id": "DLID-ywvqdyc08sjr"
     },
     {
-      "content_hash": "8fd6bd0fe98b59bbf6aa3babe399d8067178942e36a0ae2e31c6c995de872e1f",
-      "heading": "実装上の設計判断",
-      "position": 10,
-      "section_id": "DLID-y0787g0dwmfh"
-    },
-    {
       "content_hash": "97294a4556e51de68eabd915ee9a05ed6001399ab956036c6320d6ab50da317c",
       "heading": "出力仕様",
       "position": 19,
@@ -157,22 +145,28 @@
       "section_id": "DLID-6x6g57m5xw8y"
     },
     {
-      "content_hash": "aa65838144ce6ec68592d59f1cbbdc4de84d51ed1e4712296fcc0e5a93c5e9eb",
-      "heading": "マイグレーション追加手順",
-      "position": 9,
-      "section_id": "DLID-0xpfh4dyky1p"
-    },
-    {
       "content_hash": "bc734d6e988156238005b69634a3d889e2deb0901b261ba5d049ed71c54483aa",
       "heading": "配置",
       "position": 17,
       "section_id": "DLID-jykgp085c2xq"
     },
     {
+      "content_hash": "c9fdb3e71708120c08c32c84a08a5fab48db0b1d0cbd78fe2dcaa49e01b8292d",
+      "heading": "マイグレーション方式",
+      "position": 4,
+      "section_id": "DLID-7rqkv2xxzyk8"
+    },
+    {
       "content_hash": "ccf0844d9987eebe84ef585bd0dbdb42ead9aa34ed93011984a566e4861f512f",
       "heading": "エラーハンドリング",
       "position": 8,
       "section_id": "DLID-n3q514qr4yqb"
+    },
+    {
+      "content_hash": "d8258a74e9d2dcdc443d3ef1e93ec64c3ba93ade177af72c621c3a4b91d09582",
+      "heading": "実装上の設計判断",
+      "position": 10,
+      "section_id": "DLID-y0787g0dwmfh"
     },
     {
       "content_hash": "e40a50dbf712721198b2ad80ee8b688818407ff880f5f4a1a2a28d1cf17a06c4",
@@ -191,22 +185,35 @@
       "heading": "CLI インターフェース",
       "position": 18,
       "section_id": "DLID-n7p83kcr1743"
+    },
+    {
+      "content_hash": "f100bb16f9999428ad5f46a1e67c9df40faf297db9d7e79bc32d7a8a98513cd1",
+      "heading": "data の型: str（テキスト操作）",
+      "position": 11,
+      "section_id": "DLID-vyb83697bdvv"
     }
   ],
   "summary": [
-    "ファイル先頭の doc_structure_version コメントで版を記録し、破壊的変更はメジャー、後方互換の追加はマイナーを上げる。",
-    "検出したメジャーから CURRENT_VERSION まで MIGRATIONS の変換を昇順に適用する。検出失敗は v1 とし、現行より新しい版は変換しない。",
-    "冪等で副作用のない変換関数を YAML 生テキストの操作で実装し、変換関数の例外は伝播させる。",
-    "v1 から v2 への構造変換と、v2 から v3 への文書検索 backend 内部フィールドの除去を定め、非空のユーザー設定を保持する。",
-    "migrate_doc_structure.py の通常実行、--dry-run、--check の標準出力と終了コードを定め、元ファイルの書き出しは呼び出し元に委ねる。",
-    "setup-doc-structure が check_doc_structure.py の結果から未作成・読込エラー・既存設定を分岐し、必要ならユーザーに変換を確認する。",
-    "resolve_doc_structure.py の get_version と get_major_version、および --version によるバージョン検出 API を示す。"
+    "バージョン識別子: YAML コメント行 doc_structure_version: X.Y、メジャーは破壊的変更、マイナーは後方互換の追加",
+    "マイグレーションフロー: メジャーバージョンを検出し、CURRENT_VERSION まで段階的に変換する。元データは書き換えない",
+    "CURRENT_VERSION 定数と MIGRATIONS レジストリ、冪等な変換関数、マイグレーションの追加手順",
+    "エラーハンドリング: 例外は伝播させる。検出バージョンが CURRENT_VERSION より大きければスキップし、検出失敗は v1 として扱う",
+    "data の型は str のテキスト操作とし、resolve_doc_structure.py の get_version / get_major_version を再利用する",
+    "v1 の構造と、migrate_v1_to_v2・migrate_v2_to_v3 の変換仕様",
+    "migrate_doc_structure.py の配置、CLI（--dry-run / --check）、出力仕様と終了コード",
+    "書き出しの責務分担と、setup-doc-structure から check_doc_structure.py を呼ぶ 3 分岐のフロー",
+    "マイグレーション時に保持するユーザー設定（root_dirs・doc_types_map・patterns）",
+    "バージョン検出 API（resolve_doc_structure.py --version）"
   ],
   "tasks": [
-    ".doc_structure.yaml の破壊的変更や新しいマイグレーションを設計・追加する。",
-    "旧版設定の変換結果とユーザー設定の保持条件を確認する。",
-    "setup-doc-structure の既存設定検査やマイグレーション確認の分岐を実装・検証する。",
-    "バージョン検出 API やマイグレーション CLI の出力・終了コードを確認する。"
+    ".doc_structure.yaml のバージョンを上げる変更の設計",
+    "新しいマイグレーション関数（migrate_vN_to_vN1）の追加",
+    "migrate_doc_structure.py の実装・修正・テスト",
+    "check_doc_structure.py の実装・修正",
+    "setup-doc-structure SKILL の呼び出しフローの変更",
+    "resolve_doc_structure.py のバージョン検出の変更",
+    ".doc_structure.yaml の v1・v2 から v3 への移行の調査",
+    "マイグレーション時のユーザー設定保持の確認"
   ],
   "title": "DES-016 .doc_structure.yaml バージョン管理設計"
 }

@@ -40,7 +40,8 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 
 既存コード収集 agent への指示は「検索目的・検索手段・出力契約」の3要素で構成する prompt テンプレートで渡す。テンプレートの形式は [DES-010][des-010] §3.3 を正本とする。
 
-セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（REQ-001 FNC-003）。
+セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（[REQ-001 参照文書の自己完結性][DLID-svjw8ytshy64]）。
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "006c82f58984 DLID-f8gem0wa3ac4"
+[des-010]: DES-010_create_skills_orchestrator_design.md "1a14780d886f DLID-s1ds8dcyfn7p"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "277afee1af13 DLID-f8gem0wa3ac4"
+[DLID-svjw8ytshy64]: ../requirements/REQ-001_orchestrator_pattern.md#参照文書の自己完結性-dlid-svjw8ytshy64 "8d0e5f6eedb7 DLID-svjw8ytshy64"

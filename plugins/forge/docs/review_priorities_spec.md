@@ -179,7 +179,7 @@ ADR は「その案は検討済みで、こういう理由で採らなかった�
 ADR を根拠に所見を書く、または所見を落とすときは次に従う。
 
 - **棄却理由が依拠する前提が今も成立しているか**を確かめる。成立していなければ ADR を根拠にしない
-- ADR を根拠に finding を落とした場合は、**その ADR の番号（ファイルの番号と節番号。例: `ADR-NNN §N`）を記録する**（判断を後から追跡できるようにするため。読み手の義務は [adr_usage_spec.md][adr-usage-spec]）
+- ADR を根拠に finding を落とした場合は、**根拠にした ADR の決定の節の識別子（DLID）を記録する**（判断を後から追跡できるようにするため。読み手の義務は [adr_usage_spec.md][adr-usage-spec]）
 
 ---
 
@@ -263,9 +263,9 @@ evaluator は finding が以下の **3 条件をすべて満たす場合のみ**
 - グレーゾーン判定 (`false positive に注意` 形式の警告ブロック)
 - 「保守性」「堅牢性」「アーキテクチャ整合性」等の品質特性をレビュー独自観点として記述する箇所
 
-[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
+[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"
 [document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324 DLID-66d72jzybx1j"
+[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
 [scope-proportionality-spec-2-1]: scope_proportionality_spec.md#21-3点チェックを適用してはならない指摘-dlid-3j4sgqw8ts9b "99ce98c123f9 DLID-3j4sgqw8ts9b"
 [scope-proportionality-spec-2]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "fa4619c319c4 DLID-1aj260jem13f"
-[adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
+[adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"

@@ -521,7 +521,7 @@ def render_agenda_html(agenda: dict, *, generated_at: str | None = None) -> str:
     if not isinstance(config, dict):
         raise ValueError(
             f"agenda['config'] は dict である必要があります（実際の型: {type(config).__name__}）。"
-            "record が破損している可能性があります（agenda:REQ-019 NFR-006: 既定値で補って進行しない）"
+            "record が破損している可能性があります（既定値で補って進行しない）"
         )
     severity_field = config.get("severity_field")
     identity = _escape(config.get("identity"))
@@ -529,14 +529,14 @@ def render_agenda_html(agenda: dict, *, generated_at: str | None = None) -> str:
     if not isinstance(items, list):
         raise ValueError(
             f"agenda['items'] は list である必要があります（実際の型: {type(items).__name__}）。"
-            "record が破損している可能性があります（agenda:REQ-019 NFR-006: 既定値で補って進行しない）"
+            "record が破損している可能性があります（既定値で補って進行しない）"
         )
     for index, item in enumerate(items):
         if not isinstance(item, dict):
             raise ValueError(
                 f"agenda['items'][{index}] は dict である必要があります"
                 f"（実際の型: {type(item).__name__}）。"
-                "record が破損している可能性があります（agenda:REQ-019 NFR-006: 既定値で補って進行しない）"
+                "record が破損している可能性があります（既定値で補って進行しない）"
             )
 
     generated_at_value = generated_at or datetime.now().isoformat()

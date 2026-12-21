@@ -1,23 +1,24 @@
 {
-  "applied_hash": "3a31a2d6bfe3ab3f1feb09b33218f0b3a9e852fa320c284cb17040e3522db4b9",
-  "content_hash": "3a31a2d6bfe3ab3f1feb09b33218f0b3a9e852fa320c284cb17040e3522db4b9",
+  "applied_hash": "f0d84a75ea435bcdb53cb38620c0d159a87aa91bc98751d5855e5b3bfea06e68",
+  "content_hash": "f0d84a75ea435bcdb53cb38620c0d159a87aa91bc98751d5855e5b3bfea06e68",
   "doc_link_id": "DLID-ns59za8fens1",
   "keywords": [
     "ADR",
-    "architecture decision record",
-    "format",
-    "template",
-    "scope box",
-    "alternatives considered",
-    "section numbering",
-    "file naming",
-    "rejection reason"
+    "アーキテクチャ決定記録",
+    "フォーマット",
+    "ファイル命名規則",
+    "決定の節",
+    "検討した代替案",
+    "スコープ欄",
+    "否決",
+    "テンプレート",
+    "DLID"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/adr_format.md",
-  "purpose": "Provides the default ADR format used when a project has no ADR format of its own: file naming, structure, optional scope box, how to rewrite rejected decisions, and a template.",
+  "purpose": "ADR の記法（ファイル命名、ファイルと決定の節の構成、スコープ欄、否決の書き方、テンプレート）を定める。プロジェクト固有の ADR フォーマットが無いときの汎用フォーマットである。",
   "references": [
     {
       "check": {
@@ -48,28 +49,10 @@
   ],
   "sections": [
     {
-      "content_hash": "024b9ed5eab7476b829fa4ceff9fb4d87478897eacc11fa3a70bb0572a986551",
-      "heading": "スコープ欄",
-      "position": 3,
-      "section_id": "DLID-yjg0y180gm6b"
-    },
-    {
-      "content_hash": "1871efe20a019781215a44b985c6aa37504deb6acafe96c025059e613d84b3b5",
+      "content_hash": "170c7d699c90d04c9d8d37bd8f70af59ef6a3ea4f8d0a474768b1778ed9f698b",
       "heading": "否決の書き方",
       "position": 4,
       "section_id": "DLID-px9pr1zc6138"
-    },
-    {
-      "content_hash": "578651058eaee16edd38b6695d85404b881cd82f14b1cce316a7df4790d86daa",
-      "heading": "ファイルの構成",
-      "position": 2,
-      "section_id": "DLID-dbhf496wayc0"
-    },
-    {
-      "content_hash": "85b33f6709cc26139e4a7f524f4c9d6b5250e8aede5d2db8329fb1a34b59f54f",
-      "heading": "ADR（アーキテクチャ決定記録）デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-gym9brgcd7hg"
     },
     {
       "content_hash": "8d2135bc688ee68288a3c6eb5b3b2ff7c4406f26516b3ee1fe771ab3bee2ea0a",
@@ -78,29 +61,47 @@
       "section_id": "DLID-dappkaptvw1v"
     },
     {
-      "content_hash": "debeffd8f244aefcb7f2d36512b1945b1d53e781cee80b237c1ccad3f3676d2c",
+      "content_hash": "a6f14fdfddc38216c74b42d6fde34e870f9b4a0c8040cc97ef107c061e4b81c6",
+      "heading": "ファイルの構成",
+      "position": 2,
+      "section_id": "DLID-dbhf496wayc0"
+    },
+    {
+      "content_hash": "bb5af2dbe974834c88cd2940afb1ba11afce8134b6118bda350dd8c2dc6418b2",
+      "heading": "スコープ欄",
+      "position": 3,
+      "section_id": "DLID-yjg0y180gm6b"
+    },
+    {
+      "content_hash": "eea40ec736b2503e88c6d458d607937fd2737c93d60d2fd96b24acd9468cfe29",
       "heading": "テンプレート",
       "position": 5,
       "section_id": "DLID-xc0qvbhjn1xv"
+    },
+    {
+      "content_hash": "eecef7f54436184c6eb080932ee4617cac3581b45b2a12dfdeefdfb98804c6eb",
+      "heading": "ADR（アーキテクチャ決定記録）デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-gym9brgcd7hg"
     }
   ],
   "summary": [
-    "File naming rule ADR-NNN_feature.md, one file per feature, number fixed at creation",
-    "File structure: single H1, numbered decision sections with four fixed subsections",
-    "Section numbers must never change",
-    "Optional scope box with paired defined and not-defined items",
-    "How to record a rejected decision: rewrite the same section, move old option to alternatives",
-    "Template with context, decision, alternatives, and impact subsections",
-    "Guidance for writing rejection reasons with explicit premises",
-    "Impact must be evidence-based, not speculative",
-    "No metadata tables or status history sections"
+    "ファイル命名規則 ADR-{NNN}_{feature}.md と、1 feature 1 ファイル",
+    "ファイルの構成: H1 はタイトル 1 つ、決定ごとに ## N. の節",
+    "各決定の節は コンテキスト・決定・検討した代替案・影響 の 4 小節で固定",
+    "メタデータ表・ステータス履歴・関連文書一覧を置かない",
+    "決定の節は見出し行末の DLID で指され、節番号は参照の宛先にならない",
+    "スコープ欄は任意。定めることと定めないことを対で書く",
+    "否決は同じ決定の節を書き直し、旧い案を検討した代替案の表へ移す",
+    "テンプレート。棄却理由は将来の再提案の語彙で書き、前提を明示する",
+    "影響は根拠のある帰結だけを書き、変更対象ファイルのパスを列挙しない"
   ],
   "tasks": [
-    "Writing or updating an ADR",
-    "Reviewing an ADR for format compliance",
-    "Naming and numbering an ADR file",
-    "Rewriting a rejected or reversed decision",
-    "Deciding whether to add a scope box"
+    "ADR を新規に作成する",
+    "既存の ADR に決定の節を追加する",
+    "ADR の決定を否決・転換・訂正して書き直す",
+    "ADR の書式をレビューする",
+    "ADR のスコープ欄を書く"
   ],
   "title": "ADR（アーキテクチャ決定記録）デフォルトフォーマット"
 }

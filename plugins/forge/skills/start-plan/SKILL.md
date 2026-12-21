@@ -81,6 +81,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。不明点�
 - **`${CLAUDE_PLUGIN_ROOT}/docs/plan_principles_spec.md`** — 計画書作成原則・タスク設計ガイドライン（計画書ファイルの形式そのものは script が保証するため、AI が読む必要はない）
 - **`${CLAUDE_PLUGIN_ROOT}/docs/strategy_principles_spec.md`** — 実装戦略書の定義と原則（計画書との線引き・差分開発の扱いを含む）
 - **`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`** — 文書スタイル指針（タグ・見出し・参照記法・用語）
+- **`${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md`** — 文書の管理規範（識別・参照・連鎖・発見）
 
 ---
 

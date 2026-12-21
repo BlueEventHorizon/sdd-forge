@@ -1,24 +1,24 @@
 {
-  "applied_hash": "5145154553b89165d93d3a647e30a3b183789efddf13c274213bc616f79eca49",
-  "content_hash": "5145154553b89165d93d3a647e30a3b183789efddf13c274213bc616f79eca49",
+  "applied_hash": "99a384dd66fa335d12e17e054d5250888344165864bceaf392cc8bbd1b149764",
+  "content_hash": "99a384dd66fa335d12e17e054d5250888344165864bceaf392cc8bbd1b149764",
   "doc_link_id": "DLID-7gyjj06rtab7",
   "keywords": [
+    "ADR ライター",
     "ADR",
-    "ADR writer",
-    "architecture decision record",
-    "approval record",
-    "judgment record",
-    "verdict",
-    "context isolation",
-    "adr directory",
+    "承認記録",
+    "判断記録",
+    "棄却",
+    "判定",
+    "決定の節",
+    "ADR ファイル",
     "start-design",
-    "rejected alternatives"
+    "隔離"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/adr-writer/requirements/REQ-030_adr_writer.md",
-  "purpose": "Defines the requirements for the ADR writer, an isolated agent that judges, corrects, and records ADRs from requests, returning a create, reject, or insufficient verdict.",
+  "purpose": "ADR を設計の途中経過から切り離して吟味・記載する主体（ADR ライター）の、依頼の受付・棄却・修正記載・判定の返却・出力先・起動経路などの振る舞いを定める要件定義書。",
   "references": [
     {
       "check": {
@@ -62,46 +62,46 @@
   ],
   "sections": [
     {
-      "content_hash": "02d5cffa724730acb18df17c655ebc2186635f45c15ecaab386593fedb5a4ed6",
+      "content_hash": "1101560676334e209845e5006b8ae0b4cdf84d45266890f2e56e8f1fb81aa690",
+      "heading": "4. 機能要件",
+      "position": 5,
+      "section_id": "DLID-xnp80gbr3f3h"
+    },
+    {
+      "content_hash": "156d1b7b45b2e20f1850d3e28ef43a8eb9b0a7b166f560cca2b34c271e9136d8",
+      "heading": "5. 非機能要件",
+      "position": 18,
+      "section_id": "DLID-g3tty5wwz9bf"
+    },
+    {
+      "content_hash": "179fd17e78c685378fa0952b0067a45d03c832ed369a198cb8fa2196b458548b",
+      "heading": "規範の一元化",
+      "position": 17,
+      "section_id": "DLID-rsgy1q6vazgh"
+    },
+    {
+      "content_hash": "1e6f04c64e98f66238bffea1349986e95cd48054cb11ec8b5efd372a45ce2152",
       "heading": "2. 前提条件",
       "position": 3,
       "section_id": "DLID-b90cfdhy5nae"
     },
     {
-      "content_hash": "0ca0292c552e271ad7c096c74058a1474139ab9b0e8cd30802998ed4de440883",
+      "content_hash": "2cd526ac48c56d7a6562407e99a264fcfc79fe76089bc5f17251f35490d0e186",
+      "heading": "起動経路",
+      "position": 15,
+      "section_id": "DLID-8mwndmhgbxgh"
+    },
+    {
+      "content_hash": "309be61e89b258623843669c7922e81f8e65f3424232f74e7fef99d7ce43f9b8",
       "heading": "3. 用語",
       "position": 4,
       "section_id": "DLID-714c9735pmkg"
     },
     {
-      "content_hash": "183b1cbb15ee48ed0a78a292a79af78f67f71ee8d5dbdf84220bff0c44f82104",
-      "heading": "FNC-004: 情報が足りないときの扱い",
-      "position": 9,
-      "section_id": "DLID-8edvc3mcrn84"
-    },
-    {
-      "content_hash": "32619adb500861c4c794fa11c531dc4ca19c1f5cbea57206171c94d3e476dadd",
-      "heading": "FNC-003: 修正して記載",
-      "position": 8,
-      "section_id": "DLID-2wpx8qqypk32"
-    },
-    {
-      "content_hash": "3a9fc8181c3360441e5c64cd984ed2628e2c51db01bc6a5053593b7651ad4f94",
-      "heading": "FNC-005: 承認記録の扱い",
-      "position": 10,
-      "section_id": "DLID-mtgp61h294t5"
-    },
-    {
-      "content_hash": "410476e4744d96d0253ce01f6a9c2991d83746cc00cd257f841183e69e9fe9ef",
-      "heading": "FNC-006: 既存の決定の更新",
+      "content_hash": "34adf1511959abc14ed809e9af529fcd687ab5faf7b3459dacf25f84bf7e168c",
+      "heading": "既存の決定の更新",
       "position": 11,
       "section_id": "DLID-xcdagmc2276d"
-    },
-    {
-      "content_hash": "46f20debdfd938f77d0dfc3c8436d1f05c05cf2b7239ebef14e0c7540646c327",
-      "heading": "FNC-002: 吟味と棄却",
-      "position": 7,
-      "section_id": "DLID-wehhvy4ycz0f"
     },
     {
       "content_hash": "506b020dd194ca017f749437d481e6e9c08f075c594425156722a8444aac1faf",
@@ -110,52 +110,52 @@
       "section_id": "DLID-4yh29j7fwa7q"
     },
     {
-      "content_hash": "5504a672099904b48dc9dbe0a37038dc9d883a516fd5479460b01af9cf20c14f",
-      "heading": "FNC-008: 出力先と ADR ファイル",
-      "position": 13,
-      "section_id": "DLID-wjkg452rsrd7"
+      "content_hash": "5b3102389871cee4cb31858d570b59c963e8b58e8c82675ff5bc31a128ac7a25",
+      "heading": "吟味と棄却",
+      "position": 7,
+      "section_id": "DLID-wehhvy4ycz0f"
     },
     {
-      "content_hash": "69807298fd5643f1b0871fd0c82124b447b0d999a49e083a98ade2e18f3a5a1c",
-      "heading": "FNC-009: 書き込みの範囲",
+      "content_hash": "76d808c9d6bfa9fa6d936b0696183f2a72bf2a6b426beded1dddfeaf2653d063",
+      "heading": "隔離",
+      "position": 19,
+      "section_id": "DLID-q2kg3vm2crbt"
+    },
+    {
+      "content_hash": "8851332b5f0fc8c6bf1175617906c27a56bde4754cc281122bc4ef9ddf536ca4",
+      "heading": "書き込みの範囲",
       "position": 14,
       "section_id": "DLID-dp503jwc4awz"
     },
     {
-      "content_hash": "6ab2c92b1386b962433678a1cc6a3282b5bc0e5df51d80066be3717737ac2779",
-      "heading": "FNC-012: 規範の一元化",
-      "position": 17,
-      "section_id": "DLID-rsgy1q6vazgh"
+      "content_hash": "a901b28cb3a68fedf33d6daecf3330f70529cde802198fca9c9bdd8ac0eee1b8",
+      "heading": "出力先と ADR ファイル",
+      "position": 13,
+      "section_id": "DLID-wjkg452rsrd7"
     },
     {
-      "content_hash": "6eb2ea9d75a48173ff40d00be6884cb567ac76f08a68e36ad2cc0ce8476f4800",
-      "heading": "NFR-002: 失敗の可視化",
-      "position": 20,
-      "section_id": "DLID-f9vadqr43cqf"
+      "content_hash": "a967710af631c9c7b3c5b4c3e1ae6a54a7010d321f178bd7535ffd0013f0dd65",
+      "heading": "承認記録の扱い",
+      "position": 10,
+      "section_id": "DLID-mtgp61h294t5"
     },
     {
-      "content_hash": "81cd820a0ff49fbab027b7f3b751dba2e85b8707d699679383975e3d1dae031f",
-      "heading": "REQ-030 ADR ライター 要件定義書",
-      "position": 0,
-      "section_id": "DLID-5537nc05k58j"
-    },
-    {
-      "content_hash": "8e330107b2829b02da121314f6085062bc36e88169a3a1f6599ad83f463693b9",
-      "heading": "FNC-010: 起動経路",
-      "position": 15,
-      "section_id": "DLID-8mwndmhgbxgh"
-    },
-    {
-      "content_hash": "a90001992eeab5a305b41fec5a5218e08e0de7b11b7ecd0aedced2339b22b1e1",
-      "heading": "FNC-007: 判定の返却",
+      "content_hash": "b078c1843c24c45d2f9124e79b5074840711fd234dd05affd9768e948bfb153f",
+      "heading": "判定の返却",
       "position": 12,
       "section_id": "DLID-z0vyz6ngyrd4"
     },
     {
-      "content_hash": "bdf5357ff2e8b0cfb841af228e29ebc27e44406041325da75692039387bf9c4a",
-      "heading": "5. 非機能要件",
-      "position": 18,
-      "section_id": "DLID-g3tty5wwz9bf"
+      "content_hash": "b75c4e68b864d33acf171d0a2cb9cc698f5f99e542b56beb477a99638ffef4d3",
+      "heading": "設計フローが ADR の規範を抱えない",
+      "position": 16,
+      "section_id": "DLID-t5421eb9gn5d"
+    },
+    {
+      "content_hash": "bc008609269d48ebe2e72374d200f20e40ed2967bea3c34b82570625a3b140ea",
+      "heading": "情報が足りないときの扱い",
+      "position": 9,
+      "section_id": "DLID-8edvc3mcrn84"
     },
     {
       "content_hash": "cad0d1e1ee6662c2a8ccafcfdb9fb7e57e95edfc3dbc9c11417d52bd922646b8",
@@ -164,16 +164,10 @@
       "section_id": "DLID-9jw9pnhce68a"
     },
     {
-      "content_hash": "cd302674c5a40bc5e875c8c517ffe3bc88363b8df47063a29970fc918f8dbf2d",
-      "heading": "NFR-001: 隔離",
-      "position": 19,
-      "section_id": "DLID-q2kg3vm2crbt"
-    },
-    {
-      "content_hash": "d7ea5624a5d1f037cf21bed021f0a421f3ff01821749a53b4ccaf7383a841d2a",
-      "heading": "FNC-001: 依頼の受付",
-      "position": 6,
-      "section_id": "DLID-ar8p74szay64"
+      "content_hash": "cc0425f4741d1e430e5ef51116e60847b6b00a0572bc70d8fdc404e5ad4a1f82",
+      "heading": "REQ-030 ADR ライター 要件定義書",
+      "position": 0,
+      "section_id": "DLID-5537nc05k58j"
     },
     {
       "content_hash": "e8d8674c2ed1a3a47afa3095c91c77b2277aa616127a5bd60d88c0470ef85f1e",
@@ -182,38 +176,43 @@
       "section_id": "DLID-jgcjataqadk4"
     },
     {
-      "content_hash": "ff0a9bd221f712666daf52260862918c289cc645b45bac743a4dbda16ae86abb",
-      "heading": "4. 機能要件",
-      "position": 5,
-      "section_id": "DLID-xnp80gbr3f3h"
+      "content_hash": "e99a2a61c983d83a53416990b9f2d3eda50ee9cc2fac6b5957d6058a916f7b23",
+      "heading": "依頼の受付",
+      "position": 6,
+      "section_id": "DLID-ar8p74szay64"
     },
     {
-      "content_hash": "ffe9605918e7792428268e0b65c8c0c7b116b6e63a140c499d53cab1a0e428da",
-      "heading": "FNC-011: 設計フローが ADR の規範を抱えない",
-      "position": 16,
-      "section_id": "DLID-t5421eb9gn5d"
+      "content_hash": "f142ba5e894be3b12cfebb93d190ceaf65860fc8cdfcb0bc8d3d5d5cc07634ef",
+      "heading": "修正して記載",
+      "position": 8,
+      "section_id": "DLID-2wpx8qqypk32"
+    },
+    {
+      "content_hash": "f9ac073aef789d1e2cbae5c88b0be64db9bd9a6d552e2db8d8ec20571c347f7b",
+      "heading": "失敗の可視化",
+      "position": 20,
+      "section_id": "DLID-f9vadqr43cqf"
     }
   ],
   "summary": [
-    "Overview: an isolated ADR writer separates ADR judgment and writing from the design context",
-    "Terminology: request types (approval record, judgment record, update) and verdicts (create, reject, insufficient)",
-    "FNC-001/002: accepting typed requests and rejecting judgment records that do not merit an ADR",
-    "FNC-003/004: fixing malformed content before writing, and returning what is missing instead of inventing facts",
-    "FNC-005: approval records are never rejected; checked only for a valid reason and a verbatim user approval quote",
-    "FNC-006: updating a rejected decision by rewriting the same section and moving the old option into alternatives",
-    "FNC-007: returning a verdict value that callers can branch on, with reasons only for reject and insufficient",
-    "FNC-008/009: one ADR file per feature under adr/, numbered once, with writes limited to the ADR file",
-    "FNC-010/011/012: single entry point, start-design holds no ADR norms, norms centralized in one document",
-    "NFR: context isolation and visible failure when the writer cannot finish"
+    "ADR ライターの目的と対象（ADR を作る・更新する開発者）",
+    "用語の定義（ADR ファイル・決定の節・依頼・類型・承認記録・判断記録・更新・判定）",
+    "依頼の受付: 類型ごとに必要な内容（承認記録の逐語の引用、更新の対象の節）",
+    "判断記録の吟味と棄却の基準",
+    "吟味を通った内容を直して記載する際の修正内容",
+    "情報が足りないときは補わず、不足として返す扱い",
+    "承認記録は棄却せず、義務の記録が成立しているかで検査する",
+    "既存の決定の更新: 同じ決定の節を書き直し、旧い案を検討した代替案へ移す",
+    "判定（作成・棄却・不足）の返却、出力先 adr/ と feature ごとに 1 つの ADR ファイル、書き込みの範囲",
+    "起動経路、start-design が ADR の規範を抱えないこと、規範の一元化、隔離と失敗の可視化の非機能要件"
   ],
   "tasks": [
-    "Implementing or modifying the ADR writer agent or its entry skill",
-    "Designing the ADR writer in a design document",
-    "Reviewing ADR-related requirements and designs",
-    "Requesting an approval record from start-design",
-    "Deciding whether a decision should be recorded as an ADR",
-    "Updating or overturning an existing ADR decision",
-    "Determining ADR file placement and numbering"
+    "ADR ライターの設計・実装",
+    "ADR を作成・更新する依頼の組み立て",
+    "start-design での承認記録の依頼",
+    "ADR ファイルの出力先・採番の設計",
+    "ADR 関連の文書・SKILL のレビュー",
+    "ADR の規範文書の整理"
   ],
   "title": "REQ-030 ADR ライター 要件定義書"
 }

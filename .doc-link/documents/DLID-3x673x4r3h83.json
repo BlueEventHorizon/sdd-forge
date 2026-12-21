@@ -1,50 +1,50 @@
 {
-  "applied_hash": "eebfb17cd1c2dcc47f839faf898f930ba27f2d32e424e48d3768194e68a372c0",
-  "content_hash": "eebfb17cd1c2dcc47f839faf898f930ba27f2d32e424e48d3768194e68a372c0",
+  "applied_hash": "6d5663e6865b082044be6447b30db82de3217f23dd3de146229639ed2b462ee9",
+  "content_hash": "6d5663e6865b082044be6447b30db82de3217f23dd3de146229639ed2b462ee9",
   "doc_link_id": "DLID-3x673x4r3h83",
   "keywords": [
-    "design tokens",
-    "template",
-    "color palette",
-    "typography",
-    "spacing",
-    "border radius",
-    "shadow",
-    "contrast ratio",
-    "UX notes",
-    "Design Intent"
+    "デザイントークン",
+    "テンプレート",
+    "カラーパレット",
+    "コントラスト比",
+    "タイポグラフィ",
+    "スペーシング",
+    "ボーダー半径",
+    "シャドウ",
+    "Design Intent",
+    "UX ノート"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-uxui-design/docs/design_token_template.md",
-  "purpose": "Output template for generating a design token document with UX notes, covering colors, typography, spacing, radius, shadows and an overall UX evaluation.",
+  "purpose": "UX ノート付きのデザイントークン文書を生成するときに従う出力テンプレート。色・タイポグラフィ・スペーシング等の記入項目を示す。",
   "references": [],
   "sections": [
     {
-      "content_hash": "20c710d47216b1f7e2b89aef0059e5cb3df189dc3a1950e15c51f15de68c698b",
+      "content_hash": "1b9869724191c5885a1cb92e503973f56f8dace644ba63dfc0b2fb86dd4b12ef",
       "heading": "デザイントークンテンプレート",
       "position": 0,
       "section_id": "DLID-tz4yc8w71g3n"
     }
   ],
   "summary": [
-    "Design direction table with provocation and brand tension",
-    "Creative direction section transcribed from Design Intent (concept, anti-goals)",
-    "Color palette in two layers: base colors, status colors, semantic colors",
-    "Contrast ratio verification table against the 4.5:1 standard",
-    "Typography font families and text style tokens",
-    "Spacing scale and layout spacing tokens on an 8pt grid",
-    "Border radius tokens",
-    "Shadow tokens",
-    "UX evaluation notes table and improvement suggestions"
+    "テンプレートの使い方（{...} を実際の値に置換）",
+    "デザイン方向性（Provocation、ブランドの緊張）と画像分析時の HEX 注意書き",
+    "セクション 0 のクリエイティブ方針（コンセプトと禁止事項、Design Intent からの転記）",
+    "カラーパレット（ベース・ステータス・セマンティック・コントラスト比検証）",
+    "タイポグラフィ（フォントファミリーとテキストスタイル）",
+    "スペーシングスケールとレイアウトスペーシング",
+    "ボーダー半径",
+    "シャドウ",
+    "UX 評価ノートと改善提案"
   ],
   "tasks": [
-    "Generating a design token document in UX/UI design work",
-    "Extracting design tokens from an image or design file",
-    "Transcribing Design Intent into a theme document",
-    "Reviewing the structure of a design token document",
-    "Evaluating HIG compliance and accessibility of tokens"
+    "デザイントークン文書の生成",
+    "start-uxui-design スキルでのトークン定義",
+    "カラーパレットとコントラスト比の検証",
+    "タイポグラフィ・スペーシングの定義",
+    "デザイントークンの UX 評価の記述"
   ],
   "title": "デザイントークンテンプレート"
 }

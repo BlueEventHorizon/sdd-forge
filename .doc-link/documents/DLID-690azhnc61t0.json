@@ -1,49 +1,51 @@
 {
-  "applied_hash": "3254eefb2b30cf4361700213432a2da9b32ff0d04bff507a0c175e148d1aaea3",
-  "content_hash": "3254eefb2b30cf4361700213432a2da9b32ff0d04bff507a0c175e148d1aaea3",
+  "applied_hash": "75d61b688aa12b865f1398c26ed6bce590c9cfdcad2b04aae819f2fa45799b96",
+  "content_hash": "75d61b688aa12b865f1398c26ed6bce590c9cfdcad2b04aae819f2fa45799b96",
   "doc_link_id": "DLID-690azhnc61t0",
   "keywords": [
-    "component catalog",
-    "UI component template",
-    "UX notes",
+    "UI コンポーネント一覧",
+    "テンプレート",
+    "UX ノート",
+    "HIG",
     "Design Intent",
-    "signature element",
-    "design tokens",
-    "component states",
-    "navigation structure",
-    "CMP-001"
+    "署名要素",
+    "デザイントークン",
+    "ナビゲーション",
+    "アクセシビリティ",
+    "ヒューリスティクス"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-uxui-design/docs/component_catalog_template.md",
-  "purpose": "Output template for generating a UI component catalog document with UX notes, defining the required sections and tables to fill in per feature.",
+  "purpose": "UX ノート付きの UI コンポーネント一覧文書を生成するときに従う出力テンプレート。コンポーネント定義の構成と記入項目を示す。",
   "references": [],
   "sections": [
     {
-      "content_hash": "f2786741cc713d6f2bf18628aac0e0e0d0f9a501228c8decc4f7cafc2660d501",
+      "content_hash": "5a1d40d82b755827969402b41c017399f9875e3c509d5442ee94c3d12807d029",
       "heading": "UI コンポーネント一覧テンプレート",
       "position": 0,
       "section_id": "DLID-q1v5azvkth0a"
     }
   ],
   "summary": [
-    "Design direction table with signature element",
-    "Section 0 design principles transcribed from Design Intent",
-    "Component summary tables for standard HIG and custom components",
-    "Navigation structure with Mermaid screen flow and pattern table",
-    "Per-component definition: basic info, elements, states, tokens, layout",
-    "iOS and macOS state tables with token references",
-    "Per-component UX note table covering HIG, heuristics, Gestalt, accessibility",
-    "Component dependency diagram and common patterns",
-    "Overall UX evaluation and prioritized improvement proposals"
+    "テンプレートの使い方（{...} を実際の値に置換、セクション 3 を増減）",
+    "デザイン方向性と署名要素の表",
+    "セクション 0 のデザイン原則（Design Intent からの転記）",
+    "標準コンポーネント（HIG 対応）とカスタムコンポーネントのサマリー表",
+    "ナビゲーション構成（画面遷移図とナビゲーションパターン）",
+    "コンポーネント詳細定義（基本情報・構成要素・状態・使用デザイントークン・レイアウト）",
+    "iOS と macOS ごとの状態表",
+    "UX ノート（HIG 準拠・ヒューリスティクス・ゲシュタルト・アクセシビリティ・署名要素）",
+    "コンポーネント間の依存関係と共通パターン",
+    "全体 UX 評価と改善提案"
   ],
   "tasks": [
-    "Generating a UI component catalog document",
-    "Documenting UI components for a feature",
-    "Writing UX notes per component",
-    "Transcribing Design Intent into component docs",
-    "Defining component states for iOS and macOS"
+    "UI コンポーネント一覧文書の生成",
+    "start-uxui-design スキルでのコンポーネント設計",
+    "コンポーネントの状態定義の作成",
+    "コンポーネントの UX 評価の記述",
+    "画面遷移・ナビゲーション構成の文書化"
   ],
   "title": "UI コンポーネント一覧テンプレート"
 }

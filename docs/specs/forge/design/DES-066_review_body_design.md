@@ -57,7 +57,7 @@ flowchart TB
 
 backend 名 `<name>` は同名の SKILL `forge:<name>` へ解決する。名前と SKILL を 1 対 1 に対応させることで、対応表を本体に持たせない（新しいバックエンドを足すたびに本体を編集する構造にしない）。
 
-明示指定（`--backend` または `.forge.yaml` の `backend`）の解決先が存在しない場合は、依頼を公開せずエラー終了する（fail closed。[REQ-013 FNC-1318][req-013-backend]）。候補順で解決するときは、存在しない候補を利用不可として次の候補へ進む（下記「解決の手順」）。`--codex` / `--claude` は警告のうえ無視し、**backend 名としては解釈しない**。既存の呼び出し元がこれらを付けて起動しているため、backend 名として再解釈すると推測で実行主体を選ぶことになる。
+明示指定（`--backend` または `.forge.yaml` の `backend`）の解決先が存在しない場合は、依頼を公開せずエラー終了する（fail closed。[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。候補順で解決するときは、存在しない候補を利用不可として次の候補へ進む（下記「解決の手順」）。`--codex` / `--claude` は警告のうえ無視し、**backend 名としては解釈しない**。既存の呼び出し元がこれらを付けて起動しているため、backend 名として再解釈すると推測で実行主体を選ぶことになる。
 
 #### 解決の手順 DLID-xmqbtc1xsfa0
 
@@ -70,11 +70,11 @@ backend 名 `<name>` は同名の SKILL `forge:<name>` へ解決する。名前�
 | 3  | どちらも無い                 | 候補順に可用性検査し、最初に使えたものを採る                   |
 | 4  | 候補が全滅                   | **fail closed**。各候補の不足を並べて報告する                  |
 
-手順 3 の解決は**依頼を公開する前に完了する**。選ばれた結果は公開前の引数解釈結果表に出る（実行主体が可変である以上、所見の出どころが見えている必要がある）。reviewer または evaluator が失敗したときに代替を選ぶことはしない——それは [REQ-013 FNC-1318][req-013-backend] が禁じた自動フォールバックである。候補順による解決は依頼を公開する前に完了するため、これに当たらない。
+手順 3 の解決は**依頼を公開する前に完了する**。選ばれた結果は公開前の引数解釈結果表に出る（実行主体が可変である以上、所見の出どころが見えている必要がある）。reviewer または evaluator が失敗したときに代替を選ぶことはしない——それは [REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] が禁じた自動フォールバックである。候補順による解決は依頼を公開する前に完了するため、これに当たらない。
 
-候補の順序は本体が**名前として**持つ。判定方法は各バックエンドの可用性検査に閉じており、本体は実行環境の事情を自分で調べない（[REQ-013 FNC-1318][req-013-backend] の「固有の事情を本体に持ち込まない」）。
+候補の順序は本体が**名前として**持つ。判定方法は各バックエンドの可用性検査に閉じており、本体は実行環境の事情を自分で調べない（[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] の「固有の事情を本体に持ち込まない」）。
 
-**`retains_context` を同じ解決で得る**。解決の応答は、候補ごとの `retains_context`（reviewer がラウンド間でコンテキストを保つか）を含む。値はバックエンドごとに固定で、`resolve_review_backend.py` が宣言を持つ。宣言の無い名前が候補に含まれるときは、値を補わず `backend_undeclared` で拒む（[DES-084 §6.7][des-084-backend]）。本体は採用した候補の値を、可用性検査の通過後に、そのレビューの間保持する。名前や起動のされ方から推測しない。現在の候補（`agent-review`）は `false` であり、`true` の場合の流れは本設計の範囲外である（[REQ-029 FNC-316][req-029-fnc316]、Issue #67）。
+**`retains_context` を同じ解決で得る**。解決の応答は、候補ごとの `retains_context`（reviewer がラウンド間でコンテキストを保つか）を含む。値はバックエンドごとに固定で、`resolve_review_backend.py` が宣言を持つ。宣言の無い名前が候補に含まれるときは、値を補わず `backend_undeclared` で拒む（[DES-084 §6.7][des-084-backend]）。本体は採用した候補の値を、可用性検査の通過後に、そのレビューの間保持する。名前や起動のされ方から推測しない。現在の候補（`agent-review`）は `false` であり、`true` の場合の流れは本設計の範囲外である（[REQ-029 本体は `retains_context` を得て分岐する][DLID-ev812da28dh4]、Issue #67）。
 
 #### 既定の候補順 [CRITICAL] DLID-h3q1r0yjyyj6
 
@@ -116,7 +116,7 @@ review:
 順序を設定可能にしない設計上の理由:
 
 - §2.1 は候補順に理由を付けている（最小の前提で成立する実行主体から先に試す）。設定から順序だけを差し替えられると、**理由は設計書に残り結果だけが外部化される**。上書きした利用者はその理由を知らない
-- 利用者が候補順を書き替えられることは、どの要件も求めていない（[REQ-013 FNC-1318][req-013-backend] が定めるのは本体の解決順の挙動と、明示指定の fail closed である）
+- 利用者が候補順を書き替えられることは、どの要件も求めていない（[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] が定めるのは本体の解決順の挙動と、明示指定の fail closed である）
 - 「A を試して、だめなら B」は既定の候補順そのものである。プロジェクト固有の順序を必要とする観測がないまま可変にすると、組み合わせが無制限に増えて検証できない
 
 順序を変える必要が生じた場合は、設定を増やさず §2.1 の候補順そのものを改訂する（順序は設計判断であり、その理由とともに 1 箇所で保守する）。
@@ -175,17 +175,19 @@ review:
 
 ### 3.3 reviewer と evaluator の結果の扱い DLID-zg5qf3snjzjn
 
+下表は、失敗の扱い（DLID-qh457m7rp5gt）と、単位のレビューが失敗したときの扱い（dl-430jmf）を定める。
+
 | 結果                                   | 本体の扱い                                                                                                                                              |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 全単位の所見・評価がともに正常に読める | 全単位の評価を統合して吟味へ進む（§3.16。[DES-083 §4.2][des-083-body] の S17）                                                                          |
 | いずれかの単位の reviewer が失敗した   | 終端（`failure`）。失敗した単位と、所見側の `errors`（エラー値または書き出されなかった旨）を、reviewer の失敗として利用者へ報告する。その結果は使わない |
 | いずれかの単位の evaluator が失敗した  | 終端（`failure`）。その単位の所見のパスが `units` にあるときは、所見を読み、severity を持たない未評価の所見として報告に載せる                           |
 
-読み出してよい状態か（正常に書き終えたか）は、単位ごとに script が判定する（`resolve_units.py`。§3.15）。本体は読んだ内容から成否を判断しない（[REQ-029 FNC-311][req-029-fnc311]）。1 つの単位でも失敗したら、レビュー全体をそこで止める。成功した単位の結果を、全体の成功として扱わない。`failure` を、所見なしの完了や指摘ありとして扱わない。別バックエンドへ暗黙にフォールバックしない（[REQ-013 FNC-1318][req-013-backend] の fail closed）。
+読み出してよい状態か（正常に書き終えたか）は、単位ごとに script が判定する（`resolve_units.py`。§3.15）。本体は読んだ内容から成否を判断しない（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。1 つの単位でも失敗したら、レビュー全体をそこで止める。成功した単位の結果を、全体の成功として扱わない。`failure` を、所見なしの完了や指摘ありとして扱わない。別バックエンドへ暗黙にフォールバックしない（[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] の fail closed）。
 
 ### 3.4 対象の列挙と持ち分 [CRITICAL] DLID-gqsp73zkpe1s
 
-対象（`--diff` / `--branch` / `--files` / `--dirs`）は、本体が `resolve_targets.py` で**ファイルに列挙**し、持ち分として単位に分けて、依頼の `paths` に載せる（[REQ-013 FNC-1312][req-013-enum]）。AI は列挙しない（漏れを検証できないため）。依頼はディレクトリの指定も差分の指定も載せず、持ち分のファイルだけを持つ（§3.17 D-6）。
+対象（`--diff` / `--branch` / `--files` / `--dirs`。DLID-vqtmmp15h1py）は、本体が `resolve_targets.py` で**ファイルに列挙**し、持ち分として単位に分けて、依頼の `paths` に載せる（[REQ-013 対象は、本体が列挙して持ち分として渡す][DLID-gnajrnjxg8a2]）。AI は列挙しない（漏れを検証できないため）。依頼はディレクトリの指定も差分の指定も載せず、持ち分のファイルだけを持つ（§3.17 D-6）。
 
 - 列挙するのは、`--files` / `--dirs` の指定なら指定されたすべてのファイル（ディレクトリは配下のすべて）、`--diff` / `--branch` なら変更されたファイルである。削除されたファイルと、差分・ブランチ・ディレクトリ指定が列挙するプロジェクトルート直下の `.temp/` 配下（実行中の一時物。`.gitignore` に入れていなくても、本体が置く下書きが対象に混ざらないため）は含めない
 - 全対象がいずれかの持ち分に入ることを、`publish_units.py` が公開の前に照合する（§3.15）。漏れ・余りがあれば公開せず止まる。持ち分の重複は許す
@@ -205,11 +207,11 @@ review:
 
 **両者を混ぜない**。重点観点は観点の強弱、到達目標は完成度の基準であり、severity への影響も異なる（どちらも severity を引き上げないが、到達目標は「範囲外の実装漏れ」を対応不要へ落とす判断材料になる）。
 
-到達目標は本体の吟味まで保持する。範囲外を指摘した所見のうち、**文書と現状の乖離**を述べているものは妥当な指摘として扱い、範囲外項目を実装漏れとして報告しているものだけを対応不要とする（[REQ-013 FNC-1319][req-013-scope]）。この区別をせずに一括で捨てると、段階分割の宣言が文書の陳腐化を隠す手段になる。
+到達目標は本体の吟味まで保持する。範囲外を指摘した所見のうち、**文書と現状の乖離**を述べているものは妥当な指摘として扱い、範囲外項目を実装漏れとして報告しているものだけを対応不要とする（[REQ-013 到達目標（scope）][DLID-ae2bp46ra1hh]）。この区別をせずに一括で捨てると、段階分割の宣言が文書の陳腐化を隠す手段になる。
 
 ### 3.6 参照用の文書と規範の持ち込み DLID-qfxtd2h1zdd5
 
-規範の持ち込み（[REQ-013 FNC-1320][req-013-rules]）として、単位ごとの依頼の `references` には、規範に加えて、持ち分の関連文書を載せる（§3.13）。本体は持ち分ごとに `query-db-rules` / `query-db-specs` を検索する。`--project-rules` / `--project-specs` が渡されたときも、検索は省かない。渡された値は、検索の結果とは別に、全単位の参照用の文書へ加える（§3.17 D-3）。上流スキルが収集した規範はタスクに対するものであり、持ち分ごとの関連文書を求める検索とは求めるものが違う。reviewer と evaluator は、規範を違反の検出に使い、関連文書を持ち分との食い違いの照合に使う（読み方は [DES-084 §4.2][des-084-reader]・[DES-083 §4.1][des-083-eval]）。
+規範の持ち込み（[REQ-013 規範の持ち込み][DLID-brb6j4xfwzr3]）として、単位ごとの依頼の `references` には、規範に加えて、持ち分の関連文書を載せる（§3.13）。本体は持ち分ごとに `query-db-rules` / `query-db-specs` を検索する。`--project-rules` / `--project-specs` が渡されたときも、検索は省かない。渡された値は、検索の結果とは別に、全単位の参照用の文書へ加える（§3.17 D-3）。上流スキルが収集した規範はタスクに対するものであり、持ち分ごとの関連文書を求める検索とは求めるものが違う。reviewer と evaluator は、規範を違反の検出に使い、関連文書を持ち分との食い違いの照合に使う（読み方は [DES-084 §4.2][des-084-reader]・[DES-083 §4.1][des-083-eval]）。
 
 渡された一覧の不足を本体は検証しない（DLID-brb6j4xfwzr3）。本体側で検証を足すと、上流の収集結果を本体が再評価することになり責務が二重になる。
 
@@ -239,9 +241,9 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 ### 3.10 位置による振り分けと 2 つの確信 DLID-zhwtd2gd01sm
 
-介入軸そのもの（2 値・既定・相互排他・確信が可否を決めること）は [REQ-013 FNC-1304][req-013-interaction] が定める。本節が定めるのは、その要件を満たすための実装の形である。
+介入軸そのもの（2 値・既定・相互排他・確信が可否を決めること）は [REQ-013 介入軸（interaction）][DLID-kxa86gd4s3hd] が定める。本節が定めるのは、その要件を満たすための実装の形である。
 
-**スクリプトは判断をしない**。`split_by_location.py` が見るのは所見が位置情報を持っているかだけで、対象のコードも文書も読まない。入力は、所見の結果の JSON のパスである（`resolve_units.py` が単位ごとに返した所見のパスを、単位ごとに `--findings-file` で渡す。所見の本文は自由記述なので、JSON を引数へ埋め込まない）。位置が確定しているかの確認は単位ごとに行い、その結果は全単位を合わせた評価の集合の吟味に使う（§3.16）。修正できるか・修正してよいかは、**evaluator が所見と対象を読んで述べ、本体が吟味して確信を持つ**（[REQ-029 FNC-312][req-029-fnc312]）。
+**スクリプトは判断をしない**。`split_by_location.py` が見るのは所見が位置情報を持っているかだけで、対象のコードも文書も読まない。入力は、所見の結果の JSON のパスである（`resolve_units.py` が単位ごとに返した所見のパスを、単位ごとに `--findings-file` で渡す。所見の本文は自由記述なので、JSON を引数へ埋め込まない）。位置が確定しているかの確認は単位ごとに行い、その結果は全単位を合わせた評価の集合の吟味に使う（§3.16）。修正できるか・修正してよいかは、**evaluator が所見と対象を読んで述べ、本体が吟味して確信を持つ**（[REQ-029 本体はレビューを進行させる][DLID-yet8ka1bmhgx]）。
 
 | 決めること                         | 決める主体                                                                                                                      |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -280,9 +282,9 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 ### 3.10a 所見と評価の対応付け DLID-n54qfp6qq1te
 
-所見（reviewer が書く）と評価（evaluator が書く）は、別々の JSON として届く（[REQ-013 FNC-1322][req-013-eval]）。評価は `finding_ids` で番号を引くが、所見と 1 対 1 には対応しない。evaluator は、複数の所見を 1 件に束ねること、1 つの所見を複数の評価に分けること、新規に指摘することができる。本体が記憶に頼って対応付けると、参照されていない所見や存在しない番号を見落とす危険がある。
+所見（reviewer が書く）と評価（evaluator が書く）は、別々の JSON として届く（[REQ-013 所見評価の独立検証と、全所見が評価に紐づくことの機械的な保証][DLID-hawzjn9swphd]）。評価は `finding_ids` で番号を引くが、所見と 1 対 1 には対応しない。evaluator は、複数の所見を 1 件に束ねること、1 つの所見を複数の評価に分けること、新規に指摘することができる。本体が記憶に頼って対応付けると、参照されていない所見や存在しない番号を見落とす危険がある。
 
-**対応付けは、評価を書き終える時点で保証する**。evaluator が書き終えようとしたとき、そのラウンドの所見のうち、いずれの評価にも引かれていないものが残っていれば、script が失敗して未参照の番号をすべて返す（[DES-083 §6.3][DLID-k2tbafyrt5gs]）。evaluator は評価を足してから書き終える。足さないまま終えれば、書けない異常終了になり、本体が止まる（[REQ-029 FNC-203][req-029-fnc203]）。正常に書き終えた評価には、未参照の所見も存在しない番号も無いため、本体が改めて数えて検査する工程は持たない。
+**対応付けは、評価を書き終える時点で保証する**。evaluator が書き終えようとしたとき、そのラウンドの所見のうち、いずれの評価にも引かれていないものが残っていれば、script が失敗して未参照の番号をすべて返す（[DES-083 §6.3][DLID-k2tbafyrt5gs]）。evaluator は評価を足してから書き終える。足さないまま終えれば、書けない異常終了になり、本体が止まる（[REQ-029 全 finding_id はいずれかの evaluation に紐づく][DLID-e1znbm6339cf]）。正常に書き終えた評価には、未参照の所見も存在しない番号も無いため、本体が改めて数えて検査する工程は持たない。
 
 本体は、評価の `finding_ids` を入口にして、reviewer 由来の番号は所見の結果から引く。当該ラウンドの所見に無い番号は evaluator の新規指摘であり、位置と根拠は評価自身から得る（DLID-hawzjn9swphd）。`finding_id` は単位の中でしか一意でないため、単位をまたぐ集合では、単位の `review_id` との組で引く（§3.16）。所見と評価を 1 つに結合した配列を作らない。写しを作れば、原本と同じ内容が 2 箇所に置かれる。
 
@@ -305,7 +307,7 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 ### 3.12 単位の編成と実行 dl-j5avhh
 
-対象を列挙して持ち分に分け、持ち分ごとに関連文書を検索して単位を編成し、単位ごとに依頼を公開し、全単位の reviewer と evaluator を並行に起動して、結果を 1 つに統合し、終端で全単位の保持物を削除する。単位が 1 つのときも同じ手順で進み、単位が 1 つの特別な分岐を持たない。
+対象を列挙して持ち分に分け、持ち分ごとに関連文書を検索して単位を編成し、単位ごとに依頼を公開し、全単位の reviewer と evaluator を並行に起動して、結果を 1 つに統合し、終端で全単位の保持物を削除する（DLID-gymsjr1k016b）。単位が 1 つのときも同じ手順で進み、単位が 1 つの特別な分岐を持たない。
 
 | 責務           | 保持するもの                                                          | 役割                                                            | 実体                                                |
 | -------------- | --------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------- |
@@ -320,9 +322,11 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 | 後始末         | なし                                                                  | 全単位と単位の一覧の保持物を削除する                            | `delete_units.py`                                   |
 | 評価統合       | 全単位の評価（会話の文脈）                                            | 評価ごとに扱う、重複を 1 件にまとめる、由来の単位を添える       | review SKILL（AI）                                  |
 
-単位の編成と評価の統合は意味の判断を含むため、script にしない（[REQ-029 FNC-406][req-029-fnc406]）。編成の網羅だけは、決定論で済むので script が検証する（[REQ-029 FNC-408][req-029-fnc408]）。
+単位の編成と評価の統合は意味の判断を含むため、script にしない（[REQ-029 分割・検索・統合は本体の責務である][dl-qavcdy]）。編成の網羅だけは、決定論で済むので script が検証する（[REQ-029 全対象がどこかの単位の持ち分になることを、script が検証する][dl-rsrve1]）。
 
 ### 3.13 単位の編成の規則 dl-cg0n0a
+
+次の規則は、判断を単独の検査と関係の検査に分ける要件（dl-7q2gkh）を、持ち分に関連文書を添える形で実現する。
 
 1. **持ち分**: 対象のファイル（`resolve_targets.py` が返したもの）はすべて、いずれかの単位の持ち分になる。0 件ならレビューを止める
 2. **持ち分へのまとめ方**: 対象のファイルをパスの順に並べ、ディレクトリ（構造）の近いものを 6 ファイル前後ずつまとめる（dl-n8abzy）。ディレクトリの区切りを優先し、6 に満たない・超えるときも区切りを優先してよい（6 は上限ではない）。対象の全体が目安に収まるなら、持ち分は 1 つである
@@ -438,24 +442,24 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 AI で実現する処理の、出力に含まれるもの・検証方法・揺れの対策は次のとおりである。
 
-| 処理                                         | 出力に含まれるもの                                       | 検証方法                                                                  | 結果が揺れたときの対策                                                                                                                   |
-| -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 単位の編成（§3.13）                          | 全持ち分（対象のすべてを覆う）と、単位ごとの参照用の文書 | `publish_units.py` が、対象との照合で漏れと余りを検出する                 | 漏れ・余りがあれば公開せず止まる。作り直しは、下書きを削除して一覧を開始し直す                                                           |
-| 単位の起動                                   | すべての単位を起動したこと                               | 完了の待ち合わせの結果と、`resolve_units.py` が読み出せる状態かを判定する | 本体は成否を読み取らない。読み出せなければ終端（`failure`）。起動に失敗したら、起動済みの完了を待ってから終端（`failure`）へ             |
-| 評価の統合                                   | 統合後の各評価に、由来の単位と、元の評価の組がある       | 機械では検証できない（意味の判断）。吟味の義務が評価ごとに残る            | まとめるかの判断が付かなければ、まとめない                                                                                               |
-| 持ち分を全文読み、所見を書き出す（reviewer） | 所見（持ち分の位置に限る）                               | 所見の結果の終了の値（script が判定）                                     | 所見 0 件は「問題が無かった」と「書き出しに失敗したことに気づかず終えた」を区別できない。既知の限界（[REQ-029 FNC-412][req-029-fnc412]） |
+| 処理                                         | 出力に含まれるもの                                       | 検証方法                                                                  | 結果が揺れたときの対策                                                                                                                                             |
+| -------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 単位の編成（§3.13）                          | 全持ち分（対象のすべてを覆う）と、単位ごとの参照用の文書 | `publish_units.py` が、対象との照合で漏れと余りを検出する                 | 漏れ・余りがあれば公開せず止まる。作り直しは、下書きを削除して一覧を開始し直す                                                                                     |
+| 単位の起動                                   | すべての単位を起動したこと                               | 完了の待ち合わせの結果と、`resolve_units.py` が読み出せる状態かを判定する | 本体は成否を読み取らない。読み出せなければ終端（`failure`）。起動に失敗したら、起動済みの完了を待ってから終端（`failure`）へ                                       |
+| 評価の統合                                   | 統合後の各評価に、由来の単位と、元の評価の組がある       | 機械では検証できない（意味の判断）。吟味の義務が評価ごとに残る            | まとめるかの判断が付かなければ、まとめない                                                                                                                         |
+| 持ち分を全文読み、所見を書き出す（reviewer） | 所見（持ち分の位置に限る）                               | 所見の結果の終了の値（script が判定）                                     | 所見 0 件は「問題が無かった」と「書き出しに失敗したことに気づかず終えた」を区別できない。既知の限界（[REQ-029 残る見落としを既知の限界として記録する][dl-1stdzw]） |
 
 ### 3.17 設計上の判断 dl-dr3scs
 
-| ID  | 判断                                                                                                                                                | 理由                                                                                                                                                                                                                                    | 代償・残る問い                                                                                                                                                            |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D-1 | 関連文書の検索は、ファイルごとではなく持ち分ごとに行う                                                                                              | 検索は SKILL の逐次の起動であり、ファイルごとにすると、93 ファイルで 186 回（規範と仕様）になる。持ち分ごとなら、単位の数の 2 倍で済む                                                                                                  | 1 回の検索が返す上位の件数を、持ち分の全ファイルで分け合う。ファイルごとの検索より取りこぼしうる（[REQ-029 FNC-412][req-029-fnc412]「検索が関連を見落とした文書」の範囲） |
-| D-2 | 全単位への一括の操作を、単位の一覧を持つ script（`publish_units.py`・`resolve_units.py`・`advance_units.py`・`delete_units.py`）に任せる            | 公開を全か無かにし、ラウンドの歩調をそろえ、保持物の削除漏れを防ぐ。単位の識別値を本体が個別に抱えると、落としたときに気づけない（削除漏れは露見が遅れる失敗）                                                                          | script が増える。単位の一覧という保持物が 1 種類増える                                                                                                                    |
-| D-3 | 呼び出し元から規範・仕様が渡されても、持ち分ごとの検索は行う                                                                                        | 関連文書の検索は、単位が 1 つのときも行う（[REQ-029 FNC-403][req-029-fnc403]）。呼び出し元が渡すのはタスクに対する規範・仕様であり、持ち分ごとの関連文書とは別である                                                                    | 渡された規範・仕様は、検索の結果とは別に、全単位の参照用の文書に加える                                                                                                    |
-| D-4 | 文章量の基準は、実測に根拠のある値を書き、実測の無いものは暫定と明記する                                                                            | 根拠の無い数値を書かない。持ち分の基準は実測の最大（§3.15）。参照用の文書の基準は暫定で、実測して見直す（TBD-003）                                                                                                                      | 参照用の文書の基準は、数と文字数のどちらが適切かの実測が無い                                                                                                              |
-| D-5 | 単位を並行に起動する数に、上限を置かない                                                                                                            | [REQ-029 FNC-405][req-029-fnc405] が上限を設けない                                                                                                                                                                                      | プラットフォームが同時に起動できる数に上限があるかは、確認できていない。起動に失敗した場合は、[REQ-029 FNC-411][req-029-fnc411] の失敗として扱う                          |
-| D-6 | 単位の依頼は、持ち分を `paths` で載せ、差分（`diff`・`base_branch`）を載せない                                                                      | [REQ-029 FNC-405][req-029-fnc405] が、依頼は `paths`（持ち分）と `references` を持つと定める。差分・ブランチの対象も、本体が列挙して持ち分にする                                                                                        | reviewer は、変更された箇所ではなく持ち分の全文を読む。変更された箇所への注目は、依頼から失われる                                                                         |
-| D-7 | `publish_request.py` は、取り込んだ入力ファイル（重点観点・到達目標）を削除しない。削除は `publish_units.py` が、全単位の公開に成功したときだけ行う | 1 つのファイルを n 単位へ渡すので、取り込み成功時に削除すると 2 単位目から読めない。公開の呼び出し元は `publish_units.py` だけになり、削除の責任者を 1 箇所にできる。失敗時に元のファイルが残る（作り直せる）のも、全単位の成否で決まる | 呼び出し元が削除を忘れると受け渡しファイルが残る（呼び出し元は 1 つ）                                                                                                     |
+| ID  | 判断                                                                                                                                                | 理由                                                                                                                                                                                                                                    | 代償・残る問い                                                                                                                                                                                      |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-1 | 関連文書の検索は、ファイルごとではなく持ち分ごとに行う                                                                                              | 検索は SKILL の逐次の起動であり、ファイルごとにすると、93 ファイルで 186 回（規範と仕様）になる。持ち分ごとなら、単位の数の 2 倍で済む                                                                                                  | 1 回の検索が返す上位の件数を、持ち分の全ファイルで分け合う。ファイルごとの検索より取りこぼしうる（[REQ-029 残る見落としを既知の限界として記録する][dl-1stdzw]「検索が関連を見落とした文書」の範囲） |
+| D-2 | 全単位への一括の操作を、単位の一覧を持つ script（`publish_units.py`・`resolve_units.py`・`advance_units.py`・`delete_units.py`）に任せる            | 公開を全か無かにし、ラウンドの歩調をそろえ、保持物の削除漏れを防ぐ。単位の識別値を本体が個別に抱えると、落としたときに気づけない（削除漏れは露見が遅れる失敗）                                                                          | script が増える。単位の一覧という保持物が 1 種類増える                                                                                                                                              |
+| D-3 | 呼び出し元から規範・仕様が渡されても、持ち分ごとの検索は行う                                                                                        | 関連文書の検索は、単位が 1 つのときも行う（[REQ-029 関連は、文書は意味の検索で、コードは構造で求める][dl-mtw257]）。呼び出し元が渡すのはタスクに対する規範・仕様であり、持ち分ごとの関連文書とは別である                                | 渡された規範・仕様は、検索の結果とは別に、全単位の参照用の文書に加える                                                                                                                              |
+| D-4 | 文章量の基準は、実測に根拠のある値を書き、実測の無いものは暫定と明記する                                                                            | 根拠の無い数値を書かない。持ち分の基準は実測の最大（§3.15）。参照用の文書の基準は暫定で、実測して見直す（TBD-003）                                                                                                                      | 参照用の文書の基準は、数と文字数のどちらが適切かの実測が無い                                                                                                                                        |
+| D-5 | 単位を並行に起動する数に、上限を置かない                                                                                                            | [REQ-029 単位ごとに、独立した reviewer と evaluator の往復として回す][dl-2f5yf8] が上限を設けない                                                                                                                                       | プラットフォームが同時に起動できる数に上限があるかは、確認できていない。起動に失敗した場合は、[REQ-029 終端と失敗は、全単位を合わせて判断する][dl-gc8dt7] の失敗として扱う                          |
+| D-6 | 単位の依頼は、持ち分を `paths` で載せ、差分（`diff`・`base_branch`）を載せない                                                                      | [REQ-029 単位ごとに、独立した reviewer と evaluator の往復として回す][dl-2f5yf8] が、依頼は `paths`（持ち分）と `references` を持つと定める。差分・ブランチの対象も、本体が列挙して持ち分にする                                         | reviewer は、変更された箇所ではなく持ち分の全文を読む。変更された箇所への注目は、依頼から失われる                                                                                                   |
+| D-7 | `publish_request.py` は、取り込んだ入力ファイル（重点観点・到達目標）を削除しない。削除は `publish_units.py` が、全単位の公開に成功したときだけ行う | 1 つのファイルを n 単位へ渡すので、取り込み成功時に削除すると 2 単位目から読めない。公開の呼び出し元は `publish_units.py` だけになり、削除の責任者を 1 箇所にできる。失敗時に元のファイルが残る（作り直せる）のも、全単位の成否で決まる | 呼び出し元が削除を忘れると受け渡しファイルが残る（呼び出し元は 1 つ）                                                                                                                               |
 
 ## 4. ユースケース設計 DLID-a03tm0nee535
 
@@ -580,7 +584,7 @@ sequenceDiagram
 - **受け渡し script 群**（`plugins/forge/scripts/review/`）: 依頼の公開・パスの解決・採番・封緘・件数・ラウンドの進行・保持物の削除。[DES-084][des-084]・[DES-083][des-083] が定める。単位の編成と全単位への一括の操作（§3.15）は、これらを単位ごとに呼んで使い、修正しない（`publish_request.py` は入力ファイルを削除しない。§3.17 D-7）
 - **対象の列挙**（`resolve_targets.py`）: 対象のファイル一覧と、修正の許可範囲を供給する。対象の列挙と網羅の検証（§3.15）が使う
 - **修正の実施と安全検証**（`split_by_location.py`・`capture_syntax_baseline.py`・`verify_fix_safety.py`・`collect_modified_files.py`）: 単位によらず使う
-- **文書検索**（`query-db-specs`・`query-db-rules`）: 持ち分の関連文書の検索に使う。公開された引数・出力だけに依拠する。検索は直列に呼び、並列にしない（[REQ-001 FNC-004][req-001-fnc004]）
+- **文書検索**（`query-db-specs`・`query-db-rules`）: 持ち分の関連文書の検索に使う。公開された引数・出力だけに依拠する。検索は直列に呼び、並列にしない（[REQ-001 並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）
 - **consult**: 評価の受け渡しは §3.16 が定める（[DES-078][des-078]）
 - **レビュー観点文書**（`plugins/forge/docs/criteria/` ほか）: reviewer と evaluator が、対象の種別ごとに `criteria/review_target_types.md` の対応に従って読む。本体は組み立てない
 
@@ -620,40 +624,40 @@ sequenceDiagram
 | TBD-002 | 2 つ目のバックエンド接続後、本設計の境界が実際に非依存であったかの検証 | 現時点で候補は `agent-review` 1 つであり、この検証は次のバックエンド接続時まで持ち越す。接続時に、バックエンドの責務（可用性検査と `retains_context` の宣言）以外に本体が依存していないこと、本体の定義・利用者向けガイド・呼び出し元スキルの記述に実行主体を前提とした説明が残っていないことを確かめる |
 | TBD-003 | 参照用の文書の文章量の基準（§3.15。暫定で 140,749 字）                 | 参照用の文書は部分読みを許すため、数と文字数のどちらが適切かを実測して見直す                                                                                                                                                                                                                            |
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "a1561f85f66e DLID-j50s0xwkwx00"
-[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "7ea03ba145c7 DLID-mzeyx39mfryw"
-[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "f69198207956 DLID-433459yse70c"
-[des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "f0cdfdb1221d DLID-s3cjh3q3c0vc"
-[req-013-backend]: ../requirements/REQ-013_review_policy.md#fnc-1318-レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "a1f5d2fb532f DLID-rg6pyvdzt9z1"
-[req-013-enum]: ../requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a268678c0cc7 DLID-gnajrnjxg8a2"
-[req-013-scope]: ../requirements/REQ-013_review_policy.md#fnc-1319-到達目標scope-dlid-ae2bp46ra1hh "91f1351918f0 DLID-ae2bp46ra1hh"
-[req-013-interaction]: ../requirements/REQ-013_review_policy.md#fnc-1304-介入軸interaction-dlid-kxa86gd4s3hd "6e64a74ba86f DLID-kxa86gd4s3hd"
-[req-013-eval]: ../requirements/REQ-013_review_policy.md#fnc-1322-所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "13fa38415909 DLID-hawzjn9swphd"
-[req-013-rules]: ../requirements/REQ-013_review_policy.md#fnc-1320-規範の持ち込み-dlid-brb6j4xfwzr3 "7b8684c8210d DLID-brb6j4xfwzr3"
-[req-029-fnc311]: ../../review/requirements/REQ-029_review_exchange.md#fnc-311-終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "1ae5ca2b9e8e DLID-54wxyg89kwrs"
-[req-029-fnc312]: ../../review/requirements/REQ-029_review_exchange.md#fnc-312-本体はレビューを進行させる-dlid-yet8ka1bmhgx "d148424617de DLID-yet8ka1bmhgx"
-[req-029-fnc316]: ../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "160c24cd1ce8 DLID-ev812da28dh4"
-[req-029-fnc203]: ../../review/requirements/REQ-029_review_exchange.md#fnc-203-全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "2eb7540c7854 DLID-e1znbm6339cf"
-[req-029-fnc403]: ../../review/requirements/REQ-029_review_exchange.md#fnc-403-関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "c4bf10076cb0 dl-mtw257"
-[req-029-fnc405]: ../../review/requirements/REQ-029_review_exchange.md#fnc-405-単位ごとに独立した-reviewer-と-evaluator-の往復として回す-dl-2f5yf8 "ad7991cab633 dl-2f5yf8"
-[req-029-fnc406]: ../../review/requirements/REQ-029_review_exchange.md#fnc-406-分割検索統合は本体の責務である-dl-qavcdy "d1a061492d12 dl-qavcdy"
-[req-029-fnc408]: ../../review/requirements/REQ-029_review_exchange.md#fnc-408-全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "79c806828a52 dl-rsrve1"
-[req-029-fnc411]: ../../review/requirements/REQ-029_review_exchange.md#fnc-411-終端と失敗は全単位を合わせて判断する-dl-gc8dt7 "7f15684119a1 dl-gc8dt7"
-[req-029-fnc412]: ../../review/requirements/REQ-029_review_exchange.md#fnc-412-残る見落としを既知の限界として記録する-dl-1stdzw "622728e3f94c dl-1stdzw"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "c8815211ebff DLID-j50s0xwkwx00"
+[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "b3eb5e9e5c6c DLID-mzeyx39mfryw"
+[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "b9b0e68cd8b4 DLID-433459yse70c"
+[des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "23373847050d DLID-s3cjh3q3c0vc"
 [des-084-seq]: ../../review/design/DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
-[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "0de746db6195 DLID-9g02qf2eewvf"
-[des-084-script]: ../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "28f1bcbf7d25 DLID-674fb63dr76c"
+[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "ec771026faed DLID-9g02qf2eewvf"
+[des-084-script]: ../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "a45b01d035e7 DLID-674fb63dr76c"
 [des-084-backend]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
-[des-084-test]: ../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "c2d644ec0d6a DLID-hbc58a2a8q8a"
-[des-083-seq]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "5cdb74947ea4 DLID-k8330d17mc44"
-[des-083-eval]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "66359b2f5185 DLID-rt8ccytg75p2"
-[des-083-body]: ../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "bfbdd995245d DLID-dd5jby3vryxp"
-[des-083-consult]: ../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943 "6b60b2ee0df9 DLID-g58822ngf943"
-[des-083-script]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "687d196b5e50 DLID-kt9rd7s3hd19"
-[DLID-dxmkn50sg9df]: ../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "079ea10512f8 DLID-dxmkn50sg9df"
-[DLID-t7m65wsdcyk3]: ../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3 "81caf5f1c297 DLID-t7m65wsdcyk3"
+[des-084-test]: ../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
+[des-083-seq]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "40186c7b5e39 DLID-k8330d17mc44"
+[des-083-eval]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "30653a1b7db9 DLID-rt8ccytg75p2"
+[des-083-body]: ../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "226ec8c5a950 DLID-dd5jby3vryxp"
+[des-083-consult]: ../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943 "cd4d74f41a40 DLID-g58822ngf943"
+[des-083-script]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "88e32e8d729b DLID-kt9rd7s3hd19"
+[DLID-dxmkn50sg9df]: ../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "be27834b46fa DLID-dxmkn50sg9df"
+[DLID-t7m65wsdcyk3]: ../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3 "211e59529466 DLID-t7m65wsdcyk3"
 [DLID-k2tbafyrt5gs]: ../../review/design/DES-083_evaluator_perspective_design.md#63-seal_resultpy---kind-evaluations-dlid-k2tbafyrt5gs "d85b28e2d6fe DLID-k2tbafyrt5gs"
-[des-083-test]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "e402349a1384 DLID-hdjjeyq8ds5g"
+[des-083-test]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "7e769f9ba1d6 DLID-hdjjeyq8ds5g"
 [des-061-file]: ./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k "e635994a2590 DLID-ygxj6xfs0h2k"
 [des-061-schema]: ./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944 "acc59316c8cb DLID-f40nzy2sq944"
-[req-001-fnc004]: ../requirements/REQ-001_orchestrator_pattern.md#fnc-004-並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "4f2e5e949a4b DLID-1t4eyat3jpvp"
+[DLID-rg6pyvdzt9z1]: ../requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
+[DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
+[DLID-54wxyg89kwrs]: ../../review/requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-gnajrnjxg8a2]: ../requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a4cf6f37e3d4 DLID-gnajrnjxg8a2"
+[DLID-ae2bp46ra1hh]: ../requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
+[DLID-brb6j4xfwzr3]: ../requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "712c78d4c514 DLID-brb6j4xfwzr3"
+[DLID-kxa86gd4s3hd]: ../requirements/REQ-013_review_policy.md#介入軸interaction-dlid-kxa86gd4s3hd "d2592700b464 DLID-kxa86gd4s3hd"
+[DLID-yet8ka1bmhgx]: ../../review/requirements/REQ-029_review_exchange.md#本体はレビューを進行させる-dlid-yet8ka1bmhgx "de5543aa85a0 DLID-yet8ka1bmhgx"
+[DLID-hawzjn9swphd]: ../requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "5eb2255ad7ea DLID-hawzjn9swphd"
+[DLID-e1znbm6339cf]: ../../review/requirements/REQ-029_review_exchange.md#全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "91c0b1ced8e3 DLID-e1znbm6339cf"
+[dl-rsrve1]: ../../review/requirements/REQ-029_review_exchange.md#全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
+[dl-qavcdy]: ../../review/requirements/REQ-029_review_exchange.md#分割検索統合は本体の責務である-dl-qavcdy "ca1ec9b2f964 dl-qavcdy"
+[dl-1stdzw]: ../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw "dee0c9acd270 dl-1stdzw"
+[dl-mtw257]: ../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "61ab51db85dc dl-mtw257"
+[dl-gc8dt7]: ../../review/requirements/REQ-029_review_exchange.md#終端と失敗は全単位を合わせて判断する-dl-gc8dt7 "102c36a4a236 dl-gc8dt7"
+[dl-2f5yf8]: ../../review/requirements/REQ-029_review_exchange.md#単位ごとに独立した-reviewer-と-evaluator-の往復として回す-dl-2f5yf8 "808d6f7c673f dl-2f5yf8"
+[DLID-1t4eyat3jpvp]: ../requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"

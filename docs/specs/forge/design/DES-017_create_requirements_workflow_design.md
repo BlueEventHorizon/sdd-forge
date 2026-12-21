@@ -145,7 +145,7 @@ reverse-engineering と from-figma が差分開発かどうかの判定を行わ
 | 1     | 事前準備（ルール・既存の仕様書の検索 + 既存コード収集 agent の起動。DLID-z95x19p40s6p） | 収集結果                                       |
 | 2     | ソースコード解析                                                                        | ディレクトリ構成、画面一覧、ナビゲーション構造 |
 | 3     | 要件抽出                                                                                | アクション、条件分岐、データ永続化、エラー     |
-| 4     | 置き場の決定・要件定義書作成                                                            | APP-001 → SCR-xxx 順に記載                     |
+| 4     | 置き場の決定・要件定義書作成                                                            | アプリ概要 → 画面 の順に記載                   |
 | 5     | 品質確認・完了処理                                                                      | 完成した要件定義書                             |
 
 ### from-figma モード（Figma 取り込み） DLID-g5t25ywp037n
@@ -194,9 +194,9 @@ Figma MCP 経由でデザインファイルから要件とデザイントーク�
 
 SKILL.md への参照・戻りは不要。
 
-### ID 体系の一貫性 DLID-fas5fps7jrk5
+### 要件の識別の一貫性 DLID-fas5fps7jrk5
 
-要件 ID の体系は [requirement_format.md][requirement-format] が定める。
+要件は、見出しの節の識別子（DLID）で識別する。見出しと識別子の書き方は [requirement_format.md][requirement-format] が定める。
 
 ---
 
@@ -211,4 +211,4 @@ SKILL.md への参照・戻りは不要。
 | `plugins/forge/docs/requirement_format.md`                                                  | 要件定義書テンプレート         |
 | `plugins/forge/docs/spec_design_boundary_spec.md`                                           | 要件/設計の境界ガイド          |
 
-[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
+[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "7047807ba320 DLID-c13gr4qbk4vm"

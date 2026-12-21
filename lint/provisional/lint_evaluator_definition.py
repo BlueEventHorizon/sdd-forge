@@ -139,7 +139,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             "`--basis`",  # 転記したカタログの節を評価に残す
             "同 §2.5",  # カタログに当たる区分が無いときの受け皿
             "失効した棄却理由",  # ADR の棄却理由の確認
-            "ADR-NNN §N",
+            "決定の節の識別子（DLID）",
             "比例性チェックの適用条件",
             "`advisor` ツールを呼ばない",
             "最終形である",  # scope の読み方

@@ -1,6 +1,6 @@
 {
-  "applied_hash": "8abc04071c1cadfeca1a8c5f21d7d8878307a03c6922c36e5e36df97a5b51bd7",
-  "content_hash": "8abc04071c1cadfeca1a8c5f21d7d8878307a03c6922c36e5e36df97a5b51bd7",
+  "applied_hash": "3040ad477b1739ad0ae111d2b486cbd3723aff916afc39cf8072c23e8e4f546a",
+  "content_hash": "3040ad477b1739ad0ae111d2b486cbd3723aff916afc39cf8072c23e8e4f546a",
   "doc_link_id": "DLID-rzp2zxe38068",
   "keywords": [
     "agent-review",
@@ -9,16 +9,16 @@
     "retains_context",
     "read-only",
     "カスタム Agent",
-    "バックエンド",
-    "permissionMode",
+    "permissionMode plan",
     "resolve_review_backend.py",
-    "/forge:review"
+    "/forge:review",
+    "レビューバックエンド"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
-  "purpose": "agent-review バックエンド SKILL が担う可用性検査、read-only の reviewer Agent 定義、状態を持たない方針、テスト設計を定める設計書。",
+  "purpose": "read-only カスタム Agent `reviewer` を実行主体とするレビューバックエンド SKILL `agent-review` の設計を定める。可用性検査、Agent 定義の制約、状態を持たない方針、テスト設計を示す。",
   "references": [
     {
       "check": {
@@ -27,8 +27,8 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 9,
-      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#fnc-1312-対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2",
+      "position": 8,
+      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
       "target_section_id": "DLID-gnajrnjxg8a2"
@@ -144,8 +144,8 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 8,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-316-本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
+      "position": 9,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "DLID-ev812da28dh4"
@@ -153,16 +153,10 @@
   ],
   "sections": [
     {
-      "content_hash": "391a1f9d51116c770c8dcee4eff3f593b76b1d2395f59b58c118e52b58f73dbb",
-      "heading": "2.2 Agent 定義",
-      "position": 4,
-      "section_id": "DLID-82ad5ghtp1b3"
-    },
-    {
-      "content_hash": "49f6b2ff6c058a9b6228cb446399853b868e6ba9d3dfe708dafead35b1e698fe",
-      "heading": "2. アーキテクチャ",
-      "position": 2,
-      "section_id": "DLID-t6ybwc54kjbd"
+      "content_hash": "199a757a910561e33514055d0298b6d1f8518a7bbeb088b046c9b0651cdfc9de",
+      "heading": "3. 可用性検査",
+      "position": 5,
+      "section_id": "DLID-4cx7ghbfm5vh"
     },
     {
       "content_hash": "572212c5a48d89efa1053863de425d9357d1c08c94477f9debe7928b08ff5013",
@@ -171,7 +165,7 @@
       "section_id": "DLID-wma6qrxsg898"
     },
     {
-      "content_hash": "6ed6ad608999aeaf2dbe8b8c6f37fa01eef0c1b1104c5cb1a6c8a11c4ef12972",
+      "content_hash": "5855a26ba34f90bf057d4c6e3425434dff61478be7cac8cbe51ce39d76c27020",
       "heading": "DES-072 agent-review バックエンド設計",
       "position": 0,
       "section_id": "DLID-rzvsae6xtwn4"
@@ -189,10 +183,16 @@
       "section_id": "DLID-2pnw1jwfgczr"
     },
     {
-      "content_hash": "8ed93e92b994816ef51cb15cb71fbbad6febdf92f523240d0f647293fd00a7e6",
-      "heading": "5. テスト設計",
-      "position": 7,
-      "section_id": "DLID-jpyr5zkgvxzj"
+      "content_hash": "ba664507412a2490655fc3c4f8bae429871d61cd01cf497fa2b2cc455ef15dd7",
+      "heading": "2. アーキテクチャ",
+      "position": 2,
+      "section_id": "DLID-t6ybwc54kjbd"
+    },
+    {
+      "content_hash": "c1618caa42b8ae9cbe1e80f0c6363a4d06f43d674ac44832a8761594f6f5ec75",
+      "heading": "2.2 Agent 定義",
+      "position": 4,
+      "section_id": "DLID-82ad5ghtp1b3"
     },
     {
       "content_hash": "dfca0ce354719e472d2f93455ff23191defce23c4e2655426e0cb0668ddc2c0c",
@@ -201,28 +201,30 @@
       "section_id": "DLID-x7dezwckz2wf"
     },
     {
-      "content_hash": "ed4c77df894f7d363435037e8713d1e77887b87fc73b13ffb8db0b1320e73df8",
-      "heading": "3. 可用性検査",
-      "position": 5,
-      "section_id": "DLID-4cx7ghbfm5vh"
+      "content_hash": "f30e046e7d0861f8aea1a9276732eeb2e81d70a918e3efc3358a70d2b5dc3234",
+      "heading": "5. テスト設計",
+      "position": 7,
+      "section_id": "DLID-jpyr5zkgvxzj"
     }
   ],
   "summary": [
-    "agent-review は reviewer を実行主体とするバックエンド SKILL で、担うのは可用性検査だけ",
-    "アーキテクチャ: 本体、agent-review SKILL、reviewer カスタム Agent の関係と各コンポーネントの責務",
-    "reviewer Agent 定義の read-only 制約（許可ツール、permission mode plan、git 読み取り操作の限定、advisor 禁止）",
-    "可用性検査の条件 1〜5 と、missing の要素（axis・detail・remedy）の返し方",
-    "retains_context は常に false で、resolve_review_backend.py の宣言と一致させる",
-    "Agent セッション、履歴、DB、常駐プロセスなどを保持しない状態と資源の方針",
-    "テスト設計: 可用性検査、申告、read-only 制約、非永続性の検証方法"
+    "agent-review SKILL が担うのは可用性検査だけで、reviewer の起動と所見の受け渡しは /forge:review 本体が行う",
+    "アーキテクチャ: 本体・agent-review SKILL・reviewer Agent・reviewer が呼ぶ script と文書の関係を mermaid 図で示す",
+    "コンポーネントの責務: agent-review SKILL、reviewer Agent、/forge:review 本体",
+    "Agent 定義: Write・Edit・Agent 起動・Skill 起動を許可せず、Read・Grep・Glob・Bash を許可し、permission mode を plan とする",
+    "Bash で許可する read-only git 照会と、禁止する変更操作の列挙、advisor ツールの禁止",
+    "可用性検査の条件 1〜5 と、available・missing・retains_context を返す結果の形",
+    "retains_context は常に false であり、resolve_review_backend.py の宣言と一致させる",
+    "状態と資源: Agent セッション・transcript・履歴・DB レコード・常駐プロセスを保持しない",
+    "テスト設計: lint と契約テストで可用性検査・申告・read-only 制約・非永続性を確かめる"
   ],
   "tasks": [
-    "agent-review バックエンドの実装・改修",
-    "reviewer Agent 定義の変更",
-    "可用性検査の変更",
-    "レビューバックエンドの設計",
-    "retains_context の申告の確認",
-    "agent-review 関連の lint・テスト作成"
+    "agent-review バックエンドの設計・改修",
+    "reviewer カスタム Agent の定義（tools・permission mode・役割）の変更",
+    "可用性検査の条件や出力の変更",
+    "retains_context の申告と resolve_review_backend.py の整合確認",
+    "/forge:review のバックエンド選択まわりの実装・レビュー",
+    "agent-review に関する lint・契約テストの作成"
   ],
   "title": "DES-072 agent-review バックエンド設計"
 }

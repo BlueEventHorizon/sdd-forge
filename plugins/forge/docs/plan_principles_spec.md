@@ -388,7 +388,7 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`tasks[].design_section_ids` が指す節を持つ設計書、またはその**設計の節**に識別子が直書きされた要件の節を持つ要件定義書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。必読の収集に使う依拠リンクは、計画種別の判定には使わない。
 
-[document-style-guide]: document_style_guide.md "b9b3bf5d9681 DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
 [document-style-guide-9-3]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "547a5b5e728b DLID-0gzkyaxt9ppf"
 [additive-development-spec-3-1]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"

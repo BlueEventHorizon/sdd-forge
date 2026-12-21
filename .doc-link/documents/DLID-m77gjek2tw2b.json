@@ -1,22 +1,23 @@
 {
-  "applied_hash": "b87fce46708efb1b1dab38437f30f67dc634adcad92fc22803aa4ce4fdb0c4fd",
-  "content_hash": "b87fce46708efb1b1dab38437f30f67dc634adcad92fc22803aa4ce4fdb0c4fd",
+  "applied_hash": "d52646ffb9f81cc23e0d4aa8cfb64834de572b452b12b1125a462bc9f95690ee",
+  "content_hash": "d52646ffb9f81cc23e0d4aa8cfb64834de572b452b12b1125a462bc9f95690ee",
   "doc_link_id": "DLID-m77gjek2tw2b",
   "keywords": [
     "ADR",
-    "architecture decision record",
-    "non-binding",
-    "rejection reason",
-    "premise check",
-    "ADR number citation",
-    "severity catalog",
-    "reader obligation"
+    "利用規範",
+    "拘束力",
+    "棄却理由",
+    "前提",
+    "見送り",
+    "DLID",
+    "到達率",
+    "重大度"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/adr_usage_spec.md",
-  "purpose": "Defines obligations of readers who rely on an ADR to decline a proposal or finding: ADRs are non-binding, rejection premises must be rechecked, and the ADR number must be cited.",
+  "purpose": "ADR を根拠に判断する側の義務を定める。提案・実装・レビューで、過去の決定の棄却理由を根拠に提案や所見を見送るときの従い方を示す。",
   "references": [
     {
       "check": {
@@ -47,10 +48,16 @@
   ],
   "sections": [
     {
-      "content_hash": "0c08304137744fd47ecd063f1d4a2ea8070d22df29a221b7abab8a5a50d83e11",
-      "heading": "ADR 利用規範",
-      "position": 0,
-      "section_id": "DLID-gdb2e7ddxswr"
+      "content_hash": "23c1113b63cdb8aa041a6bf5078a6b07a1b3bbd88f0518813b8cf2423df1d610",
+      "heading": "読み手の義務",
+      "position": 2,
+      "section_id": "DLID-rwtjkexdnjv0"
+    },
+    {
+      "content_hash": "5f74a6fd4dca34c58c0ad5fa8fe91d1a1618f6c1417ea91d8b202446c2d42658",
+      "heading": "重大度カタログ",
+      "position": 4,
+      "section_id": "DLID-0551wvn8eny7"
     },
     {
       "content_hash": "8ad33d4dd6ae0d06eae98f752cc9a3b17d03839bab629c5853381267e4465862",
@@ -59,38 +66,34 @@
       "section_id": "DLID-fbyfqcx53g2w"
     },
     {
-      "content_hash": "94eab11e7ff6187f01bed5c42dc21479c04d1ab371497940db40eb9730a2005d",
-      "heading": "読み手の義務",
-      "position": 2,
-      "section_id": "DLID-rwtjkexdnjv0"
-    },
-    {
       "content_hash": "e6887438a48f27aac39de83057fb4d00c8244eeea32a842d8c032f98108fa816",
       "heading": "抑止の到達率は上げない",
       "position": 3,
       "section_id": "DLID-s760w4me34ch"
     },
     {
-      "content_hash": "fef33ab551c7d44a05278e5c8a641b47959cabb9aa638eff00aef87da6111d25",
-      "heading": "重大度カタログ",
-      "position": 4,
-      "section_id": "DLID-0551wvn8eny7"
+      "content_hash": "eafdb61d727b9c13c6e0a2df16ed6f83b53340ce4090b8f573f46a080b280162",
+      "heading": "ADR 利用規範",
+      "position": 0,
+      "section_id": "DLID-gdb2e7ddxswr"
     }
   ],
   "summary": [
-    "ADRs are awareness, not instructions; a proposal may be made if still judged correct",
-    "Reader must verify the premises of the rejection still hold",
-    "Cite the ADR number and section (ADR-NNN §N) when declining",
-    "No mechanism to raise ADR reach, such as preloading all ADRs",
-    "Severity catalog: missing ADR number is minor",
-    "Points to ADR principles and format documents for authors"
+    "ADR は拘束力を持たず、指示ではなく気づきである",
+    "棄却理由を読んでもなお正しいと判断したなら、提案してよい",
+    "見送るときは、棄却理由が依拠する前提が今も成立するかを確かめる",
+    "成立していなければ、ADR を根拠にしない",
+    "見送った場合は、根拠にした決定の節の識別子（DLID）を添える",
+    "到達率を上げる仕組み（全 ADR の事前読み込み等）は設けない",
+    "ADR を書かない作業でも読む文書である",
+    "重大度カタログ: 識別子を添えない見送りは minor"
   ],
   "tasks": [
-    "Making proposals during design",
-    "Implementation decisions referencing past decisions",
-    "Code and document review declining findings",
-    "Citing an ADR as grounds for declining",
-    "Reviewing ADR citation compliance"
+    "ADR を根拠に提案を見送る",
+    "ADR を根拠にレビューの所見を見送る",
+    "提案や設計の前に既存の決定を確認する",
+    "ADR の棄却理由の前提が今も成立するか確かめる",
+    "ADR 利用の遵守をレビューする"
   ],
   "title": "ADR 利用規範"
 }

@@ -190,8 +190,8 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 
 [requirement-principles-spec]: requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
 [design-principles-spec]: design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
-[adr-principles-spec]: adr_principles_spec.md "4ac3a4e2682f DLID-45wzpggz1set"
-[adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
+[adr-principles-spec]: adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
+[adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
 [spec-priorities-spec-3]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
 [additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2b5227d0b4be dl-yrgrx8"
+[dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "681e413eaa70 dl-yrgrx8"

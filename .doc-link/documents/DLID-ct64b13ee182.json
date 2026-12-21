@@ -1,24 +1,24 @@
 {
-  "applied_hash": "16677411b761ad79d6aa76e7fd0c2463b2474085bab4eb79b0011d861806f7db",
-  "content_hash": "16677411b761ad79d6aa76e7fd0c2463b2474085bab4eb79b0011d861806f7db",
+  "applied_hash": "404273cc3f286f7cc29fda95f7da39c6368c06ed6c41ffdd36cf7ab620d79aa6",
+  "content_hash": "404273cc3f286f7cc29fda95f7da39c6368c06ed6c41ffdd36cf7ab620d79aa6",
   "doc_link_id": "DLID-ct64b13ee182",
   "keywords": [
-    "orchestrator",
-    "delegation",
+    "オーケストレータ",
     "God-Skill",
-    "parallel execution",
+    "委譲",
+    "並列実行",
     "return value",
-    "self-contained documents",
-    "document format",
-    "completion flow",
-    "query skill",
-    "argument interpretation"
+    "自己完結",
+    "完了処理",
+    "query スキル",
+    "文書フォーマット",
+    "入力解釈"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
-  "purpose": "Defines requirements for the orchestrator pattern in forge skills: delegation to skills and agents, self-contained reference docs, parallel execution, data exchange, document formats, and completion flow.",
+  "purpose": "forge の user-invocable スキルをオーケストレータとして設計し、作業を委譲する構造、データの受け渡し、完了処理、入力解釈の責務を定める要件。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/rules"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../../rules/forge_agent_data_exchange_rules.md",
       "source_section_id": null,
       "target_doc_id": "DLID-7zh3q09p2acs",
@@ -39,26 +39,52 @@
         "result": "match",
         "scope": "docs/specs/start-implement/requirements"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md",
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md#executor-agent-の制約-dlid-67va750s8sbq",
       "source_section_id": null,
       "target_doc_id": "DLID-ypd7r1j5ga4n",
-      "target_section_id": null
+      "target_section_id": "DLID-67va750s8sbq"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
+        "result": "match",
+        "scope": "docs/specs/start-implement/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md#並列実行-dlid-a2mpk1n5sdge",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ypd7r1j5ga4n",
+      "target_section_id": "DLID-a2mpk1n5sdge"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
+        "result": "match",
+        "scope": "docs/specs/start-implement/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md#完了後の流れ-dlid-gvpe8h2qq3mj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ypd7r1j5ga4n",
+      "target_section_id": "DLID-gvpe8h2qq3mj"
     }
   ],
   "sections": [
     {
-      "content_hash": "1b626b6a2e54b15d493165bc0e5d187fc1d107199393de0f82619868af234d10",
-      "heading": "FNC-007: ユーザー入力の解釈は AI が行う",
-      "position": 9,
-      "section_id": "DLID-tadfv5fhkz3d"
+      "content_hash": "054c07f8bfa345696d36e22119e01dd0131c93c5c2bfcb468f68f16beb7a7836",
+      "heading": "オーケストレータ設計",
+      "position": 4,
+      "section_id": "DLID-z95x19p40s6p"
     },
     {
-      "content_hash": "3e8ed4df016fa2fbcc9f4f4d5e24b6a051530c7234f19967c88ee45b3d56085d",
-      "heading": "FNC-003: 参照文書の自己完結性",
-      "position": 5,
-      "section_id": "DLID-svjw8ytshy64"
+      "content_hash": "1e6cb9899a230a7378b6111bc526cf79760443e66785c45c6ecfd5403e90e000",
+      "heading": "REQ-001 オーケストレータパターン要件",
+      "position": 0,
+      "section_id": "DLID-199njmm1vmsn"
     },
     {
       "content_hash": "4bfbc7fca1bdb28f767554ed4d052be2e2f6292853fd4c24f48c44c0bc7baee2",
@@ -67,34 +93,34 @@
       "section_id": "DLID-cf9v4hahqs5p"
     },
     {
-      "content_hash": "4f2e5e949a4b585822f95431d89f1743955b6a33c27875379bb506171460794b",
-      "heading": "FNC-004: 並列実行可能な構造とデータの受け渡し",
+      "content_hash": "5026d793247bc8468200521aa603d968874fd63bb51b9a021375b60aab37c90e",
+      "heading": "並列実行可能な構造とデータの受け渡し",
       "position": 6,
       "section_id": "DLID-1t4eyat3jpvp"
     },
     {
-      "content_hash": "6c5a51d08510863f04177249a39885a2e022ae68e3a7ef646921c51ea8f2d751",
-      "heading": "REQ-001 オーケストレータパターン要件",
-      "position": 0,
-      "section_id": "DLID-199njmm1vmsn"
-    },
-    {
-      "content_hash": "8042609c3fc853a9537c37bd4902d911be5542269229d55600e527de427d08c6",
-      "heading": "3. 適用対象",
-      "position": 10,
-      "section_id": "DLID-0wz5a4q3pg07"
-    },
-    {
-      "content_hash": "9020a20c0e91b889a1d740c766192a064bfb8fcf3875b8e12311066d6e617c7e",
+      "content_hash": "5ef8796b4d43074db6244a9684ce3d52daf5732962880b9df4ee1f52a18e3786",
       "heading": "2. 要件",
       "position": 3,
       "section_id": "DLID-ytz307nbp2t6"
     },
     {
-      "content_hash": "a9361767ffc5a28fc2eccb49f1e9c198287c7ecc439c560bb675024ce40cc75d",
-      "heading": "FNC-001: オーケストレータ設計",
-      "position": 4,
-      "section_id": "DLID-z95x19p40s6p"
+      "content_hash": "8d0e5f6eedb71d74f1b7a42ead0c1cf4d992beac4e33b1e1333fb4d941aef32c",
+      "heading": "参照文書の自己完結性",
+      "position": 5,
+      "section_id": "DLID-svjw8ytshy64"
+    },
+    {
+      "content_hash": "942308c2aae1ce35cbe099360e9e1ca5ec3163cffc08bba4f7ada99826dd8c44",
+      "heading": "3. 適用対象",
+      "position": 10,
+      "section_id": "DLID-0wz5a4q3pg07"
+    },
+    {
+      "content_hash": "9d375b7ac46570c68401a1ac300a70945c800cb339b7f9c9b62a8258b5bdc137",
+      "heading": "共通完了処理フロー",
+      "position": 8,
+      "section_id": "DLID-cebcwgcfajye"
     },
     {
       "content_hash": "ad6eba9b9a2ead719b7a80a909b0822bbf65a3e4f2cddcdee09b12a850290dcb",
@@ -103,37 +129,39 @@
       "section_id": "DLID-6wbsjebtgzdz"
     },
     {
-      "content_hash": "aef35eedf15a60e1ecf9fae66b62bcd205c317eb864d2fd0e9b144b1e8c4675d",
-      "heading": "FNC-005: 文書フォーマットの選定基準",
-      "position": 7,
-      "section_id": "DLID-47mx8a943xcd"
+      "content_hash": "c7e9b3f78e07fa0f6678cdd291d15050af84fcca4a7d9e84e271f87d7647b629",
+      "heading": "ユーザー入力の解釈は AI が行う",
+      "position": 9,
+      "section_id": "DLID-tadfv5fhkz3d"
     },
     {
-      "content_hash": "ba896065508cb64e450ed00194d85ef25b82b76280ed397ad7623f9e4ed824cd",
-      "heading": "FNC-006: 共通完了処理フロー",
-      "position": 8,
-      "section_id": "DLID-cebcwgcfajye"
+      "content_hash": "decc9da1735e996e94ad0a30be234e2c25c40b01fa4ca5f32531c9590e4497ee",
+      "heading": "文書フォーマットの選定基準",
+      "position": 7,
+      "section_id": "DLID-47mx8a943xcd"
     }
   ],
   "summary": [
-    "Background: God-Skill problems (context consumption, reduced instruction following, no parallelism, loss on compression)",
-    "Target skills using orchestrator plus delegation: start-design, start-plan, start-implement, start-requirements, review",
-    "FNC-001: user-invocable skills are orchestrators; document search goes directly to query skills without an intermediate Agent",
-    "FNC-003: reference documents given to agents must be self-contained and placed in plugins/forge/docs/",
-    "FNC-004: independent work runs in parallel; agents return results as return values; data exchange by identifiers and script-written JSON",
-    "FNC-005: document format selection, JSON for machine-processed plans and Markdown for requirements and designs",
-    "FNC-006: common completion flow of review with --auto, ToC update, and commit",
-    "FNC-007: user input interpretation is done by AI, not by argument-parsing scripts",
-    "Applicability table of data exchange methods per skill"
+    "God-Skill 問題（コンテキスト消費・追従精度低下・並列不可・圧縮による消失）の背景",
+    "適用対象のスキル（start-design・start-plan・start-implement・start-requirements・review）",
+    "オーケストレータは進行管理・判断分岐・対話を担い、詳細作業は委譲する",
+    "文書検索は query スキルへ Skill ツールで直接委譲し、間に Agent を挟まない",
+    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に置く",
+    "並列実行可能な構造と、return value・識別値によるデータ受け渡し",
+    "文書フォーマットの選定基準（計画書は JSON、要件定義書・設計書は Markdown）",
+    "文書生成系オーケストレーターの共通完了処理フロー（review・update-db-specs・commit）",
+    "ユーザー入力の解釈は AI が行い、引数解析用の script を作らない",
+    "スキルごとのオーケストレータ化状況とデータ受け渡し方法の表"
   ],
   "tasks": [
-    "Designing or modifying a forge orchestrator skill",
-    "Writing SKILL.md delegation instructions",
-    "Designing agent data exchange between orchestrator and agents",
-    "Creating reference documents for agents",
-    "Choosing a document format for forge artifacts",
-    "Implementing completion processing of document-generating skills",
-    "Reviewing skills for argument parsing policy"
+    "forge スキルのオーケストレータ設計",
+    "SKILL.md の委譲範囲の決定",
+    "agent 間のデータ受け渡し設計",
+    "並列実行 agent の設計",
+    "文書生成系スキルの完了処理の実装",
+    "agent 向け参照文書の作成・配置",
+    "forge が生成する文書のフォーマット選定",
+    "コマンド引数の解釈方式の設計"
   ],
   "title": "REQ-001 オーケストレータパターン要件"
 }

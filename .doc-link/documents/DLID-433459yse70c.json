@@ -1,24 +1,24 @@
 {
-  "applied_hash": "f69198207956937cd8f2b22e42718ea65f8284379b5d279a539241b85e4afcfc",
-  "content_hash": "f69198207956937cd8f2b22e42718ea65f8284379b5d279a539241b85e4afcfc",
+  "applied_hash": "b9b0e68cd8b4f7e6abafef2a4e1984575401a864a292edd50246fef4dd74d755",
+  "content_hash": "b9b0e68cd8b4f7e6abafef2a4e1984575401a864a292edd50246fef4dd74d755",
   "doc_link_id": "DLID-433459yse70c",
   "keywords": [
     "consult",
     "consult topic",
     "consult brief",
     "進捗表",
-    "提示状態",
     "確信度",
     "要旨と推奨案",
-    "review からの委譲",
-    "判断の取得",
-    "機密情報の非提示"
+    "対話進行",
+    "提示状態",
+    "review 委譲",
+    "決着の主体は利用者"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-  "purpose": "利用者が対話の全体像と個々の論点を把握し、十分に理解したうえで判断できるようにする consult スキルの責務と要件を定める。",
+  "purpose": "consult スキルの要件を定める。利用者との対話で内容を分かりやすく伝え、正しい判断を得るための、一覧の提示・consult brief・確信度・判断の取得・記録などの要件を規定する。",
   "references": [
     {
       "check": {
@@ -28,7 +28,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#dm-302-finding-の構成-dlid-ef3qz6ph0ewg",
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "DLID-ef3qz6ph0ewg"
@@ -41,7 +41,7 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#dm-201-evaluation-の構成-dlid-a2ppgaywcmds",
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "DLID-a2ppgaywcmds"
@@ -62,28 +62,40 @@
   ],
   "sections": [
     {
-      "content_hash": "00f337ded6cce1fe557776ceed98fa4df501157c02a2d1fc34383acab2554b4d",
-      "heading": "FNC-001: consult topic の受領と検証 [MANDATORY]",
-      "position": 9,
-      "section_id": "DLID-1k6rwj364nkv"
-    },
-    {
-      "content_hash": "10e33409304da1dac4b426c20e795a79865a4c0b65b3a4755cf369c037291be0",
-      "heading": "3.2 対象外",
-      "position": 6,
-      "section_id": "DLID-ek8844c3jjc6"
-    },
-    {
-      "content_hash": "1259250248f6a5a25436ebf64805d8849e64c468b23747dba43ea5610b3b42d6",
+      "content_hash": "1f60c91d8303ef4db555d7b1db9e7e72dcddd39d34abcaf72b28ce25b8dccbd6",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-80pbxdczgwkm"
     },
     {
-      "content_hash": "15a88aa3994714c2fd6d7ba75bd5c38d6244e7de89c14985e1f196a40aeb59e5",
-      "heading": "FNC-014: consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する",
-      "position": 21,
-      "section_id": "DLID-kypk9cbr71yt"
+      "content_hash": "21acded0bc168862c5e06b387235243e94063cd69c27817e45066b2423d6c7b4",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-pq7a5hmw6n7r"
+    },
+    {
+      "content_hash": "264c660fb7b836130b32910c4d4e4bd11eb321e950790348b0b55b3072756b2c",
+      "heading": "用途非依存、および review に固有の処理の分離 [MANDATORY]",
+      "position": 26,
+      "section_id": "DLID-rdzfsgbfkw52"
+    },
+    {
+      "content_hash": "266464579c7f2a564b385f27e0eb56b8a61cb55eeacfbdf351765776fd8c008d",
+      "heading": "consult brief は簡潔にする [MANDATORY]",
+      "position": 14,
+      "section_id": "DLID-md1rgx15594v"
+    },
+    {
+      "content_hash": "273628371a7cb8b589ae0d6c12f322c2a8fbc61d634a3cd5f2c7cfc547616320",
+      "heading": "複数 consult topic の進行管理 [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-re14qnpddq46"
+    },
+    {
+      "content_hash": "299eaffd5a1fcea9cc7b071fe08ac70d1c73de522152acb305d2adbd1b0be94d",
+      "heading": "確信度の明示 [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-qfn8m7scj7jw"
     },
     {
       "content_hash": "2ac4d2a371d9025fb1d2eab995d751b493b5f1490779bcd2744c3a6435b3d69d",
@@ -92,82 +104,58 @@
       "section_id": "DLID-hk45708dm0w8"
     },
     {
-      "content_hash": "3596c796f7f9dd044ee70804521903a497dcfde303e55cd9309aa0303708f89c",
-      "heading": "FNC-003: consult brief は、要旨と推奨案の 2 欄とする [MANDATORY]",
-      "position": 11,
-      "section_id": "DLID-je896wq267ex"
+      "content_hash": "3df610fda5235f5c416f08a261bc9add181cc9a586b8c16989a5b452b0e4220e",
+      "heading": "機密情報の非提示 [MANDATORY]",
+      "position": 27,
+      "section_id": "DLID-mcg2thayy8d5"
     },
     {
-      "content_hash": "3688305703678f37ff6133518b0965d27f19c053167f15eaa13bda88ae188d41",
-      "heading": "5. 機能要件",
-      "position": 8,
-      "section_id": "DLID-jzx5j8847av4"
-    },
-    {
-      "content_hash": "406af4609b7dd39c2aae04238fdd3f5d08023b8eb45d16213a7cab0a77362c48",
-      "heading": "REQ-017 consult 対話進行スキル要件定義書",
-      "position": 0,
-      "section_id": "DLID-znfqrspp37d6"
-    },
-    {
-      "content_hash": "46233366b483bcc33523c897cd1243f9961ed66e0064600e51f9330526435a04",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-pq7a5hmw6n7r"
-    },
-    {
-      "content_hash": "46bf6a3ce44d01772b8000f07bdf45d586e4dd43ce196bec12dcf322ec0be519",
-      "heading": "FNC-013: 各 consult topic の直前に consult brief を作り終えてから話しかける [MANDATORY]",
-      "position": 20,
-      "section_id": "DLID-bb5zgbwt1518"
-    },
-    {
-      "content_hash": "4ad8053507867f39d68d38a651e2048ed76ada872a368c85aabeb9542a408afd",
-      "heading": "FNC-007: 質疑応答 [MANDATORY]",
-      "position": 15,
-      "section_id": "DLID-wc6j9x6q1zhs"
-    },
-    {
-      "content_hash": "4bd3d42bbbd134258c552f1da009275d0f83cb8bddd404a1289bc70a1727c46d",
-      "heading": "7. 未確定事項",
-      "position": 29,
-      "section_id": "DLID-yynrjazhvb1x"
-    },
-    {
-      "content_hash": "55c698118785cf9d9dbb4e1f1864141692e6715dc9dc0ffa64d9104713a27245",
-      "heading": "BL-001: 利用者が決めていないことを実行しない [MANDATORY]",
+      "content_hash": "4922643a649b8d8ee751d7b7e55202787c88360143c005b143a617913f347179",
+      "heading": "利用者が決めていないことを実行しない [MANDATORY]",
       "position": 22,
       "section_id": "DLID-3yrjjddg89ps"
     },
     {
-      "content_hash": "59cb6dd02294b74cecdd5279a409cf9fc3592e2befe8d0b7574e23f7d113c37b",
-      "heading": "BL-002: 提示の忠実性 [MANDATORY]",
-      "position": 23,
-      "section_id": "DLID-pzjtfk4cqhjs"
-    },
-    {
-      "content_hash": "674b2e64fe83a6bc8152095edb3bfe81a11e56a518c6286bab8732d7fa91f46b",
-      "heading": "NFR-002: 用途非依存、および review に固有の処理の分離 [MANDATORY]",
-      "position": 26,
-      "section_id": "DLID-rdzfsgbfkw52"
-    },
-    {
-      "content_hash": "81ccdcd346c2d8ca20e9f9a6cccf5f16b236c05baa6bf68167a829bfac315d5b",
-      "heading": "NFR-005: 失敗の可視性",
+      "content_hash": "4a0ba28b20123a3b083866478e8acbacf253ccb4aaeb3c0282a69725e7fd0fbf",
+      "heading": "失敗の可視性",
       "position": 28,
       "section_id": "DLID-xks5x9pa6mgc"
     },
     {
-      "content_hash": "8364c9e7458453e291d83ea66544d9dbef6c4c19169dcc1c48745b839ddec789",
-      "heading": "2. 用語",
-      "position": 3,
-      "section_id": "DLID-xs89h7sy9e8e"
+      "content_hash": "4d5a637c2442bedfce7f2cb21291a1d837c195af4c1c645ce3586326e757cd9f",
+      "heading": "3. スコープ",
+      "position": 4,
+      "section_id": "DLID-sfvy0b0qs8w6"
     },
     {
-      "content_hash": "841f0b0381afe57e96a2d84da940b014381c2aed6bd428c3c6390c957b33aa28",
-      "heading": "NFR-004: 機密情報の非提示 [MANDATORY]",
-      "position": 27,
-      "section_id": "DLID-mcg2thayy8d5"
+      "content_hash": "63e971b8453aa661e931eba1cbd29cd7cee9dfb6f045fbb821242ed9e2675568",
+      "heading": "質疑応答 [MANDATORY]",
+      "position": 15,
+      "section_id": "DLID-wc6j9x6q1zhs"
+    },
+    {
+      "content_hash": "6b2268932ce9834bb66a5e1ae7d119c020bbbc24318b82cb4b7c6c2060f1880a",
+      "heading": "各 consult topic の直前に consult brief を作り終えてから話しかける [MANDATORY]",
+      "position": 20,
+      "section_id": "DLID-bb5zgbwt1518"
+    },
+    {
+      "content_hash": "6cdd76bc35796d8186eb0649013633e574757258457430fdc0d4cde51b80499a",
+      "heading": "提示状態の置き場は用途ごとに 1 つとする [MANDATORY]",
+      "position": 25,
+      "section_id": "DLID-3h0cxhatz7w5"
+    },
+    {
+      "content_hash": "892d7bf10e3821ef334fd71b021b557130f93ce82bea9c86eb85e95f87e17024",
+      "heading": "決着の主体は利用者 [MANDATORY]",
+      "position": 18,
+      "section_id": "DLID-z9yax57g2wdd"
+    },
+    {
+      "content_hash": "8eabcd57fe79814f3e13e797d633c65c45f10c727994dfd64f4a7412e4192cc3",
+      "heading": "3.2 対象外",
+      "position": 6,
+      "section_id": "DLID-ek8844c3jjc6"
     },
     {
       "content_hash": "9acd6e6d1f9090323b221a57b563fc4e23d45d2108ee3c4112fc4cb4195a4f67",
@@ -176,89 +164,103 @@
       "section_id": "DLID-78hfdwnrctem"
     },
     {
-      "content_hash": "9df40e2cbeaf873d12013a30d65a0191d095634da4c9b250d163de05c2325ae6",
-      "heading": "FNC-009: 中断・保留・対象外 [MANDATORY]",
+      "content_hash": "9e8ec7aafc2e393c42a8e0349ad499d1f5380f2f9943cc67989c14f25337d620",
+      "heading": "6. 非機能要件",
+      "position": 24,
+      "section_id": "DLID-y7h1e1jmbans"
+    },
+    {
+      "content_hash": "a27b5e5ab260194ed32815d7ae8a1ed2b6d4f172c15343fcaecc64a4cfed5030",
+      "heading": "consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する",
+      "position": 21,
+      "section_id": "DLID-kypk9cbr71yt"
+    },
+    {
+      "content_hash": "a9f84f6994dafc478e2c9c9a0fc6db468ac56ffc94f9261ebc2c95e46c85b519",
+      "heading": "中断・保留・対象外 [MANDATORY]",
       "position": 17,
       "section_id": "DLID-np97d3xgtxjp"
     },
     {
-      "content_hash": "a62e1ee7bf979c8a91a11eedaa391937002052eb03ecd6f75c7783ea11821ce2",
-      "heading": "FNC-004: 確信度の明示 [MANDATORY]",
-      "position": 12,
-      "section_id": "DLID-qfn8m7scj7jw"
-    },
-    {
-      "content_hash": "a6debdf484cad7ad30308f994c7ce56c27b9842d94d62630a8656f9f331b0a7f",
-      "heading": "3. スコープ",
-      "position": 4,
-      "section_id": "DLID-sfvy0b0qs8w6"
-    },
-    {
-      "content_hash": "b5d1a8c7c58a35e4c6408a51f5b084af23882f3ea38bfcc35303f3709c8c2f2e",
-      "heading": "NFR-001: 提示状態の置き場は用途ごとに 1 つとする [MANDATORY]",
-      "position": 25,
-      "section_id": "DLID-3h0cxhatz7w5"
-    },
-    {
-      "content_hash": "c366a31243de2decb9c5545d736bc57527d6639c2a1d3a379a01354ae4a0a076",
-      "heading": "FNC-008: 判断の取得 [MANDATORY]",
-      "position": 16,
-      "section_id": "DLID-yjhztv8cbfgk"
-    },
-    {
-      "content_hash": "d5ce40434ab8e84944972bd90e462327a22b28d446f12caac9727b6ac3fd4888",
-      "heading": "FNC-012: consult brief はメインの claude が作る [MANDATORY]",
-      "position": 19,
-      "section_id": "DLID-jepbam5b5rpm"
-    },
-    {
-      "content_hash": "d95aea29bca85707ab348e18d8dd45da8f1cde9dd868fcaba9d789c0ae3f00c2",
-      "heading": "FNC-010: 決着の主体は利用者 [MANDATORY]",
-      "position": 18,
-      "section_id": "DLID-z9yax57g2wdd"
-    },
-    {
-      "content_hash": "e36ed19661226b6f5cd329c0e3469a708342a6cc1eb23a727f9521a26f02ceb7",
-      "heading": "FNC-005: 文脈の再掲 [MANDATORY]",
+      "content_hash": "aa8635f9bea268b690d524410f4ca5cd421b4e5348fff524aea380dbc5e8eec4",
+      "heading": "文脈の再掲 [MANDATORY]",
       "position": 13,
       "section_id": "DLID-92hnb6qb0wme"
     },
     {
-      "content_hash": "e8f4a9a20d902bda51a59404947d2b44ba9b6896f723a6e964a244ed579fe05f",
-      "heading": "FNC-002: 複数 consult topic の進行管理 [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-re14qnpddq46"
+      "content_hash": "aff039517c3b166a2ea7482dbd32e39016936688fec02f6a0f65ffc5aac8fd2c",
+      "heading": "consult brief は、要旨と推奨案の 2 欄とする [MANDATORY]",
+      "position": 11,
+      "section_id": "DLID-je896wq267ex"
     },
     {
-      "content_hash": "f15bdbdb373433054b85fee989b1a719f6559cb84985829f5512555858d00ea1",
-      "heading": "FNC-006: consult brief は簡潔にする [MANDATORY]",
-      "position": 14,
-      "section_id": "DLID-md1rgx15594v"
+      "content_hash": "b09fadb5a91761ecb51193f8847e7b9cdc89120806c98f6fbbdb3dbdd50be08f",
+      "heading": "consult brief はメインの claude が作る [MANDATORY]",
+      "position": 19,
+      "section_id": "DLID-jepbam5b5rpm"
     },
     {
-      "content_hash": "fd39a41c4548549ee50f7f551f5028a2b3538f81600b93164bac2c8afb2f6f10",
-      "heading": "6. 非機能要件",
-      "position": 24,
-      "section_id": "DLID-y7h1e1jmbans"
+      "content_hash": "c52c5b84ab723cd0866e21678f476d9efc23bf21ec56ec6b0edffe7f18463231",
+      "heading": "consult topic の受領と検証 [MANDATORY]",
+      "position": 9,
+      "section_id": "DLID-1k6rwj364nkv"
+    },
+    {
+      "content_hash": "c6c9c666ef2232803d780c30825733597c6f21610f19fe213ddeb3a0f84df3e3",
+      "heading": "REQ-017 consult 対話進行スキル要件定義書",
+      "position": 0,
+      "section_id": "DLID-znfqrspp37d6"
+    },
+    {
+      "content_hash": "c7852270e9c8cbc893bd799d75d668d0312bee670f3e1bee280d849b5a90a82f",
+      "heading": "提示の忠実性 [MANDATORY]",
+      "position": 23,
+      "section_id": "DLID-pzjtfk4cqhjs"
+    },
+    {
+      "content_hash": "d68f74ce52932b1a9c6898717002379dd274cc5de857a759486c9e1149d92d1f",
+      "heading": "7. 未確定事項",
+      "position": 29,
+      "section_id": "DLID-yynrjazhvb1x"
+    },
+    {
+      "content_hash": "e73ce4fa90c306e8a500e70df509ee46aed6c012795cbe5c5cee94df3b5aedc7",
+      "heading": "判断の取得 [MANDATORY]",
+      "position": 16,
+      "section_id": "DLID-yjhztv8cbfgk"
+    },
+    {
+      "content_hash": "f3fe3964e5569fb0b4acf7c2a2ab3cef2a5f0ec700d30839da639200cb400d71",
+      "heading": "2. 用語",
+      "position": 3,
+      "section_id": "DLID-xs89h7sy9e8e"
+    },
+    {
+      "content_hash": "fcea601326b3f76d7de4be7d696c8a638ed1b17477141785a801089700dac1f7",
+      "heading": "5. 機能要件",
+      "position": 8,
+      "section_id": "DLID-jzx5j8847av4"
     }
   ],
   "summary": [
-    "review から委譲される採否の対話、対話による修正、新規作成の 3 用途を分け、入力・表示・結果の扱いと review との責務境界を定める。",
-    "consult topic は委譲元から受け取るか会話の文脈から取り出し、提示前に検証する。識別子は議論の途中で変更しない。",
-    "進捗表は全論点・現在位置・前回からの変化を再掲し、結果と課題を別欄に示す。review は重要度順、対話の用途は前提となる論点から進める。",
-    "メインの claude が論点を提示する直前に consult brief を完成させ、判断対象・出典とともに、背景を含む要旨と根拠・代償を添えた推奨案を示す。",
-    "調査に基づく確信度の区別、流れた文脈の再掲、判断に必要な要点を落とさない簡潔さ、要約による意味の改変を防ぐ規律を定める。",
-    "理解を求める質疑では判断を迫らず、取り下げ・保留・対象外・中断時の未判断を見える形で残す。新規作成では論点ごとの決着を求めない。",
-    "判断は利用者が下し、委譲時は review 本体へ返す。利用者が決めていない修正・起票・commit・外部送信は行わない。",
-    "提示状態は用途ごとに一元化し、review では会話のみに持ち、対話の用途ではコンソールの概観と HTML の詳細に使う表示材料に持つ。",
-    "要旨と推奨案は提示状態と区別して論点ごとに script で JSON に記録する。review の記録識別子を定め、対話の用途の識別子と置き場は未確定とする。",
-    "共通の対話規範と用途固有の手順を分離し、機密値を提示・記録しないこと、論点把握・要旨作成・記録の失敗を利用者に伝えることを定める。"
+    "概要: consult の責務（全体の提示・個別の提示・進行・判断の取得と返却・記録）と 3 つの用途（review・対話による修正・新規作成）",
+    "用語: evaluation・consult topic・consult brief・提示状態・対話の用途の定義",
+    "スコープ: 対象と対象外（議論対象の生成、決めていないことの実行など）",
+    "consult topic の受領と検証: 識別子の不変、確信度が低いものの事前検証、0 件のとき提示しない",
+    "複数 consult topic の進行管理: 進捗表、状態の区分、結果と課題の分離、進行の主導権を consult が持つ",
+    "consult brief は要旨と推奨案の 2 欄、10 行程度で簡潔に。正しくない候補を示さない",
+    "確信度の明示（✅・☑️・無印の 3 段階）と文脈の再掲",
+    "質疑応答・判断の取得・中断・保留・対象外・決着の主体は利用者",
+    "決めていないことを実行しない、提示の忠実性、機密情報の非提示、失敗の可視性",
+    "非機能要件と未確定事項: 提示状態の置き場、用途固有処理の分離、TBD-002 から TBD-010"
   ],
   "tasks": [
-    "consult スキルの設計・実装・レビューで、対話の用途と責務境界を確認する",
-    "review 所見の段階的提示と採否の返却を consult へ委譲する手順を設計する",
-    "進捗表、consult brief、確信度、質疑応答と中断時の扱いを設計・検証する",
-    "コンソールと HTML の表示、提示状態と JSON 記録の分離、機密情報の非提示を設計・検証する"
+    "consult スキルの設計・実装",
+    "consult の SKILL・用途ごとの手順文書・script の作成や修正",
+    "/forge:review から consult へ対話進行を委譲する処理の設計",
+    "consult brief・進捗表の表示形式の設計",
+    "consult の要件のレビュー・改訂",
+    "利用者との対話の進め方に関する文書の作成"
   ],
   "title": "REQ-017 consult 対話進行スキル要件定義書"
 }

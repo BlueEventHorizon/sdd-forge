@@ -1,6 +1,6 @@
 {
-  "applied_hash": "0ee75436440666b29a7bf0f4947045286a427376bbf270a1da2a45f2460a7466",
-  "content_hash": "0ee75436440666b29a7bf0f4947045286a427376bbf270a1da2a45f2460a7466",
+  "applied_hash": "81d8cf19b3e5ce8faa3cedbbb30fff56813c2ddd1f6c8ce44133e4e833160b84",
+  "content_hash": "81d8cf19b3e5ce8faa3cedbbb30fff56813c2ddd1f6c8ce44133e4e833160b84",
   "doc_link_id": "DLID-wm7t1emetwbx",
   "keywords": [
     "generic レビュー",
@@ -9,14 +9,14 @@
     "document_style_guide.md",
     "error_classification_spec.md",
     "P1 P2 P3",
-    "recommendation",
-    "create_issue"
+    "判定ルール",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_generic.md",
-  "purpose": "文書全般をレビューする際に、どの委譲先文書をどの順で照合し、どう判定するかを定める基準。P1〜P3 の優先順位、チェック順、recommendation の判定ルールを示す。",
+  "purpose": "generic（文書全般）レビューで照合する委譲先文書の一覧、チェック順、判定ルールを定め、ルールの追加を求める Issue の 3 条件を示す。",
   "references": [
     {
       "check": {
@@ -65,7 +65,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -138,16 +138,10 @@
   ],
   "sections": [
     {
-      "content_hash": "0fefa4959c5398f450397223d5ff5fd8ddb7eb9a32cbc1e40f8886f09644d141",
+      "content_hash": "3d1d3108e553fcdf159b1bf86b114636ed389ea3447c4fd966c20648b076aff1",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-ygkp2zrfehc0"
-    },
-    {
-      "content_hash": "45d31bd0228b872585dec2a15c4941fdba6253be4ba67e2cde963e45e3d7698a",
-      "heading": "`recommendation: create_issue` の 3 条件",
-      "position": 4,
-      "section_id": "DLID-f92ap1mvdegp"
     },
     {
       "content_hash": "47d5a88e30e2b31bb18d698c5c1e5b5aa377c3b02baff27617f8695aa71d2b2b",
@@ -156,10 +150,16 @@
       "section_id": "DLID-63wpw8s262ay"
     },
     {
-      "content_hash": "e5f9d6c89d30d63f1aad4ab8afb2cee49a878060f93fc211485ac9d9da9c2333",
+      "content_hash": "7663aae40ae54dd9be5d182511393531abc45a6b676d6676a7dde8285cc4c3df",
       "heading": "generic レビュー基準",
       "position": 0,
       "section_id": "DLID-1d22mabn3k7z"
+    },
+    {
+      "content_hash": "88333595d214f5062811d81c57ba5d4183375b07e98c185fff7b10854b0c55f4",
+      "heading": "ルールの追加を求める Issue の 3 条件",
+      "position": 4,
+      "section_id": "DLID-f92ap1mvdegp"
     },
     {
       "content_hash": "ee14de3deb4d0d296b1b99f2e1750fae57343b7e211b71b3e3b637e811b9c83a",
@@ -169,22 +169,20 @@
     }
   ],
   "summary": [
-    "委譲先の SSOT 文書一覧（P1 は document_style_guide.md・error_classification_spec.md ほか、P2 は矛盾検出、P3 は spec_priorities_spec.md）",
-    "重大度は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
-    "P1 文書スタイル合致（タグ用法・見出し階層・表記揺れ）",
-    "P1 プロジェクト固有 rules との照合",
-    "P1 エラーの扱い（握りつぶし・判定できる事象のエラー化・原因ごとの値）",
-    "P2 矛盾・齟齬の検出（用語不一致・重複記述。不足・欠落は対象外）",
-    "P3 不要な複雑化を Yes/No で判定する手順",
-    "recommendation（fix / create_issue / skip）の採用条件",
-    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "SSOT 参照: P1 は document_style_guide.md、query-db-rules の規約、error_classification_spec.md",
+    "P2 は用語不一致・重複記述などの相反、P3 は spec_priorities_spec.md",
+    "委譲先ルールが未整備なら内蔵 document_style_guide.md のみで構築できる",
+    "チェック順: 文書スタイル、プロジェクト固有 rules、エラーの扱い、P2、P3",
+    "判定ルール: 規範違反は valid、規定なしは invalid、グレーゾーンは invalid",
+    "判断が難しいものは valid とし confidence と fix_confident を低く述べる",
+    "ルールの追加を求める Issue の 3 条件"
   ],
   "tasks": [
     "文書全般のレビュー",
-    "文書スタイルの照合",
-    "generic レビューの review_packet 構築",
-    "エラーの扱いを定める文書のレビュー",
-    "レビュー指摘の recommendation 判定"
+    "generic レビュー基準の改訂",
+    "review_packet の構築",
+    "ルールの追加を求める Issue 候補の判定"
   ],
   "title": "generic レビュー基準"
 }

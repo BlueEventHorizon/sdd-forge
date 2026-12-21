@@ -480,7 +480,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [des-083-s3]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "199acd7a9f82 DLID-ybezw5b732bv"
-[des-083-s4-2]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "226ec8c5a950 DLID-dd5jby3vryxp"
+[des-083-s4-2]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "69599c3ab29d DLID-dd5jby3vryxp"
 [des-066-s3-15]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
 [des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
 [des-066-s3-4]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "08ec5a243e1c DLID-gqsp73zkpe1s"

@@ -641,7 +641,7 @@ severity を転記したカタログの節を指す。カタログに当たる�
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "59c8abf7a87d DLID-dcec6pr177c9"
 [dl-1stdzw]: #残る見落としを既知の限界として記録する-dl-1stdzw
 [DLID-ev812da28dh4]: #本体は-retains_context-を得て分岐する-dlid-ev812da28dh4
 [DLID-985bfy86h0pz]: #レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz

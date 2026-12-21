@@ -114,6 +114,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             "複数の所見を束ねる",
             "1 つの所見を複数の評価に分ける",
             "退ける",
+            "退ける理由が、当たる規定がどの規範文書にも無いことである",
         ):
             self.assertIn(scene, self.text)
         self.assertIn("確定させた問題を先に書き", self.text)

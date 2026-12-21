@@ -1,26 +1,31 @@
 {
-  "applied_hash": "60a6489b7df6e94cc78e4b50a436a8a21918de188e140e87880f054f595d9024",
-  "content_hash": "60a6489b7df6e94cc78e4b50a436a8a21918de188e140e87880f054f595d9024",
+  "applied_hash": "02b1149cbabe3b3b9f85cc365bc0552350b4656e46011fd358e5c0f060b5b3af",
+  "content_hash": "02b1149cbabe3b3b9f85cc365bc0552350b4656e46011fd358e5c0f060b5b3af",
   "doc_link_id": "DLID-s1dhhaprgf1r",
   "keywords": [
-    "proportionality",
-    "over-engineering",
-    "defensive implementation",
-    "three-point check",
-    "skip",
-    "create_issue",
-    "catastrophic failure",
-    "severe harm",
-    "review findings",
-    "speculative defense"
+    "比例性",
+    "過剰設計",
+    "3点チェック",
+    "投機的な防御",
+    "カタストロフィック",
+    "安全網",
+    "重篤な実害",
+    "fix 判定",
+    "false positive"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/scope_proportionality_spec.md",
-  "purpose": "Defines the general proportionality principle for deciding whether to adopt a countermeasure (fix, feature, defensive code), gating over-engineering against speculative or catastrophic scenarios.",
+  "purpose": "過剰設計を抑止するため、対策を採用すべきかを判断する比例性の原則を定める。3類型の指摘にのみ適用する 3 点チェックのゲートと、その適用除外を規定する。",
   "references": [],
   "sections": [
+    {
+      "content_hash": "153abf8f9062b3d9cb3fcdf80bd501261bcf5d364f1735b172328ff816288eba",
+      "heading": "5. 判定に迷う場合",
+      "position": 6,
+      "section_id": "DLID-gs9bqq4f8z4y"
+    },
     {
       "content_hash": "1ba59f39383405c846711b74af4ee37ee12794e21f321b6cd86fe3eda3b2bb34",
       "heading": "4. 3点チェック",
@@ -28,16 +33,16 @@
       "section_id": "DLID-pnek4x1wd2zz"
     },
     {
-      "content_hash": "4685d9b800d9411b93fc3563ad0eed297640aebe23829233015dc08a935084f6",
-      "heading": "5. 判定に迷う場合",
-      "position": 6,
-      "section_id": "DLID-gs9bqq4f8z4y"
+      "content_hash": "20dbc8f1bc51c65cc64e68accfe980111f7ebb29223cbed0c2769040ac682cd1",
+      "heading": "2. 適用対象の限定",
+      "position": 2,
+      "section_id": "DLID-1aj260jem13f"
     },
     {
-      "content_hash": "6bae9b54eafb2136902167909bfca03c0165274712c3ba351c61996b81110c57",
-      "heading": "1. 目的",
-      "position": 1,
-      "section_id": "DLID-m6fxr3vrrkw2"
+      "content_hash": "2c95710075b9d7ee7ab9ec9d74a47c8f3dd84d5f01c1f7cf91f0ed1c5f9fcf6c",
+      "heading": "2.1 3点チェックを適用してはならない指摘",
+      "position": 3,
+      "section_id": "DLID-3j4sgqw8ts9b"
     },
     {
       "content_hash": "790f3e05689067ecb32ae86fdc9f621472aedd997015e9ffd8a73d343f6fbb88",
@@ -46,41 +51,33 @@
       "section_id": "DLID-6e37eh3q93g4"
     },
     {
-      "content_hash": "99ce98c123f9ee0b0640d446bffff5e1dbe2e1949fc3efe2cda39554452755ea",
-      "heading": "2.1 3点チェックを適用してはならない指摘",
-      "position": 3,
-      "section_id": "DLID-3j4sgqw8ts9b"
-    },
-    {
-      "content_hash": "f5da1af13ba182bab1e6e2ee98dc7b06c3b4d234e84ee99c0256cdbeb39fdabc",
+      "content_hash": "af78c8b901ec4b53c19fae67eacd192980ae2e304f9cc1a115e80f03c0f860d0",
       "heading": "比例性の原則（過剰設計の抑止）",
       "position": 0,
       "section_id": "DLID-kt20g5g42csp"
     },
     {
-      "content_hash": "fa4619c319c4841e8bda7e1f665edb0279b9158e36ffc57b82f4ad4331f0a3e3",
-      "heading": "2. 適用対象の限定",
-      "position": 2,
-      "section_id": "DLID-1aj260jem13f"
+      "content_hash": "dd20240cd5cf42244a278029300dbb53a59d261843e06f487e6c15347584ea47",
+      "heading": "1. 目的",
+      "position": 1,
+      "section_id": "DLID-m6fxr3vrrkw2"
     }
   ],
   "summary": [
-    "Rationale: unbounded defensive measures bloat systems and hide real errors",
-    "Scope limited to three types: catastrophic external failures, speculative rare defenses, unfounded quality improvements",
-    "Exclusions where the check must not be used to skip: rule violations, concrete runtime bugs, missing tests",
-    "Severe harm exclusion requires three conditions: severity, ordinary-operation path, irreversibility",
-    "Being found by review is not itself a reason to skip or adopt",
-    "Catastrophic factors out of scope: OS kill, power loss, filesystem corruption, disk exhaustion, hardware failure",
-    "Three-point check: other premises already broken, independent safety net, cost versus preventable harm",
-    "Ambiguity handling: unclear classification means normal fix; unclear check means skip or create_issue"
+    "目的: 理論上あり得る異常事態への対処の積み増しが害になること",
+    "適用対象を 3 類型（外部要因への防御・投機的な防御実装・根拠のない品質改善）に限定",
+    "3 点チェックを適用してはならない指摘（要件違反・実行時リスク・テスト必須違反・重篤な実害の 3 条件）",
+    "通常運用と異常事態の区別（カタストロフィックな外部要因はスコープ外）",
+    "3 点チェック（前提の破綻・既存の安全網・コストと被害の釣り合い）",
+    "判定に迷う場合は該当しないとして扱い、通常どおり fix 対象にする",
+    "レビューで発見されたこと自体は類型に該当しないこと"
   ],
   "tasks": [
-    "Reviewing code or documents and deciding fix versus skip",
-    "Triaging review findings for over-engineering",
-    "Evaluating proposed defensive implementations",
-    "Deciding whether to create an issue for items needing consideration",
-    "Auto-fixing review findings",
-    "Writing or revising review criteria"
+    "レビュー指摘の fix 可否の判定",
+    "evaluator による valid / invalid の評価",
+    "防御的実装の採否の判断",
+    "過剰設計の抑止の検討",
+    "重篤な実害を含む所見の扱いの判定"
   ],
   "title": "比例性の原則（過剰設計の抑止）"
 }

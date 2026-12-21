@@ -1,24 +1,23 @@
 {
-  "applied_hash": "7c4ed0bfb4bef0065635ee2463f48b60a8b26b8dc4d9c608115d827c8c40328d",
-  "content_hash": "7c4ed0bfb4bef0065635ee2463f48b60a8b26b8dc4d9c608115d827c8c40328d",
+  "applied_hash": "2c69a475b644fd7ada7592b36d269839cfb1c7e2dc425dff851328e524ff3868",
+  "content_hash": "2c69a475b644fd7ada7592b36d269839cfb1c7e2dc425dff851328e524ff3868",
   "doc_link_id": "DLID-e9tn4760zpw5",
   "keywords": [
     "uxui レビュー基準",
     "Apple HIG",
     "デザインシステム",
-    "SSOT参照",
+    "SSOT 参照",
+    "チェック順",
     "P1 P2 P3",
-    "recommendation",
-    "create_issue",
     "THEME CMP SCR UXEVAL",
-    "query-db-rules",
+    "判定ルール",
     "フォールバック"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_uxui.md",
-  "purpose": "uxui 文書（THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計）をレビューする際の、委譲先文書の照合順と recommendation の判定ルールを定める基準。判断は持たない。",
+  "purpose": "UI/UX 文書（THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計）を forge:review でレビューするときの、照合先、チェック順、所見の判定ルールを示す基準文書。主要 SoT は暫定の代替を使う。",
   "references": [
     {
       "check": {
@@ -54,7 +53,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -88,25 +87,19 @@
   ],
   "sections": [
     {
-      "content_hash": "15fbb389c9c1bbe9b86067d89715883b920c01371ae699c927eed1d0c2843bd9",
-      "heading": "`recommendation: create_issue` の 3 条件",
-      "position": 4,
-      "section_id": "DLID-g55zarnetzfj"
-    },
-    {
       "content_hash": "1740ac91ce693fbeb2752d88d6621755af8c2c625201f151be5f32e845561ae7",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-vymdmf5grfz6"
     },
     {
-      "content_hash": "48e4cab68aa191616ada273396df7df9d967bd621e56a04b30823a072d1c23ee",
+      "content_hash": "53c87afae04cd882b412bf0be87623bcf7bb33ed2d918f917b791105f5083adf",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-9vhfq2kspkkw"
     },
     {
-      "content_hash": "6581732ea06c5978221ea3d3f5399a7e45073cf2a2016d50d9c49725a10c64d6",
+      "content_hash": "bbc52239c172367c362805f7229e88b448a0d42f03cb5f92a4ffd07946d98049",
       "heading": "uxui レビュー基準",
       "position": 0,
       "section_id": "DLID-j336y8qdsy3k"
@@ -116,24 +109,30 @@
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-h91yy7cte039"
+    },
+    {
+      "content_hash": "cfa9b62aa59669630d9c5a343d13522a3c1e37a29da69deb7f270ecf3b06b28d",
+      "heading": "ルールの追加を求める Issue の 3 条件",
+      "position": 4,
+      "section_id": "DLID-g55zarnetzfj"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles に従う",
-    "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定代替する",
-    "P1 で照合する委譲先の一覧（Apple HIG・query-db-rules の固有規約・document_style_guide.md）",
-    "P2 は target 内部および関連要件・設計書との矛盾検出",
-    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
-    "チェック順は HIG、固有規約（未整備時はスキップ）、document_style_guide.md の順",
-    "recommendation は fix・create_issue・skip の採用条件",
-    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "uxui 専用の主要 SoT は当面未整備のため、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
+    "P1 で照合する委譲先（Apple HIG の URL、プロジェクト固有のデザインシステム規約、document_style_guide.md）",
+    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "P2 の対象（デザイントークン・コンポーネント仕様・画面要件・インタラクション規定の相反記述）",
+    "P3 の判定（spec_priorities_spec.md を参照し、より少ない要素で同じ目的を達成できる代替案の有無）",
+    "所見の判定ルール表（valid / invalid の評価、fix_confident、confidence の扱い）",
+    "ルールの追加を求める Issue の 3 条件（該当規定なし、再発性または客観性、明文化可能粒度）"
   ],
   "tasks": [
-    "uxui 文書のレビュー",
-    "デザインシステム文書のレビュー",
-    "設計書内 UI 設計のレビュー",
-    "uxui レビュー基準の保守",
-    "レビュー所見の recommendation 判定"
+    "UI/UX 文書のレビュー",
+    "デザインシステム・HIG 準拠の照合",
+    "レビュー所見の valid / invalid の判定",
+    "ルールの追加を求める Issue の候補の判定",
+    "設計書内 UI 設計のレビュー"
   ],
   "title": "uxui レビュー基準"
 }

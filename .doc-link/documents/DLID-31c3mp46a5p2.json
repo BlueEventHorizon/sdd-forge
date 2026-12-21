@@ -1,24 +1,23 @@
 {
-  "applied_hash": "8c4b8f14e696c5a15f04f37495d41769b49d0d1771ea33743fbb279bc841a641",
-  "content_hash": "8c4b8f14e696c5a15f04f37495d41769b49d0d1771ea33743fbb279bc841a641",
+  "applied_hash": "26b0d34c4a818d6d25ed4e40000518874633550248c452ea99f07235c210a460",
+  "content_hash": "26b0d34c4a818d6d25ed4e40000518874633550248c452ea99f07235c210a460",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
-    "計画書レビュー",
+    "plan レビュー基準",
     "plan.json",
-    "タスク粒度",
-    "受け入れ基準",
-    "依存順序",
-    "暗黙依存",
-    "トレーサビリティ",
+    "SSOT 参照",
+    "チェック順",
+    "P1 P2 P3",
+    "判定ルール",
     "追加 feature",
-    "不要な複雑化",
-    "create_issue"
+    "plan_principles_spec.md",
+    "fix_confident"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_plan.md",
-  "purpose": "計画書のレビューで参照する規範、照合の順序、矛盾判定の例外、所見の対応方針を示す。",
+  "purpose": "plan.json 種別の文書を forge:review でレビューするときの、照合先の規範文書一覧、チェック順（P1 から P3）、所見の判定ルールを示す基準文書。判断は持たず委譲先へ導く。",
   "references": [
     {
       "check": {
@@ -93,7 +92,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -153,28 +152,28 @@
   ],
   "sections": [
     {
-      "content_hash": "2676bc28ddaf91de8ca29bd7bd1094b3819e9e2721961bb51d9584dceac38b35",
-      "heading": "`recommendation: create_issue` の 3 条件",
-      "position": 4,
-      "section_id": "DLID-8ey9p7zpj0m8"
-    },
-    {
       "content_hash": "3e1c068ac917b7e0b77e7d0b36d88c944e331ffc180ec887c32f8b8f63a50fb7",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-a05t66c2p4ec"
     },
     {
-      "content_hash": "5002998db5d9ae6b2ed5109960b23deb35896021a88a5d2c78dcb071daf4a59f",
+      "content_hash": "4696905c1f0743cd0a3fee79df7a4c4cca097a347bb841ebbda6b041d315c3cd",
+      "heading": "plan レビュー基準",
+      "position": 0,
+      "section_id": "DLID-yk277h9z9t3b"
+    },
+    {
+      "content_hash": "a6e7cfa9eb2dbc0a4db8155a9e1126c72570b2f3abb13468a2807fa98e732e30",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-8yw9833k97tn"
     },
     {
-      "content_hash": "8ca11e555a527a4cd16c31396d49ab2225c35c47fe8231bc514ae987ca67097e",
-      "heading": "plan レビュー基準",
-      "position": 0,
-      "section_id": "DLID-yk277h9z9t3b"
+      "content_hash": "c46833b0a22ced47f22747479506518038b4d8126ad8cf37d5d9b75e8e395c63",
+      "heading": "ルールの追加を求める Issue の 3 条件",
+      "position": 4,
+      "section_id": "DLID-8ey9p7zpj0m8"
     },
     {
       "content_hash": "c82df7c94f0b58fb70edd6299e75dea7eb58b09e802b8b4d4905b06c702be011",
@@ -184,18 +183,21 @@
     }
   ],
   "summary": [
-    "重大度とグレーゾーンの判定は委譲先に従い、規範が重なる場合はプロジェクト固有の規範を優先する。",
-    "P1 では plan_principles_spec.md、関連設計書・要件定義書、query-db-rules で得たプロジェクト固有の規約の順で plan.json と照合する。",
-    "計画書生成 script が保証する JSON 構造・必須フィールドは P1 の対象外で、計画書の frontmatter の欠如は指摘しない。",
-    "P2 では計画書内のタスクや依存順序、および関連設計書・要件定義書との相反記述を照合し、不足・欠落は P1 で扱う。",
-    "追加 feature の計画書と旧仕様との差分は P2 矛盾とせず、対象内部または対応する追加 feature の要件定義書・設計書との矛盾に限定する。",
-    "P3 では、より少ないタスク・依存・フェーズで目的を達成できる代替案や、過剰分割などの倒錯パターンの有無を判定する。",
-    "所見を fix、create_issue、skip に分け、起票には該当規定なし、再発性または客観性、明文化可能粒度のすべてを求める。"
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "P1 で照合する委譲先文書の一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
+    "P2 と P3 の照合対象（設計書・要件定義書との突合、spec_priorities_spec.md）",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature の計画書では、旧仕様との相反記述を P2 矛盾扱いしない除外規定",
+    "所見の判定ルール表（valid / invalid の評価、fix_confident、confidence の扱い）",
+    "ルールの追加を求める Issue の 3 条件（該当規定なし、再発性または客観性、明文化可能粒度）"
   ],
   "tasks": [
-    "実装計画書を要件・設計・プロジェクト規約に照らしてレビューする",
-    "タスク間の依存順序や追加 feature の旧仕様との差分を評価する",
-    "計画書レビュー所見の修正・起票・見送りを判定する"
+    "plan.json 種別の文書のレビュー",
+    "計画書レビューの P1 から P3 の照合順の確認",
+    "レビュー所見の valid / invalid の判定",
+    "ルールの追加を求める Issue の候補の判定",
+    "追加 feature の計画書のレビュー"
   ],
   "title": "plan レビュー基準"
 }

@@ -1,23 +1,22 @@
 {
-  "applied_hash": "1c1996e42defab58b5d287088ab6229849f4c55172c95941fc50b2dfc2531f34",
-  "content_hash": "1c1996e42defab58b5d287088ab6229849f4c55172c95941fc50b2dfc2531f34",
+  "applied_hash": "b593433782513782f2d6b4f3c5a4186d1c855992695bf8d2ffaa8058d67182be",
+  "content_hash": "b593433782513782f2d6b4f3c5a4186d1c855992695bf8d2ffaa8058d67182be",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "設計レビュー",
+    "design レビュー",
     "レビュー基準",
     "SSOT参照",
-    "P1 P2 P3",
-    "recommendation",
-    "create_issue",
     "temporary-feature",
+    "doc_status",
     "ADR",
-    "doc_status"
+    "P1 P2 P3",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "設計書をレビューする際に、どの委譲先文書をどの順で照合し、どう判定するかを定める基準。P1〜P3 の優先順位、チェック順、recommendation の判定ルールを示す。",
+  "purpose": "design レビューで照合する委譲先文書の一覧、チェック順、判定ルールを定め、ルールの追加を求める Issue の 3 条件を示す。",
   "references": [
     {
       "check": {
@@ -196,7 +195,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -282,28 +281,28 @@
   ],
   "sections": [
     {
-      "content_hash": "1d02057ee35f0c785a1128d528b13d4a94206eaaf8154f57c162f4020b24522d",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-e7ps4egzqzbe"
-    },
-    {
-      "content_hash": "249e7e4d462929a281fd0cd3c41ef06067cd3777f034211fa3e179a9e548fb53",
-      "heading": "`recommendation: create_issue` の 3 条件",
-      "position": 4,
-      "section_id": "DLID-4zngvb3407g1"
-    },
-    {
       "content_hash": "3b95e0d763eb003c637750ddd7f10b24658a55fafc40e2c7e99a9de53ede686a",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-ewtb84tz9xk9"
     },
     {
-      "content_hash": "83f67ccfd340993d3371b7555fc086e9805ae1e24ef31b1d681743e3e31559ca",
+      "content_hash": "65f1fb765c33d463e1af88b142cfa717e6ed53c6b89e53df4a154dacb81ed962",
       "heading": "design レビュー基準",
       "position": 0,
       "section_id": "DLID-nn6q8w6wjj17"
+    },
+    {
+      "content_hash": "86d8aa96ba90af1ec7c2db8be98b216e67a84317c9733523ed3448bc0902dfca",
+      "heading": "ルールの追加を求める Issue の 3 条件",
+      "position": 4,
+      "section_id": "DLID-4zngvb3407g1"
+    },
+    {
+      "content_hash": "8f08ce01138bb45e34eccf5d84d61aebf85383970efaa97c55fb10025226a46f",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-e7ps4egzqzbe"
     },
     {
       "content_hash": "efd731e82ace1be76e522ca981210075279e77f1f9a822600ea7339abc5f3892",
@@ -313,22 +312,22 @@
     }
   ],
   "summary": [
-    "委譲先の SSOT 文書一覧（P1 は spec_design_boundary_spec.md・design_principles_spec.md ほか、P2 は矛盾検出、P3 は spec_priorities_spec.md）",
-    "重大度は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
-    "P1 の照合順（要件と設計の境界、設計原則、設計の手順、プロジェクト固有規約）",
-    "追加 feature 文書の frontmatter（feature_type: temporary-feature）の照合",
-    "文書参照記法と ADR 運用（adr_format.md との照合、否決の扱い）の確認",
-    "P2 矛盾・齟齬の検出と、追加 feature・doc_status による除外規定",
-    "P3 不要な複雑化を Yes/No で判定する手順",
-    "recommendation（fix / create_issue / skip）の採用条件",
-    "create_issue の 3 条件（該当規定なし・再発性または客観性・明文化可能粒度）"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "SSOT 参照: P1 は spec_design_boundary_spec.md、design_principles_spec.md、design_method.md など",
+    "P2 は target 内部と関連要件定義書の矛盾、P3 は spec_priorities_spec.md",
+    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature 文書は feature_type: temporary-feature の frontmatter を照合する",
+    "ADR 運用: adr_format.md の構成と否決の書き方を確認する",
+    "P2 の除外規定: 追加 feature と doc_status の扱い",
+    "判定ルール: 規範違反は valid、規定なしは invalid、グレーゾーンは invalid",
+    "ルールの追加を求める Issue の 3 条件"
   ],
   "tasks": [
     "設計書のレビュー",
-    "設計レビューの review_packet 構築",
-    "設計書レビューでの recommendation 判定",
-    "追加 feature の設計書の確認",
-    "ADR を含む文書のレビュー"
+    "ADR のレビュー",
+    "design レビュー基準の改訂",
+    "review_packet の構築",
+    "ルールの追加を求める Issue 候補の判定"
   ],
   "title": "design レビュー基準"
 }

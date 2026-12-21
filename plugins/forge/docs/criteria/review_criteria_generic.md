@@ -34,13 +34,14 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 ## 3. 判定ルール DLID-ygkp2zrfehc0
 
-| recommendation | 採用条件                                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------------------------------- |
-| `fix`          | 規範違反であり、修正による副作用が限定的な場合                                                                |
-| `create_issue` | ルール未整備で発見した場合 ([review_priorities_spec.md §4][review-priorities-spec-4] の 3 条件をすべて満たす) |
-| `skip`         | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当)                                         |
+| 所見                                                                  | 評価                                                                                                                                                                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                                                                                                           |
+| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `invalid` とし、`reason` に、当たる規定が無いことを書く。本体が [review_priorities_spec.md §4][review-priorities-spec-4] の 3 条件を確かめ、すべて満たすものを、ルールの追加を求める Issue の候補にする |
+| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                        |
+| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                                |
 
-### `recommendation: create_issue` の 3 条件 DLID-f92ap1mvdegp
+### ルールの追加を求める Issue の 3 条件 DLID-f92ap1mvdegp
 
 | # | 条件               | 内容                                                                                                                    |
 | - | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
@@ -48,10 +49,10 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | 2 | 再発性または客観性 | 同種の指摘が今回・過去のレビューで複数箇所に観察される (再発性)、または客観的事実で説明可能 (AI 主観の単発判断ではない) |
 | 3 | 明文化可能粒度     | ルールとして明文化可能な具体粒度を持ち、Issue として書き起こせる (「主観的にシンプルでない」等の評価語のみは不可)       |
 
-3 条件のいずれかが不成立の場合は `recommendation: skip` (skip_reason に該当条件不成立の理由を記載) とする。
+3 条件のいずれかが不成立の場合は、Issue の候補にせず、不成立の条件を報告の理由に記載する。
 
-[review-priorities-spec]: ../review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
-[review-priorities-spec-4]: ../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5 "590173baedb0 DLID-87csh9eqpyq5"
+[review-priorities-spec]: ../review_priorities_spec.md "59c8abf7a87d DLID-dcec6pr177c9"
+[review-priorities-spec-4]: ../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5 "f1bb77aac1db DLID-87csh9eqpyq5"
 [review-priorities-spec-2-3]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "ffae88aa9596 DLID-dg3kght5a0w7"
 [review-priorities-spec-2-2]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "f21dcf51e21d DLID-f90s4ys839cy"
 [document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"

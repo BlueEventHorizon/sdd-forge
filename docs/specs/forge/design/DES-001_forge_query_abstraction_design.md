@@ -131,7 +131,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "c321fe2e12a9 DLID-5k6jt9qvf60d"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "238114b16290 DLID-5k6jt9qvf60d"
 [req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "fdd6a6d42e50 DLID-0nfgax46wehg"
 [DLID-0yq52qcna3hd]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
 [des-061]: DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"

@@ -42,6 +42,6 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 
 セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（[REQ-001 参照文書の自己完結性][DLID-svjw8ytshy64]）。
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "0265c799a3c1 DLID-s1ds8dcyfn7p"
+[des-010]: DES-010_create_skills_orchestrator_design.md "1a14780d886f DLID-s1ds8dcyfn7p"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "277afee1af13 DLID-f8gem0wa3ac4"
 [DLID-svjw8ytshy64]: ../requirements/REQ-001_orchestrator_pattern.md#参照文書の自己完結性-dlid-svjw8ytshy64 "8d0e5f6eedb7 DLID-svjw8ytshy64"

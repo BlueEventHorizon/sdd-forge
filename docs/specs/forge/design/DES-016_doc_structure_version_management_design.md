@@ -74,7 +74,7 @@ MIGRATIONS = {
 
 ### マイグレーション追加手順 DLID-0xpfh4dyky1p
 
-既存の変換関数は変更せず、次の手順で追加する（DLID-h45cmdjeqtqj）。
+既存の変換関数は変更せず、次の手順で追加する（DLID-h45cmdjeqtqj、DLID-rb80k21gqzka）。
 
 1. `migrate_vN_to_vN1(content: str) -> str` を実装する
 2. `MIGRATIONS[N+1] = migrate_vN_to_vN1` を登録する

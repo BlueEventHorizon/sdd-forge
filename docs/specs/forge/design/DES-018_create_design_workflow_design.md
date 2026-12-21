@@ -195,5 +195,5 @@ flowchart TD
 | `plugins/forge/docs/design_principles_spec.md`    | 設計原則ガイド        |
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "0265c799a3c1 DLID-s1ds8dcyfn7p"
+[des-010]: DES-010_create_skills_orchestrator_design.md "1a14780d886f DLID-s1ds8dcyfn7p"
 [des-074]: DES-074_plan_format_design.md "dbaf938cca82 DLID-42wh7646hjhq"

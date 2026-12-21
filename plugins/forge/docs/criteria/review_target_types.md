@@ -102,7 +102,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 [forge-anti-patterns]: ../forge_anti_patterns.md "0e4a099e332f DLID-wkh7nt1wrds7"
 [review-criteria-requirement]: review_criteria_requirement.md "c5f3151a4b70 DLID-4zxqtf2m3x6t"
 [requirement-principles-spec]: ../requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
-[requirement-format]: ../requirement_format.md "7047807ba320 DLID-c13gr4qbk4vm"
+[requirement-format]: ../requirement_format.md "d9778743e4a5 DLID-c13gr4qbk4vm"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
 [spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [additive-development-spec]: ../additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"

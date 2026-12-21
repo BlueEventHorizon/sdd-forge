@@ -362,5 +362,5 @@ sequenceDiagram
 [des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "618a93ce7c91 DLID-1585cw3yt8pa"
 [deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "52abca69598f DLID-4wn8sb8y1f80"
+[req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
 [DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"

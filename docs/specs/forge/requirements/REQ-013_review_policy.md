@@ -396,7 +396,7 @@ criteria から判断を除去するための前提として、principles 側を
 | TBD-1304 | ルール未整備プロジェクトでの動作確認手段（forge 内蔵ルールのみで一定の検出が成立するかを検証する方法）                                                                                                            |
 
 [req-029]: ../../review/requirements/REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
-[des-066]: ../design/DES-066_review_body_design.md "f31259a2c8b9 DLID-2becz9x7x407"
+[des-066]: ../design/DES-066_review_body_design.md "68a8ab279031 DLID-2becz9x7x407"
 [des-061]: ../design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [DLID-rzhfmwn43h2m]: #principles-拡充重大度カタログ化--グレーゾーン許容範囲明示化-dlid-rzhfmwn43h2m
 [DLID-kxa86gd4s3hd]: #介入軸interaction-dlid-kxa86gd4s3hd

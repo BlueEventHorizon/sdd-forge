@@ -179,7 +179,7 @@ stateDiagram-v2
 
 HTML のエスケープには Python 標準ライブラリの `html.escape()` を使う。
 
-[des-075]: DES-075_agenda_mechanism_design.md "835a0cf15d5c DLID-vyz6fzhdfk3a"
+[des-075]: DES-075_agenda_mechanism_design.md "b01e28e71dfb DLID-vyz6fzhdfk3a"
 [DLID-k0e7merjnkkq]: DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq "1a75da43af0d DLID-k0e7merjnkkq"
 [DLID-2zcdhf2gg9tx]: DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx "45c9b0539019 DLID-2zcdhf2gg9tx"
 [DLID-dqgzt9xagwxw]: DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw "43815dc298a2 DLID-dqgzt9xagwxw"

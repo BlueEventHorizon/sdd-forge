@@ -1,24 +1,24 @@
 {
-  "applied_hash": "835a0cf15d5c0c799c88fd72f44869792483771ac2fbea36a84ca70b2e3ff16d",
-  "content_hash": "835a0cf15d5c0c799c88fd72f44869792483771ac2fbea36a84ca70b2e3ff16d",
+  "applied_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
+  "content_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
   "doc_link_id": "DLID-vyz6fzhdfk3a",
   "keywords": [
     "agenda",
     "agenda.json",
-    "agenda_store.py",
-    "agenda_wrapper.py",
-    "agenda_schema.py",
+    "agenda_store",
+    "agenda_wrapper",
+    "agenda_schema",
     "structural_judgment",
     "decision",
     "last_changed_fields",
     "content_version",
-    "record --item-id"
+    "record"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
-  "purpose": "agenda 機構のデータ保存層の設計を定める。議題項目の記録・状態遷移の受理条件・agenda.json のスキーマ・CLI 入力境界・書き込み後の自動再描画・置き場と寿命・テスト方針を示す。",
+  "purpose": "agenda 機構（議題項目の記録・状態遷移判定・表示生成）のうち、データ保存層のモジュール構成・スキーマ・状態遷移・入力 CLI・置き場・再描画契約・テスト設計を定める設計書。",
   "references": [
     {
       "check": {
@@ -268,6 +268,12 @@
       "section_id": "DLID-f8rj3w7wjrzr"
     },
     {
+      "content_hash": "2bcf4b3c82c492ac1e61de3cea834546557cbe5490243d118a5becb92279faab",
+      "heading": "DES-075 agenda 機構 設計書",
+      "position": 0,
+      "section_id": "DLID-3zd2m1y0wq5m"
+    },
+    {
       "content_hash": "2dcfb36900baa7afe3961fa211ef165eb274ba913a03ce58cb557f8905bd5a86",
       "heading": "6.2 正常系のコマンド・関数呼び出し順序",
       "position": 16,
@@ -286,6 +292,12 @@
       "section_id": "DLID-2zcdhf2gg9tx"
     },
     {
+      "content_hash": "6755fd9de51e8b3e10bf3c1f81d55b1af6ade57dd34a67d60773e4a2eda4eb06",
+      "heading": "5.1a 新規項目の追加に伴う構造判定の再要求",
+      "position": 12,
+      "section_id": "DLID-jh4wwxwmr12b"
+    },
+    {
       "content_hash": "68e70a567059787ca2b7c9ac7c71f707651481101c791a8edea921dd7f9bfa31",
       "heading": "個数を 1 つに置く理由",
       "position": 18,
@@ -296,12 +308,6 @@
       "heading": "8. 表示生成設計",
       "position": 19,
       "section_id": "DLID-jqxg5zgkyk5y"
-    },
-    {
-      "content_hash": "6a8133af67c1bb20fd98204a5eecd61caa2091f6b72b54cf819b9c11b04b538f",
-      "heading": "DES-075 agenda 機構 設計書",
-      "position": 0,
-      "section_id": "DLID-3zd2m1y0wq5m"
     },
     {
       "content_hash": "74efc87548bf3e74e6c02377bc4737c9b367e322caa9895b85dbcea30c11ae0d",
@@ -352,28 +358,22 @@
       "section_id": "DLID-9j1zv12z3263"
     },
     {
-      "content_hash": "ce5e39269b06228dd49dd933ecf82f479aff334f83c64530600dc49eae6f7469",
-      "heading": "5.1a 新規項目の追加に伴う構造判定の再要求",
-      "position": 12,
-      "section_id": "DLID-jh4wwxwmr12b"
-    },
-    {
       "content_hash": "d4067b06d90541df5fbe829df09442bdf01854f5b8fa640269c0497f9eaed4e3",
       "heading": "6. 入力インターフェース設計",
       "position": 14,
       "section_id": "DLID-qfhrzrrmv0w9"
     },
     {
+      "content_hash": "dbd4cc957a9f423a3230582c6f1502da035105122365e3d395e706ca311951f2",
+      "heading": "5. 状態遷移設計",
+      "position": 10,
+      "section_id": "DLID-x5ctrr7x5rx0"
+    },
+    {
       "content_hash": "e570d362d4dd203a5af39ba5b07d2837e8ea36e40e8cb795e734b1da351cb51e",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-asm2r76v348f"
-    },
-    {
-      "content_hash": "f68920b4fb198931e38478f86a888c890d298aafd6fb2e547796713fca35770e",
-      "heading": "5. 状態遷移設計",
-      "position": 10,
-      "section_id": "DLID-x5ctrr7x5rx0"
     },
     {
       "content_hash": "fbf34dbebdc1a59b0bfd8f242d74fa61b64e4ff04cbae3b26734051c58aaf845",
@@ -390,23 +390,23 @@
   ],
   "summary": [
     "agenda_wrapper.py・agenda_store.py・agenda_render.py・agenda_schema.py の依存方向と責務",
-    "agenda.json のスキーマ（content_version・config・structural_judgment・items）と JSON 採用の理由",
-    "独立した状態語彙を持たず、decision の by・outcome・reason の 3 値がすべて非空であることで決着を判定する",
-    "last_changed_fields は直前の書き込み 1 回分だけを記録全体で保持する",
-    "record の必要条件: 構造判断の記録済みと、decision.* を加える時点での background・essence の非空",
-    "新規項目の追加は非空の構造判断を伴い、同一呼び出しでアトミックに記録する",
-    "CLI（start / record / pending / next / finish）と record の 1 回 1 値の意味論",
-    "置き場は .temp/forge/review/agenda.json の 1 つの固定パスで、finish は全項目決着時のみ削除する",
-    "書き込み成功後に agenda_render.py を自動呼び出しし、再描画失敗は status: partial で伝える",
-    "テスト設計、AI 生成量の測定方法、機密情報は呼び出し側の責務とする扱い"
+    "agenda.json のスキーマ（content_version・config・structural_judgment・items）",
+    "独立した状態語彙を持たず、decision の 3 値が非空かで決着を判定する状態の表現",
+    "record の遷移必要条件と、構造判断を先に記録する前提、新規項目追加時の再判定",
+    "last_changed_fields が直前の更新 1 回分だけを表す一意性の規則",
+    "start / record / pending / next / finish の CLI と、1 回 1 値の record セマンティクス",
+    "固定パス .temp/forge/review/agenda.json の置き場と finish による削除条件",
+    "書き込み成功後の agenda_render.py 自動呼び出しと、失敗時の status: partial",
+    "単体・統合テスト設計と、AI 生成量の要件の測定方法"
   ],
   "tasks": [
-    "agenda 機構の設計変更・レビュー",
-    "agenda_store.py・agenda_wrapper.py・agenda_schema.py の実装・修正",
+    "agenda 機構の実装・修正",
+    "agenda_wrapper.py の CLI 引数・入力契約の変更",
     "agenda.json のスキーマ変更",
-    "状態遷移の受理条件の変更",
-    "agenda 機構の単体テスト・統合テストの作成",
-    "表示層（DES-077）との接続の確認"
+    "状態遷移の受理条件（agenda_schema.py）の変更",
+    "agenda 機構のテスト作成",
+    "agenda の表示層設計との整合確認",
+    "agenda 機構の設計レビュー"
   ],
   "title": "DES-075 agenda 機構 設計書"
 }

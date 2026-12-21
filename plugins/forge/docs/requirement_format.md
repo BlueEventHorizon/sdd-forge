@@ -168,6 +168,7 @@ spec_type: requirement_detail
 [error-classification-spec-3]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
 [document-style-guide-5-3]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "b5788bfadb48 dl-81erxw"
 
-[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "c47fab148378 dl-xbxsg4"[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
+[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "8b9d5b61bcd1 dl-xbxsg4"
+[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"
-[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "2b5227d0b4be dl-yrgrx8"
+[design-method-2-4]: design_method.md#24-要件の参照-dl-yrgrx8 "681e413eaa70 dl-yrgrx8"

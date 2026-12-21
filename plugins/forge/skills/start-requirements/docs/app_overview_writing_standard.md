@@ -167,4 +167,4 @@ doc_link_id: DLID-yxmqmdjqhsjm
 - 各項目は簡潔に記述し、詳細は個別の FNC/DM/BL 等の文書に委ねる
 - 変更履歴を文書内に記録しない。変更の経緯は CHANGELOG.md と git 履歴で追跡する
 
-[glossary-format]: ../../../docs/glossary_format.md "7ea42bcef57c DLID-z571pg6rda7f"
+[glossary-format]: ../../../docs/glossary_format.md "a32716c8eb63 DLID-z571pg6rda7f"

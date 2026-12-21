@@ -474,7 +474,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[des-066]: ../../forge/design/DES-066_review_body_design.md "f31259a2c8b9 DLID-2becz9x7x407"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "68a8ab279031 DLID-2becz9x7x407"
 [review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "acae2d234671 DLID-4wshmhbcgynm"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "bda4099bf7e5 DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
@@ -482,9 +482,9 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [des-083-s3]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "199acd7a9f82 DLID-ybezw5b732bv"
 [des-083-s4-2]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "226ec8c5a950 DLID-dd5jby3vryxp"
 [des-066-s3-15]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
-[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "e49555b0dc36 dl-j5avhh"
-[des-066-s3-4]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "1d7b456fa125 DLID-gqsp73zkpe1s"
-[des-066-s3-13]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "188d7acd58d7 dl-cg0n0a"
+[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
+[des-066-s3-4]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "08ec5a243e1c DLID-gqsp73zkpe1s"
+[des-066-s3-13]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "2b05bb5e1aa2 dl-cg0n0a"
 [des-066-s3-16]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
 [des-066-s3-17]: ../../forge/design/DES-066_review_body_design.md#317-設計上の判断-dl-dr3scs "51a63a742e12 dl-dr3scs"
 [DLID-h1phx6rya2yd]: ../requirements/REQ-029_review_exchange.md#入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd "bb555eae89ce DLID-h1phx6rya2yd"

@@ -418,5 +418,5 @@ OS フレームワーク名（SwiftUI、UIKit、Combine 等）は固有名でも
 
 [dl-cp71fj]: document_management_spec.md "02aabe190489 dl-cp71fj"
 [adr-principles-spec]: adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
-[glossary-format]: glossary_format.md "7ea42bcef57c DLID-z571pg6rda7f"
+[glossary-format]: glossary_format.md "a32716c8eb63 DLID-z571pg6rda7f"
 [dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "681e413eaa70 dl-yrgrx8"

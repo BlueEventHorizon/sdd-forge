@@ -66,5 +66,6 @@ doc_link_id: { DLID }
 
 [document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"
 
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"[doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
+[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
+[doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
+[requirement-format]: requirement_format.md "d9778743e4a5 DLID-c13gr4qbk4vm"

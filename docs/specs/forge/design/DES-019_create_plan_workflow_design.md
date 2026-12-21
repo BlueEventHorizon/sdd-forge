@@ -221,7 +221,7 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 ---
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "0265c799a3c1 DLID-s1ds8dcyfn7p"
+[des-010]: DES-010_create_skills_orchestrator_design.md "1a14780d886f DLID-s1ds8dcyfn7p"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"

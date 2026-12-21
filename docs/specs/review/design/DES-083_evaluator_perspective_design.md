@@ -628,7 +628,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [req-026]: ../requirements/REQ-026_evaluator_perspective.md "4a217e70b1c8 DLID-p1v5z5mme4tw"
 [des-084]: DES-084_reviewer_design.md "c8815211ebff DLID-j50s0xwkwx00"
 [review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
-[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "e49555b0dc36 dl-j5avhh"
+[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
 [des-084-s2]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
 [des-084-s3]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "045e509b10a3 DLID-wvq7y3ksxx2n"
 [des-084-s5-1]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "1857ffb8a774 DLID-h8dbr8frdfq0"

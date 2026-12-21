@@ -327,7 +327,7 @@ M-05 は AI で実現する。
 [DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "3bedeca09b69 DLID-hd1qxqjh75zb"
 [DLID-4037xyweqrx7]: DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7 "7720ab3f4f14 DLID-4037xyweqrx7"
 [des-024]: DES-024_skill_script_layout_design.md "e0cc1659cb87 DLID-ckbysbfdrsv5"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "27d663e18e86 DLID-rzp2zxe38068"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "3040ad477b17 DLID-rzp2zxe38068"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [adr-091]: ../adr/ADR-091_forge.md "6195091eb4d9 DLID-9byg0qbksas5"
 [DLID-m61wn68wf8he]: ../requirements/REQ-035_builtin_docs_search_spec.md#内蔵ドキュメントを検索する-dlid-m61wn68wf8he "a181bfeb45d2 DLID-m61wn68wf8he"

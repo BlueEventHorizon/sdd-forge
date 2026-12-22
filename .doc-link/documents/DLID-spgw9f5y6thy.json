@@ -1,22 +1,24 @@
 {
-  "applied_hash": "af27a128c8ac100de365055e0df7a6dff5495c375c609c7a51097054f88b962c",
-  "content_hash": "af27a128c8ac100de365055e0df7a6dff5495c375c609c7a51097054f88b962c",
+  "applied_hash": "58bee40bd5215142b4bf1dbbddfd5320c8cc7c58531a4c2d3415f0694b3be49f",
+  "content_hash": "58bee40bd5215142b4bf1dbbddfd5320c8cc7c58531a4c2d3415f0694b3be49f",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
     "code レビュー基準",
     "SSOT参照",
     "チェック順",
-    "recommendation",
-    "create_issue",
-    "重大度カタログ",
-    "query-db-rules",
-    "forge_anti_patterns.md"
+    "判定ルール",
+    "valid",
+    "invalid",
+    "fix_confident",
+    "deterministic_generation_spec.md",
+    "forge_anti_patterns.md",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_code.md",
-  "purpose": "code レビューで照合する委譲先文書の一覧、チェック順、recommendation の判定ルールを定め、レビューの判断を持たず委譲先 principles へ導くための基準文書。",
+  "purpose": "code レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める。重大度や許容範囲は持たず、委譲先 principles を参照する。",
   "references": [
     {
       "check": {
@@ -30,6 +32,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
+      "target_section_id": "DLID-axndvsqatjb8"
     },
     {
       "check": {
@@ -65,7 +80,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-recommendation-create_issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -82,55 +97,89 @@
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-f90s4ys839cy"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "dl-wkj9ww"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../review_priorities_spec.md#13-p3--不要な複雑化-dlid-qr4s774n83st",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-qr4s774n83st"
     }
   ],
   "sections": [
     {
-      "content_hash": "128e555241713685c995bb99cc9d4cf3315438d544d3c712b7996f6afd712d30",
+      "content_hash": "205ca4263e821f1e5454e445a7a5c0b00d60564490756c41dd46465496fea615",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-4deh3fzhm9x1"
     },
     {
-      "content_hash": "2db66880e907c0c19fe3319104118a91a5e2171f76bdc220fb020aa04c9651bb",
-      "heading": "`recommendation: create_issue` の 3 条件",
-      "position": 4,
-      "section_id": "DLID-bekxrdnrhpqz"
-    },
-    {
-      "content_hash": "642803e8ecd5fab6b94b0018465a01537a9a2ae75ef7af735b34f63d309ef9b3",
-      "heading": "code レビュー基準",
-      "position": 0,
-      "section_id": "DLID-txgrjrgwkxrs"
-    },
-    {
-      "content_hash": "6ff9b9c06f56edc100c61795d6ea29d3ba8ede2b382d4e56b975ec0c2cec9762",
+      "content_hash": "33172e158ec9a924791d41c585dda0c4dd16ec9a62d7cf23e436d584cc840f04",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-xye42s3bmpb8"
     },
     {
-      "content_hash": "9b4af8dcf23d5cd839c2af1d2ecd2da16ff36f94a9337c074a21a7af66c9f528",
+      "content_hash": "3c5a2940cb70f06a8672d4f37dd803552e621d63bb8387c826d41100ebb47f2f",
+      "heading": "code レビュー基準",
+      "position": 0,
+      "section_id": "DLID-txgrjrgwkxrs"
+    },
+    {
+      "content_hash": "d9f367838fd312bf2470bf13b18d6f5723663f5503d2630cfe2596535bbfbbf9",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-5jxvea20ckbt"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
-    "severity は委譲先 principles の重大度カタログから取得する",
-    "P1 の委譲先は、プロジェクト固有の rules、関連設計書、deterministic_generation_spec.md",
-    "P2 は関連設計書と実装の整合性チェック、P3 は forge_anti_patterns.md による不要な複雑化判定",
-    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
-    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
-    "recommendation は fix / create_issue / skip の 3 種で採用条件を定める",
-    "create_issue の 3 条件は、該当規定なし・再発性または客観性・明文化可能粒度"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（プロジェクト固有ルール、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md）",
+    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
+    "委譲先ルールが未整備のときは forge 内蔵ルールへフォールバックする",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "P3 は Yes/No で代替案の有無を判定する",
+    "判定ルールの表: 規範違反は valid、当たる規定が無くても実在する問題は valid",
+    "false positive・グレーゾーン許容範囲内は invalid",
+    "判断が難しいときは valid とし confidence と fix_confident を低い側で述べる"
   ],
   "tasks": [
     "code レビューの実施",
-    "code レビューの review_packet 構築",
-    "レビュー指摘の recommendation 判定",
-    "create_issue 起票の可否判断",
+    "code レビュー用 evaluator・reviewer の観点の確認",
+    "レビュー指摘の valid・invalid 評価",
+    "コードと関連設計書の矛盾検出",
     "レビュー基準文書の改訂"
   ],
   "title": "code レビュー基準"

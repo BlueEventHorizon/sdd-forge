@@ -1,24 +1,24 @@
 {
-  "applied_hash": "4a2a902c56b1e8bd007472336e2cffcc5a2bb196f185608171d5bfbf274b35a7",
-  "content_hash": "4a2a902c56b1e8bd007472336e2cffcc5a2bb196f185608171d5bfbf274b35a7",
+  "applied_hash": "561109951ebe4370c3bf985299373253d8b6d3500dd5d9c3e74d3ea2a99d3408",
+  "content_hash": "561109951ebe4370c3bf985299373253d8b6d3500dd5d9c3e74d3ea2a99d3408",
   "doc_link_id": "DLID-pdvdjb49qpr4",
   "keywords": [
     "設計手法",
     "基本設計",
     "詳細設計",
-    "シナリオ表",
+    "責務",
     "クラス図",
     "シーケンス図",
     "モジュール表",
     "共有データ定義",
-    "DLIDリンク",
-    "EARS"
+    "シナリオ表",
+    "DLIDリンク"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_method.md",
-  "purpose": "要件を責務・振る舞い・契約・成熟度の視点で設計へ書き換える手順（Step 0〜6）と、成果物、基本設計と詳細設計の区分、要件の DLID リンクの指し方を定める。",
+  "purpose": "要件を責務の割り当てと協調の明示に書き換えて設計にする手法を定める。入力と成果物、基本設計と詳細設計の区分、要件の DLIDリンク、Step 0 から 6 の手順を示す。",
   "references": [
     {
       "check": {
@@ -86,6 +86,12 @@
       "section_id": "DLID-18gchftd1fcj"
     },
     {
+      "content_hash": "2c6f48ad8b9a4b40c758ff5178e4ddfb355701fd7dd96c3e62efb37e66a635a2",
+      "heading": "2.4 要件の参照",
+      "position": 12,
+      "section_id": "dl-yrgrx8"
+    },
+    {
       "content_hash": "44a0b1379edd507208df5c63f6d02ef2bd1afc18a99b1b660f84daa9acadecf1",
       "heading": "Step 2. 責務を見つけ、クラスとして定義する（設計の起点）",
       "position": 16,
@@ -102,12 +108,6 @@
       "heading": "共有データ定義",
       "position": 19,
       "section_id": "DLID-3xm6xx08kdy2"
-    },
-    {
-      "content_hash": "681e413eaa701559017f6c40577319f85e43b27457c07f3ce7965d4cf108fb07",
-      "heading": "2.4 要件の参照",
-      "position": 12,
-      "section_id": "dl-yrgrx8"
     },
     {
       "content_hash": "7210afd258980de0e26be15f6781bcf5a3a1132c775f9443a9285f274c2048d0",
@@ -158,10 +158,10 @@
       "section_id": "DLID-9stahhx0fdp0"
     },
     {
-      "content_hash": "b94ca5cc2aea44b2f8e081f7e9e33f6aa876e3e0d38a13e0f80f22c9702c3e49",
-      "heading": "2. 入力と成果物",
-      "position": 8,
-      "section_id": "DLID-3d7bb1b9mew2"
+      "content_hash": "b7abc8fa49d5239f81a599cc86b9cc8e29fbbde8ccd9b68e20b763dde20d278f",
+      "heading": "設計手法",
+      "position": 0,
+      "section_id": "DLID-m5jc8yfneyk6"
     },
     {
       "content_hash": "bd3e064497dba39bb0f56f375ee8bb7292623305b2fb618be9a63d1b125f5d2c",
@@ -188,16 +188,16 @@
       "section_id": "DLID-a1b6j1y0cqma"
     },
     {
+      "content_hash": "ed5eb8b671b51c0df42d249358a863ac904ec9de56a0f4dfa527a38be4d01c90",
+      "heading": "2. 入力と成果物",
+      "position": 8,
+      "section_id": "DLID-3d7bb1b9mew2"
+    },
+    {
       "content_hash": "f4c06ba08e7e317f38c6300bf8e439ad9d678f706c01762f125ebb5a304aeeb9",
       "heading": "Step 6. 整合性を確かめる",
       "position": 22,
       "section_id": "DLID-4zxhg4w3945v"
-    },
-    {
-      "content_hash": "f9776467bb48375e737983ba1427e810925f7d7667a021fdaea4d8fb6280bbcd",
-      "heading": "設計手法",
-      "position": 0,
-      "section_id": "DLID-m5jc8yfneyk6"
     },
     {
       "content_hash": "fe9addb066216f6ae82c49ecd409a2fd5caafbb60234d4e270a69efeb9d0ba9c",
@@ -207,24 +207,25 @@
     }
   ],
   "summary": [
-    "要件が設計になり得る理由と、責務・振る舞い・契約・成熟度の 4 視点",
-    "入力（要件・用語集・非機能要件・ルール）と成果物の一覧",
-    "基本設計と詳細設計の区分、spec_type、タスクとの対応",
-    "要件の参照は DLIDリンクで、原則として詳細設計に置く",
-    "Step 1 要件を EARS 型のシナリオ表に読み解く",
-    "Step 2 責務をクラス定義とクラス図にする",
-    "Step 3 シーケンス図で要件を演じ、アクターと自己メッセージを選ぶ",
-    "Step 4 共有データ定義とモジュール表で契約を書く",
-    "Step 5 詳細設計で手段・構造・ライブラリ・アルゴリズム・原理を決める",
-    "Step 6 整合性の確認チェックリストと、設計の範囲"
+    "要件は、責務・振る舞い・契約・成熟度の 4 つの視点で設計に書き換えられる",
+    "クラス名を責務にし、保持データとメソッドを書き、クラス図とシーケンス図で互いを検証する",
+    "アクターは実装方法が決まっているかで選び、入力で決まっている処理は自己メッセージで書く",
+    "入力は要件・用語集・非機能要件・プロジェクトのルールで、不足や矛盾は入力への質問として返す",
+    "成果物はシナリオ表・クラス定義・クラス図・シーケンス図・共有データ定義・モジュール表・詳細設計などである",
+    "基本設計と詳細設計は別の文書に分け、spec_type で示す",
+    "設計書は要件を、子を持たない見出しの節の DLIDリンクで指す",
+    "手順は Step 0 から Step 6 で、シナリオ表、責務、シーケンス図、契約、詳細設計、整合性の確認の順に進める",
+    "Step 6 は要件から設計へ、設計から要件への両方向で対応を確かめ、チェックリストを満たすまで往復する",
+    "設計の範囲は設計までで、タスク分解は実装計画の領分である"
   ],
   "tasks": [
-    "設計書の作成",
-    "基本設計と詳細設計の分割",
-    "シーケンス図・クラス図の作成",
+    "要件から基本設計を作成する作業",
+    "詳細設計を作成する作業",
+    "シナリオ表・クラス図・シーケンス図の作成",
     "モジュール表・共有データ定義の作成",
-    "設計書のレビュー",
-    "要件と設計の対応（DLIDリンク）の確認"
+    "設計書への要件の DLIDリンクの記載",
+    "設計と要件の整合性の確認",
+    "設計書のレビュー"
   ],
   "title": "設計手法"
 }

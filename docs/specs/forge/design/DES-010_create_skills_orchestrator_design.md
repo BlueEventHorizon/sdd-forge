@@ -254,7 +254,7 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - フェーズ間の中間成果物を複数 worker で共有する必要がない（収集結果は main AI コンテキストに保持し、成果物は出力先ディレクトリへ直接書き出す）
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
-[des-018]: DES-018_create_design_workflow_design.md "d7c8f5412742 DLID-zfh5q9h29c8y"
+[des-018]: DES-018_create_design_workflow_design.md "26df249f8303 DLID-zfh5q9h29c8y"
 [des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
 [des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
 [req-001]: ../requirements/REQ-001_orchestrator_pattern.md "404273cc3f28 DLID-ct64b13ee182"

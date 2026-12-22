@@ -14,7 +14,7 @@ ADR は設計書ではない。設計書の規範は [design_principles_spec.md]
 
 - **責務**: 優れた方式がありそうなのに採らなかった決定について、なぜ採らなかったかを残す。**記録しなければ後から理由を辿れない決定に限る**。ADR は決定の理由の正式な置き場であり、設計書は理由を簡潔に触れてよいがそこが正式な置き場ではない
 - **書かないもの**: 仕様・ルールの本文（真実源が 2 つになる）／コード・ルール・仕様を見れば理由が分かる決定／選択肢の余地が無かった決定／選んだ方式が誰が見ても正しい決定／単に採用した・指示されたという作業の経緯
-- **例外**: 要件定義書に無い設計をユーザーの承認のもとで採った場合は、承認の事実と理由を書く。承認は仕様にもコードにも現れないため、記録が無ければレビューは規範違反と区別できない（[spec_design_boundary_spec.md §6][spec-design-boundary-spec-6]）
+- **例外**: 要件定義書に無い設計をユーザーの承認のもとで採った場合は、承認の事実と理由を書く。承認は仕様にもコードにも現れないため、記録が無ければレビューは規範違反と区別できない（[spec_design_boundary_spec.md §6][DLID-erf6ew4vws5y]）
 - **存在期間**: 恒久。拘束力を持たない（[adr_usage_spec.md][adr-usage-spec]）
 - **改訂**: 決定の撤回・転換・訂正は、同じ決定の節を書き直して行う。追記型ではない（下記「可変文書である」）
 
@@ -28,7 +28,7 @@ ADR は設計書ではない。設計書の規範は [design_principles_spec.md]
 
 **ADR は仕様を書く場所ではない。** 仕様の単一の真実源は要件定義書・設計書であり、ADR がそれを写すと真実源が 2 つになる。仕様は参照で示し、書いてよいのは決定の理解に必要な範囲の簡潔な記述に限る。仕様書と同等の粒度で書かない。
 
-参照は [document_style_guide.md §5][document-style-guide-5] の記法（リファレンスリンク）に従う。節を指す場合は、[document_style_guide.md §5.3][dl-81erxw] に従い、ラベルを節の識別子にした節へのリンクで指す。文書へのリンクの後ろに `§X.Y` を添えない。**ID だけを書いて参照の代わりにしない**（同 §5.1 系統 (3)）。
+参照は [document_style_guide.md §5][DLID-66d72jzybx1j] の記法（リファレンスリンク）に従う。節を指す場合は、[document_style_guide.md §5.3][dl-81erxw] に従い、ラベルを節の識別子にした節へのリンクで指す。文書へのリンクの後ろに `§X.Y` を添えない。**ID だけを書いて参照の代わりにしない**（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] 系統 (3)）。
 
 **ルール・規約を ADR に書かない。** 規範の置き場はルール文書・原則文書であり、ADR に写すと同じ問題が起きる。ADR に書けるのは「そのルールをなぜ採ったか／別案をなぜ採らなかったか」だけである。
 
@@ -88,7 +88,7 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 - **決定の節は、見出しの行末の識別子（DLID）で指される**。節番号は並びを示すだけで、参照の宛先にならない
 - 変遷は該当する節の中に書く。**専用の変遷ログ節・ステータス履歴節は作らない**
 
-履歴セクションの禁止と ADR の例外は [document_style_guide.md §7][document-style-guide-7] に従う。
+履歴セクションの禁止と ADR の例外は [document_style_guide.md §7][DLID-xqbx08m9fhrn] に従う。
 
 ### 決定の否決：同じ節を書き直す DLID-7sz8sjb88w6n
 
@@ -151,8 +151,9 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 
 [adr-format]: adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
-[design-principles-spec]: design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
-[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "904dceb8df5e DLID-erf6ew4vws5y"
-[document-style-guide-7]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
+[design-principles-spec]: design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[DLID-erf6ew4vws5y]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "127a885a729f DLID-erf6ew4vws5y"
+[DLID-xqbx08m9fhrn]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
+[DLID-66d72jzybx1j]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
 [dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "b5788bfadb48 dl-81erxw"
+[DLID-8e3fnkg4dw54]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"

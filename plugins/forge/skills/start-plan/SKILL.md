@@ -251,7 +251,7 @@ python3 "$SCRIPT" check --output-dir "{output_dir}" --feature "{feature}"
 
 **候補 JSON の組み立てと書き込み**:
 
-1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書の `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
+1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書、または、その設計の節に識別子が直書きされた要件の節を持つ要件定義書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
 2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。返された `path` のファイルを Read し、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
 3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
 4. **漏れを確かめる**: 要件・設計・計画の対応を、節の識別子でたどって求める。

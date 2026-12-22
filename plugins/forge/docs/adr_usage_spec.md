@@ -33,5 +33,5 @@ ADR に書いたことが提案時に必ず読まれる保証はない。到達�
 | -------------------------------------------------------------------- | -------------- | -------------------------------------------------------------- |
 | ADR を根拠に提案・所見を見送ったのに、決定の節の識別子を添えていない | 🟢 minor       | 見送りの根拠が追跡できず、棄却理由が失効していた場合に遡れない |
 
-[adr-principles-spec]: adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
+[adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [adr-format]: adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"

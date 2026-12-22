@@ -14,7 +14,7 @@ doc_link_id: DLID-zehb6ge71vgb
 
 ### 1.1 対象システムの性質 DLID-x7vaf58m3c5w
 
-forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。
+forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
 
 ## 2. 前提条件 DLID-pe4jmfx4589a
 
@@ -94,9 +94,9 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 該当なし。
 
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [req-036]: ../../glossary/REQ-036_sdd_forge_glossary.md "a7380b0f0b8f dl-xtpawf"
 [DLID-47mx8a943xcd]: REQ-001_orchestrator_pattern.md#文書フォーマットの選定基準-dlid-47mx8a943xcd "decc9da1735e DLID-47mx8a943xcd"
 [DLID-xbe5cg11v3b0]: #タスクグループ-dlid-xbe5cg11v3b0
 [DLID-150tzdrybmq1]: #実行可能タスクの一意な決定-dlid-150tzdrybmq1
 [DLID-p6k9tmr74b91]: REQ-025_additive_development_spec.md#並行状態の機械的な識別-dlid-p6k9tmr74b91 "97e73891d9fa DLID-p6k9tmr74b91"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

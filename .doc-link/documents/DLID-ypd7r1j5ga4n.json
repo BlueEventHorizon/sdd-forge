@@ -1,24 +1,24 @@
 {
-  "applied_hash": "24506e296292fdcfeca54c6fb20902910f329b8bf871e09502cda459ea07e186",
-  "content_hash": "24506e296292fdcfeca54c6fb20902910f329b8bf871e09502cda459ea07e186",
+  "applied_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
+  "content_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
   "doc_link_id": "DLID-ypd7r1j5ga4n",
   "keywords": [
     "start-implement",
     "実装計画書",
-    "オーケストレータ",
-    "executor agent",
     "タスクグループ",
     "進行状態",
+    "executor agent",
+    "オーケストレータ",
     "最終確認",
     "TaskContext",
     "TaskResult",
-    "失敗と再実行"
+    "再実行"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
-  "purpose": "/forge:start-implement の要件を定める。実装計画書のタスクを選び、実装・レビュー・計画書の更新までを、中断やエラーでも状態を失わず、完了の確認を伴って順に終わらせる振る舞いを規定する。",
+  "purpose": "/forge:start-implement が、計画書のタスクの選択から実装・レビュー・最終確認・完了、中断やエラーからの再開までを、状態を失わず行うための振る舞いとデータ形式を定める要件定義書。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../forge/design/DES-074_plan_format_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-42wh7646hjhq",
@@ -40,7 +40,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 12,
+      "position": 11,
       "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md#文書フォーマットの選定基準-dlid-47mx8a943xcd",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -53,7 +53,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 13,
+      "position": 12,
       "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md#共通完了処理フロー-dlid-cebcwgcfajye",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -66,7 +66,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 9,
+      "position": 8,
       "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -79,7 +79,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 15,
+      "position": 14,
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#14-レビューの位置づけ-critical-dlid-k7qh170y65d3",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -92,7 +92,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -105,7 +105,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 7,
+      "position": 6,
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -132,19 +132,6 @@
       },
       "kind": "section",
       "position": 10,
-      "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクグループ-dlid-xbe5cg11v3b0",
-      "source_section_id": null,
-      "target_doc_id": "DLID-zehb6ge71vgb",
-      "target_section_id": "DLID-xbe5cg11v3b0"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-        "result": "match",
-        "scope": "docs/specs/forge/requirements"
-      },
-      "kind": "section",
-      "position": 11,
       "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#トレーサビリティの保持-dlid-psw6bs9prnas",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
@@ -157,7 +144,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 14,
+      "position": 13,
       "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#計画書の一時性-dlid-jkqvwxc9njpw",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
@@ -170,7 +157,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 4,
+      "position": 3,
       "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクの粒度-dlid-scen8h18by0s",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
@@ -183,11 +170,24 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 5,
+      "position": 4,
       "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
       "target_section_id": "DLID-150tzdrybmq1"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクグループ-dlid-xbe5cg11v3b0",
+      "source_section_id": null,
+      "target_doc_id": "DLID-zehb6ge71vgb",
+      "target_section_id": "DLID-xbe5cg11v3b0"
     },
     {
       "check": {
@@ -196,7 +196,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 8,
+      "position": 7,
       "recorded_path": "../../forge/requirements/REQ-025_additive_development_spec.md#仕様の適用者への伝達-dlid-d6svge2n3372",
       "source_section_id": null,
       "target_doc_id": "DLID-8aaxgj88j28q",
@@ -209,7 +209,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -221,21 +221,15 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 1,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 15,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
-    {
-      "content_hash": "0b54a857f16f6d68156d96cf654fc95a0bf99da158afb59ee78209adb4c47c28",
-      "heading": "1.1 対象システムの性質",
-      "position": 2,
-      "section_id": "DLID-6xdw83pqqqba"
-    },
     {
       "content_hash": "1453309a3f34f7c6b410e20aed4652f194edd0baf23261dec158919387073a2f",
       "heading": "5. データ形式",
@@ -255,10 +249,22 @@
       "section_id": "DLID-ysyzrz04rbrk"
     },
     {
-      "content_hash": "428924929bc96f620a596457722dcf64d1adbca99f8a3147da421283a060b9f7",
+      "content_hash": "4487fee74a4ec864f0315a0112ac1b090affa8d40003fb3ef261ff396895a686",
+      "heading": "計画書の形式と更新",
+      "position": 13,
+      "section_id": "DLID-8qjc3qxbgw1e"
+    },
+    {
+      "content_hash": "560b1c72e54325e647269b61f51b3bac7ec3ce0b3739d934373de4c496310f9c",
       "heading": "任せる前の把握と準備",
       "position": 9,
       "section_id": "DLID-427vdzxqknre"
+    },
+    {
+      "content_hash": "58744e08d15669a5cfce66846c64ff39796518075e5efeebd668238ac5a559fa",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-53fx3y9qg52y"
     },
     {
       "content_hash": "5989c255b369a07339c0f61b052b0483a7fe6289e9550634f1d45e406461f535",
@@ -285,6 +291,12 @@
       "section_id": "DLID-nmdgxxj3d192"
     },
     {
+      "content_hash": "730520658cedf0fa6d30195f5884f9c39c5f334099b48a8e0c36faee84e1e9ab",
+      "heading": "1.1 対象システムの性質",
+      "position": 2,
+      "section_id": "DLID-6xdw83pqqqba"
+    },
+    {
       "content_hash": "785c3aa10971e08a5b5c8a922e0a21aade2dc743a62ec6c9f4a1dcad1eb9581d",
       "heading": "完了後の流れ",
       "position": 18,
@@ -297,22 +309,10 @@
       "section_id": "DLID-ppp5y146x3t9"
     },
     {
-      "content_hash": "972fbce52ebfe44286405a43c4f9426809d4f7ec37eda1e80ca7d979401f2db7",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-53fx3y9qg52y"
-    },
-    {
-      "content_hash": "a8d0615214d9c7ff78b8faca66191bc7328f5370958a7510a5ad22e866dfd59e",
-      "heading": "4. 機能要件",
-      "position": 5,
-      "section_id": "DLID-z2xm2exxq50j"
-    },
-    {
-      "content_hash": "a9511f191671183a4c66e6cfaf1ded8c18105240aa3b583d9aeae8671116818b",
-      "heading": "計画書の形式と更新",
-      "position": 13,
-      "section_id": "DLID-8qjc3qxbgw1e"
+      "content_hash": "93ec94515f0761f2b4a9be2263eb6e4d1faf94beb1e0278e28558573abd87cf9",
+      "heading": "REQ-034 start-implement 要件定義書",
+      "position": 0,
+      "section_id": "DLID-7s1g5943d217"
     },
     {
       "content_hash": "aacfc66edeb1bf8850c27eb50209235a0c3b0c9bcc12529c2b7c860883ad9ff6",
@@ -351,16 +351,16 @@
       "section_id": "DLID-76nggm5bpkce"
     },
     {
-      "content_hash": "cc97abb222e45106a8eab0f85284bf3171efe128d07311135945c75ee721ceb5",
-      "heading": "REQ-034 start-implement 要件定義書",
-      "position": 0,
-      "section_id": "DLID-7s1g5943d217"
-    },
-    {
       "content_hash": "db31d2e26141ccc67b79890cbd3ea01259c141c52d7c3e7340da83fbffcb2b67",
       "heading": "エラーの扱いと再実行",
       "position": 8,
       "section_id": "DLID-a6nwrzqgqeyn"
+    },
+    {
+      "content_hash": "db5a3975d7ec1316eb774f15aaddd959f5c1a5b69372a74ba96af28ce16ab68b",
+      "heading": "4. 機能要件",
+      "position": 5,
+      "section_id": "DLID-z2xm2exxq50j"
     },
     {
       "content_hash": "ecf5c1add158b672603fff2e02abcdede1676d585737a283c477c64c8fe017ca",
@@ -382,25 +382,26 @@
     }
   ],
   "summary": [
-    "タスクの選択と提示（優先度順、タスクグループのメンバーを一緒に選ぶ）",
-    "進行状態の保持と再開（実行中の印、前回の残りの確認）",
-    "エラーの扱いと再実行（失敗の状態、依存する実装済みタスクを未着手に戻す）",
-    "任せる前の把握と準備（必読文書、到達点と範囲外の導出）",
-    "完了の条件と最終確認（オーケストレータが受け入れ基準に照らして確認）",
-    "タスクグループの構成・実装済み・グループ単位のレビュー",
-    "レビューの依頼と結果の扱い、計画書の形式と更新",
-    "構造化データ（TaskContext・TaskResult）、並列実行、executor agent の制約",
-    "実装中の設計書・要件定義書の不変と、完了後の流れ（commit、merge の案内）",
-    "データ形式（Plan・Task・TaskContext・TaskResult の項目定義）"
+    "概要と課題: 中断後に再開できない、成果の正否を判断できない、実装とレビューの往復が多い、という課題の解決",
+    "タスクの選択と提示: 優先度順の選択、タスクグループの未着手メンバーの扱い、計画書が無い・実行可能なタスクが無い場合の終了",
+    "進行状態の保持と再開: 計画書に進行状態を持ち、書くのはオーケストレータだけ。実行中のタスクが残る場合の利用者への確認",
+    "エラーの扱いと再実行: 失敗の状態、依存するタスクの未着手への戻し、再実行は 1 回まで",
+    "任せる前の把握と準備: タスクの内容・必読文書・到達点と範囲外の把握、未コミット変更の確認",
+    "完了の条件と最終確認: 受け入れ基準と根拠の設計書・要件定義書に照らす確認、要件の完了の判定",
+    "タスクグループ: ビルドが通る単位、実装済みの状態、全メンバー実装後に 1 回のレビュー、まとめて完了",
+    "レビューの依頼と結果の扱い、計画書の形式と更新、構造化データの受け渡し、並列実行、executor agent の制約",
+    "完了後の流れ: commit の確認フロー、継続の確認、全タスク完了時の merge の案内",
+    "データ形式: Plan・Task・TaskContext・TaskResult・VerificationPlan・VerificationResult の定義"
   ],
   "tasks": [
     "/forge:start-implement の設計・実装・改修",
-    "実装計画書のタスクの選択・実行ロジックの実装",
-    "タスクの進行状態の保持と再開の実装",
-    "executor agent の制約・TaskResult の検査の設計",
-    "タスクグループの実装とレビューの運用",
-    "完了の最終確認と完了後の流れの設計",
-    "start-implement の設計書・計画書のレビュー"
+    "実装計画書のタスクの選択・進行状態の更新ロジックの実装",
+    "executor agent の制約・TaskResult の検査の実装",
+    "TaskContext の生成と必読文書の収集の実装",
+    "最終確認・完了判定・タスクグループの扱いの実装",
+    "失敗・中断からの再実行と状態遷移の設計",
+    "start-implement に関する要件・設計・テストのレビュー",
+    "完了後の commit と merge 案内の設計"
   ],
   "title": "REQ-034 start-implement 要件定義書"
 }

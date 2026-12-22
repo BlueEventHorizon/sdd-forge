@@ -6,7 +6,8 @@
 - ``find_dependency_violations`` — 依存の構造（自己依存・存在しないタスクへの依存・依存の循環）。
   計画書を知らない純関数であり、タスク ID から先行タスク ID の配列への対応だけを受け取る
 - ``inspect_plan`` — 計画書全体。上記に加え、実現する設計の節の識別子（``design_section_ids``）を
-  持たないタスクと、必読のフィールド（``required_documents``・``required_files``）の型を見る
+  持たないタスクと、必読のフィールド（``required_documents``・``required_files``）の型と、
+  タスクグループ内のビルド確認の配置（``build_check: on_group_complete`` は最終メンバーだけ）を見る
 
 要件漏れ・設計漏れ・計画漏れは、計画書だけでは求められない（要件と設計の対応は設計の節に
 直書きされた要件の識別子が持つ）ため、ここでは検査しない。
@@ -16,6 +17,12 @@
 
 終了コードを持つ操作入口は無い（import して使う関数だけを提供する）。
 """
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plan_contract import normalize_group_key  # noqa: E402
 
 
 def find_dependency_violations(dependencies):
@@ -122,6 +129,32 @@ def inspect_plan(plan):
                 )
 
     violations.extend(find_dependency_violations(dependencies))
+    violations.extend(_find_group_build_violations(tasks))
+    return violations
+
+
+def _find_group_build_violations(tasks):
+    """タスクグループの最終メンバー以外に ``build_check: on_group_complete`` を置いた違反を返す。
+
+    グループの途中のタスクはビルドが通らなくてよく、ビルドの確認はグループの最後のタスクで行う。
+    最終メンバーは、``tasks`` の並びで同じグループキーを持つ最後のタスクである。
+    """
+    members = {}
+    for task in tasks:
+        if not isinstance(task, dict) or not isinstance(task.get("group_id"), str):
+            continue
+        members.setdefault(normalize_group_key(task["group_id"]), []).append(task)
+
+    violations = []
+    for key, group in members.items():
+        for task in group[:-1]:
+            if task.get("build_check") == "on_group_complete":
+                task_id = task.get("task_id")
+                violations.append(
+                    f"{task_id} はグループ {key} の最終メンバーではないため、"
+                    "build_check に on_group_complete を指定できません"
+                    "（ビルドの確認はグループの最後のタスクに置く）"
+                )
     return violations
 
 

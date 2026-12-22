@@ -1,24 +1,24 @@
 {
-  "applied_hash": "c2c9f57f3a6c5ed7af21a1be97c7183249dfbb110ad2b833489a29a1d3010ea5",
-  "content_hash": "c2c9f57f3a6c5ed7af21a1be97c7183249dfbb110ad2b833489a29a1d3010ea5",
+  "applied_hash": "81f82a80e8e8d65aeacdf60af29c4051fb498b76f5561c11649f7c99a9399498",
+  "content_hash": "81f82a80e8e8d65aeacdf60af29c4051fb498b76f5561c11649f7c99a9399498",
   "doc_link_id": "DLID-dcec6pr177c9",
   "keywords": [
     "レビュー優先度",
-    "P1 ルール合致",
-    "P2 矛盾・齟齬",
-    "P3 不要な複雑化",
-    "severity",
+    "P1 P2 P3",
     "priority",
+    "severity",
     "重大度カタログ",
     "review_criteria",
-    "create_issue",
-    "グレーゾーン"
+    "当たる規定が無い問題",
+    "該当なし",
+    "グレーゾーン",
+    "evaluator"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/review_priorities_spec.md",
-  "purpose": "レビューが検出する観点の優先度体系（P1/P2/P3）と、severity・グレーゾーン判断の所在を定義し、/forge:review と各 review_criteria_*.md が参照する基底ポリシーを定める。",
+  "purpose": "レビューが検出する観点の優先度体系（P1/P2/P3）と、priority と severity の関係、severity の SoT、当たる規定が無い問題の扱い、review_criteria_*.md の固定構造を定める基底ポリシー。",
   "references": [
     {
       "check": {
@@ -74,6 +74,45 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-01xd440jn190"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-0gzkyaxt9ppf"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "document_style_guide.md#92-命名の考え方-dlid-2m0mmw13d0t9",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-2m0mmw13d0t9"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/scope_proportionality_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -97,6 +136,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-s1dhhaprgf1r",
       "target_section_id": "DLID-1aj260jem13f"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/scope_proportionality_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "scope_proportionality_spec.md#4-3点チェック-dlid-pnek4x1wd2zz",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1dhhaprgf1r",
+      "target_section_id": "DLID-pnek4x1wd2zz"
     }
   ],
   "sections": [
@@ -107,40 +159,34 @@
       "section_id": "DLID-qr4s774n83st"
     },
     {
-      "content_hash": "005742f7fc4dee311b98e15a9daa45a5caf47bbaa821d92bb90a0943b78feabd",
+      "content_hash": "01971a96726d69fb921b967996e5c60c655cbeed9f8e869161e38c075411111b",
+      "heading": "5.2 雛形",
+      "position": 23,
+      "section_id": "DLID-74v53724gygb"
+    },
+    {
+      "content_hash": "23aebde47629daacee3ead78e26a8caae71694878d549151453e3b80540a4d51",
+      "heading": "3.8 失効した棄却理由に基づく所見の除外 [MANDATORY]",
+      "position": 19,
+      "section_id": "DLID-pcef7rqe6c03"
+    },
+    {
+      "content_hash": "2c7ef965adabc3da5ebd185682574a45d09b00464c74f64d023a8ba61a7f44d6",
+      "heading": "3.6 criteria はグレーゾーン判定を持たない",
+      "position": 17,
+      "section_id": "DLID-z25d1bsqf8qd"
+    },
+    {
+      "content_hash": "2fea502a0ee2352c674f75381b0f67b4443dc4138950c86a3eaca912c45fc907",
       "heading": "2.5 重大度カタログ（該当なし） [MANDATORY]",
       "position": 10,
       "section_id": "dl-wkj9ww"
     },
     {
-      "content_hash": "018791ab2e68ca5fb793f060f003019d0363903c6347a3d0f508337321ba51b9",
-      "heading": "3.4 fix 判定の比例性確認",
-      "position": 15,
-      "section_id": "DLID-yk41pjxfgcd5"
-    },
-    {
-      "content_hash": "125bc35266c779a707be7ea309fd6d5b94cbf59b258b84f68ec5ce7653b8f8a1",
-      "heading": "3.7 委譲先 principles への全委譲",
-      "position": 18,
-      "section_id": "DLID-n9adsab2nngv"
-    },
-    {
-      "content_hash": "24fdf04e3f79803ef7c6e20d9c9689aaa63df341494cf4ba8c03b4ddc0db4d95",
-      "heading": "5. 各 `review_criteria_*.md` の構造",
-      "position": 21,
-      "section_id": "DLID-9dfa8447ntjx"
-    },
-    {
-      "content_hash": "2a4a4a8494513acf487832147baf6be7d94dbc3e802f9e6bbac88adca9701319",
-      "heading": "2.4 重大度カタログ（用語）",
-      "position": 9,
-      "section_id": "DLID-bqrt4frqaxj4"
-    },
-    {
-      "content_hash": "2bca8a7e85214894c9b583c51cffc156f86bde2a9f621b5d7e32a8c44973da30",
-      "heading": "3.3 固有 perspective の追加禁止",
-      "position": 14,
-      "section_id": "DLID-x55k5ab6ns31"
+      "content_hash": "304aa0b816386a3e7a2907a5f4460345bcf5528f3be23398f22e20017b66edfe",
+      "heading": "2.1 独立軸であることの帰結",
+      "position": 6,
+      "section_id": "DLID-gtvyehhndc09"
     },
     {
       "content_hash": "35b30ad656ad832d33ae334b7f8788755fbdb77af9c23edcdf5f61ddbc011cf0",
@@ -149,52 +195,22 @@
       "section_id": "DLID-jk648d68gm0v"
     },
     {
-      "content_hash": "46ff4152a3451a82a089120c2c1e73ce419065b014bd7e598c932fbe84dbafbb",
-      "heading": "3.6 criteria はグレーゾーン判定を持たない",
-      "position": 17,
-      "section_id": "DLID-z25d1bsqf8qd"
+      "content_hash": "49afec17422a285c53f5dfdd04a9186c288519bc3608e6810f0ecb8f7956c1c1",
+      "heading": "5. 各 `review_criteria_*.md` の構造",
+      "position": 21,
+      "section_id": "DLID-9dfa8447ntjx"
     },
     {
-      "content_hash": "4b6ee7e28586451c9c7c394af13d41a126e857fb3eae4a1762bdba59d4639fc8",
-      "heading": "5.3 複数 SoT 間の優先順位",
-      "position": 24,
-      "section_id": "DLID-g8682pfvd8mq"
-    },
-    {
-      "content_hash": "55b57c0904c61f943c8900d10fb6a0b6ef56b78560496b7072a07bd80977d7b1",
+      "content_hash": "4a49f0ed00949789321a92ac46281fb5128281208fe895233195ed661a25e6fe",
       "heading": "レビュー優先度仕様",
       "position": 0,
       "section_id": "DLID-93gfsh8hwgxw"
     },
     {
-      "content_hash": "590173baedb0cd63ae0204451d2c16fc1f7ee99e9bac81bf1a90a82e5924b59a",
-      "heading": "4. `recommendation: create_issue` の判定 3 条件",
-      "position": 20,
-      "section_id": "DLID-87csh9eqpyq5"
-    },
-    {
-      "content_hash": "62b7b92e5257eeb3cd518db7bcc95407d9b2caa1457b8a9b56afa5cc5cb229ec",
-      "heading": "3.8 失効した棄却理由に基づく所見の除外 [MANDATORY]",
-      "position": 19,
-      "section_id": "DLID-pcef7rqe6c03"
-    },
-    {
-      "content_hash": "6767ab4299cc987a22dcfe6422967a508d79477d582a30bace1638f576d3c74d",
-      "heading": "2. priority と severity の関係",
-      "position": 5,
-      "section_id": "DLID-wnmqm1t1ewam"
-    },
-    {
-      "content_hash": "6afb6ce7c982a027cc849a7f7cc46b94d7fb91258f91ae5b36c94b372f6f9844",
-      "heading": "5.2 雛形",
-      "position": 23,
-      "section_id": "DLID-74v53724gygb"
-    },
-    {
-      "content_hash": "78d26cfac21569d63156bcf5568fb87ccc160e977e4a2db42916ec4a653c95e2",
-      "heading": "2.1 独立軸であることの帰結",
-      "position": 6,
-      "section_id": "DLID-gtvyehhndc09"
+      "content_hash": "7f0f24702cd5d16c1bca0a1e2e58cbf742784008ed8c131ebf208aea034b061c",
+      "heading": "5.3 複数 SoT 間の優先順位",
+      "position": 24,
+      "section_id": "DLID-g8682pfvd8mq"
     },
     {
       "content_hash": "7f1d1ba25431181d6ec28eec71610ccb421d3b4256db027d7a99e5a2536d054a",
@@ -203,10 +219,10 @@
       "section_id": "DLID-rj1rrdrbnbce"
     },
     {
-      "content_hash": "8e029698edaaeffe2eef2256f966b3d84cdf9a70d48a36cb8f479bf2e7a98d0c",
-      "heading": "5.4 廃止セクション",
-      "position": 25,
-      "section_id": "DLID-91qfqn0je7dj"
+      "content_hash": "8d5471dfe55fd37f5bbaa022e3301fb94986accb3899a86712530fa70eded42f",
+      "heading": "3.3 固有 perspective の追加禁止",
+      "position": 14,
+      "section_id": "DLID-x55k5ab6ns31"
     },
     {
       "content_hash": "9eeed5eaa80e959943c8db9c2c3e7f2a244811316f29939e88bf83690b7f0dda",
@@ -215,16 +231,46 @@
       "section_id": "DLID-9j8q184jn9r3"
     },
     {
-      "content_hash": "9f9dbd89b54aa0e145bd2256f5158084b826d745cc7c3f88e90b98f413e75f33",
+      "content_hash": "a1b2fcb88eb405d961871d20a8a0f45cce4dfc91eb2663d8dd7eff8ed1c8407f",
+      "heading": "4. 当たる規定が無い問題の扱い",
+      "position": 20,
+      "section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "content_hash": "b5cc0fa7972aa0f71d5ecfdad49fb336874c4327c2cff40203de007dff3b212b",
+      "heading": "2.4 重大度カタログ（用語）",
+      "position": 9,
+      "section_id": "DLID-bqrt4frqaxj4"
+    },
+    {
+      "content_hash": "c1c7b8624234c3cc03eabeea2fe0bfa168a7de1db22c92cafd6b15a98abe1903",
+      "heading": "5.4 持たないセクション",
+      "position": 25,
+      "section_id": "DLID-91qfqn0je7dj"
+    },
+    {
+      "content_hash": "cda9e273092edb58c8f1802b4437a5677416762000cb181ed317d3cca56897f9",
+      "heading": "5.1 固定 3 セクション",
+      "position": 22,
+      "section_id": "DLID-s1h8q4608gs8"
+    },
+    {
+      "content_hash": "ce8374184aa92627d56beb2c2b7f71beb77174ed18cb7d0bd5f19107c8540b38",
       "heading": "1. 優先度の定義",
       "position": 1,
       "section_id": "DLID-wempzfyz1xpn"
     },
     {
-      "content_hash": "af2f00250eacc228ecaea956517276f75c871ae3910fcb13e40b855868bec268",
-      "heading": "5.1 固定 3 セクション",
-      "position": 22,
-      "section_id": "DLID-s1h8q4608gs8"
+      "content_hash": "d7173e34e7014a7f36d8551053ec59f760e5ec64f191fd12887fd0d1ec55f228",
+      "heading": "2.3 重大度カタログ（文書参照）",
+      "position": 8,
+      "section_id": "DLID-dg3kght5a0w7"
+    },
+    {
+      "content_hash": "db9312ab8c76effdc300db2b6aadf878224b83cc49ae3ca92f77a078f0ecb911",
+      "heading": "2.2 severity の SoT は委譲先 principles [MANDATORY]",
+      "position": 7,
+      "section_id": "DLID-f90s4ys839cy"
     },
     {
       "content_hash": "e5e4d545069636b9e2c90566f8eaf384659218edd2716fc1e59d3a2764782a69",
@@ -233,16 +279,22 @@
       "section_id": "DLID-62ay4x1bapwe"
     },
     {
-      "content_hash": "ed13221a427eeec1c4a31b3f5383a6d77c575582fe004cae0a6e4c98cafefa87",
-      "heading": "3. 除外規定",
-      "position": 11,
-      "section_id": "DLID-3gaw83h5yamm"
+      "content_hash": "f36a56ae9cf6a07b7eeafcf9215cd99a4adcf1bb0b4fe210123866031250f933",
+      "heading": "3.4 妥当とする前の比例性確認",
+      "position": 15,
+      "section_id": "DLID-yk41pjxfgcd5"
     },
     {
-      "content_hash": "f21dcf51e21d05bf99ec7fa0e373eba294924d8811969293615f608274e2fd1f",
-      "heading": "2.2 severity の SoT は委譲先 principles [MANDATORY]",
-      "position": 7,
-      "section_id": "DLID-f90s4ys839cy"
+      "content_hash": "f491adfdaaabef7ef94c7d7399331ae66a6a1419e9d5a5c1e1ae8a2475459a85",
+      "heading": "2. priority と severity の関係",
+      "position": 5,
+      "section_id": "DLID-wnmqm1t1ewam"
+    },
+    {
+      "content_hash": "f5b1e6db8155859562b426b42ae53685a18434ba9e0ed492a9b8a404369599a3",
+      "heading": "3.7 委譲先 principles への全委譲",
+      "position": 18,
+      "section_id": "DLID-n9adsab2nngv"
     },
     {
       "content_hash": "fa38a59b96d0c7909e146cbdee1ea1b0639e3a5bd1af10ba1ea7f3b8e7c27eb2",
@@ -251,31 +303,30 @@
       "section_id": "DLID-99g21wcqe1et"
     },
     {
-      "content_hash": "ffae88aa959671ad394a271c8c8f0f4a3443d9f266d71955b709c9c27ba8e381",
-      "heading": "2.3 重大度カタログ（文書参照）",
-      "position": 8,
-      "section_id": "DLID-dg3kght5a0w7"
+      "content_hash": "fb0ea4410e11ef7edc1a48fcd94b4f164d12a8b6a5098b36f54d3354e3e6ae32",
+      "heading": "3. 除外規定",
+      "position": 11,
+      "section_id": "DLID-3gaw83h5yamm"
     }
   ],
   "summary": [
-    "優先度の定義: P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化",
-    "priority（観点の出所）と severity（修正緊急度）は独立した二軸であること",
-    "severity の SoT は委譲先 principles の重大度カタログであること",
+    "優先度 P1（ルール合致）・P2（矛盾・齟齬）・P3（不要な複雑化）の定義と判定方法",
+    "priority（観点の出所）と severity（修正の緊急度）が独立した二軸であること",
+    "severity の SoT が委譲先 principles の重大度カタログであること",
     "文書参照の重大度カタログ（§2.3）と用語の重大度カタログ（§2.4）",
-    "該当区分が無いときに転記する重大度カタログ（該当なし、§2.5）",
-    "除外規定: P2/P3 の対象外、固有 perspective の追加禁止、fix 判定の比例性確認",
-    "criteria は severity とグレーゾーン判定を持たず、principles へ全委譲すること",
-    "失効した棄却理由に基づく所見の除外（ADR を根拠にする際の確認と DLID の記録）",
-    "recommendation: create_issue の判定 3 条件",
-    "各 review_criteria_*.md の固定 3 セクション構造と雛形"
+    "カタログに当たる区分が無いときの severity を定める該当なしカタログ（§2.5）",
+    "除外規定：P2・P3 の対象外、固有 perspective の追加禁止、比例性確認、criteria が severity とグレーゾーン判定を持たないこと",
+    "失効した棄却理由（ADR）に基づく所見の除外と、根拠 ADR の DLID の記録",
+    "当たる規定が無くても対象に実在する問題を指摘として扱う方針（§4）",
+    "review_criteria_*.md の固定 3 セクション構造（SSOT参照・チェック順・判定ルール）と雛形"
   ],
   "tasks": [
+    "/forge:review の実施と reviewer・evaluator の判定",
     "review_criteria_*.md の新規作成・改訂",
-    "/forge:review での finding の priority・severity の付与",
-    "evaluator による finding の評価と recommendation の判定",
-    "重大度カタログの追加・改訂",
-    "create_issue 起票の可否判断",
-    "ADR を根拠にした所見の取捨選択"
+    "レビュー所見の severity 決定と評価への転記",
+    "当たる規定が無い問題を所見・評価にする判断",
+    "文書参照・用語の違反の重大度判定",
+    "ADR を根拠にした所見の取捨判断"
   ],
   "title": "レビュー優先度仕様"
 }

@@ -474,8 +474,8 @@ class WithRealWritersTest(unittest.TestCase):
         self.assertTrue(any("target_unreadable" in e for e in payload["errors"]))
 
 
-class AllTargetShapesIntegrationTest(unittest.TestCase):
-    """DES-084 §7 統合テスト: targets の 3 形（paths / base_branch / diff）すべてで一連が成立する。
+class PublishToSealedFindingsIntegrationTest(unittest.TestCase):
+    """統合テスト: 依頼の公開から所見の封緘と読み出しまでの一連が成立する。
 
     review_id の生成と依頼の公開 → パスの解決と JSON の直接読み出し → 所見の書き出しと封緘
     → 結果のパスの解決と JSON の直接読み出し、を subprocess で連鎖して確かめる。
@@ -493,8 +493,6 @@ class AllTargetShapesIntegrationTest(unittest.TestCase):
         # (名前, 公開の引数, 依頼の targets が持つべき形)
         self.shapes = [
             ("paths", ["--paths", str(self.doc)], [{"paths": [str(self.doc)]}]),
-            ("base_branch", ["--base-branch", "main"], [{"base_branch": "main"}]),
-            ("diff", ["--diff"], [{"diff": {}}]),
         ]
 
     def publish(self, args):

@@ -1,23 +1,32 @@
 {
-  "applied_hash": "7b634212b0432a1cf47528e6cc15b8c3f8a218a851b4305aeb4913e04ac25036",
-  "content_hash": "7b634212b0432a1cf47528e6cc15b8c3f8a218a851b4305aeb4913e04ac25036",
+  "applied_hash": "7a2dd8aa7808ff45d2998023a3877ef8833d5ffdda8deacea8b21e46768b23a4",
+  "content_hash": "7a2dd8aa7808ff45d2998023a3877ef8833d5ffdda8deacea8b21e46768b23a4",
   "doc_link_id": "DLID-mmxpd4dms815",
   "keywords": [
-    "document types",
-    "format.md",
-    "principles_spec.md",
+    "文書型",
+    "役割分担",
+    "*_format.md",
+    "*_principles_spec.md",
     "SKILL.md",
     "review_criteria",
-    "single source of truth",
-    "forge distributables"
+    "基本形",
+    "規範本体",
+    "開発ルール",
+    "1 文書 1 種類"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/rules/forge_document_type_roles.md",
-  "purpose": "Development rule defining which kind of file in forge distributables holds which content, so format, principles, procedure, and criteria documents are not mixed.",
+  "purpose": "forge の plugins/forge/ 配下の規範文書について、どの種類のファイルに何を書くかを定める開発ルール。ファイル種別ごとの役割分担を示し、規範と手順の混在を防ぐ。",
   "references": [],
   "sections": [
+    {
+      "content_hash": "5123584ff499848c5074088aa0c7f24ed03b7a2ff7d705690bdb7c5a6f062ca5",
+      "heading": "forge 配布物の文書型と役割",
+      "position": 0,
+      "section_id": "DLID-k1q2nnbpqn3a"
+    },
     {
       "content_hash": "821faf3919c63a351ffacca43e190d72fe7f980034b7342149de49973e23ab8f",
       "heading": "原則",
@@ -25,34 +34,31 @@
       "section_id": "DLID-haj9w93wa939"
     },
     {
-      "content_hash": "a6cfa3880c176f30e16a9166b5c9d9964d935be3365986317f4cfa911c944de9",
+      "content_hash": "9e4bb4d618ca8ca3090c073a2411f646e140a1ea33f99cff0cd8464084c085c2",
       "heading": "基本形",
       "position": 1,
       "section_id": "DLID-f2vrcw9pczc5"
-    },
-    {
-      "content_hash": "b79215da7bf9f7954cc771354feba7d0d0259fdad431a07edb5fcdaa68d35495",
-      "heading": "forge 配布物の文書型と役割",
-      "position": 0,
-      "section_id": "DLID-k1q2nnbpqn3a"
     }
   ],
   "summary": [
-    "Basic forms table mapping file types to what they contain and exclude",
-    "*_format.md holds structures, templates, and naming schemes",
-    "*_principles_spec.md holds principles, prohibitions, criteria, and severity catalogs",
-    "SKILL.md and procedure documents hold flows, phases, steps, and branches",
-    "criteria/review_criteria_*.md holds matching order, delegation lists, and finding handling conditions",
-    "Documents with a suffix follow its basic form",
-    "One document should hold one kind of content",
-    "Normative text lives in one place and is referenced, not restated"
+    "開発者が遵守する開発ルールであり、配布物ではない",
+    "基本形を定めるもので、すべての文書がいずれかに当てはまる必要はない",
+    "*_format.md は構造・テンプレート・識別子や命名の体系を書き、原則・判断基準・実行手順は書かない",
+    "*_principles_spec.md は原則・規範・禁止事項・判断基準・重大度カタログを書き、テンプレート・実行手順は書かない",
+    "SKILL.md と SKILL が読む手順文書はフロー・Phase・実行手順・分岐を書き、規範本体は書かない",
+    "criteria/review_criteria_*.md は照合順序・委譲先の一覧・観点の切り分け・評価の切替条件を書き、規範本体の再掲はしない",
+    "接尾辞を持つ文書はその基本形に従う",
+    "1 文書 1 種類を基本とする",
+    "規範の本文は 1 か所に置き、SKILL や criteria は参照する"
   ],
   "tasks": [
-    "Creating a new normative document under plugins/forge",
-    "Deciding where to place a rule, template, or procedure",
-    "Reviewing documents for mixed concerns",
-    "Writing or editing SKILL.md procedures",
-    "Writing review criteria documents"
+    "forge 配布物の規範文書の新規作成",
+    "規範文書の記述内容の置き場所の判断",
+    "*_format.md の執筆・改訂",
+    "*_principles_spec.md の執筆・改訂",
+    "SKILL.md の執筆・改訂",
+    "review_criteria の執筆・改訂",
+    "文書のレビュー"
   ],
   "title": "forge 配布物の文書型と役割"
 }

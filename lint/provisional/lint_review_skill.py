@@ -57,7 +57,7 @@ class ReviewSkillTest(unittest.TestCase):
         self.assertIn("本体が単独で打ち切らない", self.step7)
 
     def test_unfixable_open_findings_are_confirmed_with_the_user_before_ending(self):
-        """対応できるものが無い（ドロップ・位置未確定のみ）ときも、本体が単独で終えない（REQ-029 FNC-318）。"""
+        """対応できるものが無い（ドロップ・位置未確定のみ）ときも、本体が単独で終えない（REQ-029「レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる」）。"""
         start = self.step7.index("**対応できるものが無い**")
         bullet = self.step7[start : self.step7.index("- **残りが軽微**", start)]
         self.assertIn("AskUserQuestion", bullet)

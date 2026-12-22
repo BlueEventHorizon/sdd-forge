@@ -353,7 +353,7 @@ sequenceDiagram
 | ---------------------- | --------------------------------------------- | ----------------------------------------- |
 | 単一責務モジュール構成 | `plugins/forge/scripts/plan/plan_contract.py` | `agenda_schema.py` のモジュール構成の参考 |
 
-[DLID-p668xr30n7my]: ../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my "e553b83f4a83 DLID-p668xr30n7my"
+[DLID-p668xr30n7my]: ../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my "fa3105e95053 DLID-p668xr30n7my"
 [des-077]: DES-077_agenda_display_design.md "0e895f72d12a DLID-8s8p9ah1hyry"
 [DLID-mpxqmkdqyk0g]: ../requirements/REQ-019_agenda_record.md#ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g "e854b2f3d412 DLID-mpxqmkdqyk0g"
 [DLID-h3hyw6q2h0k3]: DES-077_agenda_display_design.md#31a-重大度は絵文字ではなくパステル配色--テキストラベルで表す-dlid-h3hyw6q2h0k3 "961768e60289 DLID-h3hyw6q2h0k3"
@@ -369,4 +369,4 @@ sequenceDiagram
 [DLID-kr6q98nabe64]: ../requirements/REQ-021_agenda_display.md#提示と記録の一致-dlid-kr6q98nabe64 "597bd81b281f DLID-kr6q98nabe64"
 [DLID-stbrje0y3bn2]: ../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2 "b5f6193cb974 DLID-stbrje0y3bn2"
 [DLID-y6qky6vadxwn]: ../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn "fcba995ba6fd DLID-y6qky6vadxwn"
-[req-019]: ../requirements/REQ-019_agenda_record.md "dfa47f1a626c DLID-0868m80sm7hy"
+[req-019]: ../requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"

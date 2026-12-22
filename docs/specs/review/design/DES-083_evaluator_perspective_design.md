@@ -16,7 +16,7 @@ evaluator が評価を書くまでと、本体が所見・評価を読んで吟�
 | 作業 | 対象のすべてを読み、問題が無いかを探す | 対象のすべてを読み、**所見の当否を判定**し、見落としを新規に指摘する                         | §4.1 |
 | 出力 | 所見（finding）                        | **評価（evaluation）**。evaluator が確定させた問題の定義であり、所見とは 1 対 1 に対応しない | §5   |
 
-本書の流れ（S10〜S20）は、**1 つの単位についての流れ**として読む。単位が複数あるとき、S10 は単位ごとに独立して（その単位の reviewer の完了を受けしだい）行い、S19 は全単位について行い、S15・S16 は全単位の結果を `resolve_units.py` が一括で判定し、S17・S18 は全単位の評価を統合した集合に対して行い、S20 は全単位と単位の一覧の保持物を削除する（[DES-066 §3.12][des-066-s3-12]〜[§3.16][des-066-s3-16]）。evaluator の契約（受け取るもの・書き出すもの・終了の値）は、単位が 1 つでも複数でも同じである。
+本書の流れ（S10〜S20）は、**1 つの単位についての流れ**として読む。単位が複数あるとき、S10 は単位ごとに独立して（その単位の reviewer の完了を受けしだい）行い、S19 は全単位について行い、S15・S16 は全単位の結果を `resolve_units.py` が一括で判定し、S17・S18 は全単位の評価を統合した集合に対して行い、S20 は全単位と単位の一覧の保持物を削除する（[DES-066 §3.12][dl-j5avhh]〜[§3.16][dl-89vqzr]）。evaluator の契約（受け取るもの・書き出すもの・終了の値）は、単位が 1 つでも複数でも同じである。
 
 **読んだ結果で作るものが異なる。** reviewer も evaluator も対象のすべてを読む。reviewer は所見を作り、evaluator は所見の当否を判定して見落としを新規に指摘する。**評価は所見の写しではなく、問題の再定義である。** 所見のとおり成立するなら、評価はその旨を述べる。複数の所見が 1 つの原因から出ているなら 1 件の評価に束ね、1 つの所見が別々の問題を含むなら複数の評価に分ける。
 
@@ -30,7 +30,7 @@ evaluator が評価を書くまでと、本体が所見・評価を読んで吟�
 
 ## 2. シーケンス DLID-k8330d17mc44
 
-evaluator の区間と、本体が所見・評価を扱う区間（S10〜S18）、ラウンドの進行と保持物の削除（S19・S20）である。図の S 番号は [DES-084 §2][des-084-s2] と同じである。S5〜S19 はラウンドごとに繰り返し、S5〜S9 は reviewer の区間である。S10・S17・S18 は script を呼ばない（AI の判断、または起動である）。「書く」は script が JSON を書く処理、「直接読む」は AI が JSON を読む処理で、どちらも自分の処理である。
+evaluator の区間と、本体が所見・評価を扱う区間（S10〜S18）、ラウンドの進行と保持物の削除（S19・S20）である。図の S 番号は [DES-084 §2][DLID-0vngzm7zyfx6] と同じである。S5〜S19 はラウンドごとに繰り返し、S5〜S9 は reviewer の区間である。S10・S17・S18 は script を呼ばない（AI の判断、または起動である）。「書く」は script が JSON を書く処理、「直接読む」は AI が JSON を読む処理で、どちらも自分の処理である。
 
 ```mermaid
 sequenceDiagram
@@ -141,7 +141,7 @@ flowchart LR
     Body ==> JE
 ```
 
-- **共有の枠は、[DES-084 §3][des-084-s3] にも同じものを描く。** reviewer と evaluator の双方が使う script であり、図ごとに主体との関係を示すために両方の図へ描く。共有の枠の構成（どの script を含むか）を変えるときは、両方の図を同時に直す。
+- **共有の枠は、[DES-084 §3][DLID-wvq7y3ksxx2n] にも同じものを描く。** reviewer と evaluator の双方が使う script であり、図ごとに主体との関係を示すために両方の図へ描く。共有の枠の構成（どの script を含むか）を変えるときは、両方の図を同時に直す。
 
 ## 4. スキル・エージェント DLID-fpecg9brak42
 
@@ -153,13 +153,13 @@ flowchart LR
 
 次は [DES-084][des-084] が定めるものをそのまま適用する。
 
-| 事柄                                                 | 定めている箇所                                     |
-| ---------------------------------------------------- | -------------------------------------------------- |
-| `review_id`・`round_number` による受け渡しと、置き場 | [DES-084 §5.1][des-084-s5-1]                       |
-| 基本の script の一覧と、共通の約束                   | [DES-084 §6.1][des-084-s6-1]・[§6.6][des-084-s6-6] |
-| `finding_id` の採番                                  | [DES-084 §5.5][des-084-s5-5]、本書 §5.2            |
-| 終了の値と成否                                       | [DES-084 §5.4][des-084-s5-4]                       |
-| target 種別の判定と、種別ごとに読む文書              | [DES-084 §4.2][des-084-s4-2]・[§6.9][des-084-s6-9] |
+| 事柄                                                 | 定めている箇所                                               |
+| ---------------------------------------------------- | ------------------------------------------------------------ |
+| `review_id`・`round_number` による受け渡しと、置き場 | [DES-084 §5.1][DLID-h8dbr8frdfq0]                            |
+| 基本の script の一覧と、共通の約束                   | [DES-084 §6.1][DLID-jmxtvwpmaq9a]・[§6.6][DLID-ay2jzjm585n9] |
+| `finding_id` の採番                                  | [DES-084 §5.5][DLID-a41tadb2jvsq]、本書 §5.2                 |
+| 終了の値と成否                                       | [DES-084 §5.4][DLID-00ybm2nj7t3f]                            |
+| target 種別の判定と、種別ごとに読む文書              | [DES-084 §4.2][DLID-9g02qf2eewvf]・[§6.9][dl-bjp7y5]         |
 
 対象の読み方は同じである（対象のすべてを読む。下記「対象のすべてを読み、所見を判定する」）。`evaluator.md` が持つ項目は [REQ-026 evaluator の定義が持つ中身][DLID-047nk4rzb4gn] が定め、`reviewer.md` と並びは対応するが、中身が異なるのは「評価として何を述べるか」とメタ観点である。共通の規範の写しは定義が持つ。種別ごとの文書は `resolve_review_docs.py` が返す一覧を、所見の有無によらずすべて読む。`resolve_review_docs.py` へは、対象の全件のパスを 1 回で渡す。evaluator のラッパーは、第 1 引数に `${CLAUDE_PROJECT_DIR}` を置く。
 
@@ -171,7 +171,7 @@ evaluator の定義には次の項目を置く（DLID-047nk4rzb4gn）。
 
 | 持つもの                                    | 内容                                                                                                                                                                        |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| script の呼び方                             | `evaluator_*` のラッパー 3 本と `resolve_review_docs.py`（[DES-084 §6.9][des-084-s6-9]）                                                                                    |
+| script の呼び方                             | `evaluator_*` のラッパー 3 本と `resolve_review_docs.py`（[DES-084 §6.9][dl-bjp7y5]）                                                                                       |
 | 入力の各項目の扱い                          | 依頼の項目が何であり、どう扱うか。所見をどう読むか（下記）                                                                                                                  |
 | 対象の読み方                                | 所見の有無によらず、対象のすべてを読む（下記）                                                                                                                              |
 | target 種別の判定基準と、種別ごとに読む文書 | reviewer と同じ構成（共通の規範の写し＋一覧 script。[REQ-027 対象ごとに target 種別を判定する][DLID-e5f36xyzh6me]・[REQ-027 target 種別ごとに扱う文書][DLID-61hb0xx1e7p1]） |
@@ -182,10 +182,10 @@ evaluator の定義には次の項目を置く（DLID-047nk4rzb4gn）。
 
 evaluator は、依頼と reviewer が返した所見を読む。専用の入力ファイルを持たない（DLID-bgse98q4gaj3）。
 
-| 直接読むもの | 構成                                                                                                                             |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| 依頼         | 依頼（[DES-084 §5.2][des-084-s5-2]。[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）                                                    |
-| 所見         | 所見の結果（[DES-084 §5.3][des-084-s5-3]。[REQ-029 finding の構成][DLID-ef3qz6ph0ewg]・[REQ-029 結果の構成][DLID-egkqafq162sq]） |
+| 直接読むもの | 構成                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 依頼         | 依頼（[DES-084 §5.2][DLID-c44w3621c3ve]。[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）                                                    |
+| 所見         | 所見の結果（[DES-084 §5.3][DLID-dxmkn50sg9df]。[REQ-029 finding の構成][DLID-ef3qz6ph0ewg]・[REQ-029 結果の構成][DLID-egkqafq162sq]） |
 
 `evaluator_resolve_inputs` に `review_id` と `round_number` を渡すと、2 つの絶対パス（`request`、`findings`）が 1 回で返る。依頼と所見は常に対で要るので、2 回に分けない。所見が正常に終えていなければ（`exit` が `"0"` でなければ）どちらのパスも返らず、evaluator は評価に入れない。
 
@@ -197,12 +197,12 @@ evaluator はラウンドごとに 1 回起動される。読み書きするの�
 
 reviewer と同じ材料（対象・target 種別・観点文書）を、同じ範囲（対象のすべて）で読む。使い道が異なる。
 
-| 主体      | 読んだ材料を何に使うか                                                               |
-| --------- | ------------------------------------------------------------------------------------ |
-| reviewer  | 対象が規範に反していないかを探し、反していれば所見にする                             |
-| evaluator | 所見が規範と対象の実態に照らして成立するかを判定し、確定させた問題と根拠を評価に書く |
+| 主体      | 読んだ材料を何に使うか                                                                                                                              |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| reviewer  | 対象に問題が無いかを探し、あれば所見にする（規範への違反と、当たる規定が無くても対象に実在する問題）                                                |
+| evaluator | 所見が規範と対象の実態に照らして成立するかを判定し、確定させた問題と根拠を評価に書く。当たる規定が無いことだけを理由に退けない（DLID-yt8pafsnntw9） |
 
-対象は、依頼の `paths`（持ち分）である。持ち分は、所見の有無によらず全文読む。依頼の `references` には、プロジェクトの規範と、持ち分に関連する文書の両方が載る。いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。所見の当否を確かめるときに、規範と関連文書の該当箇所を読む。evaluator は関連文書を自分で探さない。新規に指摘する所見の位置は、持ち分の中に限る（[DES-084 §4.2][des-084-s4-2]）。
+対象は、依頼の `paths`（持ち分）である。持ち分は、所見の有無によらず全文読む。依頼の `references` には、プロジェクトの規範と、持ち分に関連する文書の両方が載る。いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。所見の当否を確かめるときに、規範と関連文書の該当箇所を読む。evaluator は関連文書を自分で探さない。新規に指摘する所見の位置は、持ち分の中に限る（[DES-084 §4.2][DLID-9g02qf2eewvf]）。
 
 evaluator が対象と観点文書を読むのは、所見の当否を自ら確かめ、見落としを見つけるためである。読まずに判定すれば、reviewer の主張を追認するか退けるかを根拠なく決めることになり、独立評価にならない。
 
@@ -210,12 +210,12 @@ evaluator が対象と観点文書を読むのは、所見の当否を自ら確�
 
 所見の有無によらず、`targets` が指す対象のすべてを全文読む（dl-4rtbj6）。読む範囲を所見が決めない。何が重要かは読む前には決められないため、読む対象を絞らない。reviewer と同じ対象を読み直すことは重複ではなく、独立した検証のために必要なことである（[REQ-026 evaluator の定義が持つ中身][DLID-047nk4rzb4gn]・[REQ-026 evaluator が評価として返すもの][DLID-4cwy5kqnhnv0]）。
 
-| 手順 | 内容                                                                                                                     |
-| ---- | ------------------------------------------------------------------------------------------------------------------------ |
-| 1    | 対象のすべてを全文読む。ファイルごとに target 種別を判定し（[DES-084 §4.2][des-084-s4-2]）、種別に対応する観点文書を読む |
-| 2    | 所見 1 件ごとに、`location` が指す箇所と、判断に要るだけの周辺を読み直す。所見が規範を名指ししていれば、その規範も読む   |
-| 3    | 所見の主張が、読んだ規範と読んだ実態に照らして成立するかを判定する                                                       |
-| 4    | 所見が指していない問題があれば、新規に指摘する（下記）                                                                   |
+| 手順 | 内容                                                                                                                          |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1    | 対象のすべてを全文読む。ファイルごとに target 種別を判定し（[DES-084 §4.2][DLID-9g02qf2eewvf]）、種別に対応する観点文書を読む |
+| 2    | 所見 1 件ごとに、`location` が指す箇所と、判断に要るだけの周辺を読み直す。所見が規範を名指ししていれば、その規範も読む        |
+| 3    | 所見の主張が、読んだ規範と読んだ実態に照らして成立するかを判定する                                                            |
+| 4    | 所見が指していない問題があれば、新規に指摘する（下記）                                                                        |
 
 所見が指す箇所が読めないときは、エラーにしない。指摘が成立しないことを意味する判定材料であり、`invalid` または `misunderstanding` として評価する（[REQ-026 evaluator はエラー値を持たない][DLID-rsk8xcyqgs2d]）。所見が 0 件でも手順 1 と 4 を行い、新規に指摘するものが無いと確かめてから、評価を 0 件とする。
 
@@ -255,7 +255,7 @@ evaluator が対象と観点文書を読むのは、所見の当否を自ら確�
 
 reviewer が返した所見のどれとも対応しない問題を見つけたとき、evaluator はそれを新規の指摘として渡す（DLID-ydyn01vdpd85）。`evaluator_add_evaluation --new` を使う。
 
-- **採番は script が行う。** `--new` を付けると、script が次の `finding_id` を採り（[DES-084 §5.5][des-084-s5-5]、本書 §5.2）、その評価の `finding_ids` に加える。evaluator は番号を渡さない。
+- **採番は script が行う。** `--new` を付けると、script が次の `finding_id` を採り（[DES-084 §5.5][DLID-a41tadb2jvsq]、本書 §5.2）、その評価の `finding_ids` に加える。evaluator は番号を渡さない。
 - **束ねる:** `--findings` を併せて渡すと、その評価は reviewer の所見も引く。reviewer が挙げていない共通原因を新規指摘し、既存の所見をそれに束ねる場合である（[REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 1 つ目のメタ観点）。
 - **位置:** 新規指摘の番号を含む評価は、`--location` を必須とする（[REQ-029 evaluation の構成][DLID-a2ppgaywcmds]）。含まない評価は、`--location` を持てない。採番済みの新規指摘を、別の評価が `--findings` で引く場合も、その評価は `--location` を必須とする。
 - **`disposition`:** `--new` の評価は `valid` とする（[REQ-026 evaluator は reviewer の見落としを新規に指摘できる][DLID-ydyn01vdpd85]）。`severity`・`basis`・`confidence`・`fix_confident` も渡す。
@@ -265,13 +265,14 @@ reviewer が返した所見のどれとも対応しない問題を見つけた�
 
 評価は、evaluator が確定させた問題の定義である。本体は最終決定者として、この評価を吟味する（本書 §4.2）。したがって、`evaluator.md` は `reason` に次を書かせる。
 
-| 場面                                                    | `reason` に書くこと                                                    |
-| ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 所見のとおり成立する                                    | その旨と、確かめた根拠                                                 |
-| 所見を書き直す（原因や範囲が異なる）                    | 書き直した問題を先に書き、続けて根拠                                   |
-| 複数の所見を束ねる                                      | 共通の原因と、束ねる理由                                               |
-| 1 つの所見を複数の評価に分ける                          | なぜ分けるか。この評価が所見のどの部分の問題か。ほかの評価とどう違うか |
-| 退ける（`invalid`・`misunderstanding`・`out_of_scope`） | 退ける根拠（どの文書のどこ、対象の実態のどこ）                         |
+| 場面                                                                | `reason` に書くこと                                                                       |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 所見のとおり成立する                                                | その旨と、確かめた根拠                                                                    |
+| 所見を書き直す（原因や範囲が異なる）                                | 書き直した問題を先に書き、続けて根拠                                                      |
+| 複数の所見を束ねる                                                  | 共通の原因と、束ねる理由                                                                  |
+| 1 つの所見を複数の評価に分ける                                      | なぜ分けるか。この評価が所見のどの部分の問題か。ほかの評価とどう違うか                    |
+| 退ける（`invalid`・`misunderstanding`・`out_of_scope`）             | 退ける根拠（どの文書のどこ、対象の実態のどこ）                                            |
+| 当たる規定がどの規範文書にも無いが、問題が対象に実在する（`valid`） | 当たる規定が無いこと、探した規範文書、何がなぜ問題かを、対象の事実で（DLID-yt8pafsnntw9） |
 
 確定させた問題を先に書くのは、本体が評価だけを読んで、何を直すかを理解できるようにするためである。
 
@@ -279,12 +280,12 @@ reviewer が返した所見のどれとも対応しない問題を見つけた�
 
 `evaluator.md` は、次の 4 つの値の付け方を持つ（[REQ-029 evaluation の構成][DLID-a2ppgaywcmds]）。
 
-| 値              | 付け方                                                                                                                                                                                                                                                         |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `severity`      | evaluator の主観で決めない。その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md][review-priorities-spec] §2.2）。推測で割り当てない。`disposition` の値によらず必須                                                         |
-| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いときは、同文書 §2.5 を指して `minor` を転記する。`disposition` の値によらず必須。script が、文書・見出し・節の表の `severity` の行の実在を書く時点で確かめる（§6.2） |
-| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                                                                               |
-| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                                                                           |
+| 値              | 付け方                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `severity`      | その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。推測で割り当てない。当たる規定が無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、問題の影響で選ぶ。`disposition` の値によらず必須。退ける評価（`invalid`・`misunderstanding`・`out_of_scope`）と `flawed_premise` の評価では、所見の主張が成立したとした場合に当たる区分を、同じ手順で選ぶ |
+| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いとき、および当たる規定が無い問題では、[review_priorities_spec.md §2.5][dl-wkj9ww] を指す。`disposition` の値によらず必須。script が、文書・見出し・節の表の `severity` の行の実在を書く時点で確かめる（§6.2）                                                                                                                          |
+| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                                                                                                                                                                                                                                                 |
+| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                                                                                                                                                                                                                                             |
 
 `confidence` と `fix_confident` は `valid` の評価だけが持つ。対象が違うので混ぜない（指摘は正しいが直し方が分からない、を表せるようにする）。
 
@@ -304,7 +305,7 @@ evaluator が挙げうるエラー値は無い（DLID-rsk8xcyqgs2d）。`evaluat
 
 ### 4.2 本体（所見と評価を扱う仕事） DLID-dd5jby3vryxp
 
-`plugins/forge/skills/review/SKILL.md` が持つ（[REQ-029 扱いと呼び方はそれぞれの定義が持つ][DLID-h9m7w3pfay3q]）。本体は最終決定者である（[REQ-029 本体はレビューを進行させる][DLID-yet8ka1bmhgx]）。所見も評価も判断の材料であり、決定ではない。本節は、evaluator を起こして以降の本体の仕事（S10・S15〜S20）を定める。レビューの開始から reviewer を起こすまでは [DES-084 §4.1][des-084-s4-1] が持つ。
+`plugins/forge/skills/review/SKILL.md` が持つ（[REQ-029 扱いと呼び方はそれぞれの定義が持つ][DLID-h9m7w3pfay3q]）。本体は最終決定者である（[REQ-029 本体はレビューを進行させる][DLID-yet8ka1bmhgx]）。所見も評価も判断の材料であり、決定ではない。本節は、evaluator を起こして以降の本体の仕事（S10・S15〜S20）を定める。レビューの開始から reviewer を起こすまでは [DES-084 §4.1][DLID-2kbjb8vdva8t] が持つ。
 
 #### 定義が持つもの DLID-6emfnrknq5j0
 
@@ -328,12 +329,12 @@ evaluator が挙げうるエラー値は無い（DLID-rsk8xcyqgs2d）。`evaluat
 | 19 | 全単位の次のラウンドへ進む                                                                               | `advance_units.py` |
 | 20 | 全単位と単位の一覧の保持物を削除する                                                                     | `delete_units.py`  |
 
-`resolve_units.py`・`advance_units.py`・`delete_units.py` は、単位の一覧に載った全単位について、`body_resolve_findings`・`body_resolve_evaluations`・`count_actionable.py`・`advance_round.py`・`delete_review.py`（§6）を単位ごとに呼ぶ（[DES-066 §3.15][des-066-s3-15]）。本体がこれらを単位ごとに直接呼ぶことはしない。
+`resolve_units.py`・`advance_units.py`・`delete_units.py` は、単位の一覧に載った全単位について、`body_resolve_findings`・`body_resolve_evaluations`・`count_actionable.py`・`advance_round.py`・`delete_review.py`（§6）を単位ごとに呼ぶ（[DES-066 §3.15][dl-gk2qpt]）。本体がこれらを単位ごとに直接呼ぶことはしない。
 
 #### 判断の内容 DLID-3cf79dd0r25n
 
 - **読み出しと失敗（S15）:** 所見と評価は、`resolve_units.py` が単位ごとに判定して返したパスの JSON を、本体が直接読む（[REQ-029 入力は `review_id` と `round_number` で受け渡す][DLID-tgyfygv11b5m]）。1 つの単位でも読み出しが失敗したら、レビュー全体を止めて、単位ごとの `errors` を利用者へ伝える。成功した単位の結果を全体の成功として扱わない。読んだ内容から成否を判断しない（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]・[REQ-029 レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる][DLID-985bfy86h0pz]）。reviewer が失敗していれば、所見側の `errors` を reviewer の失敗として伝える。evaluator が失敗し、`units` のその単位に `findings` のパスがあるときは、所見を読み、severity を持たない未評価の所見として報告に載せる。
-- **吟味（S17）:** `(review_id, finding_id)` の組は所見を指し、同じ所見を引く別々の評価を識別しない。単位ごとの `evaluations` の各要素を評価 1 件として扱い、所見の組だけで上書きしない。異なる単位の評価が同じ位置の同じ問題を指すときは 1 件にまとめ、全単位の評価を 1 つの集合にして扱う（[DES-066 §3.16][des-066-s3-16]）。吟味の義務は、単位によらず評価ごとに残る。所見と評価を受け取った時点で、それが本当に正しいかを自分で理解し、調査し、考える。対象と規範に照らして吟味し、誤りがあれば、その誤りを理解したうえで、正しい対応を行う。`disposition`・`confidence`・`fix_confident` などの値にそのまま従って、修正・ドロップ・終端を決めない（DLID-yet8ka1bmhgx）。script は行き先を決めず、`count_actionable.py` が件数を数えるだけである。`flawed_premise` は、`confidence` / `fix_confident` の値に関わらず自動修正の対象にせず、常に提示する（DLID-11vx93r04apm）。この規則は本体の定義（`SKILL.md`）に書く。
+- **吟味（S17）:** `(review_id, finding_id)` の組は所見を指し、同じ所見を引く別々の評価を識別しない。単位ごとの `evaluations` の各要素を評価 1 件として扱い、所見の組だけで上書きしない。異なる単位の評価が同じ位置の同じ問題を指すときは 1 件にまとめ、全単位の評価を 1 つの集合にして扱う（[DES-066 §3.16][dl-89vqzr]）。吟味の義務は、単位によらず評価ごとに残る。所見と評価を受け取った時点で、それが本当に正しいかを自分で理解し、調査し、考える。対象と規範に照らして吟味し、誤りがあれば、その誤りを理解したうえで、正しい対応を行う。`disposition`・`confidence`・`fix_confident` などの値にそのまま従って、修正・ドロップ・終端を決めない（DLID-yet8ka1bmhgx）。script は行き先を決めず、`count_actionable.py` が件数を数えるだけである。`flawed_premise` は、`confidence` / `fix_confident` の値に関わらず自動修正の対象にせず、常に提示する（DLID-11vx93r04apm）。この規則は本体の定義（`SKILL.md`）に書く。
 - **提示の単位（S17）:** 提示は評価 1 件を単位とする。束ねた評価は 1 回だけ示し、影響する所見を列挙する。20 件の所見を 1 つの原因で束ねた評価を所見ごとに提示すると、同じ根拠を 20 回見せて 20 回採否を問うことになり、束ねられる表現を用意した意味が失われる。evaluator の新規指摘は、評価が持つ `location` と `reason` を、そのまま位置と根拠として扱う。reviewer 由来の所見を模したレコードを作らない。この対応づけのために新しいデータ構造を作らない。どの評価がどの所見に当たるかは、評価が `finding_ids` として既に持っている。本体は評価の結果を入口にし、所見の結果から `finding_ids` で所見を引く。提示から先（採否の確認・修正）は、単位が 1 つでも複数でも同じ流れで行い、単位が複数のときは全単位の評価を 1 つの一覧にして提示する（[REQ-029 吟味・提示・修正は、全単位を合わせた集合に対して行う][dl-y3xbe9]）。
 - **終端の判断（S18）:** `resolve_units.py` が返す全単位の件数の合計（`actionable_total`）を材料に、終端に達したかを判断する（[REQ-029 レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる][DLID-985bfy86h0pz]）。件数を数えるのは決定論的な処理であり、AI が JSON を読んで行わない。件数が 0 のときも、`invalid`・`misunderstanding`・`out_of_scope` として退けられた所見の退け方が妥当かを、本体が内容を確かめてから終端とする。対応を要するものが尽きたときは、確認を要しない。対応を要するものが残っていても、本体が対応できない（ドロップした、または位置が確定していない）ときと、残りが軽微と本体が判断したときは、利用者へ確認し、終えるかは利用者が決める。本体が単独で打ち切らない。終端は `retains_context` によらず共通である（[REQ-029 レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる][DLID-985bfy86h0pz]）。
 - **次のラウンド（S19）:** 終端に達していないとき、`advance_units.py` で全単位の次のラウンドの置き場を作り（対応を要するものが無かった単位も進める）、新しい `round_number` を得て S5 へ戻る（[REQ-029 入力は `review_id` と `round_number` で受け渡す][DLID-tgyfygv11b5m]）。次のラウンド番号が 5 以上になるときは `advance_units.py` を呼ばず、いったん止まる（4 ラウンドを超えても所見が解消しないのは、最初の対応の方向が誤っている兆候であるため）。本質・責務・範囲を見直し、対象の設計書・要件定義書側の誤りを疑うときは、その場で書き換えず修正案を添えて利用者へ確認する。続けるか終えるかは利用者の回答に従う。
@@ -341,7 +342,7 @@ evaluator が挙げうるエラー値は無い（DLID-rsk8xcyqgs2d）。`evaluat
 
 ### 4.3 consult（暫定措置） DLID-g58822ngf943
 
-**本節は暫定措置であり、本 feature の要件と設計が実装し終わった後に見直す。** それまでの間、consult を壊さずに動かすための最小限の措置だけを定め、恒久的な設計は定めない（[REQ-026][req-026] の「概要」）。review 本体の手順の読み替え（下記）も、記録を前提にしないという方針だけを示し、それ以上は詰めない。見直しは、実装の完了後に agenda 全面刷新の feature と合わせて行う。
+**本節は暫定措置であり、本 feature の要件と設計が実装し終わった後に見直す。** それまでの間、consult を壊さずに動かすための最小限の措置だけを定め、恒久的な設計は定めない（[REQ-026 の概要][DLID-h7z4zvbt8y7e]）。review 本体の手順の読み替え（下記）も、記録を前提にしないという方針だけを示し、それ以上は詰めない。見直しは、実装の完了後に agenda 全面刷新の feature と合わせて行う。
 
 #### agenda を使わない DLID-67etbx0gtyts
 
@@ -380,7 +381,7 @@ review 本体の要約報告は、未対応所見の一覧と理由を**会話�
 
 ### 5.1 評価の結果（`evaluate_result.json`） DLID-t7m65wsdcyk3
 
-構造は [REQ-029 結果の構成][DLID-egkqafq162sq]（evaluator の結果）と [REQ-029 evaluation の構成][DLID-a2ppgaywcmds]（evaluation）が定める。evaluator がラウンドごとに 1 つ書く（DLID-egkqafq162sq）。置き場は、[DES-084 §5.1][des-084-s5-1] のラウンドの置き場に並べる（`<review_id>/<round_number>/evaluate_result.json`）。終了の値は `"0"` だけである（エラー値は無い。[REQ-026 evaluator はエラー値を持たない][DLID-rsk8xcyqgs2d]）。`resolve_review_path.py` の成否の判定は、[DES-084 §5.4][des-084-s5-4] の表と同じである。
+構造は [REQ-029 結果の構成][DLID-egkqafq162sq]（evaluator の結果）と [REQ-029 evaluation の構成][DLID-a2ppgaywcmds]（evaluation）が定める。evaluator がラウンドごとに 1 つ書く（DLID-egkqafq162sq）。置き場は、[DES-084 §5.1][DLID-h8dbr8frdfq0] のラウンドの置き場に並べる（`<review_id>/<round_number>/evaluate_result.json`）。終了の値は `"0"` だけである（エラー値は無い。[REQ-026 evaluator はエラー値を持たない][DLID-rsk8xcyqgs2d]）。`resolve_review_path.py` の成否の判定は、[DES-084 §5.4][DLID-00ybm2nj7t3f] の表と同じである。
 
 | 書く                                                                                               | 読む                                                                                                      |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -421,7 +422,7 @@ review 本体の要約報告は、未対応所見の一覧と理由を**会話�
 | `disposition`、`severity`、`basis`、`reason`、`confidence`、`fix_confident`、`location` | `append_result.py`（各オプション、標準入力）                 |
 | `exit`                                                                                  | `seal_result.py`                                             |
 
-reviewer の所見（[DES-084 §5.3][des-084-s5-3]）と評価の**対応関係に関わる違い**は 2 つである。
+reviewer の所見（[DES-084 §5.3][DLID-dxmkn50sg9df]）と評価の**対応関係に関わる違い**は 2 つである。
 
 | 違い                        | 内容                                                                                                                                                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -443,7 +444,7 @@ reviewer の所見（[DES-084 §5.3][des-084-s5-3]）と評価の**対応関係�
 
 ### 5.2 `finding_id` DLID-0nzwadmve3yg
 
-`finding_id` の基本の採り方は [DES-084 §5.5][des-084-s5-5] が定める。本節は、evaluator の新規指摘が加わる部分を定める（DLID-q8epb0ynrd23）。
+`finding_id` の基本の採り方は [DES-084 §5.5][DLID-a41tadb2jvsq] が定める。本節は、evaluator の新規指摘が加わる部分を定める（DLID-q8epb0ynrd23）。
 
 - **次の番号:** その単位（`review_id`）の全ラウンドの所見と評価に現れる `finding_id` の最大値の次。どれにも無ければ `1`。reviewer と evaluator が 1 本の連番を分け合う。同じラウンドでは reviewer が先に採り、evaluator の新規指摘はその次から続く。
 - **同じ番号を 2 つの script が同時に採らない:** evaluator は所見が正常に封緘されていなければ始まらず（S11）、`advance_round.py` は所見と評価がともに正常に封緘されていなければ次のラウンドを作らない（S19）。
@@ -451,7 +452,7 @@ reviewer の所見（[DES-084 §5.3][des-084-s5-3]）と評価の**対応関係�
 
 ## 6. script DLID-kt9rd7s3hd19
 
-基本の script の共通の約束と、所見に関わる動作は [DES-084 §6][des-084-s6] が持つ。本節は、評価に関わる動作と、evaluator・本体のラッパーを定める。本節の script は 1 つの単位（`review_id`）について動く。全単位への一括の操作は、[DES-066 §3.15][des-066-s3-15] の `*_units.py` が本節の script を単位ごとに呼んで行う。
+基本の script の共通の約束と、所見に関わる動作は [DES-084 §6][DLID-674fb63dr76c] が持つ。本節は、評価に関わる動作と、evaluator・本体のラッパーを定める。本節の script は 1 つの単位（`review_id`）について動く。全単位への一括の操作は、[DES-066 §3.15][dl-gk2qpt] の `*_units.py` が本節の script を単位ごとに呼んで行う。
 
 ### 6.1 evaluator のラッパー DLID-433ysk0pt19v
 
@@ -469,7 +470,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 ### 6.2 `append_result.py --kind evaluations` DLID-q2aynsbvajgz
 
-**責務:** 評価を 1 件追記する。`finding_id` を採る（`--new` のとき）。所見との関係を、書く時点で保証する。共通の動作は [DES-084 §6.3][des-084-s6-3] と同じである（置き場の実在の確認、封緘済みなら失敗、ファイルが無ければ空の配列から始める）。
+**責務:** 評価を 1 件追記する。`finding_id` を採る（`--new` のとき）。所見との関係を、書く時点で保証する。共通の動作は [DES-084 §6.3][DLID-dvrryerg0thv] と同じである（置き場の実在の確認、封緘済みなら失敗、ファイルが無ければ空の配列から始める）。
 
 | 入力                                                                                                                                               | 出力                                                                          |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -527,7 +528,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 ### 6.4 `resolve_review_path.py --kind inputs|evaluations` DLID-xyfegq9hetkz
 
-**責務:** 読み出せる状態かを判定し、絶対パスを返す。JSON 本文は返さない。`--kind request|findings` と共通の約束は [DES-084 §6.5][des-084-s6-5] が持つ。
+**責務:** 読み出せる状態かを判定し、絶対パスを返す。JSON 本文は返さない。`--kind request|findings` と共通の約束は [DES-084 §6.5][DLID-0fqp5q41k524] が持つ。
 
 | 入力                                                                                                       | 出力                                                                                                        |
 | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -535,7 +536,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 | `--kind`      | 判定                                                                                              |
 | ------------- | ------------------------------------------------------------------------------------------------- |
-| `evaluations` | `evaluate_result.json` の状態を [DES-084 §5.4][des-084-s5-4] の表で判定する                       |
+| `evaluations` | `evaluate_result.json` の状態を [DES-084 §5.4][DLID-00ybm2nj7t3f] の表で判定する                  |
 | `inputs`      | `request` と `findings` の両方を判定する。片方でも失敗すれば失敗し、`errors` に両方の理由を入れる |
 
 ### 6.5 `count_actionable.py` DLID-qepxgn1maj4a
@@ -578,7 +579,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 ### 6.8 本体のラッパー DLID-1h4vmt5g3v6b
 
-ラッパーの考え方は [DES-084 §6.6][des-084-s6-6] と同じである。`resolve_units.py` は、単位ごとに所見と評価を読み出すために、次のラッパーを通して `resolve_review_path.py` を呼ぶ。決定論的なオプションを持たない基本の script（`count_actionable.py`・`advance_round.py`・`delete_review.py`）は、`*_units.py` が直接呼ぶ。
+ラッパーの考え方は [DES-084 §6.6][DLID-ay2jzjm585n9] と同じである。`resolve_units.py` は、単位ごとに所見と評価を読み出すために、次のラッパーを通して `resolve_review_path.py` を呼ぶ。決定論的なオプションを持たない基本の script（`count_actionable.py`・`advance_round.py`・`delete_review.py`）は、`*_units.py` が直接呼ぶ。
 
 | ラッパー                      | 呼ぶもの                                    | S      |
 | ----------------------------- | ------------------------------------------- | ------ |
@@ -587,7 +588,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 ## 7. テスト設計 DLID-hdjjeyq8ds5g
 
-所見に関わる script の単体テストは [DES-084 §7][des-084-s7] が持つ。本書は、評価に関わる script の単体テストと、evaluator と本体の定義の契約、評価を通した流れを確かめる。
+所見に関わる script の単体テストは [DES-084 §7][DLID-hbc58a2a8q8a] が持つ。本書は、評価に関わる script の単体テストと、evaluator と本体の定義の契約、評価を通した流れを確かめる。
 
 **単体テスト対象**
 
@@ -606,7 +607,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 - 本体の定義（`SKILL.md`）が、`disposition` などの値にそのまま従わず、内容を吟味してから修正・ドロップ・終端を決める指示を持つこと。
 - `evaluator.md` に `reviewer_*` と `body_*` が現れないこと。
-- `evaluator.md` が、対象の全件を `resolve_review_docs.py` に渡し、一覧の文書を所見 0 件でもすべて読む指示を持つこと。共通の規範の写しが原本と一致すること（[DES-084 §7][des-084-s7]）。
+- `evaluator.md` が、対象の全件を `resolve_review_docs.py` に渡し、一覧の文書を所見 0 件でもすべて読む指示を持つこと。共通の規範の写しが原本と一致すること（[DES-084 §7][DLID-hbc58a2a8q8a]）。
 - `evaluator.md` が [REQ-026 evaluator の定義が持つ中身][DLID-047nk4rzb4gn] の項目をすべて持つこと。
 - `evaluator.md` が [REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つのメタ観点すべてと、`disposition` の 5 値を持つこと。
 - `evaluator.md` が、`reason` の書き方（§4.1 の各場面）を持つこと。
@@ -621,48 +622,50 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 
 ## 8. 未確定事項 DLID-hcwa97m6ggyb
 
-| ID      | 内容                                                                                                                                                                                                                                   | 期限   |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| TBD-001 | [REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026][req-026] TBD-001 を継承）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
+| ID      | 内容                                                                                                                                                                                                                                                                                  | 期限   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| TBD-001 | [REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026 の未確定事項][DLID-wm4hb98xb73k] にある同じ事項を継承する。未決定である）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
-[req-026]: ../requirements/REQ-026_evaluator_perspective.md "4a217e70b1c8 DLID-p1v5z5mme4tw"
-[des-084]: DES-084_reviewer_design.md "c8815211ebff DLID-j50s0xwkwx00"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
-[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
-[des-084-s2]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
-[des-084-s3]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "045e509b10a3 DLID-wvq7y3ksxx2n"
-[des-084-s5-1]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "1857ffb8a774 DLID-h8dbr8frdfq0"
-[des-084-s6-1]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "5dd8886104cc DLID-jmxtvwpmaq9a"
-[des-084-s5-5]: DES-084_reviewer_design.md#55-finding_id-dlid-a41tadb2jvsq "3e72ed697dad DLID-a41tadb2jvsq"
-[des-084-s5-4]: DES-084_reviewer_design.md#54-終了の値と成否-dlid-00ybm2nj7t3f "48457a19c8c1 DLID-00ybm2nj7t3f"
-[des-084-s4-2]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "ec771026faed DLID-9g02qf2eewvf"
-[des-084-s6-9]: DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
-[des-084-s5-2]: DES-084_reviewer_design.md#52-依頼review_requestjson-dlid-c44w3621c3ve "49b26aa6cfb8 DLID-c44w3621c3ve"
-[des-084-s5-3]: DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "be27834b46fa DLID-dxmkn50sg9df"
-[des-084-s4-1]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "207dcacc2ca4 DLID-2kbjb8vdva8t"
-[des-066-s3-15]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
-[des-066-s3-16]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
-[des-084-s6]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "a45b01d035e7 DLID-674fb63dr76c"
-[des-084-s6-3]: DES-084_reviewer_design.md#63-append_resultpy-dlid-dvrryerg0thv "16f363ba2daa DLID-dvrryerg0thv"
-[des-084-s6-5]: DES-084_reviewer_design.md#65-resolve_review_pathpy-dlid-0fqp5q41k524 "f07d89d7901b DLID-0fqp5q41k524"
-[des-084-s6-6]: DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
-[des-084-s7]: DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
+[des-084]: DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
+[dl-j5avhh]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
+[DLID-0vngzm7zyfx6]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
+[DLID-wvq7y3ksxx2n]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "3444067fffbb DLID-wvq7y3ksxx2n"
+[DLID-h8dbr8frdfq0]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "c5b39c29e36d DLID-h8dbr8frdfq0"
+[DLID-jmxtvwpmaq9a]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "cd92f475cb3b DLID-jmxtvwpmaq9a"
+[DLID-a41tadb2jvsq]: DES-084_reviewer_design.md#55-finding_id-dlid-a41tadb2jvsq "e334d7cc212a DLID-a41tadb2jvsq"
+[DLID-00ybm2nj7t3f]: DES-084_reviewer_design.md#54-終了の値と成否-dlid-00ybm2nj7t3f "48457a19c8c1 DLID-00ybm2nj7t3f"
+[DLID-9g02qf2eewvf]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
+[dl-bjp7y5]: DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
+[DLID-c44w3621c3ve]: DES-084_reviewer_design.md#52-依頼review_requestjson-dlid-c44w3621c3ve "49b26aa6cfb8 DLID-c44w3621c3ve"
+[DLID-dxmkn50sg9df]: DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "37b7e0efc957 DLID-dxmkn50sg9df"
+[DLID-2kbjb8vdva8t]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "b1bc5e15adb9 DLID-2kbjb8vdva8t"
+[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "11376491bdf6 dl-gk2qpt"
+[dl-89vqzr]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
+[DLID-674fb63dr76c]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "37899737dbb7 DLID-674fb63dr76c"
+[DLID-dvrryerg0thv]: DES-084_reviewer_design.md#63-append_resultpy-dlid-dvrryerg0thv "16f363ba2daa DLID-dvrryerg0thv"
+[DLID-0fqp5q41k524]: DES-084_reviewer_design.md#65-resolve_review_pathpy-dlid-0fqp5q41k524 "f07d89d7901b DLID-0fqp5q41k524"
+[DLID-ay2jzjm585n9]: DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
+[DLID-hbc58a2a8q8a]: DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
 [DLID-985bfy86h0pz]: ../requirements/REQ-029_review_exchange.md#レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "4f2bfb87878a DLID-985bfy86h0pz"
-[DLID-54wxyg89kwrs]: ../requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-54wxyg89kwrs]: ../requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-047nk4rzb4gn]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-の定義が持つ中身-dlid-047nk4rzb4gn "f3af564fa5f0 DLID-047nk4rzb4gn"
 [DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
-[DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "7467b290f991 DLID-e5f36xyzh6me"
+[DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
 [DLID-yx9mk48pma60]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60 "e172fac542e0 DLID-yx9mk48pma60"
 [DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
 [DLID-egkqafq162sq]: ../requirements/REQ-029_review_exchange.md#結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
 [DLID-ef3qz6ph0ewg]: ../requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-4cwy5kqnhnv0]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0 "b4e42c1de92d DLID-4cwy5kqnhnv0"
-[DLID-rsk8xcyqgs2d]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-はエラー値を持たない-dlid-rsk8xcyqgs2d "808a6e62085a DLID-rsk8xcyqgs2d"
-[DLID-a2ppgaywcmds]: ../requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "df553f2e136f DLID-a2ppgaywcmds"
+[DLID-rsk8xcyqgs2d]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-はエラー値を持たない-dlid-rsk8xcyqgs2d "96811ebb74e5 DLID-rsk8xcyqgs2d"
+[DLID-a2ppgaywcmds]: ../requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-ydyn01vdpd85]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85 "83a6a5cd6ff4 DLID-ydyn01vdpd85"
 [DLID-yet8ka1bmhgx]: ../requirements/REQ-029_review_exchange.md#本体はレビューを進行させる-dlid-yet8ka1bmhgx "de5543aa85a0 DLID-yet8ka1bmhgx"
 [DLID-h9m7w3pfay3q]: ../requirements/REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
-[DLID-tgyfygv11b5m]: ../requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-tgyfygv11b5m]: ../requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
 [dl-y3xbe9]: ../requirements/REQ-029_review_exchange.md#吟味提示修正は全単位を合わせた集合に対して行う-dl-y3xbe9 "87805b315210 dl-y3xbe9"
 [DLID-bgse98q4gaj3]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-の入力-dlid-bgse98q4gaj3 "44da19a632a2 DLID-bgse98q4gaj3"
 [DLID-e1znbm6339cf]: ../requirements/REQ-029_review_exchange.md#全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "91c0b1ced8e3 DLID-e1znbm6339cf"
+[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
+[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
+[DLID-h7z4zvbt8y7e]: ../requirements/REQ-026_evaluator_perspective.md#概要-dlid-h7z4zvbt8y7e "ee5743e670a4 DLID-h7z4zvbt8y7e"
+[DLID-wm4hb98xb73k]: ../requirements/REQ-026_evaluator_perspective.md#未確定事項-dlid-wm4hb98xb73k "6a9ed5b9a22e DLID-wm4hb98xb73k"

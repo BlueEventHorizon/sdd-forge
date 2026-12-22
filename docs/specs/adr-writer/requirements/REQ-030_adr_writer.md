@@ -20,7 +20,7 @@ ADR を正しく書くには、作るかどうかの判定、仕様・ルール�
 
 ### 1.1 対象システムの性質 DLID-jgcjataqadk4
 
-forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。
+forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
 
 ## 2. 前提条件 DLID-b90cfdhy5nae
 
@@ -169,7 +169,7 @@ ADR ライターが最後まで終えられなかった場合に、成功とし�
 
 該当なし。
 
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
+[adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [req-028]: ../../forge/requirements/REQ-028_document_system.md "d6aeaea5911b DLID-3c038need73s"
 [DLID-2wpx8qqypk32]: #修正して記載-dlid-2wpx8qqypk32
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

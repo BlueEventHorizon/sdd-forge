@@ -35,7 +35,7 @@ flowchart LR
 | コンポーネント       | 責務                                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | `agent-review` SKILL | 可用性検査（reviewer の定義と、reviewer が呼ぶ script・文書の確認）。`retains_context` の申告          |
-| `reviewer` Agent     | 対象と規範の読解、所見の判断、script 経由での所見の書き出し（[DES-084 §4.2][des-084-reader]）          |
+| `reviewer` Agent     | 対象と規範の読解、所見の判断、script 経由での所見の書き出し（[DES-084 §4.2][DLID-9g02qf2eewvf]）       |
 | `/forge:review` 本体 | 依頼の公開、バックエンド選択、reviewer・evaluator の起動、所見と評価の吟味、修正、次ラウンド、終端処理 |
 
 本体は reviewer を `forge:reviewer` として起動する。reviewer の定義が成立しているか、reviewer が呼ぶ script と読む文書が揃っているかの確認は、`agent-review` が可用性検査として持つ。
@@ -45,7 +45,7 @@ flowchart LR
 `reviewer` はプラグインのカスタム Agent として同梱し、read-only であるための次の制約を Agent 定義の構築点 1 箇所へ置く（DLID-mgtyz9cxn57a）。
 
 - `Write`、`Edit`、Notebook 編集、Agent 起動、Skill 起動の各ツールを許可しない
-- `Read`、`Grep`、`Glob`、`Bash` を許可する。`Bash` で実行してよいのは、reviewer が呼ぶ script（[DES-084 §6.6][des-084-wrapper]・[DES-084 §6.9][des-084-docs]）と、持ち分の変更の経緯を確かめる read-only git 照会だけである
+- `Read`、`Grep`、`Glob`、`Bash` を許可する。`Bash` で実行してよいのは、reviewer が呼ぶ script（[DES-084 §6.6][DLID-ay2jzjm585n9]・[DES-084 §6.9][dl-bjp7y5]）と、持ち分の変更の経緯を確かめる read-only git 照会だけである
 - permission mode を `plan` とし、変更操作の承認要求へ昇格させない
 - 役割を「所見の判断と、script 経由の書き出し」に限定し、修正やコミットを指示しない
 - 環境から注入される `advisor` ツールの呼び出しを役割定義で禁じる（レビュー判断に不要であり、応答待ちがラウンド実行時間を浪費する。ツールは「他 Agent・Skill の起動禁止」に掛からないため個別に禁じる）
@@ -72,7 +72,7 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 
 すべて満たせば `{"available": true, "missing": [], "retains_context": false}` を返す。1 つでも確かめられなければ、利用可能として扱わない（DLID-0drhsb4j2nsj）。不足は 1 件に畳み込まず、条件ごとに `axis`・`detail`・`remedy` を持つ要素として `missing` へ並べる。検査では Agent、ファイル、DB、プロセスを作成しない。
 
-**`retains_context` は常に `false` である**。このバックエンドはラウンドごとに新しい reviewer を起動し、前ラウンドの transcript を渡さない。本体はこの値で流れを分ける（[REQ-029 本体は `retains_context` を得て分岐する][DLID-ev812da28dh4]）。値の宣言は `resolve_review_backend.py` が持ち（[DES-084 §6.7][des-084-backend]）、可用性検査の申告はそれと一致させる。申告を誤ると、レビューの流れが reviewer の実態と食い違う。
+**`retains_context` は常に `false` である**。このバックエンドはラウンドごとに新しい reviewer を起動し、前ラウンドの transcript を渡さない。本体はこの値で流れを分ける（[REQ-029 本体は `retains_context` を得て分岐する][DLID-ev812da28dh4]）。値の宣言は `resolve_review_backend.py` が持ち（[DES-084 §6.7][DLID-07a0g1j2wgwg]）、可用性検査の申告はそれと一致させる。申告を誤ると、レビューの流れが reviewer の実態と食い違う。
 
 別のバックエンドへ切り替えない。
 
@@ -89,7 +89,7 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 
 バックエンドは、上表のとおり資源を残さず（DLID-8drr6mxazr7n）、レビュー履歴を持たないので中断したレビューを再開する経路も持たない（DLID-dqwr8a58ab1k）。
 
-依頼・所見・評価は、本体が管理する保持物であり（[DES-084 §5][des-084-json]・[DES-083 §5][des-083-json]）、バックエンドの状態ではない。バックエンドは、レビューの途中状態を持たない。
+依頼・所見・評価は、本体が管理する保持物であり（[DES-084 §5][DLID-ek3k12wtpgcr]・[DES-083 §5][DLID-j96wrjmt5338]）、バックエンドの状態ではない。バックエンドは、レビューの途中状態を持たない。
 
 ## 5. テスト設計 DLID-jpyr5zkgvxzj
 
@@ -109,13 +109,13 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 
 なし。
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "c8815211ebff DLID-j50s0xwkwx00"
-[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "ec771026faed DLID-9g02qf2eewvf"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
-[des-084-wrapper]: ../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
-[des-084-docs]: ../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
-[des-084-backend]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
-[des-084-json]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "9f7a28ba3a05 DLID-ek3k12wtpgcr"
-[des-083-json]: ../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338 "ea35aaed73f5 DLID-j96wrjmt5338"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
+[DLID-9g02qf2eewvf]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
+[DLID-ay2jzjm585n9]: ../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
+[dl-bjp7y5]: ../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
+[DLID-07a0g1j2wgwg]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
+[DLID-ek3k12wtpgcr]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "dd6de9c5334f DLID-ek3k12wtpgcr"
+[DLID-j96wrjmt5338]: ../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338 "0e329a4f35cf DLID-j96wrjmt5338"
 [DLID-gnajrnjxg8a2]: ../../forge/requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a4cf6f37e3d4 DLID-gnajrnjxg8a2"
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"

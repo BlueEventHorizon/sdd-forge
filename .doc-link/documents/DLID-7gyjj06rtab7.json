@@ -1,24 +1,24 @@
 {
-  "applied_hash": "99a384dd66fa335d12e17e054d5250888344165864bceaf392cc8bbd1b149764",
-  "content_hash": "99a384dd66fa335d12e17e054d5250888344165864bceaf392cc8bbd1b149764",
+  "applied_hash": "3d077827b3979ff5bd8bd40ce02ae92f04a70dc75f94027f05b556a89423f38b",
+  "content_hash": "3d077827b3979ff5bd8bd40ce02ae92f04a70dc75f94027f05b556a89423f38b",
   "doc_link_id": "DLID-7gyjj06rtab7",
   "keywords": [
     "ADR ライター",
     "ADR",
     "承認記録",
     "判断記録",
-    "棄却",
-    "判定",
-    "決定の節",
+    "決定の更新",
+    "判定（作成・棄却・不足）",
     "ADR ファイル",
     "start-design",
-    "隔離"
+    "context の隔離",
+    "採番スキル"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/adr-writer/requirements/REQ-030_adr_writer.md",
-  "purpose": "ADR を設計の途中経過から切り離して吟味・記載する主体（ADR ライター）の、依頼の受付・棄却・修正記載・判定の返却・出力先・起動経路などの振る舞いを定める要件定義書。",
+  "purpose": "ADR を設計の途中経過から切り離して吟味・記載する主体（ADR ライター）について、依頼の類型、判定（作成・棄却・不足）、出力先、起動経路、書き込み範囲などの振る舞いを要件として定める。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "document",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../forge/requirements/REQ-028_document_system.md",
       "source_section_id": null,
       "target_doc_id": "DLID-3c038need73s",
@@ -40,7 +40,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../../../plugins/forge/docs/adr_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-45wzpggz1set",
@@ -52,12 +52,12 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
@@ -86,6 +86,12 @@
       "section_id": "DLID-b90cfdhy5nae"
     },
     {
+      "content_hash": "2138ed6615b3a261f07b49ab5369225c6a5a90a9c5331a0312b24c7ab60df2f9",
+      "heading": "REQ-030 ADR ライター 要件定義書",
+      "position": 0,
+      "section_id": "DLID-5537nc05k58j"
+    },
+    {
       "content_hash": "2cd526ac48c56d7a6562407e99a264fcfc79fe76089bc5f17251f35490d0e186",
       "heading": "起動経路",
       "position": 15,
@@ -102,12 +108,6 @@
       "heading": "既存の決定の更新",
       "position": 11,
       "section_id": "DLID-xcdagmc2276d"
-    },
-    {
-      "content_hash": "506b020dd194ca017f749437d481e6e9c08f075c594425156722a8444aac1faf",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-4yh29j7fwa7q"
     },
     {
       "content_hash": "5b3102389871cee4cb31858d570b59c963e8b58e8c82675ff5bc31a128ac7a25",
@@ -140,6 +140,12 @@
       "section_id": "DLID-mtgp61h294t5"
     },
     {
+      "content_hash": "aa958eba19aa7bf88ffcf7de0b942ba1fa1b08e826a8eb298fbe936f793f4afe",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-4yh29j7fwa7q"
+    },
+    {
       "content_hash": "b078c1843c24c45d2f9124e79b5074840711fd234dd05affd9768e948bfb153f",
       "heading": "判定の返却",
       "position": 12,
@@ -164,13 +170,7 @@
       "section_id": "DLID-9jw9pnhce68a"
     },
     {
-      "content_hash": "cc0425f4741d1e430e5ef51116e60847b6b00a0572bc70d8fdc404e5ad4a1f82",
-      "heading": "REQ-030 ADR ライター 要件定義書",
-      "position": 0,
-      "section_id": "DLID-5537nc05k58j"
-    },
-    {
-      "content_hash": "e8d8674c2ed1a3a47afa3095c91c77b2277aa616127a5bd60d88c0470ef85f1e",
+      "content_hash": "ded0a39a881c49f4e8b24bfdf9fd02dfb2b355582bf377ce6f2137d5f1072199",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-jgcjataqadk4"
@@ -195,24 +195,25 @@
     }
   ],
   "summary": [
-    "ADR ライターの目的と対象（ADR を作る・更新する開発者）",
-    "用語の定義（ADR ファイル・決定の節・依頼・類型・承認記録・判断記録・更新・判定）",
-    "依頼の受付: 類型ごとに必要な内容（承認記録の逐語の引用、更新の対象の節）",
-    "判断記録の吟味と棄却の基準",
-    "吟味を通った内容を直して記載する際の修正内容",
-    "情報が足りないときは補わず、不足として返す扱い",
-    "承認記録は棄却せず、義務の記録が成立しているかで検査する",
-    "既存の決定の更新: 同じ決定の節を書き直し、旧い案を検討した代替案へ移す",
-    "判定（作成・棄却・不足）の返却、出力先 adr/ と feature ごとに 1 つの ADR ファイル、書き込みの範囲",
-    "起動経路、start-design が ADR の規範を抱えないこと、規範の一元化、隔離と失敗の可視化の非機能要件"
+    "概要: ADR の判断を設計の context から隔離して担う ADR ライターの目的と対象",
+    "用語: ADR ライター・ADR ファイル・決定の節・依頼・類型（承認記録・判断記録・更新）・判定",
+    "依頼の受付: 類型ごとに必要な内容（承認の逐語引用、更新対象の決定の節など）",
+    "吟味と棄却: 判断記録について、未決定や自明な方式などは棄却して理由を返す",
+    "修正して記載: 経緯や仕様本文の写しを除き、棄却理由を将来の別案が使う語彙に絞る",
+    "情報が足りないときは補わず不足として返し、承認記録は棄却せず成立の有無で検査する",
+    "既存の決定の更新: 同じ決定の節を書き直し、旧案を代替案へ移す。別 ADR や失効印は作らない",
+    "判定の返却: 作成には何も添えず、棄却・不足に理由を添える。完了できなければ異常として知らせる",
+    "出力先: feature ごとの adr/ に ADR ファイルを 1 つ置き、採番スキルで番号を決める。書き込みは ADR ファイルだけ",
+    "起動経路と規範の一元化: 入口を 1 つ持ち、start-design は ADR の規範を抱えない。非機能は隔離と失敗の可視化"
   ],
   "tasks": [
     "ADR ライターの設計・実装",
-    "ADR を作成・更新する依頼の組み立て",
-    "start-design での承認記録の依頼",
-    "ADR ファイルの出力先・採番の設計",
-    "ADR 関連の文書・SKILL のレビュー",
-    "ADR の規範文書の整理"
+    "ADR 作成依頼（承認記録・判断記録・更新）の組み立て",
+    "start-design で承認のもとに要件外の設計を採るときの記録",
+    "ADR の吟味基準・棄却判定の確認",
+    "既存の決定の撤回・転換・訂正の反映",
+    "ADR の出力先・ファイル命名・採番の判断",
+    "ADR に関する規範文書の整理・レビュー"
   ],
   "title": "REQ-030 ADR ライター 要件定義書"
 }

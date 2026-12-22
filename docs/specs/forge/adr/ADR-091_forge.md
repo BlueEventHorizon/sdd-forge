@@ -26,7 +26,7 @@ doc_link_id: DLID-9byg0qbksas5
 - 書き込みの禁止は、物理的な許可ではなく、Role 制約と、受け渡し係の照合（渡せる文書を内蔵索引のパスに限る）が支える
 - 構成は、[DES-072][des-072] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じである
 
-設計は [DES-090][des-090] の §6・§8.3・§8.9 にある。
+設計は [DES-090 §6][DLID-34vb5yrh9bj8]・[§8.3][DLID-pnx71va38ndg]・[§8.9][DLID-enxqx6yrwa65] にある。
 
 ### 1.3 検討した代替案 DLID-kt22z81n4t27
 
@@ -42,7 +42,9 @@ doc_link_id: DLID-9byg0qbksas5
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "3040ad477b17 DLID-rzp2zxe38068"
-[des-090]: ../design/DES-090_builtin_docs_search_design.md "4f3930b41fb5 DLID-m0zzg6nfe1sf"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "cdd24c67ecfc DLID-rzp2zxe38068"
 [req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "6972c9f2a005 DLID-vr7dyvw3y5qz"
-[des-001]: ../design/DES-001_forge_query_abstraction_design.md "920e46496982 DLID-d9fpywv4txra"
+[des-001]: ../design/DES-001_forge_query_abstraction_design.md "d3c304b1b3bd DLID-d9fpywv4txra"
+[DLID-34vb5yrh9bj8]: ../design/DES-090_builtin_docs_search_design.md#6-防御の層-dlid-34vb5yrh9bj8 "801d0ec51cff DLID-34vb5yrh9bj8"
+[DLID-pnx71va38ndg]: ../design/DES-090_builtin_docs_search_design.md#83-関連選定係カスタム-agent-の定義-dlid-pnx71va38ndg "5c53a45e6b2d DLID-pnx71va38ndg"
+[DLID-enxqx6yrwa65]: ../design/DES-090_builtin_docs_search_design.md#89-旧設計書との関係-dlid-enxqx6yrwa65 "6e5162f289f9 DLID-enxqx6yrwa65"

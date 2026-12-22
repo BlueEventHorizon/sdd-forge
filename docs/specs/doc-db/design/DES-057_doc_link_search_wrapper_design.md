@@ -409,8 +409,8 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "4308e738c771 DLID-n5fcf1vc0fks"
+[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7f377b4e5238 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
 [DLID-0yq52qcna3hd]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
 [DLID-0ahk58mz1602]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"

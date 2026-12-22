@@ -1,6 +1,6 @@
 {
-  "applied_hash": "6195091eb4d989dfa910aefb556acfc6d0288e3e66791100f4b88e958696846d",
-  "content_hash": "6195091eb4d989dfa910aefb556acfc6d0288e3e66791100f4b88e958696846d",
+  "applied_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
+  "content_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
   "doc_link_id": "DLID-9byg0qbksas5",
   "keywords": [
     "関連選定係",
@@ -8,17 +8,17 @@
     "Bash",
     "read-only",
     "return value",
+    "script 経由の JSON",
     "agent データ受け渡し規範",
-    "JSON",
     "内蔵ドキュメント検索",
-    "ADR",
-    "Role 制約"
+    "受け渡し係の照合",
+    "ADR"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/adr/ADR-091_forge.md",
-  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only で return value 返却の設計から、Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その根拠・棄却した代替案を記録する。",
+  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only から Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その理由・棄却した代替案・影響を記録する。",
   "references": [
     {
       "check": {
@@ -53,7 +53,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 5,
+      "position": 4,
       "recorded_path": "../design/DES-001_forge_query_abstraction_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
@@ -78,12 +78,38 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "../design/DES-090_builtin_docs_search_design.md",
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../design/DES-090_builtin_docs_search_design.md#6-防御の層-dlid-34vb5yrh9bj8",
       "source_section_id": null,
       "target_doc_id": "DLID-m0zzg6nfe1sf",
-      "target_section_id": null
+      "target_section_id": "DLID-34vb5yrh9bj8"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../design/DES-090_builtin_docs_search_design.md#83-関連選定係カスタム-agent-の定義-dlid-pnx71va38ndg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-m0zzg6nfe1sf",
+      "target_section_id": "DLID-pnx71va38ndg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-090_builtin_docs_search_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../design/DES-090_builtin_docs_search_design.md#89-旧設計書との関係-dlid-enxqx6yrwa65",
+      "source_section_id": null,
+      "target_doc_id": "DLID-m0zzg6nfe1sf",
+      "target_section_id": "DLID-enxqx6yrwa65"
     },
     {
       "check": {
@@ -92,7 +118,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "document",
-      "position": 4,
+      "position": 3,
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -107,16 +133,16 @@
       "section_id": "DLID-kt22z81n4t27"
     },
     {
+      "content_hash": "2e9deea7a93c84393419dee012745c7e5f7e73ceceee1f3ec7a7f44825f2949c",
+      "heading": "ADR-091 forge の決定記録",
+      "position": 0,
+      "section_id": "DLID-nw62e7j4zbar"
+    },
+    {
       "content_hash": "3efa1e9ced3ae08f671ffd96d60251342b3e83c6c55364fe0759024ab9e40b45",
       "heading": "1.4 影響",
       "position": 5,
       "section_id": "DLID-4rm0pqtv0j81"
-    },
-    {
-      "content_hash": "4aadd4816a6ead1e3bcf47a2c84906cb728f7f5d415e217c105e222c6ec31367",
-      "heading": "ADR-091 forge の決定記録",
-      "position": 0,
-      "section_id": "DLID-nw62e7j4zbar"
     },
     {
       "content_hash": "5fdb59df8b6fde06953d7e272b4da1cf94bc427371783f909128823379980b85",
@@ -125,13 +151,13 @@
       "section_id": "DLID-4d5ynpb3kd0m"
     },
     {
-      "content_hash": "86e8e15385670cae00872ef2f56ccd429680cb299e3414e292d6ffe077e4b7f8",
+      "content_hash": "aaf6f34fe24fe5d089161b9f2ef8b57f458671da6b77fed3ffb872cc56c5a48a",
       "heading": "1.2 決定",
       "position": 3,
       "section_id": "DLID-xpjcrcmwf6aj"
     },
     {
-      "content_hash": "d9bfa1f30d99be0b13dbe9e64505ff5a54b01e73ea91868455a4b6b5cbec775d",
+      "content_hash": "f85f993fb3fbaa2fe458f8bcfe2f4445ab064a04d2444a36e97dc5219438128a",
       "heading": "1. 内蔵ドキュメント検索の関連選定係を、Bash を持ち script 経由で結果を渡す構成にする",
       "position": 1,
       "section_id": "DLID-wjpj3mxgggen"
@@ -139,21 +165,21 @@
   ],
   "summary": [
     "従来の関連選定係は Bash を持たない read-only 設計で、lint が検査していた",
-    "agent データ受け渡し規範は、識別値だけを運び依頼と結果は script が JSON で書くことを求める",
+    "agent データ受け渡し規範は、識別値だけを運び依頼と結果を script が JSON で書くことを求める",
     "この型を使うには関連選定係が Bash を持つ必要がある",
-    "要件ではなく設計書で扱う理由と、利用者の承認の引用",
+    "read-only に戻して return value で返す提案が出る見込みと、それが誤りである理由",
+    "要件へ戻さず設計書に書く理由と、利用者の承認の引用",
     "決定: tools に Bash を持ち、結果を script 経由の JSON で受け渡す",
     "書き込みの禁止は Role 制約と受け渡し係の照合（内蔵索引のパスに限る）が支える",
-    "構成は DES-072 の reviewer と同じ",
-    "棄却案: read-only のまま return value で返し、規範の例外とする案",
+    "棄却した代替案: read-only のまま return value で返し、規範の例外とする",
     "影響: 受け渡しの型が他の agent と同じになる"
   ],
   "tasks": [
-    "関連選定係（rules-query-worker）の設計変更・レビュー",
-    "内蔵ドキュメント検索の設計・実装",
+    "関連選定係（rules-query-worker）の設計・変更",
+    "内蔵ドキュメント検索の設計・レビュー",
     "agent のツール構成（Bash の有無）の判断",
-    "read-only に戻す提案の可否を検討するとき",
-    "agent データ受け渡し規範に沿った実装"
+    "agent データ受け渡しの方式の設計",
+    "read-only 設計への差し戻し提案の検討"
   ],
   "title": "ADR-091 forge の決定記録"
 }

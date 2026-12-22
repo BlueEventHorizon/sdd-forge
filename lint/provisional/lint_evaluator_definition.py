@@ -37,12 +37,9 @@ class EvaluatorDefinitionTest(unittest.TestCase):
 
     # --- 読む文書 ---
 
-    def test_is_told_to_read_review_target_types(self):
+    def test_refers_to_review_target_types(self):
         path = "${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md"
-        self.assertTrue(
-            any(path in line and "Read" in line for line in self.text.splitlines()),
-            "review_target_types.md を Read する指示が無い",
-        )
+        self.assertIn(path, self.text, "review_target_types.md への参照が無い")
 
     def test_reads_every_listed_document_even_without_findings(self):
         """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""
@@ -58,9 +55,9 @@ class EvaluatorDefinitionTest(unittest.TestCase):
         self.assertIn("## 共通の規範", text)
         self.assertEqual(text.count("<!-- BEGIN GENERATED: common-norms -->"), 1)
 
-    # --- REQ-026 FNC-208 の項目 ---
+    # --- 定義が持つ項目（REQ-026「evaluator の定義が持つ中身」） ---
 
-    def test_has_every_item_of_fnc_208(self):
+    def test_has_every_item_the_definition_must_hold(self):
         for heading in (
             "## script の呼び方",
             "## 入力の各項目の扱い",
@@ -102,10 +99,11 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             self.text,
         )
 
-    def test_explains_every_key_of_targets_and_that_diff_is_not_an_empty_diff(self):
-        for key in ("`paths`", "`base_branch`", "`diff`"):
-            self.assertIn(key, self.text)
-        self.assertIn("差分が空であることを意味しない", self.text)
+    def test_targets_carry_only_paths_and_evaluator_does_not_resolve_targets(self):
+        self.assertIn("`paths`", self.text)
+        self.assertIn("自分で対象を確定しない", self.text)
+        for key in ("`base_branch`", "`diff`"):
+            self.assertNotIn(key, self.text)
 
     def test_has_how_to_write_reason_for_each_scene(self):
         for scene in (
@@ -114,6 +112,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             "複数の所見を束ねる",
             "1 つの所見を複数の評価に分ける",
             "退ける",
+            "当たる規定がどの規範文書にも無いが、問題が対象に実在する",
         ):
             self.assertIn(scene, self.text)
         self.assertIn("確定させた問題を先に書き", self.text)

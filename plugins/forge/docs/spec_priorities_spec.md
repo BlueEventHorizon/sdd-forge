@@ -125,7 +125,7 @@ AI が未確定の定量値を推測して、要件・設計に書いてはな�
 定量目標（応答時間・スループット等、運用で検証可能なもの）を
 **要件定義書と設計書のどちらに書くか**という振り分け判定は本文書の範囲外である。
 
-→ 振り分け判定は [spec_design_boundary_spec.md §3.1][spec-design-boundary-spec-3-1] を参照。
+→ 振り分け判定は [spec_design_boundary_spec.md §3.1][DLID-w0t9mqnn3e2z] を参照。
 
 ---
 
@@ -208,5 +208,5 @@ AI が未確定の定量値を推測して、要件・設計に書いてはな�
 
 critical 適用範囲であっても、当該カテゴリと無関係である理由が明文化されている場合は許容 (例: 「読み取り専用の社内ツールのため可用性 SLA 不要」を明記)。major 適用範囲では、除外理由の都度明記は不要 (前段のスコープ判定で吸収する)。
 
-[spec-design-boundary-spec]: spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
-[spec-design-boundary-spec-3-1]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "9ad618f7fa04 DLID-w0t9mqnn3e2z"
+[spec-design-boundary-spec]: spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
+[DLID-w0t9mqnn3e2z]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "8a656833478b DLID-w0t9mqnn3e2z"

@@ -35,7 +35,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ## 2. 全 target 種別に共通の文書 DLID-66jzrce09d5t
 
-すべての対象に適用する。種別が決まった対象には、次節の文書を上乗せする。
+すべての対象に適用する。種別が決まった対象には、次節の文書を上乗せする。観点文書が委譲先として指す文書は、観点文書を読んで辿る。下表に無くても、読む対象である。
 
 | 文書                                                        | 役割                                         |
 | ----------------------------------------------------------- | -------------------------------------------- |
@@ -93,26 +93,26 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 | プロジェクト固有 | デザインシステム・HIG 準拠規約                                                                    |
 | 突き合わせ対象   | 対象ファイル内部 / 関連要件定義書・設計書                                                         |
 
-[review-criteria-generic]: review_criteria_generic.md "0ee754364406 DLID-wm7t1emetwbx"
-[review-priorities-spec]: ../review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
-[scope-proportionality-spec]: ../scope_proportionality_spec.md "60a6489b7df6 DLID-s1dhhaprgf1r"
-[error-classification-spec]: ../error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
-[review-criteria-code]: review_criteria_code.md "af27a128c8ac DLID-spgw9f5y6thy"
+[review-criteria-generic]: review_criteria_generic.md "2e3ab0dd1998 DLID-wm7t1emetwbx"
+[review-priorities-spec]: ../review_priorities_spec.md "81f82a80e8e8 DLID-dcec6pr177c9"
+[scope-proportionality-spec]: ../scope_proportionality_spec.md "ccd49091a498 DLID-s1dhhaprgf1r"
+[error-classification-spec]: ../error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
+[review-criteria-code]: review_criteria_code.md "58bee40bd521 DLID-spgw9f5y6thy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[forge-anti-patterns]: ../forge_anti_patterns.md "0e4a099e332f DLID-wkh7nt1wrds7"
-[review-criteria-requirement]: review_criteria_requirement.md "c5f3151a4b70 DLID-4zxqtf2m3x6t"
-[requirement-principles-spec]: ../requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
-[requirement-format]: ../requirement_format.md "d9778743e4a5 DLID-c13gr4qbk4vm"
-[spec-design-boundary-spec]: ../spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
-[spec-priorities-spec]: ../spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[additive-development-spec]: ../additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
-[frontmatter-format]: ../frontmatter_format.md "c9a172eb4081 DLID-jtc4qnjwbdxf"
+[forge-anti-patterns]: ../forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
+[review-criteria-requirement]: review_criteria_requirement.md "d90fe29507da DLID-4zxqtf2m3x6t"
+[requirement-principles-spec]: ../requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
+[requirement-format]: ../requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"
+[spec-design-boundary-spec]: ../spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
+[spec-priorities-spec]: ../spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
+[additive-development-spec]: ../additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
+[frontmatter-format]: ../frontmatter_format.md "d1bdf7bc908c DLID-jtc4qnjwbdxf"
 [document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
-[review-criteria-design]: review_criteria_design.md "1c1996e42def DLID-0zyw4hj937y9"
-[design-principles-spec]: ../design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
-[design-method]: ../design_method.md "4a2a902c56b1 DLID-pdvdjb49qpr4"
+[review-criteria-design]: review_criteria_design.md "c9febb663a3d DLID-0zyw4hj937y9"
+[design-principles-spec]: ../design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[design-method]: ../design_method.md "561109951ebe DLID-pdvdjb49qpr4"
 [adr-format]: ../adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
-[adr-principles-spec]: ../adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
-[review-criteria-plan]: review_criteria_plan.md "8c4b8f14e696 DLID-31c3mp46a5p2"
-[plan-principles-spec]: ../plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"
-[review-criteria-uxui]: review_criteria_uxui.md "7c4ed0bfb4be DLID-e9tn4760zpw5"
+[adr-principles-spec]: ../adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
+[review-criteria-plan]: review_criteria_plan.md "4699cfd1a37d DLID-31c3mp46a5p2"
+[plan-principles-spec]: ../plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[review-criteria-uxui]: review_criteria_uxui.md "2c2844e1e1ca DLID-e9tn4760zpw5"

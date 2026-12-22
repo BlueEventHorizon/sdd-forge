@@ -298,4 +298,4 @@ specs_files = resolve_files(config, "specs", project_root)
 forge の `/forge:update-db-rules` / `/forge:update-db-specs` が `resolve_doc_structure.py` で本ファイルから
 対象ディレクトリと除外を解決し、索引の更新に渡す。
 
-[glossary-format]: glossary_format.md "a32716c8eb63 DLID-z571pg6rda7f"
+[glossary-format]: glossary_format.md "a09ef35131fa DLID-z571pg6rda7f"

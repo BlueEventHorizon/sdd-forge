@@ -4,7 +4,7 @@ doc_link_id: DLID-z571pg6rda7f
 
 # 用語集 デフォルトフォーマット DLID-42d51easw9qm
 
-用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][document-style-guide-9] に従う。
+用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][DLID-dgkks0jxv46c] に従う。
 
 ---
 
@@ -39,7 +39,7 @@ doc_link_id: DLID-z571pg6rda7f
 ```
 
 - 書くのは、その文書が使う用語集（プロジェクトの用語集と、その feature の用語集）の ID である。プロジェクトの用語集を先に書く
-- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (3)）。リンクの定義は文書末尾に置く
+- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (3)）。リンクの定義は文書末尾に置く
 - 用語集の ID は、リンクの表示名から取り出せる（`[REQ-039][req-039]` なら `REQ-039`）
 - 用語集が無い文書には、この行を書かない
 
@@ -64,8 +64,8 @@ doc_link_id: { DLID }
 | 前提の用語       | 定義の理解に必要な、別の用語。前提の用語を先の行に定義する。無ければ `なし`                     |
 | 使わない言い換え | 同じ概念を指すが、使わない別名。本文でこれが現れたら、用語の取り違えとして扱う。無ければ `なし` |
 
-[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"
+[DLID-8e3fnkg4dw54]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"
 
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
+[DLID-dgkks0jxv46c]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
 [doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "d9778743e4a5 DLID-c13gr4qbk4vm"
+[requirement-format]: requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"

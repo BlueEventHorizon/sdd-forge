@@ -42,7 +42,7 @@ review と consult は対等なサブシステムだが、実行時には review
 ### 1.1 対象システムの性質 DLID-80pbxdczgwkm
 
 本スキルは開発者が自分の端末で使う対話ツールであり、外部公開・本番運用・個人情報の保持を伴わない
-（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の
+（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の
 「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。ただし提示対象に機密情報が含まれうるため、その扱いは
 [機密情報の非提示][DLID-mcg2thayy8d5] で定める。
 
@@ -308,9 +308,8 @@ consult brief を作れないとき（原文へ到達できない）、および
 [three-talk]: https://wlv.openrepository.com/items/a439e902-fdde-4b52-adab-de3b3bbcc267
 [steyvers]: https://arxiv.org/abs/2401.13835
 [bansal]: https://arxiv.org/abs/2006.14779
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [DLID-ef3qz6ph0ewg]: ../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
-[DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "df553f2e136f DLID-a2ppgaywcmds"
+[DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-re14qnpddq46]: #複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46
 [DLID-1k6rwj364nkv]: #consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv
 [DLID-yjhztv8cbfgk]: #判断の取得-mandatory-dlid-yjhztv8cbfgk
@@ -328,3 +327,4 @@ consult brief を作れないとき（原文へ到達できない）、および
 [DLID-92hnb6qb0wme]: #文脈の再掲-mandatory-dlid-92hnb6qb0wme
 [DLID-jepbam5b5rpm]: #consult-brief-はメインの-claude-が作る-mandatory-dlid-jepbam5b5rpm
 [DLID-bb5zgbwt1518]: #各-consult-topic-の直前に-consult-brief-を作り終えてから話しかける-mandatory-dlid-bb5zgbwt1518
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

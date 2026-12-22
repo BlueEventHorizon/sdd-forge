@@ -1,24 +1,24 @@
 {
-  "applied_hash": "5f9ccd6c818925846b49123dda9c38305f2c8c5dab27ac6995f5f2137003d530",
-  "content_hash": "5f9ccd6c818925846b49123dda9c38305f2c8c5dab27ac6995f5f2137003d530",
+  "applied_hash": "c980fa6e61cff4b3002a6317729b9793f4bef02e12f92ff810786a5e3b6aaa02",
+  "content_hash": "c980fa6e61cff4b3002a6317729b9793f4bef02e12f92ff810786a5e3b6aaa02",
   "doc_link_id": "DLID-45wzpggz1set",
   "keywords": [
     "ADR",
-    "運用原則",
-    "書く対象",
+    "アーキテクチャ決定記録",
+    "検討した代替案",
+    "棄却理由",
+    "決定の否決",
     "吟味の基準",
-    "可変文書",
-    "否決",
-    "配置",
-    "ID 採番",
+    "スコープ欄",
+    "重大度カタログ",
     "next-spec-id",
-    "重大度カタログ"
+    "write-adr"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/adr_principles_spec.md",
-  "purpose": "ADR を作る・直すときの運用規範を定める。ADR の定義、書く対象と書かない対象、吟味の基準、可変性、否決の書き方、配置と ID 採番、重大度を扱う。",
+  "purpose": "ADR を作る・直すときの規範として、ADR の責務、書く対象と書かない対象、吟味の基準、可変文書としての扱い、配置と採番、重大度を定める。",
   "references": [
     {
       "check": {
@@ -100,6 +100,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-8e3fnkg4dw54"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -114,10 +127,10 @@
   ],
   "sections": [
     {
-      "content_hash": "00a4d5a226ace445ee3a8c7cfd34dedf656048977a2d3bd4acfd43d36074a3a7",
-      "heading": "書く対象・書かない対象",
-      "position": 3,
-      "section_id": "DLID-1yeq7vcn25rx"
+      "content_hash": "0ab1d72fbb5e07074a09f0e9b760b5d3c1de113cb207df82161296215171576c",
+      "heading": "可変文書である",
+      "position": 6,
+      "section_id": "DLID-xtdmx1rvvkgq"
     },
     {
       "content_hash": "1f454f1dc5f0b77be3aa6de43f9a532c194aa686d7bed287722a95d1967f221c",
@@ -126,10 +139,10 @@
       "section_id": "DLID-7sz8sjb88w6n"
     },
     {
-      "content_hash": "669dce5d82a1021fb676ccf25887129219f715a791185910b5ad34500609f64d",
-      "heading": "可変文書である",
-      "position": 6,
-      "section_id": "DLID-xtdmx1rvvkgq"
+      "content_hash": "639df78b31e152a1ba019e9407359b21739b5d2f4007e805c9a1321a535811a1",
+      "heading": "ADR の定義",
+      "position": 1,
+      "section_id": "DLID-fzs3bawx79d4"
     },
     {
       "content_hash": "7a05964de5206b430c391fbe9b60723d15c2fc15fdacb083da9c43f67df85043",
@@ -150,10 +163,10 @@
       "section_id": "DLID-cnjkzn06efrj"
     },
     {
-      "content_hash": "9696d238b9255e839211a8831e06f5442b57dc1261c1bc7b36fd98a74eac3ae2",
-      "heading": "ADR の定義",
-      "position": 1,
-      "section_id": "DLID-fzs3bawx79d4"
+      "content_hash": "a444797d924363e8641bb29e42299af181762923735275e66e24801ebd1e4329",
+      "heading": "書く対象・書かない対象",
+      "position": 3,
+      "section_id": "DLID-1yeq7vcn25rx"
     },
     {
       "content_hash": "c02bab79afcf1b64b56d8760b3acdc8c4099b6e03e560d16ee996711c977af8a",
@@ -168,37 +181,37 @@
       "section_id": "DLID-vj0jcfec1668"
     },
     {
-      "content_hash": "db99e039d1f9d269e6d5056a04fcf7929dd4499fc2f2ef9d9cc880aa272f9616",
-      "heading": "ADR（アーキテクチャ決定記録）運用原則",
-      "position": 0,
-      "section_id": "DLID-baw3nkzf4q55"
-    },
-    {
       "content_hash": "ec65baa21bae851671c217dca6fbfb8f8a6454716603e9570b155abe79438505",
       "heading": "吟味の基準",
       "position": 5,
       "section_id": "DLID-4czb12r136fb"
+    },
+    {
+      "content_hash": "ff28a260b16605e5fe1d1dda2d439024ff11e3133e4ab32af8ed174b760e9107",
+      "heading": "ADR（アーキテクチャ決定記録）運用原則",
+      "position": 0,
+      "section_id": "DLID-baw3nkzf4q55"
     }
   ],
   "summary": [
-    "ADR の責務は、採らなかった決定の理由を残すこと。仕様・ルールの本文は書かない",
-    "主たる受益者は、提案しようとする AI。検討した代替案の棄却理由を薄く書かない",
-    "書く対象は、将来もっともらしい提案が出る見込みと、誤りがコード・ルール・仕様から分からないことの両方を満たすもの",
-    "選んだ方式が誰が見ても正しい決定や些末な決定は書かない",
-    "スコープ欄は、別の要件・設計が並立して範囲が判別できないときだけ書く",
-    "吟味の基準: 棄却・修正して記載・不足の判定表。承認記録は棄却しない",
-    "ADR は可変文書。否決は同じ節を書き直し、別の ADR・失効の印・変遷ログ節を作らない",
-    "配置は .doc_structure.yaml の文書種別 adr で宣言。1 feature 1 ファイルで、番号は next-spec-id で 1 回だけ採番する",
-    "グレーゾーンの許容範囲と、違反パターンごとの重大度カタログ"
+    "ADR の責務は、優れた方式がありそうなのに採らなかった決定の理由を残すことである",
+    "主たる受益者は提案しようとする AI であり、検討した代替案の棄却理由を薄く書かない",
+    "仕様・ルールの本文を ADR に写さず、参照で示す",
+    "将来もっともらしい提案が出る見込みがあり、かつ誤りがコード・ルール・仕様から分からないときだけ書く",
+    "スコープ欄は、ADR が決めた範囲を読み手が判別できないときだけ書く任意の欄である",
+    "吟味の基準は、棄却・修正して記載・不足の判定を定める。承認記録は棄却しない",
+    "ADR は可変文書であり、決定の否決は同じ節を書き直し、旧い案を検討した代替案へ移す",
+    "同じ feature の ADR は 1 つのファイルに書き、番号は next-spec-id で 1 回だけ採番する",
+    "許容・不許容の範囲を表で示す",
+    "違反パターンごとに重大度のカタログを持つ"
   ],
   "tasks": [
-    "ADR を新規に作成する",
-    "既存の ADR を更新する",
-    "ADR にしたい内容を吟味して書くか決める",
-    "決定の否決・転換を ADR に反映する",
-    "ADR のレビューと重大度判定",
-    "ADR の配置と ID 採番を決める",
-    "/forge:write-adr を使う"
+    "ADR を新規に作成する作業",
+    "既存の ADR の決定を書き直す・否決する作業",
+    "ADR にしたい内容を吟味して採否を判定する作業",
+    "ADR のレビュー",
+    "設計判断を変更するときの ADR 反映要否の判断",
+    "ADR の配置先と採番の判断"
   ],
   "title": "ADR（アーキテクチャ決定記録）運用原則"
 }

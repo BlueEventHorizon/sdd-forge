@@ -13,24 +13,26 @@ forge の AI レビューは、検出対象の網羅性を優先するあまり�
 3. **緊急度の欠如**: 即時修正すべき項目と、将来的に検討すれば良い項目が同列に並ぶ
 4. **二重検出**: ルールで担保されるべき品質特性（保守性・堅牢性・アーキテクチャ整合性等）を、レビューの独自観点として別途検出し、ルール違反を二重に指摘している
 
-### 1.1 思想転換 — ドキュメント主義への純化 DLID-xzacd9rakfpz
+### 1.1 思想転換 — 明確になった基準は文書で共有する DLID-xzacd9rakfpz
 
 forge は SDD ベースのツール群であり、設計・実装・レビュー・テストすべてがドキュメント（要件定義書・設計書・ルール文書）を単一の真実源として駆動される。
 
-この前提に立つと、**レビューだけに必要な独自観点が存在するということは、そのルールが設計段階で抜け落ちている証拠**である。レビューは「ドキュメントとの突合」に純化されるべきであり、ドキュメントでカバーできない問題は「ルール追加が必要なサイン」として Issue 化する流れが本来の rules 進化サイクルとなる。
+この前提に立つと、**レビューだけが持つ判断基準があり、設計も計画もそれを知らないのは誤りである**。明確になった基準は文書に置き、設計・計画・レビューが同じものを読む。
 
-```
+一方で、**すべての基準を文書にすることはできない**。明確になっていない基準は必ず残り、その部分は reviewer と evaluator の判断に任せる。当たる規定が無くても、対象に実在する問題は問題であり、指摘する（[規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9]）。
+
+```text
 レビュー = 優先度 1 (ルール合致)
         + 優先度 2 (内部矛盾検出)
         + 優先度 3 (不要な複雑化検出)
-        + ルール抜け落ち発見時の Issue 化
+        + 規定が無くても対象に実在する問題の指摘
 ```
 
-各 criteria が固有に持っていた perspective（logic / resilience / maintainability / architecture / completeness 等）は廃止し、対応するルールへ委譲する。
+各 criteria は、固有の perspective（logic / resilience / maintainability / architecture / completeness 等）を持たず、対応するルールへ委譲する。
 
 ### 1.2 設計時点での情報完全性 [CRITICAL] DLID-ah9s3fxqrs21
 
-レビュー時に適用する判断は、すべて執筆者が **設計時点で参照可能なドキュメント（principles / format / rules）** に明示されていなければならない。
+レビューで使う判断基準のうち明確になったものは、執筆者が **設計時点で参照可能なドキュメント（principles / format / rules）** に置く。
 
 - 「reviewer だけが知っている判断基準」は許容しない（後出しの gotcha レビューは設計駆動を破壊する）
 - 重大度判定（どの規範違反が 🔴 / 🟡 / 🟢 か）は principles 側に明文化する
@@ -38,6 +40,8 @@ forge は SDD ベースのツール群であり、設計・実装・レビュー
 - criteria は判断を持たず、principles を参照する索引と、レビュー運用上の戦術（チェック順 / 判定ルール）のみで構成する
 
 criteria に判断が残っている状態 = 設計時点で執筆者から判断基準が隠されている状態。これを防ぐため principles の拡充を併せて要求する（[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m]）。
+
+**本節は、基準の置き場所の定めである。文書に無いことは指摘しない、という定めではない。** 明確になっていない基準による指摘も、明確になった基準による指摘と同じに扱う（[規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9]）。
 
 ### 1.3 前提 — レビュー入力は呼び出し元が整える DLID-5npderh0vzee
 
@@ -61,7 +65,7 @@ criteria に判断が残っている状態 = 設計時点で執筆者から判�
 
 ### レビュー観点の優先度体系 DLID-m5czk07a4bs5
 
-レビューが検出する観点は以下の 3 つに限定する。各 criteria は固有 perspective を持たない（[criteria は固有 perspective と判断を持たない][DLID-zqzjjznzrcm6]）。
+文書に定めるレビュー観点は、以下の 3 つである。各 criteria は固有 perspective を持たない（[criteria は固有 perspective と判断を持たない][DLID-zqzjjznzrcm6]）。3 つのどの規定にも当たらないが対象に実在する問題も、指摘する（[規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9]）。
 
 | 優先度 | 名称         | 判定方法                                                                                     |
 | ------ | ------------ | -------------------------------------------------------------------------------------------- |
@@ -80,23 +84,23 @@ criteria に判断が残っている状態 = 設計時点で執筆者から判�
 | ------------------------------------------- | ---------------------- | --------------------------------- |
 | 委譲先ルール文書（SSOT参照）                | **持つ**               | criteria                          |
 | チェック順（どこから読むか）                | **持つ**（運用戦術）   | criteria                          |
-| 判定ルール（fix / Issue化 / skip の切替）   | **持つ**（運用フロー） | criteria                          |
+| 判定ルール（所見をどの評価にするかの切替）  | **持つ**（運用フロー） | criteria                          |
 | 重大度マッピング（規範違反 → 🔴/🟡/🟢）     | 持たない               | principles（重大度カタログ）      |
 | グレーゾーン許容範囲（How/What 境界の判定） | 持たない               | principles（許容範囲明示）        |
 | 規範本体（執筆者が遵守すべき決まり）        | 持たない               | principles / format / style_guide |
 
-委譲先ルールが未整備の場合は [forge 内蔵ルールのフォールバック][DLID-bdafadn70vtb]（フォールバック）および [ルール抜け落ち発見時の Issue 化][DLID-yt8pafsnntw9]（Issue 化）が動作する。
+委譲先ルールが未整備の場合は [forge 内蔵ルールのフォールバック][DLID-bdafadn70vtb] が動作する。どのルールにも当たらない問題の扱いは [規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9] が定める。
 
 ### 対象指定（対象軸） DLID-vqtmmp15h1py
 
 レビュー対象は対象軸フラグで決定する。デフォルト（フラグ未指定）は `--diff` と等価。
 
-| フラグ     | 役割                                                     |
-| ---------- | -------------------------------------------------------- |
-| `--diff`   | 現ブランチの未 commit 差分のみ。**未指定時のデフォルト** |
-| `--branch` | base ブランチ分岐以降の全変更                            |
-| `--files`  | 指定ファイル群を全文レビュー（カンマ区切り）             |
-| `--dirs`   | 指定ディレクトリ配下を全文レビュー（カンマ区切り）       |
+| フラグ     | 対象にするファイル                                                                 |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `--diff`   | 未 commit の変更があるファイル（未追跡のファイルを含む）。**未指定時のデフォルト** |
+| `--branch` | base ブランチから分岐して以降に変更されたファイル                                  |
+| `--files`  | 指定されたファイル（カンマ区切り）                                                 |
+| `--dirs`   | 指定されたディレクトリの配下のすべてのファイル（カンマ区切り）                     |
 
 - 4 つは **相互排他**（同時指定はエラー）
 - 行範囲指定（`a.md:30-50` 等）・セクション限定指定は採用しない（行番号や見出し構造は変動するため AI 誤生成の温床になる）
@@ -132,7 +136,7 @@ reviewer へ渡す対象は、**本体が script で列挙したファイル**�
 | `--auto`        | **確信のある所見だけ確認なしに修正する。確信のない所見は 1 件ずつ提示して採否を得る** |
 
 - 2 つは **相互排他**（複数指定はエラー）
-- 介入フィルタは介入軸でのみ機能する。検出段階では全 severity・全件を出力する
+- 介入フィルタは介入軸でのみ機能する。検出段階では全件を出力する
 - **件数指定（`--auto N`）は採用しない** — 件数ベースの軸は AI が誤生成しやすい
 
 #### 確信が自動修正の可否を決める [MANDATORY] DLID-xetkzas7c28z
@@ -149,7 +153,7 @@ reviewer へ渡す対象は、**本体が script で列挙したファイル**�
 
 順序があるため 1 つの尺度で足りる。`✅` は `☑️` を含み、**指摘が正しいと確信できていないものを直すことはできない**。
 
-確信度（`☑️`）の語彙は forge の consult 提示原則が定めるものを流用する（レビュー専用の尺度を作らない）。**そこでの確信度は「いま述べている内容が正しいと言えるか」であり、修正についての確信ではない。** この意味をレビュー文脈で読み替えてはならない。
+確信度（`☑️`）の語彙は、利用者との対話（consult）が使うものと同じにする（レビュー専用の尺度を作らない）。**そこでの確信度は「いま述べている内容が正しいと言えるか」であり、修正についての確信ではない。** この意味をレビュー文脈で読み替えてはならない。
 
 **2 つを 1 つにまとめない理由**: まとめると「指摘は正しいが直し方が分からない」を表せない。その状態は、そのまま自動修正へ流れる（誤った修正）か、正しい指摘まで無印へ落ちる（人間が判断材料を失う）かのどちらかになる。
 
@@ -163,23 +167,23 @@ reviewer へ渡す対象は、**本体が script で列挙したファイル**�
 
 - 重大度は**提示順の材料**として残る（どれが重いのかを先に示すため）。自動修正の可否からは外れる
 - 位置を特定できない所見は、確信によらず修正の対象外とする（修正対象を確定できないため）
-- **重大度も確信も、実施する修正を確定しない**。修正は本体の評価を経て確定する（§1.4）
+- **重大度も確信も、実施する修正を確定しない**。修正は本体の吟味を経て確定する（§1.4）
 
 ### 重点観点（focus） DLID-xfyh1r4gprc1
 
 依頼ごとに「今回特に注意を払う対象」を自然文で渡せる任意の軸を持つ（`--focus "<自然文>"`）。既定は指定なし。
 
-| 性質               | 内容                                                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| 内蔵観点との関係   | 置き換えではなく **加算**。reviewer が対象の種別ごとに読む criteria・規範文書によるレビューはそのまま実施される                              |
-| 優先度体系との関係 | P1〜P3 を変えない。P1 ルール合致の照合において注意を払う対象を伝えるに留まる                                                                 |
-| severity との関係  | 指定できない。重大度は委譲先 principles の重大度カタログから決まる                                                                           |
-| 受信側（所見評価） | 重点観点に応答する所見を「criteria に明文規定が無い」ことのみを理由に、reviewer は書かずに省略せず、本体はドロップしない                     |
-| 形式               | 自然文。内容を理由に拒まない（改行・引用符・バッククォート・非 ASCII を含んでよい。[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]） |
+| 性質               | 内容                                                                                                                                                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 内蔵観点との関係   | 置き換えではなく **加算**。reviewer が対象の種別ごとに読む criteria・規範文書によるレビューはそのまま実施される                                                             |
+| 優先度体系との関係 | P1〜P3 を変えない。P1 ルール合致の照合において注意を払う対象を伝えるに留まる                                                                                                |
+| severity との関係  | 指定できない。重大度は委譲先 principles の重大度カタログから決まる                                                                                                          |
+| 受信側（所見評価） | 重点観点に応答する所見も、ほかの所見と同じに扱う。当たる規定が無いことは、省略やドロップの理由にならない（[規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9]） |
+| 形式               | 自然文。内容を理由に拒まない（改行・引用符・バッククォート・非 ASCII を含んでよい。[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]）                                |
 
 **採用理由**: 恒久的な観点は criteria に載せるのが正しく、実際にリンク観点は [文書参照の恒久観点化][DLID-m83167k8pae9] で恒久化している。一方で「この PR ではここを重点的に見てほしい」という依頼固有の強弱は、criteria へ書き込むべきものではない（毎回の依頼で内容が変わり、恒久ルールとして明文化できない）。本軸はその強弱だけを担う。
 
-**depth 軸との違い**: 本軸は、観点をいくつ適用するかを段階的に増減させる軸ではない。重点観点は適用する観点集合を変えない。
+**観点の数は変えない**: 本軸は、観点をいくつ適用するかを段階的に増減させる軸ではない。重点観点は適用する観点集合を変えない。
 
 **口頭指示からの解釈**: 利用者がフラグを明示せず「特に〜を中心にレビューして」と述べた場合も、AI が意図を汲んで重点観点として解釈する（AI が解釈すべき入力にスクリプトパーサーを使わない方針に従う）。解釈結果は公開前の引数解釈結果表に、実際に渡す本文として出力する。
 
@@ -273,15 +277,15 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 1. 所見の根拠となる主張を検証質問へ分解する
 2. 各質問を対象ファイル・参照文書・利用可能な実体から独立に検証する
-3. 反証・例外・重大度カタログとの不一致があれば、所見を修正または撤回する
+3. 反証・例外・規範との不一致があれば、所見を修正または撤回する
 
-検証過程は所見に書かず、検証後も成立する所見だけを書き出す。所見の真偽は severity と独立しているため、critical / major / minor のすべてを対象とする。すべてのレビューバックエンドへ同じ指示を渡すため、バックエンド固有の定義ではなく reviewer の定義（`reviewer.md`）に記載する。
+検証過程は所見に書かず、検証後も成立する所見だけを書き出す。所見の真偽は問題の重さと独立しているため、すべての所見を対象とする。すべてのレビューバックエンドへ同じ指示を渡すため、バックエンド固有の定義ではなく reviewer の定義（`reviewer.md`）に記載する。
 
-**採用理由**: major 所見も `--auto` では自動修正の対象となり、minor 所見も誤っていれば人間の確認コストとレビューへの信頼低下を生む。severity は修正緊急度であって真偽の確度ではないため、検証対象を critical に限定する根拠にならない。
+**採用理由**: 誤った所見は、`--auto` では誤った修正につながりうる。提示されれば、人間の確認コストとレビューへの信頼低下を生む。問題の重さは真偽の確度ではないため、検証対象を重い問題の所見に限定する根拠にならない。
 
 ### 所見評価の独立検証と、全所見が評価に紐づくことの機械的な保証 DLID-hawzjn9swphd
 
-各所見は、書き出し前の自己検証（[全所見の自己検証][DLID-5b0xje4t2263]）に加えて、所見を書いた主体とは別の主体（evaluator）による独立評価（disposition・severity・confidence の確認）を経ること。
+各所見は、書き出し前の自己検証（[全所見の自己検証][DLID-5b0xje4t2263]）に加えて、所見を書いた主体とは別の主体（evaluator）による独立評価（disposition・severity・confidence の付与）を経ること。
 
 - 独立評価は、所見を書いた主体自身が行わないこと（同一主体による自己評価では、その主体固有の見落とし・思い込みが評価にも引き継がれる）
 - すべての所見が、いずれかの評価に引かれていることは、評価を書き終える時点で機械的に保証すること。引かれていない所見が残っていれば、評価の書き出しを完了できない（[REQ-029 全 finding_id はいずれかの evaluation に紐づく][DLID-e1znbm6339cf]）
@@ -294,7 +298,7 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 文書内の他文書への参照（記法と実在性）を、依頼ごとの指定に依存しない恒久的なレビュー観点として扱う。
 
-- 規範本体は forge 内蔵の文書スタイル規約に置く。重大度カタログは reviewer が読むレビュー優先度規約に置く（文書スタイル規約は執筆者向けであり reviewer 向けの表を持たない。criteria は severity を持てないため。[criteria は固有 perspective と判断を持たない][DLID-zqzjjznzrcm6]）
+- 規範本体は [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190] に置く。重大度カタログは [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7] に置く（文書スタイル指針は執筆者向けであり、evaluator が評価へ転記する表を持たない。criteria は severity を持てないため。[criteria は固有 perspective と判断を持たない][DLID-zqzjjznzrcm6]）
 - 文書を対象とする criteria（design / requirement / plan / generic / uxui）は P1 の委譲先としてこの規約を参照する
 - 計画書は JSON であるため、Markdown リンク記法は適用せず参照先パスの実在性のみを対象とする
 
@@ -304,34 +308,27 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 プロジェクト固有ルールが未整備または不十分な場合、forge 内蔵ルールが基本ルール群として常に有効化される。
 
-- 業界標準のアンチパターン集（God Object・循環依存・ハードコード密結合・SQL インジェクション等）は `forge_anti_patterns.md` として配布物に配置する
-- **AI による自動追記は行わない**。レビュー実行中に発見した場合は Issue 化（[ルール抜け落ち発見時の Issue 化][DLID-yt8pafsnntw9]）し、ファイル本体の追記は通常の PR フローで行う。配布対象ファイルがレビュー実行中に変わるとリリース管理が破綻するため
+- 業界標準のアンチパターン集（God Object・循環依存・ハードコード密結合・SQL インジェクション等）は [forge_anti_patterns.md][forge-anti-patterns] として配布物に配置する
+- **AI による自動追記は行わない**。レビュー実行中に新しいアンチパターンを見つけた場合は、所見として利用者に示し（[規定が無くても実在する問題は指摘として扱う][DLID-yt8pafsnntw9]）、ファイル本体の追記は通常の PR フローで行う。配布対象ファイルがレビュー実行中に変わるとリリース管理が破綻するため
 - プロジェクト固有ルールと内蔵ルールが衝突するときはプロジェクト固有を優先する
 
-### ルール抜け落ち発見時の Issue 化 DLID-yt8pafsnntw9
+### 規定が無くても実在する問題は指摘として扱う DLID-yt8pafsnntw9
 
-「明文ルールでカバーできないが指摘すべき問題」を発見した場合、ルール追加を促す Issue を起票する。検出内容と追加すべきルールの草案を Issue 本文に含め、`/anvil:create-issue` に連携する。
+**当たる規定がどの規範文書にも無いことは、指摘を退ける理由にならない。** 規定が無くても、対象に実在する問題は問題である。ルールは、その判断を支えるためにある。
 
-#### 判定 3 条件 [CRITICAL] DLID-kx3d3k1qzxcr
+- reviewer は、対象に実在する問題を、規定の有無によらず所見にする
+- evaluator は、所見が指す問題が対象に実在すると確かめたら、妥当な指摘（`valid`）とする。当たる規定が無いことだけを理由に退けない
+- その評価は、ほかの妥当な指摘と同じに扱う（提示・採否・修正。[介入軸（interaction）][DLID-kxa86gd4s3hd]）
+- 所見と評価は、当たる規定が無いことと、何がなぜ問題かを、対象の事実で述べる
+- 重大度は、evaluator が問題の影響で判断する。その区分は、[review_priorities_spec.md §2.5][dl-wkj9ww] が持つ（明確になった基準は文書で共有する。§1.2）
+- 好みだけの指摘（「主観的にシンプルでない」等の評価語だけで、何がなぜ問題かを対象の事実で示せないもの）は、所見にしない
+- ルールを足すか、Issue にするかを、レビューは決めない。利用者が、提示の対話の中で決める
 
-以下の **3 条件をすべて満たす場合のみ** Issue 化に分類する。
-
-| # | 条件               | 内容                                                                                                               |
-| - | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| 1 | 該当規定なし       | P1 で参照する SSOT のいずれにも該当規定が存在しない                                                                |
-| 2 | 再発性または客観性 | 同種の指摘が複数箇所に観察される（再発性）、または客観的事実で説明可能（AI 主観の単発判断ではない）                |
-| 3 | 明文化可能粒度     | ルールとして明文化可能な具体粒度を持ち、Issue として書き起こせる（「主観的にシンプルでない」等の評価語のみは不可） |
-
-いずれかが不成立の場合は skip とし、理由を記載する。
+**採用理由**: すべての基準を文書にすることはできない。規定が無い問題を退けると、reviewer が見つけた実在の問題が、利用者に届かないまま消える。規定の有無で指摘の当否を決めると、ルールが判断を支えるものではなく、判断を縛るものになる。
 
 ### デフォルト挙動の明示 DLID-fktvvgbgsrcx
 
 `/forge:review`（フラグなし）は `--diff --interactive` と等価。明示形と省略形は常に等価とし、両方をサポートする。AI・利用者が「デフォルト時の挙動」を取り違えないため、デフォルト相当のフラグを明示形としても提供する。
-
-廃止する軸:
-
-- **scope 軸（diff / file / crossref）**: `--diff` / `--branch` / `--files` / `--dirs` で表現する
-- **depth 軸**: 観点は P1〜P3 で固定。固有 perspective を持たないため段階的に観点を増減させる必要が無い
 
 ### criteria の固定 3 セクション構造 DLID-gr748jvn5yc7
 
@@ -339,21 +336,21 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 1. **SSOT参照** — P1 で照合すべき principles / format / rules / 仕様書の文書一覧
 2. **チェック順** — 「principles のどの節から先に読むか」の順序ガイド。規範本体は再掲しない
-3. **判定ルール** — fix / Issue化 / skip / 要確認 の切替条件（運用フロー）
+3. **判定ルール** — 所見をどの評価にするかの切替条件（運用フロー）
 
-廃止セクション: `## Perspective:` 形式の固有観点ブロック / 重大度判定 / グレーゾーン判定 / 品質特性をレビュー独自観点として記述する箇所。
+criteria が持たないセクション: `## Perspective:` 形式の固有観点ブロック / 重大度判定 / グレーゾーン判定 / 品質特性をレビュー独自観点として記述する箇所。
 
-単一の真実源として `review_priorities_spec.md` を配布物に置き、各 criteria はこれを MANDATORY 参照する。
+単一の真実源として [review_priorities_spec.md][review-priorities-spec] を配布物に置き、各 criteria はこれを MANDATORY 参照する。
 
 ### AI が誤判定しにくい CLI 構造 DLID-j9rnhfn8fnkz
 
-```
+```text
 /forge:review [--diff | --branch | --files a.md,b.md,... | --dirs d1/,d2/,...] [--interactive | --auto] [--focus "<重点観点>"] [--scope "<到達目標>"] [--project-rules a.md,...] [--project-specs c.md,...] [--backend <name>]
 ```
 
 - 位置引数を持たない。ファイル指定は `--files`、ディレクトリ指定は `--dirs` に統一する
 - 各フラグは独立。値を取るのは `--files` / `--dirs` / `--focus` / `--scope` / `--project-rules` / `--project-specs` / `--backend` のみで、他はすべて値なし
-- 最頻ユースケース（差分のみ × 段階的提示）は **引数なしで動く**
+- 最頻ユースケース（未 commit の変更 × 段階的提示）は **引数なしで動く**
 - 不正な組み合わせ（対象軸の二重指定・介入軸の二重指定）は early validation で拒否する
 - プリセット（例: `--audit`）は導入しない
 
@@ -361,7 +358,7 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 criteria から判断を除去するための前提として、principles 側を拡充する。
 
-**重大度カタログ化**: 各 principles 文書の規範ごとに、違反時の重大度（🔴 致命的 / 🟡 品質問題 / 🟢 改善提案）を明示する。対象は `spec_priorities_spec.md` / `spec_design_boundary_spec.md` / `design_principles_spec.md` / `adr_principles_spec.md` / `plan_principles_spec.md`。
+**重大度カタログ化**: 各 principles 文書の規範ごとに、違反時の重大度（🔴 致命的 / 🟡 品質問題 / 🟢 改善提案）を明示する。対象は [spec_priorities_spec.md][spec-priorities-spec] / [spec_design_boundary_spec.md][spec-design-boundary-spec] / [design_principles_spec.md][design-principles-spec] / [adr_principles_spec.md][adr-principles-spec] / [plan_principles_spec.md][plan-principles-spec]。
 
 **グレーゾーン許容範囲の明示化**: 判定が割れやすい論点について「どの解釈を許容し、どれを許容しないか」を断定で明示する。レビュー時の false positive 警告を criteria 側に持たせず、principles で執筆者にも見える形にする。
 
@@ -369,21 +366,20 @@ criteria から判断を除去するための前提として、principles 側を
 
 ## 3. 適用対象 DLID-wg15jjn9pgcq
 
-| 対象                                 | 影響                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/forge:review` SKILL.md             | 対象軸 / 介入軸とデフォルト挙動、対象の列挙と持ち分への分割（[対象は、本体が列挙して持ち分として渡す][DLID-gnajrnjxg8a2]）、重点観点（[重点観点（focus）][DLID-xfyh1r4gprc1]）、到達目標（[到達目標（scope）][DLID-ae2bp46ra1hh]）、規範の持ち込み（[規範の持ち込み][DLID-brb6j4xfwzr3]）、バックエンド軸（**解決順による既定の決定**・可用性検査・reviewer と evaluator の直接起動・失敗の利用者報告・終端での保持物の削除）（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。reviewer との往復の実装・セッション復旧を保持しない |
-| レビューバックエンド SKILL           | **可用性検査**と `retains_context` の宣言のみ（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。reviewer の起動・応答の解釈・終了通知は持たない                                                                                                                                                                                                                                                                                                                                                                                     |
-| `.claude/.forge.yaml`                | `review` セクションによるバックエンド指定（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] の解決順。スキーマ定義は [DES-066][des-066]、入れ物の規約は [DES-061][des-061]）                                                                                                                                                                                                                                                                                                                                                           |
-| 対象解決・依頼組み立ての各スクリプト | 対象をファイルへ列挙し、全対象が持ち分に入ることを検証する（[対象は、本体が列挙して持ち分として渡す][DLID-gnajrnjxg8a2]）。base ブランチの分岐点解析を新設                                                                                                                                                                                                                                                                                                                                                                                   |
-| 依頼の公開 script                    | 重点観点（[重点観点（focus）][DLID-xfyh1r4gprc1]）・到達目標（[到達目標（scope）][DLID-ae2bp46ra1hh]）・参照文書を、値を変形せずに依頼の項目として公開する。依頼は対象の種別を持たない（[対象指定（対象軸）][DLID-vqtmmp15h1py]）                                                                                                                                                                                                                                                                                                            |
-| reviewer・evaluator の定義           | 重点観点・到達目標・参照文書の扱い。文書系は文書スタイル規約を規範に含める（[文書参照の恒久観点化][DLID-m83167k8pae9]）。所見ごとの位置（位置未確定の明示を含む。[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。全所見の自己検証（[全所見の自己検証][DLID-5b0xje4t2263]）                                                                                                                                                                                                                                                         |
-| `review_criteria_*.md`（6 種）       | 固有 perspective 廃止、3 セクション固定構造。判断を持たない。文書系は文書参照の規範を P1 委譲先に持つ（[文書参照の恒久観点化][DLID-m83167k8pae9]）                                                                                                                                                                                                                                                                                                                                                                                           |
-| `document_style_guide.md`            | 文書参照の記法・実在性の規範本体（[文書参照の恒久観点化][DLID-m83167k8pae9]）。重大度カタログはレビュー優先度規約に置く                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `review_priorities_spec.md`          | 優先度体系・severity の SoT・Issue 化 3 条件・criteria 構造の配布物側 SoT                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `forge_anti_patterns.md`             | P1 フォールバック用のアンチパターン集。AI 自動追記なし                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| 5 つの規範文書                       | 重大度カタログとグレーゾーン許容範囲の追加（[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m]）                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `/anvil:create-issue` 連携           | Issue 化経路                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 呼び出し元（`start-*` 等）           | フロー固有の入力準備責務は本要件の前提として維持する（本要件では再定義しない）                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 対象                                                | 影響                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/forge:review` SKILL.md                            | 対象軸 / 介入軸とデフォルト挙動、対象の列挙と持ち分への分割（[対象は、本体が列挙して持ち分として渡す][DLID-gnajrnjxg8a2]）、重点観点（[重点観点（focus）][DLID-xfyh1r4gprc1]）、到達目標（[到達目標（scope）][DLID-ae2bp46ra1hh]）、規範の持ち込み（[規範の持ち込み][DLID-brb6j4xfwzr3]）、バックエンド軸（**解決順による既定の決定**・可用性検査・reviewer と evaluator の直接起動・失敗の利用者報告・終端での保持物の削除）（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。reviewer との往復の実装・セッション復旧を保持しない |
+| レビューバックエンド SKILL                          | **可用性検査**と `retains_context` の宣言のみ（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。reviewer の起動・応答の解釈・終了通知は持たない                                                                                                                                                                                                                                                                                                                                                                                     |
+| `.claude/.forge.yaml`                               | `review` セクションによるバックエンド指定（[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] の解決順。スキーマ定義は [DES-066][des-066]、入れ物の規約は [DES-061][des-061]）                                                                                                                                                                                                                                                                                                                                                           |
+| 対象解決・依頼組み立ての各スクリプト                | 対象をファイルへ列挙し、全対象が持ち分に入ることを検証する（[対象は、本体が列挙して持ち分として渡す][DLID-gnajrnjxg8a2]）。base ブランチの分岐点解析を新設                                                                                                                                                                                                                                                                                                                                                                                   |
+| 依頼の公開 script                                   | 重点観点（[重点観点（focus）][DLID-xfyh1r4gprc1]）・到達目標（[到達目標（scope）][DLID-ae2bp46ra1hh]）・参照文書を、値を変形せずに依頼の項目として公開する。依頼は対象の種別を持たない（[対象指定（対象軸）][DLID-vqtmmp15h1py]）                                                                                                                                                                                                                                                                                                            |
+| reviewer・evaluator の定義                          | 重点観点・到達目標・参照文書の扱い。文書系は文書スタイル規約を規範に含める（[文書参照の恒久観点化][DLID-m83167k8pae9]）。所見ごとの位置（位置未確定の明示を含む。[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。全所見の自己検証（[全所見の自己検証][DLID-5b0xje4t2263]）                                                                                                                                                                                                                                                         |
+| `review_criteria_*.md`（6 種）                      | 固有 perspective を持たない、3 セクション固定構造。判断を持たない。文書系は文書参照の規範を P1 委譲先に持つ（[文書参照の恒久観点化][DLID-m83167k8pae9]）                                                                                                                                                                                                                                                                                                                                                                                     |
+| [document_style_guide.md][document-style-guide]     | 文書参照の記法・実在性の規範本体（[文書参照の恒久観点化][DLID-m83167k8pae9]）。重大度カタログはレビュー優先度規約に置く                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| [review_priorities_spec.md][review-priorities-spec] | 優先度体系・severity の SoT・当たる規定が無い問題の扱いと重大度の区分・criteria 構造の配布物側 SoT                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| [forge_anti_patterns.md][forge-anti-patterns]       | P1 フォールバック用のアンチパターン集。AI 自動追記なし                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 5 つの規範文書                                      | 重大度カタログとグレーゾーン許容範囲の追加（[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m]）                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 呼び出し元（`start-*` 等）                          | フロー固有の入力準備責務は本要件の前提として維持する（本要件では再定義しない）                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 ---
 
@@ -395,15 +391,16 @@ criteria から判断を除去するための前提として、principles 側を
 | TBD-1303 | uxui 種別の委譲先ルール文書の整備（HIG・デザインシステム規約等）。[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m] の拡充対象 5 文書に uxui 系は含まれないため別途整備が必要 |
 | TBD-1304 | ルール未整備プロジェクトでの動作確認手段（forge 内蔵ルールのみで一定の検出が成立するかを検証する方法）                                                                                                            |
 
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
-[des-066]: ../design/DES-066_review_body_design.md "68a8ab279031 DLID-2becz9x7x407"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
+[des-066]: ../design/DES-066_review_body_design.md "fef1c00a9c09 DLID-2becz9x7x407"
 [des-061]: ../design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [DLID-rzhfmwn43h2m]: #principles-拡充重大度カタログ化--グレーゾーン許容範囲明示化-dlid-rzhfmwn43h2m
 [DLID-kxa86gd4s3hd]: #介入軸interaction-dlid-kxa86gd4s3hd
 [DLID-rg6pyvdzt9z1]: #レビューバックエンド軸backend-dlid-rg6pyvdzt9z1
-[DLID-54wxyg89kwrs]: ../../review/requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-54wxyg89kwrs]: ../../review/requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-zqzjjznzrcm6]: #criteria-は固有-perspective-と判断を持たない-dlid-zqzjjznzrcm6
-[DLID-yt8pafsnntw9]: #ルール抜け落ち発見時の-issue-化-dlid-yt8pafsnntw9
+[DLID-yt8pafsnntw9]: #規定が無くても実在する問題は指摘として扱う-dlid-yt8pafsnntw9
+[DLID-k7qh170y65d3]: #14-レビューの位置づけ-critical-dlid-k7qh170y65d3
 [DLID-bdafadn70vtb]: #forge-内蔵ルールのフォールバック-dlid-bdafadn70vtb
 [DLID-j9rnhfn8fnkz]: #ai-が誤判定しにくい-cli-構造-dlid-j9rnhfn8fnkz
 [DLID-yf6ggq88393d]: ../../review/requirements/REQ-029_review_exchange.md#依頼は対象の種別を載せない-dlid-yf6ggq88393d "314dac6a1094 DLID-yf6ggq88393d"
@@ -413,7 +410,7 @@ criteria から判断を除去するための前提として、principles 側を
 [DLID-m83167k8pae9]: #文書参照の恒久観点化-dlid-m83167k8pae9
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
 [DLID-985bfy86h0pz]: ../../review/requirements/REQ-029_review_exchange.md#レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "4f2bfb87878a DLID-985bfy86h0pz"
-[DLID-tgyfygv11b5m]: ../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-tgyfygv11b5m]: ../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
 [DLID-egkqafq162sq]: ../../review/requirements/REQ-029_review_exchange.md#結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
 [DLID-xfyh1r4gprc1]: #重点観点focus-dlid-xfyh1r4gprc1
 [dl-mtw257]: ../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "61ab51db85dc dl-mtw257"
@@ -423,3 +420,15 @@ criteria から判断を除去するための前提として、principles 側を
 [DLID-ae2bp46ra1hh]: #到達目標scope-dlid-ae2bp46ra1hh
 [DLID-gnajrnjxg8a2]: #対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2
 [DLID-vqtmmp15h1py]: #対象指定対象軸-dlid-vqtmmp15h1py
+[DLID-66d72jzybx1j]: ../../../../plugins/forge/docs/document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
+[DLID-01xd440jn190]: ../../../../plugins/forge/docs/document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e DLID-01xd440jn190"
+[DLID-dg3kght5a0w7]: ../../../../plugins/forge/docs/review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701 DLID-dg3kght5a0w7"
+[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "81f82a80e8e8 DLID-dcec6pr177c9"
+[forge-anti-patterns]: ../../../../plugins/forge/docs/forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
+[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
+[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
+[design-principles-spec]: ../../../../plugins/forge/docs/design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[document-style-guide]: ../../../../plugins/forge/docs/document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"

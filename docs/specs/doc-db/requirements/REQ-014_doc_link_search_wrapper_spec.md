@@ -186,7 +186,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 現時点で未確定事項はない。
 
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
 [DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq
 [DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602
 [DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3

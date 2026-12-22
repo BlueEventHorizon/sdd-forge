@@ -1,24 +1,24 @@
 {
-  "applied_hash": "ba86fada486e338a06e463e4a0c9629bcb4a72f1318489a01847e5fea126af55",
-  "content_hash": "ba86fada486e338a06e463e4a0c9629bcb4a72f1318489a01847e5fea126af55",
+  "applied_hash": "e0a537a5e767cccb8ac0c0457923a40002c6c0701ab0d0cc9104bf7f9ab9dd81",
+  "content_hash": "e0a537a5e767cccb8ac0c0457923a40002c6c0701ab0d0cc9104bf7f9ab9dd81",
   "doc_link_id": "DLID-zehb6ge71vgb",
   "keywords": [
     "実装計画書",
     "タスク",
     "依存関係",
+    "優先度",
     "進行状態",
-    "トレーサビリティ",
     "タスクグループ",
-    "実行可能タスク",
+    "トレーサビリティ",
+    "計画漏れ",
     "executor agent",
-    "/forge:start-plan",
-    "/forge:start-implement"
+    "start-plan"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-  "purpose": "実装計画書が保持すべき情報（タスクの識別・順序・依存、進行状態、トレーサビリティ、文書指定、タスクグループ等）を定める要件定義書。",
+  "purpose": "実装計画書が保持すべき情報（タスク・依存・進行状態・トレーサビリティ・タスクグループ等）を定め、次に着手するタスクを一意に決められるようにするための要件。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "REQ-001_orchestrator_pattern.md#文書フォーマットの選定基準-dlid-47mx8a943xcd",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -40,7 +40,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 3,
+      "position": 2,
       "recorded_path": "REQ-025_additive_development_spec.md#並行状態の機械的な識別-dlid-p6k9tmr74b91",
       "source_section_id": null,
       "target_doc_id": "DLID-8aaxgj88j28q",
@@ -53,7 +53,7 @@
         "scope": "docs/specs/glossary"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
       "source_section_id": null,
       "target_doc_id": "dl-xtpawf",
@@ -65,12 +65,12 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
@@ -79,6 +79,12 @@
       "heading": "タスクの識別と順序付け",
       "position": 5,
       "section_id": "DLID-nm82ax96h21w"
+    },
+    {
+      "content_hash": "1910020e29b12a99789b33f484b7fa207c341dd63dfa1ba2546ae882803240d2",
+      "heading": "1.1 対象システムの性質",
+      "position": 2,
+      "section_id": "DLID-x7vaf58m3c5w"
     },
     {
       "content_hash": "2246da823a34aea2c54f230b8342e14f9ef8864759ef7ac5620d9c7be7e533b3",
@@ -99,22 +105,10 @@
       "section_id": "DLID-scen8h18by0s"
     },
     {
-      "content_hash": "4ab1c625e3c25280c7b5ab7d447bb0238ad46ced6909c99464032abecb9e9c81",
-      "heading": "REQ-024 実装計画書 要件定義書",
-      "position": 0,
-      "section_id": "DLID-d7vyj47j9crf"
-    },
-    {
       "content_hash": "4c5d17acf33d016c7f0fc7069922fcd5bc951cf3af12ffe5c564c97c44dd1a84",
       "heading": "4. 未確定事項",
       "position": 13,
       "section_id": "DLID-2xc0dk2tkthy"
-    },
-    {
-      "content_hash": "4e8b92ad4005773bbbef023a21a647fb8380e9e71ca47bb9ba943f098630c70c",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-5b46t1ygzs7b"
     },
     {
       "content_hash": "621dfe9326b4f9e535fe48097c5031c5bb3c04b82c25593a62b5c1470add63c6",
@@ -135,10 +129,10 @@
       "section_id": "DLID-kzaq593wnrbw"
     },
     {
-      "content_hash": "a6ebe0f1a575fe5cfb64fa13394054cece3688a8d6afe1c13d4fe190dec6085a",
-      "heading": "1.1 対象システムの性質",
-      "position": 2,
-      "section_id": "DLID-x7vaf58m3c5w"
+      "content_hash": "bd32b96c826d0d17641e8d3c76e975b19dd61a785b7917c9ec4f99de16ddbf1c",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-5b46t1ygzs7b"
     },
     {
       "content_hash": "c41b2a98bfbefbd2fd6544af74aaaf7f4209a165f3e584a172b7da4b09968785",
@@ -157,27 +151,32 @@
       "heading": "実行可能タスクの一意な決定",
       "position": 6,
       "section_id": "DLID-150tzdrybmq1"
+    },
+    {
+      "content_hash": "f1d99ce301d4bae366494b00896505ac611033243abee345ca5a93e10d94d9e2",
+      "heading": "REQ-024 実装計画書 要件定義書",
+      "position": 0,
+      "section_id": "DLID-d7vyj47j9crf"
     }
   ],
   "summary": [
     "計画書は設計書から抽出したタスクを保持し、/forge:start-plan が作成し /forge:start-implement が消費する",
-    "前提条件として計画書のファイル形式は JSON である",
-    "各タスクは一意な識別子・優先度・依存タスクの識別子を持つ",
+    "各タスクは一意な識別子・優先度・依存するタスクの識別子を持つ",
     "進行状態は未着手・実行中・実装済み・完了・失敗で、実行可能タスクは一意に決まる",
     "実装済みはタスクグループのメンバーだけがとる状態で、同じタスクグループの先行タスクは実装済みでもよい",
-    "要件・設計・タスクを節単位で文書検索の識別子でつなぎ、要件漏れ・設計漏れ・計画漏れ等を検出する",
+    "要件・設計・タスクを節単位の識別子でつなぎ、要件漏れ・設計漏れ・計画漏れなどを検出できる",
     "1 タスクは単一の executor agent が他タスクの完了を待たず完結できる粒度とする",
-    "各タスクは実装に必要な文書を識別子またはパスで保持する",
-    "計画書は一時的な作業ファイルで、差分 feature の識別子を持たない",
+    "各タスクは実装に必要な文書を識別子またはパスで指定する",
+    "計画書は一時的な作業ファイルで、差分 feature の識別子は持たない",
     "タスクグループは完了時点でビルドが通る単位で、選択・ビルド確認・レビューの単位となる"
   ],
   "tasks": [
-    "実装計画書の作成",
-    "計画書に基づく実装の実行",
-    "実行可能タスクの判定ロジックの設計・実装",
-    "要件・設計・タスクのトレーサビリティ検査",
-    "タスクグループの定義とレビュー",
-    "計画書の設計書作成"
+    "実装計画書の作成（/forge:start-plan）",
+    "計画書に基づく実装（/forge:start-implement）",
+    "計画書のタスク分割・依存関係の設計",
+    "トレーサビリティ検出の設計・実装",
+    "タスクグループ・進行状態の仕様確認",
+    "計画書のレビュー"
   ],
   "title": "REQ-024 実装計画書 要件定義書"
 }

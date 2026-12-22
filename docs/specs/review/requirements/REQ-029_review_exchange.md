@@ -8,7 +8,7 @@ doc_link_id: DLID-5vrs9fnet7de
 
 review 機構は、成果物の誤りを正しく効率よく見つけて直し、プロジェクトを正しく完成させるためにある。本書の共通契約により、所見と評価が欠けず書き換わらずに届き、利用者は取り違えの無い結果をもとに誤りを直せる。
 
-本書には、通常は設計書に属する具体的な記述（JSON のフィールド名・型等）を含む。これは、既に決定済みで選択の余地が無い事項を要件定義書に具体的に書く原則（[spec_design_boundary_spec.md][spec-design-boundary-spec] §2）に基づく。
+本書には、通常は設計書に属する具体的な記述（JSON のフィールド名・型等）を含む。これは、既に決定済みで選択の余地が無い事項を要件定義書に具体的に書く原則（[spec_design_boundary_spec.md §2][DLID-a6s8swg9v5g4]）に基づく。
 
 **対象が大きくても、対象のすべてを誰かが実際に読む。** 対象が大きいと、reviewer と evaluator は持ち分を全文読まず、差分の周辺だけを読んで、差分が触れていない既存の欠陥を見逃す。そこで本体が、対象を単位に分け、単位ごとに独立した reviewer と evaluator の往復を回し、結果を 1 つに統合する。reviewer と evaluator の契約（受け取るもの・書き出すもの）は、単位が 1 つでも複数でも変わらない。採用の基準は、分割しない実行より確実に読まれることであり、完全であることは求めない。残る見落としは既知の限界として記録する（[残る見落としを既知の限界として記録する][dl-1stdzw]）。
 
@@ -24,7 +24,7 @@ review 機構は、成果物の誤りを正しく効率よく見つけて直し�
 
 ## 対象システムの性質 DLID-yq15sa6f1djc
 
-開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
+開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
 
 **品質を費用より優先する。** レビューの失敗は、その後の作業全体に長く影響する。単位が増えて実行回数が増えることは、品質のために許容する。
 
@@ -56,7 +56,7 @@ review 機構は、成果物の誤りを正しく効率よく見つけて直し�
 
 ## レビューの進み方 DLID-gymsjr1k016b
 
-**この流れは既に決まっており、選択の余地が無い。** したがって要件定義書に具体的に書く（[spec_design_boundary_spec.md][spec-design-boundary-spec] §2）。抽象化すると、決まっていることが決まっていないことになる。
+**この流れは既に決まっており、選択の余地が無い。** したがって要件定義書に具体的に書く（[spec_design_boundary_spec.md §2][DLID-a6s8swg9v5g4]）。抽象化すると、決まっていることが決まっていないことになる。
 
 ```mermaid
 sequenceDiagram
@@ -138,7 +138,7 @@ sequenceDiagram
 - `round_number` は最初を `1` とし、次ラウンドへ進むたびに script が 1 増やした値を返す。AI は返された値をそのまま運び、自ら数えない
 - レビューが終わったら、全単位のために保持したものをすべて削除する。依頼・所見・評価のいずれも残さない
 
-**本体と agent の間で AI が運ぶ識別値は `review_id` と `round_number` に限る。** JSON 本文を script の標準出力へ載せたり、AI が相手へ書き写したりしない。置き場は 2 つの値から script が決め、AI は返された絶対パスをその場のファイル読み込みにだけ使う（[deterministic_generation_spec.md][deterministic-generation-spec] §5）。
+**本体と agent の間で AI が運ぶ識別値は `review_id` と `round_number` に限る。** JSON 本文を script の標準出力へ載せたり、AI が相手へ書き写したりしない。置き場は 2 つの値から script が決め、AI は返された絶対パスをその場のファイル読み込みにだけ使う（[deterministic_generation_spec.md §5][DLID-7qnb25crwrge]）。
 
 | 性質         | 内容                                                                             |
 | ------------ | -------------------------------------------------------------------------------- |
@@ -154,7 +154,7 @@ sequenceDiagram
 
 依頼は、任意項目を含む組み立てが終わるまで未公開の下書きとして保持し、完成後に 1 回の操作で公開する。パス解決 script は公開済みのものだけを返し、組み立て途中の JSON を agent に読ませない。
 
-したがって**形式の検証を置かない**。形が壊れるのはバグであり、実行時の検査で受け止める対象ではない（[deterministic_generation_spec.md][deterministic-generation-spec] §3・§4）。同文書 §6.1 が「AI の応答を受け取る側に検査を置く」とする例外は、**代わりに組み立てられる実行系が存在しない**ことを根拠としており、script が組み立てる本設計では成立しない。公開済みかの確認は形式検証ではなく、読み出してよい状態かの判定である。
+したがって**形式の検証を置かない**。形が壊れるのはバグであり、実行時の検査で受け止める対象ではない（[deterministic_generation_spec.md §3][DLID-q5wf7n9qb0da]・[§4][DLID-54txj0tqvzmt]）。[deterministic_generation_spec.md §6.1][DLID-x1rbs1ywygee] が「AI の応答を受け取る側に検査を置く」とする例外は、**代わりに組み立てられる実行系が存在しない**ことを根拠としており、script が組み立てる本設計では成立しない。公開済みかの確認は形式検証ではなく、読み出してよい状態かの判定である。
 
 #### 値は変形せずに受け渡される DLID-q0ssnejpxx6r
 
@@ -219,7 +219,7 @@ agent は書き出し終えたら、**終了の値を渡す**。終了の値は�
 
 **書けない異常終了は、終了の値が取れないことで表される。** 異常時に何かを書かせる形では、書けない異常（落ちた・黙って終えた・起動に失敗した）を取りこぼす。正常時にだけ印が残る形なら、それらがすべて「終了の値が取れない」に収束する。
 
-**エラーの感知は script が行う。** 結果を入力にする script が終了の値を読み、`"0"` でなければ失敗して何も書かない。そのための状態を自ら持たず、JSON 本文も返さない。終了の値を AI に確かめさせ、その結果で進退を決めさせない——判定材料は終了の値だけであり、AI の判断を要しない（[deterministic_generation_spec.md][deterministic-generation-spec] §5）。
+**エラーの感知は script が行う。** 結果を入力にする script が終了の値を読み、`"0"` でなければ失敗して何も書かない。そのための状態を自ら持たず、JSON 本文も返さない。終了の値を AI に確かめさせ、その結果で進退を決めさせない——判定材料は終了の値だけであり、AI の判断を要しない（[deterministic_generation_spec.md §5][DLID-7qnb25crwrge]）。
 
 終了の値は**文字列**とする。正常終了は `"0"`、エラーはそれ以外の定義済みの値である。同じフィールドに数値と文字列が混在すると、受け取る側が型で分岐することになる。
 
@@ -570,11 +570,11 @@ evaluator の結果の `evaluations` の要素である（[結果の構成][DLID
 
 **severity の値**
 
-`critical` / `major` / `minor` の 3 つである。**どれを付けるかは書く側の主観ではなく、その所見が違反している規範文書の重大度カタログが決める**（[review_priorities_spec.md][review-priorities-spec] §2.2）。カタログから転記し、推測で割り当てない。
+`critical` / `major` / `minor` の 3 つである。**どれを付けるかは、その所見が違反している規範文書の重大度カタログが決める**（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。カタログから転記し、推測で割り当てない。当たる規定がどの規範文書にも無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、evaluator が問題の影響で選ぶ。退ける評価（`invalid`・`misunderstanding`・`out_of_scope`）と `flawed_premise` の評価では、所見の主張が成立したとした場合に当たる区分を、同じ手順で選ぶ（退けた評価の severity は、対応を求める意味を持たない）。
 
 **basis の値**
 
-severity を転記したカタログの節を指す。カタログに当たる違反区分が無いときは、その旨を受け止める共通の節（[review_priorities_spec.md][review-priorities-spec] §2.5）を指す。節の見出しは、先頭の `#`・末尾の DLID・末尾のタグ（`[MANDATORY]` 等）を除いたテキストで書く。
+severity を転記したカタログの節を指す。カタログに当たる違反区分が無いとき、および当たる規定がどの規範文書にも無い問題では、その旨を受け止める共通の節（[review_priorities_spec.md §2.5][dl-wkj9ww]）を指す。節の見出しは、先頭の `#`・末尾の DLID・末尾のタグ（`[MANDATORY]` 等）を除いたテキストで書く。
 
 **confidence の値**
 
@@ -633,15 +633,11 @@ severity を転記したカタログの節を指す。カタログに当たる�
 | 関連文書の検索ができない（索引が無い・失敗した）                                                                                               | 回復不能 | 検索できなかった事実を報告して止まる。検索せずに単位を作って続けない         |
 | 単位のレビューが失敗した（reviewer・evaluator の失敗）                                                                                         | 回復不能 | 失敗した単位と理由を報告する。成功した単位の結果を、全体の成功として扱わない |
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
 [review-skill]: ../../../../plugins/forge/skills/review/SKILL.md
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "c2c9f57f3a6c DLID-dcec6pr177c9"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
 [dl-1stdzw]: #残る見落としを既知の限界として記録する-dl-1stdzw
 [DLID-ev812da28dh4]: #本体は-retains_context-を得て分岐する-dlid-ev812da28dh4
 [DLID-985bfy86h0pz]: #レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz
@@ -668,3 +664,11 @@ severity を転記したカタログの節を指す。カタログに当たる�
 [DLID-q588mmgw86pw]: #パスと位置の表記-dlid-q588mmgw86pw
 [DLID-e1znbm6339cf]: #全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf
 [DLID-h9m7w3pfay3q]: #扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q
+[DLID-a6s8swg9v5g4]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md#2-判断基準-dlid-a6s8swg9v5g4 "a6fd9b590f2f DLID-a6s8swg9v5g4"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-7qnb25crwrge]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#5-適用範囲-dlid-7qnb25crwrge "4a5da8ec1167 DLID-7qnb25crwrge"
+[DLID-q5wf7n9qb0da]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#3-なぜそうするか-dlid-q5wf7n9qb0da "24ab3a1dfb81 DLID-q5wf7n9qb0da"
+[DLID-54txj0tqvzmt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#4-何が不要になるか-dlid-54txj0tqvzmt "d2e3ec804e52 DLID-54txj0tqvzmt"
+[DLID-x1rbs1ywygee]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#61-ai-の応答そのものを構造化データとして受け取る場合-dlid-x1rbs1ywygee "b54f16873a9c DLID-x1rbs1ywygee"
+[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
+[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"

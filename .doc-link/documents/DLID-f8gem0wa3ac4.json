@@ -1,24 +1,24 @@
 {
-  "applied_hash": "277afee1af13eccdc9b6c51902392a0786f1c95df22bff5f4ec74994a38a0691",
-  "content_hash": "277afee1af13eccdc9b6c51902392a0786f1c95df22bff5f4ec74994a38a0691",
+  "applied_hash": "529186bc7bac6c92086af379ce4ce7d9f2084fdd152cbd7cafd699c7fa8bf3fe",
+  "content_hash": "529186bc7bac6c92086af379ce4ce7d9f2084fdd152cbd7cafd699c7fa8bf3fe",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
     "executor agent",
     "タスク実行単位",
     "タスクグループ",
+    "計画書",
     "状態遷移",
-    "タスク選択",
     "タスクコンテキスト",
     "結果検査",
     "最終確認",
-    "計画書"
+    "並列実行"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
-  "purpose": "/forge:start-implement が計画書のタスクを選んでから完了するまでの構造・責務・振る舞い・契約・詳細設計を定め、実装戦略書と実装の根拠にする設計書。",
+  "purpose": "start-implement スキルの設計。計画書のタスク選択から実装・検証・レビュー・最終確認・完了・エラー再実行・完了後の流れまでの責務、振る舞い、契約、詳細設計を定める。",
   "references": [
     {
       "check": {
@@ -398,12 +398,6 @@
       "section_id": "DLID-37kff0mb98wh"
     },
     {
-      "content_hash": "1fa7d9355da3ebd6317fb21d6a1291b0ece4410ecf5a30a0a7ccef42834fe51a",
-      "heading": "5. 契約",
-      "position": 14,
-      "section_id": "DLID-qtmtm50gcdkc"
-    },
-    {
       "content_hash": "20cc98d5b6b3a15dbe4a63ff1be199cd798aa1dbcb48af9c898a96fcb55e8dc4",
       "heading": "6.3 アルゴリズム",
       "position": 38,
@@ -518,12 +512,6 @@
       "section_id": "DLID-7xn6scmact7n"
     },
     {
-      "content_hash": "89ef825cdc64d65fd5a6c15b0e38f61262d7af4e9f671a5e538cf85a2b30ab10",
-      "heading": "計画書検査（種別: Script。呼び出し元: `/forge:start-plan`）",
-      "position": 21,
-      "section_id": "DLID-x0emvmhj5e6w"
-    },
-    {
       "content_hash": "8ed49862bb199455ab1fda31e6e4ce2f77638ea3d586b88619add253ce4bd627",
       "heading": "4.3 グループに属さないタスクの完了（SC-12・13・18〜20）",
       "position": 9,
@@ -534,6 +522,18 @@
       "heading": "レビュー依頼（種別: SKILL。`/forge:review` を起動する）",
       "position": 27,
       "section_id": "DLID-9drd652j7kn3"
+    },
+    {
+      "content_hash": "96e028518d58a97d5a8f2926bca8cd48de2aae4a8c86bd9c760364a3c3984b2d",
+      "heading": "計画書検査（種別: Script。呼び出し元: `/forge:start-plan`）",
+      "position": 21,
+      "section_id": "DLID-x0emvmhj5e6w"
+    },
+    {
+      "content_hash": "985ef15fe50dcab8c154a6dd9fefd5d6f846b2b923ed67503173fd5a8f111e42",
+      "heading": "5. 契約",
+      "position": 14,
+      "section_id": "DLID-qtmtm50gcdkc"
     },
     {
       "content_hash": "9b2b4692b5f8acaf81a02483374f3987c1f53eb1f86ed5fdf3c1894d2db1028f",
@@ -626,28 +626,22 @@
       "section_id": "DLID-cta65efx5p4j"
     },
     {
-      "content_hash": "e3d7d457889dc202de6184e24b72ddce85d05a48d903339394e354126d71d150",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
-    },
-    {
       "content_hash": "e616b5ada9dde398b2da525a1a1049f5c72bcbb8c3dec9dcc14b241a5cd35e42",
       "heading": "文脈作成（種別: Script）",
       "position": 24,
       "section_id": "DLID-6mfv9nqph098"
     },
     {
-      "content_hash": "e711728ba03c58bb5e845f3ae56d908034d6ccca07c3a01a5ddce87a26b80012",
-      "heading": "5.2 モジュール表",
-      "position": 16,
-      "section_id": "DLID-frtgdfbp7q7f"
-    },
-    {
       "content_hash": "e82c321b2217e20f4c00f5dae83a162efb47788d8827844bc657fa273a85bb56",
       "heading": "タスク選択（種別: Script）",
       "position": 19,
       "section_id": "DLID-vq1k331dghzn"
+    },
+    {
+      "content_hash": "e857b0b039dc3f8436dd82ca19fb3105083c17ece7a1cbff08d64b5c30e28deb",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
     },
     {
       "content_hash": "eba8604b7f115d7766bd86167be817682205d8a0a257e498a1ccb78b0e19ac41",
@@ -690,26 +684,36 @@
       "heading": "6.7 executor agent の編集範囲",
       "position": 51,
       "section_id": "DLID-tdx9smapjdqm"
+    },
+    {
+      "content_hash": "f935e13bbd739b6e38a0e8fcce3b13c71a6d3cc554d0a5e0186e2d7144c33560",
+      "heading": "5.2 モジュール表",
+      "position": 16,
+      "section_id": "DLID-frtgdfbp7q7f"
     }
   ],
   "summary": [
-    "設計の範囲と前提、タスク実行単位の定義、入力で決まっている手段",
-    "シナリオ表 SC-01〜SC-27（選択・再開・実装・完了・エラー・並列・完了後）",
-    "責務の定義とクラス図（オーケストレータ、起動確認、タスク選択、状態遷移、文脈作成、executor agent、結果検査ほか）",
-    "振る舞いのシーケンス図（起動と選択、準備と実装、タスクグループの完了、エラーと再実行、完了後、計画書の検査）",
-    "共有データ定義とモジュール表（各責務の入力・出力・事前事後・失敗時）",
+    "設計の範囲と前提、タスク実行単位の定義",
+    "シナリオ表 SC-01〜SC-27 と要件の対応",
+    "責務（オーケストレータ・起動確認・タスク選択・状態遷移・executor agent 等）とクラス図",
+    "起動と選択、準備と実装、完了、タスクグループ、エラーと再実行、完了後の振る舞い",
+    "計画書検査の契約",
+    "共有データ定義とモジュール表（入出力・事前事後・失敗時）",
     "AI で実現する処理の約束と出力スキーマ",
-    "詳細設計（手段と配置、TaskContext・SelectionResult・StartupState の構造）",
-    "アルゴリズム（状態遷移、タスク選択、必読収集、範囲導出、結果検査、レビュー依頼、最終確認）",
-    "動作の原理、利用ライブラリ、executor agent の編集範囲、テスト方針"
+    "手段と配置、TaskContext・SelectionResult・StartupState の具体構造",
+    "状態遷移・タスク選択・必読収集・範囲導出・結果検査・レビュー依頼のアルゴリズム",
+    "動作の原理、executor agent の編集範囲、テスト方針"
   ],
   "tasks": [
     "start-implement スキルの実装・修正",
     "executor agent の実装・修正",
-    "計画書の状態遷移・タスク選択 script の実装",
-    "タスクコンテキスト・結果検査の実装",
-    "start-implement の実装戦略書の作成",
-    "start-implement 関連のレビュー・テスト作成"
+    "計画書の状態遷移 script の実装",
+    "タスク選択 script の実装",
+    "結果検査・文脈作成 script の実装",
+    "レビュー依頼の組み込み",
+    "計画書検査の実装（start-plan 連携）",
+    "REQ-034 に対する設計のレビュー",
+    "start-implement のテスト作成"
   ],
   "title": "DES-088 start-implement 設計書"
 }

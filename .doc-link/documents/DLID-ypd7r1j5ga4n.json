@@ -1,24 +1,24 @@
 {
-  "applied_hash": "a621b3a7c1d74355ae3d2360e4088127a98c229fc7a5fd46dc7c1d7e987d6af0",
-  "content_hash": "a621b3a7c1d74355ae3d2360e4088127a98c229fc7a5fd46dc7c1d7e987d6af0",
+  "applied_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
+  "content_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
   "doc_link_id": "DLID-ypd7r1j5ga4n",
   "keywords": [
     "start-implement",
-    "executor agent",
-    "オーケストレータ",
+    "実装計画書",
     "タスクグループ",
     "進行状態",
+    "executor agent",
+    "オーケストレータ",
     "最終確認",
     "TaskContext",
     "TaskResult",
-    "実装計画書",
     "再実行"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
-  "purpose": "/forge:start-implement の要件を定める。実装計画書のタスクを選び、実装・レビュー・最終確認・計画書の更新までを、中断やエラーがあっても状態を失わず、完了の確認を伴って順に終わらせるための振る舞いを規定する。",
+  "purpose": "/forge:start-implement が、計画書のタスクの選択から実装・レビュー・最終確認・完了、中断やエラーからの再開までを、状態を失わず行うための振る舞いとデータ形式を定める要件定義書。",
   "references": [
     {
       "check": {
@@ -237,12 +237,6 @@
       "section_id": "DLID-0h9b5bkkypqv"
     },
     {
-      "content_hash": "263c77b208da62e26c69ef787e4e48d973f818a49780b945f5932c20f04ec8f1",
-      "heading": "4. 機能要件",
-      "position": 5,
-      "section_id": "DLID-z2xm2exxq50j"
-    },
-    {
       "content_hash": "322057fa8475f1b9e5737e5c33eb8583c2577a1b6a0c5a6debd55f535e50732a",
       "heading": "2. 前提条件",
       "position": 3,
@@ -255,16 +249,16 @@
       "section_id": "DLID-ysyzrz04rbrk"
     },
     {
-      "content_hash": "428924929bc96f620a596457722dcf64d1adbca99f8a3147da421283a060b9f7",
-      "heading": "任せる前の把握と準備",
-      "position": 9,
-      "section_id": "DLID-427vdzxqknre"
-    },
-    {
       "content_hash": "4487fee74a4ec864f0315a0112ac1b090affa8d40003fb3ef261ff396895a686",
       "heading": "計画書の形式と更新",
       "position": 13,
       "section_id": "DLID-8qjc3qxbgw1e"
+    },
+    {
+      "content_hash": "560b1c72e54325e647269b61f51b3bac7ec3ce0b3739d934373de4c496310f9c",
+      "heading": "任せる前の把握と準備",
+      "position": 9,
+      "section_id": "DLID-427vdzxqknre"
     },
     {
       "content_hash": "58744e08d15669a5cfce66846c64ff39796518075e5efeebd668238ac5a559fa",
@@ -315,6 +309,12 @@
       "section_id": "DLID-ppp5y146x3t9"
     },
     {
+      "content_hash": "93ec94515f0761f2b4a9be2263eb6e4d1faf94beb1e0278e28558573abd87cf9",
+      "heading": "REQ-034 start-implement 要件定義書",
+      "position": 0,
+      "section_id": "DLID-7s1g5943d217"
+    },
+    {
       "content_hash": "aacfc66edeb1bf8850c27eb50209235a0c3b0c9bcc12529c2b7c860883ad9ff6",
       "heading": "5.2 タスクコンテキスト",
       "position": 21,
@@ -357,10 +357,10 @@
       "section_id": "DLID-a6nwrzqgqeyn"
     },
     {
-      "content_hash": "ec0d39bd80c0f2dcc6b0af1d437579aa1e18d9db887f602c3d1a10f170e903c1",
-      "heading": "REQ-034 start-implement 要件定義書",
-      "position": 0,
-      "section_id": "DLID-7s1g5943d217"
+      "content_hash": "db5a3975d7ec1316eb774f15aaddd959f5c1a5b69372a74ba96af28ce16ab68b",
+      "heading": "4. 機能要件",
+      "position": 5,
+      "section_id": "DLID-z2xm2exxq50j"
     },
     {
       "content_hash": "ecf5c1add158b672603fff2e02abcdede1676d585737a283c477c64c8fe017ca",
@@ -382,26 +382,26 @@
     }
   ],
   "summary": [
-    "タスクの選択と提示（優先度順、タスクグループの未着手メンバーの扱い、計画書が無い・実行可能なタスクが無いときの終了）",
-    "進行状態の保持と再開（実行中の印、前回の残りか別の実行かの利用者確認）",
-    "エラーの扱いと再実行（失敗の状態、依存する実装済みタスクの未着手への戻し、再実行は 1 回まで）",
-    "任せる前の把握と準備（必読文書の集め方、到達点と範囲外の導出）",
-    "完了の条件と最終確認（受け入れ基準と根拠の設計書・要件定義書に照らす確認、要件の完了）",
-    "タスクグループ（ビルドが通る単位、実装済み状態、全メンバー実装後の 1 回のレビュー）",
+    "概要と課題: 中断後に再開できない、成果の正否を判断できない、実装とレビューの往復が多い、という課題の解決",
+    "タスクの選択と提示: 優先度順の選択、タスクグループの未着手メンバーの扱い、計画書が無い・実行可能なタスクが無い場合の終了",
+    "進行状態の保持と再開: 計画書に進行状態を持ち、書くのはオーケストレータだけ。実行中のタスクが残る場合の利用者への確認",
+    "エラーの扱いと再実行: 失敗の状態、依存するタスクの未着手への戻し、再実行は 1 回まで",
+    "任せる前の把握と準備: タスクの内容・必読文書・到達点と範囲外の把握、未コミット変更の確認",
+    "完了の条件と最終確認: 受け入れ基準と根拠の設計書・要件定義書に照らす確認、要件の完了の判定",
+    "タスクグループ: ビルドが通る単位、実装済みの状態、全メンバー実装後に 1 回のレビュー、まとめて完了",
     "レビューの依頼と結果の扱い、計画書の形式と更新、構造化データの受け渡し、並列実行、executor agent の制約",
-    "実装中の設計書・要件定義書の不変と、完了後の流れ（commit の確認、merge の案内）",
-    "データ形式（TaskContext、ScopeOutItem、RequiredReading、SectionLocation、VerificationPlan、TaskResult、VerificationResult）",
-    "非機能要件として、契約に反する結果を成功として扱わないこと"
+    "完了後の流れ: commit の確認フロー、継続の確認、全タスク完了時の merge の案内",
+    "データ形式: Plan・Task・TaskContext・TaskResult・VerificationPlan・VerificationResult の定義"
   ],
   "tasks": [
     "/forge:start-implement の設計・実装・改修",
-    "実装計画書のタスク選択ロジックの実装・検証",
-    "タスクの進行状態の保持・再開・失敗処理の実装",
-    "executor agent の指示・制約・結果検査の作成",
-    "TaskContext・TaskResult の型や検証の実装",
-    "タスクグループのレビューと最終確認の手順の設計",
-    "実装完了後の commit・merge 案内フローの設計",
-    "start-implement の要件・設計のレビュー"
+    "実装計画書のタスクの選択・進行状態の更新ロジックの実装",
+    "executor agent の制約・TaskResult の検査の実装",
+    "TaskContext の生成と必読文書の収集の実装",
+    "最終確認・完了判定・タスクグループの扱いの実装",
+    "失敗・中断からの再実行と状態遷移の設計",
+    "start-implement に関する要件・設計・テストのレビュー",
+    "完了後の commit と merge 案内の設計"
   ],
   "title": "REQ-034 start-implement 要件定義書"
 }

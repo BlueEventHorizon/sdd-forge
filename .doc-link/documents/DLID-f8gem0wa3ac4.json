@@ -1,24 +1,24 @@
 {
-  "applied_hash": "529186bc7bac6c92086af379ce4ce7d9f2084fdd152cbd7cafd699c7fa8bf3fe",
-  "content_hash": "529186bc7bac6c92086af379ce4ce7d9f2084fdd152cbd7cafd699c7fa8bf3fe",
+  "applied_hash": "42ea62a7d5b1b315d66db82e16db1dbcb27e96d8367478eb5000a31677b450db",
+  "content_hash": "42ea62a7d5b1b315d66db82e16db1dbcb27e96d8367478eb5000a31677b450db",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
-    "executor agent",
     "タスク実行単位",
     "タスクグループ",
+    "executor agent",
     "計画書",
     "状態遷移",
     "タスクコンテキスト",
     "結果検査",
-    "最終確認",
-    "並列実行"
+    "オーケストレータ",
+    "REQ-034"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
-  "purpose": "start-implement スキルの設計。計画書のタスク選択から実装・検証・レビュー・最終確認・完了・エラー再実行・完了後の流れまでの責務、振る舞い、契約、詳細設計を定める。",
+  "purpose": "start-implement が、計画書のタスクを選んでから完了にするまでの責務・振る舞い・契約・データ構造・アルゴリズムを定める設計書。REQ-034 の要件を実現する How を示す。",
   "references": [
     {
       "check": {
@@ -392,7 +392,7 @@
       "section_id": "DLID-hra0za8q8gek"
     },
     {
-      "content_hash": "13c9eea8098d24111dd47101497b42d68d47453aca5f02f43ce349e900a6d3e3",
+      "content_hash": "15382d156878b3d0453dbb76216dbb93e12301aa90d9f457908cc0fa3113eef1",
       "heading": "2. シナリオ表",
       "position": 2,
       "section_id": "DLID-37kff0mb98wh"
@@ -584,6 +584,12 @@
       "section_id": "DLID-pshz3rxz9rth"
     },
     {
+      "content_hash": "c0aa26597e6e1987adb1ed30b2e968535ce9b26a170ef64ce29b336cb4c9b894",
+      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
+      "position": 7,
+      "section_id": "DLID-wc1fhxcbc029"
+    },
+    {
       "content_hash": "c2f632d7030a7c620a5a2ad299b3d9c873f8fa0ecf236acbf7c588e6bc174aa1",
       "heading": "6.6 利用ライブラリ",
       "position": 50,
@@ -594,18 +600,6 @@
       "heading": "6.8 テスト",
       "position": 52,
       "section_id": "DLID-mvnktxf6qvm0"
-    },
-    {
-      "content_hash": "c77329388ee7003011472f48c2d0c0fb15e3b321ea3cb7ed890e7eb2657f675c",
-      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
-      "position": 7,
-      "section_id": "DLID-wc1fhxcbc029"
-    },
-    {
-      "content_hash": "cfc3551a979424877e2475d6b1e57ca718baf233c09f18a99211e700571eff34",
-      "heading": "4. 振る舞い",
-      "position": 6,
-      "section_id": "DLID-mh9z7mc5dfyf"
     },
     {
       "content_hash": "de5565a7f2381e59a605afc4be8d52e3a00749faa748ca52f1fc82f04d52ce19",
@@ -638,12 +632,6 @@
       "section_id": "DLID-vq1k331dghzn"
     },
     {
-      "content_hash": "e857b0b039dc3f8436dd82ca19fb3105083c17ece7a1cbff08d64b5c30e28deb",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
-    },
-    {
       "content_hash": "eba8604b7f115d7766bd86167be817682205d8a0a257e498a1ccb78b0e19ac41",
       "heading": "並行文書判定（種別: Script）",
       "position": 28,
@@ -668,6 +656,12 @@
       "section_id": "DLID-2fjsc14r9qws"
     },
     {
+      "content_hash": "f01c9a2e7ece9f0a50e95f7c021da8479132be65a5316b7d3d26cda894406653",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
+    },
+    {
       "content_hash": "f5ccf46d1e22c5a1fdabe5e07446ac86d6c596f92a5c9f19e700ebb7eb8af89d",
       "heading": "必読収集の土台",
       "position": 42,
@@ -690,30 +684,32 @@
       "heading": "5.2 モジュール表",
       "position": 16,
       "section_id": "DLID-frtgdfbp7q7f"
+    },
+    {
+      "content_hash": "fa789dd9f2b7a89fabe49f32d98ed45d9628da045abe852581e75825ca3b3d02",
+      "heading": "4. 振る舞い",
+      "position": 6,
+      "section_id": "DLID-mh9z7mc5dfyf"
     }
   ],
   "summary": [
-    "設計の範囲と前提、タスク実行単位の定義",
-    "シナリオ表 SC-01〜SC-27 と要件の対応",
-    "責務（オーケストレータ・起動確認・タスク選択・状態遷移・executor agent 等）とクラス図",
-    "起動と選択、準備と実装、完了、タスクグループ、エラーと再実行、完了後の振る舞い",
-    "計画書検査の契約",
-    "共有データ定義とモジュール表（入出力・事前事後・失敗時）",
-    "AI で実現する処理の約束と出力スキーマ",
-    "手段と配置、TaskContext・SelectionResult・StartupState の具体構造",
-    "状態遷移・タスク選択・必読収集・範囲導出・結果検査・レビュー依頼のアルゴリズム",
-    "動作の原理、executor agent の編集範囲、テスト方針"
+    "設計の範囲と前提、タスク実行単位の定義、シナリオ表 SC-01〜SC-27",
+    "責務とクラス図（オーケストレータ、起動確認、タスク選択、状態遷移、計画書検査、必読収集、範囲導出、文脈作成、executor agent、結果検査、レビュー依頼、並行文書判定）",
+    "振る舞い：起動と選択、準備と実装、グループ外タスクの完了、タスクグループの完了、エラーと再実行、完了後の案内、計画書の検査",
+    "契約：共有データ定義、各責務のモジュール表、AI で実現する処理の約束",
+    "詳細設計：手段と配置、TaskContext・TaskResult・SelectionResult・StartupState の具体構造",
+    "アルゴリズム：状態遷移、タスク選択、必読収集、範囲導出、結果検査、レビュー依頼、最終確認、並列実行の独立の確認",
+    "AI 処理の出力スキーマと、計画書の書き換えの原子性・タスクコンテキストの公開など動作の原理",
+    "executor agent に allowlist を課さない理由と代わりの拘束、テスト方針"
   ],
   "tasks": [
-    "start-implement スキルの実装・修正",
-    "executor agent の実装・修正",
-    "計画書の状態遷移 script の実装",
-    "タスク選択 script の実装",
-    "結果検査・文脈作成 script の実装",
-    "レビュー依頼の組み込み",
-    "計画書検査の実装（start-plan 連携）",
-    "REQ-034 に対する設計のレビュー",
-    "start-implement のテスト作成"
+    "start-implement スキルの実装・改修",
+    "executor agent の定義の作成・変更",
+    "計画書の状態遷移・タスク選択・起動確認の script 実装",
+    "結果検査・文脈作成・範囲導出・必読収集の script 実装",
+    "start-implement の設計書・要件定義書のレビュー",
+    "計画書検査を呼ぶ /forge:start-plan 側の設計",
+    "実装戦略書の作成"
   ],
   "title": "DES-088 start-implement 設計書"
 }

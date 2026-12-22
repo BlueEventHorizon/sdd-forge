@@ -406,26 +406,25 @@ Agent ツールでカスタム Agent `forge:evaluator` を、**単位ごとに�
 
 5. **修正の実施（本スキルを実行している主体が直接修正 + 安全検証）**: 本スキルを実行している主体が直接、`confirmed_fix` の評価の修正を実施する（評価は evaluator が行うが、修正の実施は分離しない）。全件をまとめて修正してから検証するのではなく、評価単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返す:
 
-   1. **baseline 取得（ループ開始前に1回）**:
+   1. **baseline 取得（ループ開始前に 1 回）**:
       ```bash
       python3 "${CLAUDE_SKILL_DIR}/scripts/capture_syntax_baseline.py" --files-json '<target_files の JSON 配列>'
       ```
-   2. `confirmed_fix` の評価を1件ずつ、以下を繰り返す:
-      1. その評価の修正のみを実施する（他の `confirmed_fix` の編集は同時に行わない）。文書に見出しを足すときは、Skill ツールで `/doc-link:issue-dlid` を足す数を引数に呼び、返った識別子を見出しの行末に付ける。既存の見出しの識別子は、文言を直しても変えない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）
-      2. この評価のために実際に Edit したファイルパスを自己申告する
-      3. 検出専用の安全検証を実行する（**ファイルは一切書き換えない**）:
-         ```bash
-         python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
-           --allowed-files-json '<target_files>' \
-           --modified-files-json '<この評価で自己申告したファイル群>' \
-           --baseline-json '<baseline>'
-         ```
-      4. 結果を自分で判断する（スクリプトは自動でロールバックしない）:
-         - `allowlist_violations` / `syntax_errors` が事故的な逸脱・意図しない構文破壊と判断した場合 → 自分で元に戻し、この評価を「対応しない（理由: 修正後の安全検証で問題を検出したため取り消し）」として記録する
-         - `allowlist_violations`（target_files 外の関連ファイル修正）をレビュー基準に照らして正当な波及修正と判断した場合 → 変更を維持し、その理由を修正報告に明記する（沈黙したスコープ拡大を許さない）
-         - `syntax_unverified` に載ったファイル（構文を検査できなかった。dprint が無い、または修正前から同じく検査に失敗する）→ 変更を維持し、修正報告にそのファイルと理由を「構文未検証」として明記する（検査していないことを「対応した」に畳まない）
-         - `status: "ok"` の場合 → 「対応した」として記録し、次の評価へ進む
-   3. **ラウンド終了時の独立検証**: 上記ループの `--modified-files-json` は評価ごとの自己申告に基づく。申告漏れが起きると、そのファイルは allowlist・構文検証のいずれも通過しないまま見過ごされうる。すべての `confirmed_fix` 処理後、自己申告に依存しない形でこのラウンド全体の変更集合を独立に確認する。ファイルパスの抽出は行/矢印単位の手動パースでは行わない（`git status --porcelain` は空白・改行・非 ASCII を含むパスを quote し、rename/copy は `->` を含む1行で表現するため、手動パースでは実パスを取り違える）:
+   2. **評価ごとの修正**（`confirmed_fix` の評価を 1 件ずつ、この 2〜5 を繰り返す）: その評価の修正のみを実施する（他の `confirmed_fix` の編集は同時に行わない）。文書に見出しを足すときは、Skill ツールで `/doc-link:issue-dlid` を足す数を引数に呼び、返った識別子を見出しの行末に付ける。既存の見出しの識別子は、文言を直しても変えない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）
+   3. **自己申告**: この評価のために実際に Edit したファイルパスを申告する
+   4. **安全検証**: 検出専用の検証を実行する（**ファイルは一切書き換えない**）:
+      ```bash
+      python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
+        --allowed-files-json '<target_files>' \
+        --modified-files-json '<この評価で自己申告したファイル群>' \
+        --baseline-json '<baseline>'
+      ```
+   5. **判断**: 結果を自分で判断する（スクリプトは自動でロールバックしない）:
+      - `allowlist_violations` / `syntax_errors` が事故的な逸脱・意図しない構文破壊と判断した場合 → 自分で元に戻し、この評価を「対応しない（理由: 修正後の安全検証で問題を検出したため取り消し）」として記録する
+      - `allowlist_violations`（target_files 外の関連ファイル修正）をレビュー基準に照らして正当な波及修正と判断した場合 → 変更を維持し、その理由を修正報告に明記する（沈黙したスコープ拡大を許さない）
+      - `syntax_unverified` に載ったファイル（構文を検査できなかった。dprint が無い、または修正前から同じく検査に失敗する）→ 変更を維持し、修正報告にそのファイルと理由を「構文未検証」として明記する（検査していないことを「対応した」に畳まない）
+      - `status: "ok"` の場合 → 「対応した」として記録し、次の評価へ進む
+   6. **ラウンド終了時の独立検証**: 上記ループの `--modified-files-json` は評価ごとの自己申告に基づく。申告漏れが起きると、そのファイルは allowlist・構文検証のいずれも通過しないまま見過ごされうる。すべての `confirmed_fix` 処理後、自己申告に依存しない形でこのラウンド全体の変更集合を独立に確認する。ファイルパスの抽出は行/矢印単位の手動パースでは行わない（`git status --porcelain` は空白・改行・非 ASCII を含むパスを quote し、rename/copy は `->` を含む1行で表現するため、手動パースでは実パスを取り違える）:
       ```bash
       python3 "${CLAUDE_SKILL_DIR}/scripts/collect_modified_files.py"
       ```

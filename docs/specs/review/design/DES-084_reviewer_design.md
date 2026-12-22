@@ -475,7 +475,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
 [des-066]: ../../forge/design/DES-066_review_body_design.md "fef1c00a9c09 DLID-2becz9x7x407"
-[review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "acae2d234671 DLID-4wshmhbcgynm"
+[review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "98bae75b837b DLID-4wshmhbcgynm"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "bda4099bf7e5 DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

@@ -305,6 +305,13 @@ class ReviewerDefinitionTest(unittest.TestCase):
         for link in links:
             self.assertTrue((TARGET_TYPES_PATH.parent / link).is_file(), link)
 
+    def test_reviewer_targets_carry_only_paths_and_it_does_not_resolve_targets(self):
+        """対象は `paths` だけで渡され、reviewer は自分で対象を確定しない。"""
+        self.assertIn("`paths`", self.agent)
+        self.assertIn("自分で対象を確定しない", self.agent)
+        for key in ("`base_branch`", "`diff`"):
+            self.assertNotIn(key, self.agent)
+
     def test_reviewer_carries_the_required_instructions(self):
         """reviewer.md が、レビューに必要な指示を持っていること。"""
         for phrase in (

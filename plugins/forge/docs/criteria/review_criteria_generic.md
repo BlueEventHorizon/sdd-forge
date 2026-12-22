@@ -10,7 +10,7 @@ doc_link_id: DLID-wm7t1emetwbx
 
 ## 1. SSOT参照 DLID-63wpw8s262ay
 
-P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする (review_priorities_spec.md)。
+P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする ([review_priorities_spec.md §5.3][DLID-g8682pfvd8mq])。
 
 | priority | path                                                                         | doc_type   | 役割                                                                                                                                                                                                                                                                                               |
 | -------- | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,9 +41,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "d2a2bf226385 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "23edd25f3e57 DLID-dcec6pr177c9"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
-[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d6c332f24767 DLID-dg3kght5a0w7"
+[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701 DLID-dg3kght5a0w7"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
 [document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
 [error-classification-spec]: ../error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
@@ -54,3 +54,4 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [DLID-dgkks0jxv46c]: ../document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
 [DLID-bqrt4frqaxj4]: ../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4 "b5cc0fa7972a DLID-bqrt4frqaxj4"
 [dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5 DLID-g8682pfvd8mq"

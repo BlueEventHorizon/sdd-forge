@@ -67,6 +67,18 @@ class TestRenderDocument(unittest.TestCase):
         self.assertIn("原本: `${CLAUDE_PLUGIN_ROOT}/docs/a.md`", out)
         self.assertIn("## 節", out)
 
+    def test_strips_short_form_identifiers_and_keeps_labels(self):
+        path = self.write(
+            "a.md",
+            "# 題 dl-aaaaaa\n\n## 節 [MANDATORY] dl-bbbbbb\n\n[節][dl-bbbbbb] を読む。\n\n"
+            '[dl-bbbbbb]: ./y.md#節-dl-bbbbbb "0123 dl-bbbbbb"\n',
+        )
+        out = self.embed.render_document(path)
+        self.assertIn("## 節 [MANDATORY]\n", out)
+        self.assertIn("[節][dl-bbbbbb] を読む。", out)
+        self.assertIn('[dl-bbbbbb]: ./y.md#節-dl-bbbbbb "0123"', out)
+        self.assertNotIn("dl-aaaaaa", out)
+
     def test_fence_is_longer_than_inner_fences(self):
         path = self.write(
             "b.md", "# t\n\n```mermaid\nA-->B\n```\n\n````text\nx\n````\n"

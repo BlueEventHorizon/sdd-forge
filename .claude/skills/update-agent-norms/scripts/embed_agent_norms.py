@@ -37,7 +37,7 @@ END = "<!-- END GENERATED: common-norms -->"
 BLOCK = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.DOTALL)
 
 # 文書検索のための識別子（見出しの行末・参照の title）。写しには持ち込まない
-IDENTIFIER = re.compile(r" DLID-[a-z0-9]+")
+IDENTIFIER = re.compile(r" (?:DLID-[a-z0-9]+|dl-[0-9a-z]{6}\b)")
 FRONTMATTER = re.compile(r"\A---\n.*?\n---\n", re.DOTALL)
 TITLE = re.compile(r"^# (.+)$", re.MULTILINE)
 FENCE = re.compile(r"^(`{3,})", re.MULTILINE)

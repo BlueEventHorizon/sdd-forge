@@ -1,24 +1,24 @@
 {
-  "applied_hash": "20cd6d9a2a3269456e4525f02f1ff1fdb639638cdf64f84e64765dee2c22b83e",
-  "content_hash": "20cd6d9a2a3269456e4525f02f1ff1fdb639638cdf64f84e64765dee2c22b83e",
+  "applied_hash": "2a4541f2845676e332606981559a3bb3efa4c3869c4262558bcf61ed876bce1f",
+  "content_hash": "2a4541f2845676e332606981559a3bb3efa4c3869c4262558bcf61ed876bce1f",
   "doc_link_id": "DLID-y42g1frxwkf5",
   "keywords": [
     "reviewer",
     "target 種別",
+    "レビュー観点",
     "観点文書",
-    "所見",
     "target_unreadable",
     "resolve_doc_structure.py",
-    "review_criteria",
-    "持ち分",
     ".doc_structure.yaml",
-    "review 機構"
+    "所見",
+    "REQ-029",
+    "内蔵規範"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-027_reviewer.md",
-  "purpose": "reviewer が対象に合った規範で読み、誤りを見落とさず所見として挙げるための、reviewer 固有の契約（対象の読み方・target 種別の判定・種別ごとの文書・所見・エラー値）を定める。",
+  "purpose": "reviewer が対象をどう読み、target 種別をどう判定し、種別ごとに何を読み、何を所見として挙げ、どのエラー値を返すかという、reviewer 固有の振る舞いを定める要件定義書。",
   "references": [
     {
       "check": {
@@ -198,12 +198,6 @@
       "section_id": "DLID-e5f36xyzh6me"
     },
     {
-      "content_hash": "1985900294edfe1d6981da84ea983337624079c67c485def08c6eb0488a868a7",
-      "heading": "2. 出力",
-      "position": 11,
-      "section_id": "DLID-dsq473b4eaxa"
-    },
-    {
       "content_hash": "22047532005746c23ea4ece5dda06977d6221c8bd4656b80dcdc25fd2bc9489f",
       "heading": "用語",
       "position": 3,
@@ -228,7 +222,19 @@
       "section_id": "DLID-9r4c9bh8hx4d"
     },
     {
-      "content_hash": "5feade30b4bfb43aa2a70cfe8b716d709f93512d886103f17f1e9d3f72e4cff3",
+      "content_hash": "544dfd3296cc1377d0a7cb544211c769f4a273d7ff29b06a860b9863eaee6149",
+      "heading": "reviewer が挙げるエラー値",
+      "position": 13,
+      "section_id": "DLID-38bnbha783nq"
+    },
+    {
+      "content_hash": "5d17c5feb79bc20c66457068d0e296bb3c31548a332843a57fabec7cdfa84efe",
+      "heading": "要件一覧",
+      "position": 4,
+      "section_id": "DLID-ecm5f8yjvq4k"
+    },
+    {
+      "content_hash": "60174dbf1dc16a6deeeb00ac3d3fa5176c01cfdf232b19f71270b9c95bf25267",
       "heading": "REQ-027 reviewer の入力・作業・出力の契約 要件定義書",
       "position": 0,
       "section_id": "DLID-xyv3gbcyfz3e"
@@ -244,6 +250,12 @@
       "heading": "reviewer が所見として返すもの",
       "position": 12,
       "section_id": "DLID-15zpka7ar2n2"
+    },
+    {
+      "content_hash": "81f42934062d69d75d107ab6925126bc11423a13e1f1afeff264cc67b1f9a147",
+      "heading": "2. 出力",
+      "position": 11,
+      "section_id": "DLID-dsq473b4eaxa"
     },
     {
       "content_hash": "a6493f05dd5ffc45a5fe32b80fd107f08383cbb260e8a9e41ee6d5cbf84d851c",
@@ -262,37 +274,27 @@
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-c1d7z47szkfc"
-    },
-    {
-      "content_hash": "ddf428e424e791ba6dc1a3ee38850d369667f9845f3d84a8a2275bd2d3bdd6d4",
-      "heading": "reviewer が挙げるエラー値",
-      "position": 13,
-      "section_id": "DLID-38bnbha783nq"
-    },
-    {
-      "content_hash": "f841207e1442f22bc8773cb68a7d9c80b711b50797ce4c0b4f79eee869be0938",
-      "heading": "要件一覧",
-      "position": 4,
-      "section_id": "DLID-ecm5f8yjvq4k"
     }
   ],
   "summary": [
-    "reviewer は依頼の targets が持つ paths の持ち分を全文読み、対象は確定しない",
+    "reviewer は依頼の targets が持つ paths を全文読み、対象の確定やディレクトリ展開はしない",
     "target 種別は code / requirement / design / plan / uxui の 5 つで、ADR は design として扱う",
-    "種別は先に .doc_structure.yaml の宣言を script で引き、決まらないものだけファイルを読んで判定する",
-    "種別が決まらない対象は全 target 種別に共通の文書だけで見る",
-    "種別ごとに観点文書・内蔵規範・プロジェクト固有の文書・突き合わせ対象を定める",
-    "所見が無ければ 1 件も渡さず、所見 0 件の正常終了が指摘なしを表す",
-    "reviewer が挙げうるエラー値は target_unreadable の 1 つだけ",
-    "文書が読めないことや種別が判定できないことにはエラー値を与えない",
-    "機密情報の混入確認は本書の対象外"
+    "種別の判定は先に .doc_structure.yaml の宣言を script で引き、決まらないものだけファイルを読む",
+    "名前だけで種別を当てず、決まらない対象は全 target 種別に共通の文書だけで見る",
+    "全 target 種別に共通の文書と、種別ごとのレビュー観点・内蔵規範・プロジェクト固有・突き合わせ対象を定める",
+    "所見が無い場合は 1 件も渡さず、所見 0 件の正常終了で指摘なしを表す",
+    "reviewer が挙げるエラー値は target_unreadable の 1 つだけである",
+    "文書が読めないことと種別が判定できないことにはエラー値を与えない",
+    "受け渡し・採番・書き出しなどの共通契約は REQ-029 が定め、本書は reviewer 固有のことだけを書く",
+    "機密情報の混入確認は対象外で、レビューとは別の検査工程とする"
   ],
   "tasks": [
-    "reviewer agent の定義・振る舞いの設計や変更",
-    "target 種別の判定や種別ごとの観点文書の対応の変更",
-    "review_criteria 観点文書や規範文書を変更する作業",
-    "reviewer のエラー値の扱いの実装・確認",
-    "review 機構の要件定義書のレビュー"
+    "reviewer agent の定義や振る舞いの設計・修正",
+    "target 種別の判定ロジックの実装・変更",
+    "レビュー観点文書や規範文書の対応を変更する作業",
+    "resolve_doc_structure.py の種別解決の改修",
+    "reviewer の要件定義書のレビュー",
+    "reviewer のエラー値や所見の扱いの確認"
   ],
   "title": "REQ-027 reviewer の入力・作業・出力の契約 要件定義書"
 }

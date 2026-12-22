@@ -20,7 +20,7 @@ allowed-tools: Read
 
 ## 可用性検査
 
-Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read して条件 1〜4 を、次の 6 ファイルを Read して条件 5 を、個別に確認します。
+Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read して条件 1〜4 を、次の 5 ファイルを Read して条件 5 を、個別に確認します。
 
 1. 定義ファイルが存在し、名前が `reviewer` である
 2. frontmatter の `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール（`Write` / `Edit` / Notebook 編集）・Agent 起動・Skill 起動を含まない

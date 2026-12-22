@@ -1,24 +1,24 @@
 {
-  "applied_hash": "7d6a5e84d25018062b2c0419c1b62db3580d8e96566f1b8fd41acbc95e6dfdcc",
-  "content_hash": "7d6a5e84d25018062b2c0419c1b62db3580d8e96566f1b8fd41acbc95e6dfdcc",
+  "applied_hash": "a444151f3d31867afcd2edd684d9ef4efdc10583eb66554fd7665c47486577b5",
+  "content_hash": "a444151f3d31867afcd2edd684d9ef4efdc10583eb66554fd7665c47486577b5",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
     "code レビュー基準",
     "SSOT参照",
-    "チェック順",
+    "P1 P2 P3",
     "判定ルール",
-    "valid",
-    "invalid",
+    "valid invalid",
     "fix_confident",
+    "重大度カタログ",
     "review_priorities_spec.md",
-    "forge_anti_patterns.md",
-    "deterministic_generation_spec.md"
+    "query-db-rules",
+    "forge_anti_patterns.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_code.md",
-  "purpose": "code レビューで、対象コードを照合する委譲先規範文書の一覧・チェック順・所見ごとの評価の付け方を定め、判断は持たず規範本体と重大度の参照先を示す。",
+  "purpose": "code レビューで照合する委譲先文書の一覧、チェック順、所見ごとの評価の判定ルールを定める基準。判断は持たず、規範と重大度は委譲先 principles を参照させる。",
   "references": [
     {
       "check": {
@@ -110,9 +110,34 @@
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "dl-wkj9ww"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
     }
   ],
   "sections": [
+    {
+      "content_hash": "140565375809c0c1f871d7d390ec603fa6141e289254108f60198f0609c71b9c",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-4deh3fzhm9x1"
+    },
+    {
+      "content_hash": "1c05dd1998334090a0d44a556320b484e2ba6eefc2466ed4bdde2039be29ebd7",
+      "heading": "code レビュー基準",
+      "position": 0,
+      "section_id": "DLID-txgrjrgwkxrs"
+    },
     {
       "content_hash": "33172e158ec9a924791d41c585dda0c4dd16ec9a62d7cf23e436d584cc840f04",
       "heading": "3. 判定ルール",
@@ -120,41 +145,29 @@
       "section_id": "DLID-xye42s3bmpb8"
     },
     {
-      "content_hash": "77702584c076f3ba88ac667d978df8ad8c13a83c87c9f1875a78000ecdbff7d8",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-4deh3fzhm9x1"
-    },
-    {
-      "content_hash": "9b4af8dcf23d5cd839c2af1d2ecd2da16ff36f94a9337c074a21a7af66c9f528",
+      "content_hash": "4b25f92c4275c48c8a1fce7c57ff4c77299ec54d2103b697989e9bec9e48e51c",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-5jxvea20ckbt"
-    },
-    {
-      "content_hash": "be5d18f22665414f17bc61922f017aac4cfbf4bc6c8a7e845c50b86821442613",
-      "heading": "code レビュー基準",
-      "position": 0,
-      "section_id": "DLID-txgrjrgwkxrs"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
-    "P1 の委譲先: プロジェクト固有ルール、関連設計書、deterministic_generation_spec.md",
-    "P2 は関連設計書と実装の整合性（相反記述の突合）",
+    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
+    "severity は委譲先 principles の重大度カタログから取得する",
+    "P1 の委譲先: プロジェクト固有の実装規約、関連設計書、deterministic_generation_spec.md",
+    "P2 は関連設計書と実装の整合性チェック(相反記述の突合)",
     "P3 は forge_anti_patterns.md による不要な複雑化の Yes/No 判定",
-    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
-    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
-    "判定ルール: 規範違反は valid、fix_confident で修正の確度を述べる",
-    "当たる規定が無いが実在する問題は valid とし、reason に理由を書く",
-    "false positive や許容範囲内は invalid、判断が難しいものは valid で confidence を低く述べる"
+    "複数文書間の優先順位は プロジェクト固有 > 内蔵",
+    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "判定ルール: 規範違反は valid、当たる規定が無くても実在する問題は valid",
+    "グレーゾーン許容範囲内は invalid、判断が難しいものは confidence と fix_confident を低くして valid"
   ],
   "tasks": [
-    "コードレビューの実施",
-    "コードレビュー基準の保守",
-    "レビュー所見の valid / invalid 評価の判定",
-    "レビューで参照する委譲先規範文書の特定",
-    "設計書と実装の矛盾検出"
+    "コードのレビュー(forge:review の code 種別)",
+    "code レビュー基準の改訂・保守",
+    "レビュー指摘の valid / invalid 評価",
+    "重大度(severity)の決定",
+    "設計書と実装の整合性チェック"
   ],
   "title": "code レビュー基準"
 }

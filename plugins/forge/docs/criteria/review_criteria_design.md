@@ -10,13 +10,13 @@ doc_link_id: DLID-0zyw4hj937y9
 
 ## 1. SSOT参照 DLID-ewtb84tz9xk9
 
-P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする (review_priorities_spec.md)。
+P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする ([review_priorities_spec.md §5.3][DLID-g8682pfvd8mq])。
 
 | priority | path                                                                                 | doc_type   | 役割                                                                                                                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------ | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | P1       | [spec_design_boundary_spec.md][spec-design-boundary-spec]                            | principles | 要件と設計の境界 (What/How 境界、[§3][DLID-hfsjyr16jnhr] カテゴリ別ガイド / [§5][DLID-vnhcmf5afb17] グレーゾーン許容範囲、規範本体 + 重大度カタログ)                                                                                      |
 | P1       | [design_principles_spec.md][design-principles-spec]                                  | principles | 設計原則 (定量目標の扱い / よくある失敗パターン / 記載してはいけない内容、規範本体 + 重大度カタログ)                                                                                                                                      |
-| P1       | [design_method.md][design-method]                                                    | method     | 設計の手順と成果物 (成果物の定義。severity は [design_principles_spec.md][design-principles-spec] の重大度カタログを参照)                                                                                                                 |
+| P1       | [design_method.md][design-method]                                                    | method     | 設計の手順と成果物 (成果物の定義。severity は [design_principles_spec.md の重大度カタログ（成果物）][DLID-agb0ykss1erj] を参照)                                                                                                           |
 | P1       | [additive_development_spec.md][additive-development-spec]                            | principles | 追加開発ワークフロー (`feature_type: temporary-feature` 文書の判定基準 [§1][DLID-7mman45bq4r2] / 旧仕様の置き換え [§2][DLID-rx6fnkscmxnf] / P2 矛盾除外規定の前提を提供)                                                                  |
 | P1       | [frontmatter_format.md][frontmatter-format]                                          | format     | frontmatter キー定義 (`feature_type`/`doc_status`/`spec_type` の値域・付与対象・解除条件)                                                                                                                                                 |
 | P1       | [adr_format.md][adr-format]                                                          | format     | ADR 書式 (ファイルの構成・決定の節の構成・否決の書き方。severity は宣言しない)                                                                                                                                                            |
@@ -24,7 +24,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | [document_style_guide.md][document-style-guide]                                      | format     | 文書スタイル規約 ([§5][DLID-66d72jzybx1j] 文書参照記法 / [§8][DLID-01xd440jn190] 関連文書セクション / [§9][DLID-dgkks0jxv46c] 用語。規範本体。severity は [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7]・[§2.4][DLID-bqrt4frqaxj4]) |
 | P1       | [deterministic_generation_spec.md][deterministic-generation-spec]                    | principles | 決定論的な生成物の作り手 (AI が組み立てる生成物・検査の置き場・適用しない場面、規範本体 + [§8][DLID-axndvsqatjb8] 重大度カタログ)                                                                                                         |
 | P1       | `(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` | rules      | プロジェクト固有のアーキテクチャ・設計規約 (存在する場合のみ、規範本体 + 重大度カタログ)                                                                                                                                                  |
-| P2       | target ファイル内部 + 関連要件定義書                                                 | specs      | 矛盾検出 (target_files 内部の相反記述 + 関連 REQ との整合性を突合。追加 feature 除外規定は §2 P2 節を参照)                                                                                                                                |
+| P2       | target ファイル内部 + 関連要件定義書                                                 | specs      | 矛盾検出 (target ファイル内部の相反記述 + 関連 REQ との整合性を突合。追加 feature 除外規定は §2 P2 節を参照)                                                                                                                              |
 | P3       | [spec_priorities_spec.md][spec-priorities-spec]                                      | principles | 不要な複雑化判定 ([§3][DLID-2sm20c4wkebx] 主目的にしてはいけないもの / [§4][DLID-5qwy79z8q3p1] 倒錯パターン、Yes/No 判定原則)                                                                                                             |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。`(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` の解決結果が 0 件の場合は P1 を内蔵 principles のみで構成する。
@@ -34,12 +34,12 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 種別ごとに「どの委譲先文書から先に読むか」の順序。規範本体は再掲しない:
 
 1. **P1 ルール合致**: [spec_design_boundary_spec.md][spec-design-boundary-spec] (What/How 境界 / [§3][DLID-hfsjyr16jnhr] カテゴリ別ガイド) → [design_principles_spec.md][design-principles-spec] (設計原則 / 失敗パターン) → [design_method.md][design-method] (成果物) → プロジェクト固有アーキテクチャ規約 (`(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` のうち存在するもの) の順で対象設計書と照合する
-   - **追加 feature 文書の frontmatter 必須**: 対象が追加 feature の設計書 (判定基準: [additive_development_spec.md §1][DLID-7mman45bq4r2]。判定は変更の実質 [分離管理価値・旧仕様との衝突リスク] で行い、文書操作の形式 [新規作成か追記か] では判定しない。**既存仕様が存在しない初回立ち上げ・分離して管理する価値のない軽微な追記・修正は対象外** = false positive 防止) の場合、[frontmatter_format.md §1.1][DLID-k0zm5s43evq4] が定義する `feature_type: temporary-feature` frontmatter が文書先頭に付与されているか照合する。欠如時の severity は `design_principles_spec.md` 重大度カタログに従う (本ファイルは severity を宣言しない)
+   - **追加 feature 文書の frontmatter 必須**: 対象が追加 feature の設計書 (判定基準: [additive_development_spec.md §1][DLID-7mman45bq4r2]) の場合、[frontmatter_format.md §1.1][DLID-k0zm5s43evq4] が定義する `feature_type: temporary-feature` frontmatter が文書先頭に付与されているか照合する。欠如時の severity は [design_principles_spec.md の重大度カタログ（追加 feature 用 frontmatter）][DLID-tg0r1w833qbz] に従う (本ファイルは severity を宣言しない)
    - **文書参照**: [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190] と照合し、対象設計書が他文書へ張る参照の記法を確認する。severity は [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7] 重大度カタログ（文書参照）に従う
-   - **ADR 運用**: target_files に ADR (`ADR-*.md`) が含まれる場合、[adr_format.md][adr-format] のファイルの構成 (決定ごとの `## N.` の節と、`### N.1`〜`### N.4` の 4 つの小節。必須構成は コンテキスト / 決定 / 検討した代替案) と照合する。あわせて、否決された旧い決定の本文・誤った理由が残っていないか、別の ADR・失効の印・別のファイルで否決を扱っていないか、同じ feature の ADR が複数のファイルに分かれていないか、棄却理由に依拠する前提が書かれているかを確認する。また、対象設計書の変更が設計判断の転換 (選択肢 A → B) を含むのに、対応する ADR の新規作成・更新が伴わない場合も指摘する。severity はいずれも `adr_principles_spec.md` 重大度カタログに従う
+   - **ADR 運用**: target ファイルに ADR (`ADR-*.md`) が含まれる場合、[adr_format.md][adr-format] のファイルの構成と照合する。あわせて、否決された旧い決定の本文・誤った理由が残っていないか、別の ADR・失効の印・別のファイルで否決を扱っていないか、同じ feature の ADR が複数のファイルに分かれていないか、棄却理由に依拠する前提が書かれているかを確認する。また、対象設計書の変更が設計判断の転換 (選択肢 A → B) を含むのに、対応する ADR の新規作成・更新が伴わない場合も指摘する。severity はいずれも [adr_principles_spec.md の重大度カタログ][DLID-cnjkzn06efrj] に従う
 2. **P2 矛盾・齟齬**: target ファイル内部の相反記述 (コンポーネント定義 / データフロー / インターフェース等) を突き合わせ、関連要件定義書 (`.doc_structure.yaml` の doc_type `requirement`) との整合性も併せて確認する (不足・欠落は P2 対象外)
-   - **追加 feature 除外規定**: target が追加 feature の設計書 (frontmatter `feature_type: temporary-feature`) の場合、旧仕様 (旧 DES / 既存の設計書・要件定義書・計画書・コード) との相反記述は **差分宣言として意図的なもの** であり P2 矛盾扱いしない ([additive_development_spec.md §2][DLID-rx6fnkscmxnf]「差分開発の要件定義書・設計書はその対象範囲における現在の仕様であり、旧仕様の記述は置き換わっている」)。P2 対象は target 内部の設計矛盾、または対応する追加 feature の要件定義書・他の追加 feature 設計書との矛盾に限定する
-   - **doc_status 除外規定**: target が `doc_status: not_implemented` を持つ場合 ([frontmatter_format.md §2][DLID-t8x7fvx8m2b7])、同文書が前提とする「まだ実装・設計されていない依存先」との齟齬は、宣言された未完了の依存先に限り P2 矛盾扱いしない。ただし、依存先の機構が既に実装・設計済みであることが確認できる場合 (対応する設計書・実装コードの存在等)、doc_status の削除し忘れとして所見報告する (severity は [review_priorities_spec.md][review-priorities-spec] の重大度カタログに従う)。`doc_status: draft` を持つ場合は、レビュー未了である旨を所見冒頭で明示したうえで通常どおりレビューする (draft は内容の完成度を免除するマーカーではなく、レビュー未了である事実の宣言に過ぎないため、P2 矛盾判定そのものは除外しない)
+   - **追加 feature 除外規定**: target が追加 feature の設計書 (frontmatter `feature_type: temporary-feature`) の場合、旧仕様 (既存の設計書・要件定義書・計画書・コード) との相反記述は **差分宣言として意図的なもの** であり P2 矛盾扱いしない ([additive_development_spec.md §2][DLID-rx6fnkscmxnf]「差分開発の要件定義書・設計書はその対象範囲における現在の仕様であり、旧仕様の記述は置き換わっている」)。P2 対象は target 内部の設計矛盾、または対応する追加 feature の要件定義書・他の追加 feature 設計書との矛盾に限定する
+   - **doc_status 除外規定**: target が `doc_status: not_implemented` を持つ場合 ([frontmatter_format.md §2][DLID-t8x7fvx8m2b7])、同文書が前提とする「まだ実装・設計されていない依存先」との齟齬は、宣言された未完了の依存先に限り P2 矛盾扱いしない。ただし、依存先の機構が既に実装・設計済みであることが確認できる場合 (対応する設計書・実装コードの存在等)、doc_status の削除し忘れとして所見報告する (severity は [review_priorities_spec.md §2.5][dl-wkj9ww] に従う)。`doc_status: draft` を持つ場合は、レビュー未了である旨を所見冒頭で明示したうえで通常どおりレビューする (draft は内容の完成度を免除するマーカーではなく、レビュー未了である事実の宣言に過ぎないため、P2 矛盾判定そのものは除外しない)
 3. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール DLID-e7ps4egzqzbe
@@ -51,9 +51,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "d2a2bf226385 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "23edd25f3e57 DLID-dcec6pr177c9"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
-[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d6c332f24767 DLID-dg3kght5a0w7"
+[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701 DLID-dg3kght5a0w7"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [design-principles-spec]: ../design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
@@ -79,3 +79,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [DLID-axndvsqatjb8]: ../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8 "96d389b1a872 DLID-axndvsqatjb8"
 [dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
 [DLID-k0zm5s43evq4]: ../frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
+[DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5 DLID-g8682pfvd8mq"
+[DLID-agb0ykss1erj]: ../design_principles_spec.md#成果物-dlid-agb0ykss1erj "bc6c4493befd DLID-agb0ykss1erj"
+[DLID-tg0r1w833qbz]: ../design_principles_spec.md#追加-feature-用-frontmatter-dlid-tg0r1w833qbz "d325ae7a759e DLID-tg0r1w833qbz"
+[DLID-cnjkzn06efrj]: ../adr_principles_spec.md#重大度カタログ-dlid-cnjkzn06efrj "8320d15dde62 DLID-cnjkzn06efrj"

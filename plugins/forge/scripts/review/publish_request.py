@@ -8,7 +8,7 @@
 
 置き場は ``<project_root>/.temp/forge/review/<review_id>/`` である。
 
-- ``review_request.json`` — 依頼。レビューに 1 つ
+- ``review_request.json`` — 依頼。単位（``review_id``）に 1 つ
 - ``1/`` — ラウンド 1 の置き場。所見の結果はここへ置かれる（本 script は空の置き場だけを作る）
 
 ``focus`` / ``scope`` は、本体が Write ツールで書いたファイル（``--focus-file`` /
@@ -74,7 +74,7 @@ def _validate(args):
     if not args.targets:
         errors.append("target が 1 つもありません（--paths が必要）")
     for target in args.targets or []:
-        bad = review_common.non_absolute(target.get("paths", []))
+        bad = review_common.non_absolute(target["paths"])
         if bad:
             errors.append(f"--paths は絶対パスで渡してください: {', '.join(bad)}")
     bad_refs = review_common.non_absolute(args.references or [])

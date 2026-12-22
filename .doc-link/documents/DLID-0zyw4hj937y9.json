@@ -1,24 +1,24 @@
 {
-  "applied_hash": "2f3bd9d63e3e9b37a4d00d25bab3e66b829f8f3e10b255dae48817a52be283fd",
-  "content_hash": "2f3bd9d63e3e9b37a4d00d25bab3e66b829f8f3e10b255dae48817a52be283fd",
+  "applied_hash": "dbeb9c838d8f22eeb6fab87187f42811157d97f5abb91797d9bd7740eb100ea5",
+  "content_hash": "dbeb9c838d8f22eeb6fab87187f42811157d97f5abb91797d9bd7740eb100ea5",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
     "design レビュー基準",
     "SSOT参照",
-    "チェック順",
     "temporary-feature",
     "doc_status",
     "ADR",
     "What/How 境界",
-    "spec_design_boundary_spec.md",
-    "design_principles_spec.md",
-    "valid"
+    "P1 P2 P3",
+    "判定ルール",
+    "重大度カタログ",
+    "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "design レビューで、設計書を照合する委譲先規範文書の一覧・チェック順・追加 feature や ADR の扱い・所見ごとの評価の付け方を定め、判断は持たず参照先を示す。",
+  "purpose": "design レビューで照合する委譲先文書の一覧、チェック順、追加 feature や doc_status の除外規定、所見ごとの評価の判定ルールを定める基準。判断は持たず委譲先を参照させる。",
   "references": [
     {
       "check": {
@@ -87,6 +87,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/adr_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 31,
+      "recorded_path": "../adr_principles_spec.md#重大度カタログ-dlid-cnjkzn06efrj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-45wzpggz1set",
+      "target_section_id": "DLID-cnjkzn06efrj"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/design_method.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -110,6 +123,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 29,
+      "recorded_path": "../design_principles_spec.md#成果物-dlid-agb0ykss1erj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-061pwjejh6yc",
+      "target_section_id": "DLID-agb0ykss1erj"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 30,
+      "recorded_path": "../design_principles_spec.md#追加-feature-用-frontmatter-dlid-tg0r1w833qbz",
+      "source_section_id": null,
+      "target_doc_id": "DLID-061pwjejh6yc",
+      "target_section_id": "DLID-tg0r1w833qbz"
     },
     {
       "check": {
@@ -300,6 +339,19 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
+      "position": 28,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
       "position": 3,
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
@@ -387,19 +439,7 @@
   ],
   "sections": [
     {
-      "content_hash": "45904adca00e51fa720239b656ae6301c3ad83393ab3bf29b0915cd987cc10a1",
-      "heading": "design レビュー基準",
-      "position": 0,
-      "section_id": "DLID-nn6q8w6wjj17"
-    },
-    {
-      "content_hash": "4d2a3c7b849630b942b5c51dd4071ba39963fe54c58e00e6c9af20eba3f1e6e2",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-m1g06w2rhhgp"
-    },
-    {
-      "content_hash": "77ebf9652faae08ff0f30e74c22d868eba485bf8038dc6d2a37f3e265e283182",
+      "content_hash": "10286654c45b7c0b2bda7f0d0151e066954ce5e2d5466f82c9b4575affdc18f3",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-ewtb84tz9xk9"
@@ -409,25 +449,37 @@
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-e7ps4egzqzbe"
+    },
+    {
+      "content_hash": "8564798bac1446f84b24281727219a2ae9578ba38a95301e34976ff38f27edb6",
+      "heading": "design レビュー基準",
+      "position": 0,
+      "section_id": "DLID-nn6q8w6wjj17"
+    },
+    {
+      "content_hash": "e86ec750f1a239bbfd3c7df2579af63f2adff4205e4277acc6f378d917430424",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-m1g06w2rhhgp"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
-    "P1 の委譲先: spec_design_boundary_spec.md、design_principles_spec.md、design_method.md、adr_format.md ほか",
-    "追加 feature 文書は feature_type: temporary-feature の frontmatter を照合する",
-    "文書参照は document_style_guide.md の文書参照記法と関連文書セクションの規定と照合する",
-    "ADR を含む場合は adr_format.md と adr_principles_spec.md で構成と否決の扱いを確認する",
-    "P2 は target 内部と関連要件定義書の矛盾検出。追加 feature と doc_status の除外規定がある",
+    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
+    "P1 の委譲先: 要件と設計の境界、設計原則、設計手順、追加開発、frontmatter、ADR、文書スタイル、決定論的生成の各文書",
+    "プロジェクト固有のアーキテクチャ規約は query-db-rules で解決し、0 件なら内蔵 principles のみで構成する",
+    "追加 feature 文書は feature_type: temporary-feature の frontmatter の有無を照合する",
+    "ADR を含む場合は adr_format.md と adr_principles_spec.md で照合する",
+    "P2 は target 内部と関連要件定義書との相反記述の突合で、追加 feature は旧仕様との相反を矛盾扱いしない",
+    "doc_status の not_implemented / draft の扱いを定める",
     "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
-    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
-    "判定ルール: 規範違反と規定無しの実在問題は valid、許容範囲内は invalid、判断困難は confidence を低くして valid"
+    "判定ルール: 規範違反と、規定が無くても実在する問題は valid、許容範囲内は invalid"
   ],
   "tasks": [
-    "設計書のレビュー",
+    "設計書のレビュー(forge:review の design 種別)",
     "ADR のレビュー",
-    "design レビュー基準の保守",
-    "追加 feature 設計書の判定と矛盾検出",
-    "レビュー所見の valid / invalid 評価の判定"
+    "追加 feature 設計書の frontmatter 確認",
+    "design レビュー基準の改訂・保守",
+    "レビュー指摘の valid / invalid 評価と重大度の決定"
   ],
   "title": "design レビュー基準"
 }

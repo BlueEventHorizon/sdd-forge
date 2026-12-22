@@ -83,7 +83,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 | 5 | 地の文でのパス直書き・リンクなしのファイル名のみの言及・リンクなしの ID のみの言及            | (1) (3)     | 🟡 major    |
 | 6 | 省略規定（同一段落内の 2 回目以降に限る・表セル内では省略しない）に反するファイル名のみの言及 | (2)         | 🟡 major    |
 | 7 | `docs/` 内部の参照に `${CLAUDE_PLUGIN_ROOT}` を使用                                           | (1)         | 🟡 major    |
-| 8 | §8 に反する関連文書セクションの設置                                                           | (1) (2) (3) | 🟢 minor    |
+| 8 | [document_style_guide.md §8][DLID-01xd440jn190] に反する関連文書セクションの設置              | (1) (2) (3) | 🟢 minor    |
 | 9 | 文書への参照をインラインリンクで書く（リファレンスリンクでない）                              | (1) (3)     | 🟡 major    |
 
 3 を critical とするのは、**参照先へ到達できない**（AI が読みに行って失敗する）ためである。
@@ -129,7 +129,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ## 3. 除外規定 DLID-3gaw83h5yamm
 
-本節は除外規定を §3.1〜§3.3 および §3.8 に集約する (§3 だけを辿る読み手が取りこぼさないため)。§3.4〜§3.7 は criteria の内部規約 (判断除去) を規定する。
+本節は除外規定を §3.1〜§3.4 および §3.8 に集約する (§3 だけを辿る読み手が取りこぼさないため)。§3.5〜§3.7 は criteria の内部規約 (判断除去) を規定する。
 
 ### 3.1 P2 の対象外 DLID-jk648d68gm0v
 
@@ -240,15 +240,17 @@ ADR を根拠に所見を書く、または所見を落とすときは次に従�
 
 ## 3. 判定ルール
 
-| 所見                                                                  | 評価                                                                                                                   |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                          |
-| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `valid` とする。`reason` に、当たる規定が無いことと、何がなぜ問題かを書く (本仕様 §4)。severity は本仕様 §2.5 から選ぶ |
-| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                       |
-| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                               |
+| 所見                                                                  | 評価                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                                                                                                   |
+| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `valid` とする。`reason` に、当たる規定が無いことと、何がなぜ問題かを書く ([review_priorities_spec.md §4][DLID-87csh9eqpyq5])。severity は [review_priorities_spec.md §2.5][dl-wkj9ww] から選ぶ |
+| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
+| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
 [review-priorities-spec]: ../review_priorities_spec.md
 [foo-spec]: ../foo_spec.md
+[DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww
 ```
 
 雛形の参照は、[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
@@ -273,6 +275,6 @@ ADR を根拠に所見を書く、または所見を落とすときは次に従�
 [DLID-1aj260jem13f]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "4010d33694b1 DLID-1aj260jem13f"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
 [DLID-01xd440jn190]: document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e DLID-01xd440jn190"
-[DLID-pnek4x1wd2zz]: scope_proportionality_spec.md#4-3点チェック-dlid-pnek4x1wd2zz "1ba59f393834 DLID-pnek4x1wd2zz"
+[DLID-pnek4x1wd2zz]: scope_proportionality_spec.md#4-3点チェック-dlid-pnek4x1wd2zz "11b6b67cfaab DLID-pnek4x1wd2zz"
 [DLID-0gzkyaxt9ppf]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "547a5b5e728b DLID-0gzkyaxt9ppf"
 [DLID-2m0mmw13d0t9]: document_style_guide.md#92-命名の考え方-dlid-2m0mmw13d0t9 "ade0ad6829ea DLID-2m0mmw13d0t9"

@@ -107,7 +107,7 @@ script の標準出力は JSON であり、失敗すると `errors`（自然文�
 
 ## 1. SSOT参照
 
-P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする (review_priorities_spec.md)。
+P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重大度カタログ (拡充済み)」を保持する SoT である。複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする ([review_priorities_spec.md §5.3][DLID-g8682pfvd8mq])。
 
 | priority | path                                                                         | doc_type   | 役割                                                                                                                                                                                                                                                                                               |
 | -------- | ---------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -138,9 +138,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "d2a2bf226385"
+[review-priorities-spec]: ../review_priorities_spec.md "23edd25f3e57"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4"
-[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d6c332f24767"
+[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2"
 [document-style-guide]: ../document_style_guide.md "394f9b3256e1"
 [error-classification-spec]: ../error_classification_spec.md "1682df41eccc"
@@ -150,7 +150,8 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [DLID-66d72jzybx1j]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87"
 [DLID-dgkks0jxv46c]: ../document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104"
 [DLID-bqrt4frqaxj4]: ../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4 "b5cc0fa7972a"
-[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688"
+[DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5"
 ```
 
 ### レビュー優先度仕様
@@ -239,7 +240,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 | 5 | 地の文でのパス直書き・リンクなしのファイル名のみの言及・リンクなしの ID のみの言及            | (1) (3)     | 🟡 major    |
 | 6 | 省略規定（同一段落内の 2 回目以降に限る・表セル内では省略しない）に反するファイル名のみの言及 | (2)         | 🟡 major    |
 | 7 | `docs/` 内部の参照に `${CLAUDE_PLUGIN_ROOT}` を使用                                           | (1)         | 🟡 major    |
-| 8 | §8 に反する関連文書セクションの設置                                                           | (1) (2) (3) | 🟢 minor    |
+| 8 | [document_style_guide.md §8][DLID-01xd440jn190] に反する関連文書セクションの設置              | (1) (2) (3) | 🟢 minor    |
 | 9 | 文書への参照をインラインリンクで書く（リファレンスリンクでない）                              | (1) (3)     | 🟡 major    |
 
 3 を critical とするのは、**参照先へ到達できない**（AI が読みに行って失敗する）ためである。
@@ -262,7 +263,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 1 と 2 を critical とするのは、読み手が用語を日常語として読む、または定義を探して見つけられず、文書の真意を取り違えるためである。同じ概念への別名は、P2 の用語不一致として扱う。
 
-### 2.5 重大度カタログ（該当なし） [MANDATORY] dl-wkj9ww
+### 2.5 重大度カタログ（該当なし） [MANDATORY]
 
 重大度カタログに当たる違反区分が無いことがある。次の 2 つの場合である。このとき severity を推測で割り当てず、本節の行を転記する。
 
@@ -285,7 +286,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 
 ## 3. 除外規定
 
-本節は除外規定を §3.1〜§3.3 および §3.8 に集約する (§3 だけを辿る読み手が取りこぼさないため)。§3.4〜§3.7 は criteria の内部規約 (判断除去) を規定する。
+本節は除外規定を §3.1〜§3.4 および §3.8 に集約する (§3 だけを辿る読み手が取りこぼさないため)。§3.5〜§3.7 は criteria の内部規約 (判断除去) を規定する。
 
 ### 3.1 P2 の対象外
 
@@ -396,15 +397,17 @@ ADR を根拠に所見を書く、または所見を落とすときは次に従�
 
 ## 3. 判定ルール
 
-| 所見                                                                  | 評価                                                                                                                   |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                          |
-| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `valid` とする。`reason` に、当たる規定が無いことと、何がなぜ問題かを書く (本仕様 §4)。severity は本仕様 §2.5 から選ぶ |
-| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                       |
-| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                               |
+| 所見                                                                  | 評価                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                                                                                                   |
+| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `valid` とする。`reason` に、当たる規定が無いことと、何がなぜ問題かを書く ([review_priorities_spec.md §4][DLID-87csh9eqpyq5])。severity は [review_priorities_spec.md §2.5][dl-wkj9ww] から選ぶ |
+| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
+| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
 [review-priorities-spec]: ../review_priorities_spec.md
 [foo-spec]: ../foo_spec.md
+[DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww
 ```
 
 雛形の参照は、[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (1) に従う（相対パスのリファレンスリンク。定義は文書末尾に置く）。
@@ -429,7 +432,7 @@ ADR を根拠に所見を書く、または所見を落とすときは次に従�
 [DLID-1aj260jem13f]: scope_proportionality_spec.md#2-適用対象の限定-dlid-1aj260jem13f "4010d33694b1"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8"
 [DLID-01xd440jn190]: document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e"
-[DLID-pnek4x1wd2zz]: scope_proportionality_spec.md#4-3点チェック-dlid-pnek4x1wd2zz "1ba59f393834"
+[DLID-pnek4x1wd2zz]: scope_proportionality_spec.md#4-3点チェック-dlid-pnek4x1wd2zz "11b6b67cfaab"
 [DLID-0gzkyaxt9ppf]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "547a5b5e728b"
 [DLID-2m0mmw13d0t9]: document_style_guide.md#92-命名の考え方-dlid-2m0mmw13d0t9 "ade0ad6829ea"
 ````
@@ -490,7 +493,7 @@ ADR を根拠に所見を書く、または所見を落とすときは次に従�
 **§2 の3類型に該当する指摘・提案にのみ**、以下 3 点をすべて確認する。いずれかを満たさない場合は採用しない:
 
 1. **トリガー条件の成立時点で、他の前提もすでに壊れていないか**: 壊れているなら、その一箇所だけ直しても実質的な保護効果はない（例: プロセスクラッシュを前提にした1箇所のみのアトミック化提案）
-2. **対策が防ごうとしている失敗そのものが、レビュー対象コードとは独立した既存の安全網（型検査・CI・他レイヤーのバリデーション等）によって、実害が生じる前に確実に食い止められるか**: 食い止められるなら緊急性は低く、サイレントな実害ではない。**「この指摘がレビューで見つかったこと」自体は独立した安全網ではなく、この条件の充足根拠にならない**
+2. **対策が防ごうとしている失敗そのものが、レビュー対象コードとは独立した既存の安全網（型検査・CI・他レイヤーのバリデーション等）をすり抜けて、実害に至るか**: 安全網が、実害が生じる前に確実に食い止めるなら、緊急性は低く、サイレントな実害ではないので、採用しない。**「この指摘がレビューで見つかったこと」自体は独立した安全網ではなく、食い止められることの根拠にならない**
 3. **対策コストと実際に防げる被害は釣り合っているか**: 「理論上あり得る」だけでは根拠にならない。既存の安全網をすり抜けて実害に至る具体的経路を示せない場合は採用しない。対策自体の害（分岐の増加・検証できない経路・本物のエラーの隠蔽）が、防げる被害を上回る場合も採用しない。対策が小さく、分岐も検証できない経路も増やさないなら、釣り合っているとみなす（1 と 2 は満たす必要がある）
 
 ## 5. 判定に迷う場合

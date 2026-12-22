@@ -1,23 +1,22 @@
 {
-  "applied_hash": "ff853502b0d720305120805b80a149444b5b81d44fddc1aa77b517984962cc8b",
-  "content_hash": "ff853502b0d720305120805b80a149444b5b81d44fddc1aa77b517984962cc8b",
+  "applied_hash": "af4c20e1d1c7f47d0682bc889fbdc9601a8df3835b728326af3b7301e4c8ae4c",
+  "content_hash": "af4c20e1d1c7f47d0682bc889fbdc9601a8df3835b728326af3b7301e4c8ae4c",
   "doc_link_id": "DLID-4zxqtf2m3x6t",
   "keywords": [
-    "要件レビュー",
+    "requirement レビュー基準",
     "要件定義書",
-    "review_priorities_spec",
-    "What/How 境界",
-    "feature_type",
-    "doc_status",
-    "追加 feature",
+    "SSOT参照",
+    "チェック順",
     "判定ルール",
-    "P1 P2 P3"
+    "追加 feature",
+    "doc_status",
+    "What/How 境界"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_requirement.md",
-  "purpose": "要件定義書のレビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める基準。判断は持たず委譲先に従う。",
+  "purpose": "要件定義書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
   "references": [
     {
       "check": {
@@ -260,6 +259,19 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
+      "position": 26,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
       "position": 3,
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
@@ -360,16 +372,16 @@
   ],
   "sections": [
     {
-      "content_hash": "744d7759c2ceaf41792766f20496dc27667c852acc3e9a947be24a7b8ee7d986",
+      "content_hash": "0579dcdaec983d9732bb80d178007e55393105d2d4535f42ca12e0e397a9ad09",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-ng6dkkh60wr1"
+    },
+    {
+      "content_hash": "92075c602faafcff570c760016aa8edb278cecf2e1ab75f7b7b605beccac09a3",
       "heading": "requirement レビュー基準",
       "position": 0,
       "section_id": "DLID-xc41w976xdae"
-    },
-    {
-      "content_hash": "7c83a190a586b3b46ffba75e9a57e251f75d422a54b6307e5d15e63561d1a715",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-9m3kxp12y06x"
     },
     {
       "content_hash": "9b6c7b2bb2d1409ef9d4a182c02e48d7b7bc9d6ebc6a981e45d3a1f311f88e5c",
@@ -378,29 +390,28 @@
       "section_id": "DLID-rq073b3srn5w"
     },
     {
-      "content_hash": "d4ca2929b6a77d9607c22828aa5cc876fbf2bfba60b6f8448122373d301b30e0",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-ng6dkkh60wr1"
+      "content_hash": "e8d39d50e8aa946dc0754712a2620c817b0be5c88ea477875edf03a8192b5180",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-9m3kxp12y06x"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度は委譲先 principles のカタログから取得する",
-    "SSOT 参照表: 要件の原則、要件と設計の境界、要件定義書フォーマット、仕様優先度、追加開発、frontmatter、文書スタイル、プロジェクト固有 rules",
-    "チェック順 P1: ルール合致、追加 feature 文書の frontmatter 必須、文書参照の記法",
-    "チェック順 P2: 矛盾・齟齬と、追加 feature の除外規定",
-    "P2 の doc_status 除外規定: not_implemented と draft の扱い",
-    "チェック順 P3: 不要な複雑化を Yes/No で判定",
-    "判定ルール表: valid / invalid の評価、規定が無い問題の扱い、人間の判断が要る場合",
-    "委譲先が未整備なら forge 内蔵ルールへフォールバックする"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 の委譲先文書一覧（requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、document_style_guide.md など）",
+    "P1 の追加 feature 文書では feature_type: temporary-feature の frontmatter 付与を照合する",
+    "P1 の文書参照は document_style_guide.md §5・§8 と照合する",
+    "P2 矛盾検出の対象と、追加 feature の除外規定",
+    "doc_status が not_implemented と draft の文書に対する P2 の扱い",
+    "P3 不要な複雑化の判定は spec_priorities_spec.md の §3・§4 を参照して Yes/No で行う",
+    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める"
   ],
   "tasks": [
     "要件定義書のレビュー",
-    "要件レビューの観点・照合順の確認",
-    "レビュー所見の valid / invalid 判定",
-    "追加 feature の要件定義書のレビュー",
-    "doc_status を持つ文書のレビュー",
-    "レビュー基準文書の保守"
+    "requirement レビュー基準の委譲先やチェック順の確認",
+    "レビュー所見の valid / invalid 評価の判定",
+    "追加 feature の要件定義書に対する矛盾判定",
+    "doc_status を持つ要件定義書のレビュー"
   ],
   "title": "requirement レビュー基準"
 }

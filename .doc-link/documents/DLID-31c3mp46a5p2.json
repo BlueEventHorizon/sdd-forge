@@ -1,23 +1,22 @@
 {
-  "applied_hash": "f74168f2171757122ba3ccac755f8ac5fa51179cbeb98540f929578864327cca",
-  "content_hash": "f74168f2171757122ba3ccac755f8ac5fa51179cbeb98540f929578864327cca",
+  "applied_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "content_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
-    "計画書レビュー",
+    "plan レビュー基準",
+    "計画書",
     "plan.json",
-    "review_priorities_spec",
-    "plan_principles_spec",
-    "追加 feature",
-    "P1 P2 P3",
+    "SSOT参照",
+    "チェック順",
     "判定ルール",
-    "fix_confident",
-    "SSOT 参照"
+    "追加 feature",
+    "fix_confident"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_plan.md",
-  "purpose": "plan.json を対象とする計画書レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める基準。判断は持たず委譲先に従う。",
+  "purpose": "plan.json 形式の計画書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
   "references": [
     {
       "check": {
@@ -117,6 +116,19 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
+      "position": 11,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
       "position": 2,
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
@@ -135,6 +147,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "../spec_priorities_spec.md#8-重大度カタログ-dlid-hx44sczxqdw7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-hx44sczxqdw7"
     },
     {
       "check": {
@@ -165,22 +190,22 @@
   ],
   "sections": [
     {
-      "content_hash": "6a8e444adbe55567568465af529725ea69676a9f7108da79b89e7505b811eb91",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-a05t66c2p4ec"
+      "content_hash": "15e986ffc5e58054ef369242650bfa84bdf2974a80240940d4095462c632a539",
+      "heading": "plan レビュー基準",
+      "position": 0,
+      "section_id": "DLID-yk277h9z9t3b"
     },
     {
-      "content_hash": "7c8329bebeb9b1e263f78c79322ef180f4c9f74b230b1b06f331e15ab8a5f6d4",
+      "content_hash": "5c425d700cbb08841e5bcb5a09f7b6275e959c9a597ae717692f63f32693831f",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-n3jvsdm4v0j1"
     },
     {
-      "content_hash": "b39d2212079a6606925cd0481bd2bd48708a7dd48704615ee7ab4a58f14b7463",
-      "heading": "plan レビュー基準",
-      "position": 0,
-      "section_id": "DLID-yk277h9z9t3b"
+      "content_hash": "6a8e444adbe55567568465af529725ea69676a9f7108da79b89e7505b811eb91",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-a05t66c2p4ec"
     },
     {
       "content_hash": "edffe8656da777ec32548619c967adb810b995ecc9264b69b157b9c7c2ad99f5",
@@ -190,21 +215,19 @@
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度は委譲先 principles のカタログから取得する",
-    "SSOT 参照表: P1 から P3 の委譲先文書と役割",
-    "P1 の委譲先は plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書",
-    "チェック順 P1: ルール合致と追加 feature 判定",
-    "チェック順 P2: 矛盾・齟齬と追加 feature の除外規定",
-    "チェック順 P3: 不要な複雑化を Yes/No で判定",
-    "判定ルール表: valid / invalid の評価、規定が無い問題の扱い、人間の判断が要る場合",
-    "委譲先が未整備なら forge 内蔵ルールへフォールバックする"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 の委譲先文書一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
+    "P2 矛盾検出の対象と、追加 feature の旧仕様との相反を矛盾扱いしない除外規定",
+    "P3 不要な複雑化の判定は spec_priorities_spec.md の §3・§4 を参照して Yes/No で行う",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
+    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める",
+    "当たる規定が無い実在の問題も valid とし、severity は §2.5 から選ぶ"
   ],
   "tasks": [
-    "計画書 (plan.json) のレビュー",
-    "計画書レビューの観点・照合順の確認",
-    "レビュー所見の valid / invalid 判定",
-    "追加 feature の計画書のレビュー",
-    "レビュー基準文書の保守"
+    "計画書（plan.json）のレビュー",
+    "plan レビュー基準の委譲先やチェック順の確認",
+    "レビュー所見の valid / invalid 評価の判定",
+    "追加 feature の計画書に対する矛盾判定"
   ],
   "title": "plan レビュー基準"
 }

@@ -1,24 +1,24 @@
 {
-  "applied_hash": "cd100111d04e40229cff59f2342ca0825906423cf80a39de93cce54204f1c1bb",
-  "content_hash": "cd100111d04e40229cff59f2342ca0825906423cf80a39de93cce54204f1c1bb",
+  "applied_hash": "2e3ab0dd1998bf8291fc110419b884db7a2bbca652a825adc88154a7e9f38e1d",
+  "content_hash": "2e3ab0dd1998bf8291fc110419b884db7a2bbca652a825adc88154a7e9f38e1d",
   "doc_link_id": "DLID-wm7t1emetwbx",
   "keywords": [
     "generic レビュー基準",
     "SSOT参照",
-    "チェック順",
-    "判定ルール",
     "document_style_guide.md",
     "error_classification_spec.md",
-    "spec_priorities_spec.md",
-    "valid",
-    "invalid",
+    "P1 P2 P3",
+    "判定ルール",
+    "重大度カタログ",
+    "valid invalid",
+    "query-db-rules",
     "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_generic.md",
-  "purpose": "generic レビューで、文書全般を照合する委譲先規範文書の一覧・チェック順・所見ごとの評価の付け方を定め、判断は持たず規範本体と重大度の参照先を示す。",
+  "purpose": "generic(文書全般)レビューで照合する委譲先文書の一覧、チェック順、所見ごとの評価の判定ルールを定める基準。判断は持たず委譲先を参照させる。",
   "references": [
     {
       "check": {
@@ -131,6 +131,19 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
+      "position": 13,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
       "position": 2,
       "recorded_path": "../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7",
       "source_section_id": null,
@@ -192,22 +205,22 @@
   ],
   "sections": [
     {
-      "content_hash": "785fb551e3e5e517002af5caaea6de1090c81d2bdeeea60d027dae1ed6bb6f4a",
+      "content_hash": "2a3b7ba40a78c1188019bb1b02d1c186c2224acfc68abc53643f1cc2dd64e198",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-63wpw8s262ay"
-    },
-    {
-      "content_hash": "9af17816b5e82b63679aa0f2ae07bb6eb779e03269c7d4de90600274dd1298ca",
-      "heading": "generic レビュー基準",
-      "position": 0,
-      "section_id": "DLID-1d22mabn3k7z"
     },
     {
       "content_hash": "d4ea6e6de74797ec10afb3fc575000df2035095132d04515d3eaff89e13134b8",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-ygkp2zrfehc0"
+    },
+    {
+      "content_hash": "e4cb52cf9bed8277c17690b2c53b0af1f0202430f82fc77ff7b522bf16e3ea3a",
+      "heading": "generic レビュー基準",
+      "position": 0,
+      "section_id": "DLID-1d22mabn3k7z"
     },
     {
       "content_hash": "ee14de3deb4d0d296b1b99f2e1750fae57343b7e211b71b3e3b637e811b9c83a",
@@ -217,22 +230,21 @@
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
     "P1 の委譲先: document_style_guide.md、プロジェクト固有の文書記述規約、error_classification_spec.md",
-    "P2 は target 内部と関連文書間の相反記述（用語不一致・重複記述）の突合",
+    "プロジェクト固有の規約が 0 件でも、内蔵の document_style_guide.md だけで P1 の照合が成立する",
+    "P2 は target 内部と関連文書間の用語不一致・重複記述など相反の突合",
     "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
-    "エラーの扱いを定める対象は error_classification_spec.md と照合する",
-    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
-    "チェック順は文書スタイル、プロジェクト固有 rules、エラーの扱い、矛盾、複雑化の順",
-    "判定ルール: 規範違反と規定無しの実在問題は valid、許容範囲内は invalid",
-    "判断が難しいものは valid とし、confidence と fix_confident を低い側で述べる"
+    "チェック順: スタイル合致、プロジェクト固有 rules、エラーの扱い、P2、P3",
+    "severity は委譲先 principles の重大度カタログから取得する",
+    "判定ルール: 規範違反と、規定が無くても実在する問題は valid、許容範囲内は invalid"
   ],
   "tasks": [
-    "文書全般のレビュー",
-    "generic レビュー基準の保守",
-    "文書スタイル違反の検出",
-    "エラーの扱いを定める文書の照合",
-    "レビュー所見の valid / invalid 評価の判定"
+    "文書全般のレビュー(forge:review の generic 種別)",
+    "文書スタイルの照合",
+    "エラーの扱いを定める文書のレビュー",
+    "generic レビュー基準の改訂・保守",
+    "レビュー指摘の valid / invalid 評価と重大度の決定"
   ],
   "title": "generic レビュー基準"
 }

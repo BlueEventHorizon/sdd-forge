@@ -365,4 +365,4 @@ sequenceDiagram
 [DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
 [DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
 [DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
-[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "2f3bd9d63e3e DLID-0zyw4hj937y9"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "dbeb9c838d8f DLID-0zyw4hj937y9"

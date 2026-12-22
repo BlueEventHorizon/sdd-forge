@@ -1,22 +1,22 @@
 {
-  "applied_hash": "72796b5275a04a04957de444d26a31ade63614a30ac5dd82db21791c94fad70e",
-  "content_hash": "72796b5275a04a04957de444d26a31ade63614a30ac5dd82db21791c94fad70e",
+  "applied_hash": "4eb03a948802903255a48299bfce67c34004d18f6d9595591c2f1ea47f398bfe",
+  "content_hash": "4eb03a948802903255a48299bfce67c34004d18f6d9595591c2f1ea47f398bfe",
   "doc_link_id": "DLID-e9tn4760zpw5",
   "keywords": [
-    "uxui レビュー",
+    "uxui レビュー基準",
     "Apple HIG",
     "デザインシステム",
-    "review_priorities_spec",
-    "document_style_guide",
-    "フォールバック",
+    "デザイントークン",
+    "SSOT参照",
+    "チェック順",
     "判定ルール",
-    "P1 P2 P3"
+    "UI コンポーネント"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_uxui.md",
-  "purpose": "UI/UX 関連文書のレビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める基準。専用 SoT が未整備のため暫定の代替を使う。",
+  "purpose": "UI/UX に関する文書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
   "references": [
     {
       "check": {
@@ -85,6 +85,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-g8682pfvd8mq"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -121,50 +134,61 @@
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
       "target_section_id": "DLID-5qwy79z8q3p1"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../spec_priorities_spec.md#8-重大度カタログ-dlid-hx44sczxqdw7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-hx44sczxqdw7"
     }
   ],
   "sections": [
     {
-      "content_hash": "1740ac91ce693fbeb2752d88d6621755af8c2c625201f151be5f32e845561ae7",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-vymdmf5grfz6"
-    },
-    {
-      "content_hash": "5f55b3ce3fa10cd8e7e43f9ca846a561e182fee90d818c0a08512707b39efa99",
+      "content_hash": "761e56f527c762897fa736f1cfd6658451b8bd93516b08eda5e85c41d76a1e42",
       "heading": "uxui レビュー基準",
       "position": 0,
       "section_id": "DLID-j336y8qdsy3k"
     },
     {
-      "content_hash": "8d57f4fe4d99434ddcd30b6c3c1619db3cd41978da88d36184118cef787c10bb",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-h91yy7cte039"
+      "content_hash": "8299b9e6ebcb64c190a338d8472d3e78a7ea8c3e5471c2e21d52d85105e73e20",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-vymdmf5grfz6"
     },
     {
       "content_hash": "d4776197bab76cb49be4158dee77308c54885ea0dad8e1e94d9e230e30c941c1",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-9vhfq2kspkkw"
+    },
+    {
+      "content_hash": "d5a1dbb1294bbee2dd3f0ca853edf96dca2ce36f5c3e3abfbe9df86a452464d5",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-h91yy7cte039"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度は委譲先 principles のカタログから取得する",
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
     "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
-    "SSOT 参照表: Apple HIG、プロジェクト固有デザインシステム規約、文書スタイル指針、仕様優先度",
-    "チェック順 P1: HIG、プロジェクト固有 rules、文書スタイル指針の順で照合",
-    "チェック順 P2: 対象内部および関連要件・設計書との矛盾",
-    "チェック順 P3: 不要な複雑化を Yes/No で判定",
-    "判定ルール表: valid / invalid の評価、規定が無い問題の扱い、人間の判断が要る場合",
-    "委譲先が未整備なら forge 内蔵ルールへフォールバックする"
+    "P1 の委譲先は Apple HIG の URL、プロジェクト固有のデザインシステム規約、document_style_guide.md",
+    "P2 矛盾検出の対象はデザイントークン、コンポーネント仕様、画面要件、インタラクション規定",
+    "P3 不要な複雑化の判定は spec_priorities_spec.md を参照して Yes/No で行う",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
+    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める"
   ],
   "tasks": [
     "UI/UX 文書のレビュー",
-    "THEME / CMP / SCR / UXEVAL のレビュー",
-    "設計書内 UI 設計のレビュー",
-    "レビュー所見の valid / invalid 判定",
-    "レビュー基準文書の保守"
+    "設計書の UI 設計部分のレビュー",
+    "uxui レビュー基準の委譲先やチェック順の確認",
+    "レビュー所見の valid / invalid 評価の判定"
   ],
   "title": "uxui レビュー基準"
 }

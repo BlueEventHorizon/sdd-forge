@@ -1,26 +1,28 @@
 {
-  "applied_hash": "fa873e91da6f30872629e332c4d05d305e2147ae4d76dea5c4a90ce79e03aa19",
-  "content_hash": "fa873e91da6f30872629e332c4d05d305e2147ae4d76dea5c4a90ce79e03aa19",
+  "applied_hash": "789f1bd2b60b55808ca412a204e6e4b5ab2c70225ff7981d3b54a8adc494b49e",
+  "content_hash": "789f1bd2b60b55808ca412a204e6e4b5ab2c70225ff7981d3b54a8adc494b49e",
   "doc_link_id": "DLID-s1dhhaprgf1r",
   "keywords": [
     "比例性",
     "過剰設計",
     "3 点チェック",
+    "3 類型",
     "投機的な防御",
     "カタストロフィック",
     "安全網",
     "重篤な実害",
-    "false positive"
+    "見送り",
+    "レビュー"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/scope_proportionality_spec.md",
-  "purpose": "過剰設計を抑止するため、3 類型の指摘・提案にだけ適用する比例性の原則と 3 点チェック、適用除外、判断に迷う場合の扱いを定める。",
+  "purpose": "対策（修正・防御的実装）の採否を判断する比例性の原則を定め、3 類型の指摘にだけ適用する 3 点チェックと、適用してはならない指摘を明示する。",
   "references": [],
   "sections": [
     {
-      "content_hash": "1ba59f39383405c846711b74af4ee37ee12794e21f321b6cd86fe3eda3b2bb34",
+      "content_hash": "11b6b67cfaab476d4b86e2bbe06820b84a287efe33fadb486e329055b71704ab",
       "heading": "4. 3点チェック",
       "position": 5,
       "section_id": "DLID-pnek4x1wd2zz"
@@ -50,31 +52,33 @@
       "section_id": "DLID-6e37eh3q93g4"
     },
     {
+      "content_hash": "a5a5dc0f4ae70e0283340bf2439dfabf0c0130072b36fcb4a4789c1bf98d3669",
+      "heading": "比例性の原則（過剰設計の抑止）",
+      "position": 0,
+      "section_id": "DLID-kt20g5g42csp"
+    },
+    {
       "content_hash": "cccb96983530453db9c1c6cba307fac650d3bc5927b4563b0a18d4656087d1b7",
       "heading": "2.1 3点チェックを適用してはならない指摘",
       "position": 3,
       "section_id": "DLID-3j4sgqw8ts9b"
-    },
-    {
-      "content_hash": "e4aeb159098a2c3d0cd8826b0fbb85a2ce5126254b3c22ad049e315af675cad8",
-      "heading": "比例性の原則（過剰設計の抑止）",
-      "position": 0,
-      "section_id": "DLID-kt20g5g42csp"
     }
   ],
   "summary": [
-    "過剰な防御を積み増すことの害と本文書の目的",
-    "3 点チェックを適用する 3 類型の限定",
-    "3 点チェックを適用してはならない指摘（明示違反・通常運用のバグ・重篤な実害の 3 条件）",
-    "カタストロフィックな外部要因への防御はスコープ外",
-    "3 点チェックの内容（他の前提・既存の安全網・コスト対効果）",
-    "レビューで発見されたこと自体は見送りの根拠にならない",
-    "判定に迷う場合は通常どおり修正の対象とする"
+    "目的: 無制限な防御の積み増しが害になること",
+    "適用対象を 3 類型に限定するゲートであること",
+    "3 類型: カタストロフィックな外部要因、投機的な防御実装、根拠のない品質改善の即時修正化",
+    "3 点チェックを適用してはならない指摘（要件・設計・ルール違反、実行時リスク、テスト必須違反、重篤な実害）",
+    "重篤な実害の除外の 3 条件",
+    "通常運用と異常事態の区別（OS 異常、ファイルシステム破損など）",
+    "3 点チェック（前提の破綻、既存の安全網、コストと被害の釣り合い）",
+    "判定に迷う場合は通常どおり修正の対象として扱うこと"
   ],
   "tasks": [
-    "レビュー指摘の妥当性判定",
+    "レビューの所見の妥当性判定",
     "防御的実装の採否の判断",
-    "過剰設計かどうかの確認",
+    "evaluator による valid / invalid の判定",
+    "過剰設計の抑止の確認",
     "重篤な実害の指摘の扱いの判断"
   ],
   "title": "比例性の原則（過剰設計の抑止）"

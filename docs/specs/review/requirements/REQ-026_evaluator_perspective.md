@@ -143,7 +143,7 @@ evaluator は依頼と、reviewer が返した所見を読む。専用の入力�
 [DLID-bgse98q4gaj3]: #evaluator-の入力-dlid-bgse98q4gaj3
 [DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
 [DLID-ef3qz6ph0ewg]: REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
-[DLID-hawzjn9swphd]: ../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "5eb2255ad7ea DLID-hawzjn9swphd"
+[DLID-hawzjn9swphd]: ../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "01a8727e82b0 DLID-hawzjn9swphd"
 [DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
 [DLID-nz2dafpnaf34]: ../../../../plugins/forge/docs/error_classification_spec.md#5-値を足すときの問い-dlid-nz2dafpnaf34 "d0604ce767aa DLID-nz2dafpnaf34"
 [DLID-1evp4g4x9qr1]: ../../../../plugins/forge/docs/error_classification_spec.md#21-エラーではないもの-判定できるもの-dlid-1evp4g4x9qr1 "c5e8f59f025d DLID-1evp4g4x9qr1"

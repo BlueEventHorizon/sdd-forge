@@ -690,21 +690,15 @@ Skill ツールで `/forge:review` を起動する:
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。
 
-### 6.3 参照の実在性検査 DLID-1jj39emhmvsq
-
-<!-- 未実装: 参照の実在性検査 -->
-
-現時点では本節で行う処理は無い。次の節へ進む。
-
-### 6.4 specs ToC 更新 DLID-eashsr7j455k
+### 6.3 specs ToC 更新 DLID-eashsr7j455k
 
 `/forge:update-db-specs` を実行する。
 
-### 6.5 commit/push 確認 DLID-2qs967p4jnxr
+### 6.4 commit/push 確認 DLID-2qs967p4jnxr
 
 `/anvil:commit` を実行して commit/push を確認する。
 
-### 6.6 完了案内 DLID-3h4rd9h8p2j6
+### 6.5 完了案内 DLID-3h4rd9h8p2j6
 
 作成したファイルパスとともに、ユーザーが次に実行するコマンド例を案内する:
 

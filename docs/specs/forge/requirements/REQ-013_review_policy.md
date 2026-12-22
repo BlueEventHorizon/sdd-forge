@@ -296,13 +296,13 @@ reviewer は各所見を返信する前に、Chain-of-Verification 型の自己�
 
 ### 文書参照の恒久観点化 DLID-m83167k8pae9
 
-文書内の他文書への参照（記法と実在性）を、依頼ごとの指定に依存しない恒久的なレビュー観点として扱う。
+文書内の他文書への参照の記法を、依頼ごとの指定に依存しない恒久的なレビュー観点として扱う。参照先の実在性は、レビュー観点に含めない。決定論的に判定できるため、索引の更新の参照検査が担う。
 
 - 規範本体は [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190] に置く。重大度カタログは [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7] に置く（文書スタイル指針は執筆者向けであり、evaluator が評価へ転記する表を持たない。criteria は severity を持てないため。[criteria は固有 perspective と判断を持たない][DLID-zqzjjznzrcm6]）
 - 文書を対象とする criteria（design / requirement / plan / generic / uxui）は P1 の委譲先としてこの規約を参照する
-- 計画書は JSON であるため、Markdown リンク記法は適用せず参照先パスの実在性のみを対象とする
+- 計画書は JSON であるため、Markdown リンク記法は適用しない。計画書が指す識別子の実在は、計画書の作成時の識別子の解決が確かめる
 
-**採用理由**: 参照先へ到達できない参照は、AI が文書を辿れなくなるという意味で致命的であり、口頭で依頼されたときだけ検査される観点にしておくのは本末転倒である。
+**採用理由**: 記法に反する参照は、文書検索の索引が参照を追えなくなり、AI が文書を辿れなくなる。口頭で依頼されたときだけ検査される観点にしておくのは本末転倒である。実在性は決定論的に判定できるので、確率的に判定するレビューではなく、検査の機構に任せる。
 
 ### forge 内蔵ルールのフォールバック DLID-bdafadn70vtb
 
@@ -375,7 +375,7 @@ criteria から判断を除去するための前提として、principles 側を
 | 依頼の公開 script                                   | 重点観点（[重点観点（focus）][DLID-xfyh1r4gprc1]）・到達目標（[到達目標（scope）][DLID-ae2bp46ra1hh]）・参照文書を、値を変形せずに依頼の項目として公開する。依頼は対象の種別を持たない（[対象指定（対象軸）][DLID-vqtmmp15h1py]）                                                                                                                                                                                                                                                                                                            |
 | reviewer・evaluator の定義                          | 重点観点・到達目標・参照文書の扱い。文書系は文書スタイル規約を規範に含める（[文書参照の恒久観点化][DLID-m83167k8pae9]）。所見ごとの位置（位置未確定の明示を含む。[レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1]）。全所見の自己検証（[全所見の自己検証][DLID-5b0xje4t2263]）                                                                                                                                                                                                                                                         |
 | `review_criteria_*.md`（6 種）                      | 固有 perspective を持たない、3 セクション固定構造。判断を持たない。文書系は文書参照の規範を P1 委譲先に持つ（[文書参照の恒久観点化][DLID-m83167k8pae9]）                                                                                                                                                                                                                                                                                                                                                                                     |
-| [document_style_guide.md][document-style-guide]     | 文書参照の記法・実在性の規範本体（[文書参照の恒久観点化][DLID-m83167k8pae9]）。重大度カタログはレビュー優先度規約に置く                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| [document_style_guide.md][document-style-guide]     | 文書参照の記法の規範本体（[文書参照の恒久観点化][DLID-m83167k8pae9]）。重大度カタログはレビュー優先度規約に置く                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | [review_priorities_spec.md][review-priorities-spec] | 優先度体系・severity の SoT・当たる規定が無い問題の扱いと重大度の区分・criteria 構造の配布物側 SoT                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [forge_anti_patterns.md][forge-anti-patterns]       | P1 フォールバック用のアンチパターン集。AI 自動追記なし                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 5 つの規範文書                                      | 重大度カタログとグレーゾーン許容範囲の追加（[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m]）                                                                                                                                                                                                                                                                                                                                                                                                          |
@@ -422,9 +422,9 @@ criteria から判断を除去するための前提として、principles 側を
 [DLID-vqtmmp15h1py]: #対象指定対象軸-dlid-vqtmmp15h1py
 [DLID-66d72jzybx1j]: ../../../../plugins/forge/docs/document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
 [DLID-01xd440jn190]: ../../../../plugins/forge/docs/document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e DLID-01xd440jn190"
-[DLID-dg3kght5a0w7]: ../../../../plugins/forge/docs/review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701 DLID-dg3kght5a0w7"
+[DLID-dg3kght5a0w7]: ../../../../plugins/forge/docs/review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "a073fbb7b403 DLID-dg3kght5a0w7"
 [dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
-[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "81f82a80e8e8 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../../../../plugins/forge/docs/review_priorities_spec.md "ec5d191dc8ed DLID-dcec6pr177c9"
 [forge-anti-patterns]: ../../../../plugins/forge/docs/forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
 [spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"

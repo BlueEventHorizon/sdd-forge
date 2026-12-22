@@ -1,6 +1,6 @@
 {
-  "applied_hash": "8089b93af5f2334051dcca8205f54d8e1dd53be9258f80738c7b81a925324c83",
-  "content_hash": "8089b93af5f2334051dcca8205f54d8e1dd53be9258f80738c7b81a925324c83",
+  "applied_hash": "f4f4ffdff64fe15d726955f189fd6c62f7d89e5ee7c27fabdf35ea21f80fbedc",
+  "content_hash": "f4f4ffdff64fe15d726955f189fd6c62f7d89e5ee7c27fabdf35ea21f80fbedc",
   "doc_link_id": "DLID-5c0nw4er6es2",
   "keywords": [
     "対話型要件定義",
@@ -18,7 +18,7 @@
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_interactive_workflow.md",
-  "purpose": "Figma や画面設計書が無い状態で、要件定義書のドラフトを先に書き、ユーザーとの対話を通じて仕上げる対話型要件定義ワークフロー（Phase 0〜5）と、その対話の原則を定める。",
+  "purpose": "Figma や画面設計書が無い状況で、要件定義書のドラフトを先に書き、ユーザーとの対話で仕上げる start-requirements の対話型ワークフローと、その対話原則・特例ルールを定める。",
   "references": [],
   "sections": [
     {
@@ -30,7 +30,7 @@
     {
       "content_hash": "0295d8024a7e45c0750ba6f6853229aba541fe9478025e76f8b92516fabfb551",
       "heading": "質問テンプレート集",
-      "position": 51,
+      "position": 50,
       "section_id": "DLID-0s5fvd743jx4"
     },
     {
@@ -50,12 +50,6 @@
       "heading": "4.2 詳細仕様の掘り下げ",
       "position": 22,
       "section_id": "DLID-t41eha5hvhpp"
-    },
-    {
-      "content_hash": "133a5ab613025ecd603dbd86aa12eeec303517e1d1729ce45fc5fcbc1720ddb0",
-      "heading": "5.6 commit/push 確認",
-      "position": 36,
-      "section_id": "DLID-qp0w6qgesjrx"
     },
     {
       "content_hash": "18f62f25ceea94509db757380d17c89e636581a7aee87d1d682b2b5bfece1120",
@@ -78,7 +72,7 @@
     {
       "content_hash": "1e4f1bce2b4a7c000d6a7aaafd0ff1abc8c714db0fd4d641d1377ff754b13e8e",
       "heading": "成果物一覧",
-      "position": 55,
+      "position": 54,
       "section_id": "DLID-p3hfs4w6qbpd"
     },
     {
@@ -90,25 +84,25 @@
     {
       "content_hash": "1ef61754975936639161b60b5dfbac30b368dfd0ac80f02ac9ab37fb8fd67714",
       "heading": "1. 視覚的確認",
-      "position": 39,
+      "position": 38,
       "section_id": "DLID-by6ahc27rq15"
     },
     {
       "content_hash": "23bba4b5fac0f01edc43755bf56a18e4c9fc34e68275d551550958863fb16aee",
       "heading": "Phase 4: 体験フロー・詳細",
-      "position": 54,
+      "position": 53,
       "section_id": "DLID-sj6w9e9t0s1m"
     },
     {
       "content_hash": "2705cab6fc99f62a890fdaca5c225dd059071f17c6443a987b41220bc956e362",
       "heading": "1. 未確定事項（曖昧表現の代替）",
-      "position": 49,
+      "position": 48,
       "section_id": "DLID-nc67gt3sk2yx"
     },
     {
       "content_hash": "2ab45d54ba140305d133fe0e1e4c67ebcfb99045c0890a42cacd175718995bba",
       "heading": "4. 段階的な文書提示",
-      "position": 42,
+      "position": 41,
       "section_id": "DLID-wp0et4w96q5a"
     },
     {
@@ -116,6 +110,12 @@
       "heading": "用語の定義と共有（グロッサリー）",
       "position": 23,
       "section_id": "DLID-ack1n1njbert"
+    },
+    {
+      "content_hash": "39f2b5b9ac654f20cbb34e61afc746a22a5aaf94a8ef8d614f25f4ea47173ee6",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "3ab8baa50ac12db05f5fc646870b5d60c6090b531b295eebdf5c9ad07b318a93",
@@ -126,14 +126,20 @@
     {
       "content_hash": "3b52ac91f9b044e0669106e800f7ca0f2043ac0d7be0dc28f473a51fafc564a2",
       "heading": "2. レビュー時の適用",
-      "position": 50,
+      "position": 49,
       "section_id": "DLID-fh147cxck7f6"
     },
     {
-      "content_hash": "3b797f4cffcc505538eb48c52d3a34df11bb7a7d39d57bd7513999102e1674c6",
-      "heading": "Phase 5: 統合・品質確認・完了処理",
-      "position": 30,
-      "section_id": "DLID-aywafe8zghjm"
+      "content_hash": "3d806077ec8ef6e402943e2a4ba09677ab069b8352242bf0039b7a006f2b4788",
+      "heading": "5.6 完了案内",
+      "position": 36,
+      "section_id": "DLID-y63zy0q8qw6v"
+    },
+    {
+      "content_hash": "517a0d1c762257670456a15063414652cf98532cd8ff3fd84fb7953c5956a10d",
+      "heading": "5.4 specs ToC 更新",
+      "position": 34,
+      "section_id": "DLID-vmk2sc54qevq"
     },
     {
       "content_hash": "530c7e7534a10fa728a234c74ef15a893937e76f3ae39bdbe7ddac721bba20d0",
@@ -156,8 +162,14 @@
     {
       "content_hash": "7118c700739411fe43b4d891842c35eb101074e6a7cd8b312528537c610c3f3b",
       "heading": "3. 「What」に集中",
-      "position": 41,
+      "position": 40,
       "section_id": "DLID-0t9vj1em3p20"
+    },
+    {
+      "content_hash": "74971f24de289897221e4a1498ef7f81f39467023f955f73ec6e43f19bee872b",
+      "heading": "Phase 5: 統合・品質確認・完了処理",
+      "position": 30,
+      "section_id": "DLID-aywafe8zghjm"
     },
     {
       "content_hash": "756bd0e98e4e3b2f4ec71bf09e6f30658fbaa9bb6ba9adddfdaa185b090fba33",
@@ -168,7 +180,7 @@
     {
       "content_hash": "7781706b274a89bddb1b67e5be315ccc08e0e93da1935b7c56dfb9f88445ddf4",
       "heading": "Phase 0: 事前確認",
-      "position": 52,
+      "position": 51,
       "section_id": "DLID-hw1fw5zh4kv7"
     },
     {
@@ -186,7 +198,7 @@
     {
       "content_hash": "84d24f009879d433337c3f5ba762cb60a2aed01c6f1384cfefae4904be4f87ff",
       "heading": "対話の基本原則",
-      "position": 38,
+      "position": 37,
       "section_id": "DLID-5903ec056294"
     },
     {
@@ -202,6 +214,12 @@
       "section_id": "DLID-w7epj6n99cke"
     },
     {
+      "content_hash": "96a1c0682db2482f541638f6eaeae72852d747f5bf5cd879e2d8e787230b47d5",
+      "heading": "5.5 commit/push 確認",
+      "position": 35,
+      "section_id": "DLID-qp0w6qgesjrx"
+    },
+    {
       "content_hash": "981005e6b24897bfd2da22b5b8fc5cd9474ec2feb95435f575d5587cf49eb201",
       "heading": "型の再判定",
       "position": 28,
@@ -210,7 +228,7 @@
     {
       "content_hash": "9b635521c8b5580f7175ff574067252838c8c08e7d99ade0e4af5baf99bbc264",
       "heading": "5. スコープ管理",
-      "position": 43,
+      "position": 42,
       "section_id": "DLID-bnrwkjhdahtb"
     },
     {
@@ -222,14 +240,8 @@
     {
       "content_hash": "9d169728530c09545ba768345e762eda24ed2bc090254dff72c91ff3e1d6bffa",
       "heading": "特例ルール [対話型要件定義固有]",
-      "position": 48,
+      "position": 47,
       "section_id": "DLID-12qksm7zeerp"
-    },
-    {
-      "content_hash": "9dd1e9ceddfeae7f9c2ecd354386065d5c9633735995d7dc1a73f4961d1b806f",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "a67934721fa6bd0dbbc5fd1daf8c7167381d2935124e2d009f8ba4907c459b49",
@@ -246,19 +258,19 @@
     {
       "content_hash": "aa054e11793fb3f605861aa9780881d3202d5b6d3598155d72c6fa4e110cf6fd",
       "heading": "6. 歴史的記録を文書に残さない",
-      "position": 44,
+      "position": 43,
       "section_id": "DLID-xb6aeskf2gd4"
     },
     {
       "content_hash": "b2dc97535266a791686223505a2642eb9b176b0ed596c8cedf0f8d64c4f12ed1",
       "heading": "Phase 2: ビジョン・価値・スコープ",
-      "position": 53,
+      "position": 52,
       "section_id": "DLID-a46z0hh1b8dk"
     },
     {
       "content_hash": "b81750bc53421ab0531b654809509e61289cf95114e9d3da3a7151ad74b63b6d",
       "heading": "7. 反映後の自己整合チェック",
-      "position": 45,
+      "position": 44,
       "section_id": "DLID-dtc2392m4h7c"
     },
     {
@@ -270,7 +282,7 @@
     {
       "content_hash": "bf56e79065912bcbb772444ad53ea76684a8cb3b9746e7359fd4de1f70ef0034",
       "heading": "アンチパターン",
-      "position": 47,
+      "position": 46,
       "section_id": "DLID-y3r3w0p2x4xr"
     },
     {
@@ -282,7 +294,7 @@
     {
       "content_hash": "ce2e85003e6efd92f48d9da4837c2f05dc89f3fbcff12a9ddf6550591f381ef4",
       "heading": "2. 未確定の許容",
-      "position": 40,
+      "position": 39,
       "section_id": "DLID-aa92gf8kc041"
     },
     {
@@ -294,7 +306,7 @@
     {
       "content_hash": "d3dde940de1432980f192e74d3dc2735e9ed089bd49051eb4326ec475e8f2a45",
       "heading": "8. 探索の積み上げ順 [MANDATORY for システム系 feature]",
-      "position": 46,
+      "position": 45,
       "section_id": "DLID-6rjb3148m7yh"
     },
     {
@@ -304,22 +316,10 @@
       "section_id": "DLID-j7514364qx9h"
     },
     {
-      "content_hash": "e45f7ee46af8506d644ca83a32d851320941e0051108932359e23969d4030710",
-      "heading": "5.4 参照の実在性検査",
-      "position": 34,
-      "section_id": "DLID-523jma960ssc"
-    },
-    {
       "content_hash": "e5b5afc8c736e7c1c4063fdd0f26c79ed08f9f06bbe82a1ffb5b628b25e83d2f",
       "heading": "3.1 型の判定と承認（完全新規でない場合のみ）",
       "position": 13,
       "section_id": "DLID-748ey4exkgyp"
-    },
-    {
-      "content_hash": "e7388ed926be73acbe1bbcf86f47d8b86e5990d30442dac646c05b89a1705e2b",
-      "heading": "5.5 specs ToC 更新",
-      "position": 35,
-      "section_id": "DLID-vmk2sc54qevq"
     },
     {
       "content_hash": "eda0e4d50704269e7a0661e1cbc206a073404f668846a9228037c773e60fe580",
@@ -346,12 +346,6 @@
       "section_id": "DLID-3m8yprq31gww"
     },
     {
-      "content_hash": "f536e6d9061d0c386b7059cb024974a7fecb89d4042f30c40e081fe6723f6201",
-      "heading": "5.7 完了案内",
-      "position": 37,
-      "section_id": "DLID-y63zy0q8qw6v"
-    },
-    {
       "content_hash": "f5f4fbe098a8275aaa8cdb7b148c0196d1e16667cee19234ce4f01b79f621085",
       "heading": "1.2 既存資産の確認（完全新規でない場合のみ）",
       "position": 9,
@@ -359,24 +353,22 @@
     }
   ],
   "summary": [
-    "必須文書の一覧と、ドラフトを先に書き対話で仕上げる目的",
-    "Phase 0〜1: 壁打ちの内容の確認、完全新規かどうかの判定、ルール・既存資産の取得",
+    "必須文書の読み込みと、ドラフトを先に書いて議論する目的・対応ケース",
+    "Phase 0: 壁打ち内容の確認と、既存の要件定義書の有無による完全新規の判定",
+    "Phase 1: query-db-rules / query-db-specs によるルール・既存資産の取得と外部情報の調査",
     "Phase 2: ビジョン・価値・スコープの確認項目",
-    "Phase 3: 純粋追加型と差分開発型の型の判定と承認、置き場の決定、ID 採番、ドラフト作成（doc_status: draft）",
-    "Phase 4: 体験フロー、グロッサリー、探索の積み上げ順、要件の作成、型の再判定と一時マーカー付与（add_feature_marker.py）",
-    "Phase 5: 品質チェック、未確定事項（TBD）の整理、AI レビュー、specs ToC 更新、commit 確認、完了案内",
-    "対話の基本原則（視覚的確認、未確定の許容、What に集中、段階的な文書提示、スコープ管理等）",
-    "アンチパターン一覧",
-    "特例ルール（未確定事項の扱いとレビュー時の重要度判定）",
-    "質問テンプレート集とフェーズごとの成果物一覧"
+    "Phase 3: 純粋追加型 / 差分開発型の判定と承認、置き場の決定、next-spec-id による採番、doc_status: draft のドラフト作成",
+    "Phase 4: 体験フロー、用語集、システム的 feature の探索順、要件作成、型の再判定と add_feature_marker.py による一時マーカー付与",
+    "Phase 5: 品質チェック、未確定事項（TBD）の整理、/forge:review、update-db-specs、commit、完了案内",
+    "対話の基本原則 8 項目とアンチパターン",
+    "特例ルール（未確定事項の扱い、レビュー時の重要度）と質問テンプレート集"
   ],
   "tasks": [
-    "対話型の要件定義書作成",
+    "Figma が無い状態での要件定義書の作成",
     "新規アプリの要件定義",
     "既存アプリへの機能追加の要件定義",
-    "純粋追加型・差分開発型の判定",
-    "要件定義書への一時マーカー付与",
-    "要件定義書のドラフトレビュー"
+    "差分開発型・純粋追加型の判定",
+    "要件定義書のレビュー時の曖昧表現・How 混入の重要度判定"
   ],
   "title": "対話型要件定義ワークフロー"
 }

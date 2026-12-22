@@ -1,24 +1,24 @@
 {
-  "applied_hash": "f43aa11f5f5b638fc861a40119a37905639459ca8f94b5058a2681f8229829bd",
-  "content_hash": "f43aa11f5f5b638fc861a40119a37905639459ca8f94b5058a2681f8229829bd",
+  "applied_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
+  "content_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
   "doc_link_id": "DLID-yg0c67zs3zky",
   "keywords": [
     "レビューポリシー",
+    "/forge:review",
     "優先度体系",
-    "--auto",
-    "--interactive",
-    "確信",
-    "バックエンド",
-    "reviewer",
-    "evaluator",
     "criteria",
-    "規定が無くても実在する問題"
+    "対象軸",
+    "介入軸",
+    "--auto",
+    "確信",
+    "backend",
+    "reviewer / evaluator"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-  "purpose": "forge の AI レビューのポリシーを定める要件。優先度体系・対象軸・介入軸・確信による自動修正の可否・バックエンド軸・重点観点・到達目標・規定が無くても実在する問題の扱いなど、レビューが満たすべき振る舞いを規定する。",
+  "purpose": "forge の /forge:review が従うレビューポリシーの要件を定める。観点の優先度体系、対象軸・介入軸・バックエンド軸、確信による自動修正の可否、規定が無くても実在する問題を指摘する扱いを示す。",
   "references": [
     {
       "check": {
@@ -373,16 +373,16 @@
       "section_id": "DLID-m5czk07a4bs5"
     },
     {
+      "content_hash": "03238f22768f78193d20f0cee406be9336288bbeccf5529cb7d4f94a475b3535",
+      "heading": "文書参照の恒久観点化",
+      "position": 21,
+      "section_id": "DLID-m83167k8pae9"
+    },
+    {
       "content_hash": "1474beb23963dd25ec73a9534da52e698bf533c5299fe531e0a7eb3dbfdfe0d8",
       "heading": "バックエンドの解決順 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-48jhzzh2p007"
-    },
-    {
-      "content_hash": "1dcfde1ad41500137f9a60356b197e0c2f585acece84205dd47a1e531cf33c69",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "21478106c793de76bdad05244894d303193fa8e1ac3ff2e556dd84fde575b9e5",
@@ -401,12 +401,6 @@
       "heading": "forge 内蔵ルールのフォールバック",
       "position": 22,
       "section_id": "DLID-bdafadn70vtb"
-    },
-    {
-      "content_hash": "3b7d07d3ecef93932cea8f991003d0550a9114d52aa994aa45e84bd93633119a",
-      "heading": "3. 適用対象",
-      "position": 28,
-      "section_id": "DLID-wg15jjn9pgcq"
     },
     {
       "content_hash": "3ea5667ecc440a9ced6e017e5bea521ccac95929d8a936f4124063c51e39aaec",
@@ -445,22 +439,16 @@
       "section_id": "DLID-brb6j4xfwzr3"
     },
     {
-      "content_hash": "7241f8a55f99785803d26103b52a452d840e3b756e00534fe4a66a55bf406184",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
-    },
-    {
-      "content_hash": "74c7bb78c3238b4a773e41db0f28f709e8e5cd578c329c3344aee4d3797ca648",
-      "heading": "文書参照の恒久観点化",
-      "position": 21,
-      "section_id": "DLID-m83167k8pae9"
-    },
-    {
       "content_hash": "7ee2eaca1dc2ccf6732b0090e19deb87237ab9cab829985816e20dbf12fb857b",
       "heading": "1.2 設計時点での情報完全性 [CRITICAL]",
       "position": 3,
       "section_id": "DLID-ah9s3fxqrs21"
+    },
+    {
+      "content_hash": "8043d026a7cadacf2ee6539e07042137e8d5177f7ef1fae569da49411ecf272f",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "8314572d9ae0a31c78c7a9d17bab21429fa79b34366bc2790347ca1dde3e69c3",
@@ -517,6 +505,12 @@
       "section_id": "DLID-xfyh1r4gprc1"
     },
     {
+      "content_hash": "cd5548d4aee64b0f1cb2cb11c954d1d48c4f988c5b18017eb8dae2e63f273161",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
+    },
+    {
       "content_hash": "ce3212a0867996c46e1cbf172dcc64f992e8e0db6765809703283b7cae9742a6",
       "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
       "position": 27,
@@ -539,28 +533,34 @@
       "heading": "入出力契約 [CRITICAL]",
       "position": 16,
       "section_id": "DLID-qh457m7rp5gt"
+    },
+    {
+      "content_hash": "fedb945f032993a72ed54ec902fe9de4697de0d35fef67ffc952dedb8bae0514",
+      "heading": "3. 適用対象",
+      "position": 28,
+      "section_id": "DLID-wg15jjn9pgcq"
     }
   ],
   "summary": [
-    "背景: 過剰提案・複雑化への偏向・緊急度の欠如・二重検出という従来のレビューの問題",
-    "思想転換: 明確になった基準は文書で共有し、明確でない基準は reviewer と evaluator の判断に任せる",
-    "レビュー結果は気づきであり指示ではなく、採否は本体が決める。実行主体は入力と出力でのみ規定する",
-    "優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、criteria が判断を持たない固定 3 セクション構造",
-    "対象軸 --diff / --branch / --files / --dirs と、本体が script で対象を列挙して持ち分として渡す仕組み",
-    "介入軸 --interactive / --auto と、本体の確信（対策・所見の 2 種）が自動修正の可否を決める規定",
-    "重点観点 --focus・到達目標 --scope・規範の持ち込み --project-rules / --project-specs の各軸",
-    "バックエンド軸 --backend の解決順（fail closed）・可用性検査・入出力契約・所見の位置・失敗の扱い",
-    "全所見の自己検証、evaluator による独立評価、文書参照の恒久観点化、forge 内蔵ルールのフォールバック",
-    "規定が無くても実在する問題は指摘として扱う規定と、適用対象・未確定事項（TBD-1302〜1304）"
+    "背景と思想転換: 過剰提案・二重検出を避け、明確になった基準は文書で共有し、残りは reviewer と evaluator の判断に任せる",
+    "レビュー結果は気づきであり指示ではない。採否は本体が決め、品質は入力の適正さで担保する",
+    "観点の優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、criteria の固定 3 セクション構造",
+    "対象軸（--diff / --branch / --files / --dirs）と、本体が script で列挙して持ち分として渡す仕組み",
+    "介入軸（--interactive / --auto）と、確信（✅ / ☑️ / 無印）が自動修正の可否を決める規則",
+    "重点観点（--focus）・到達目標（--scope）・規範の持ち込み（--project-rules / --project-specs）",
+    "レビューバックエンド軸（--backend）、解決順、可用性検査、入出力契約、失敗の扱い",
+    "全所見の自己検証と、evaluator による独立評価・全所見が評価に紐づく機械的保証",
+    "文書参照の恒久観点化、forge 内蔵ルールのフォールバック、規定が無くても実在する問題を指摘として扱う規定",
+    "適用対象の一覧と未確定事項（TBD-1302〜TBD-1304）"
   ],
   "tasks": [
-    "/forge:review の SKILL・script の設計・実装・修正",
-    "reviewer・evaluator の定義の作成・改訂",
-    "review_criteria_*.md の作成・レビュー",
-    "レビューの優先度・重大度・自動修正の可否に関わる判断",
-    "レビューのバックエンド追加・可用性検査の設計",
-    "レビュー対象の列挙・持ち分への分割の実装",
-    "レビューポリシーの要件に対する設計書・計画書の作成"
+    "/forge:review の SKILL.md・script の設計や改修",
+    "reviewer・evaluator の定義の作成・修正",
+    "review_criteria_*.md の作成・修正・レビュー",
+    "レビュー観点・重大度の判断基準の確認",
+    "レビューバックエンドの追加・解決順の変更",
+    "review_priorities_spec.md や principles 文書の拡充",
+    "レビュー関連の要件・設計書の作成とレビュー"
   ],
   "title": "REQ-013 レビューポリシー要件"
 }

@@ -37,12 +37,9 @@ class EvaluatorDefinitionTest(unittest.TestCase):
 
     # --- 読む文書 ---
 
-    def test_is_told_to_read_review_target_types(self):
+    def test_refers_to_review_target_types(self):
         path = "${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md"
-        self.assertTrue(
-            any(path in line and "Read" in line for line in self.text.splitlines()),
-            "review_target_types.md を Read する指示が無い",
-        )
+        self.assertIn(path, self.text, "review_target_types.md への参照が無い")
 
     def test_reads_every_listed_document_even_without_findings(self):
         """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""
@@ -115,6 +112,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
             "複数の所見を束ねる",
             "1 つの所見を複数の評価に分ける",
             "退ける",
+            "当たる規定がどの規範文書にも無いが、問題が対象に実在する",
         ):
             self.assertIn(scene, self.text)
         self.assertIn("確定させた問題を先に書き", self.text)

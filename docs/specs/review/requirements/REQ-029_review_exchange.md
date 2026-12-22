@@ -570,7 +570,7 @@ evaluator の結果の `evaluations` の要素である（[結果の構成][DLID
 
 **severity の値**
 
-`critical` / `major` / `minor` の 3 つである。**どれを付けるかは、その所見が違反している規範文書の重大度カタログが決める**（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。カタログから転記し、推測で割り当てない。当たる規定がどの規範文書にも無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、evaluator が問題の影響で選ぶ。
+`critical` / `major` / `minor` の 3 つである。**どれを付けるかは、その所見が違反している規範文書の重大度カタログが決める**（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。カタログから転記し、推測で割り当てない。当たる規定がどの規範文書にも無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、evaluator が問題の影響で選ぶ。退ける評価（`invalid`・`misunderstanding`・`out_of_scope`）と `flawed_premise` の評価では、所見の主張が成立したとした場合に当たる区分を、同じ手順で選ぶ（退けた評価の severity は、対応を求める意味を持たない）。
 
 **basis の値**
 
@@ -670,5 +670,5 @@ severity を転記したカタログの節を指す。カタログに当たる�
 [DLID-q5wf7n9qb0da]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#3-なぜそうするか-dlid-q5wf7n9qb0da "24ab3a1dfb81 DLID-q5wf7n9qb0da"
 [DLID-54txj0tqvzmt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#4-何が不要になるか-dlid-54txj0tqvzmt "d2e3ec804e52 DLID-54txj0tqvzmt"
 [DLID-x1rbs1ywygee]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#61-ai-の応答そのものを構造化データとして受け取る場合-dlid-x1rbs1ywygee "b54f16873a9c DLID-x1rbs1ywygee"
-[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
-[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
+[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"

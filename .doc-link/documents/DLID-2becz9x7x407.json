@@ -1,24 +1,24 @@
 {
-  "applied_hash": "525d2c4b11ca4b92d9af5d6ebfa3bd8336d3dcd8312c39a104a972296cb1e1f1",
-  "content_hash": "525d2c4b11ca4b92d9af5d6ebfa3bd8336d3dcd8312c39a104a972296cb1e1f1",
+  "applied_hash": "fef1c00a9c098e19b86ef9de7ad0cba0278d692c69dc6b4c77f5fbcd1bcea4ed",
+  "content_hash": "fef1c00a9c098e19b86ef9de7ad0cba0278d692c69dc6b4c77f5fbcd1bcea4ed",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
     "forge:review",
+    "review 本体",
     "バックエンド解決",
     "retains_context",
     "単位の編成",
     "持ち分",
     "終端処理",
-    "段階的提示",
     "publish_units.py",
-    "evaluator",
-    "reviewer"
+    "段階的提示",
+    "fix_confident"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-066_review_body_design.md",
-  "purpose": "`/forge:review` 本体（バックエンド非依存部）の設計を定める設計書。バックエンドの解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、終端処理、段階的提示を扱う。",
+  "purpose": "/forge:review 本体（バックエンド非依存部）の設計を定める。バックエンド解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、位置による振り分け、段階的提示、終端処理を扱う。",
   "references": [
     {
       "check": {
@@ -522,6 +522,18 @@
       "section_id": "DLID-rzf87y840crn"
     },
     {
+      "content_hash": "11376491bdf6a59059f0c6a615ad979477039ee9eefb7fd02b58bb684bd19602",
+      "heading": "3.15 新設 script の契約",
+      "position": 28,
+      "section_id": "dl-gk2qpt"
+    },
+    {
+      "content_hash": "143ce8384c79693be8898970adb0a42b52374a5b9a66fadeab4354a27da82874",
+      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
+      "position": 11,
+      "section_id": "DLID-jg72kdyjkt0w"
+    },
+    {
       "content_hash": "18977bdd587eed01b473bfc444534c7bfa635cd4b16ab63e09adbf636a2cc9e0",
       "heading": "7. 未確定事項",
       "position": 42,
@@ -564,12 +576,6 @@
       "section_id": "DLID-yct4xhx63c30"
     },
     {
-      "content_hash": "3b0258891dbe5e9207a3c2873b2e288a56b98ad23987c4f739147efb9b1f3893",
-      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
-    },
-    {
       "content_hash": "4024e8b5f841f4038573d274cfa0ee697dada3766745de2a7988f6ae2f48eab0",
       "heading": "確信は 2 つに分かれる [CRITICAL]",
       "position": 20,
@@ -580,12 +586,6 @@
       "heading": "3.3 reviewer と evaluator の結果の扱い",
       "position": 12,
       "section_id": "DLID-zg5qf3snjzjn"
-    },
-    {
-      "content_hash": "4697b7e750840693619f9d7dad698d826be5b574541cc95941b49af0dd6195d8",
-      "heading": "3.15 新設 script の契約",
-      "position": 28,
-      "section_id": "dl-gk2qpt"
     },
     {
       "content_hash": "48406c4db78fee27e2eea6189012f51cd2db52cd1de5ebf0a06e56647efe6bd4",
@@ -630,6 +630,12 @@
       "section_id": "DLID-h3q1r0yjyyj6"
     },
     {
+      "content_hash": "8c9fc055848d8c4259ef47b0a0bb36d9f89dfe664e9af63672215d79902db0c3",
+      "heading": "文章量の計測（M-02）と基準",
+      "position": 33,
+      "section_id": "dl-bz1afb"
+    },
+    {
       "content_hash": "8fe697243b6f0787b7696f48159e49fdbab82c4ea01c08bc8aca1fa19bdbad25",
       "heading": "3.10 位置による振り分けと 2 つの確信",
       "position": 19,
@@ -640,6 +646,12 @@
       "heading": "3.5 依頼固有の情報を載せる 2 軸",
       "position": 14,
       "section_id": "DLID-3xy9rwpkdrkp"
+    },
+    {
+      "content_hash": "93351f9540a8f9f4ed50297430ca38a82caed7dafafa3f30a400e563fe52e95e",
+      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
     },
     {
       "content_hash": "a942c970d3b347c076d28681948ead788c5dd8b80298f5b8badb19bc0d1ad872",
@@ -654,16 +666,16 @@
       "section_id": "DLID-scgn267vyecg"
     },
     {
-      "content_hash": "b1c3275b75552df19ef18285c55405923ace343325902548842066983ddff5c4",
-      "heading": "文章量の計測（M-02）と基準",
-      "position": 33,
-      "section_id": "dl-bz1afb"
+      "content_hash": "b22eadc8ca61faeb52385ef1ea6e135494259493128f47670af67f6f8efb756c",
+      "heading": "3.14 単位の一覧と共有データ",
+      "position": 25,
+      "section_id": "dl-xsvf1x"
     },
     {
-      "content_hash": "b735b4cbd0ce8fcf151277d52f17d16bd56e0706691dff445ab916f8477da468",
-      "heading": "3. モジュール設計",
-      "position": 8,
-      "section_id": "DLID-bfqf7jvptv5x"
+      "content_hash": "b4c63b0e3bd382f39d52fd70d2d7dde17feefeb2964bd8c8768d12192b4ce08a",
+      "heading": "共有データ",
+      "position": 27,
+      "section_id": "dl-adj1d2"
     },
     {
       "content_hash": "b7440f0e8c242ec78687fe1e655ed9b5ef39984dbb8c09d81fef9579c31c783d",
@@ -708,22 +720,16 @@
       "section_id": "dl-ayw79p"
     },
     {
-      "content_hash": "e0cac7969871c7aa1ad73540e5cf5951a2456941433cdaeef1907bb243f59770",
-      "heading": "共有データ",
-      "position": 27,
-      "section_id": "dl-adj1d2"
+      "content_hash": "cbf42c33bc5f772eda75fcbea151c1e37f0e6ba2b24374e0e605743bbd5e833d",
+      "heading": "3. モジュール設計",
+      "position": 8,
+      "section_id": "DLID-bfqf7jvptv5x"
     },
     {
       "content_hash": "ea806628fa9de8247e1557928cdc0e8cc468dec3aa1f1ca2bbc938118cab90ca",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-9pjrcgdmq9az"
-    },
-    {
-      "content_hash": "eb1f3282710b5a5247d53d9dbca15bcdb5b223231dfc6a56a1175d709a5c0e1c",
-      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
-      "position": 11,
-      "section_id": "DLID-jg72kdyjkt0w"
     },
     {
       "content_hash": "f2e2535b8097e285ff6d8bdc13f4fa06b53efdc94ed761abc4f4b0b7ac1bbb27",
@@ -744,12 +750,6 @@
       "section_id": "DLID-p668xr30n7my"
     },
     {
-      "content_hash": "faec95af7bd6ff99c6226b70ad52e67f4aebd8cd5ed3c48bae8032e78cf45774",
-      "heading": "3.14 単位の一覧と共有データ",
-      "position": 25,
-      "section_id": "dl-xsvf1x"
-    },
-    {
       "content_hash": "fb9cc3d51cc7276c7b0707c88a85ebe9d423e39310782be4c980265ad53e37ff",
       "heading": "候補順を設定へ出さない [CRITICAL]",
       "position": 7,
@@ -763,23 +763,23 @@
     }
   ],
   "summary": [
-    "本体の概要とアーキテクチャ、reviewer と evaluator の直接起動",
-    "バックエンドの解決（解決の手順、既定の候補順、`retains_context`）と `.claude/.forge.yaml` の `review` セクション",
-    "モジュール一覧と base ブランチの受け渡し",
-    "終端処理の単一出口と 4 つの終端経路（`approved`・`halted_with_open_findings`・`failure`・`interrupted`）",
-    "対象の列挙と持ち分、重点観点 `focus` と到達目標 `scope`、参照用の文書と規範の持ち込み",
-    "修正の安全検証、位置による振り分け（`located`・`unlocated`）、確信の 2 分（`fix_confident`・`confidence`）",
-    "所見と評価の対応付け、段階的提示（consult への委譲）",
-    "単位の編成の規則、単位の一覧と共有データ、新設 script の契約（`publish_units.py` など）、評価の統合",
-    "設計上の判断、ユースケース、テスト設計、未確定事項"
+    "本体の役割と構成（対象列挙・単位編成・reviewer/evaluator 並行起動・統合・修正・終端）",
+    "バックエンドの解決手順、既定の候補順（agent-review）、retains_context の取得",
+    ".claude/.forge.yaml の review セクションと、候補順を設定へ出さない理由",
+    "終端処理の単一出口と 4 つの終端経路、reviewer/evaluator 失敗時の扱い",
+    "対象の列挙と持ち分、重点観点・到達目標の 2 軸、参照用の文書と規範の持ち込み",
+    "修正の安全検証、位置による振り分け（located/unlocated）、2 つの確信（fix_confident と confidence）",
+    "所見と評価の対応付け、consult への段階的提示の委譲",
+    "単位の編成規則、単位の一覧と共有データ、新設 script（M-02〜M-40）の契約、評価の統合、設計判断 D-1〜D-7",
+    "ユースケース、テスト設計、未確定事項（TBD-002・TBD-003）"
   ],
   "tasks": [
-    "`/forge:review` 本体の実装・改修",
-    "レビューバックエンドの追加・解決順の変更",
-    "単位の編成・並行実行に関する script の変更",
-    "終端処理や削除の経路の変更",
-    "修正の安全検証や段階的提示の変更",
-    "review 関連のテスト設計・レビュー"
+    "/forge:review 本体の設計・改修",
+    "レビューバックエンドの新設・接続",
+    "review の新設 script（begin_units・publish_units 等）の実装・変更",
+    "レビューの終端処理・失敗時の扱いの変更",
+    "単位の編成・持ち分・文章量の基準の見直し",
+    "review 関連の設計書・要件定義書のレビューと整合確認"
   ],
   "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
 }

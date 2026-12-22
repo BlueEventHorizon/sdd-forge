@@ -280,12 +280,12 @@ reviewer が返した所見のどれとも対応しない問題を見つけた�
 
 `evaluator.md` は、次の 4 つの値の付け方を持つ（[REQ-029 evaluation の構成][DLID-a2ppgaywcmds]）。
 
-| 値              | 付け方                                                                                                                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `severity`      | その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。推測で割り当てない。当たる規定が無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、問題の影響で選ぶ。`disposition` の値によらず必須                                 |
-| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いとき、および当たる規定が無い問題では、[review_priorities_spec.md §2.5][dl-wkj9ww] を指す。`disposition` の値によらず必須。script が、文書・見出し・節の表の `severity` の行の実在を書く時点で確かめる（§6.2） |
-| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                                                                                                                        |
-| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                                                                                                                    |
+| 値              | 付け方                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `severity`      | その所見が違反している規範文書の重大度カタログから転記する（[review_priorities_spec.md §2.2][DLID-f90s4ys839cy]）。推測で割り当てない。当たる規定が無い問題は、[review_priorities_spec.md §2.5][dl-wkj9ww] の区分から、問題の影響で選ぶ。`disposition` の値によらず必須。退ける評価（`invalid`・`misunderstanding`・`out_of_scope`）と `flawed_premise` の評価では、所見の主張が成立したとした場合に当たる区分を、同じ手順で選ぶ |
+| `basis`         | `severity` を転記したカタログの節（`<絶対パス>#<節の見出し>`）。カタログに当たる区分が無いとき、および当たる規定が無い問題では、[review_priorities_spec.md §2.5][dl-wkj9ww] を指す。`disposition` の値によらず必須。script が、文書・見出し・節の表の `severity` の行の実在を書く時点で確かめる（§6.2）                                                                                                                          |
+| `confidence`    | 指摘そのものが正しいと言えるか。確認済み（実物を見た・実行した）は `confirmed`、推論は `inferred`、記憶や推測だけは `unverified`                                                                                                                                                                                                                                                                                                 |
+| `fix_confident` | その修正を責任を持って実行できるか。`confidence` が `confirmed` でなければ真にしない                                                                                                                                                                                                                                                                                                                                             |
 
 `confidence` と `fix_confident` は `valid` の評価だけが持つ。対象が違うので混ぜない（指摘は正しいが直し方が分からない、を表せるようにする）。
 
@@ -626,22 +626,22 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | [REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026 の未確定事項][DLID-wm4hb98xb73k] にある同じ事項を継承する。未決定である）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
-[des-084]: DES-084_reviewer_design.md "ad7af10d2c91 DLID-j50s0xwkwx00"
+[des-084]: DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
 [dl-j5avhh]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
 [DLID-0vngzm7zyfx6]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
 [DLID-wvq7y3ksxx2n]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "3444067fffbb DLID-wvq7y3ksxx2n"
-[DLID-h8dbr8frdfq0]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "1857ffb8a774 DLID-h8dbr8frdfq0"
-[DLID-jmxtvwpmaq9a]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "54218697b8d9 DLID-jmxtvwpmaq9a"
+[DLID-h8dbr8frdfq0]: DES-084_reviewer_design.md#51-置き場-dlid-h8dbr8frdfq0 "c5b39c29e36d DLID-h8dbr8frdfq0"
+[DLID-jmxtvwpmaq9a]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "cd92f475cb3b DLID-jmxtvwpmaq9a"
 [DLID-a41tadb2jvsq]: DES-084_reviewer_design.md#55-finding_id-dlid-a41tadb2jvsq "e334d7cc212a DLID-a41tadb2jvsq"
 [DLID-00ybm2nj7t3f]: DES-084_reviewer_design.md#54-終了の値と成否-dlid-00ybm2nj7t3f "48457a19c8c1 DLID-00ybm2nj7t3f"
 [DLID-9g02qf2eewvf]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
 [dl-bjp7y5]: DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
 [DLID-c44w3621c3ve]: DES-084_reviewer_design.md#52-依頼review_requestjson-dlid-c44w3621c3ve "49b26aa6cfb8 DLID-c44w3621c3ve"
 [DLID-dxmkn50sg9df]: DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "37b7e0efc957 DLID-dxmkn50sg9df"
-[DLID-2kbjb8vdva8t]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "be80d2cc199c DLID-2kbjb8vdva8t"
-[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
+[DLID-2kbjb8vdva8t]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "b1bc5e15adb9 DLID-2kbjb8vdva8t"
+[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "11376491bdf6 dl-gk2qpt"
 [dl-89vqzr]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
-[DLID-674fb63dr76c]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "5c086b37048f DLID-674fb63dr76c"
+[DLID-674fb63dr76c]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "37899737dbb7 DLID-674fb63dr76c"
 [DLID-dvrryerg0thv]: DES-084_reviewer_design.md#63-append_resultpy-dlid-dvrryerg0thv "16f363ba2daa DLID-dvrryerg0thv"
 [DLID-0fqp5q41k524]: DES-084_reviewer_design.md#65-resolve_review_pathpy-dlid-0fqp5q41k524 "f07d89d7901b DLID-0fqp5q41k524"
 [DLID-ay2jzjm585n9]: DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
@@ -657,7 +657,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [DLID-ef3qz6ph0ewg]: ../requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-4cwy5kqnhnv0]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0 "b4e42c1de92d DLID-4cwy5kqnhnv0"
 [DLID-rsk8xcyqgs2d]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-はエラー値を持たない-dlid-rsk8xcyqgs2d "96811ebb74e5 DLID-rsk8xcyqgs2d"
-[DLID-a2ppgaywcmds]: ../requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "ca22862195e7 DLID-a2ppgaywcmds"
+[DLID-a2ppgaywcmds]: ../requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-ydyn01vdpd85]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85 "83a6a5cd6ff4 DLID-ydyn01vdpd85"
 [DLID-yet8ka1bmhgx]: ../requirements/REQ-029_review_exchange.md#本体はレビューを進行させる-dlid-yet8ka1bmhgx "de5543aa85a0 DLID-yet8ka1bmhgx"
 [DLID-h9m7w3pfay3q]: ../requirements/REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
@@ -665,7 +665,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [dl-y3xbe9]: ../requirements/REQ-029_review_exchange.md#吟味提示修正は全単位を合わせた集合に対して行う-dl-y3xbe9 "87805b315210 dl-y3xbe9"
 [DLID-bgse98q4gaj3]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-の入力-dlid-bgse98q4gaj3 "44da19a632a2 DLID-bgse98q4gaj3"
 [DLID-e1znbm6339cf]: ../requirements/REQ-029_review_exchange.md#全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "91c0b1ced8e3 DLID-e1znbm6339cf"
-[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
-[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[DLID-f90s4ys839cy]: ../../../../plugins/forge/docs/review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
+[dl-wkj9ww]: ../../../../plugins/forge/docs/review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
 [DLID-h7z4zvbt8y7e]: ../requirements/REQ-026_evaluator_perspective.md#概要-dlid-h7z4zvbt8y7e "ee5743e670a4 DLID-h7z4zvbt8y7e"
 [DLID-wm4hb98xb73k]: ../requirements/REQ-026_evaluator_perspective.md#未確定事項-dlid-wm4hb98xb73k "6a9ed5b9a22e DLID-wm4hb98xb73k"

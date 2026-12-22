@@ -154,7 +154,7 @@ S1・S2・S4 はレビューに 1 回行う（S2 の値のそろえは全単位�
 
 #### 判断の内容 DLID-j4rm8vfwkhq6
 
-- **依頼の組み立て（S2）:** 対象は、本体が script で列挙して持ち分に分け、単位を編成する（[DES-066 §3.12][dl-j5avhh]・[§3.13][dl-cg0n0a]）。`--branch` の base ブランチは AskUserQuestion で確認し、対象の列挙の起点にする。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書く。参照用の文書は、単位ごとに `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる（呼び出し元から渡された規範があれば加える）。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]）。持ち分と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `add_unit.py` に渡す（依頼を公開する `publish_request.py` は絶対パス以外を受け付けない。[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]・[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
+- **依頼の組み立て（S2）:** 対象は、本体が script で列挙して持ち分に分け、単位を編成する（[DES-066 §3.12][dl-j5avhh]・[§3.13][dl-cg0n0a]）。`--branch` の base ブランチは AskUserQuestion で確認し、対象の列挙の起点にする。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus_<セッション ID>.txt`・`review_scope_<セッション ID>.txt` に書く。参照用の文書は、単位ごとに `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる（呼び出し元から渡された規範があれば加える）。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]）。持ち分と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `add_unit.py` に渡す（依頼を公開する `publish_request.py` は絶対パス以外を受け付けない。[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]・[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
 
 #### 使う reviewer と `retains_context`（S1・S4） DLID-e6ghqr70k1sf
 
@@ -237,8 +237,8 @@ flowchart TB
 
 ```text
 <project_root>/.temp/forge/review/
-├── review_focus.txt
-├── review_scope.txt
+├── review_focus_<セッション ID>.txt
+├── review_scope_<セッション ID>.txt
 ├── <roster_id>/
 └── <review_id>/
     ├── review_request.json
@@ -248,7 +248,7 @@ flowchart TB
         └── ...
 ```
 
-置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。`review_id` は単位ごとに 1 つで、単位ごとに上の置き場がある。単位の一覧の置き場（`<roster_id>/`）が `.temp/forge/review/` の直下に並ぶ。依頼（`review_request.json`）は単位に 1 つ置き、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイル（`review_focus.txt`・`review_scope.txt`）は、`<review_id>/` の下ではなく、`.temp/forge/review/` の直下に置く（§6.1）。
+置き場は、`review_id` と `round_number` から script が決める。AI は組み立てない。`review_id` は単位ごとに 1 つで、単位ごとに上の置き場がある。単位の一覧の置き場（`<roster_id>/`）が `.temp/forge/review/` の直下に並ぶ。依頼（`review_request.json`）は単位に 1 つ置き、所見の結果（`review_result.json`）はラウンドごとに置く。結果は上書きしないので、ラウンドごとに分けても取り違えない。`focus` / `scope` の受け渡しファイル（`review_focus_<セッション ID>.txt`・`review_scope_<セッション ID>.txt`）は、`<review_id>/` の下ではなく、`.temp/forge/review/` の直下に置く（§6.1）。
 
 ### 5.2 依頼（`review_request.json`） DLID-c44w3621c3ve
 
@@ -309,7 +309,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 
 - **引数:** `<project_root> <review_id> <round_number>` の順に、位置引数で渡す。持たない script は右から省く（`publish_request.py` は `<project_root>` だけ）。プロジェクトルートは、定義のコマンド行に書いた `${CLAUDE_PROJECT_DIR}` が置換されたものを渡す（[REQ-029 扱いと呼び方はそれぞれの定義が持つ][DLID-h9m7w3pfay3q]）。script ファイルの中にプレースホルダは書かない（置換するのはスキル機構であり、script ファイルは機構を通らない）。
 - **標準出力:** 成功時は JSON object を 1 つ出力する。返す値が無ければ `{}`。失敗時は終了コード `1` と、自然文の日本語の配列 `errors` を持つ JSON object。引数の誤りは終了コード `2`（`argparse` が返す）。`3` 以上は使わない（[plugin_script_error_output_rules.md][plugin-script-error-output-rules]）。
-- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書いたファイルで受け取る。`publish_request.py` は読むだけで削除しない（1 つのファイルを全単位の依頼へ渡すため。削除は、全単位の公開に成功したときに `publish_units.py` が行う。[DES-066 §3.17][dl-dr3scs] D-7）（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
+- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus_<セッション ID>.txt`・`review_scope_<セッション ID>.txt` に書いたファイルで受け取る。`publish_request.py` は読むだけで削除しない（1 つのファイルを全単位の依頼へ渡すため。削除は、全単位の公開に成功したときに `publish_units.py` が行う。[DES-066 §3.17][dl-dr3scs] D-7）（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
 - **書き込み:** JSON は、同じディレクトリの一時ファイルへ書いてから置き換える。読み手が途中の状態を読まない。文字コードは UTF-8 とする。
 - **絶対パス:** 依頼と結果が持つパスと位置は、すべて絶対パスである（[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
 - **共通の部品:** 上の約束を実現する部品（JSON の出力、失敗の返し方、一時ファイルを経由した公開、絶対パスの検査）は、`plugins/forge/scripts/review/review_common.py` に 1 つだけ置き、各 script が import する。script ごとに複製しない。後続の script が必要とする部品は、必要になったときにここへ足す。
@@ -474,14 +474,14 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[des-066]: ../../forge/design/DES-066_review_body_design.md "525d2c4b11ca DLID-2becz9x7x407"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "fef1c00a9c09 DLID-2becz9x7x407"
 [review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "acae2d234671 DLID-4wshmhbcgynm"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "bda4099bf7e5 DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [DLID-ybezw5b732bv]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "df35ca785db7 DLID-ybezw5b732bv"
 [DLID-dd5jby3vryxp]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "b15826f8d274 DLID-dd5jby3vryxp"
-[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
+[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "11376491bdf6 dl-gk2qpt"
 [dl-j5avhh]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
 [DLID-gqsp73zkpe1s]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "08ec5a243e1c DLID-gqsp73zkpe1s"
 [dl-cg0n0a]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "2b05bb5e1aa2 dl-cg0n0a"

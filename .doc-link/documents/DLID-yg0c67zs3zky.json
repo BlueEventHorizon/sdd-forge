@@ -1,24 +1,24 @@
 {
-  "applied_hash": "292426fadddffd8e963bb2c0ee5d686175e453b51d26a54160c78f430b4f11aa",
-  "content_hash": "292426fadddffd8e963bb2c0ee5d686175e453b51d26a54160c78f430b4f11aa",
+  "applied_hash": "f43aa11f5f5b638fc861a40119a37905639459ca8f94b5058a2681f8229829bd",
+  "content_hash": "f43aa11f5f5b638fc861a40119a37905639459ca8f94b5058a2681f8229829bd",
   "doc_link_id": "DLID-yg0c67zs3zky",
   "keywords": [
     "レビューポリシー",
     "優先度体系",
-    "ルール合致",
-    "対象軸",
-    "介入軸",
     "--auto",
+    "--interactive",
     "確信",
-    "重点観点",
-    "到達目標",
-    "バックエンド"
+    "バックエンド",
+    "reviewer",
+    "evaluator",
+    "criteria",
+    "規定が無くても実在する問題"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-  "purpose": "forge のレビューが従う方針を定める要件。優先度体系 P1〜P3、対象軸・介入軸・重点観点・到達目標・バックエンド軸、確信による自動修正の可否、規定が無くても実在する問題を指摘として扱うことを規定する。",
+  "purpose": "forge の AI レビューのポリシーを定める要件。優先度体系・対象軸・介入軸・確信による自動修正の可否・バックエンド軸・重点観点・到達目標・規定が無くても実在する問題の扱いなど、レビューが満たすべき振る舞いを規定する。",
   "references": [
     {
       "check": {
@@ -204,6 +204,45 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/adr_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 23,
+      "recorded_path": "../../../../plugins/forge/docs/adr_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-45wzpggz1set",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 22,
+      "recorded_path": "../../../../plugins/forge/docs/design_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-061pwjejh6yc",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 25,
+      "recorded_path": "../../../../plugins/forge/docs/document_style_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": null
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/document_style_guide.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -230,6 +269,45 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/forge_anti_patterns.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 19,
+      "recorded_path": "../../../../plugins/forge/docs/forge_anti_patterns.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-wkh7nt1wrds7",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/plan_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 24,
+      "recorded_path": "../../../../plugins/forge/docs/plan_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-t8jcg5jkb5mj",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 18,
+      "recorded_path": "../../../../plugins/forge/docs/review_priorities_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": null
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/review_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -253,6 +331,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "dl-wkj9ww"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 21,
+      "recorded_path": "../../../../plugins/forge/docs/spec_design_boundary_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-h9h90g9wcy8f",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 20,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": null
     }
   ],
   "sections": [
@@ -269,16 +373,22 @@
       "section_id": "DLID-m5czk07a4bs5"
     },
     {
-      "content_hash": "0e0007b513b49ef74b751caa133962deced73c19a0c696aebddaaa48651e47dc",
-      "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
-      "position": 27,
-      "section_id": "DLID-rzhfmwn43h2m"
-    },
-    {
       "content_hash": "1474beb23963dd25ec73a9534da52e698bf533c5299fe531e0a7eb3dbfdfe0d8",
       "heading": "バックエンドの解決順 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-48jhzzh2p007"
+    },
+    {
+      "content_hash": "1dcfde1ad41500137f9a60356b197e0c2f585acece84205dd47a1e531cf33c69",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
+    },
+    {
+      "content_hash": "21478106c793de76bdad05244894d303193fa8e1ac3ff2e556dd84fde575b9e5",
+      "heading": "1. 背景",
+      "position": 1,
+      "section_id": "DLID-9f72b9c2xprr"
     },
     {
       "content_hash": "36d9fe88434357a1709700acaa544e2d6d6a9de771a4839fd190d33059f18327",
@@ -287,10 +397,16 @@
       "section_id": "DLID-yt8pafsnntw9"
     },
     {
-      "content_hash": "3dbaa0bf54dfbe7cdc2cfdbb99b7e960ebe8bfdb6e6bd8465a827b256ee92bf5",
-      "heading": "デフォルト挙動の明示",
-      "position": 24,
-      "section_id": "DLID-fktvvgbgsrcx"
+      "content_hash": "3b216399629b6b4c4d82577a70a803ddaf155838b18e43210f9738e354676bf7",
+      "heading": "forge 内蔵ルールのフォールバック",
+      "position": 22,
+      "section_id": "DLID-bdafadn70vtb"
+    },
+    {
+      "content_hash": "3b7d07d3ecef93932cea8f991003d0550a9114d52aa994aa45e84bd93633119a",
+      "heading": "3. 適用対象",
+      "position": 28,
+      "section_id": "DLID-wg15jjn9pgcq"
     },
     {
       "content_hash": "3ea5667ecc440a9ced6e017e5bea521ccac95929d8a936f4124063c51e39aaec",
@@ -311,22 +427,16 @@
       "section_id": "DLID-vqtmmp15h1py"
     },
     {
+      "content_hash": "443e476f6bff9c283fa695510753ece6a9f711b8ff40d5d3efff9f366d142e1f",
+      "heading": "デフォルト挙動の明示",
+      "position": 24,
+      "section_id": "DLID-fktvvgbgsrcx"
+    },
+    {
       "content_hash": "46a1816aec77dfdc7580081e15a60aecf1e2497bc534db4e8b88de38862eb796",
       "heading": "レビューバックエンド軸（backend）",
       "position": 14,
       "section_id": "DLID-rg6pyvdzt9z1"
-    },
-    {
-      "content_hash": "5bb8d5ef1316d7fb41826cb4e21d38af02635377118415aee75b449fb4a311b1",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
-    },
-    {
-      "content_hash": "67510b5b229d0b07e391ca342d613a8bf212b1796aae29949708a64661de4773",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
     },
     {
       "content_hash": "712c78d4c514a088c5c5950a08e347e8d6d471c3c48d9a638889db522e86906b",
@@ -335,16 +445,40 @@
       "section_id": "DLID-brb6j4xfwzr3"
     },
     {
-      "content_hash": "7482781fe6e380956a671f3d7effd1f7e878fa80f666f621f68972ce0f6dc085",
-      "heading": "1.1 思想転換 — 明確になった基準は文書で共有する",
-      "position": 2,
-      "section_id": "DLID-xzacd9rakfpz"
+      "content_hash": "7241f8a55f99785803d26103b52a452d840e3b756e00534fe4a66a55bf406184",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
     },
     {
       "content_hash": "74c7bb78c3238b4a773e41db0f28f709e8e5cd578c329c3344aee4d3797ca648",
       "heading": "文書参照の恒久観点化",
       "position": 21,
       "section_id": "DLID-m83167k8pae9"
+    },
+    {
+      "content_hash": "7ee2eaca1dc2ccf6732b0090e19deb87237ab9cab829985816e20dbf12fb857b",
+      "heading": "1.2 設計時点での情報完全性 [CRITICAL]",
+      "position": 3,
+      "section_id": "DLID-ah9s3fxqrs21"
+    },
+    {
+      "content_hash": "8314572d9ae0a31c78c7a9d17bab21429fa79b34366bc2790347ca1dde3e69c3",
+      "heading": "確信が自動修正の可否を決める [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-xetkzas7c28z"
+    },
+    {
+      "content_hash": "8f499ce873592ba229f022e5885fb4297dbd6e0a2e9a2b5b2c16982886527795",
+      "heading": "介入軸（interaction）",
+      "position": 11,
+      "section_id": "DLID-kxa86gd4s3hd"
+    },
+    {
+      "content_hash": "9151a7e5955e22460c3df087e82a54bde384b2114dd0339778207fe793d54203",
+      "heading": "criteria の固定 3 セクション構造",
+      "position": 25,
+      "section_id": "DLID-gr748jvn5yc7"
     },
     {
       "content_hash": "9a6dd2eb81024abc102b6d9c0cf82bc1aaf0b5efac841ae9729bb0cdc0658658",
@@ -377,28 +511,16 @@
       "section_id": "DLID-5npderh0vzee"
     },
     {
-      "content_hash": "b0d8d61d6df26409f7420609003ba70973d3c48a05c457bb3fa40ae877dfb43e",
-      "heading": "1.2 設計時点での情報完全性 [CRITICAL]",
-      "position": 3,
-      "section_id": "DLID-ah9s3fxqrs21"
-    },
-    {
-      "content_hash": "b2ffb5715bb7363d672871f06e46fd3866dec0904d6ecfac6c94c727ef9520ee",
-      "heading": "3. 適用対象",
-      "position": 28,
-      "section_id": "DLID-wg15jjn9pgcq"
-    },
-    {
-      "content_hash": "b96265244095fd32110fe32897511b55ec2a07924bd0a414b923687010e98c7e",
-      "heading": "介入軸（interaction）",
-      "position": 11,
-      "section_id": "DLID-kxa86gd4s3hd"
-    },
-    {
-      "content_hash": "d1f3804016dc3e541845d8c18b6b18768b9805e1aae5ae088e1af87a905641d3",
+      "content_hash": "c81879047cc58ee1303fff17d1b43a0fbf11ba5d07d3c1b8b882c152ce08bb63",
       "heading": "重点観点（focus）",
       "position": 13,
       "section_id": "DLID-xfyh1r4gprc1"
+    },
+    {
+      "content_hash": "ce3212a0867996c46e1cbf172dcc64f992e8e0db6765809703283b7cae9742a6",
+      "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
+      "position": 27,
+      "section_id": "DLID-rzhfmwn43h2m"
     },
     {
       "content_hash": "db99d166897f768b5d4e995aa3d3ea65d27b5c2f05b7f63bf9e8cbe88e82c0df",
@@ -407,55 +529,38 @@
       "section_id": "DLID-j9rnhfn8fnkz"
     },
     {
-      "content_hash": "df19cb80aac7befcf6cbc7977bc4192a5e4d208c1b6bbedc20f650ec1063fcbc",
-      "heading": "criteria の固定 3 セクション構造",
-      "position": 25,
-      "section_id": "DLID-gr748jvn5yc7"
+      "content_hash": "e02d8ce368ed55fbc11ec1ac648b04665fb25413bb870623c0a94b0ca533cbfc",
+      "heading": "1.1 思想転換 — 明確になった基準は文書で共有する",
+      "position": 2,
+      "section_id": "DLID-xzacd9rakfpz"
     },
     {
       "content_hash": "ecb0927fb0489b96b08623247ad0d12e70648c0c86b295ebef69a67195df9069",
       "heading": "入出力契約 [CRITICAL]",
       "position": 16,
       "section_id": "DLID-qh457m7rp5gt"
-    },
-    {
-      "content_hash": "eddb9f17dfd861ae0e1241655262c5b59c6a7e827c4e0175982b51a2dbfe81ac",
-      "heading": "forge 内蔵ルールのフォールバック",
-      "position": 22,
-      "section_id": "DLID-bdafadn70vtb"
-    },
-    {
-      "content_hash": "f8955cc8e75fcd3d8301b70788841c354656f30d920ad8305c6556d0adb91040",
-      "heading": "1. 背景",
-      "position": 1,
-      "section_id": "DLID-9f72b9c2xprr"
-    },
-    {
-      "content_hash": "fe03a9083c96362c7bc95610d2ea6e105f813202d1206d3f476a6914dca16969",
-      "heading": "確信が自動修正の可否を決める [MANDATORY]",
-      "position": 12,
-      "section_id": "DLID-xetkzas7c28z"
     }
   ],
   "summary": [
-    "背景と思想転換: 明確になった基準は文書で共有し、残りは reviewer と evaluator の判断に任せる",
-    "レビュー結果は気づきであり指示ではなく、採否は本体が決める位置づけ",
-    "優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、判断を持たない criteria の固定 3 セクション構造",
-    "対象軸 --diff / --branch / --files / --dirs と、本体が列挙して持ち分として渡す仕組み",
-    "介入軸 --interactive / --auto と、確信（✅ / ☑️ / 無印）による自動修正の可否",
-    "重点観点 --focus、到達目標 --scope、規範の持ち込み --project-rules / --project-specs",
-    "レビューバックエンド軸 --backend の解決順・可用性検査・入出力契約・失敗の扱い",
-    "全所見の自己検証と、evaluator による独立評価・全所見が評価に紐づく保証",
-    "文書参照の恒久観点化と forge 内蔵ルールのフォールバック",
-    "規定が無くても実在する問題を所見として扱い、好みだけの指摘は除く方針"
+    "背景: 過剰提案・複雑化への偏向・緊急度の欠如・二重検出という従来のレビューの問題",
+    "思想転換: 明確になった基準は文書で共有し、明確でない基準は reviewer と evaluator の判断に任せる",
+    "レビュー結果は気づきであり指示ではなく、採否は本体が決める。実行主体は入力と出力でのみ規定する",
+    "優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、criteria が判断を持たない固定 3 セクション構造",
+    "対象軸 --diff / --branch / --files / --dirs と、本体が script で対象を列挙して持ち分として渡す仕組み",
+    "介入軸 --interactive / --auto と、本体の確信（対策・所見の 2 種）が自動修正の可否を決める規定",
+    "重点観点 --focus・到達目標 --scope・規範の持ち込み --project-rules / --project-specs の各軸",
+    "バックエンド軸 --backend の解決順（fail closed）・可用性検査・入出力契約・所見の位置・失敗の扱い",
+    "全所見の自己検証、evaluator による独立評価、文書参照の恒久観点化、forge 内蔵ルールのフォールバック",
+    "規定が無くても実在する問題は指摘として扱う規定と、適用対象・未確定事項（TBD-1302〜1304）"
   ],
   "tasks": [
-    "/forge:review の SKILL.md や関連 script の設計・改修",
-    "reviewer・evaluator の定義の作成・修正",
-    "review_criteria_*.md の作成・修正",
-    "レビューバックエンドの追加・可用性検査の実装",
-    "レビュー所見の採否判断・自動修正の可否判断",
-    "review_priorities_spec.md など規範文書の重大度カタログ整備"
+    "/forge:review の SKILL・script の設計・実装・修正",
+    "reviewer・evaluator の定義の作成・改訂",
+    "review_criteria_*.md の作成・レビュー",
+    "レビューの優先度・重大度・自動修正の可否に関わる判断",
+    "レビューのバックエンド追加・可用性検査の設計",
+    "レビュー対象の列挙・持ち分への分割の実装",
+    "レビューポリシーの要件に対する設計書・計画書の作成"
   ],
   "title": "REQ-013 レビューポリシー要件"
 }

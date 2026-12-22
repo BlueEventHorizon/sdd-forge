@@ -309,7 +309,7 @@ consult brief を作れないとき（原文へ到達できない）、および
 [steyvers]: https://arxiv.org/abs/2401.13835
 [bansal]: https://arxiv.org/abs/2006.14779
 [DLID-ef3qz6ph0ewg]: ../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
-[DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "ca22862195e7 DLID-a2ppgaywcmds"
+[DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-re14qnpddq46]: #複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46
 [DLID-1k6rwj364nkv]: #consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv
 [DLID-yjhztv8cbfgk]: #判断の取得-mandatory-dlid-yjhztv8cbfgk

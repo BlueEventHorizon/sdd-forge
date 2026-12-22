@@ -127,12 +127,12 @@ evaluator は依頼と、reviewer が返した所見を読む。専用の入力�
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | メタ観点 5 項目（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）のうち、evaluator が実際に実行できるかは未検証。実効性の検証は実装後に行う | 実装後 |
 
-[req-029]: REQ-029_review_exchange.md "a070d1921bd6 DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
 [DLID-e5f36xyzh6me]: REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
 [DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
 [DLID-yx9mk48pma60]: #evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60
-[DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "ca22862195e7 DLID-a2ppgaywcmds"
+[DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
 [DLID-4cwy5kqnhnv0]: #evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0
 [DLID-ydyn01vdpd85]: #evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85

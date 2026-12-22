@@ -77,4 +77,4 @@ doc_link_id: DLID-5ykqs19cdbks
 | 受け取る側の振る舞いが変わらない値や分類を足した                       | 🟢 minor       | 値が増えるだけで、読み手の負担が上がる                         |
 | 障害に専用の値と経路を用意した                                         | 🟢 minor       | 前提が崩れた状況を局所の対処では救えず、対策コストに見合わない |
 
-[DLID-6e37eh3q93g4]: scope_proportionality_spec.md#3-スコープ外の明示-通常運用と異常事態の区別-dlid-6e37eh3q93g4 "99cda81551af DLID-6e37eh3q93g4"
+[DLID-6e37eh3q93g4]: scope_proportionality_spec.md#3-通常運用と異常事態の区別-dlid-6e37eh3q93g4 "7e99d365f125 DLID-6e37eh3q93g4"

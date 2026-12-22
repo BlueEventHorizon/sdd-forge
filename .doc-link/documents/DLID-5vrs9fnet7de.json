@@ -1,6 +1,6 @@
 {
-  "applied_hash": "a070d1921bd6572b30689a9019607b775dd2a1d4ba4ea548d94d5085381f7116",
-  "content_hash": "a070d1921bd6572b30689a9019607b775dd2a1d4ba4ea548d94d5085381f7116",
+  "applied_hash": "289a258439b011e380464ede915a8505d4642668e2fff73769d53edc4a40a0f3",
+  "content_hash": "289a258439b011e380464ede915a8505d4642668e2fff73769d53edc4a40a0f3",
   "doc_link_id": "DLID-5vrs9fnet7de",
   "keywords": [
     "review 機構",
@@ -8,17 +8,17 @@
     "review_id",
     "round_number",
     "finding_id",
-    "disposition",
     "終了の値",
-    "retains_context",
     "分割実行",
-    "持ち分"
+    "持ち分",
+    "disposition",
+    "retains_context"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-  "purpose": "review 機構の共通契約を定める。レビューの進み方・単位への分割と統合・agent との受け渡し・finding_id の採番・書き出しと終了の値・本体の仕事・データの構造を規定し、所見と評価が欠けず届くようにする。",
+  "purpose": "review 機構の共通契約を定める。レビューの進み方、対象の単位への分割と統合、agent との受け渡し、finding_id の採番、終了の値、本体の仕事、依頼・結果のデータ構造を規定する。",
   "references": [
     {
       "check": {
@@ -159,6 +159,12 @@
       "section_id": "DLID-8fz168dsk8jm"
     },
     {
+      "content_hash": "07ec483eac582159bdecbde4cc2249d3ad9f85f929f67d7b183238fb549d0783",
+      "heading": "データモデル",
+      "position": 38,
+      "section_id": "DLID-4bn3zqs16hnp"
+    },
+    {
       "content_hash": "0d1023a133927dc13d43dbf5331a5a0eba4ec90a1c0af7714e05208163e64834",
       "heading": "持ち分は、すべて全文読む",
       "position": 32,
@@ -207,12 +213,6 @@
       "section_id": "DLID-yf6ggq88393d"
     },
     {
-      "content_hash": "4a0f2808f0f05e864882c28c75e83e324097ffdad6b6e87a4c15de0c587fb095",
-      "heading": "データモデル",
-      "position": 38,
-      "section_id": "DLID-4bn3zqs16hnp"
-    },
-    {
       "content_hash": "4f2bfb87878af9d0a27c75666f6028b79bbce980626bd4938638ef8f27408130",
       "heading": "レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる",
       "position": 23,
@@ -223,12 +223,6 @@
       "heading": "flawed_premise は自動修正の対象にしない",
       "position": 24,
       "section_id": "DLID-11vx93r04apm"
-    },
-    {
-      "content_hash": "612b73827a45c11820b2ab502cdb6df099dbfa20d8ecdb2f5c5158a986a2948c",
-      "heading": "要件一覧",
-      "position": 5,
-      "section_id": "DLID-nvp0wwnk9qay"
     },
     {
       "content_hash": "61ab51db85dca9eb1af285c2164c258af62392867e0c748373eb3aea81fc30a7",
@@ -267,16 +261,22 @@
       "section_id": "DLID-h9m7w3pfay3q"
     },
     {
-      "content_hash": "7f640d00a34bc0560f6e10171b4fd23fcf5ca524a077308225b6648e3224b630",
-      "heading": "REQ-029 review 機構の共通契約 要件定義書",
-      "position": 0,
-      "section_id": "DLID-r9r06hcqrvy2"
+      "content_hash": "79d8a30a6df3dd847ede9e6f7db719a4a73a2732a8a8c5d4804dab00f65560cf",
+      "heading": "evaluation の構成",
+      "position": 42,
+      "section_id": "DLID-a2ppgaywcmds"
     },
     {
       "content_hash": "808d6f7c673f1b3edd13adb250a2653ed7e921a3a590555d4ac76fc6b5d81333",
       "heading": "単位ごとに、独立した reviewer と evaluator の往復として回す",
       "position": 30,
       "section_id": "dl-2f5yf8"
+    },
+    {
+      "content_hash": "815ae9f3125c74a9ee3829941810824fd40229f0f5c9863aa572e1b23ca1f388",
+      "heading": "要件一覧",
+      "position": 5,
+      "section_id": "DLID-nvp0wwnk9qay"
     },
     {
       "content_hash": "82cc9f6c132dd188076fc9bb2e60b7ac935167284397ec8145f8b28baa7699df",
@@ -327,6 +327,12 @@
       "section_id": "DLID-exx76kevyb9g"
     },
     {
+      "content_hash": "94a634198524a6c53cd2cae25b2c295a8aff677db5ef126829535be9b33c8c27",
+      "heading": "REQ-029 review 機構の共通契約 要件定義書",
+      "position": 0,
+      "section_id": "DLID-r9r06hcqrvy2"
+    },
+    {
       "content_hash": "9ed1336945ecaffe341a68293bfea40b94711eabd7afc3541e102c5c7fd30292",
       "heading": "エラーケース",
       "position": 45,
@@ -361,12 +367,6 @@
       "heading": "分割・検索・統合は本体の責務である",
       "position": 31,
       "section_id": "dl-qavcdy"
-    },
-    {
-      "content_hash": "ca22862195e7e0911d8b6870c54663c27dc28833f4c8ea81e77007f1d079c280",
-      "heading": "evaluation の構成",
-      "position": 42,
-      "section_id": "DLID-a2ppgaywcmds"
     },
     {
       "content_hash": "cb355e84630c3ee2522880106d3044adf83aa71115e3d7f887cf8d611e650c32",
@@ -430,24 +430,23 @@
     }
   ],
   "summary": [
-    "対象を単位に分け、単位ごとに独立した reviewer と evaluator の往復を回し、結果を統合する流れ",
-    "入力は review_id と round_number だけを渡し、依頼・結果は script が組み立て、agent は絶対パスで直接読む",
-    "依頼はレビューの間変えず、対象の種別を載せない",
-    "finding_id は script が 1 つの単位で連番として採番し、reviewer と evaluator が分け合う",
-    "書き出しは判断確定後に行い、終了の値（\"0\" かエラー値）で成否を表す",
+    "対象を単位に分け、単位ごとに独立した reviewer と evaluator の往復を回し、結果を統合する分割実行",
+    "review_id と round_number だけを agent へ渡し、script が書いた JSON を絶対パスで直接読む受け渡し",
+    "finding_id は script が単位内で連番採番し、reviewer と evaluator が連番を分け合う",
+    "終了の値（文字列 \"0\" とエラー値）で成否を表し、書けない異常終了を扱う",
     "全 finding_id がいずれかの evaluation に紐づくことを書く時点で保証する",
-    "本体は retains_context で分岐し、終端は対応を要するものが尽きるか利用者が終えると決めたとき",
-    "flawed_premise は自動修正の対象にしない",
-    "分割実行では持ち分を全文読み、全対象が持ち分になることを script が検証し、残る見落としを既知の限界として記録する",
-    "依頼・finding・evaluation・結果の JSON 構成、disposition・severity・confidence の値、パスと位置の表記"
+    "review 本体の仕事、retains_context による分岐、終端条件、flawed_premise を自動修正しない規定",
+    "持ち分と参照用の文書、関連文書の検索、大きい単位の割り方、全対象を覆う検証",
+    "依頼・結果・finding・evaluation の構成と disposition・severity・confidence の値",
+    "パスと位置の表記、残る見落としの既知の限界、検証方法、エラーケース"
   ],
   "tasks": [
-    "review SKILL（本体）の設計・実装・変更",
-    "reviewer や evaluator の定義を作る・変える作業",
-    "review の依頼・所見・評価を扱う script の実装",
-    "対象の分割・関連文書の検索・統合の設計",
-    "終了の値やエラー値、finding_id の採番の確認",
-    "review 機構の要件定義書のレビュー"
+    "review 本体（review SKILL）の設計・実装・修正",
+    "reviewer agent・evaluator agent の定義の作成・修正",
+    "レビュー依頼・所見・評価の JSON を読み書きする script の実装",
+    "レビュー対象の単位分割と関連文書検索の設計",
+    "finding_id の採番や終了の値の処理の実装・検証",
+    "review 機構の要件定義書・設計書のレビューと整合確認"
   ],
   "title": "REQ-029 review 機構の共通契約 要件定義書"
 }

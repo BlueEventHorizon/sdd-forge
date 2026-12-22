@@ -33,10 +33,10 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 1. **P1 ルール合致**: [requirement_principles_spec.md][requirement-principles-spec] (責務の逸脱・書かないものの混入) → [spec_design_boundary_spec.md][spec-design-boundary-spec] (What/How 境界 / [§2][DLID-a6s8swg9v5g4] 判断基準) → [requirement_format.md][requirement-format] (フォーマット・必須項目・未確定事項表の構造) → [spec_priorities_spec.md][spec-priorities-spec] (非機能要件カテゴリ網羅性・主目的禁止・倒錯パターン) → `(query-db-rules: "要件レビューに関するプロジェクト固有の文書記述・仕様記述規約")` (プロジェクト固有の文書記述・仕様記述規約) の順で要件定義書本文と照合する
    - **追加 feature 文書の frontmatter 必須**: 対象が追加 feature の要件定義書 (判定基準: [additive_development_spec.md §1][DLID-7mman45bq4r2]) の場合、[requirement_format.md の「追加 feature 用 frontmatter」][DLID-zxhcbgbna01e] が定義する `feature_type: temporary-feature` frontmatter が文書先頭に付与されているか照合する。欠如時の severity は [requirement_format.md の重大度カタログ][DLID-29nvbbd9e3rm] に従う (本ファイルは severity を宣言しない)
-   - **文書参照**: [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190] と照合し、対象要件定義書が他文書へ張る参照の記法を確認する。severity は [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7] 重大度カタログ（文書参照）に従う
+   - **文書参照・用語**: [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190]・[§9][DLID-dgkks0jxv46c] と照合し、対象要件定義書が他文書へ張る参照の記法と、用語の表記を確認する。severity は、文書参照は [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7]、用語は [review_priorities_spec.md §2.4][DLID-bqrt4frqaxj4] に従う
 2. **P2 矛盾・齟齬**: target ファイル内部の要件間 (要件の節への相互参照 / 用語定義 / 優先度) と、関連設計書 (`.doc_structure.yaml` の doc_type `design`) との間で、同一対象への相反記述 (機能定義 / データモデル / ビジネスゴール紐付け等) を突き合わせる (不足・欠落は P2 対象外、P1 で扱う)
    - **追加 feature 除外規定**: target が追加 feature の要件定義書 (frontmatter `feature_type: temporary-feature`) の場合、旧仕様 (既存の要件定義書・設計書・計画書・コード) との相反記述は **差分宣言として意図的なもの** であり P2 矛盾扱いしない ([additive_development_spec.md §2][DLID-rx6fnkscmxnf]「差分開発の要件定義書・設計書はその対象範囲における現在の仕様であり、旧仕様の記述は置き換わっている」)。P2 対象は target 内部の要件間矛盾、または同 feature 内の他の追加文書 (追加 feature の設計書・計画書) との矛盾に限定する
-   - **doc_status 除外規定**: target が `doc_status: not_implemented` を持つ場合 ([frontmatter_format.md §2][DLID-t8x7fvx8m2b7])、同文書が前提とする「まだ実装・設計されていない依存先」との齟齬は、宣言された未完了の依存先に限り P2 矛盾扱いしない。ただし、依存先の機構が既に実装・設計済みであることが確認できる場合 (対応する設計書・実装コードの存在等)、doc_status の削除し忘れとして所見報告する (severity は [review_priorities_spec.md §2.5][dl-wkj9ww] に従う)。`doc_status: draft` を持つ場合は、レビュー未了である旨を所見冒頭で明示したうえで通常どおりレビューする (draft は内容の完成度を免除するマーカーではなく、レビュー未了である事実の宣言に過ぎないため、P2 矛盾判定そのものは除外しない)
+   - **doc_status 除外規定**: target が `doc_status: not_implemented` を持つ場合 ([frontmatter_format.md §2][DLID-t8x7fvx8m2b7])、同文書が前提とする「まだ実装・設計されていない依存先」との齟齬は、宣言された未完了の依存先に限り P2 矛盾扱いしない。ただし、依存先の機構が既に実装・設計済みであることが確認できる場合 (対応する設計書・実装コードの存在等)、doc_status の削除し忘れとして所見報告する (severity は [review_priorities_spec.md §2.5][dl-wkj9ww] に従う)。`doc_status: draft` を持つ場合も、通常どおりレビューする (draft は内容の完成度を免除するマーカーではなく、レビュー未了である事実の宣言に過ぎないため、P2 矛盾判定そのものは除外しない)
 3. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、構造品質の直接数値化・ストーリー先行等の倒錯パターン、より少ない要件で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール DLID-rq073b3srn5w
@@ -48,10 +48,10 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "23edd25f3e57 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "81f82a80e8e8 DLID-dcec6pr177c9"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
 [DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701 DLID-dg3kght5a0w7"
-[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
+[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
 [requirement-principles-spec]: ../requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [requirement-format]: ../requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"
@@ -71,7 +71,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [DLID-01xd440jn190]: ../document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e DLID-01xd440jn190"
 [DLID-dgkks0jxv46c]: ../document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
 [DLID-bqrt4frqaxj4]: ../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4 "b5cc0fa7972a DLID-bqrt4frqaxj4"
-[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
 [DLID-zxhcbgbna01e]: ../requirement_format.md#追加-feature-用-frontmatter-dlid-zxhcbgbna01e "56b65c33ea91 DLID-zxhcbgbna01e"
 [DLID-29nvbbd9e3rm]: ../requirement_format.md#追加-feature-用-frontmatter-dlid-29nvbbd9e3rm "48ba82339956 DLID-29nvbbd9e3rm"
 [DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5 DLID-g8682pfvd8mq"

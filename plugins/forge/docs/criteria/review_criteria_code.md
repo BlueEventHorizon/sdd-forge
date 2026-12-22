@@ -17,8 +17,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | `(query-db-rules: "コードレビューに関するプロジェクト固有の実装・コーディング・出力フォーマット規約")` | rules      | プロジェクト固有の実装・コーディング・出力フォーマット規約 (規範本体 + 重大度カタログ、query-db-rules で動的解決)                 |
 | P1       | 関連設計書 (`.doc_structure.yaml` の doc_type `design`)                                                | specs      | target に対応する関連設計書 (規範本体 + 重大度カタログ)                                                                           |
 | P1       | [deterministic_generation_spec.md][deterministic-generation-spec]                                      | principles | 決定論的な生成物の作り手 (AI が組み立てる生成物・検査の置き場・適用しない場面、規範本体 + [§8][DLID-axndvsqatjb8] 重大度カタログ) |
+| P1       | [forge_anti_patterns.md][forge-anti-patterns]                                                          | principles | 内蔵のフォールバック (業界標準のアンチパターンとの照合。プロジェクト固有の規約が未整備または不十分なときに使う)                   |
 | P2       | 関連設計書と実装の整合性チェック対象                                                                   | specs      | 矛盾検出 (P1 で参照した設計書 + target ファイル間の相反記述を突合)                                                                |
-| P3       | [forge_anti_patterns.md][forge-anti-patterns]                                                          | principles | 不要な複雑化判定 (Yes/No 判定原則、拡充後はアンチパターン重大度カタログ)                                                          |
+| P3       | [review_priorities_spec.md §1.3][DLID-qr4s774n83st]                                                    | principles | 不要な複雑化判定 (Yes/No 判定原則)                                                                                                |
 
 委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする。
 
@@ -26,9 +27,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 種別ごとに「どの委譲先文書から先に読むか」の順序。規範本体は再掲しない:
 
-1. **P1 ルール合致**: `(query-db-rules: "コードレビューに関するプロジェクト固有の実装・コーディング・出力フォーマット規約")` → 関連設計書の順で対象コードと照合する
+1. **P1 ルール合致**: `(query-db-rules: "コードレビューに関するプロジェクト固有の実装・コーディング・出力フォーマット規約")` → 関連設計書 → [deterministic_generation_spec.md][deterministic-generation-spec] (対象が生成物を作る・検査するコードのとき) の順で対象コードと照合する。プロジェクト固有の規約が未整備または不十分なときは、[forge_anti_patterns.md][forge-anti-patterns] と照合する
 2. **P2 矛盾・齟齬**: P1 で参照した設計書と target ファイル間で、同一対象への相反記述 (インターフェース定義 / データモデル / 処理フロー等) を突き合わせる (不足・欠落は P2 対象外)
-3. **P3 不要な複雑化**: [forge_anti_patterns.md][forge-anti-patterns] を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
+3. **P3 不要な複雑化**: [review_priorities_spec.md §1.3][DLID-qr4s774n83st] の判定方法で、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
 ## 3. 判定ルール DLID-xye42s3bmpb8
 
@@ -39,11 +40,12 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "23edd25f3e57 DLID-dcec6pr177c9"
+[review-priorities-spec]: ../review_priorities_spec.md "81f82a80e8e8 DLID-dcec6pr177c9"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
-[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "294e21fbbbf2 DLID-f90s4ys839cy"
+[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [forge-anti-patterns]: ../forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
 [DLID-axndvsqatjb8]: ../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8 "96d389b1a872 DLID-axndvsqatjb8"
-[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "9def6888f688 dl-wkj9ww"
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
 [DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5 DLID-g8682pfvd8mq"
+[DLID-qr4s774n83st]: ../review_priorities_spec.md#13-p3--不要な複雑化-dlid-qr4s774n83st "002164053373 DLID-qr4s774n83st"

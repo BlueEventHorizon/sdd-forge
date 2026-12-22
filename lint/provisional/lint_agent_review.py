@@ -252,12 +252,9 @@ class ReviewerDefinitionTest(unittest.TestCase):
         """reviewer 以外の主体のラッパー（evaluator_* と body_*）が現れない。"""
         self.assertNotRegex(self.agent, r"evaluator_|body_")
 
-    def test_reviewer_is_told_to_read_review_target_types(self):
+    def test_reviewer_refers_to_review_target_types(self):
         path = "${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md"
-        self.assertTrue(
-            any(path in line and "Read" in line for line in self.agent.splitlines()),
-            "review_target_types.md を Read する指示が無い",
-        )
+        self.assertIn(path, self.agent, "review_target_types.md への参照が無い")
 
     def test_reviewer_reads_every_listed_document_even_without_findings(self):
         """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""

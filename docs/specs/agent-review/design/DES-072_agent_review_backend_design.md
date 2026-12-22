@@ -109,13 +109,13 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 
 なし。
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "ad7af10d2c91 DLID-j50s0xwkwx00"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
 [DLID-9g02qf2eewvf]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "a070d1921bd6 DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
 [DLID-ay2jzjm585n9]: ../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
 [dl-bjp7y5]: ../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
 [DLID-07a0g1j2wgwg]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
-[DLID-ek3k12wtpgcr]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "5a15a0e0d51f DLID-ek3k12wtpgcr"
+[DLID-ek3k12wtpgcr]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "dd6de9c5334f DLID-ek3k12wtpgcr"
 [DLID-j96wrjmt5338]: ../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338 "0e329a4f35cf DLID-j96wrjmt5338"
 [DLID-gnajrnjxg8a2]: ../../forge/requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a4cf6f37e3d4 DLID-gnajrnjxg8a2"
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"

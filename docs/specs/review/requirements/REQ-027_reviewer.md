@@ -166,7 +166,7 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 **target 種別が判定できないことはエラーに含めない。** その対象は [target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] の「全 target 種別に共通」の文書だけで見る（[対象ごとに target 種別を判定する][DLID-e5f36xyzh6me]）ため、正常終了の範囲である。
 
-[req-029]: REQ-029_review_exchange.md "a070d1921bd6 DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [DLID-e5f36xyzh6me]: #対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me
 [DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1

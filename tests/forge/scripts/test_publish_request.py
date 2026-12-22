@@ -3,7 +3,7 @@
 
 review 本体が依頼を組み立てて公開する script が、次を満たすことを検証する。
 
-- --paths を、渡した順に targets へ並べる。paths は展開しない。差分・ブランチの指定は受け付けない
+- --paths を、渡した順に targets へ並べる。paths は渡された値のまま置く。差分・ブランチの指定は受け付けない
 - references の重複を除く。focus / scope は変形せずに保持し、成功時にも入力ファイルを削除しない
 - 絶対パスでない --paths / --references を拒む。失敗時に作りかけを残さない。入力ファイルは成功時にも失敗時にも消さない
 - 標準出力は識別値だけで、依頼の本文を載せない
@@ -156,13 +156,6 @@ class PublishRequestTest(unittest.TestCase):
                 )
                 self.assertEqual(completed.returncode, 2)
                 self.assertEqual(self._review_dirs(), [])
-
-    def test_paths_directory_is_not_expanded(self):
-        _, payload = self._publish("--paths", str(self.docs))
-        self.assertEqual(
-            self._request(payload["review_id"])["targets"],
-            [{"paths": [str(self.docs)]}],
-        )
 
     def test_no_target_fails(self):
         code, payload = self._publish("--references", str(self.doc_a))

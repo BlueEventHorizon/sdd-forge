@@ -1,24 +1,24 @@
 {
-  "applied_hash": "dbeb9c838d8f22eeb6fab87187f42811157d97f5abb91797d9bd7740eb100ea5",
-  "content_hash": "dbeb9c838d8f22eeb6fab87187f42811157d97f5abb91797d9bd7740eb100ea5",
+  "applied_hash": "c9febb663a3ddbfc1984a231d09ff3bd3c3d6c78d9744c7b1b8f6144affbdb5d",
+  "content_hash": "c9febb663a3ddbfc1984a231d09ff3bd3c3d6c78d9744c7b1b8f6144affbdb5d",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
     "design レビュー基準",
     "SSOT参照",
-    "temporary-feature",
+    "チェック順",
+    "判定ルール",
+    "feature_type: temporary-feature",
     "doc_status",
     "ADR",
-    "What/How 境界",
-    "P1 P2 P3",
-    "判定ルール",
-    "重大度カタログ",
-    "review_priorities_spec.md"
+    "P2 矛盾",
+    "spec_design_boundary_spec.md",
+    "design_principles_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "design レビューで照合する委譲先文書の一覧、チェック順、追加 feature や doc_status の除外規定、所見ごとの評価の判定ルールを定める基準。判断は持たず委譲先を参照させる。",
+  "purpose": "design レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める。重大度や許容範囲は持たず、委譲先 principles を参照する。",
   "references": [
     {
       "check": {
@@ -451,35 +451,37 @@
       "section_id": "DLID-e7ps4egzqzbe"
     },
     {
-      "content_hash": "8564798bac1446f84b24281727219a2ae9578ba38a95301e34976ff38f27edb6",
-      "heading": "design レビュー基準",
-      "position": 0,
-      "section_id": "DLID-nn6q8w6wjj17"
-    },
-    {
-      "content_hash": "e86ec750f1a239bbfd3c7df2579af63f2adff4205e4277acc6f378d917430424",
+      "content_hash": "a3c8998a7506f376487f0ebf37cc7b1bcf043b69ef3df8c1e2279a80e6bcea13",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-m1g06w2rhhgp"
+    },
+    {
+      "content_hash": "ee32fd15825559cd7b0869dc1bef9a70ef53dc8f1fdbc9e3e37b2dbd6bcd2db1",
+      "heading": "design レビュー基準",
+      "position": 0,
+      "section_id": "DLID-nn6q8w6wjj17"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
-    "P1 の委譲先: 要件と設計の境界、設計原則、設計手順、追加開発、frontmatter、ADR、文書スタイル、決定論的生成の各文書",
-    "プロジェクト固有のアーキテクチャ規約は query-db-rules で解決し、0 件なら内蔵 principles のみで構成する",
-    "追加 feature 文書は feature_type: temporary-feature の frontmatter の有無を照合する",
-    "ADR を含む場合は adr_format.md と adr_principles_spec.md で照合する",
-    "P2 は target 内部と関連要件定義書との相反記述の突合で、追加 feature は旧仕様との相反を矛盾扱いしない",
-    "doc_status の not_implemented / draft の扱いを定める",
-    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
-    "判定ルール: 規範違反と、規定が無くても実在する問題は valid、許容範囲内は invalid"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（要件と設計の境界、設計原則、設計の手順、追加開発、frontmatter、ADR、文書スタイル、決定論的生成、プロジェクト固有規約）",
+    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature 文書の frontmatter 必須の照合",
+    "文書参照・用語、ADR 運用の照合",
+    "P2 の追加 feature 除外規定と doc_status 除外規定",
+    "P3 は Yes/No で代替案の有無を判定する",
+    "判定ルールの表: 規範違反は valid、当たる規定が無くても実在する問題は valid",
+    "false positive・グレーゾーン許容範囲内は invalid、判断が難しいときは低い側の confidence で valid"
   ],
   "tasks": [
-    "設計書のレビュー(forge:review の design 種別)",
+    "設計書のレビューの実施",
     "ADR のレビュー",
-    "追加 feature 設計書の frontmatter 確認",
-    "design レビュー基準の改訂・保守",
-    "レビュー指摘の valid / invalid 評価と重大度の決定"
+    "design レビュー用 evaluator・reviewer の観点の確認",
+    "設計書と要件定義書の矛盾検出",
+    "レビュー指摘の valid・invalid 評価",
+    "レビュー基準文書の改訂"
   ],
   "title": "design レビュー基準"
 }

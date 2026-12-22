@@ -1,6 +1,6 @@
 {
-  "applied_hash": "b9b0e68cd8b4f7e6abafef2a4e1984575401a864a292edd50246fef4dd74d755",
-  "content_hash": "b9b0e68cd8b4f7e6abafef2a4e1984575401a864a292edd50246fef4dd74d755",
+  "applied_hash": "23f35c7f940204ddae524e36662f27f46b7655d373eb4880fe1572efb0195b7f",
+  "content_hash": "23f35c7f940204ddae524e36662f27f46b7655d373eb4880fe1572efb0195b7f",
   "doc_link_id": "DLID-433459yse70c",
   "keywords": [
     "consult",
@@ -10,15 +10,15 @@
     "確信度",
     "要旨と推奨案",
     "対話進行",
+    "判断の取得",
     "提示状態",
-    "review 委譲",
-    "決着の主体は利用者"
+    "review 委譲"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-  "purpose": "consult スキルの要件を定める。利用者との対話で内容を分かりやすく伝え、正しい判断を得るための、一覧の提示・consult brief・確信度・判断の取得・記録などの要件を規定する。",
+  "purpose": "consult スキルが利用者との対話で、consult topic の把握・consult brief の提示・進捗表による進行管理・判断の取得・記録をどう担うかを定める要件定義書。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -40,7 +40,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -52,26 +52,20 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
     {
-      "content_hash": "1f60c91d8303ef4db555d7b1db9e7e72dcddd39d34abcaf72b28ce25b8dccbd6",
+      "content_hash": "1ef110a9fa8aedd9d2a13e2e56f48cb3f2e03159ec01cdc4a55a27d5c5b10906",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-80pbxdczgwkm"
-    },
-    {
-      "content_hash": "21acded0bc168862c5e06b387235243e94063cd69c27817e45066b2423d6c7b4",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-pq7a5hmw6n7r"
     },
     {
       "content_hash": "264c660fb7b836130b32910c4d4e4bd11eb321e950790348b0b55b3072756b2c",
@@ -96,6 +90,12 @@
       "heading": "確信度の明示 [MANDATORY]",
       "position": 12,
       "section_id": "DLID-qfn8m7scj7jw"
+    },
+    {
+      "content_hash": "2a7a7b3bba7b2a6e3fc45c3e121c5ff24310adfb3ca841977db463e394dc0058",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-pq7a5hmw6n7r"
     },
     {
       "content_hash": "2ac4d2a371d9025fb1d2eab995d751b493b5f1490779bcd2744c3a6435b3d69d",
@@ -144,6 +144,12 @@
       "heading": "提示状態の置き場は用途ごとに 1 つとする [MANDATORY]",
       "position": 25,
       "section_id": "DLID-3h0cxhatz7w5"
+    },
+    {
+      "content_hash": "7217473839c51bd5bfeef43bc09cbcff377f57cba31e29c95bb32dd36cdaddc0",
+      "heading": "REQ-017 consult 対話進行スキル要件定義書",
+      "position": 0,
+      "section_id": "DLID-znfqrspp37d6"
     },
     {
       "content_hash": "892d7bf10e3821ef334fd71b021b557130f93ce82bea9c86eb85e95f87e17024",
@@ -206,12 +212,6 @@
       "section_id": "DLID-1k6rwj364nkv"
     },
     {
-      "content_hash": "c6c9c666ef2232803d780c30825733597c6f21610f19fe213ddeb3a0f84df3e3",
-      "heading": "REQ-017 consult 対話進行スキル要件定義書",
-      "position": 0,
-      "section_id": "DLID-znfqrspp37d6"
-    },
-    {
       "content_hash": "c7852270e9c8cbc893bd799d75d668d0312bee670f3e1bee280d849b5a90a82f",
       "heading": "提示の忠実性 [MANDATORY]",
       "position": 23,
@@ -243,24 +243,24 @@
     }
   ],
   "summary": [
-    "概要: consult の責務（全体の提示・個別の提示・進行・判断の取得と返却・記録）と 3 つの用途（review・対話による修正・新規作成）",
-    "用語: evaluation・consult topic・consult brief・提示状態・対話の用途の定義",
-    "スコープ: 対象と対象外（議論対象の生成、決めていないことの実行など）",
-    "consult topic の受領と検証: 識別子の不変、確信度が低いものの事前検証、0 件のとき提示しない",
-    "複数 consult topic の進行管理: 進捗表、状態の区分、結果と課題の分離、進行の主導権を consult が持つ",
-    "consult brief は要旨と推奨案の 2 欄、10 行程度で簡潔に。正しくない候補を示さない",
-    "確信度の明示（✅・☑️・無印の 3 段階）と文脈の再掲",
-    "質疑応答・判断の取得・中断・保留・対象外・決着の主体は利用者",
-    "決めていないことを実行しない、提示の忠実性、機密情報の非提示、失敗の可視性",
-    "非機能要件と未確定事項: 提示状態の置き場、用途固有処理の分離、TBD-002 から TBD-010"
+    "責務: 全体の提示・個別の提示・進行・判断の取得と返却・記録",
+    "用途は review・対話による修正・新規作成の 3 つで、入力と表示の手段が異なる",
+    "consult topic の受領と検証、確信度を上げる調査",
+    "進捗表による複数 consult topic の進行管理と、進行の主導権",
+    "consult brief は要旨と推奨案の 2 欄、簡潔に、確信度（✅・☑️・無印）を明示",
+    "質疑応答、判断の取得、中断・保留・対象外、決着の主体は利用者",
+    "利用者が決めていないことを実行しない、提示の忠実性、機密情報の非提示",
+    "提示状態の置き場は用途ごとに 1 つ、用途固有処理の分離",
+    "consult brief の script による JSON 記録と失敗の可視性",
+    "スコープ・用語・未確定事項（TBD-002 から TBD-010）"
   ],
   "tasks": [
     "consult スキルの設計・実装",
-    "consult の SKILL・用途ごとの手順文書・script の作成や修正",
-    "/forge:review から consult へ対話進行を委譲する処理の設計",
-    "consult brief・進捗表の表示形式の設計",
-    "consult の要件のレビュー・改訂",
-    "利用者との対話の進め方に関する文書の作成"
+    "/forge:review から consult への対話進行の委譲の設計",
+    "consult brief の表示形式や進捗表の設計",
+    "対話の用途の HTML 表示 script の設計",
+    "consult の SKILL 手順文書の作成・修正",
+    "consult 関連文書のレビュー"
   ],
   "title": "REQ-017 consult 対話進行スキル要件定義書"
 }

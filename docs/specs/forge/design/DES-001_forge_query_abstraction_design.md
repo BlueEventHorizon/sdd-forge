@@ -30,15 +30,15 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 | `/forge:update-db-links` | 参照を検査し、title の記入・アンカーと表示名の節番号の修正を行う | specs または rules（必須引数） | true           |
 | `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する         | 指定しない                     | false          |
 
-検索・索引更新の 4 SKILL は category を固定し、doc-link 呼び出しの ToC 識別キーに使う（[DES-057][des-057] §4.1・§5）。
-`update-db-links` は category を固定せず、引数で受け取った category を参照検査の ToC 識別キーに使う（[DES-057][des-057] §3.4）。
-`resolve-db-ids` は category を引数に取らず、渡された識別子を category に関係なく解決する（[DES-057][des-057] §3.3）。
+検索・索引更新の 4 SKILL は category を固定し、doc-link 呼び出しの ToC 識別キーに使う（[DES-057 §4.1][DLID-50yw6mv11h2t]・[§5][DLID-k5s5ny1z97qm]）。
+`update-db-links` は category を固定せず、引数で受け取った category を参照検査の ToC 識別キーに使う（[DES-057 §3.4][dl-tetrc9]）。
+`resolve-db-ids` は category を引数に取らず、渡された識別子を category に関係なく解決する（[DES-057 §3.3][dl-0sxvn7]）。
 
 検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
 create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書と設計書の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。
 
 索引更新 2 SKILL の `scripts/` 配下にある索引入力準備 wrapper は、固定の category で共有 CLI を呼び、当該 SKILL が必要とする操作だけを
-公開する。検索 2 SKILL は、category に依存しない結果整形 CLI を直接呼ぶ（DLID-n8d8fqs0gzgd、DLID-hs0258njy1sb。wrapper と共有 CLI の設計は [DES-057][des-057] §3.2）。
+公開する。検索 2 SKILL は、category に依存しない結果整形 CLI を直接呼ぶ（DLID-n8d8fqs0gzgd、DLID-hs0258njy1sb。wrapper と共有 CLI の設計は [DES-057 §3.2][DLID-nhftacn954zk]）。
 
 ---
 
@@ -55,12 +55,12 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 ### 実行フロー DLID-zz92w9m4ase9
 
 1. `doc-link:query-docs` を 1 回呼ぶ。検索基盤の選択、索引の鮮度の検査、古いときの再構築の確認は、
-   doc-link が行う（DLID-3twb17qrx0h3。[DES-057][des-057] §4.1〜§4.3）。
-2. 返った検索結果を、出力形式へ整える（[DES-057][des-057] §4.5）。
+   doc-link が行う（DLID-3twb17qrx0h3。[DES-057 §4.1][DLID-50yw6mv11h2t]〜[§4.3][DLID-x2yyy7vdk5y6]）。
+2. 返った検索結果を、出力形式へ整える（[DES-057 §4.5][DLID-hf2cgt2ddzbz]）。
 
    **query は索引を整備する手順を持たない**（DLID-0s750xdjzg2m）。索引の維持は update 系（§4）の責務である。
    索引が未整備で検索が成立しない場合のみ、承認を得たうえで、update 系 SKILL へ整備を委譲する
-   （DLID-dwmqgeyz4y0s。[DES-057][des-057] §4.4）。
+   （DLID-dwmqgeyz4y0s。[DES-057 §4.4][DLID-3b5hjten57kb]）。
 3. doc-link の SKILL を起動できなければ、導入状態の確認を促して明示エラーとする。grep 等による代替検索は行わない（DLID-7h6e81ef5108）。
 
 ### 出力契約 DLID-hd1qxqjh75zb
@@ -90,8 +90,8 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 1. 索引入力を準備する（dprint の適用と、`.doc_structure.yaml` からの対象指定の解決）。
 2. `doc-link:embed-dlid` で、対象文書に DLID を付与する（DLID-0ahk58mz1602）。
-3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057][des-057] §3.4）。title は文書の中身なので、索引の構築より前に書く（dl-s4ksjn）。
-4. `doc-link:index-docs` で、索引を構築する（DLID-0ahk58mz1602。[DES-057][des-057] §5）。
+3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057 §3.4][dl-tetrc9]）。title は文書の中身なので、索引の構築より前に書く（dl-s4ksjn）。
+4. `doc-link:index-docs` で、索引を構築する（DLID-0ahk58mz1602。[DES-057 §5][DLID-k5s5ny1z97qm]）。
 
 `allowed-tools: Read, Bash, Skill`。
 
@@ -105,7 +105,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 ## 5. 前提 DLID-ygc32kzymb13
 
 - doc-link の SKILL を起動できること。可用性はバージョンではなく、起動できるかで判定する
-  （[DES-057][des-057] §2.2・[REQ-014][req-014] 前提条件）。起動できないときは失敗する。
+  （[DES-057 §2.2][DLID-yq768xtzc2j6]・[REQ-014][req-014] 前提条件）。起動できないときは失敗する。
 
 ---
 
@@ -135,3 +135,12 @@ grep による代替検索は行わない）。書き込み・コミット・自
 [req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "fdd6a6d42e50 DLID-0nfgax46wehg"
 [DLID-0yq52qcna3hd]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
 [des-061]: DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
+[DLID-50yw6mv11h2t]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t "1158318d54f4 DLID-50yw6mv11h2t"
+[DLID-k5s5ny1z97qm]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm "16611b429299 DLID-k5s5ny1z97qm"
+[dl-tetrc9]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9 "0dcff76e881c dl-tetrc9"
+[dl-0sxvn7]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7 "b94af3b10bb4 dl-0sxvn7"
+[DLID-nhftacn954zk]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk "68aa04b08393 DLID-nhftacn954zk"
+[DLID-hf2cgt2ddzbz]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz "588758697604 DLID-hf2cgt2ddzbz"
+[DLID-3b5hjten57kb]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#44-未整備時の索引整備-dlid-3b5hjten57kb "9c3f57a40a56 DLID-3b5hjten57kb"
+[DLID-yq768xtzc2j6]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#22-doc-link-の可用性は起動できるかだけで決まる-dlid-yq768xtzc2j6 "5e1514fcbc5e DLID-yq768xtzc2j6"
+[DLID-x2yyy7vdk5y6]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#43-応答の扱い-dlid-x2yyy7vdk5y6 "01f6ceee5cf2 DLID-x2yyy7vdk5y6"

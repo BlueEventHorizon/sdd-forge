@@ -1,24 +1,24 @@
 {
-  "applied_hash": "dfa47f1a626c239b86aa75ebf0a7bdecb49bf92e4fff96b4288c6d829bdb25b7",
-  "content_hash": "dfa47f1a626c239b86aa75ebf0a7bdecb49bf92e4fff96b4288c6d829bdb25b7",
+  "applied_hash": "5319a9712cb6712b5bea1dfbf71eaf6f3bd88bdd3e1a4ea426bd793d7b90b59e",
+  "content_hash": "5319a9712cb6712b5bea1dfbf71eaf6f3bd88bdd3e1a4ea426bd793d7b90b59e",
   "doc_link_id": "DLID-0868m80sm7hy",
   "keywords": [
-    "議事記録",
     "agenda",
+    "議事記録",
     "議題項目",
     "状態遷移",
-    "構造の妥当性の判定",
+    "構造の妥当性",
     "保存形式",
     "値の境界",
-    "呼び出し側",
     "機密情報の非記録",
-    "失敗の可視性"
+    "失敗の可視性",
+    "呼び出し側"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-  "purpose": "複数の議題項目を人間が全体として把握しつつ個別に対応できるよう、議題項目と状態を保持するデータ保存層（議事記録機構）の機能要件・非機能要件を定める。AI の記録維持の出力量を減らすことが存在意義。",
+  "purpose": "議題項目（レビュー所見・議論の論点）を人間が全体把握しつつ個別対応できるよう、記録の保存層として入力・状態遷移・形式・置き場・失敗時の扱いの要件を定める。",
   "references": [
     {
       "check": {
@@ -27,7 +27,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 4,
+      "position": 3,
       "recorded_path": "../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計-dlid-9j1zv12z3263",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
@@ -40,7 +40,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 5,
+      "position": 4,
       "recorded_path": "../design/DES-075_agenda_mechanism_design.md#52-構造判定の単位-dlid-a46n73dhbfp7",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
@@ -53,7 +53,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "REQ-021_agenda_display.md",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
@@ -66,7 +66,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
@@ -79,7 +79,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../requirements/REQ-017_consult_skill.md#提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -92,7 +92,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -104,12 +104,12 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
@@ -120,16 +120,16 @@
       "section_id": "DLID-anc8xcrd30b5"
     },
     {
-      "content_hash": "0a26ac1e81eb03577bced81cc702e7a5db8500e9c4d36bd94561e02f405d9e03",
-      "heading": "1.2 対象システムの性質",
-      "position": 3,
-      "section_id": "DLID-vzn4nrqrqnb7"
-    },
-    {
       "content_hash": "45060e07d29f005824f609a2bde1c10153f17e25a4035bca1882bd2b23071575",
       "heading": "3.1 対象",
       "position": 6,
       "section_id": "DLID-e3n6b1dggqag"
+    },
+    {
+      "content_hash": "49ae2143ccbd27133c0de80d7ce915ef7207a9427e4ad0fa173255a5be7577f7",
+      "heading": "1.2 対象システムの性質",
+      "position": 3,
+      "section_id": "DLID-vzn4nrqrqnb7"
     },
     {
       "content_hash": "5051a9064f7d983f6f3c0b7b4c3183516e95c4bfec1ece766f7665badf597315",
@@ -154,12 +154,6 @@
       "heading": "5. 非機能要件",
       "position": 17,
       "section_id": "DLID-rtze9y3hej5z"
-    },
-    {
-      "content_hash": "80b6a5a57f9b53b77d04d4912bf2720e0b488175098bda5244d970b757ca28e7",
-      "heading": "REQ-019 議事記録機構 要件定義書",
-      "position": 0,
-      "section_id": "DLID-0fak8r53bb5k"
     },
     {
       "content_hash": "83a353f227ffada00dbe035ba16ab76c9033944b61be03bac6213e279740b5ee",
@@ -190,6 +184,12 @@
       "heading": "置き場・個数・寿命は導出根拠を持つ",
       "position": 19,
       "section_id": "DLID-9qsb2ca8mxkc"
+    },
+    {
+      "content_hash": "bdd936d3e94bb209847ec7134b613ef6a68413978b15e35f4a1376eb42221534",
+      "heading": "REQ-019 議事記録機構 要件定義書",
+      "position": 0,
+      "section_id": "DLID-0fak8r53bb5k"
     },
     {
       "content_hash": "c58e5f44a480e4a77dcb16fc4e361c445af7f3e6871a06d68055e014a1c1d17e",
@@ -234,16 +234,16 @@
       "section_id": "DLID-mpxqmkdqyk0g"
     },
     {
-      "content_hash": "f250fdfdf647fd6f8c8f7b1e3f90778a92b1f7433c7948ec36befc93fa2181e4",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-362c0rpm3fex"
-    },
-    {
       "content_hash": "f833fc6af8862c0557f4f675de3f2c1acc8b907bdb98099f184a2413226899ec",
       "heading": "既存記録の破棄",
       "position": 14,
       "section_id": "DLID-y6czm10qksc2"
+    },
+    {
+      "content_hash": "fbad2450d19e86d24e5f4ef37b755e7e37427c82e00706830a856a51bae5f465",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-362c0rpm3fex"
     },
     {
       "content_hash": "fcba995ba6fdaf954c92e5f7c2234019f19d28468bd0826f49deae4881bcd681",
@@ -259,24 +259,24 @@
     }
   ],
   "summary": [
-    "概要と存在意義: 記録の維持に AI が使う出力量・読み取り量を減らすこと（減らさないなら機構を置かない）",
-    "用語の固定: 議題項目・アジェンダ・記録・提示・呼び出し側。triage の語を用いず agenda を用いる",
-    "スコープ: 記録と状態保持・状態遷移の可否判定・入出力・置き場個数寿命・既存記録の破棄。提示生成は表示層の責務で対象外",
-    "AI が生成するのは判断の内容だけ。書式・並び順・集計・整合は生成しない",
+    "存在意義は記録の維持に AI が使う出力量・読み取り量を減らすこと",
+    "用語の固定（議題項目・アジェンダ・記録・提示・呼び出し側）と triage の語を使わない方針",
+    "スコープ：記録と状態保持、遷移可否判定、入出力、置き場・個数・寿命、既存記録の破棄",
+    "AI が生成するのは判断の内容だけで、書式・並び順・集計・整合は生成しない",
     "入力は 1 回の構造化された受け渡しで、1 回に渡す値は 1 つ",
-    "次に扱う項目・未記入の欄・残件を返す操作と、機械可読な状態遷移の必要条件（満たさない遷移の拒否）",
-    "呼び出し側から受け取る事項（記録の個数・識別・寿命・重大度キー名・状態語彙）と既存記録の破棄",
-    "個別処理の前に集合全体の構造の妥当性を 1 回判定し記録する（記録されるまで遷移を拒否）。変更情報の保持",
-    "非機能要件: 値の境界を形式自身が持つ保存形式、置き場・個数・寿命の導出根拠、単体テスト、機密情報の非記録、失敗の可視性",
+    "次の行動（次の項目・未記入の欄・残件）を得る操作と、機械可読な遷移条件による拒否",
+    "呼び出し側から受け取る事項（個数・識別方法・寿命・重大度キー・状態語彙）",
+    "個別処理の前に集合全体の構造の妥当性を 1 回判定し記録する",
+    "保存形式は値の境界を形式自身が持ち、機密情報を記録せず、失敗を既定値で補わない",
     "未確定事項 TBD-003・TBD-004・TBD-006"
   ],
   "tasks": [
-    "議事記録機構（agenda）の設計書の作成・レビュー",
-    "agenda 機構の実装・単体テスト作成",
-    "review・consult など呼び出し側から agenda 機構を使う SKILL の設計・実装",
-    "議事記録の保存形式・状態遷移・置き場や寿命の設計判断",
-    "既存の仕分けファイル・討議ファイルの破棄作業",
-    "表示層の要件と記録層の責務境界の確認"
+    "agenda 機構の設計・実装",
+    "議題項目の状態遷移の定義の作成・変更",
+    "agenda 記録の保存形式の選定",
+    "review・consult の既存記録の破棄",
+    "agenda の要件のレビュー",
+    "agenda 機構の単体テストの設計"
   ],
   "title": "REQ-019 議事記録機構 要件定義書"
 }

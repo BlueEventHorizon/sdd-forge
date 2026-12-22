@@ -1,22 +1,24 @@
 {
-  "applied_hash": "d0f0614f01750965ee2c29e1bc896d406a64b22f1942eb1e057560e04d451417",
-  "content_hash": "d0f0614f01750965ee2c29e1bc896d406a64b22f1942eb1e057560e04d451417",
+  "applied_hash": "7d6a5e84d25018062b2c0419c1b62db3580d8e96566f1b8fd41acbc95e6dfdcc",
+  "content_hash": "7d6a5e84d25018062b2c0419c1b62db3580d8e96566f1b8fd41acbc95e6dfdcc",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
-    "code レビュー",
-    "レビュー基準",
+    "code レビュー基準",
     "SSOT参照",
-    "P1 P2 P3",
+    "チェック順",
     "判定ルール",
+    "valid",
+    "invalid",
     "fix_confident",
     "review_priorities_spec.md",
-    "forge_anti_patterns.md"
+    "forge_anti_patterns.md",
+    "deterministic_generation_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_code.md",
-  "purpose": "code レビューで照合する委譲先文書の一覧、チェック順、判定ルールを定め、ルールの追加を求める Issue の 3 条件を示す。",
+  "purpose": "code レビューで、対象コードを照合する委譲先規範文書の一覧・チェック順・所見ごとの評価の付け方を定め、判断は持たず規範本体と重大度の参照先を示す。",
   "references": [
     {
       "check": {
@@ -30,6 +32,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
+      "target_section_id": "DLID-axndvsqatjb8"
     },
     {
       "check": {
@@ -65,7 +80,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -82,20 +97,33 @@
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-f90s4ys839cy"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "dl-wkj9ww"
     }
   ],
   "sections": [
     {
-      "content_hash": "128e555241713685c995bb99cc9d4cf3315438d544d3c712b7996f6afd712d30",
+      "content_hash": "33172e158ec9a924791d41c585dda0c4dd16ec9a62d7cf23e436d584cc840f04",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-xye42s3bmpb8"
+    },
+    {
+      "content_hash": "77702584c076f3ba88ac667d978df8ad8c13a83c87c9f1875a78000ecdbff7d8",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-4deh3fzhm9x1"
-    },
-    {
-      "content_hash": "78c732f124a91ecbc00da149f3a3012f73175db380eb6f346e5dfa63ad0ddfde",
-      "heading": "code レビュー基準",
-      "position": 0,
-      "section_id": "DLID-txgrjrgwkxrs"
     },
     {
       "content_hash": "9b4af8dcf23d5cd839c2af1d2ecd2da16ff36f94a9337c074a21a7af66c9f528",
@@ -104,33 +132,29 @@
       "section_id": "DLID-5jxvea20ckbt"
     },
     {
-      "content_hash": "b637eb568754798c6dac76999f44d6003f5137e6e57367ebb6fd2b1804bc721d",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-xye42s3bmpb8"
-    },
-    {
-      "content_hash": "ca351048edaa392c61102c186ed4a8268309f54c6e6dff898c2c82daf7d831f5",
-      "heading": "ルールの追加を求める Issue の 3 条件",
-      "position": 4,
-      "section_id": "DLID-bekxrdnrhpqz"
+      "content_hash": "be5d18f22665414f17bc61922f017aac4cfbf4bc6c8a7e845c50b86821442613",
+      "heading": "code レビュー基準",
+      "position": 0,
+      "section_id": "DLID-txgrjrgwkxrs"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "SSOT 参照: P1 は query-db-rules の規約・関連設計書・deterministic_generation_spec.md",
-    "P2 は関連設計書と実装の整合性、P3 は forge_anti_patterns.md",
-    "委譲先ルールが未整備なら forge 内蔵ルールへフォールバックする",
-    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
-    "判定ルール: 規範違反は valid、規定なしは invalid、グレーゾーンは invalid",
-    "判断が難しいものは valid とし confidence と fix_confident を低く述べる",
-    "ルールの追加を求める Issue の 3 条件: 該当規定なし・再発性または客観性・明文化可能粒度"
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "P1 の委譲先: プロジェクト固有ルール、関連設計書、deterministic_generation_spec.md",
+    "P2 は関連設計書と実装の整合性（相反記述の突合）",
+    "P3 は forge_anti_patterns.md による不要な複雑化の Yes/No 判定",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
+    "判定ルール: 規範違反は valid、fix_confident で修正の確度を述べる",
+    "当たる規定が無いが実在する問題は valid とし、reason に理由を書く",
+    "false positive や許容範囲内は invalid、判断が難しいものは valid で confidence を低く述べる"
   ],
   "tasks": [
-    "code レビューの実施",
-    "code レビュー基準の改訂",
-    "review_packet の構築",
-    "ルールの追加を求める Issue 候補の判定"
+    "コードレビューの実施",
+    "コードレビュー基準の保守",
+    "レビュー所見の valid / invalid 評価の判定",
+    "レビューで参照する委譲先規範文書の特定",
+    "設計書と実装の矛盾検出"
   ],
   "title": "code レビュー基準"
 }

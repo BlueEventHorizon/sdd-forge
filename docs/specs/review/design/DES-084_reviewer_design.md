@@ -123,7 +123,7 @@ flowchart LR
 
 - 依存の向きは、主体 → script → JSON の一方向である。script 同士は呼び合わない（ラッパーが基本の script を呼ぶ関係と、`*_units.py`（`publish_units.py`・`resolve_units.py`・`advance_units.py`・`delete_units.py`）が 1 つの単位に対する script を単位ごとに呼ぶ関係を除く）。
 - `append_result.py` は、採番のために、全ラウンドの結果の JSON を読む（点線は省略している）。
-- **共有の枠は、[DES-083 §3][des-083-s3] にも同じものを描く。** 共有の枠の構成（どの script を含むか）を変えるときは、両方の図を同時に直す。
+- **共有の枠は、[DES-083 §3][DLID-ybezw5b732bv] にも同じものを描く。** 共有の枠の構成（どの script を含むか）を変えるときは、両方の図を同時に直す。
 
 ## 4. スキル・エージェント DLID-yek9bknzdtzy
 
@@ -133,10 +133,10 @@ flowchart LR
 
 #### 定義が持つもの DLID-dgmnrmykd4kk
 
-| 持つもの        | 内容                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| script の呼び方 | 対象の列挙と単位の編成・公開は `resolve_targets.py`・`measure_files.py`・`begin_units.py`・`add_unit.py`・`publish_units.py`（[DES-066 §3.15][des-066-s3-15]。`begin_units.py`・`add_unit.py`・`publish_units.py` は第 1 引数に `${CLAUDE_PROJECT_DIR}` を渡し、`measure_files.py` は渡さない。単位ごとの依頼の公開は `publish_units.py` が `publish_request.py` を呼んで行う）、`resolve_review_backend.py`（`--project-root "${CLAUDE_PROJECT_DIR}"`） |
-| 本体の判断      | 下記                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 持つもの        | 内容                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| script の呼び方 | 対象の列挙と単位の編成・公開は `resolve_targets.py`・`measure_files.py`・`begin_units.py`・`add_unit.py`・`publish_units.py`（[DES-066 §3.15][dl-gk2qpt]。`begin_units.py`・`add_unit.py`・`publish_units.py` は第 1 引数に `${CLAUDE_PROJECT_DIR}` を渡し、`measure_files.py` は渡さない。単位ごとの依頼の公開は `publish_units.py` が `publish_request.py` を呼んで行う）、`resolve_review_backend.py`（`--project-root "${CLAUDE_PROJECT_DIR}"`） |
+| 本体の判断      | 下記                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 本体の定義に、script の呼び方と判断の内容を持たせる（DLID-h9m7w3pfay3q）。
 
@@ -154,7 +154,7 @@ S1・S2・S4 はレビューに 1 回行う（S2 の値のそろえは全単位�
 
 #### 判断の内容 DLID-j4rm8vfwkhq6
 
-- **依頼の組み立て（S2）:** 対象は、本体が script で列挙して持ち分に分け、単位を編成する（[DES-066 §3.12][des-066-s3-12]・[§3.13][des-066-s3-13]）。`--branch` の base ブランチは AskUserQuestion で確認し、対象の列挙の起点にする。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書く。参照用の文書は、単位ごとに `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる（呼び出し元から渡された規範があれば加える）。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]）。持ち分と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `add_unit.py` に渡す（依頼を公開する `publish_request.py` は絶対パス以外を受け付けない。[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]・[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
+- **依頼の組み立て（S2）:** 対象は、本体が script で列挙して持ち分に分け、単位を編成する（[DES-066 §3.12][dl-j5avhh]・[§3.13][dl-cg0n0a]）。`--branch` の base ブランチは AskUserQuestion で確認し、対象の列挙の起点にする。`focus` / `scope` を抽出し、Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書く。参照用の文書は、単位ごとに `/forge:query-db-rules` / `/forge:query-db-specs` の結果を用いる（呼び出し元から渡された規範があれば加える）。`references` は target 種別で絞らない。どの種別が対象に含まれるかは reviewer が判定するので、依頼を組み立てる時点では確定しない。全種別分を問い合わせて渡し、reviewer が該当するものを使う。依頼の組み立ては script が行い、本体は値を渡すだけである（[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]）。持ち分と検索結果のパスは、プロジェクトルートからの相対パスで得られる。本体は `${CLAUDE_PROJECT_DIR}/` を前置して絶対パスにしてから `add_unit.py` に渡す（依頼を公開する `publish_request.py` は絶対パス以外を受け付けない。[REQ-029 入力は script が組み立てる][DLID-h1phx6rya2yd]・[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
 
 #### 使う reviewer と `retains_context`（S1・S4） DLID-e6ghqr70k1sf
 
@@ -187,7 +187,7 @@ reviewer の定義には次の項目を置く（DLID-2qvrx06zm1vg）。
 
 #### 対象を読む DLID-fdcms6sasprr
 
-本体が組み立てる依頼は、持ち分のファイルを `paths` に持つ（[DES-066 §3.4][des-066-s3-4]）。reviewer は持ち分のすべてを全文読む（DLID-v2m03ahq2mbc・dl-4rtbj6）。対象を確定せず、ディレクトリの展開も差分からの確定もしない。
+本体が組み立てる依頼は、持ち分のファイルを `paths` に持つ（[DES-066 §3.4][DLID-gqsp73zkpe1s]）。reviewer は持ち分のすべてを全文読む（DLID-v2m03ahq2mbc・dl-4rtbj6）。対象を確定せず、ディレクトリの展開も差分からの確定もしない。
 
 **参照用の文書（`references`）の読み方:** `references` には、プロジェクトの規範と、持ち分に関連する文書の両方が載る。いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。規範は違反の検出に使い、関連文書は持ち分との食い違いの照合に使う。所見の位置は持ち分（`paths`）の中に限る。関連文書は持ち分ではないので、所見の対象にしない。reviewer は関連文書を自分で探さない。`reviewer.md` は、この読み方を `references` の項目の扱いに 1 回だけ書く。
 
@@ -271,9 +271,9 @@ target は `paths`（絶対パスの配列）を持つ（DLID-vkhhnwm47d31）。
 
 構造は [REQ-029 結果の構成][DLID-egkqafq162sq]（reviewer の結果）と [REQ-029 finding の構成][DLID-ef3qz6ph0ewg]（finding）が定める。reviewer がラウンドごとに 1 つ書く。
 
-| 書く                                                                                         | 読む                                                                                                                    |
-| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `append_result.py --kind findings`（所見の追記）、`seal_result.py --kind findings`（`exit`） | 本体は `resolve_units.py` が返したパスを直接読む（[DES-083 §4.2][des-083-s4-2]）。`append_result.py` も採番のために読む |
+| 書く                                                                                         | 読む                                                                                                                         |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `append_result.py --kind findings`（所見の追記）、`seal_result.py --kind findings`（`exit`） | 本体は `resolve_units.py` が返したパスを直接読む（[DES-083 §4.2][DLID-dd5jby3vryxp]）。`append_result.py` も採番のために読む |
 
 | フィールド | 型             | 必須             | 書く入力                                         |
 | ---------- | -------------- | ---------------- | ------------------------------------------------ |
@@ -299,7 +299,7 @@ finding は `finding_id`（`append_result.py` が採番）、`location`（`--loc
 
 `finding_id` は script が採る。reviewer は ID を渡さない（DLID-q8epb0ynrd23）。
 
-- **次の番号:** その単位（`review_id`）に保持された全ラウンドの結果に現れる `finding_id` の最大値の次。どれにも無ければ `1`。採番のための状態を別に持たない。採番と書き込みは 1 回の操作なので、採った番号が書かれないまま残ることはない。単位ごとに `review_id` が別なので、番号は単位の間で重なる。単位をまたぐ識別は `review_id` との組で行う（[DES-066 §3.16][des-066-s3-16]）。
+- **次の番号:** その単位（`review_id`）に保持された全ラウンドの結果に現れる `finding_id` の最大値の次。どれにも無ければ `1`。採番のための状態を別に持たない。採番と書き込みは 1 回の操作なので、採った番号が書かれないまま残ることはない。単位ごとに `review_id` が別なので、番号は単位の間で重なる。単位をまたぐ識別は `review_id` との組で行う（[DES-066 §3.16][dl-89vqzr]）。
 
 ## 6. script DLID-674fb63dr76c
 
@@ -309,7 +309,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 
 - **引数:** `<project_root> <review_id> <round_number>` の順に、位置引数で渡す。持たない script は右から省く（`publish_request.py` は `<project_root>` だけ）。プロジェクトルートは、定義のコマンド行に書いた `${CLAUDE_PROJECT_DIR}` が置換されたものを渡す（[REQ-029 扱いと呼び方はそれぞれの定義が持つ][DLID-h9m7w3pfay3q]）。script ファイルの中にプレースホルダは書かない（置換するのはスキル機構であり、script ファイルは機構を通らない）。
 - **標準出力:** 成功時は JSON object を 1 つ出力する。返す値が無ければ `{}`。失敗時は終了コード `1` と、自然文の日本語の配列 `errors` を持つ JSON object。引数の誤りは終了コード `2`（`argparse` が返す）。`3` 以上は使わない（[plugin_script_error_output_rules.md][plugin-script-error-output-rules]）。
-- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書いたファイルで受け取る。`publish_request.py` は読むだけで削除しない（1 つのファイルを全単位の依頼へ渡すため。削除は、全単位の公開に成功したときに `publish_units.py` が行う。[DES-066 §3.17][des-066-s3-17] D-7）（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
+- **標準入力:** 自由記述は標準入力の全体を 1 つの値として、加工せずに受け取る。値の内容を理由に拒まない（[REQ-029 値は変形せずに受け渡される][DLID-q0ssnejpxx6r]）。`focus` / `scope` だけは、2 つの自由記述を 1 回の操作で渡すため、本体が Write ツールで `<project_root>/.temp/forge/review/review_focus.txt`・`review_scope.txt` に書いたファイルで受け取る。`publish_request.py` は読むだけで削除しない（1 つのファイルを全単位の依頼へ渡すため。削除は、全単位の公開に成功したときに `publish_units.py` が行う。[DES-066 §3.17][dl-dr3scs] D-7）（[plugin_implementation_guidelines.md][plugin-implementation-guidelines] の一時ファイルの節）。
 - **書き込み:** JSON は、同じディレクトリの一時ファイルへ書いてから置き換える。読み手が途中の状態を読まない。文字コードは UTF-8 とする。
 - **絶対パス:** 依頼と結果が持つパスと位置は、すべて絶対パスである（[REQ-029 パスと位置の表記][DLID-q588mmgw86pw]）。
 - **共通の部品:** 上の約束を実現する部品（JSON の出力、失敗の返し方、一時ファイルを経由した公開、絶対パスの検査）は、`plugins/forge/scripts/review/review_common.py` に 1 つだけ置き、各 script が import する。script ごとに複製しない。後続の script が必要とする部品は、必要になったときにここへ足す。
@@ -474,21 +474,21 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 - reviewer が `target_unreadable` で終えたとき、`resolve_review_path.py` が失敗し、`errors` にエラー値が入ること。
 - reviewer が書き出さずに終えたとき、`resolve_review_path.py` が失敗すること。
 
-[des-066]: ../../forge/design/DES-066_review_body_design.md "68a8ab279031 DLID-2becz9x7x407"
+[des-066]: ../../forge/design/DES-066_review_body_design.md "525d2c4b11ca DLID-2becz9x7x407"
 [review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "acae2d234671 DLID-4wshmhbcgynm"
 [forge-doc-access-principle]: ../../../rules/forge_doc_access_principle.md "bda4099bf7e5 DLID-1t0vpykg6nq6"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
-[des-083-s3]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "199acd7a9f82 DLID-ybezw5b732bv"
-[des-083-s4-2]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "69599c3ab29d DLID-dd5jby3vryxp"
-[des-066-s3-15]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
-[des-066-s3-12]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
-[des-066-s3-4]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "08ec5a243e1c DLID-gqsp73zkpe1s"
-[des-066-s3-13]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "2b05bb5e1aa2 dl-cg0n0a"
-[des-066-s3-16]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
-[des-066-s3-17]: ../../forge/design/DES-066_review_body_design.md#317-設計上の判断-dl-dr3scs "51a63a742e12 dl-dr3scs"
-[DLID-h1phx6rya2yd]: ../requirements/REQ-029_review_exchange.md#入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd "bb555eae89ce DLID-h1phx6rya2yd"
-[DLID-tgyfygv11b5m]: ../requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-ybezw5b732bv]: DES-083_evaluator_perspective_design.md#3-クラス図-dlid-ybezw5b732bv "df35ca785db7 DLID-ybezw5b732bv"
+[DLID-dd5jby3vryxp]: DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "b15826f8d274 DLID-dd5jby3vryxp"
+[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "4697b7e75084 dl-gk2qpt"
+[dl-j5avhh]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
+[DLID-gqsp73zkpe1s]: ../../forge/design/DES-066_review_body_design.md#34-対象の列挙と持ち分-critical-dlid-gqsp73zkpe1s "08ec5a243e1c DLID-gqsp73zkpe1s"
+[dl-cg0n0a]: ../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a "2b05bb5e1aa2 dl-cg0n0a"
+[dl-89vqzr]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
+[dl-dr3scs]: ../../forge/design/DES-066_review_body_design.md#317-設計上の判断-dl-dr3scs "51a63a742e12 dl-dr3scs"
+[DLID-h1phx6rya2yd]: ../requirements/REQ-029_review_exchange.md#入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd "23c490466ea0 DLID-h1phx6rya2yd"
+[DLID-tgyfygv11b5m]: ../requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
 [DLID-yet8ka1bmhgx]: ../requirements/REQ-029_review_exchange.md#本体はレビューを進行させる-dlid-yet8ka1bmhgx "de5543aa85a0 DLID-yet8ka1bmhgx"
 [DLID-2qvrx06zm1vg]: ../requirements/REQ-027_reviewer.md#reviewer-の定義が持つ中身-dlid-2qvrx06zm1vg "a6493f05dd5f DLID-2qvrx06zm1vg"
 [DLID-h9m7w3pfay3q]: ../requirements/REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
@@ -496,9 +496,9 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [DLID-ev812da28dh4]: ../requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
 [DLID-rg6pyvdzt9z1]: ../../forge/requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
 [DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
-[DLID-38bnbha783nq]: ../requirements/REQ-027_reviewer.md#reviewer-が挙げるエラー値-dlid-38bnbha783nq "173f0e8273de DLID-38bnbha783nq"
+[DLID-38bnbha783nq]: ../requirements/REQ-027_reviewer.md#reviewer-が挙げるエラー値-dlid-38bnbha783nq "ddf428e424e7 DLID-38bnbha783nq"
 [DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
 [DLID-ef3qz6ph0ewg]: ../requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-egkqafq162sq]: ../requirements/REQ-029_review_exchange.md#結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
 [DLID-q0ssnejpxx6r]: ../requirements/REQ-029_review_exchange.md#値は変形せずに受け渡される-dlid-q0ssnejpxx6r "82cc9f6c132d DLID-q0ssnejpxx6r"
-[DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "7467b290f991 DLID-e5f36xyzh6me"
+[DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"

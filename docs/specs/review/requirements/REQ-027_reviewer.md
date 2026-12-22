@@ -8,7 +8,7 @@ doc_link_id: DLID-y42g1frxwkf5
 
 reviewer は、対象に合った規範で読み、誤りを見落とさずに挙げる。利用者は、気づけなかった誤りを根拠とともに知ることができる。
 
-本書には、通常は設計書に属する具体的な記述（script のパス・文書名・エラー値等）を含む。これは、既に決定済みで選択の余地が無い事項を要件定義書に具体的に書く原則（[spec_design_boundary_spec.md][spec-design-boundary-spec] §2）に基づく。
+本書には、通常は設計書に属する具体的な記述（script のパス・文書名・エラー値等）を含む。これは、既に決定済みで選択の余地が無い事項を要件定義書に具体的に書く原則（[spec_design_boundary_spec.md §2][DLID-a6s8swg9v5g4]）に基づく。
 
 **本書は reviewer の振る舞いを定める。** 対象をどう読み、target 種別をどう判定し、種別ごとに何を読み、何を所見として挙げるかである。
 
@@ -20,7 +20,7 @@ reviewer は、対象に合った規範で読み、誤りを見落とさずに�
 
 ## 対象システムの性質 DLID-zqty73pb6rzv
 
-開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
+開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
 
 ## 用語 DLID-zrv1z7gs5bbv
 
@@ -77,7 +77,7 @@ reviewer は対象ごとに target 種別を判定する。依頼は種別を運
 
 **どちらの材料でも決まらない対象は、[target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] の「全 target 種別に共通」の文書だけで見る。** 推測で 1 つに寄せない。target 種別は、共通の文書に上乗せする文書を選ぶためのものであり、決まらないことは所見にもエラーにもならない。
 
-`.doc_structure.yaml` を AI が読まない。設定ファイルの解釈は決定論であり script の仕事である（[deterministic_generation_spec.md][deterministic-generation-spec] §6）。
+`.doc_structure.yaml` を AI が読まない。設定ファイルの解釈は決定論であり script の仕事である（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。
 
 #### target 種別ごとに扱う文書 DLID-61hb0xx1e7p1
 
@@ -162,16 +162,12 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 **これにエラー値を与えるのは、受け取る側の振る舞いが変わるからである。** レビュー対象は利用者が指定する（[対象を読む][DLID-v2m03ahq2mbc]）。存在しないパスや、分岐していないブランチを指定することは、原因が利用者の入力であり、受け取った側は指定の誤りとして利用者へ伝えられる。
 
-**文書が読めないことには、エラー値を与えない。** [target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] が定める文書は、内蔵規範なら配布物の固定の位置にあり、プロジェクト固有のものは本体が依頼を組み立てる時点で実在するパスを渡す。読めないのは、原因が配置の破損（バグ）か実行環境の障害であり、原因ごとの値や回復経路は作らない（[error_classification_spec.md][error-classification-spec] §4）。止まることに変わりはないが、値で区別しないエラーとして現れれば足りる。
+**文書が読めないことには、エラー値を与えない。** [target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] が定める文書は、内蔵規範なら配布物の固定の位置にあり、プロジェクト固有のものは本体が依頼を組み立てる時点で実在するパスを渡す。読めないのは、原因が配置の破損（バグ）か実行環境の障害であり、原因ごとの値や回復経路は作らない（[error_classification_spec.md §4][DLID-y2v68yz00rhw]）。止まることに変わりはないが、値で区別しないエラーとして現れれば足りる。
 
 **target 種別が判定できないことはエラーに含めない。** その対象は [target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] の「全 target 種別に共通」の文書だけで見る（[対象ごとに target 種別を判定する][DLID-e5f36xyzh6me]）ため、正常終了の範囲である。
 
-[spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "e1846a1f6807 DLID-h9h90g9wcy8f"
-[req-029]: REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "a070d1921bd6 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [DLID-e5f36xyzh6me]: #対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me
 [DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
@@ -180,6 +176,10 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 [dl-rsrve1]: REQ-029_review_exchange.md#全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
 [dl-n8abzy]: REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "15ed35ece07e dl-n8abzy"
 [DLID-yf6ggq88393d]: REQ-029_review_exchange.md#依頼は対象の種別を載せない-dlid-yf6ggq88393d "314dac6a1094 DLID-yf6ggq88393d"
-[DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-x4jjtafe7tcd]: REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "f05e9d1939ac DLID-x4jjtafe7tcd"
-[DLID-tgyfygv11b5m]: REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-tgyfygv11b5m]: REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
+[DLID-a6s8swg9v5g4]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md#2-判断基準-dlid-a6s8swg9v5g4 "a6fd9b590f2f DLID-a6s8swg9v5g4"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
+[DLID-y2v68yz00rhw]: ../../../../plugins/forge/docs/error_classification_spec.md#4-原因-dlid-y2v68yz00rhw "1107e9dc2a17 DLID-y2v68yz00rhw"

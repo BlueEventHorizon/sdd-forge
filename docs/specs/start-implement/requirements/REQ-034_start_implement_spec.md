@@ -20,7 +20,7 @@ doc_link_id: DLID-ypd7r1j5ga4n
 
 ### 1.1 対象システムの性質 DLID-6xdw83pqqqba
 
-forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。
+forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
 
 ## 2. 前提条件 DLID-jhgs66ypdkz2
 
@@ -291,10 +291,9 @@ executor agent は、次を守ること。
 
 理由: 成功として扱われた結果は、完了の根拠になる。契約に反する結果が通ると、検査が無いのと同じになる。
 
-[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "ba86fada486e DLID-zehb6ge71vgb"
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "dbaf938cca82 DLID-42wh7646hjhq"
+[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "e0a537a5e767 DLID-zehb6ge71vgb"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
 [DLID-scen8h18by0s]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクの粒度-dlid-scen8h18by0s "45bda9117f24 DLID-scen8h18by0s"
 [DLID-150tzdrybmq1]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
 [DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
@@ -313,3 +312,4 @@ executor agent は、次を守ること。
 [DLID-cebcwgcfajye]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#共通完了処理フロー-dlid-cebcwgcfajye "9d375b7ac465 DLID-cebcwgcfajye"
 [DLID-jkqvwxc9njpw]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#計画書の一時性-dlid-jkqvwxc9njpw "7ce8dff088b7 DLID-jkqvwxc9njpw"
 [DLID-k7qh170y65d3]: ../../forge/requirements/REQ-013_review_policy.md#14-レビューの位置づけ-critical-dlid-k7qh170y65d3 "3ea5667ecc44 DLID-k7qh170y65d3"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

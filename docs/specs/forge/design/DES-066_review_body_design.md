@@ -74,7 +74,7 @@ backend 名 `<name>` は同名の SKILL `forge:<name>` へ解決する。名前�
 
 候補の順序は本体が**名前として**持つ。判定方法は各バックエンドの可用性検査に閉じており、本体は実行環境の事情を自分で調べない（[REQ-013 レビューバックエンド軸（backend）][DLID-rg6pyvdzt9z1] の「固有の事情を本体に持ち込まない」）。
 
-**`retains_context` を同じ解決で得る**。解決の応答は、候補ごとの `retains_context`（reviewer がラウンド間でコンテキストを保つか）を含む。値はバックエンドごとに固定で、`resolve_review_backend.py` が宣言を持つ。宣言の無い名前が候補に含まれるときは、値を補わず `backend_undeclared` で拒む（[DES-084 §6.7][des-084-backend]）。本体は採用した候補の値を、可用性検査の通過後に、そのレビューの間保持する。名前や起動のされ方から推測しない。現在の候補（`agent-review`）は `false` であり、`true` の場合の流れは本設計の範囲外である（[REQ-029 本体は `retains_context` を得て分岐する][DLID-ev812da28dh4]、Issue #67）。
+**`retains_context` を同じ解決で得る**。解決の応答は、候補ごとの `retains_context`（reviewer がラウンド間でコンテキストを保つか）を含む。値はバックエンドごとに固定で、`resolve_review_backend.py` が宣言を持つ。宣言の無い名前が候補に含まれるときは、値を補わず `backend_undeclared` で拒む（[DES-084 §6.7][DLID-07a0g1j2wgwg]）。本体は採用した候補の値を、可用性検査の通過後に、そのレビューの間保持する。名前や起動のされ方から推測しない。現在の候補（`agent-review`）は `false` であり、`true` の場合の流れは本設計の範囲外である（[REQ-029 本体は `retains_context` を得て分岐する][DLID-ev812da28dh4]、Issue #67）。
 
 #### 既定の候補順 [CRITICAL] DLID-h3q1r0yjyyj6
 
@@ -94,7 +94,7 @@ backend 名 `<name>` は同名の SKILL `forge:<name>` へ解決する。名前�
 
 ### 2.2 `.claude/.forge.yaml` の `review` セクション DLID-m2mj5nbts8d5
 
-`.claude/.forge.yaml` の `review` セクションを本設計が所有する（[DES-061 §2.2][des-061-schema] が、セクションを新設する設計は自文書にスキーマと**設定が無い場合の既定**を定義することを求める）。
+`.claude/.forge.yaml` の `review` セクションを本設計が所有する（[DES-061 §2.2][DLID-f40nzy2sq944] が、セクションを新設する設計は自文書にスキーマと**設定が無い場合の既定**を定義することを求める）。
 
 ```yaml
 review:
@@ -111,7 +111,7 @@ review:
 
 **本セクションのキーは `backend` だけである。候補順を設定から差し替えるキーを置かない。**
 
-`.forge.yaml` は任意のファイルであり、無くても全機能が既定で動く（[DES-061 §2.1][des-061-file]）。その位置づけは「既定の挙動をどうしても矯正したい場合に 1 点だけ上書きする手段」であり、**機能の一翼を担わせない**。`backend` は矯正である（この実行主体を使い、満たせないなら失敗させる）。一方、候補順は選択ではなく**解決アルゴリズムの定義**であり、設定へ出すと機能の一部が設定ファイルへ移る。
+`.forge.yaml` は任意のファイルであり、無くても全機能が既定で動く（[DES-061 §2.1][DLID-ygxj6xfs0h2k]）。その位置づけは「既定の挙動をどうしても矯正したい場合に 1 点だけ上書きする手段」であり、**機能の一翼を担わせない**。`backend` は矯正である（この実行主体を使い、満たせないなら失敗させる）。一方、候補順は選択ではなく**解決アルゴリズムの定義**であり、設定へ出すと機能の一部が設定ファイルへ移る。
 
 順序を設定可能にしない設計上の理由:
 
@@ -125,22 +125,22 @@ review:
 
 ### 3.1 モジュール一覧 DLID-54tvd1k8rpcv
 
-| モジュール                                                | 責務                                                                                                                                                                                                                                                              |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SKILL.md`                                                | 引数解釈・対象の確定・バックエンド解決・単位の編成と公開・reviewer と evaluator の単位ごとの並行起動・全単位の所見と評価の統合と吟味・修正の実施・終端処理（§3.2）                                                                                                |
-| `resolve_review_backend.py`                               | 明示指定・設定・既定の候補順から解決順を決め、候補ごとの `retains_context` を返す（§2.1）                                                                                                                                                                         |
-| `analyze_branch_point.py`                                 | `--branch` の base 候補を分岐点解析で推定する                                                                                                                                                                                                                     |
-| `resolve_targets.py`                                      | 対象の実在検証と、対象のファイル一覧・修正の許可範囲（target_files）の供給（§3.1.1・§3.4）                                                                                                                                                                        |
-| `measure_files.py`                                        | 持ち分と参照用の文書の文章量を数え、基準の超過を返す（§3.15）                                                                                                                                                                                                     |
-| `begin_units.py`・`add_unit.py`・`publish_units.py`       | 単位の一覧の開始、単位の受け付け、全対象を覆うかの検証と全単位の依頼の公開（§3.15）                                                                                                                                                                               |
-| `resolve_units.py`・`advance_units.py`・`delete_units.py` | 全単位の結果の読み出しと件数、全単位のラウンドの同時の進行、全単位と単位の一覧の保持物の削除（§3.15）                                                                                                                                                             |
-| `plugins/forge/scripts/review/`                           | 依頼の公開・所見と評価のパスの解決・件数・ラウンドの進行・保持物の削除（1 つの単位について）。各 script の責務は [DES-084 §6][des-084-script]・[DES-083 §6][des-083-script] が定める。`publish_request.py` は入力ファイルを削除しない（§3.17 D-7）                |
-| `plugins/forge/agents/reviewer.md`                        | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼を直接読んで、対象と規範に照らした所見を script 経由で書き出す（[DES-084 §4.2][des-084-reader]）                                                                                      |
-| `plugins/forge/agents/evaluator.md`                       | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼と所見を直接読んで、独立に判定した問題を評価として script 経由で書き出す。`confidence`・`fix_confident` は `valid` の評価だけが持つ（[DES-083 §4.1][des-083-eval]。修正は分離しない） |
-| `split_by_location.py`                                    | 位置情報の有無による所見の振り分け（located / unlocated）。判断はしない                                                                                                                                                                                           |
-| `capture_syntax_baseline.py`                              | 修正前の構文検証 baseline の取得                                                                                                                                                                                                                                  |
-| `verify_fix_safety.py`                                    | allowlist 逸脱・構文破壊の検出（ロールバックはしない）                                                                                                                                                                                                            |
-| `collect_modified_files.py`                               | ラウンド終了時の変更集合の独立取得                                                                                                                                                                                                                                |
+| モジュール                                                | 責務                                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SKILL.md`                                                | 引数解釈・対象の確定・バックエンド解決・単位の編成と公開・reviewer と evaluator の単位ごとの並行起動・全単位の所見と評価の統合と吟味・修正の実施・終端処理（§3.2）                                                                                                     |
+| `resolve_review_backend.py`                               | 明示指定・設定・既定の候補順から解決順を決め、候補ごとの `retains_context` を返す（§2.1）                                                                                                                                                                              |
+| `analyze_branch_point.py`                                 | `--branch` の base 候補を分岐点解析で推定する                                                                                                                                                                                                                          |
+| `resolve_targets.py`                                      | 対象の実在検証と、対象のファイル一覧・修正の許可範囲（target_files）の供給（§3.1.1・§3.4）                                                                                                                                                                             |
+| `measure_files.py`                                        | 持ち分と参照用の文書の文章量を数え、基準の超過を返す（§3.15）                                                                                                                                                                                                          |
+| `begin_units.py`・`add_unit.py`・`publish_units.py`       | 単位の一覧の開始、単位の受け付け、全対象を覆うかの検証と全単位の依頼の公開（§3.15）                                                                                                                                                                                    |
+| `resolve_units.py`・`advance_units.py`・`delete_units.py` | 全単位の結果の読み出しと件数、全単位のラウンドの同時の進行、全単位と単位の一覧の保持物の削除（§3.15）                                                                                                                                                                  |
+| `plugins/forge/scripts/review/`                           | 依頼の公開・所見と評価のパスの解決・件数・ラウンドの進行・保持物の削除（1 つの単位について）。各 script の責務は [DES-084 §6][DLID-674fb63dr76c]・[DES-083 §6][DLID-kt9rd7s3hd19] が定める。`publish_request.py` は入力ファイルを削除しない（§3.17 D-7）               |
+| `plugins/forge/agents/reviewer.md`                        | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼を直接読んで、対象と規範に照らした所見を script 経由で書き出す（[DES-084 §4.2][DLID-9g02qf2eewvf]）                                                                                        |
+| `plugins/forge/agents/evaluator.md`                       | read-only カスタム Agent。`review_id` と `round_number` だけを受け取り、依頼と所見を直接読んで、独立に判定した問題を評価として script 経由で書き出す。`confidence`・`fix_confident` は `valid` の評価だけが持つ（[DES-083 §4.1][DLID-rt8ccytg75p2]。修正は分離しない） |
+| `split_by_location.py`                                    | 位置情報の有無による所見の振り分け（located / unlocated）。判断はしない                                                                                                                                                                                                |
+| `capture_syntax_baseline.py`                              | 修正前の構文検証 baseline の取得                                                                                                                                                                                                                                       |
+| `verify_fix_safety.py`                                    | allowlist 逸脱・構文破壊の検出（ロールバックはしない）                                                                                                                                                                                                                 |
+| `collect_modified_files.py`                               | ラウンド終了時の変更集合の独立取得                                                                                                                                                                                                                                     |
 
 #### 3.1.1 base ブランチの受け渡し [CRITICAL] DLID-scgn267vyecg
 
@@ -161,7 +161,7 @@ review:
 | `failure`                   | いずれかの単位の reviewer または evaluator の起動に失敗した、またはいずれかの単位の所見・評価を読み出せなかった（reviewer / evaluator の失敗） |
 | `interrupted`               | 利用者がレビューそのものを終えると判断した（中止の指示）                                                                                       |
 
-このすべてを SKILL.md の終端処理 Step へ通す。**そこへ到達した時点で終端である**——終端かどうかは、所見と評価の吟味・終端の判断（[DES-083 §4.2][des-083-body] の S17・S18）・段階的提示の反映と中断（§3.11）・利用者によるレビューの中止が既に決めている。**判定点を数え漏らさない**: 送り出し側は終端経路と 1 対 1 に対応しない。網羅の担保が記述に依存する以上（§6）、経路を足すときは送り出し側と本節の双方を更新する。終端処理 Step は経路を問わず、要約報告を出力してから、全単位と単位の一覧の保持物を `delete_units.py` で削除する（§3.15）。
+このすべてを SKILL.md の終端処理 Step へ通す。**そこへ到達した時点で終端である**——終端かどうかは、所見と評価の吟味・終端の判断（[DES-083 §4.2][DLID-dd5jby3vryxp] の S17・S18）・段階的提示の反映と中断（§3.11）・利用者によるレビューの中止が既に決めている。**判定点を数え漏らさない**: 送り出し側は終端経路と 1 対 1 に対応しない。網羅の担保が記述に依存する以上（§6）、経路を足すときは送り出し側と本節の双方を更新する。終端処理 Step は経路を問わず、要約報告を出力してから、全単位と単位の一覧の保持物を `delete_units.py` で削除する（§3.15）。
 
 **終端かどうかをそこで再計算しない**。判定点が 2 つあれば食い違い、中断の指示に反して次のラウンドが走る。
 
@@ -179,7 +179,7 @@ review:
 
 | 結果                                   | 本体の扱い                                                                                                                                              |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 全単位の所見・評価がともに正常に読める | 全単位の評価を統合して吟味へ進む（§3.16。[DES-083 §4.2][des-083-body] の S17）                                                                          |
+| 全単位の所見・評価がともに正常に読める | 全単位の評価を統合して吟味へ進む（§3.16。[DES-083 §4.2][DLID-dd5jby3vryxp] の S17）                                                                     |
 | いずれかの単位の reviewer が失敗した   | 終端（`failure`）。失敗した単位と、所見側の `errors`（エラー値または書き出されなかった旨）を、reviewer の失敗として利用者へ報告する。その結果は使わない |
 | いずれかの単位の evaluator が失敗した  | 終端（`failure`）。その単位の所見のパスが `units` にあるときは、所見を読み、severity を持たない未評価の所見として報告に載せる                           |
 
@@ -211,11 +211,11 @@ review:
 
 ### 3.6 参照用の文書と規範の持ち込み DLID-qfxtd2h1zdd5
 
-規範の持ち込み（[REQ-013 規範の持ち込み][DLID-brb6j4xfwzr3]）として、単位ごとの依頼の `references` には、規範に加えて、持ち分の関連文書を載せる（§3.13）。本体は持ち分ごとに `query-db-rules` / `query-db-specs` を検索する。`--project-rules` / `--project-specs` が渡されたときも、検索は省かない。渡された値は、検索の結果とは別に、全単位の参照用の文書へ加える（§3.17 D-3）。上流スキルが収集した規範はタスクに対するものであり、持ち分ごとの関連文書を求める検索とは求めるものが違う。reviewer と evaluator は、規範を違反の検出に使い、関連文書を持ち分との食い違いの照合に使う（読み方は [DES-084 §4.2][des-084-reader]・[DES-083 §4.1][des-083-eval]）。
+規範の持ち込み（[REQ-013 規範の持ち込み][DLID-brb6j4xfwzr3]）として、単位ごとの依頼の `references` には、規範に加えて、持ち分の関連文書を載せる（§3.13）。本体は持ち分ごとに `query-db-rules` / `query-db-specs` を検索する。`--project-rules` / `--project-specs` が渡されたときも、検索は省かない。渡された値は、検索の結果とは別に、全単位の参照用の文書へ加える（§3.17 D-3）。上流スキルが収集した規範はタスクに対するものであり、持ち分ごとの関連文書を求める検索とは求めるものが違う。reviewer と evaluator は、規範を違反の検出に使い、関連文書を持ち分との食い違いの照合に使う（読み方は [DES-084 §4.2][DLID-9g02qf2eewvf]・[DES-083 §4.1][DLID-rt8ccytg75p2]）。
 
 渡された一覧の不足を本体は検証しない（DLID-brb6j4xfwzr3）。本体側で検証を足すと、上流の収集結果を本体が再評価することになり責務が二重になる。
 
-不足が黙殺されるわけではない。forge 内蔵の観点文書のうち、全 target 種別に共通のものは reviewer の定義が持ち、種別ごとのものは reviewer が script の返す一覧から読む（[DES-084 §4.2][des-084-reader]）。このためプロジェクト固有ルールが空でもレビューが規範なしになるのは**内蔵の規範が薄い種別**（`code` / `uxui`）に限られる。その 2 種別を読む reviewer は、「該当する規約が見当たらない場合はその事実を所見として報告する」（`reviewer.md`）。他の種別は内蔵の principles / format が常に適用されるため、この指示を要さない。
+不足が黙殺されるわけではない。forge 内蔵の観点文書のうち、全 target 種別に共通のものは reviewer の定義が持ち、種別ごとのものは reviewer が script の返す一覧から読む（[DES-084 §4.2][DLID-9g02qf2eewvf]）。このためプロジェクト固有ルールが空でもレビューが規範なしになるのは**内蔵の規範が薄い種別**（`code` / `uxui`）に限られる。その 2 種別を読む reviewer は、「該当する規約が見当たらない場合はその事実を所見として報告する」（`reviewer.md`）。他の種別は内蔵の principles / format が常に適用されるため、この指示を要さない。
 
 ### 3.7 修正の安全検証 DLID-rzf87y840crn
 
@@ -299,7 +299,7 @@ finding 単位で「適用 → 検証 → 判断 → 次へ」を逐次繰り返
 
 **consult へ渡すのは「提示へ回るすべての評価」である**。`✅` として自動修正する評価・位置未確定の評価・ドロップした評価も、consult が記録として保持できるよう含める（採否を聞くかどうかと、記録するかどうかは別の問いである）。
 
-**consult は提示の状態を agenda へ記録せず、会話コンテキストにだけ持つ（暫定措置）。** agenda の再設計は別の差分 feature が扱う（[DES-083 §4.3][des-083-consult]）。対話進行の詳細（論点の立て方・状態遷移・表示）は consult 側（[consult:REQ-017][req-017] / [consult:DES-078][des-078]）が持つ。本設計はそれを重複して規定しない。
+**consult は提示の状態を agenda へ記録せず、会話コンテキストにだけ持つ（暫定措置）。** agenda の再設計は別の差分 feature が扱う（[DES-083 §4.3][DLID-g58822ngf943]）。対話進行の詳細（論点の立て方・状態遷移・表示）は consult 側（[consult:REQ-017][req-017] / [consult:DES-078][des-078]）が持つ。本設計はそれを重複して規定しない。
 
 **段階的提示の中断は終端経路の `interrupted` ではない**。所見を残したままレビューが完了する経路（`halted_with_open_findings`）であり、`interrupted` は利用者が**レビューそのものを終えると判断した**場合（中止の指示）に限る。取り違えると未対応所見の一覧が要約報告から落ちる。
 
@@ -482,7 +482,7 @@ UC-03〜UC-06 は終端処理 Step（§3.2）を通り、全単位の保持物�
 
 UC-10 は介入軸が `interactive`（既定）のときの経路であり、**人間の応答を挟むため設計上ターンをまたぐ唯一のユースケース**である。その分の状態は consult が会話コンテキストに持つ（§3.11）。振り分けの詳細は §3.10 が、段階的提示の委譲は §3.11 が定める。
 
-図が示すのは本体から見た流れである。S 番号を付けた 1 つの単位についての詳細な流れは [DES-084 §2][des-084-seq]・[DES-083 §2][des-083-seq] が持つ。
+図が示すのは本体から見た流れである。S 番号を付けた 1 つの単位についての詳細な流れは [DES-084 §2][DLID-0vngzm7zyfx6]・[DES-083 §2][DLID-k8330d17mc44] が持つ。
 
 ### 4.1 単位を編成して公開し、起動する（UC-01・UC-11・UC-12） dl-8knp54
 
@@ -608,10 +608,10 @@ sequenceDiagram
 | `advance_units.py`          | 全単位が揃えば進む。1 単位が未完了なら何も進めない。次の置き場が既にある単位があれば何も進めない                                                                                                      |
 | `delete_units.py`           | 全単位と一覧が消える。置き場が無くても成功する。一部の削除に失敗したとき置き場が残り、再実行で消える。壊れた一覧では何も消さない                                                                      |
 | `measure_files.py`          | 文字数と超過の判定。読めないファイルでの失敗                                                                                                                                                          |
-| `publish_request.py`        | 成功時に入力ファイル（重点観点・到達目標）を削除しないこと（D-7。[DES-084 §7][des-084-test] のテスト）                                                                                                |
+| `publish_request.py`        | 成功時に入力ファイル（重点観点・到達目標）を削除しないこと（D-7。[DES-084 §7][DLID-hbc58a2a8q8a] のテスト）                                                                                           |
 | 既存スクリプト              | 対象解決・振り分け・安全検証が、単位の数によらず、それぞれのテストを通ること                                                                                                                          |
 
-受け渡し script・reviewer・evaluator のテストは、[DES-084 §7][des-084-test]・[DES-083 §7][des-083-test] が定める。
+受け渡し script・reviewer・evaluator のテストは、[DES-084 §7][DLID-hbc58a2a8q8a]・[DES-083 §7][DLID-hdjjeyq8ds5g] が定める。
 
 **テストで担保できない範囲**: **終端経路の網羅は、テストではなく §3.2 の経路表に依存する**。契約テストは、終端処理 Step が削除を呼ぶことまでを確かめるが、4 経路すべての送り出し側がそこへ到達することを機械が確かめる手段は無い。
 
@@ -624,29 +624,29 @@ sequenceDiagram
 | TBD-002 | 2 つ目のバックエンド接続後、本設計の境界が実際に非依存であったかの検証 | 現時点で候補は `agent-review` 1 つであり、この検証は次のバックエンド接続時まで持ち越す。接続時に、バックエンドの責務（可用性検査と `retains_context` の宣言）以外に本体が依存していないこと、本体の定義・利用者向けガイド・呼び出し元スキルの記述に実行主体を前提とした説明が残っていないことを確かめる |
 | TBD-003 | 参照用の文書の文章量の基準（§3.15。暫定で 140,749 字）                 | 参照用の文書は部分読みを許すため、数と文字数のどちらが適切かを実測して見直す                                                                                                                                                                                                                            |
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "c8815211ebff DLID-j50s0xwkwx00"
-[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "4d1cb3ffea2a DLID-mzeyx39mfryw"
-[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "b9b0e68cd8b4 DLID-433459yse70c"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "ad7af10d2c91 DLID-j50s0xwkwx00"
+[des-083]: ../../review/design/DES-083_evaluator_perspective_design.md "e8b34d9bc995 DLID-mzeyx39mfryw"
+[req-017]: ../../consult/requirements/REQ-017_consult_skill.md "23f35c7f9402 DLID-433459yse70c"
 [des-078]: ../../consult/design/DES-078_consult_dialogue_flow_design.md "23373847050d DLID-s3cjh3q3c0vc"
-[des-084-seq]: ../../review/design/DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
-[des-084-reader]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "ec771026faed DLID-9g02qf2eewvf"
-[des-084-script]: ../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "a45b01d035e7 DLID-674fb63dr76c"
-[des-084-backend]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
-[des-084-test]: ../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
-[des-083-seq]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "40186c7b5e39 DLID-k8330d17mc44"
-[des-083-eval]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "cce7c291210c DLID-rt8ccytg75p2"
-[des-083-body]: ../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "69599c3ab29d DLID-dd5jby3vryxp"
-[des-083-consult]: ../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943 "cd4d74f41a40 DLID-g58822ngf943"
-[des-083-script]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "88e32e8d729b DLID-kt9rd7s3hd19"
-[DLID-dxmkn50sg9df]: ../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "be27834b46fa DLID-dxmkn50sg9df"
-[DLID-t7m65wsdcyk3]: ../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3 "211e59529466 DLID-t7m65wsdcyk3"
+[DLID-0vngzm7zyfx6]: ../../review/design/DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
+[DLID-9g02qf2eewvf]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
+[DLID-674fb63dr76c]: ../../review/design/DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "5c086b37048f DLID-674fb63dr76c"
+[DLID-07a0g1j2wgwg]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
+[DLID-hbc58a2a8q8a]: ../../review/design/DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
+[DLID-k8330d17mc44]: ../../review/design/DES-083_evaluator_perspective_design.md#2-シーケンス-dlid-k8330d17mc44 "fec93ca5669b DLID-k8330d17mc44"
+[DLID-rt8ccytg75p2]: ../../review/design/DES-083_evaluator_perspective_design.md#41-evaluator-dlid-rt8ccytg75p2 "7f256b560722 DLID-rt8ccytg75p2"
+[DLID-dd5jby3vryxp]: ../../review/design/DES-083_evaluator_perspective_design.md#42-本体所見と評価を扱う仕事-dlid-dd5jby3vryxp "b15826f8d274 DLID-dd5jby3vryxp"
+[DLID-g58822ngf943]: ../../review/design/DES-083_evaluator_perspective_design.md#43-consult暫定措置-dlid-g58822ngf943 "f1155079c774 DLID-g58822ngf943"
+[DLID-kt9rd7s3hd19]: ../../review/design/DES-083_evaluator_perspective_design.md#6-script-dlid-kt9rd7s3hd19 "9a7e66659dad DLID-kt9rd7s3hd19"
+[DLID-dxmkn50sg9df]: ../../review/design/DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "37b7e0efc957 DLID-dxmkn50sg9df"
+[DLID-t7m65wsdcyk3]: ../../review/design/DES-083_evaluator_perspective_design.md#51-評価の結果evaluate_resultjson-dlid-t7m65wsdcyk3 "aab182d4785b DLID-t7m65wsdcyk3"
 [DLID-k2tbafyrt5gs]: ../../review/design/DES-083_evaluator_perspective_design.md#63-seal_resultpy---kind-evaluations-dlid-k2tbafyrt5gs "d85b28e2d6fe DLID-k2tbafyrt5gs"
-[des-083-test]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "c37c1fbdb4da DLID-hdjjeyq8ds5g"
-[des-061-file]: ./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k "e635994a2590 DLID-ygxj6xfs0h2k"
-[des-061-schema]: ./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944 "acc59316c8cb DLID-f40nzy2sq944"
+[DLID-hdjjeyq8ds5g]: ../../review/design/DES-083_evaluator_perspective_design.md#7-テスト設計-dlid-hdjjeyq8ds5g "3f5542ae9719 DLID-hdjjeyq8ds5g"
+[DLID-ygxj6xfs0h2k]: ./DES-061_forge_settings_file_design.md#21-ファイルの規約-dlid-ygxj6xfs0h2k "e635994a2590 DLID-ygxj6xfs0h2k"
+[DLID-f40nzy2sq944]: ./DES-061_forge_settings_file_design.md#22-スキーマの所有と衝突の回避-dlid-f40nzy2sq944 "acc59316c8cb DLID-f40nzy2sq944"
 [DLID-rg6pyvdzt9z1]: ../requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
-[DLID-54wxyg89kwrs]: ../../review/requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-54wxyg89kwrs]: ../../review/requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-gnajrnjxg8a2]: ../requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a4cf6f37e3d4 DLID-gnajrnjxg8a2"
 [DLID-ae2bp46ra1hh]: ../requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
 [DLID-brb6j4xfwzr3]: ../requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "712c78d4c514 DLID-brb6j4xfwzr3"

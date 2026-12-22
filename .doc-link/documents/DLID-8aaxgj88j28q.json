@@ -1,6 +1,6 @@
 {
-  "applied_hash": "0d51954b41057535da099d425fdfa7ba64fc651b73e67de621b5be633b7daf5a",
-  "content_hash": "0d51954b41057535da099d425fdfa7ba64fc651b73e67de621b5be633b7daf5a",
+  "applied_hash": "84720762ae6b681955fbdc301bb9e04d102a6f8a53b9d4616d5d651675531a30",
+  "content_hash": "84720762ae6b681955fbdc301bb9e04d102a6f8a53b9d4616d5d651675531a30",
   "doc_link_id": "DLID-8aaxgj88j28q",
   "keywords": [
     "差分開発",
@@ -9,15 +9,16 @@
     "仕様の適用者",
     "機械的な識別",
     "識別子",
-    "要件定義書",
-    "設計書",
-    "伝達"
+    "差分 feature",
+    "伝達",
+    "merge",
+    "実装者"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-025_additive_development_spec.md",
-  "purpose": "差分開発で新旧仕様が並行する間、並行状態の文書を機械的に識別し、仕様の適用者へ伝え、旧仕様の記述の扱いを定める要件定義書。",
+  "purpose": "差分開発で新旧仕様が並行する間、並行状態の文書を機械的に識別して仕様の適用者へ伝え、旧仕様を根拠にした誤判断を防ぐための要件。",
   "references": [
     {
       "check": {
@@ -25,12 +26,12 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
@@ -47,28 +48,22 @@
       "section_id": "DLID-en3j2psrybjm"
     },
     {
-      "content_hash": "6919640550321d2c61beb6616744a8d6776110a831288d3e2c572fc039f869f7",
-      "heading": "1.2 対象システムの性質",
-      "position": 3,
-      "section_id": "DLID-acmwf5b2jbvc"
-    },
-    {
       "content_hash": "75b7959d61a672b4ee76c75a1f946bbd54d097d1cddc0b0b445473bc962a0dc3",
       "heading": "1.1 なぜ機構が要るのか",
       "position": 2,
       "section_id": "DLID-trxcyjafh33t"
     },
     {
+      "content_hash": "90fd2c53435e0a13e2ff6de2be8e53f3e04e858178bb25dbfaa10898e5a3d996",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-m8j34mtfhp19"
+    },
+    {
       "content_hash": "97e73891d9fa127648090a2e23c874f5c87b7110b44cc32ffc758efba8766fd8",
       "heading": "並行状態の機械的な識別",
       "position": 9,
       "section_id": "DLID-p6k9tmr74b91"
-    },
-    {
-      "content_hash": "9abfdf79cb039ee65aedd7ab39b8bbfb8f89c69079a644b06e17eba74b7f307a",
-      "heading": "REQ-025 差分開発の仕組み 要件定義書",
-      "position": 0,
-      "section_id": "DLID-bamh1tbmy9yp"
     },
     {
       "content_hash": "a32cb6fc0e60e4bb8ab28e2f8caaf1e6180ef15684b6d0ff90592a399c3ad08f",
@@ -83,10 +78,10 @@
       "section_id": "DLID-64wz627rpww6"
     },
     {
-      "content_hash": "b1808bde8e0d50f133c8461de709b8b925a32d6bb13aa6c6d7b519e14d8c3723",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-m8j34mtfhp19"
+      "content_hash": "ad0ec0106e6ab09083a6b004cb6296259f06fbf9b63e2e8a3c76e32beec10c20",
+      "heading": "1.2 対象システムの性質",
+      "position": 3,
+      "section_id": "DLID-acmwf5b2jbvc"
     },
     {
       "content_hash": "c2dd32ed0f05d6616cd47e40135c6a8f48b9a1450c1bd452326cc6ac35acae03",
@@ -105,6 +100,12 @@
       "heading": "3.2 対象外（別途対応）",
       "position": 7,
       "section_id": "DLID-gx315g3rj5nc"
+    },
+    {
+      "content_hash": "e5c6bcfc521cc4351479661e7dfe7cbb9dafb500dc263378e6f01f410f6fc90d",
+      "heading": "REQ-025 差分開発の仕組み 要件定義書",
+      "position": 0,
+      "section_id": "DLID-bamh1tbmy9yp"
     },
     {
       "content_hash": "f729d3ee200400854be1a7f5397d1ac65bf3508cd02a56835ba0671bb3fe3ca0",
@@ -126,23 +127,23 @@
     }
   ],
   "summary": [
-    "実装完了まで旧仕様の文書を書き換えず、新旧 2 つの仕様が並行して存在する",
-    "並行状態は文書の内容や配置から分からないため、機構が必要である",
-    "用語として並行状態・旧仕様・仕様の適用者・実装者を定義する",
-    "仕様の適用者ごとに伝達の実現状況（実装は実現済み、レビューと上流の生成は未実現など）を示す",
-    "並行状態を機械可読な形で示す識別子は並行状態の期間だけ存在し、計画書は持たない",
-    "識別結果は状態だけを運び、適用者が取るべき行動を含めない",
-    "適用者は判断前に並行状態の文書の有無を知り、存在しない場合もそれが伝わる",
-    "並行状態にある範囲では旧仕様の記述は現在の仕様ではなく、矛盾の有無に関わらず置き換わる",
-    "識別できない場合は並行状態にないものとして扱わず、実装前に作業者へ伝える"
+    "差分開発では実装完了まで旧仕様の文書を書き換えず、新旧 2 つの仕様が並行する",
+    "並行状態の文書は、内容の解釈を要さず機械可読な識別子で示し、並行状態の間だけ存在させる",
+    "計画書は識別子を持たず、参照する要件定義書・設計書の識別子を辿って判定する",
+    "識別結果は状態だけを運び、適用者の行動は含めない",
+    "仕様の適用者へ判断前に伝達し、並行状態の文書が存在しない場合もそのことを伝える",
+    "実装・レビュー・上流の生成・merge の各適用者ごとに伝達の実現状況を整理している",
+    "並行状態の範囲では旧仕様の記述は現在の仕様ではなく、矛盾の有無に関わらず置き換わる",
+    "識別できない場合は並行状態にないものとして扱わず、失敗を作業者へ伝える",
+    "差分開発の判定条件・merge の手順・外部機構への伝達は対象外"
   ],
   "tasks": [
-    "差分開発の文書作成",
-    "差分開発の実装",
-    "差分開発の文書のレビュー",
-    "要件・設計・計画の上流生成",
-    "並行状態の識別・伝達の設計",
-    "並行状態を終える merge の作業"
+    "差分開発の要件定義書・設計書の作成",
+    "差分 feature の識別子の付与・除去",
+    "実装・レビュー・上流生成での並行状態の扱いの設計",
+    "並行状態を識別する script の実装",
+    "差分開発の merge 作業",
+    "旧仕様の記述の扱いの確認"
   ],
   "title": "REQ-025 差分開発の仕組み 要件定義書"
 }

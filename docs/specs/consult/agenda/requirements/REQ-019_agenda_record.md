@@ -24,7 +24,7 @@ doc_link_id: DLID-0868m80sm7hy
 
 ### 1.2 対象システムの性質 DLID-vzn4nrqrqnb7
 
-本機構は開発者が自分の端末で使う作業記録であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。ただし記録対象に機密情報が含まれうるため、その扱いは [機密情報の非記録][DLID-stghnyntygh4] で定める。
+本機構は開発者が自分の端末で使う作業記録であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。ただし記録対象に機密情報が含まれうるため、その扱いは [機密情報の非記録][DLID-stghnyntygh4] で定める。
 
 ## 2. 用語 DLID-f02tfrcmcj2z
 
@@ -194,8 +194,7 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 
 > 保存形式の選定（旧 TBD-001）・[AI が生成するのは判断の内容だけ][DLID-mpxqmkdqyk0g] の測定方法（旧 TBD-002）は HOW（設計判断）のため要件定義書から削除した。派生課題の切り出し可否（旧 TBD-005・決着: 別Issueへ）は本文書の外の決定であり、削除した。
 
-[spec-priorities-spec]: ../../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[req-021]: REQ-021_agenda_display.md "b4d607c6de08 DLID-hsj370z603x4"
+[req-021]: REQ-021_agenda_display.md "6210267fc2f9 DLID-hsj370z603x4"
 [DLID-3h0cxhatz7w5]: ../../requirements/REQ-017_consult_skill.md#提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5 "6cdd76bc3579 DLID-3h0cxhatz7w5"
 [DLID-yynrjazhvb1x]: ../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x "d68f74ce5293 DLID-yynrjazhvb1x"
 [DLID-9j1zv12z3263]: ../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計-dlid-9j1zv12z3263 "bfe41ecf483e DLID-9j1zv12z3263"
@@ -207,3 +206,4 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 [DLID-anc8xcrd30b5]: #保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5
 [DLID-w1fwjdysx0yb]: #呼び出し側からの受け取り方-dlid-w1fwjdysx0yb
 [DLID-5x3m6k1g1tct]: #個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct
+[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

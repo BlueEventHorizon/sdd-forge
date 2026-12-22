@@ -116,5 +116,5 @@ doc_link_id: { DLID }
 
 **メタデータ表・ステータス履歴節を持たない**。ADR の番号は H1 とファイル名にあり、決定日と状態の変遷は git 履歴が持ち、関連文書は本文中のリンクで足りる。文書単位の状態を持たないのは、置き換えが決定単位で起きるため、文書単位では部分的な変更を表せないからである。
 
-[adr-principles-spec]: adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
+[adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"

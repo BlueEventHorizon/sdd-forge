@@ -52,25 +52,12 @@ class ReviewSkillTest(unittest.TestCase):
             r"`flawed_premise` は、`confidence` / `fix_confident` の値に関わらず自動修正の対象にしない。常に提示する",
         )
 
-    def test_rule_gap_candidates_are_checked_and_confirmed_before_filing(self):
-        """ルールの不足の候補は、3 条件を確かめ、対象を直さず、起票の前に利用者へ確認する（DES-083 §7）。"""
-        start = self.step7.index("**ルールの不足の候補を控える**")
-        bullet = self.step7[
-            start : self.step7.index("\n   - **`flawed_premise`", start)
-        ]
-        self.assertIn("判定 3 条件", bullet)
-        self.assertIn("候補は対象を直さず、対応を要するものにも数えない", bullet)
-        self.assertIn("ルールの不足の候補があれば", self.step8)
-        self.assertIn("`--auto` でも確認する", self.step8)
-        self.assertIn("`/anvil:create-issue`", self.step8)
-        self.assertIn("承諾された候補だけ", self.step8)
-
     def test_terminal_judgement_uses_count_as_material_not_as_the_decision(self):
         self.assertIn("材料であって、判断そのものではない", self.step7)
         self.assertIn("本体が単独で打ち切らない", self.step7)
 
     def test_unfixable_open_findings_are_confirmed_with_the_user_before_ending(self):
-        """対応できるものが無い（ドロップ・位置未確定のみ）ときも、本体が単独で終えない（REQ-029 FNC-318）。"""
+        """対応できるものが無い（ドロップ・位置未確定のみ）ときも、本体が単独で終えない（REQ-029「レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる」）。"""
         start = self.step7.index("**対応できるものが無い**")
         bullet = self.step7[start : self.step7.index("- **残りが軽微**", start)]
         self.assertIn("AskUserQuestion", bullet)

@@ -83,7 +83,7 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 
 定量目標の**達成可否は運用・測定段階で初めて検証される**（負荷試験・プロファイリング・本番計測）。設計書は「どう達成を狙うか」の構造・方針を示すまでが責務であり、「達成を保証する」体裁で定量値を書くのは越権である。
 
-構造品質（責務分割・境界・依存方向）の定量化は別論点であり、そもそも数値化すべきでない。→ [spec_priorities_spec.md §3][spec-priorities-spec-3] 参照。
+構造品質（責務分割・境界・依存方向）の定量化は別論点であり、そもそも数値化すべきでない。→ [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] 参照。
 
 許容する記述・許容しない記述の具体例は §5.3。
 
@@ -184,14 +184,14 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 
 **承認の記録**: 要件定義書に無い設計を採るときの手続き（設計を止め、ユーザーへ説明し、承認を得る）は `/forge:start-design` が定める。本書が持つのは判定条件だけであり、判定は**当該節から承認を記録した ADR へのリンクがあるか**で行う。ADR への記録は `/forge:write-adr` が行う。ADR を作る対象・書き方は [adr_principles_spec.md][adr-principles-spec] に従う。記録の無い承認は承認として扱わない。
 
-**差分開発の場合**: 差分開発の設計書における「要件定義書」は、当該範囲の現在の仕様である**差分側の要件定義書**を指す（[additive_development_spec.md §2][additive-development-spec-2]）。設計だけが差分開発型で、差分側の要件定義書が無いときは、現在の要件定義書を指す。旧要件定義書に記載が無いことを根拠に、新規追加と判定しない。
+**差分開発の場合**: 差分開発の設計書における「要件定義書」は、当該範囲の現在の仕様である**差分側の要件定義書**を指す（[additive_development_spec.md §2][DLID-rx6fnkscmxnf]）。設計だけが差分開発型で、差分側の要件定義書が無いときは、現在の要件定義書を指す。旧要件定義書に記載が無いことを根拠に、新規追加と判定しない。
 
 要件の識別子の直書きの置き場と書き方は [design_method.md §2.4][dl-yrgrx8] が定める。要件からタスクまでの網羅性は計画書の検査で扱う。
 
-[requirement-principles-spec]: requirement_principles_spec.md "50ae36c7d841 DLID-8y2jh2y06761"
-[design-principles-spec]: design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
-[adr-principles-spec]: adr_principles_spec.md "5f9ccd6c8189 DLID-45wzpggz1set"
+[requirement-principles-spec]: requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
+[design-principles-spec]: design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
-[spec-priorities-spec-3]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
-[additive-development-spec-2]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "681e413eaa70 dl-yrgrx8"
+[DLID-2sm20c4wkebx]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
+[DLID-rx6fnkscmxnf]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
+[dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2c6f48ad8b9a dl-yrgrx8"

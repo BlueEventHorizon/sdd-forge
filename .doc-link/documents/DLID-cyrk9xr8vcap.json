@@ -1,24 +1,24 @@
 {
-  "applied_hash": "edc308b70e79a90cda32d3fcacbd069975882ce56a2866af5442e99b97f09b4b",
-  "content_hash": "edc308b70e79a90cda32d3fcacbd069975882ce56a2866af5442e99b97f09b4b",
+  "applied_hash": "211a407eb9d91303a5eae95894f1fefc176670b8ed12a746061fb45a865da1f5",
+  "content_hash": "211a407eb9d91303a5eae95894f1fefc176670b8ed12a746061fb45a865da1f5",
   "doc_link_id": "DLID-cyrk9xr8vcap",
   "keywords": [
-    "完全新規",
-    "純粋追加型",
-    "差分開発型",
+    "追加開発",
+    "差分開発",
     "フィーチャー",
-    "仕様の意味",
-    "不具合の修正",
-    "feature_type: temporary-feature",
+    "feature",
+    "純粋追加型",
+    "完全新規",
+    "merge",
     "旧仕様の置き換え",
-    "git worktree",
-    "merge"
+    "temporary-feature",
+    "worktree"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/additive_development_spec.md",
-  "purpose": "既存プロジェクトに機能を追加するときの開発型の判定、差分開発の実装期間中の扱い、実装完了後の仕様統合の手順を定める。",
+  "purpose": "既存プロジェクトに機能を追加する際の追加開発ワークフローについて、差分開発として feature を使うかの判定基準、旧仕様の置き換え、書き換え禁止の範囲、merge の手順を定義する。",
   "references": [
     {
       "check": {
@@ -92,12 +92,6 @@
       "section_id": "DLID-kxmx61r9qszx"
     },
     {
-      "content_hash": "4087656d391f8c81ab52a9019041a6fa5c9774e3596489f25d43ca9773d778ae",
-      "heading": "feature 不要の除外条件（両方を満たす場合のみ）",
-      "position": 12,
-      "section_id": "DLID-ewqgt5b9d55w"
-    },
-    {
       "content_hash": "40a08286844ca7d86354aab13b8790a8c3c03b9249fc5dc5930389ee905d0c78",
       "heading": "3.1 この制約は実装を縛らない",
       "position": 18,
@@ -110,16 +104,16 @@
       "section_id": "DLID-cayw8yhz7hdp"
     },
     {
-      "content_hash": "4dce0f16ffa4b67d335b93bc91dc4d36e66a91f46dc3f1547e3f1655cc055822",
-      "heading": "追加開発ワークフロー仕様",
-      "position": 0,
-      "section_id": "DLID-gaykhs6rgh9b"
-    },
-    {
       "content_hash": "5750cbe3b027b3edf5e5c2b568a7dc736de0688fb3e4b4e5f8260f38088ae455",
       "heading": "3. 実装期間中に書き換えないもの",
       "position": 17,
       "section_id": "DLID-hx0y9yd753zt"
+    },
+    {
+      "content_hash": "59cdda7651dc4f30c3bc2a3dc7e429113b3a5d82b4ddda9bd9748b9101d3ed41",
+      "heading": "追加開発ワークフロー仕様",
+      "position": 0,
+      "section_id": "DLID-gaykhs6rgh9b"
     },
     {
       "content_hash": "5c3a518d37d44d701128112be117de24f3d0a930e124889db71f536580819e0e",
@@ -144,12 +138,6 @@
       "heading": "2. 実装期間中の旧仕様の置き換え",
       "position": 13,
       "section_id": "DLID-rx6fnkscmxnf"
-    },
-    {
-      "content_hash": "9688447a7a66060548800c4361c83ed3643b31d3b0465315f89ed445715c77e5",
-      "heading": "1. 適用条件（いつ差分開発として feature を使うか）",
-      "position": 10,
-      "section_id": "DLID-7mman45bq4r2"
     },
     {
       "content_hash": "9b35a9d0db2bfeb6a92c8215754252869d98cffb139cab14f4956eb19b8de8da",
@@ -210,22 +198,40 @@
       "heading": "フィーチャー名が不要な場合",
       "position": 5,
       "section_id": "DLID-wmgtzjnwjb82"
+    },
+    {
+      "content_hash": "f49750dbb50b06190594950e2dee9a27e55105dbbfa4e5de37700d65b07013c8",
+      "heading": "1. 適用条件（いつ差分開発として feature を使うか）",
+      "position": 10,
+      "section_id": "DLID-7mman45bq4r2"
+    },
+    {
+      "content_hash": "fd1c13b6e9b92438bed5bdf42f8837596bc618e974f45ffa0e5ef73bf83a733c",
+      "heading": "feature 不要の除外条件（両方を満たす場合のみ）",
+      "position": 12,
+      "section_id": "DLID-ewqgt5b9d55w"
     }
   ],
   "summary": [
-    "フィーチャーを要件群の名前空間と定義し、既存仕様との関係から完全新規・純粋追加型・差分開発型を判定する。",
-    "要件定義書と設計書は個別に判定する。設計書だけが差分開発型になる場合もあり、該当文書に feature_type: temporary-feature を付ける。",
-    "仕様の意味の変更と、意味を変えない不具合修正を区別し、規模と質的レッドフラグによる除外条件を示す。",
-    "並行期間は、対象範囲の現在の仕様として差分開発側を扱う。旧仕様文書は更新せず、実装は新要件に従い隔離した作業コピーで行う。",
-    "設計は要件から組み立て、既存実装の修正・削除・統合・分割は実装戦略書で決める。",
-    "実装・レビュー・テストの完了後に、内容単位で旧仕様の齟齬を解消し、同一スコープの内容を移し、異なるスコープは分離したまま維持する。",
-    "merge は文書の物理的結合ではなく意味の統合であり、残す文書から一時マーカーを外し、/forge:update-db-specs で specs ToC を更新する。"
+    "フィーチャーは要件群を区別する名前空間であり、完全新規・純粋追加型・差分開発型の 3 つの型を文書の種別ごとに判定する",
+    "差分開発型は新旧 2 つの仕様が並行する時間軸を持つトランザクションである",
+    "feature の要否は仕様の意味が変わるかで判定し、不具合の修正は差分開発ではない",
+    "文書操作の形式や変更の名目では判定しない。規模と質的レッドフラグによる除外条件がある",
+    "実装期間中、差分開発側の文書が現在の仕様であり、置き換えに条件を付けない",
+    "差分開発の設計書は既存に合わせず要件から組み立てる",
+    "実装期間中は旧仕様の文書を書き換えず、実装は隔離した作業コピーで行う",
+    "merge は意味の統合であり、スコープが同じかで移す内容と分離したまま残す内容を仕分ける",
+    "merge の手順は前提確認、仕分け、旧仕様の改訂、追加側の後始末、ToC 再生成の順で進める",
+    "差分 feature 用 frontmatter の定義は frontmatter_format.md を正本とする"
   ],
   "tasks": [
-    "追加開発時に要件定義書・設計書の型とフィーチャーの配置を判断する",
-    "仕様変更と不具合修正を区別し、差分 feature を使うか判断する",
-    "差分開発の実装で現行仕様を判別し、旧文書を維持したまま隔離環境で作業する",
-    "実装完了後に新旧の仕様を統合し、追加文書の残存・削除と索引更新を行う"
+    "既存機能の変更・拡張で差分 feature を使うか判定する作業",
+    "要件定義書・設計書の型（完全新規・純粋追加型・差分開発型）を判定する作業",
+    "フィーチャー名の要否を決め、文書を配置する作業",
+    "差分開発の実装中に現在の仕様を判断する作業",
+    "追加開発の実装を隔離した作業コピーで進める作業",
+    "追加開発の完了後に旧仕様へ merge する作業",
+    "差分開発におけるレビュー・仕様の整合確認"
   ],
   "title": "追加開発ワークフロー仕様"
 }

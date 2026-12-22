@@ -18,7 +18,7 @@ evaluator は、所見を独立に検証し、誤った指摘を退け、本当�
 
 ## 対象システムの性質 DLID-gshdfxp6b0fm
 
-開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
+開発者が自分の端末で使う review 機構の一部であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。性能・可用性・運用性の定量目標は持たない。
 
 ## 用語 DLID-edczn12sms00
 
@@ -96,13 +96,13 @@ evaluator は判定した評価を渡す。渡し方・書き出す時機・終�
 
 終了の値で成否を表す仕組みは共通契約が定める（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。**evaluator が挙げうるエラー値は 1 つも無い。** 正常終了の `"0"` だけを渡す。
 
-evaluator が出会うエラーは、いずれも、エラー値を与える条件（[error_classification_spec.md][error-classification-spec] §5）を満たさない。
+evaluator が出会うエラーは、いずれも、エラー値を与える条件（[error_classification_spec.md §5][DLID-nz2dafpnaf34]）を満たさない。
 
-| エラーに見えるもの                  | なぜエラー値にしないか                                                                                                                   |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 所見が指す箇所が読めない            | **判定材料であり、エラーではない。** 指摘が成立しないことを意味するため、`invalid` または `misunderstanding` として評価できる（同 §2.1） |
-| 依頼・所見へ到達できない            | script が感知して失敗し、evaluator は始まらない（[evaluator の入力][DLID-bgse98q4gaj3]）                                                 |
-| target 種別に対応する文書が読めない | 原因が配置の破損（バグ）か実行環境の障害であり、原因ごとの値は作らない（同 §4）                                                          |
+| エラーに見えるもの                  | なぜエラー値にしないか                                                                                                                                                                  |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 所見が指す箇所が読めない            | **判定材料であり、エラーではない。** 指摘が成立しないことを意味するため、`invalid` または `misunderstanding` として評価できる（[error_classification_spec.md §2.1][DLID-1evp4g4x9qr1]） |
+| 依頼・所見へ到達できない            | script が感知して失敗し、evaluator は始まらない（[evaluator の入力][DLID-bgse98q4gaj3]）                                                                                                |
+| target 種別に対応する文書が読めない | 原因が配置の破損（バグ）か実行環境の障害であり、原因ごとの値は作らない（[error_classification_spec.md §4][DLID-y2v68yz00rhw]）                                                          |
 
 **失敗しないという意味ではない。** 書けない異常終了（落ちた・黙って終えた・起動に失敗した）は起こりうる。それは終了の値が取れないことで表され、値を定義して申告するものではない（[REQ-029 終了の値で結果の成否を表す][DLID-54wxyg89kwrs]）。
 
@@ -127,22 +127,24 @@ evaluator は依頼と、reviewer が返した所見を読む。専用の入力�
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | メタ観点 5 項目（[evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60]）のうち、evaluator が実際に実行できるかは未検証。実効性の検証は実装後に行う | 実装後 |
 
-[req-029]: REQ-029_review_exchange.md "eee45518689d DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "a070d1921bd6 DLID-5vrs9fnet7de"
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
-[spec-priorities-spec]: ../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[DLID-e5f36xyzh6me]: REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "7467b290f991 DLID-e5f36xyzh6me"
+[DLID-e5f36xyzh6me]: REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
 [DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
 [DLID-yx9mk48pma60]: #evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60
-[DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "df553f2e136f DLID-a2ppgaywcmds"
+[DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "ca22862195e7 DLID-a2ppgaywcmds"
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
 [DLID-4cwy5kqnhnv0]: #evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0
 [DLID-ydyn01vdpd85]: #evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85
 [DLID-q8epb0ynrd23]: REQ-029_review_exchange.md#finding_id-は-script-が採番する-dlid-q8epb0ynrd23 "9ee40ec5129d DLID-q8epb0ynrd23"
-[DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "38026bb062d4 DLID-54wxyg89kwrs"
+[DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-x4jjtafe7tcd]: REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "f05e9d1939ac DLID-x4jjtafe7tcd"
-[DLID-tgyfygv11b5m]: REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "43b327c83d9d DLID-tgyfygv11b5m"
+[DLID-tgyfygv11b5m]: REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
 [DLID-bgse98q4gaj3]: #evaluator-の入力-dlid-bgse98q4gaj3
 [DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
 [DLID-ef3qz6ph0ewg]: REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-hawzjn9swphd]: ../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd "5eb2255ad7ea DLID-hawzjn9swphd"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-nz2dafpnaf34]: ../../../../plugins/forge/docs/error_classification_spec.md#5-値を足すときの問い-dlid-nz2dafpnaf34 "d0604ce767aa DLID-nz2dafpnaf34"
+[DLID-1evp4g4x9qr1]: ../../../../plugins/forge/docs/error_classification_spec.md#21-エラーではないもの-判定できるもの-dlid-1evp4g4x9qr1 "c5e8f59f025d DLID-1evp4g4x9qr1"
+[DLID-y2v68yz00rhw]: ../../../../plugins/forge/docs/error_classification_spec.md#4-原因-dlid-y2v68yz00rhw "1107e9dc2a17 DLID-y2v68yz00rhw"

@@ -33,7 +33,7 @@ Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read し�
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py`
    - `${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md`
 
-**条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、reviewer が差分・ブランチ対象を自分で確定し、所見を書き出す script を呼ぶために必要だからです（これを外すと差分・ブランチ対象のレビューも所見の書き出しも成立しません）。
+**条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、所見を書き出す script を呼び、持ち分の変更の経緯を読み取りの git 操作で確かめるために必要だからです（これを外すと所見の書き出しが成立しません）。
 
 不足ごとに `axis` / `detail` / `remedy` を持つ要素を `missing` へ追加します。全条件を満たす場合だけ `{"available": true, "missing": [], "retains_context": false}` を返します。
 

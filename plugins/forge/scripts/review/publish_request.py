@@ -27,10 +27,10 @@
 
 Usage:
     python3 publish_request.py PROJECT_ROOT \\
-        [--paths P [P ...]] [--base-branch B] [--diff] \\
-        [--references R [R ...]] [--focus-file F] [--scope-file S]
+        --paths P [P ...] [--references R [R ...]] [--focus-file F] [--scope-file S]
 
-    ``--paths`` / ``--base-branch`` / ``--diff`` は 1 つ以上を、渡した順に ``targets`` へ並べる。
+    ``--paths`` は 1 つ以上を、渡した順に ``targets`` へ並べる。対象は本体が列挙したファイルであり、
+    差分やブランチの指定は依頼に載せない。
 """
 
 import argparse
@@ -47,16 +47,11 @@ FIRST_ROUND = 1
 
 
 class _TargetAction(argparse.Action):
-    """``--paths`` / ``--base-branch`` / ``--diff`` を、渡された順に 1 つの配列へ積む。"""
+    """``--paths`` を、渡された順に 1 つの配列へ積む。"""
 
     def __call__(self, parser, namespace, values, option_string=None):
         targets = list(getattr(namespace, self.dest, None) or [])
-        if self.const == "paths":
-            targets.append({"paths": list(values)})
-        elif self.const == "base_branch":
-            targets.append({"base_branch": values})
-        else:
-            targets.append({"diff": {}})
+        targets.append({"paths": list(values)})
         setattr(namespace, self.dest, targets)
 
 
@@ -77,9 +72,7 @@ def _validate(args):
     """入力の誤りを理由の一覧で返す。無ければ空配列。"""
     errors = []
     if not args.targets:
-        errors.append(
-            "target が 1 つもありません（--paths / --base-branch / --diff のいずれかが必要）"
-        )
+        errors.append("target が 1 つもありません（--paths が必要）")
     for target in args.targets or []:
         bad = review_common.non_absolute(target.get("paths", []))
         if bad:
@@ -144,15 +137,7 @@ def cmd_publish(args):
 def build_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("project_root")
-    parser.add_argument(
-        "--paths", nargs="+", action=_TargetAction, const="paths", dest="targets"
-    )
-    parser.add_argument(
-        "--base-branch", action=_TargetAction, const="base_branch", dest="targets"
-    )
-    parser.add_argument(
-        "--diff", nargs=0, action=_TargetAction, const="diff", dest="targets"
-    )
+    parser.add_argument("--paths", nargs="+", action=_TargetAction, dest="targets")
     parser.add_argument("--references", nargs="+", action="extend")
     parser.add_argument("--focus-file")
     parser.add_argument("--scope-file")

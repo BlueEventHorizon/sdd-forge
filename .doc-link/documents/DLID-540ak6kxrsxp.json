@@ -1,21 +1,22 @@
 {
-  "applied_hash": "83877aa6a3b5250c6a1b872f4514602c0fdd8a9515ceb9f545fdeaa83dab4e47",
-  "content_hash": "83877aa6a3b5250c6a1b872f4514602c0fdd8a9515ceb9f545fdeaa83dab4e47",
+  "applied_hash": "60616a828da37872f530647b5d6f1dcb51a059a1a63085c54e2f1f241f7edb6f",
+  "content_hash": "60616a828da37872f530647b5d6f1dcb51a059a1a63085c54e2f1f241f7edb6f",
   "doc_link_id": "DLID-540ak6kxrsxp",
   "keywords": [
     "実装戦略書",
+    "plan-strategist",
     "差分開発",
     "計画書",
     "フェーズ",
     "既存実装",
-    "plan-strategist",
-    "additive_development_spec"
+    "旧仕様",
+    "{feature}_strategy.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/strategy_principles_spec.md",
-  "purpose": "実装戦略書の定義・責務と、計画書との線引き、差分開発で既存実装をどう扱うかの原則を定める汎用原則。",
+  "purpose": "実装戦略書の定義と作成原則を定める。誰が書く場合にも当たる汎用原則で、計画書との線引きと差分開発での既存実装の扱い方を示す。",
   "references": [
     {
       "check": {
@@ -59,16 +60,16 @@
   ],
   "sections": [
     {
-      "content_hash": "0432eb012fe2bcd38ffbbeff0a8ad3718fc7c7ebfd0e342abf4b01191141b8d8",
-      "heading": "差分開発で最も難しいこと",
-      "position": 3,
-      "section_id": "DLID-jzfkn19jkack"
-    },
-    {
       "content_hash": "1bad6db5169c516c422eb30edfd0896040f99e451bd2c1169f532a72bc8b3e70",
       "heading": "追加開発ワークフローとの関係",
       "position": 6,
       "section_id": "DLID-x4sk8dy3bxgq"
+    },
+    {
+      "content_hash": "3e20c51dabce7b16b382afcbe75fcf3624d1d588b41a0dc2801e3b03cbd8a689",
+      "heading": "差分開発で最も難しいこと",
+      "position": 3,
+      "section_id": "DLID-jzfkn19jkack"
     },
     {
       "content_hash": "55c1a47f526f387de8dd90092c9b8bff238d0008ba642392db5e2461abd8eb03",
@@ -83,13 +84,7 @@
       "section_id": "DLID-xqv8kaw9twzn"
     },
     {
-      "content_hash": "d857a8176def70f2a4154344ac7e5548d71fc59dd2cbbf1b1ca79ef9b22fc235",
-      "heading": "対象は実装であって旧仕様の文書ではない",
-      "position": 5,
-      "section_id": "DLID-0g84f9zw6dkw"
-    },
-    {
-      "content_hash": "dc2c823f6eabc27a7ca703056074798c2e64f0b10b1cd489652a992fe1408149",
+      "content_hash": "9be98302bafc622b586fb64785a8b8940aeac55468e3d3f5382edac297bd6ba9",
       "heading": "実装戦略書 作成原則",
       "position": 0,
       "section_id": "DLID-fwyy5a0yrjzb"
@@ -99,21 +94,28 @@
       "heading": "計画書との線引き",
       "position": 2,
       "section_id": "DLID-9vrrxypvrb4q"
+    },
+    {
+      "content_hash": "eab1fc08386b8a057d3976b6999c097bb5cd0ab97194ec25f9e90b5506fcf04d",
+      "heading": "対象は実装であって旧仕様の文書ではない",
+      "position": 5,
+      "section_id": "DLID-0g84f9zw6dkw"
     }
   ],
   "summary": [
-    "実装戦略書の定義: 責務・設計への依存・書かないもの・存在期間",
-    "計画書との線引き: フェーズ単位の順序とタスク単位の実行可能性",
-    "差分開発で最も難しいこと: 既存と反する・新規に加わる・微妙に変わるもの",
-    "手順で縛らず、惰性で修正で済ませず設計に従う",
-    "戦略の突き合わせ対象は既存の実装であり旧仕様の文書ではない",
-    "追加開発ワークフローから受ける制約"
+    "実装戦略書の責務・設計への依存・次工程との関係・書かないもの・存在期間",
+    "実装戦略書（フェーズ単位の順序）と計画書（タスク単位の実行可能性）の線引き",
+    "差分開発で既存と反するもの・新規に加わるもの・微妙に変わったものの扱い",
+    "扱いを条件表で縛らず、惰性で修正で済ませず、設計から導けるものは設計に従う",
+    "差分開発の戦略が突き合わせる相手は既存の実装であり旧仕様の文書ではないこと",
+    "追加開発ワークフロー規範から戦略書が受ける制約"
   ],
   "tasks": [
     "実装戦略書の作成",
-    "差分開発の実装方針の策定",
-    "計画書作成前の戦略確認",
-    "実装戦略書のレビュー"
+    "plan-strategist の策定",
+    "差分開発の実装計画",
+    "計画書との役割分担の確認",
+    "既存実装の修正・削除・統合・分割の判断"
   ],
   "title": "実装戦略書 作成原則"
 }

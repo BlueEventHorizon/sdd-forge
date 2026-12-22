@@ -70,7 +70,7 @@ flowchart TB
 
 #### Agent にする理由 DLID-c3rab2dbaja6
 
-ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス][reference] §1 の不具合の記録）。
+ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス §1][DLID-xze5hwxba0p2] の不具合の記録）。
 
 隔離が要る処理はカスタム Agent にする（[Claude Code 作成ガイド][authoring-guide]）。ADR ライターは、次の 2 つに当たる。
 
@@ -89,9 +89,9 @@ Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
-置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md][deterministic-generation-spec] §6）。先例の `plan-strategist` も、戦略書を直接書く。
+置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。先例の `plan-strategist` も、戦略書を直接書く。
 
-節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（同 §7）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（`review_criteria_design.md` の「ADR 運用」）が担う。
+節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md §7][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
 
 #### 返すのは判定だけにする DLID-h20h4aefv57b
 
@@ -357,10 +357,12 @@ sequenceDiagram
 
 該当なし。
 
-[reference]: ../../../rules/plugin_claude_code_reference.md "c78f488a3ced DLID-d384sm5xwctj"
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "618a93ce7c91 DLID-1585cw3yt8pa"
-[deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
+[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "fbe6842a4ed6 DLID-1585cw3yt8pa"
 [des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
 [req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
 [DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"
+[DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
+[DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
+[DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "2f3bd9d63e3e DLID-0zyw4hj937y9"

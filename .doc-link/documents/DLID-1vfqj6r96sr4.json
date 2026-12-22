@@ -1,24 +1,23 @@
 {
-  "applied_hash": "80af149023db24f3af237f6e6b6e1740bc1406626298ab82e46999362c791e97",
-  "content_hash": "80af149023db24f3af237f6e6b6e1740bc1406626298ab82e46999362c791e97",
+  "applied_hash": "b84a37a947ade79b78b57fdf62c89873937adbe4ac0c54ddde8fa972d1a4799c",
+  "content_hash": "b84a37a947ade79b78b57fdf62c89873937adbe4ac0c54ddde8fa972d1a4799c",
   "doc_link_id": "DLID-1vfqj6r96sr4",
   "keywords": [
     "コンテキスト収集",
     "仕様書調査",
     "実装ルール調査",
     "既存コード調査",
-    "return value",
+    "オーケストレータ",
+    "汎用 agent",
     "query-db-specs",
     "query-db-rules",
-    "Grep",
-    "Glob",
-    "自己完結"
+    "return value"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-013_context_gathering_design.md",
-  "purpose": "forge の create-* スキルが使うコンテキスト収集タスク（仕様書調査・実装ルール調査・既存コード調査）の種類・出力・agent への指示方式を定める仕様。",
+  "purpose": "forge の create-* スキルが使うコンテキスト収集タスク（仕様書調査・実装ルール調査・既存コード調査）の仕様を定める設計書。",
   "references": [
     {
       "check": {
@@ -26,12 +25,64 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "DES-010_create_skills_orchestrator_design.md",
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m",
       "source_section_id": null,
       "target_doc_id": "DLID-s1ds8dcyfn7p",
-      "target_section_id": null
+      "target_section_id": "DLID-8k06jb24sm0m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": "DLID-ecx9m53ymvs3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#3-共通コンテキスト収集フレームワーク-dlid-594p7wtejzgg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": "DLID-594p7wtejzgg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#33-既存コード収集-agent-の指示方式-dlid-xjfj833rxmmz",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": "DLID-xjfj833rxmmz"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#4-スキル別設計-dlid-jsc1res7bbed",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": "DLID-jsc1res7bbed"
     },
     {
       "check": {
@@ -40,7 +91,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md#参照文書の自己完結性-dlid-svjw8ytshy64",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -53,7 +104,7 @@
         "scope": "docs/specs/start-implement/design"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../start-implement/design/DES-088_start_implement_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f8gem0wa3ac4",
@@ -68,47 +119,46 @@
       "section_id": "DLID-jh3wrycz00ap"
     },
     {
-      "content_hash": "859de5dfea8350dc330c83b924c23c89c56a570685504f35122a8bf0acccd752",
-      "heading": "4. agent への指示",
-      "position": 4,
-      "section_id": "DLID-rq3pqqvfszw5"
-    },
-    {
-      "content_hash": "8d19cef965bbf1b19f11448806b35cf358d43390c76aacbd2ec46ed8345c8850",
+      "content_hash": "206f756f5e5a1fb1c67c0b8bbc58ee2ae4c9c3b2d5b8c8b80662f9d06ca77604",
       "heading": "3. スキル別タスク適用マトリクス",
       "position": 3,
       "section_id": "DLID-r3707pgmaj3v"
     },
     {
-      "content_hash": "b837732dc72e3eb08b70256de439248b0d196902914255f2dcaac0dec05b5414",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-d17p2rv2vwvs"
+      "content_hash": "485a43c08d93e66a1e51cee396c19fd8d4465f038c8ed27790db2b6749a0ad52",
+      "heading": "4. agent への指示",
+      "position": 4,
+      "section_id": "DLID-rq3pqqvfszw5"
     },
     {
-      "content_hash": "d983b9171ff8c7e01bda48b9b626bbdc6d6f68436e8017c70b24c08b78862511",
+      "content_hash": "816b80095e5f2d91fb5f50a2e0dfff8e6c34d6883af0c5d741327ea20319bf8e",
       "heading": "DES-013 コンテキスト収集タスク仕様",
       "position": 0,
       "section_id": "DLID-mq8v1rvrpd30"
+    },
+    {
+      "content_hash": "e55bb5061e91b80fb8af29043cf3582a51d231fcf3cf4d7d6b32c5f4d6308f56",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-d17p2rv2vwvs"
     }
   ],
   "summary": [
-    "コンテキスト収集は文書検索と既存コードの探索の 2 種類",
-    "文書検索に Agent を挟まず、Skill ツールで直接呼ぶ",
-    "既存コードの探索結果は return value で受け、中間ファイルを使わない",
-    "失敗時は後続工程へ進まず、利用者に報告して指示を待つ",
+    "コンテキスト収集は文書検索と既存コード探索の 2 種類",
+    "文書検索はオーケストレータが query-db-specs / query-db-rules を直接呼ぶ",
+    "既存コード探索は汎用 agent の return value で受け取る",
+    "失敗時は後続へ進まず利用者に報告して指示を待つ",
     "タスク一覧: 仕様書調査・実装ルール調査・既存コード調査",
-    "agent の bullet list の行形式と、見出し・件数上限は各 SKILL.md が確定すること",
+    "agent の bullet list の形式",
     "スキル別の適用マトリクスは DES-010 を正本とする",
     "agent への指示は検索目的・検索手段・出力契約の 3 要素",
-    "agent は prompt だけで自己完結して動作する"
+    "agent は prompt だけで自己完結し、セッションディレクトリを渡さない"
   ],
   "tasks": [
-    "create-* スキルのコンテキスト収集の変更",
-    "既存コード収集 agent の prompt テンプレート作成",
-    "仕様書調査・実装ルール調査の呼び出し設計",
-    "収集失敗時の扱いの確認",
-    "start-design / start-plan / start-requirements のレビュー"
+    "create-* スキルのコンテキスト収集の設計・変更",
+    "既存コード収集 agent の prompt 作成",
+    "start-design / start-plan / start-requirements の調査工程の確認",
+    "文書検索失敗時の扱いの確認"
   ],
   "title": "DES-013 コンテキスト収集タスク仕様"
 }

@@ -189,7 +189,7 @@ class AgentReviewTest(unittest.TestCase):
             self.assertNotIn(marker, self.agent)
 
 
-# 種別ごとの、上乗せする観点文書と内蔵規範（REQ-027 FNC-308）
+# 種別ごとの、上乗せする観点文書と内蔵規範（REQ-027「target 種別ごとに扱う文書」）
 COMMON_DOCS = (
     "review_criteria_generic.md",
     "review_priorities_spec.md",
@@ -315,8 +315,6 @@ class ReviewerDefinitionTest(unittest.TestCase):
             "加えて",  # focus は通常のレビューへの加算
             "自己検証",
             "規約が見当たらない",
-            "削除とリネーム",
-            "旧パスを指す参照",
             "失効した棄却理由",  # ADR の棄却理由
             "比例性",
             "`advisor` ツールを呼ばない",

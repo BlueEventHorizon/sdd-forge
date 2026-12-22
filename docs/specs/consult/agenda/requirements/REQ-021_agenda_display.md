@@ -12,7 +12,7 @@ agenda 機構（データ保存層、[agenda:REQ-019][req-019]）が保持する
 
 ### 1.1 対象システムの性質 DLID-g22r7ashxvjs
 
-本機構は開発者が自分の端末で使う作業記録であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md][spec-priorities-spec] §10.1 の「上記いずれにも該当しない」に該当する）。
+本機構は開発者が自分の端末で使う作業記録であり、外部公開・本番運用・個人情報の保持を伴わない（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
 
 ### 1.2 用語 DLID-yvvtp14pscfz
 
@@ -79,13 +79,15 @@ AI が状態を知るために、人間向けの提示物を読む必要がな�
 
 ## 5. 未確定事項 DLID-g93e2ykran8s
 
-| ID      | 内容                         | 解決方法                                                                                                                     |
-| ------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| TBD-001 | 提示の具体的な形式・生成方式 | **決着**: HTML を採用する。[agenda:DES-077][des-077] の §2.1 は形式の選定理由、§3・§4 はテンプレートの構造と更新方式を定める |
+| ID      | 内容                         | 解決方法                                                                                                                                                                      |
+| ------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TBD-001 | 提示の具体的な形式・生成方式 | **決着**: HTML を採用する。[agenda:DES-077 §2.1][DLID-ckyqfkz34eb2] は形式の選定理由、[§3][DLID-gmcgrtf5m2js]・[§4][DLID-x0zexe72k996] はテンプレートの構造と更新方式を定める |
 
-[req-019]: REQ-019_agenda_record.md "dfa47f1a626c DLID-0868m80sm7hy"
+[req-019]: REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
 [DLID-f02tfrcmcj2z]: REQ-019_agenda_record.md#2-用語-dlid-f02tfrcmcj2z "c9649dcdd71b DLID-f02tfrcmcj2z"
-[spec-priorities-spec]: ../../../../../plugins/forge/docs/spec_priorities_spec.md "e64643c0cec4 DLID-f9ny9e932trv"
-[des-077]: ../design/DES-077_agenda_display_design.md "0e895f72d12a DLID-8s8p9ah1hyry"
 [DLID-anc8xcrd30b5]: REQ-019_agenda_record.md#保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5 "01c72b09c1ea DLID-anc8xcrd30b5"
 [DLID-kr6q98nabe64]: #提示と記録の一致-dlid-kr6q98nabe64
+[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-ckyqfkz34eb2]: ../design/DES-077_agenda_display_design.md#21-html-の採用理由-dlid-ckyqfkz34eb2 "7db53f6fea16 DLID-ckyqfkz34eb2"
+[DLID-gmcgrtf5m2js]: ../design/DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js "bf81ec519587 DLID-gmcgrtf5m2js"
+[DLID-x0zexe72k996]: ../design/DES-077_agenda_display_design.md#4-表示の更新方式自動追従-dlid-x0zexe72k996 "1c2ab5e9f6c1 DLID-x0zexe72k996"

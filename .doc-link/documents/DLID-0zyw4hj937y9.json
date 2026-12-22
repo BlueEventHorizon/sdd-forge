@@ -1,22 +1,24 @@
 {
-  "applied_hash": "b593433782513782f2d6b4f3c5a4186d1c855992695bf8d2ffaa8058d67182be",
-  "content_hash": "b593433782513782f2d6b4f3c5a4186d1c855992695bf8d2ffaa8058d67182be",
+  "applied_hash": "2f3bd9d63e3e9b37a4d00d25bab3e66b829f8f3e10b255dae48817a52be283fd",
+  "content_hash": "2f3bd9d63e3e9b37a4d00d25bab3e66b829f8f3e10b255dae48817a52be283fd",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "design レビュー",
-    "レビュー基準",
+    "design レビュー基準",
     "SSOT参照",
+    "チェック順",
     "temporary-feature",
     "doc_status",
     "ADR",
-    "P1 P2 P3",
-    "review_priorities_spec.md"
+    "What/How 境界",
+    "spec_design_boundary_spec.md",
+    "design_principles_spec.md",
+    "valid"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_design.md",
-  "purpose": "design レビューで照合する委譲先文書の一覧、チェック順、判定ルールを定め、ルールの追加を求める Issue の 3 条件を示す。",
+  "purpose": "design レビューで、設計書を照合する委譲先規範文書の一覧・チェック順・追加 feature や ADR の扱い・所見ごとの評価の付け方を定め、判断は持たず参照先を示す。",
   "references": [
     {
       "check": {
@@ -124,6 +126,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 25,
+      "recorded_path": "../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
+      "target_section_id": "DLID-axndvsqatjb8"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/document_style_guide.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -147,6 +162,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
       "target_section_id": "DLID-66d72jzybx1j"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 22,
+      "recorded_path": "../document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-01xd440jn190"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 23,
+      "recorded_path": "../document_style_guide.md#9-用語-dlid-dgkks0jxv46c",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-dgkks0jxv46c"
     },
     {
       "check": {
@@ -176,6 +217,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/frontmatter_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 27,
+      "recorded_path": "../frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-jtc4qnjwbdxf",
+      "target_section_id": "DLID-k0zm5s43evq4"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/review_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -195,7 +249,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -212,6 +266,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-dg3kght5a0w7"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 24,
+      "recorded_path": "../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-bqrt4frqaxj4"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 26,
+      "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "dl-wkj9ww"
     },
     {
       "check": {
@@ -238,6 +318,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-h9h90g9wcy8f",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 20,
+      "recorded_path": "../spec_design_boundary_spec.md#3-カテゴリ別ガイド-dlid-hfsjyr16jnhr",
+      "source_section_id": null,
+      "target_doc_id": "DLID-h9h90g9wcy8f",
+      "target_section_id": "DLID-hfsjyr16jnhr"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_design_boundary_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 21,
+      "recorded_path": "../spec_design_boundary_spec.md#5-グレーゾーン許容範囲-dlid-vnhcmf5afb17",
+      "source_section_id": null,
+      "target_doc_id": "DLID-h9h90g9wcy8f",
+      "target_section_id": "DLID-vnhcmf5afb17"
     },
     {
       "check": {
@@ -281,53 +387,47 @@
   ],
   "sections": [
     {
-      "content_hash": "3b95e0d763eb003c637750ddd7f10b24658a55fafc40e2c7e99a9de53ede686a",
-      "heading": "1. SSOT参照",
-      "position": 1,
-      "section_id": "DLID-ewtb84tz9xk9"
-    },
-    {
-      "content_hash": "65f1fb765c33d463e1af88b142cfa717e6ed53c6b89e53df4a154dacb81ed962",
+      "content_hash": "45904adca00e51fa720239b656ae6301c3ad83393ab3bf29b0915cd987cc10a1",
       "heading": "design レビュー基準",
       "position": 0,
       "section_id": "DLID-nn6q8w6wjj17"
     },
     {
-      "content_hash": "86d8aa96ba90af1ec7c2db8be98b216e67a84317c9733523ed3448bc0902dfca",
-      "heading": "ルールの追加を求める Issue の 3 条件",
-      "position": 4,
-      "section_id": "DLID-4zngvb3407g1"
-    },
-    {
-      "content_hash": "8f08ce01138bb45e34eccf5d84d61aebf85383970efaa97c55fb10025226a46f",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-e7ps4egzqzbe"
-    },
-    {
-      "content_hash": "efd731e82ace1be76e522ca981210075279e77f1f9a822600ea7339abc5f3892",
+      "content_hash": "4d2a3c7b849630b942b5c51dd4071ba39963fe54c58e00e6c9af20eba3f1e6e2",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-m1g06w2rhhgp"
+    },
+    {
+      "content_hash": "77ebf9652faae08ff0f30e74c22d868eba485bf8038dc6d2a37f3e265e283182",
+      "heading": "1. SSOT参照",
+      "position": 1,
+      "section_id": "DLID-ewtb84tz9xk9"
+    },
+    {
+      "content_hash": "83d9dfafccc60b8b0958761984ac3866654cd4983dc9ddef165e8014e27a7735",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-e7ps4egzqzbe"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "SSOT 参照: P1 は spec_design_boundary_spec.md、design_principles_spec.md、design_method.md など",
-    "P2 は target 内部と関連要件定義書の矛盾、P3 は spec_priorities_spec.md",
-    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "P1 の委譲先: spec_design_boundary_spec.md、design_principles_spec.md、design_method.md、adr_format.md ほか",
     "追加 feature 文書は feature_type: temporary-feature の frontmatter を照合する",
-    "ADR 運用: adr_format.md の構成と否決の書き方を確認する",
-    "P2 の除外規定: 追加 feature と doc_status の扱い",
-    "判定ルール: 規範違反は valid、規定なしは invalid、グレーゾーンは invalid",
-    "ルールの追加を求める Issue の 3 条件"
+    "文書参照は document_style_guide.md の文書参照記法と関連文書セクションの規定と照合する",
+    "ADR を含む場合は adr_format.md と adr_principles_spec.md で構成と否決の扱いを確認する",
+    "P2 は target 内部と関連要件定義書の矛盾検出。追加 feature と doc_status の除外規定がある",
+    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "判定ルール: 規範違反と規定無しの実在問題は valid、許容範囲内は invalid、判断困難は confidence を低くして valid"
   ],
   "tasks": [
     "設計書のレビュー",
     "ADR のレビュー",
-    "design レビュー基準の改訂",
-    "review_packet の構築",
-    "ルールの追加を求める Issue 候補の判定"
+    "design レビュー基準の保守",
+    "追加 feature 設計書の判定と矛盾検出",
+    "レビュー所見の valid / invalid 評価の判定"
   ],
   "title": "design レビュー基準"
 }

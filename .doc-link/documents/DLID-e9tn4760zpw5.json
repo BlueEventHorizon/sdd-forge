@@ -1,23 +1,22 @@
 {
-  "applied_hash": "2c69a475b644fd7ada7592b36d269839cfb1c7e2dc425dff851328e524ff3868",
-  "content_hash": "2c69a475b644fd7ada7592b36d269839cfb1c7e2dc425dff851328e524ff3868",
+  "applied_hash": "72796b5275a04a04957de444d26a31ade63614a30ac5dd82db21791c94fad70e",
+  "content_hash": "72796b5275a04a04957de444d26a31ade63614a30ac5dd82db21791c94fad70e",
   "doc_link_id": "DLID-e9tn4760zpw5",
   "keywords": [
-    "uxui レビュー基準",
+    "uxui レビュー",
     "Apple HIG",
     "デザインシステム",
-    "SSOT 参照",
-    "チェック順",
-    "P1 P2 P3",
-    "THEME CMP SCR UXEVAL",
+    "review_priorities_spec",
+    "document_style_guide",
+    "フォールバック",
     "判定ルール",
-    "フォールバック"
+    "P1 P2 P3"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_uxui.md",
-  "purpose": "UI/UX 文書（THEME / CMP / SCR / UXEVAL / 設計書内 UI 設計）を forge:review でレビューするときの、照合先、チェック順、所見の判定ルールを示す基準文書。主要 SoT は暫定の代替を使う。",
+  "purpose": "UI/UX 関連文書のレビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める基準。専用 SoT が未整備のため暫定の代替を使う。",
   "references": [
     {
       "check": {
@@ -53,7 +52,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
@@ -73,6 +72,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "dl-wkj9ww"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -83,6 +95,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-2sm20c4wkebx"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-5qwy79z8q3p1"
     }
   ],
   "sections": [
@@ -93,46 +131,40 @@
       "section_id": "DLID-vymdmf5grfz6"
     },
     {
-      "content_hash": "53c87afae04cd882b412bf0be87623bcf7bb33ed2d918f917b791105f5083adf",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-9vhfq2kspkkw"
-    },
-    {
-      "content_hash": "bbc52239c172367c362805f7229e88b448a0d42f03cb5f92a4ffd07946d98049",
+      "content_hash": "5f55b3ce3fa10cd8e7e43f9ca846a561e182fee90d818c0a08512707b39efa99",
       "heading": "uxui レビュー基準",
       "position": 0,
       "section_id": "DLID-j336y8qdsy3k"
     },
     {
-      "content_hash": "bf308c32795840f124b99d8aa983a91b5e8fa4a5b35b8dbe86985822ab7e646a",
+      "content_hash": "8d57f4fe4d99434ddcd30b6c3c1619db3cd41978da88d36184118cef787c10bb",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-h91yy7cte039"
     },
     {
-      "content_hash": "cfa9b62aa59669630d9c5a343d13522a3c1e37a29da69deb7f270ecf3b06b28d",
-      "heading": "ルールの追加を求める Issue の 3 条件",
-      "position": 4,
-      "section_id": "DLID-g55zarnetzfj"
+      "content_hash": "d4776197bab76cb49be4158dee77308c54885ea0dad8e1e94d9e230e30c941c1",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-9vhfq2kspkkw"
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
-    "uxui 専用の主要 SoT は当面未整備のため、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
-    "P1 で照合する委譲先（Apple HIG の URL、プロジェクト固有のデザインシステム規約、document_style_guide.md）",
-    "チェック順: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
-    "P2 の対象（デザイントークン・コンポーネント仕様・画面要件・インタラクション規定の相反記述）",
-    "P3 の判定（spec_priorities_spec.md を参照し、より少ない要素で同じ目的を達成できる代替案の有無）",
-    "所見の判定ルール表（valid / invalid の評価、fix_confident、confidence の扱い）",
-    "ルールの追加を求める Issue の 3 条件（該当規定なし、再発性または客観性、明文化可能粒度）"
+    "SoT は review_priorities_spec.md で、重大度は委譲先 principles のカタログから取得する",
+    "uxui 専用の主要 SoT は未整備で、document_style_guide.md とプロジェクト固有 rules で暫定的に代替する",
+    "SSOT 参照表: Apple HIG、プロジェクト固有デザインシステム規約、文書スタイル指針、仕様優先度",
+    "チェック順 P1: HIG、プロジェクト固有 rules、文書スタイル指針の順で照合",
+    "チェック順 P2: 対象内部および関連要件・設計書との矛盾",
+    "チェック順 P3: 不要な複雑化を Yes/No で判定",
+    "判定ルール表: valid / invalid の評価、規定が無い問題の扱い、人間の判断が要る場合",
+    "委譲先が未整備なら forge 内蔵ルールへフォールバックする"
   ],
   "tasks": [
     "UI/UX 文書のレビュー",
-    "デザインシステム・HIG 準拠の照合",
-    "レビュー所見の valid / invalid の判定",
-    "ルールの追加を求める Issue の候補の判定",
-    "設計書内 UI 設計のレビュー"
+    "THEME / CMP / SCR / UXEVAL のレビュー",
+    "設計書内 UI 設計のレビュー",
+    "レビュー所見の valid / invalid 判定",
+    "レビュー基準文書の保守"
   ],
   "title": "uxui レビュー基準"
 }

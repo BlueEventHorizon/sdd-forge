@@ -1,22 +1,24 @@
 {
-  "applied_hash": "81d8cf19b3e5ce8faa3cedbbb30fff56813c2ddd1f6c8ce44133e4e833160b84",
-  "content_hash": "81d8cf19b3e5ce8faa3cedbbb30fff56813c2ddd1f6c8ce44133e4e833160b84",
+  "applied_hash": "cd100111d04e40229cff59f2342ca0825906423cf80a39de93cce54204f1c1bb",
+  "content_hash": "cd100111d04e40229cff59f2342ca0825906423cf80a39de93cce54204f1c1bb",
   "doc_link_id": "DLID-wm7t1emetwbx",
   "keywords": [
-    "generic レビュー",
-    "レビュー基準",
+    "generic レビュー基準",
     "SSOT参照",
+    "チェック順",
+    "判定ルール",
     "document_style_guide.md",
     "error_classification_spec.md",
-    "P1 P2 P3",
-    "判定ルール",
+    "spec_priorities_spec.md",
+    "valid",
+    "invalid",
     "review_priorities_spec.md"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/criteria/review_criteria_generic.md",
-  "purpose": "generic（文書全般）レビューで照合する委譲先文書の一覧、チェック順、判定ルールを定め、ルールの追加を求める Issue の 3 条件を示す。",
+  "purpose": "generic レビューで、文書全般を照合する委譲先規範文書の一覧・チェック順・所見ごとの評価の付け方を定め、判断は持たず規範本体と重大度の参照先を示す。",
   "references": [
     {
       "check": {
@@ -30,6 +32,32 @@
       "source_section_id": null,
       "target_doc_id": "DLID-c59znr7b8f56",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "../document_style_guide.md#9-用語-dlid-dgkks0jxv46c",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-dgkks0jxv46c"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-66d72jzybx1j"
     },
     {
       "check": {
@@ -65,10 +93,36 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../review_priorities_spec.md#4-ルールの追加を求める-issue-の判定-3-条件-dlid-87csh9eqpyq5",
+      "recorded_path": "../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
       "target_section_id": "DLID-87csh9eqpyq5"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-bqrt4frqaxj4"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "dl-wkj9ww"
     },
     {
       "check": {
@@ -138,28 +192,22 @@
   ],
   "sections": [
     {
-      "content_hash": "3d1d3108e553fcdf159b1bf86b114636ed389ea3447c4fd966c20648b076aff1",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-ygkp2zrfehc0"
-    },
-    {
-      "content_hash": "47d5a88e30e2b31bb18d698c5c1e5b5aa377c3b02baff27617f8695aa71d2b2b",
+      "content_hash": "785fb551e3e5e517002af5caaea6de1090c81d2bdeeea60d027dae1ed6bb6f4a",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-63wpw8s262ay"
     },
     {
-      "content_hash": "7663aae40ae54dd9be5d182511393531abc45a6b676d6676a7dde8285cc4c3df",
+      "content_hash": "9af17816b5e82b63679aa0f2ae07bb6eb779e03269c7d4de90600274dd1298ca",
       "heading": "generic レビュー基準",
       "position": 0,
       "section_id": "DLID-1d22mabn3k7z"
     },
     {
-      "content_hash": "88333595d214f5062811d81c57ba5d4183375b07e98c185fff7b10854b0c55f4",
-      "heading": "ルールの追加を求める Issue の 3 条件",
-      "position": 4,
-      "section_id": "DLID-f92ap1mvdegp"
+      "content_hash": "d4ea6e6de74797ec10afb3fc575000df2035095132d04515d3eaff89e13134b8",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-ygkp2zrfehc0"
     },
     {
       "content_hash": "ee14de3deb4d0d296b1b99f2e1750fae57343b7e211b71b3e3b637e811b9c83a",
@@ -169,20 +217,22 @@
     }
   ],
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "SSOT 参照: P1 は document_style_guide.md、query-db-rules の規約、error_classification_spec.md",
-    "P2 は用語不一致・重複記述などの相反、P3 は spec_priorities_spec.md",
-    "委譲先ルールが未整備なら内蔵 document_style_guide.md のみで構築できる",
-    "チェック順: 文書スタイル、プロジェクト固有 rules、エラーの扱い、P2、P3",
-    "判定ルール: 規範違反は valid、規定なしは invalid、グレーゾーンは invalid",
-    "判断が難しいものは valid とし confidence と fix_confident を低く述べる",
-    "ルールの追加を求める Issue の 3 条件"
+    "SoT は review_priorities_spec.md で、重大度と許容範囲は委譲先 principles を参照する",
+    "P1 の委譲先: document_style_guide.md、プロジェクト固有の文書記述規約、error_classification_spec.md",
+    "P2 は target 内部と関連文書間の相反記述（用語不一致・重複記述）の突合",
+    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
+    "エラーの扱いを定める対象は error_classification_spec.md と照合する",
+    "委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "チェック順は文書スタイル、プロジェクト固有 rules、エラーの扱い、矛盾、複雑化の順",
+    "判定ルール: 規範違反と規定無しの実在問題は valid、許容範囲内は invalid",
+    "判断が難しいものは valid とし、confidence と fix_confident を低い側で述べる"
   ],
   "tasks": [
     "文書全般のレビュー",
-    "generic レビュー基準の改訂",
-    "review_packet の構築",
-    "ルールの追加を求める Issue 候補の判定"
+    "generic レビュー基準の保守",
+    "文書スタイル違反の検出",
+    "エラーの扱いを定める文書の照合",
+    "レビュー所見の valid / invalid 評価の判定"
   ],
   "title": "generic レビュー基準"
 }

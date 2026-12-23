@@ -1,23 +1,10 @@
 {
-  "applied_hash": "d52646ffb9f81cc23e0d4aa8cfb64834de572b452b12b1125a462bc9f95690ee",
-  "content_hash": "d52646ffb9f81cc23e0d4aa8cfb64834de572b452b12b1125a462bc9f95690ee",
   "doc_link_id": "DLID-m77gjek2tw2b",
-  "keywords": [
-    "ADR",
-    "利用規範",
-    "拘束力",
-    "棄却理由",
-    "前提",
-    "見送り",
-    "DLID",
-    "到達率",
-    "重大度"
-  ],
+  "indexed_hash": "d52646ffb9f81cc23e0d4aa8cfb64834de572b452b12b1125a462bc9f95690ee",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/adr_usage_spec.md",
-  "purpose": "ADR を根拠に判断する側の義務を定める。提案・実装・レビューで、過去の決定の棄却理由を根拠に提案や所見を見送るときの従い方を示す。",
   "references": [
     {
       "check": {
@@ -77,23 +64,5 @@
       "position": 0,
       "section_id": "DLID-gdb2e7ddxswr"
     }
-  ],
-  "summary": [
-    "ADR は拘束力を持たず、指示ではなく気づきである",
-    "棄却理由を読んでもなお正しいと判断したなら、提案してよい",
-    "見送るときは、棄却理由が依拠する前提が今も成立するかを確かめる",
-    "成立していなければ、ADR を根拠にしない",
-    "見送った場合は、根拠にした決定の節の識別子（DLID）を添える",
-    "到達率を上げる仕組み（全 ADR の事前読み込み等）は設けない",
-    "ADR を書かない作業でも読む文書である",
-    "重大度カタログ: 識別子を添えない見送りは minor"
-  ],
-  "tasks": [
-    "ADR を根拠に提案を見送る",
-    "ADR を根拠にレビューの所見を見送る",
-    "提案や設計の前に既存の決定を確認する",
-    "ADR の棄却理由の前提が今も成立するか確かめる",
-    "ADR 利用の遵守をレビューする"
-  ],
-  "title": "ADR 利用規範"
+  ]
 }

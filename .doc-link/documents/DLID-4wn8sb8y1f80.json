@@ -1,24 +1,10 @@
 {
-  "applied_hash": "3be8b8898c018cb962ef40de2ce9cb48ba8f04195d4a6f6ffabff8ff6a2a422d",
-  "content_hash": "3be8b8898c018cb962ef40de2ce9cb48ba8f04195d4a6f6ffabff8ff6a2a422d",
   "doc_link_id": "DLID-4wn8sb8y1f80",
-  "keywords": [
-    "エラーハンドリング",
-    "サイレントフォールバック",
-    "except Exception",
-    "外部要因エラー",
-    "内部バグ",
-    "例外キャッチ",
-    "純粋関数",
-    "エラー報告",
-    "バグ隠蔽",
-    "例外伝播"
-  ],
+  "indexed_hash": "3be8b8898c018cb962ef40de2ce9cb48ba8f04195d4a6f6ffabff8ff6a2a422d",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/common/requirements/REQ-042_error_handling_policy.md",
-  "purpose": "例外処理による不具合の隠蔽を防ぎ、問題の早期発見とデバッグ容易性を保証するため、サイレントフォールバックを禁止し外部要因エラーのみキャッチを許容するポリシーを要件として定める。",
   "references": [
     {
       "check": {
@@ -131,24 +117,5 @@
       "position": 10,
       "section_id": "DLID-taw7wrnzek1y"
     }
-  ],
-  "summary": [
-    "概要と適用範囲（全 Python スクリプトと SKILL.md）",
-    "用語定義（外部要因エラー・内部バグ・サイレントフォールバック）",
-    "FR-01: 例外キャッチは外部要因エラーに限定し、except Exception と except: を禁止、内部バグは伝播",
-    "FR-02: 許容されるキャッチ（ファイル I/O、ネットワーク通信、型変換、HTTP サーバーのリクエスト処理）",
-    "FR-03: キャッチした例外のエラー情報を呼び出し元へ届け、形式は script のエラー出力ルールが定める",
-    "FR-04: 純粋関数内の例外はコードバグであり、ロールバックや元データ返却をせずテストで保証する",
-    "正しいパターンと禁止パターンの Python コード例",
-    "例外発生時の判断フローチャート"
-  ],
-  "tasks": [
-    "Python スクリプトの実装・修正で例外処理を書くとき",
-    "try/except を含むコードのレビュー",
-    "SKILL.md のエラー処理手順の作成・レビュー",
-    "純粋関数やマイグレーション関数の設計・実装",
-    "script のエラー報告方式を決めるとき",
-    "except Exception によるバグ隠蔽の除去"
-  ],
-  "title": "REQ-042: エラーハンドリングポリシー要件定義書"
+  ]
 }

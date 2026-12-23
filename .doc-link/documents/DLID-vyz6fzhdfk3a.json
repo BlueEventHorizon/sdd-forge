@@ -1,24 +1,10 @@
 {
-  "applied_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
-  "content_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
   "doc_link_id": "DLID-vyz6fzhdfk3a",
-  "keywords": [
-    "agenda",
-    "agenda.json",
-    "agenda_store",
-    "agenda_wrapper",
-    "agenda_schema",
-    "structural_judgment",
-    "decision",
-    "last_changed_fields",
-    "content_version",
-    "record"
-  ],
+  "indexed_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/design/DES-075_agenda_mechanism_design.md",
-  "purpose": "agenda 機構（議題項目の記録・状態遷移判定・表示生成）のうち、データ保存層のモジュール構成・スキーマ・状態遷移・入力 CLI・置き場・再描画契約・テスト設計を定める設計書。",
   "references": [
     {
       "check": {
@@ -387,26 +373,5 @@
       "position": 9,
       "section_id": "DLID-g086ebx0z4sr"
     }
-  ],
-  "summary": [
-    "agenda_wrapper.py・agenda_store.py・agenda_render.py・agenda_schema.py の依存方向と責務",
-    "agenda.json のスキーマ（content_version・config・structural_judgment・items）",
-    "独立した状態語彙を持たず、decision の 3 値が非空かで決着を判定する状態の表現",
-    "record の遷移必要条件と、構造判断を先に記録する前提、新規項目追加時の再判定",
-    "last_changed_fields が直前の更新 1 回分だけを表す一意性の規則",
-    "start / record / pending / next / finish の CLI と、1 回 1 値の record セマンティクス",
-    "固定パス .temp/forge/review/agenda.json の置き場と finish による削除条件",
-    "書き込み成功後の agenda_render.py 自動呼び出しと、失敗時の status: partial",
-    "単体・統合テスト設計と、AI 生成量の要件の測定方法"
-  ],
-  "tasks": [
-    "agenda 機構の実装・修正",
-    "agenda_wrapper.py の CLI 引数・入力契約の変更",
-    "agenda.json のスキーマ変更",
-    "状態遷移の受理条件（agenda_schema.py）の変更",
-    "agenda 機構のテスト作成",
-    "agenda の表示層設計との整合確認",
-    "agenda 機構の設計レビュー"
-  ],
-  "title": "DES-075 agenda 機構 設計書"
+  ]
 }

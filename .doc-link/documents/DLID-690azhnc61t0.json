@@ -1,24 +1,10 @@
 {
-  "applied_hash": "75d61b688aa12b865f1398c26ed6bce590c9cfdcad2b04aae819f2fa45799b96",
-  "content_hash": "75d61b688aa12b865f1398c26ed6bce590c9cfdcad2b04aae819f2fa45799b96",
   "doc_link_id": "DLID-690azhnc61t0",
-  "keywords": [
-    "UI コンポーネント一覧",
-    "テンプレート",
-    "UX ノート",
-    "HIG",
-    "Design Intent",
-    "署名要素",
-    "デザイントークン",
-    "ナビゲーション",
-    "アクセシビリティ",
-    "ヒューリスティクス"
-  ],
+  "indexed_hash": "75d61b688aa12b865f1398c26ed6bce590c9cfdcad2b04aae819f2fa45799b96",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-uxui-design/docs/component_catalog_template.md",
-  "purpose": "UX ノート付きの UI コンポーネント一覧文書を生成するときに従う出力テンプレート。コンポーネント定義の構成と記入項目を示す。",
   "references": [],
   "sections": [
     {
@@ -27,25 +13,5 @@
       "position": 0,
       "section_id": "DLID-q1v5azvkth0a"
     }
-  ],
-  "summary": [
-    "テンプレートの使い方（{...} を実際の値に置換、セクション 3 を増減）",
-    "デザイン方向性と署名要素の表",
-    "セクション 0 のデザイン原則（Design Intent からの転記）",
-    "標準コンポーネント（HIG 対応）とカスタムコンポーネントのサマリー表",
-    "ナビゲーション構成（画面遷移図とナビゲーションパターン）",
-    "コンポーネント詳細定義（基本情報・構成要素・状態・使用デザイントークン・レイアウト）",
-    "iOS と macOS ごとの状態表",
-    "UX ノート（HIG 準拠・ヒューリスティクス・ゲシュタルト・アクセシビリティ・署名要素）",
-    "コンポーネント間の依存関係と共通パターン",
-    "全体 UX 評価と改善提案"
-  ],
-  "tasks": [
-    "UI コンポーネント一覧文書の生成",
-    "start-uxui-design スキルでのコンポーネント設計",
-    "コンポーネントの状態定義の作成",
-    "コンポーネントの UX 評価の記述",
-    "画面遷移・ナビゲーション構成の文書化"
-  ],
-  "title": "UI コンポーネント一覧テンプレート"
+  ]
 }

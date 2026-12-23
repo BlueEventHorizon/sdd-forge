@@ -1,24 +1,10 @@
 {
-  "applied_hash": "49d90ff1451f2f1dbd15e61a547b2985a6a977cb16436a53f29cc44569a854d5",
-  "content_hash": "49d90ff1451f2f1dbd15e61a547b2985a6a977cb16436a53f29cc44569a854d5",
   "doc_link_id": "DLID-f2f7m4hpyc1f",
-  "keywords": [
-    "uv",
-    "PEP 723",
-    "pyproject.toml",
-    "uv run",
-    "uv lock",
-    "exclude-newer",
-    "dependencies",
-    "requires-python",
-    "lock file",
-    "supply chain"
-  ],
+  "indexed_hash": "49d90ff1451f2f1dbd15e61a547b2985a6a977cb16436a53f29cc44569a854d5",
   "last_check": {
     "result": "success"
   },
   "path": "docs/rules/plugin_uv_usage_rules.md",
-  "purpose": "Rules for running Python scripts and managing dependencies with uv so that version numbers are chosen and written by uv rather than by people or AI.",
   "references": [
     {
       "check": {
@@ -89,24 +75,5 @@
       "position": 2,
       "section_id": "DLID-c2z6r5b3c13j"
     }
-  ],
-  "summary": [
-    "Scope: applies when project instructions mandate uv",
-    "Where to declare dependencies: PEP 723 inline metadata versus pyproject.toml",
-    "Run scripts with uv run, not system python3",
-    "Add and remove dependencies with uv add/remove, never hand-write versions",
-    "Locking with uv lock and uv run --locked, committing lock files",
-    "Updating dependencies with uv tree --outdated and lock --upgrade",
-    "exclude-newer = \"3 days\" to avoid freshly published versions",
-    "requires-python lower bound set to latest stable Python"
-  ],
-  "tasks": [
-    "Writing or running a Python script in a uv project",
-    "Adding or removing a script dependency",
-    "Updating or locking dependencies",
-    "Choosing PEP 723 versus pyproject.toml",
-    "Setting requires-python for a script",
-    "Hardening against supply-chain attacks"
-  ],
-  "title": "uv 利用ルール"
+  ]
 }

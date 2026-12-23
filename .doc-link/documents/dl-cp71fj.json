@@ -1,24 +1,10 @@
 {
-  "applied_hash": "02aabe190489c16a4c054218b7e3dc5d44ae6b784a008a062a79724c4eb99713",
-  "content_hash": "02aabe190489c16a4c054218b7e3dc5d44ae6b784a008a062a79724c4eb99713",
   "doc_link_id": "dl-cp71fj",
-  "keywords": [
-    "文書の管理規範",
-    "DLID",
-    "文書の ID",
-    "next-spec-id",
-    "リファレンスリンク",
-    "DLIDリンク",
-    "連鎖",
-    "ルール文書",
-    "query-db-specs",
-    "query-db-rules"
-  ],
+  "indexed_hash": "02aabe190489c16a4c054218b7e3dc5d44ae6b784a008a062a79724c4eb99713",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/document_management_spec.md",
-  "purpose": "forge が扱う文書を、どう識別し、参照し、連鎖させ、見つけるかという、書く前に決める管理方針を定める。",
   "references": [
     {
       "check": {
@@ -136,26 +122,5 @@
       "position": 0,
       "section_id": "dl-dpfay4"
     }
-  ],
-  "summary": [
-    "対象文書と対象外（SKILL.md・agents・計画書・実装戦略書）の範囲",
-    "文書の ID（接頭辞と連番）と DLID の役割分担",
-    "接頭辞は種別で決まり、番号は next-spec-id で採番する",
-    "ID はファイル名の先頭と H1 の先頭に書く",
-    "参照はリファレンスリンクで、読まなければ理解できない場合に限る",
-    "forge の文書は利用者プロジェクトの文書を参照しない",
-    "ルール文書は仕様書を参照せず、仕様書がルール文書を参照する向きだけがある",
-    "要件・設計・計画の連鎖は DLIDリンクで持つ",
-    "仕様書は query-db-specs、ルール文書は query-db-rules、内蔵文書は query-forge-rules で発見する"
-  ],
-  "tasks": [
-    "要件定義書・設計書・ADR・用語集の新規作成",
-    "文書の ID の採番と命名",
-    "文書間の参照の記述",
-    "要件・設計・計画の連鎖の記述",
-    "ルール文書の執筆",
-    "文書の検索・発見方法の選択",
-    "文書のレビュー"
-  ],
-  "title": "文書の管理規範"
+  ]
 }

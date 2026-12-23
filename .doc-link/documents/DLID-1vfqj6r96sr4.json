@@ -1,23 +1,10 @@
 {
-  "applied_hash": "b84a37a947ade79b78b57fdf62c89873937adbe4ac0c54ddde8fa972d1a4799c",
-  "content_hash": "b84a37a947ade79b78b57fdf62c89873937adbe4ac0c54ddde8fa972d1a4799c",
   "doc_link_id": "DLID-1vfqj6r96sr4",
-  "keywords": [
-    "コンテキスト収集",
-    "仕様書調査",
-    "実装ルール調査",
-    "既存コード調査",
-    "オーケストレータ",
-    "汎用 agent",
-    "query-db-specs",
-    "query-db-rules",
-    "return value"
-  ],
+  "indexed_hash": "b84a37a947ade79b78b57fdf62c89873937adbe4ac0c54ddde8fa972d1a4799c",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-013_context_gathering_design.md",
-  "purpose": "forge の create-* スキルが使うコンテキスト収集タスク（仕様書調査・実装ルール調査・既存コード調査）の仕様を定める設計書。",
   "references": [
     {
       "check": {
@@ -142,23 +129,5 @@
       "position": 1,
       "section_id": "DLID-d17p2rv2vwvs"
     }
-  ],
-  "summary": [
-    "コンテキスト収集は文書検索と既存コード探索の 2 種類",
-    "文書検索はオーケストレータが query-db-specs / query-db-rules を直接呼ぶ",
-    "既存コード探索は汎用 agent の return value で受け取る",
-    "失敗時は後続へ進まず利用者に報告して指示を待つ",
-    "タスク一覧: 仕様書調査・実装ルール調査・既存コード調査",
-    "agent の bullet list の形式",
-    "スキル別の適用マトリクスは DES-010 を正本とする",
-    "agent への指示は検索目的・検索手段・出力契約の 3 要素",
-    "agent は prompt だけで自己完結し、セッションディレクトリを渡さない"
-  ],
-  "tasks": [
-    "create-* スキルのコンテキスト収集の設計・変更",
-    "既存コード収集 agent の prompt 作成",
-    "start-design / start-plan / start-requirements の調査工程の確認",
-    "文書検索失敗時の扱いの確認"
-  ],
-  "title": "DES-013 コンテキスト収集タスク仕様"
+  ]
 }

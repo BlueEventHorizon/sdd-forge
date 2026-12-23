@@ -1,24 +1,10 @@
 {
-  "applied_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
-  "content_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
   "doc_link_id": "DLID-vfdedgq63evv",
-  "keywords": [
-    ".doc_structure.yaml",
-    "doc_structure_version",
-    "マイグレーション",
-    "CURRENT_VERSION",
-    "MIGRATIONS",
-    "migrate_doc_structure.py",
-    "check_doc_structure.py",
-    "resolve_doc_structure.py",
-    "setup-doc-structure",
-    "バージョン管理"
-  ],
+  "indexed_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-016_doc_structure_version_management_design.md",
-  "purpose": ".doc_structure.yaml のバージョン識別子、マイグレーション方式、migrate_doc_structure.py の CLI と setup-doc-structure からの呼び出しフロー、ユーザー設定の保持ルールを定める設計書。",
   "references": [
     {
       "check": {
@@ -192,28 +178,5 @@
       "position": 11,
       "section_id": "DLID-vyb83697bdvv"
     }
-  ],
-  "summary": [
-    "バージョン識別子: YAML コメント行 doc_structure_version: X.Y、メジャーは破壊的変更、マイナーは後方互換の追加",
-    "マイグレーションフロー: メジャーバージョンを検出し、CURRENT_VERSION まで段階的に変換する。元データは書き換えない",
-    "CURRENT_VERSION 定数と MIGRATIONS レジストリ、冪等な変換関数、マイグレーションの追加手順",
-    "エラーハンドリング: 例外は伝播させる。検出バージョンが CURRENT_VERSION より大きければスキップし、検出失敗は v1 として扱う",
-    "data の型は str のテキスト操作とし、resolve_doc_structure.py の get_version / get_major_version を再利用する",
-    "v1 の構造と、migrate_v1_to_v2・migrate_v2_to_v3 の変換仕様",
-    "migrate_doc_structure.py の配置、CLI（--dry-run / --check）、出力仕様と終了コード",
-    "書き出しの責務分担と、setup-doc-structure から check_doc_structure.py を呼ぶ 3 分岐のフロー",
-    "マイグレーション時に保持するユーザー設定（root_dirs・doc_types_map・patterns）",
-    "バージョン検出 API（resolve_doc_structure.py --version）"
-  ],
-  "tasks": [
-    ".doc_structure.yaml のバージョンを上げる変更の設計",
-    "新しいマイグレーション関数（migrate_vN_to_vN1）の追加",
-    "migrate_doc_structure.py の実装・修正・テスト",
-    "check_doc_structure.py の実装・修正",
-    "setup-doc-structure SKILL の呼び出しフローの変更",
-    "resolve_doc_structure.py のバージョン検出の変更",
-    ".doc_structure.yaml の v1・v2 から v3 への移行の調査",
-    "マイグレーション時のユーザー設定保持の確認"
-  ],
-  "title": "DES-016 .doc_structure.yaml バージョン管理設計"
+  ]
 }

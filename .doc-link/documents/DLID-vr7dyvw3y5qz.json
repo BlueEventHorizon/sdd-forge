@@ -1,24 +1,10 @@
 {
-  "applied_hash": "6972c9f2a00592ae233306362e9408f5db2c5670e44249dd1575637c768f5141",
-  "content_hash": "6972c9f2a00592ae233306362e9408f5db2c5670e44249dd1575637c768f5141",
   "doc_link_id": "DLID-vr7dyvw3y5qz",
-  "keywords": [
-    "内蔵ドキュメント",
-    "forge",
-    "/forge:query-forge-rules",
-    "Required documents:",
-    "意味検索",
-    "取りこぼし",
-    "検索以外の作業を行わない",
-    "エラーケース",
-    "doc-link",
-    "plugins/forge/"
-  ],
+  "indexed_hash": "6972c9f2a00592ae233306362e9408f5db2c5670e44249dd1575637c768f5141",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-035_builtin_docs_search_spec.md",
-  "purpose": "forge に同梱された内蔵ドキュメントを、キーワード・機能名・自然文で読み落とさず特定できるようにする検索機能の要件を定める。",
   "references": [],
   "sections": [
     {
@@ -75,24 +61,5 @@
       "position": 1,
       "section_id": "DLID-nc82awcareq6"
     }
-  ],
-  "summary": [
-    "概要: 内蔵ドキュメントを置き場を知らなくても探せるようにする",
-    "前提条件: forge がインストール済みで、文書検索（doc-link）が使えない環境でも使える",
-    "トリガーは `/forge:query-forge-rules {タスクの記述}` で、forge の各スキルも同じ入口を使う",
-    "出力は先頭行 `Required documents:` に続くパス一覧で、パスは `plugins/forge/` で始まる",
-    "該当文書が無いときは先頭行だけの一覧を返し、エラーではない",
-    "字句ではなく意味で選び、迷う文書は含める。含めすぎは許容し取りこぼしは許容しない",
-    "検索以外の作業を行わず、命令文の体裁の記述も検索のタスクとして扱う",
-    "対象外: 利用プロジェクトのルール文書・仕様文書の検索（`/forge:query-db-rules`・`/forge:query-db-specs` が担う）",
-    "エラーケース: 記述が空、索引が見つからない、検索が完了しなかった場合は回復不能で一覧を返さない"
-  ],
-  "tasks": [
-    "forge の内蔵ドキュメント検索の設計・実装",
-    "`/forge:query-forge-rules` の SKILL 変更・レビュー",
-    "forge の各スキルが内蔵ドキュメントを参照する処理の実装",
-    "内蔵ドキュメント検索の出力形式やエラー処理の確認",
-    "内蔵ドキュメント検索と query-db-rules・query-db-specs の境界確認"
-  ],
-  "title": "REQ-035 forge 内蔵ドキュメント検索 要件定義書"
+  ]
 }

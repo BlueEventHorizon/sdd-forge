@@ -1,0 +1,39 @@
+{
+  "applied_hash": "2a4541f2845676e332606981559a3bb3efa4c3869c4262558bcf61ed876bce1f",
+  "content_hash": "2a4541f2845676e332606981559a3bb3efa4c3869c4262558bcf61ed876bce1f",
+  "doc_link_id": "DLID-y42g1frxwkf5",
+  "keywords": [
+    "reviewer",
+    "target 種別",
+    "レビュー観点",
+    "観点文書",
+    "target_unreadable",
+    "resolve_doc_structure.py",
+    ".doc_structure.yaml",
+    "所見",
+    "REQ-029",
+    "内蔵規範"
+  ],
+  "purpose": "reviewer が対象をどう読み、target 種別をどう判定し、種別ごとに何を読み、何を所見として挙げ、どのエラー値を返すかという、reviewer 固有の振る舞いを定める要件定義書。",
+  "summary": [
+    "reviewer は依頼の targets が持つ paths を全文読み、対象の確定やディレクトリ展開はしない",
+    "target 種別は code / requirement / design / plan / uxui の 5 つで、ADR は design として扱う",
+    "種別の判定は先に .doc_structure.yaml の宣言を script で引き、決まらないものだけファイルを読む",
+    "名前だけで種別を当てず、決まらない対象は全 target 種別に共通の文書だけで見る",
+    "全 target 種別に共通の文書と、種別ごとのレビュー観点・内蔵規範・プロジェクト固有・突き合わせ対象を定める",
+    "所見が無い場合は 1 件も渡さず、所見 0 件の正常終了で指摘なしを表す",
+    "reviewer が挙げるエラー値は target_unreadable の 1 つだけである",
+    "文書が読めないことと種別が判定できないことにはエラー値を与えない",
+    "受け渡し・採番・書き出しなどの共通契約は REQ-029 が定め、本書は reviewer 固有のことだけを書く",
+    "機密情報の混入確認は対象外で、レビューとは別の検査工程とする"
+  ],
+  "tasks": [
+    "reviewer agent の定義や振る舞いの設計・修正",
+    "target 種別の判定ロジックの実装・変更",
+    "レビュー観点文書や規範文書の対応を変更する作業",
+    "resolve_doc_structure.py の種別解決の改修",
+    "reviewer の要件定義書のレビュー",
+    "reviewer のエラー値や所見の扱いの確認"
+  ],
+  "title": "REQ-027 reviewer の入力・作業・出力の契約 要件定義書"
+}

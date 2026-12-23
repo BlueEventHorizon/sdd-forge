@@ -1,0 +1,38 @@
+{
+  "applied_hash": "d90fe29507da8ea58c13f34008c7a1f5d3a6b8b42c1d9d1d0ca013359b64241b",
+  "content_hash": "d90fe29507da8ea58c13f34008c7a1f5d3a6b8b42c1d9d1d0ca013359b64241b",
+  "doc_link_id": "DLID-4zxqtf2m3x6t",
+  "keywords": [
+    "requirement レビュー基準",
+    "SSOT参照",
+    "チェック順",
+    "判定ルール",
+    "feature_type: temporary-feature",
+    "doc_status",
+    "P2 矛盾",
+    "requirement_principles_spec.md",
+    "requirement_format.md",
+    "spec_priorities_spec.md"
+  ],
+  "purpose": "requirement レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める。重大度や許容範囲は持たず、委譲先 principles を参照する。",
+  "summary": [
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（要件定義書の定義、要件と設計の境界、要件定義書フォーマット、仕様優先度、追加開発、frontmatter、文書スタイル、プロジェクト固有規約）",
+    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature 文書の frontmatter 必須の照合",
+    "文書参照・用語の照合",
+    "P2 の追加 feature 除外規定と doc_status 除外規定",
+    "P3 は倒錯パターンと代替案の有無を Yes/No で判定する",
+    "判定ルールの表: 規範違反は valid、当たる規定が無くても実在する問題は valid",
+    "false positive・グレーゾーン許容範囲内は invalid、判断が難しいときは低い側の confidence で valid"
+  ],
+  "tasks": [
+    "要件定義書のレビューの実施",
+    "requirement レビュー用 evaluator・reviewer の観点の確認",
+    "要件定義書と設計書の矛盾検出",
+    "レビュー指摘の valid・invalid 評価",
+    "レビュー基準文書の改訂"
+  ],
+  "title": "requirement レビュー基準"
+}

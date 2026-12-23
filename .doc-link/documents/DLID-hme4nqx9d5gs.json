@@ -1,24 +1,10 @@
 {
-  "applied_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
-  "content_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
   "doc_link_id": "DLID-hme4nqx9d5gs",
-  "keywords": [
-    ".version-config.yaml",
-    "update-version",
-    "setup-version-config",
-    "sync_files",
-    "filter",
-    "scope",
-    "CHANGELOG",
-    "get_version_status.py",
-    "VersionDriftError",
-    "tag_format"
-  ],
+  "indexed_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-023_version_management_workflow_design.md",
-  "purpose": "散在するバージョン番号を .version-config.yaml を中心に一括更新する仕組み（setup-version-config / update-version スキルとその script）の設計を定める。",
   "references": [],
   "sections": [
     {
@@ -243,24 +229,5 @@
       "position": 21,
       "section_id": "DLID-k05wvhrfeb0k"
     }
-  ],
-  "summary": [
-    "スキル構成（setup-version-config, update-version）と設計原則（非破壊の低レベル、テキスト置換、filter、標準ライブラリのみ、冪等性）",
-    ".version-config.yaml のスキーマ（targets, scope, exclude, sync_files, changelog, git）とタグ検索規則",
-    "scan_version_targets.py の設計と version_ref_files の検出アルゴリズム",
-    "calculate_version.py のバージョン計算（patch / minor / major / X.Y.Z、v prefix の許容）",
-    "update_version_files.py の置換モード（filter / changelog_header / path / simple）とドリフト検出",
-    "get_version_status.py による base ブランチとの比較と scope による変更検出",
-    "setup-version-config と update-version のワークフロー（Step 1〜10）、I/O アダプタ経由の更新",
-    "CHANGELOG 挿入規則、エラーハンドリング、テスト、影響範囲"
-  ],
-  "tasks": [
-    "バージョン一括更新スキルの設計・改修",
-    ".version-config.yaml の設定・スキーマ変更",
-    "update_version_files.py や I/O アダプタの修正",
-    "CHANGELOG 挿入・タグ検索規則の変更",
-    "リリース時のバージョン更新の確認",
-    "バージョン管理 script のテスト追加"
-  ],
-  "title": "DES-023 バージョン管理ワークフロー設計書"
+  ]
 }

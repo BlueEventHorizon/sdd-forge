@@ -1,24 +1,10 @@
 {
-  "applied_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
-  "content_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
   "doc_link_id": "DLID-rx0jy7wbtg59",
-  "keywords": [
-    "UX/UI デザイン",
-    "Design Intent",
-    "デザイントークン",
-    "コンポーネント視覚仕様",
-    "provocation",
-    "署名要素",
-    "ブランドの緊張軸",
-    "UX 自己評価",
-    "start-uxui-design",
-    "HIG"
-  ],
+  "indexed_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-uxui-design/docs/uxui_analysis_workflow.md",
-  "purpose": "要件定義書から UX/UI デザインを創造する Phase 1-6 のワークフローを定める。Design Intent の取得、デザイントークン設計、コンポーネント視覚設計、UX 自己評価、文書生成までの手順と判断基準を示す。",
   "references": [],
   "sections": [
     {
@@ -417,26 +403,5 @@
       "position": 43,
       "section_id": "DLID-zpr041e7ez66"
     }
-  ],
-  "summary": [
-    "本スキルの位置づけ（start-requirements と start-design の間）と、入力・出力の定義",
-    "コンテキスト管理。常駐の design_philosophy.md と、query-forge-rules 経由の Phase 別知識取得",
-    "Phase 1: 要件定義書の取得、情報整理、参考デザイン収集、ルール文書の取得",
-    "Phase 2.0: Design Intent の取得優先順、構造（design_intent）、ユーザー確認、保持方法",
-    "Phase 2: 性格分析、ブランドの緊張軸、参照文化、provocation、方向性の提案と確定。Design Intent による発動条件の分岐",
-    "Phase 3: カラー・タイポグラフィ・スペーシング・角丸・シャドウの設計、署名ルールのトークン化、品質検証",
-    "Phase 4: ASCII アートからの視覚仕様への変換、命名、iOS / macOS の状態定義、UX ノート、署名要素の配置確認",
-    "Phase 5: Norman・Rams・HIG のチェックと Distinctiveness / Memorability の評価、評価サマリー",
-    "Phase 6: 文書生成、/forge:review、/forge:update-db-specs、/anvil:commit、完了案内",
-    "対話の基本原則（発散→選択→具体化、凡庸な既定値への後退禁止）とアンチパターン"
-  ],
-  "tasks": [
-    "要件定義書からビジュアルデザインを創造する",
-    "デザイントークンを設計する",
-    "UI コンポーネントの視覚仕様を定義する",
-    "Design Intent を確定する",
-    "UX 自己評価を実施する",
-    "start-uxui-design スキルを実行・改訂する"
-  ],
-  "title": "UX/UI デザイン創造ワークフロー"
+  ]
 }

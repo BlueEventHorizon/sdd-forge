@@ -1,0 +1,39 @@
+{
+  "applied_hash": "608874ea4c0dae6fc7808997891bf8ea42817d869865ff5615b7da9e33c3ef7c",
+  "content_hash": "608874ea4c0dae6fc7808997891bf8ea42817d869865ff5615b7da9e33c3ef7c",
+  "doc_link_id": "DLID-m0zzg6nfe1sf",
+  "keywords": [
+    "内蔵ドキュメント検索",
+    "query-forge-rules",
+    "rules-query-worker",
+    "query_exchange.py",
+    "検索窓口",
+    "関連選定係",
+    "受け渡し係",
+    "内蔵索引",
+    "REQ-035",
+    "Required documents"
+  ],
+  "purpose": "forge の内蔵ドキュメント検索を、検索窓口・関連選定係・受け渡し係の 3 責務で実現する設計を定め、契約・script の操作・Agent と SKILL の定義・検査を示す。",
+  "summary": [
+    "3 つの責務（検索窓口・関連選定係・受け渡し係）と同梱の内蔵索引の役割分担",
+    "REQ-035 を読み解いたシナリオ S1〜S9（正常・空・索引なし・未完了・命令文の体裁）",
+    "クラス図とシーケンス図による振る舞い",
+    "共有データ定義（検索 ID・検索依頼・検索結果・内蔵索引・一覧）とモジュール表 M-01〜M-07 の契約",
+    "検索以外の作業を行わないための防御の層（Agent 境界・Role 制約・allowlist）",
+    "受け渡し script query_exchange.py の操作 open・request-path・finish・check と終了コード",
+    "カスタム Agent rules-query-worker の frontmatter・制約・手順と AI 出力の契約",
+    "検索窓口 query-forge-rules の SKILL 定義と手順",
+    "テスト・lint の方針と、旧設計書 DES-001 との関係"
+  ],
+  "tasks": [
+    "内蔵ドキュメント検索（query-forge-rules）の実装・修正",
+    "query_exchange.py の変更",
+    "rules-query-worker の定義の変更",
+    "内蔵ドキュメント検索の設計レビュー",
+    "内蔵検索の検索窓口 SKILL の変更",
+    "内蔵検索のテスト・lint の追加",
+    "DES-001 の merge と齟齬の解消"
+  ],
+  "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
+}

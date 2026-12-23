@@ -1,24 +1,10 @@
 {
-  "applied_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
-  "content_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
   "doc_link_id": "dl-7b21gs",
-  "keywords": [
-    "review の分割実行",
-    "単位の編成",
-    "持ち分",
-    "roster.json",
-    "review_id",
-    "評価統合",
-    "publish_units.py",
-    "measure_files.py",
-    "網羅の検証",
-    "REQ-036"
-  ],
+  "indexed_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-split-execution/design/DES-094_review_split_execution_design.md",
-  "purpose": "REQ-036 を実現する review の分割実行の設計。対象を持ち分に分けて単位を編成し、単位ごとに reviewer と evaluator を回し、結果を統合して終端する流れと script の契約を定める。",
   "references": [
     {
       "check": {
@@ -28,7 +14,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "f157e5df4b97",
       "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md",
       "source_section_id": null,
       "target_doc_id": "DLID-3bmft1apetsm",
@@ -42,7 +27,6 @@
       },
       "kind": "document",
       "position": 4,
-      "recorded_content_hash": "259a88a9ae6e",
       "recorded_path": "../../consult/design/DES-078_consult_dialogue_flow_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-s3cjh3q3c0vc",
@@ -56,7 +40,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "dacd34651643",
       "recorded_path": "../../forge/design/DES-047_fix_safety_guardrails_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-fpfqhpad552k",
@@ -70,7 +53,6 @@
       },
       "kind": "document",
       "position": 5,
-      "recorded_content_hash": "481e5624b8c9",
       "recorded_path": "../../forge/design/DES-066_review_body_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
@@ -84,7 +66,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "16677411b761",
       "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md",
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
@@ -98,7 +79,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "9834657d3a22",
       "recorded_path": "../requirements/REQ-036_review_split_execution.md",
       "source_section_id": null,
       "target_doc_id": "dl-w7qz2q",
@@ -112,7 +92,6 @@
       },
       "kind": "document",
       "position": 6,
-      "recorded_content_hash": "9f13a1bcc4de",
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -126,7 +105,6 @@
       },
       "kind": "document",
       "position": 7,
-      "recorded_content_hash": "90cd46356caa",
       "recorded_path": "../../review/design/DES-084_reviewer_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -320,28 +298,5 @@
       "position": 28,
       "section_id": "dl-zcsqeg"
     }
-  ],
-  "summary": [
-    "旧設計（DES-066・DES-083・DES-084）の記述との差分と、シナリオ表（S-01〜S-03、E-01〜E-06、A-01〜A-03、O-01）",
-    "責務とクラス定義（レビュー進行、計画係、結果読出係、後始末係、評価統合など）とクラス図",
-    "単位の編成・公開・起動、結果の統合・修正・次ラウンド、終端の 3 つのシーケンス",
-    "共有データ定義（単位の一覧、単位ごとの依頼、所見・評価の結果、ラウンド番号、受け渡しファイル）",
-    "モジュール表（M-01〜M-61）と、単位の編成の規則（持ち分へのまとめ方・検索・文章量による分割）",
-    "設計上の判断 D-1〜D-7（持ち分ごとの検索、一括操作の script 化、publish_request.py が入力ファイルを削除しない点など）",
-    "未確定事項 TBD-001・TBD-002（文章量の基準 140,749 字）",
-    "詳細設計: 新設 script の引数・出力・失敗の契約、網羅の検証と全か無かの公開、結果の読み出し、ラウンド進行、削除",
-    "reviewer・evaluator・SKILL.md の指示の変更点と、テストの観点",
-    "要件 ID とシナリオ・責務・モジュールの追跡表"
-  ],
-  "tasks": [
-    "review の分割実行の実装（新設 script と SKILL.md の書き換え）",
-    "単位の編成規則・持ち分と参照用の文書の扱いの確認",
-    "begin_units.py・add_unit.py・publish_units.py など script のテスト作成",
-    "reviewer・evaluator の指示（references の読み方）の変更",
-    "review の設計書・実装のレビュー",
-    "publish_request.py の入力ファイル削除の変更（D-7）の確認",
-    "旧設計書（DES-066・DES-083・DES-084）との merge 作業",
-    "文章量の基準（TBD-001・TBD-002）の見直し"
-  ],
-  "title": "DES-094 review の分割実行 設計書"
+  ]
 }

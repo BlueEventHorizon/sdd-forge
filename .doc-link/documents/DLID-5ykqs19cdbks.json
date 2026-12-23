@@ -1,23 +1,10 @@
 {
-  "applied_hash": "1682df41eccc0c2a48e42939b28342a5bbc4e34cfe1ac6d3bb38ee5f91c537c4",
-  "content_hash": "1682df41eccc0c2a48e42939b28342a5bbc4e34cfe1ac6d3bb38ee5f91c537c4",
   "doc_link_id": "DLID-5ykqs19cdbks",
-  "keywords": [
-    "エラー",
-    "分類",
-    "回復可能",
-    "フェイタル",
-    "原因",
-    "バグ",
-    "障害",
-    "終了コード",
-    "重大度"
-  ],
+  "indexed_hash": "1682df41eccc0c2a48e42939b28342a5bbc4e34cfe1ac6d3bb38ee5f91c537c4",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/error_classification_spec.md",
-  "purpose": "エラーとは何か、回復可能性による分類、原因の扱い、エラーを区別する値を足す基準を定める。",
   "references": [
     {
       "check": {
@@ -88,25 +75,5 @@
       "position": 5,
       "section_id": "DLID-sj5h69q7936w"
     }
-  ],
-  "summary": [
-    "エラーの定義（意図した流れで進まなくなる事象）",
-    "判定できるものはエラーではない",
-    "回復可能と回復不能（フェイタル）の分類",
-    "回復の手段はリトライに限らない",
-    "原因（バグ・障害・利用者の入力・環境）と対処する主体",
-    "バグは実行時に回復を試みず停止して報告する",
-    "原因ごとの専用の値や回復経路を作らない",
-    "値を足すときの 4 つの問い",
-    "違反パターンの重大度カタログ"
-  ],
-  "tasks": [
-    "エラーケースの設計",
-    "script の終了コードの設計",
-    "agent の終了の値の設計",
-    "要件定義書のエラーケース節の作成",
-    "API 応答コードの設計",
-    "設計書・実装のレビュー"
-  ],
-  "title": "エラーの定義・分類・原因"
+  ]
 }

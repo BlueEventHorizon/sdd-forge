@@ -1,23 +1,10 @@
 {
-  "applied_hash": "870c20f08a24d93982015e4bb78462f8118a00faf1d3c920a800a5631de5ee6f",
-  "content_hash": "870c20f08a24d93982015e4bb78462f8118a00faf1d3c920a800a5631de5ee6f",
   "doc_link_id": "DLID-c13gr4qbk4vm",
-  "keywords": [
-    "要件定義書",
-    "デフォルトフォーマット",
-    "requirement_basic",
-    "requirement_detail",
-    "temporary-feature",
-    "要件の単位",
-    "未確定事項",
-    "エラーケース",
-    "重大度カタログ"
-  ],
+  "indexed_hash": "870c20f08a24d93982015e4bb78462f8118a00faf1d3c920a800a5631de5ee6f",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_format.md",
-  "purpose": "プロジェクト固有のフォーマットが無いときに使う、要件定義書の汎用フォーマット。基本と詳細の文書、要件の単位、本体の構成、重大度カタログを定める。",
   "references": [
     {
       "check": {
@@ -237,23 +224,5 @@
       "position": 3,
       "section_id": "dl-2y5e5p"
     }
-  ],
-  "summary": [
-    "追加 feature 用 frontmatter（feature_type: temporary-feature）の付与条件",
-    "要件定義書の種類の一覧",
-    "基本（requirement_basic）と詳細（requirement_detail）の文書の分け方",
-    "要件の単位（見出しの節で切り、項目の ID を付けない）",
-    "未確定事項の節の扱い",
-    "基本の文書と詳細の文書の本体フォーマット",
-    "エラーケースの書き方",
-    "重大度カタログ"
-  ],
-  "tasks": [
-    "要件定義書の作成",
-    "要件定義書のレビュー",
-    "要件の見出しの切り方の判断",
-    "追加 feature の判定と frontmatter の記述",
-    "要件漏れの検査"
-  ],
-  "title": "要件定義書 デフォルトフォーマット"
+  ]
 }

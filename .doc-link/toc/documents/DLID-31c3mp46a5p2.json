@@ -1,0 +1,32 @@
+{
+  "applied_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "content_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "doc_link_id": "DLID-31c3mp46a5p2",
+  "keywords": [
+    "plan レビュー基準",
+    "計画書",
+    "plan.json",
+    "SSOT参照",
+    "チェック順",
+    "判定ルール",
+    "追加 feature",
+    "fix_confident"
+  ],
+  "purpose": "plan.json 形式の計画書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
+  "summary": [
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 の委譲先文書一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
+    "P2 矛盾検出の対象と、追加 feature の旧仕様との相反を矛盾扱いしない除外規定",
+    "P3 不要な複雑化の判定は spec_priorities_spec.md の §3・§4 を参照して Yes/No で行う",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
+    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める",
+    "当たる規定が無い実在の問題も valid とし、severity は §2.5 から選ぶ"
+  ],
+  "tasks": [
+    "計画書（plan.json）のレビュー",
+    "plan レビュー基準の委譲先やチェック順の確認",
+    "レビュー所見の valid / invalid 評価の判定",
+    "追加 feature の計画書に対する矛盾判定"
+  ],
+  "title": "plan レビュー基準"
+}

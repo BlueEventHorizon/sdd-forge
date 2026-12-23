@@ -1,24 +1,10 @@
 {
-  "applied_hash": "8336feb137e7c0a6910374e1a157ea1f111b66ad941934530e2e5a884408baf0",
-  "content_hash": "8336feb137e7c0a6910374e1a157ea1f111b66ad941934530e2e5a884408baf0",
   "doc_link_id": "DLID-j50s0xwkwx00",
-  "keywords": [
-    "reviewer",
-    "review_id",
-    "round_number",
-    "finding_id",
-    "retains_context",
-    "target 種別",
-    "reviewer_add_finding",
-    "review_request.json",
-    "review_result.json",
-    "resolve_review_docs.py"
-  ],
+  "indexed_hash": "8336feb137e7c0a6910374e1a157ea1f111b66ad941934530e2e5a884408baf0",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/design/DES-084_reviewer_design.md",
-  "purpose": "レビューの開始から reviewer の区間までの本体と reviewer の仕事、受け渡し、採番、書き出しと終了の値を定め、実装とテストの基準にする。",
   "references": [
     {
       "check": {
@@ -590,27 +576,5 @@
       "position": 24,
       "section_id": "DLID-dbnvsvhm5ftr"
     }
-  ],
-  "summary": [
-    "1 つの単位についての流れと、設計の骨格 3 点（JSON は script が書く等）",
-    "S1〜S9 のシーケンスと、本体・reviewer・script・JSON のクラス図",
-    "本体の仕事（依頼の組み立て、使う reviewer と retains_context の判断）",
-    "reviewer の定義が持つもの、対象と references の読み方、target 種別の判定",
-    "所見を渡す手順（reviewer_add_finding・reviewer_finish・reviewer_abort）",
-    "置き場、依頼 review_request.json、所見の結果 review_result.json の構造",
-    "終了の値と成否の判定、finding_id の採番",
-    "script の共通の約束と、publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の契約",
-    "reviewer のラッパー、resolve_review_backend.py・resolve_doc_structure.py・resolve_review_docs.py の契約",
-    "単体・契約・lint・統合のテスト設計"
-  ],
-  "tasks": [
-    "reviewer.md の作成・改訂",
-    "review SKILL の依頼の組み立てと reviewer 起動の実装",
-    "publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の実装・修正",
-    "reviewer_* ラッパーの実装・修正",
-    "resolve_review_docs.py・resolve_doc_structure.py の改修",
-    "review_request.json・review_result.json の構造変更",
-    "レビュー機構の設計レビュー"
-  ],
-  "title": "DES-084 reviewer と受け渡し機構 設計書"
+  ]
 }

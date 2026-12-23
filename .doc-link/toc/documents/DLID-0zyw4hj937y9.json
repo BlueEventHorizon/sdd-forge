@@ -1,0 +1,39 @@
+{
+  "applied_hash": "c9febb663a3ddbfc1984a231d09ff3bd3c3d6c78d9744c7b1b8f6144affbdb5d",
+  "content_hash": "c9febb663a3ddbfc1984a231d09ff3bd3c3d6c78d9744c7b1b8f6144affbdb5d",
+  "doc_link_id": "DLID-0zyw4hj937y9",
+  "keywords": [
+    "design レビュー基準",
+    "SSOT参照",
+    "チェック順",
+    "判定ルール",
+    "feature_type: temporary-feature",
+    "doc_status",
+    "ADR",
+    "P2 矛盾",
+    "spec_design_boundary_spec.md",
+    "design_principles_spec.md"
+  ],
+  "purpose": "design レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める。重大度や許容範囲は持たず、委譲先 principles を参照する。",
+  "summary": [
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
+    "P1 で照合する委譲先文書の一覧（要件と設計の境界、設計原則、設計の手順、追加開発、frontmatter、ADR、文書スタイル、決定論的生成、プロジェクト固有規約）",
+    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "追加 feature 文書の frontmatter 必須の照合",
+    "文書参照・用語、ADR 運用の照合",
+    "P2 の追加 feature 除外規定と doc_status 除外規定",
+    "P3 は Yes/No で代替案の有無を判定する",
+    "判定ルールの表: 規範違反は valid、当たる規定が無くても実在する問題は valid",
+    "false positive・グレーゾーン許容範囲内は invalid、判断が難しいときは低い側の confidence で valid"
+  ],
+  "tasks": [
+    "設計書のレビューの実施",
+    "ADR のレビュー",
+    "design レビュー用 evaluator・reviewer の観点の確認",
+    "設計書と要件定義書の矛盾検出",
+    "レビュー指摘の valid・invalid 評価",
+    "レビュー基準文書の改訂"
+  ],
+  "title": "design レビュー基準"
+}

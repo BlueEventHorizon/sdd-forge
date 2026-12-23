@@ -1,24 +1,10 @@
 {
-  "applied_hash": "e0a537a5e767cccb8ac0c0457923a40002c6c0701ab0d0cc9104bf7f9ab9dd81",
-  "content_hash": "e0a537a5e767cccb8ac0c0457923a40002c6c0701ab0d0cc9104bf7f9ab9dd81",
   "doc_link_id": "DLID-zehb6ge71vgb",
-  "keywords": [
-    "実装計画書",
-    "タスク",
-    "依存関係",
-    "優先度",
-    "進行状態",
-    "タスクグループ",
-    "トレーサビリティ",
-    "計画漏れ",
-    "executor agent",
-    "start-plan"
-  ],
+  "indexed_hash": "e0a537a5e767cccb8ac0c0457923a40002c6c0701ab0d0cc9104bf7f9ab9dd81",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
-  "purpose": "実装計画書が保持すべき情報（タスク・依存・進行状態・トレーサビリティ・タスクグループ等）を定め、次に着手するタスクを一意に決められるようにするための要件。",
   "references": [
     {
       "check": {
@@ -158,25 +144,5 @@
       "position": 0,
       "section_id": "DLID-d7vyj47j9crf"
     }
-  ],
-  "summary": [
-    "計画書は設計書から抽出したタスクを保持し、/forge:start-plan が作成し /forge:start-implement が消費する",
-    "各タスクは一意な識別子・優先度・依存するタスクの識別子を持つ",
-    "進行状態は未着手・実行中・実装済み・完了・失敗で、実行可能タスクは一意に決まる",
-    "実装済みはタスクグループのメンバーだけがとる状態で、同じタスクグループの先行タスクは実装済みでもよい",
-    "要件・設計・タスクを節単位の識別子でつなぎ、要件漏れ・設計漏れ・計画漏れなどを検出できる",
-    "1 タスクは単一の executor agent が他タスクの完了を待たず完結できる粒度とする",
-    "各タスクは実装に必要な文書を識別子またはパスで指定する",
-    "計画書は一時的な作業ファイルで、差分 feature の識別子は持たない",
-    "タスクグループは完了時点でビルドが通る単位で、選択・ビルド確認・レビューの単位となる"
-  ],
-  "tasks": [
-    "実装計画書の作成（/forge:start-plan）",
-    "計画書に基づく実装（/forge:start-implement）",
-    "計画書のタスク分割・依存関係の設計",
-    "トレーサビリティ検出の設計・実装",
-    "タスクグループ・進行状態の仕様確認",
-    "計画書のレビュー"
-  ],
-  "title": "REQ-024 実装計画書 要件定義書"
+  ]
 }

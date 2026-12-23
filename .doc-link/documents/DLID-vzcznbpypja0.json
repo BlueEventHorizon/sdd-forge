@@ -1,24 +1,10 @@
 {
-  "applied_hash": "5cef29279fbf79dfcb8ab16d16b2605bd07345b5cfa249a9ebc6dcc9436ce653",
-  "content_hash": "5cef29279fbf79dfcb8ab16d16b2605bd07345b5cfa249a9ebc6dcc9436ce653",
   "doc_link_id": "DLID-vzcznbpypja0",
-  "keywords": [
-    "start-requirements",
-    "要件定義書",
-    "interactive",
-    "reverse-engineering",
-    "from-figma",
-    "ディスパッチャー",
-    "ワークフロー",
-    "差分開発",
-    "ドラフト駆動",
-    "グロッサリー"
-  ],
+  "indexed_hash": "5cef29279fbf79dfcb8ab16d16b2605bd07345b5cfa249a9ebc6dcc9436ce653",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-017_create_requirements_workflow_design.md",
-  "purpose": "/forge:start-requirements が interactive / reverse-engineering / from-figma の 3 モードで要件定義書を作成するワークフローの設計（ディスパッチャーと自己完結ワークフローの責務分担、各 Phase、設計原則）を定める。",
   "references": [
     {
       "check": {
@@ -137,26 +123,5 @@
       "position": 10,
       "section_id": "DLID-g5t25ywp037n"
     }
-  ],
-  "summary": [
-    "概要と設計方針: SKILL.md はディスパッチャー、各ワークフローは完了処理まで自己完結、interactive はドラフト駆動",
-    "ファイル構成: start-requirements の SKILL.md と docs/ 配下の 3 つのワークフローファイル",
-    "フローチャート: モード選択から各モードの Phase 群、完了までの流れ（mermaid）",
-    "SKILL.md の責務: モード選択、Phase 0（フィーチャー概念の把握）、ワークフローへの委譲",
-    "全モード共通の規則: 要件定義書を書く直前の決定（完全新規の判定、純粋追加型か差分開発型かの判定と承認、feature・出力先・ファイル名の決定）",
-    "interactive モード: ドラフトを先に書いて議論で仕上げる Phase 0〜5、型の再判定、一時マーカー、グロッサリー",
-    "reverse-engineering モード: 既存コードから要件を逆算する Phase 1〜5、事前一括のコンテキスト収集",
-    "from-figma モード: Figma MCP 経由でのデザインシステム構築、SCR/CMP/FNC の作成、静的アセット管理",
-    "設計原則: What に集中する、コンテキスト収集のモード別最適化、ワークフローの自己完結性、要件の識別の一貫性",
-    "関連ファイル: SKILL.md、3 つのワークフローファイル、requirement_format.md、spec_design_boundary_spec.md"
-  ],
-  "tasks": [
-    "start-requirements スキルの設計・改修",
-    "要件定義書作成ワークフロー（各モード）の変更・追加",
-    "要件定義書の作成モードの選択と、委譲先ワークフローの判断",
-    "差分開発型か純粋追加型かの判定手順の確認",
-    "要件定義書の出力先・ファイル名決定規則の確認",
-    "要件定義書作成の設計レビュー"
-  ],
-  "title": "DES-017 forge 要件定義書作成ワークフロー 設計書"
+  ]
 }

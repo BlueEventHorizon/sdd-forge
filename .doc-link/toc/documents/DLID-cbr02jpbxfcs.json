@@ -1,0 +1,39 @@
+{
+  "applied_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
+  "content_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
+  "doc_link_id": "DLID-cbr02jpbxfcs",
+  "keywords": [
+    ".doc_structure.yaml",
+    "root_dirs",
+    "doc_types_map",
+    "doc_type",
+    "patterns.exclude",
+    "target_glob",
+    "resolve_doc_structure.py",
+    "doc_structure_version",
+    "Feature-Based",
+    "plan の除外"
+  ],
+  "purpose": ".doc_structure.yaml の配置・スキーマ・doc_type の宣言規則と、forge が置き場や検索対象パスをそこから解決する方法を定める仕様。",
+  "summary": [
+    ".doc_structure.yaml の概要とプロジェクトルートへの配置",
+    "rules / specs カテゴリのスキーマと forge が使用するフィールド",
+    "root_dirs の書き方と glob パターン（*, **）",
+    "doc_types_map と推奨 doc_type 名（requirement, design, plan, adr, glossary, rule など）",
+    "forge が置き場を解決する doc_type と、宣言が無い・重複する場合の扱い",
+    "patterns.exclude の規則と plan を索引から除外する理由",
+    "doc_structure_version によるバージョン管理",
+    "Flat / Feature-Based / Nested / Exclude 付きの構成サンプル",
+    "resolve_doc_structure.py と Python からの利用方法（Consumer Guide）",
+    "文書検索の索引へのパス受け渡し"
+  ],
+  "tasks": [
+    ".doc_structure.yaml の作成・編集",
+    "文書の配置場所・doc_type の設計",
+    "resolve_doc_structure.py の利用・改修",
+    "文書検索の索引対象パス・除外設定の確認",
+    "Feature 構成（flat / feature-based / nested）の選定",
+    "update-db-rules / update-db-specs の挙動確認"
+  ],
+  "title": ".doc_structure.yaml フォーマット仕様"
+}

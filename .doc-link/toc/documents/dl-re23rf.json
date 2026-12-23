@@ -1,0 +1,38 @@
+{
+  "applied_hash": "ffe9809acbe27518c8b47b1ce9adfaf6814b1bc9e98e8485165233d72e8a1423",
+  "content_hash": "ffe9809acbe27518c8b47b1ce9adfaf6814b1bc9e98e8485165233d72e8a1423",
+  "doc_link_id": "dl-re23rf",
+  "keywords": [
+    "agent-review",
+    "reviewer",
+    "read-only",
+    "可用性検査",
+    "retains_context",
+    "1 ラウンド 1 Agent",
+    "履歴非対応",
+    "非永続性",
+    "fail closed",
+    "外部依存の排除"
+  ],
+  "purpose": "agent-review バックエンドの個別要件を定める。read-only な reviewer、1 ラウンド 1 Agent、可用性検査、履歴非対応、非永続性、外部依存の排除、fail closed を規定する。",
+  "summary": [
+    "read-only レビュア: reviewer はファイル変更、git 変更、外部書き込み、成果物を変更し得るコマンド実行を行わない",
+    "読み取り用のファイル参照・検索・read-only な git 照会は許可し、所見は reviewer 専用の script だけで書き出す",
+    "1 ラウンド 1 Agent: ラウンドごとに新しい Agent を起動し、再利用や前ラウンドのコンテキスト継承をしない",
+    "可用性検査: reviewer の定義解決、read-only 制約と役割指示、script と文書の存在を副作用なく検査する",
+    "全条件を満たす場合だけ利用可能と返し、retains_context が false であることを申告する。不足は条件ごとに説明する",
+    "履歴非対応: レビュー履歴を永続化せず、同一 review_id での再開経路を持たない",
+    "非永続性: DB、履歴ファイル、常駐プロセス、再利用セッションを作らず、資源を残さない",
+    "外部依存の排除: forge プラグインとホストのカスタム Agent 実行機能だけを成立条件とする",
+    "fail closed: 可用性や read-only 制約を確認できなければ、理由を伴う利用不可として返す"
+  ],
+  "tasks": [
+    "reviewer Agent の定義・ツール制約の作成",
+    "agent-review バックエンドの設計",
+    "agent-review バックエンドの実装",
+    "可用性検査の実装とテスト",
+    "レビュー履歴・再開の扱いの検討",
+    "要件・設計・計画のレビュー"
+  ],
+  "title": "REQ-036 agent-review バックエンド 要件定義書（個別）"
+}

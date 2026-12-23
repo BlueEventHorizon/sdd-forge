@@ -1,22 +1,10 @@
 {
-  "applied_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
-  "content_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
   "doc_link_id": "DLID-y2bsrqc7agea",
-  "keywords": [
-    "Figma",
-    "要件定義書",
-    "デザイントークン",
-    "テーマ",
-    "start-requirements",
-    "next-spec-id",
-    "静的アセット",
-    "画面要件"
-  ],
+  "indexed_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_from_figma_workflow.md",
-  "purpose": "Figma デザインファイルからデザイントークンと要件定義書を作成する start-requirements のワークフローを、事前準備から完了案内までの 5 Phase で定める。",
   "references": [],
   "sections": [
     {
@@ -205,21 +193,5 @@
       "position": 28,
       "section_id": "DLID-5a2syaga91c1"
     }
-  ],
-  "summary": [
-    "必須文書の読み込み（要件定義書の定義・テンプレート・境界ガイド等）",
-    "Phase 1: Figma MCP の利用可否確認、ユーザー確認、query-db-rules / query-db-specs による取得",
-    "Phase 2: デザイントークンとテーマの 2 層構造、再利用コンポーネントの特定、抽出手順",
-    "Phase 3: 置き場の決定と next-spec-id による ID 採番、画面・UI コンポーネント・機能要件の抽出",
-    "画面固有のパーツ名称と ASCII 配置図を含める原則、デザインにない要件の補完",
-    "Phase 4: 静的アセットの洗い出しと管理方針の記載",
-    "Phase 5: トークン・要件定義書の検証、/forge:review の実施、/forge:update-db-specs、/anvil:commit、完了案内"
-  ],
-  "tasks": [
-    "Figma デザインからの要件定義書作成",
-    "デザイントークン・テーマの定義",
-    "start-requirements の Figma モードの実行",
-    "既存アプリのリデザイン時の要件整理"
-  ],
-  "title": "Figma 要件定義書作成ワークフロー"
+  ]
 }

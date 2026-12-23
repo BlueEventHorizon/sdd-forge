@@ -1,0 +1,36 @@
+{
+  "applied_hash": "fbe6842a4ed699bbebf3ff0c965d1088938e96ad6d707bf929a9ec41fdb6b9f5",
+  "content_hash": "fbe6842a4ed699bbebf3ff0c965d1088938e96ad6d707bf929a9ec41fdb6b9f5",
+  "doc_link_id": "DLID-1585cw3yt8pa",
+  "keywords": [
+    "start-plan",
+    "計画書",
+    "実装戦略",
+    "plan-strategist",
+    "strategy_exchange",
+    "タスク抽出",
+    "完全性チェック",
+    "トレーサビリティ"
+  ],
+  "purpose": "`/forge:start-plan` が設計書から実装戦略を策定し、タスクを抽出して計画書を作成するまでのワークフロー、Agent への委譲と受け渡し、各フェーズの手順と設計原則を定める設計書。",
+  "summary": [
+    "`/forge:start-plan` の概要と、`forge:plan-strategist` および `/forge:review` への委譲",
+    "`plugins/forge/scripts/plan/strategy_exchange.py` の `open`・`request-path`・`finish`・`check` による Agent との受け渡し",
+    "依頼 `{feature}_strategy_request.json` と戦略書 `{feature}_strategy.md` の識別値・置き場・片付け",
+    "全体のフローチャート（前提確認から commit まで）",
+    "Phase 1 のコンテキスト収集と Phase 2 の文書読み込み（追加開発の判定、関連する既存の仕様書の検索）",
+    "Phase 3 の実装戦略の策定と、ユーザー承認の取得",
+    "Phase 4 の計画書作成（`required_files`・`required_documents`、タスク粒度、完全性チェック）",
+    "Phase 5 の AI レビューと完了処理（`/forge:update-db-specs`、`/anvil:commit`）",
+    "設計原則（Agent 実行単位のタスク分割、トレーサビリティ、更新モードの既存資産確認）"
+  ],
+  "tasks": [
+    "`/forge:start-plan` スキルの実装・改修",
+    "計画書作成ワークフローの設計変更",
+    "`forge:plan-strategist` の定義の作成・修正",
+    "`strategy_exchange.py` の変更",
+    "計画書のタスク抽出・分割の方針確認",
+    "計画書作成のレビュー"
+  ],
+  "title": "DES-019 forge 計画書作成ワークフロー 設計書"
+}

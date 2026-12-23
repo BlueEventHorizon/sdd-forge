@@ -161,9 +161,9 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
 | 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
 
-[review-priorities-spec]: ../review_priorities_spec.md "81f82a80e8e8"
+[review-priorities-spec]: ../review_priorities_spec.md "ec5d191dc8ed"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4"
-[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "d7173e34e701"
+[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "a073fbb7b403"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76"
 [document-style-guide]: ../document_style_guide.md "394f9b3256e1"
 [error-classification-spec]: ../error_classification_spec.md "1682df41eccc"
@@ -270,8 +270,7 @@ severity の単一の真実源 (SoT) は **委譲先 principles の重大度カ�
 3 を critical とするのは、**参照先へ到達できない**（AI が読みに行って失敗する）ためである。
 5〜7 は到達自体は可能で、解決の手間・曖昧さが残るに留まる。9 も到達は可能だが、文書検索の索引が参照を追えなくなる。
 
-**参照先の実在は本表の対象外である。** 実在性は決定論的に判定できるため、レビュー観点ではなく検査の
-機構が担う。番号を詰めずに欠番のままにしてあるのは、外した行を後から書き戻さないためである。
+**参照先の実在は本表の対象外である。** 実在性は決定論的に判定できるため、レビュー観点ではなく、索引の更新（`/forge:update-db-specs`・`/forge:update-db-rules`）の参照検査と、計画書の識別子の解決が担う。番号を詰めずに欠番のままにしてあるのは、外した行を後から書き戻さないためである。
 
 #5 では、その文書自身の ID（見出し・frontmatter）、リファレンスリンクの定義行、コードブロックの中身は違反に当たらない（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (3) と注記）。
 

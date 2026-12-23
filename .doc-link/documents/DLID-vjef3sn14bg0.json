@@ -1,23 +1,22 @@
 {
-  "applied_hash": "27b0c2b2410f6a9acb591f31effcc936aeae0d8e25b2282bc08851ab5f8a8e12",
-  "content_hash": "27b0c2b2410f6a9acb591f31effcc936aeae0d8e25b2282bc08851ab5f8a8e12",
+  "applied_hash": "3a2d8388a5e4ed2e612b3665e5375efa93052b4147539d6623711dcd74f2013d",
+  "content_hash": "3a2d8388a5e4ed2e612b3665e5375efa93052b4147539d6623711dcd74f2013d",
   "doc_link_id": "DLID-vjef3sn14bg0",
   "keywords": [
-    "要件定義書",
-    "既存アプリ解析",
     "リバースエンジニアリング",
+    "要件定義書",
     "ソースコード解析",
+    "既存アプリ",
     "要件抽出",
-    "レガシー",
     "start-requirements",
     "next-spec-id",
-    "機能抽出チェックリスト"
+    "画面遷移"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_reverse_engineering_workflow.md",
-  "purpose": "既存アプリのソースコードを解析して要件を抽出し、要件定義書を作成する 5 つの Phase のワークフローを示す。機能は保持し、デザインは刷新することを基本方針とする。",
+  "purpose": "既存アプリのソースコードを解析して要件を逆算し、要件定義書を作成する start-requirements のワークフローを、事前準備から完了案内までの 5 Phase で定める。",
   "references": [],
   "sections": [
     {
@@ -45,6 +44,12 @@
       "section_id": "DLID-29pn25275wxf"
     },
     {
+      "content_hash": "1b5f8c278afd8d21a5a511b7eb6b0ef8929a5e8e9aa18a1e088af3f71223de25",
+      "heading": "5.4 commit/push 確認",
+      "position": 30,
+      "section_id": "DLID-1fghx1f2h9qg"
+    },
+    {
       "content_hash": "1b6f38fefc3e2628911c8051957fe2abacfb9df8d47ef35be44d8cac4e5788e6",
       "heading": "4.1 置き場の決定と ID 採番",
       "position": 22,
@@ -57,22 +62,10 @@
       "section_id": "DLID-676f289jefvv"
     },
     {
-      "content_hash": "21673ac085c8357dd2c776c61ecb0b09d9df919969aa99f4aefdba11fed131cd",
-      "heading": "要件定義書作成ワークフロー（既存アプリ解析版）",
-      "position": 0,
-      "section_id": "DLID-9ht6x2qngyt3"
-    },
-    {
       "content_hash": "2d42549330a8cac02c3977e6916b116ed1aba4e76b86e26694a40a736dd46c08",
       "heading": "1.2 ルール文書・既存仕様の取得",
       "position": 6,
       "section_id": "DLID-ppw83kk2wfa3"
-    },
-    {
-      "content_hash": "2fbdb378009cc44884012b83870345a546960cf698571249f7d6ce1a1293e727",
-      "heading": "5.5 commit/push 確認",
-      "position": 31,
-      "section_id": "DLID-1fghx1f2h9qg"
     },
     {
       "content_hash": "40518bc9f7669e366544509945f8fba8e2410d09a7b6beac9d590cd5528b4ed8",
@@ -87,16 +80,28 @@
       "section_id": "DLID-v8jypevg155y"
     },
     {
-      "content_hash": "51c5f1fd103afd793eca0a7f067e448f1679c6f414d8ad10c646d9af274db2c9",
-      "heading": "5.3 参照の実在性検査",
-      "position": 29,
-      "section_id": "DLID-td2eycsxka34"
+      "content_hash": "4e90621c7bddb130593ec01aff533d310a9f8a3de43c9c1af5225809667505cf",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 26,
+      "section_id": "DLID-9jr0061khqwk"
     },
     {
       "content_hash": "599b4f8a247c75c94e6cfaa97f0f663744298237ef97a626d5398982897f831a",
       "heading": "3.1 要件抽出の優先順位",
       "position": 14,
       "section_id": "DLID-dz5wqqyqgwxr"
+    },
+    {
+      "content_hash": "6a185974a956b0ed7e4d145116c649b7878081de6d228abaae84e0da02204396",
+      "heading": "要件定義書作成ワークフロー（既存アプリ解析版）",
+      "position": 0,
+      "section_id": "DLID-9ht6x2qngyt3"
+    },
+    {
+      "content_hash": "750e2b0b42dede7d2348895c13ba1072a5aed0aa92a2edf37edf33118f817673",
+      "heading": "5.3 specs ToC 更新",
+      "position": 29,
+      "section_id": "DLID-8vg3s8zztdvy"
     },
     {
       "content_hash": "7dfc710d502792326069fd4a8fb1ffacd0990afd35a26d4d18cbc13e4c06fe65",
@@ -121,12 +126,6 @@
       "heading": "データ永続化の特定",
       "position": 18,
       "section_id": "DLID-44hdjj8dnhvm"
-    },
-    {
-      "content_hash": "858288192b9365d10cb9320e601927d64fe92dac077792bec3ff5ec89939e228",
-      "heading": "5.4 specs ToC 更新",
-      "position": 30,
-      "section_id": "DLID-8vg3s8zztdvy"
     },
     {
       "content_hash": "8c9f5ab9742ecd1ee55a808ab6bf8b65f3e26bf42ea46eb2bd795acb10392df3",
@@ -201,39 +200,32 @@
       "section_id": "DLID-ryp40jq7yszm"
     },
     {
-      "content_hash": "d8f81d1b38dbe11fe0b67973731fdd9ca8f84eb021bf1e001595fa184360a1e5",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 26,
-      "section_id": "DLID-9jr0061khqwk"
-    },
-    {
-      "content_hash": "e4e0603dad80a721b07616fd80da26e986cf5aae16b4837914720cdda903dfe8",
-      "heading": "5.6 完了案内",
-      "position": 32,
-      "section_id": "DLID-prjjwpcgwwfx"
-    },
-    {
       "content_hash": "ee7b5a4c29ccdf1ba73bd60af7cdf4f2924f99b350d88aba0798c04c6d9591ea",
       "heading": "実行フロー概要",
       "position": 3,
       "section_id": "DLID-4vp8x2hzrgpr"
+    },
+    {
+      "content_hash": "f38019581935ac430684a5ad421f88360ee08e0c8c7320ff40c93cc7149004fd",
+      "heading": "5.5 完了案内",
+      "position": 31,
+      "section_id": "DLID-prjjwpcgwwfx"
     }
   ],
   "summary": [
-    "必須文書として読み込む forge の規範文書 7 件",
-    "目的: 既存ソースコードから要件を抽出する。機能は保持し、デザインは刷新する",
-    "Phase 1: ユーザー確認、query-db-rules と query-db-specs による文書取得、既存コード収集 agent の起動と結果確認",
-    "Phase 2: プロジェクト構造、画面・コンポーネント、デザイン要素の解析",
-    "Phase 3: 要件抽出の優先順位、機能抽出の実践手順、機能抽出チェックリスト",
-    "Phase 4: 置き場の決定、next-spec-id による ID 採番、作成順序、記載原則、グロッサリー作成",
-    "Phase 5: 品質チェック、/forge:review による AI レビュー、参照の実在性検査、update-db-specs、commit 確認、完了案内",
-    "失敗時の扱い: Skill や agent が失敗したら後続へ進まず、利用者へ報告して指示を待つ"
+    "必須文書の読み込みと、機能は保持しデザインは刷新する基本方針",
+    "Phase 1: ユーザー確認、query-db-rules / query-db-specs、既存コード収集 agent の起動と結果確認",
+    "Phase 2: プロジェクト構造・画面・コンポーネントの解析と、デザイン要素の扱い",
+    "Phase 3: 要件抽出の優先順位と、ユーザーアクション・条件分岐・永続化・エラーの要件化手順",
+    "機能抽出チェックリスト",
+    "Phase 4: 置き場の決定、next-spec-id による採番、作成順序、What に集中する記載原則、グロッサリー作成",
+    "Phase 5: 品質チェック、/forge:review、/forge:update-db-specs、/anvil:commit、完了案内"
   ],
   "tasks": [
-    "既存アプリケーションをスクラッチで再構築する",
-    "レガシーアプリを新アーキテクチャで作り直す",
-    "既存ソースコードから要件を逆算する",
-    "既存アプリ解析による要件定義書の作成"
+    "既存アプリのソースコードからの要件定義書作成",
+    "レガシーアプリの再構築・新アーキテクチャへの作り直し",
+    "start-requirements の reverse-engineering モードの実行",
+    "既存コードからの画面遷移・機能要件の抽出"
   ],
   "title": "要件定義書作成ワークフロー（既存アプリ解析版）"
 }

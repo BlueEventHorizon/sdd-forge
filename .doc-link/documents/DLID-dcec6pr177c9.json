@@ -1,24 +1,24 @@
 {
-  "applied_hash": "81f82a80e8e8d65aeacdf60af29c4051fb498b76f5561c11649f7c99a9399498",
-  "content_hash": "81f82a80e8e8d65aeacdf60af29c4051fb498b76f5561c11649f7c99a9399498",
+  "applied_hash": "ec5d191dc8eda557ec8107962e8a6187781e0910c00579b5e37ce9d1a568b228",
+  "content_hash": "ec5d191dc8eda557ec8107962e8a6187781e0910c00579b5e37ce9d1a568b228",
   "doc_link_id": "DLID-dcec6pr177c9",
   "keywords": [
     "レビュー優先度",
-    "P1 P2 P3",
-    "priority",
+    "P1",
+    "P2",
+    "P3",
     "severity",
     "重大度カタログ",
     "review_criteria",
-    "当たる規定が無い問題",
-    "該当なし",
+    "priority",
     "グレーゾーン",
-    "evaluator"
+    "SSOT参照"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/review_priorities_spec.md",
-  "purpose": "レビューが検出する観点の優先度体系（P1/P2/P3）と、priority と severity の関係、severity の SoT、当たる規定が無い問題の扱い、review_criteria_*.md の固定構造を定める基底ポリシー。",
+  "purpose": "レビューが検出する観点の優先度体系（P1/P2/P3）と、severity の SoT・重大度カタログ・当たる規定が無い問題の扱い・review_criteria_*.md の固定 3 セクション構造を定義する基底ポリシー。",
   "references": [
     {
       "check": {
@@ -201,10 +201,10 @@
       "section_id": "DLID-9dfa8447ntjx"
     },
     {
-      "content_hash": "4a49f0ed00949789321a92ac46281fb5128281208fe895233195ed661a25e6fe",
-      "heading": "レビュー優先度仕様",
-      "position": 0,
-      "section_id": "DLID-93gfsh8hwgxw"
+      "content_hash": "5c1bffe402b8853d619e8d991b1a5623c00326f831ae7c6d4d486c96c6525fba",
+      "heading": "2. priority と severity の関係",
+      "position": 5,
+      "section_id": "DLID-wnmqm1t1ewam"
     },
     {
       "content_hash": "7f0f24702cd5d16c1bca0a1e2e58cbf742784008ed8c131ebf208aea034b061c",
@@ -229,6 +229,12 @@
       "heading": "1.1 P1 — ルール合致",
       "position": 2,
       "section_id": "DLID-9j8q184jn9r3"
+    },
+    {
+      "content_hash": "a073fbb7b403bab585cc81f0743cb54a5bac78a0edae063b0b9d24e12633ba68",
+      "heading": "2.3 重大度カタログ（文書参照）",
+      "position": 8,
+      "section_id": "DLID-dg3kght5a0w7"
     },
     {
       "content_hash": "a1b2fcb88eb405d961871d20a8a0f45cce4dfc91eb2663d8dd7eff8ed1c8407f",
@@ -261,16 +267,16 @@
       "section_id": "DLID-wempzfyz1xpn"
     },
     {
-      "content_hash": "d7173e34e7014a7f36d8551053ec59f760e5ec64f191fd12887fd0d1ec55f228",
-      "heading": "2.3 重大度カタログ（文書参照）",
-      "position": 8,
-      "section_id": "DLID-dg3kght5a0w7"
-    },
-    {
       "content_hash": "db9312ab8c76effdc300db2b6aadf878224b83cc49ae3ca92f77a078f0ecb911",
       "heading": "2.2 severity の SoT は委譲先 principles [MANDATORY]",
       "position": 7,
       "section_id": "DLID-f90s4ys839cy"
+    },
+    {
+      "content_hash": "e3a4346f157c55aac130397ce7c3711652d3ccf6cabd2a19f4abf434bd40aa93",
+      "heading": "レビュー優先度仕様",
+      "position": 0,
+      "section_id": "DLID-93gfsh8hwgxw"
     },
     {
       "content_hash": "e5e4d545069636b9e2c90566f8eaf384659218edd2716fc1e59d3a2764782a69",
@@ -283,12 +289,6 @@
       "heading": "3.4 妥当とする前の比例性確認",
       "position": 15,
       "section_id": "DLID-yk41pjxfgcd5"
-    },
-    {
-      "content_hash": "f491adfdaaabef7ef94c7d7399331ae66a6a1419e9d5a5c1e1ae8a2475459a85",
-      "heading": "2. priority と severity の関係",
-      "position": 5,
-      "section_id": "DLID-wnmqm1t1ewam"
     },
     {
       "content_hash": "f5b1e6db8155859562b426b42ae53685a18434ba9e0ed492a9b8a404369599a3",
@@ -310,23 +310,25 @@
     }
   ],
   "summary": [
-    "優先度 P1（ルール合致）・P2（矛盾・齟齬）・P3（不要な複雑化）の定義と判定方法",
-    "priority（観点の出所）と severity（修正の緊急度）が独立した二軸であること",
-    "severity の SoT が委譲先 principles の重大度カタログであること",
-    "文書参照の重大度カタログ（§2.3）と用語の重大度カタログ（§2.4）",
-    "カタログに当たる区分が無いときの severity を定める該当なしカタログ（§2.5）",
-    "除外規定：P2・P3 の対象外、固有 perspective の追加禁止、比例性確認、criteria が severity とグレーゾーン判定を持たないこと",
-    "失効した棄却理由（ADR）に基づく所見の除外と、根拠 ADR の DLID の記録",
-    "当たる規定が無くても対象に実在する問題を指摘として扱う方針（§4）",
+    "優先度の定義: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
+    "priority（観点の出所）と severity（修正緊急度）は独立した二軸であること",
+    "severity の SoT は委譲先 principles の重大度カタログで、evaluator が basis とともに評価へ転記する",
+    "重大度カタログ（文書参照）と重大度カタログ（用語）の違反区分と severity",
+    "重大度カタログ（該当なし）: カタログに当たる区分が無い場合の severity の割り当て",
+    "除外規定: P2・P3 の対象外、固有 perspective の追加禁止、妥当とする前の比例性確認",
+    "criteria は severity とグレーゾーン判定を持たず、principles に全委譲する",
+    "失効した棄却理由に基づく所見の除外（ADR を根拠にするときの確認と DLID の記録）",
+    "当たる規定が無い問題も、対象に実在すれば所見にして valid とする",
     "review_criteria_*.md の固定 3 セクション構造（SSOT参照・チェック順・判定ルール）と雛形"
   ],
   "tasks": [
-    "/forge:review の実施と reviewer・evaluator の判定",
     "review_criteria_*.md の新規作成・改訂",
-    "レビュー所見の severity 決定と評価への転記",
-    "当たる規定が無い問題を所見・評価にする判断",
-    "文書参照・用語の違反の重大度判定",
-    "ADR を根拠にした所見の取捨判断"
+    "/forge:review の reviewer・evaluator の判定手順の設計・変更",
+    "所見の severity の決定と評価への転記",
+    "重大度カタログの追加・改訂",
+    "当たる規定が無い問題の所見・評価の判断",
+    "ADR を根拠にした所見の取捨の判断",
+    "レビュー観点の追加可否の検討"
   ],
   "title": "レビュー優先度仕様"
 }

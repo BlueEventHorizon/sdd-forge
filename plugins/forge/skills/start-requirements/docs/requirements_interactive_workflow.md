@@ -386,21 +386,15 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {要
 
 レビューが完了し、内容が確定したら、3.3 で付けた `doc_status: draft` を外す（`frontmatter_format.md` §2.4。キーの除去のみで、本文は書き換えない）。
 
-### 5.4 参照の実在性検査 DLID-523jma960ssc
-
-<!-- 未実装: 参照の実在性検査 -->
-
-現時点では本節で行う処理は無い。次の節へ進む。
-
-### 5.5 specs ToC 更新 DLID-vmk2sc54qevq
+### 5.4 specs ToC 更新 DLID-vmk2sc54qevq
 
 `/forge:update-db-specs` を実行する。
 
-### 5.6 commit/push 確認 DLID-qp0w6qgesjrx
+### 5.5 commit/push 確認 DLID-qp0w6qgesjrx
 
 `/anvil:commit` を実行して commit/push を確認する。
 
-### 5.7 完了案内 DLID-y63zy0q8qw6v
+### 5.6 完了案内 DLID-y63zy0q8qw6v
 
 作成したファイルパスとともに、ユーザーが次に実行するコマンド例を案内する。要件定義書を複数作成した場合は、設計する 1 件を選んで示す:
 

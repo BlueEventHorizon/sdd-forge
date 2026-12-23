@@ -1,32 +1,24 @@
 {
-  "applied_hash": "2dc09172db2aee42d1f6c8ae909f7f610241911fadd5c6c8833e10137e334a01",
-  "content_hash": "2dc09172db2aee42d1f6c8ae909f7f610241911fadd5c6c8833e10137e334a01",
+  "applied_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
+  "content_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
   "doc_link_id": "DLID-y2bsrqc7agea",
   "keywords": [
     "Figma",
     "要件定義書",
     "デザイントークン",
     "テーマ",
-    "画面要件",
-    "UI コンポーネント",
+    "start-requirements",
+    "next-spec-id",
     "静的アセット",
-    "Figma MCP",
-    "レイアウト配置図",
-    "next-spec-id"
+    "画面要件"
   ],
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_from_figma_workflow.md",
-  "purpose": "Figma デザインファイルから要件を抽出し、デザイントークンと要件定義書を作成するワークフロー（Phase 1〜5）を定める。",
+  "purpose": "Figma デザインファイルからデザイントークンと要件定義書を作成する start-requirements のワークフローを、事前準備から完了案内までの 5 Phase で定める。",
   "references": [],
   "sections": [
-    {
-      "content_hash": "0245dfcab829da2e599712feca87dfe89242ef644afccf05dcdd73ffeed84590",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 24,
-      "section_id": "DLID-73wdem49bsnv"
-    },
     {
       "content_hash": "052be9b5f8081a4f1dfce47797c2be513fe9051c89a00056eff847467c683666",
       "heading": "4.2 アセット管理方針の記載",
@@ -112,6 +104,12 @@
       "section_id": "DLID-nmqpzy77pgjx"
     },
     {
+      "content_hash": "41e3a0738a9668e699faafcedc35900ba7cdb7212b699567945dc5b04f424955",
+      "heading": "Figma 要件定義書作成ワークフロー",
+      "position": 0,
+      "section_id": "DLID-78kh6rsk7vwc"
+    },
+    {
       "content_hash": "447d7a2b5c28874f9d045626ab6890e9d78b47d1f141698d3848c710e9e3609d",
       "heading": "Phase 1: 事前準備",
       "position": 4,
@@ -130,28 +128,10 @@
       "section_id": "DLID-xv5tmrrjryj6"
     },
     {
-      "content_hash": "5ffd879bdd96938de14239a7170698e1f405be09d000f39907c16c0aacca761b",
-      "heading": "5.4 参照の実在性検査",
-      "position": 28,
-      "section_id": "DLID-f7jzry981285"
-    },
-    {
-      "content_hash": "6ac8de11033100164ad42c5f1b997164b941838c519f255abfa2e58a80b01595",
-      "heading": "5.5 specs ToC 更新",
-      "position": 29,
-      "section_id": "DLID-5a2syaga91c1"
-    },
-    {
       "content_hash": "77610b4141b13db179b62343ae44a50674b7c1e2dc442fb0866941ee042f299a",
       "heading": "5.2 要件定義書の検証",
       "position": 26,
       "section_id": "DLID-s8gdrzx4xqwg"
-    },
-    {
-      "content_hash": "7aae237443d6f01f46779aca5e795cd348a96bcabf6c7c711223301a8670a891",
-      "heading": "5.6 commit/push 確認",
-      "position": 30,
-      "section_id": "DLID-apk7wqb0zy6g"
     },
     {
       "content_hash": "80a91828c50af040eff1b6b32475517fe206775c8e4d56ec56b373252e82dce5",
@@ -178,18 +158,6 @@
       "section_id": "DLID-egj04rw5qs2z"
     },
     {
-      "content_hash": "9a95e2596041cdf2d582727a28d6291bb345cfbac46b78f3041ffe19cf13e4d4",
-      "heading": "Figma 要件定義書作成ワークフロー",
-      "position": 0,
-      "section_id": "DLID-78kh6rsk7vwc"
-    },
-    {
-      "content_hash": "aa31e225bb4edb9e9ae01021ffc9792a1e4700843a03d2571b689f82fbcdd196",
-      "heading": "5.7 完了案内",
-      "position": 31,
-      "section_id": "DLID-dv56gkm2w771"
-    },
-    {
       "content_hash": "b8dfc6fe79e21621a8d1fb0cb717b22897138424ac07b0c9b03b498e499f624a",
       "heading": "4.1 画像アセットの洗い出し",
       "position": 22,
@@ -202,34 +170,56 @@
       "section_id": "DLID-qaddwwqf81qj"
     },
     {
+      "content_hash": "c67f42e619fd3181ff1ef7c8f6275f5a383b0349546b2d316905272eb1ad5393",
+      "heading": "5.6 完了案内",
+      "position": 30,
+      "section_id": "DLID-dv56gkm2w771"
+    },
+    {
+      "content_hash": "cb377a8e86a5a355906c8af5050bf6fe4309778373016ffaa2fba4eec43c4cf0",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 24,
+      "section_id": "DLID-73wdem49bsnv"
+    },
+    {
       "content_hash": "cbce836b47a1972b7d65949c21525eba9de3b90c67e1a92bab1da45fbab3c27b",
       "heading": "3.0 置き場の決定と ID 採番",
       "position": 15,
       "section_id": "DLID-stsseyt9d18c"
     },
     {
+      "content_hash": "d537b4964279cc02e715f8fdc2292f6be9c6571aa7a462b84779f960fb98cea5",
+      "heading": "5.5 commit/push 確認",
+      "position": 29,
+      "section_id": "DLID-apk7wqb0zy6g"
+    },
+    {
       "content_hash": "e644187fe20244725b6f734940c7ba5617c49cf8872dafd5f7bf2f5091f7740d",
       "heading": "目的",
       "position": 2,
       "section_id": "DLID-40rwzr1tza7w"
+    },
+    {
+      "content_hash": "e8659f0fd8ff77134493ae6f5e12a89e5363e48a8e6131fb7c0b03c14b077572",
+      "heading": "5.4 specs ToC 更新",
+      "position": 28,
+      "section_id": "DLID-5a2syaga91c1"
     }
   ],
   "summary": [
-    "必須文書の一覧と、Figma デザインからの要件抽出という目的",
-    "Phase 1: Figma MCP の利用可否確認、ユーザーへの確認、ルール文書・既存仕様の取得",
+    "必須文書の読み込み（要件定義書の定義・テンプレート・境界ガイド等）",
+    "Phase 1: Figma MCP の利用可否確認、ユーザー確認、query-db-rules / query-db-specs による取得",
     "Phase 2: デザイントークンとテーマの 2 層構造、再利用コンポーネントの特定、抽出手順",
-    "Phase 3: 置き場の決定と ID 採番（next-spec-id）、画面要件・UI コンポーネント・機能要件の抽出",
-    "画面固有のパーツ名称と ASCII 図によるレイアウト配置図の原則",
-    "デザインにない要件（エラー・ローディング・空状態等）の補完とグロッサリー作成",
-    "Phase 4: 静的アセット管理（画像アセットの洗い出しと管理方針）",
-    "Phase 5: トークン・要件定義書の検証、AI レビュー、specs ToC 更新、commit 確認、完了案内"
+    "Phase 3: 置き場の決定と next-spec-id による ID 採番、画面・UI コンポーネント・機能要件の抽出",
+    "画面固有のパーツ名称と ASCII 配置図を含める原則、デザインにない要件の補完",
+    "Phase 4: 静的アセットの洗い出しと管理方針の記載",
+    "Phase 5: トークン・要件定義書の検証、/forge:review の実施、/forge:update-db-specs、/anvil:commit、完了案内"
   ],
   "tasks": [
     "Figma デザインからの要件定義書作成",
-    "デザイントークンの抽出",
-    "画面要件・UI コンポーネント要件の抽出",
-    "デザインファーストの新規開発の要件定義",
-    "リデザイン案件の要件定義"
+    "デザイントークン・テーマの定義",
+    "start-requirements の Figma モードの実行",
+    "既存アプリのリデザイン時の要件整理"
   ],
   "title": "Figma 要件定義書作成ワークフロー"
 }

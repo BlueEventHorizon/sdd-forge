@@ -79,6 +79,20 @@ class TestRenderDocument(unittest.TestCase):
         self.assertIn('[dl-bbbbbb]: ./y.md#節-dl-bbbbbb "0123"', out)
         self.assertNotIn("dl-aaaaaa", out)
 
+    def test_strips_comment_form_identifiers(self):
+        """識別子だけを持つ HTML コメントの形（直後に空白なしで付く形を含む）も、写しに持ち込まない。"""
+        path = self.write(
+            "a.md",
+            "# 題<!-- dl-aaaaaa -->\n\n## 節 [MANDATORY] <!-- DLID-bbbbbbbbbbbb -->\n\n"
+            "本文<!-- メモ -->\n",
+        )
+        out = self.embed.render_document(path)
+        self.assertIn("## 節 [MANDATORY]\n", out)
+        self.assertTrue(out.startswith("### 題\n"))
+        self.assertNotIn("dl-aaaaaa", out)
+        self.assertNotIn("bbbbbbbbbbbb", out)
+        self.assertIn("本文<!-- メモ -->", out)
+
     def test_fence_is_longer_than_inner_fences(self):
         path = self.write(
             "b.md", "# t\n\n```mermaid\nA-->B\n```\n\n````text\nx\n````\n"

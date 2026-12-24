@@ -127,6 +127,27 @@ class IdentifierTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(ms.heading_identifier(text), expected)
 
+    def test_comment_form_identifier_with_and_without_space(self):
+        """識別子だけを持つ HTML コメントの形（直後に空白なしで付く形を含む）も読む。"""
+        for text, expected in (
+            ("概要<!-- dl-fnc001 -->", "dl-fnc001"),
+            ("概要 <!-- dl-fnc001 -->", "dl-fnc001"),
+            ("X [MANDATORY]<!-- DLID-fw22p0f4sy1n -->", "DLID-fw22p0f4sy1n"),
+            ("概要<!--dl-fnc001-->", "dl-fnc001"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(ms.heading_identifier(text), expected)
+
+    def test_comment_that_is_not_an_identifier_is_not_one(self):
+        for text in (
+            "概要<!-- メモ -->",
+            "概要<!-- dl-short -->",
+            "概要<!-- dl-fnc001 --> 本文",
+            "<!-- dl-fnc001 --> 概要",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(ms.heading_identifier(text))
+
     def test_no_identifier(self):
         for text in (
             "概要",
@@ -142,6 +163,22 @@ class IdentifierTest(unittest.TestCase):
     def test_strip_identifier(self):
         self.assertEqual(ms.strip_identifier("X [CRITICAL] dl-fnc002"), "X [CRITICAL]")
         self.assertEqual(ms.strip_identifier("概要"), "概要")
+
+    def test_strip_comment_form_identifier(self):
+        for text, expected in (
+            ("概要<!-- dl-fnc001 -->", "概要"),
+            ("X [CRITICAL] <!-- DLID-fw22p0f4sy1n -->", "X [CRITICAL]"),
+            ("概要<!-- メモ -->", "概要<!-- メモ -->"),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(ms.strip_identifier(text), expected)
+
+    def test_section_identifier_in_comment_form(self):
+        found = ms.sections(
+            ["## 概要<!-- dl-fnc001 -->", "本文", "## 別<!-- dl-fnc002 -->"]
+        )
+        self.assertEqual([s.identifier for s in found], ["dl-fnc001", "dl-fnc002"])
+        self.assertEqual([ms.strip_identifier(s.text) for s in found], ["概要", "別"])
 
     def test_section_identifier(self):
         self.assertEqual(

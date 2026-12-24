@@ -320,16 +320,18 @@ stderr 契約 (失敗時のみ stderr 先頭行に付与):
 
 ## 9. 非採用案 DLID-xq3c5wwxnjnn
 
-| 案                                                                | 不採用理由                                                                            |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `plugins/forge/scripts/` に共通ラッパー層を新設                   | §3.2 で禁止。共有ロジックは低レベルへ、SKILL 固有契約は各ローカル入口へ置く           |
-| SKILL 固有値を SKILL.md に戻して低レベル script を直接呼ぶ        | AI にパス・固定値の組み立てを戻し、REQ-003 FNC-002 / FNC-006 のローカル操作境界を失う |
-| 固定値だけを引数に取る共有 dispatcher へ統合                      | AI に SKILL 名・category 等の選択を戻し、SKILL 間を同じ分岐契約へ結合する             |
-| 低レベル script に use-case 関数 API を追加して SKILL から import | SKILL.md → ローカル script → 低レベル script の一方向依存に反する                     |
-| 同一場面で競合する意味的 operation を単一 mode flag で公開する    | AI に未決定の選択を残し、REQ-003 FNC-003 に違反                                       |
-| 順序付き位相を常に別 script へ分割する                            | 選択対象を mode からファイル名へ移すだけで、同一資源の凝集性を失う                    |
-| 低レベル引数を `*sys.argv[1:]` で無条件に透過する                 | 低レベルの将来追加がローカル公開契約へ自動的に漏れる                                  |
-| 単一 wrapper に判断を伴う複合操作を畳み込む                       | §2.4 の決定論的連鎖という制約を侵す                                                   |
+| 案                                                                | 不採用理由                                                                                                                                                    |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plugins/forge/scripts/` に共通ラッパー層を新設                   | §3.2 で禁止。共有ロジックは低レベルへ、SKILL 固有契約は各ローカル入口へ置く                                                                                   |
+| SKILL 固有値を SKILL.md に戻して低レベル script を直接呼ぶ        | AI にパス・固定値の組み立てを戻し、[REQ-003 入力の責務分類][DLID-n8d8fqs0gzgd] / [REQ-003 SKILL ローカル操作境界][DLID-hs0258njy1sb] のローカル操作境界を失う |
+| 固定値だけを引数に取る共有 dispatcher へ統合                      | AI に SKILL 名・category 等の選択を戻し、SKILL 間を同じ分岐契約へ結合する                                                                                     |
+| 低レベル script に use-case 関数 API を追加して SKILL から import | SKILL.md → ローカル script → 低レベル script の一方向依存に反する                                                                                             |
+| 同一場面で競合する意味的 operation を単一 mode flag で公開する    | AI に未決定の選択を残し、[REQ-003 1 場面 1 確定済み呼び出し契約][DLID-1x48xq4bt7ma] に違反                                                                    |
+| 順序付き位相を常に別 script へ分割する                            | 選択対象を mode からファイル名へ移すだけで、同一資源の凝集性を失う                                                                                            |
+| 低レベル引数を `*sys.argv[1:]` で無条件に透過する                 | 低レベルの将来追加がローカル公開契約へ自動的に漏れる                                                                                                          |
+| 単一 wrapper に判断を伴う複合操作を畳み込む                       | §2.4 の決定論的連鎖という制約を侵す                                                                                                                           |
 
-[DLID-n8d8fqs0gzgd]: ../requirements/REQ-003_skill_script_separation.md#fnc-002-入力の責務分類-dlid-n8d8fqs0gzgd "d07543e35756 DLID-n8d8fqs0gzgd"
+[DLID-n8d8fqs0gzgd]: ../requirements/REQ-003_skill_script_separation.md#入力の責務分類-dlid-n8d8fqs0gzgd "d35862194ebe DLID-n8d8fqs0gzgd"
 [script-error-output]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
+[DLID-hs0258njy1sb]: ../requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"
+[DLID-1x48xq4bt7ma]: ../requirements/REQ-003_skill_script_separation.md#1-場面-1-確定済み呼び出し契約-dlid-1x48xq4bt7ma "db92dbb3573b DLID-1x48xq4bt7ma"

@@ -1,31 +1,17 @@
 {
-  "applied_hash": "c0535a4fd9cf0d2aba2b88ee19c56b44465faf85ccccb5b25f5edfbb4b6ceedd",
-  "content_hash": "c0535a4fd9cf0d2aba2b88ee19c56b44465faf85ccccb5b25f5edfbb4b6ceedd",
   "doc_link_id": "DLID-hme4nqx9d5gs",
-  "keywords": [
-    ".version-config.yaml",
-    "setup-version-config",
-    "update-version",
-    "sync_files",
-    "get_version_status.py",
-    "update_version_files.py",
-    "I/O アダプタ",
-    "VersionDriftError",
-    "tag_format",
-    "CHANGELOG"
-  ],
+  "indexed_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-023_version_management_workflow_design.md",
-  "purpose": "マルチプラグインリポジトリに散在するバージョンを同期するため、.version-config.yaml の設定形式、設定生成と一括更新の手順、スクリプトの責務を定義する。",
   "references": [],
   "sections": [
     {
-      "content_hash": "10ec89d5c6d143954859fecfc06fd28dccca9959d98409f736e2b7ad8b82dbba",
-      "heading": "設計原則",
-      "position": 3,
-      "section_id": "DLID-wgc08vmgm7m3"
+      "content_hash": "0a050f75a4f7708a97f6fc04c1e32455f9db0292c88b21e6fe6aa570009efafb",
+      "heading": "DES-023 バージョン管理ワークフロー設計書",
+      "position": 0,
+      "section_id": "DLID-g3n4wfswtwa0"
     },
     {
       "content_hash": "11ceb6d7119922e43698d3767154ddf2cecbd9b5e36ad03d21332b5311815538",
@@ -52,6 +38,12 @@
       "section_id": "DLID-cn4d07dw5yr5"
     },
     {
+      "content_hash": "350ef16824f69b7b336b01a608d39b857c6b0b0b30596f1c745b944f7b462419",
+      "heading": "3. スクリプト設計",
+      "position": 11,
+      "section_id": "DLID-j1abkjkv93qs"
+    },
+    {
       "content_hash": "35866562d02b46b366da3c05822ac5755b087226109fb6dd7e664486eea9d0fc",
       "heading": "Step 5: 変更内容の収集",
       "position": 26,
@@ -62,6 +54,12 @@
       "heading": "2.3 changelog",
       "position": 9,
       "section_id": "DLID-t4ea2wg38cp2"
+    },
+    {
+      "content_hash": "3d2a3a629cc18d7e80af0fe82dc9cc94a49ccb16efd52b8abf34e35cefe948b1",
+      "heading": "3.3 update_version_files.py",
+      "position": 15,
+      "section_id": "DLID-csq79ek72y16"
     },
     {
       "content_hash": "3d79132393de9c5af290c90e1d02c1aaa7d3985a93ff3b974741c372f0db07d8",
@@ -76,10 +74,10 @@
       "section_id": "DLID-4gjc9chzfjxc"
     },
     {
-      "content_hash": "436c0e4566d6f591dbf30b87bb43c36fbee264205c299d0ffa13f76497045126",
-      "heading": "3. スクリプト設計",
-      "position": 11,
-      "section_id": "DLID-j1abkjkv93qs"
+      "content_hash": "4a0d78ac56b7aec80ebf199b2c78825defcece677b22c7e090aa252edf4cf583",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-bqzmhp0gw1cc"
     },
     {
       "content_hash": "4af5e8a1d55d9f81ce72a980ed2c09338ab31c7fe7aa058022fdb44289a7c107",
@@ -94,12 +92,6 @@
       "section_id": "DLID-a1gbdr384zmz"
     },
     {
-      "content_hash": "610e92c056cc8a809f35048201511ac913f582a768b34d1362d0659f0a244795",
-      "heading": "4. ワークフロー",
-      "position": 22,
-      "section_id": "DLID-92cdbh3ec6gm"
-    },
-    {
       "content_hash": "65ad33bfbca333b311f6490a60ef74e196605626e354b181ea0ceef945f41c84",
       "heading": "filter モードの動作",
       "position": 17,
@@ -110,12 +102,6 @@
       "heading": "3.1.1 version_ref_files の検出アルゴリズム",
       "position": 13,
       "section_id": "DLID-9c34h25aebg5"
-    },
-    {
-      "content_hash": "68612baf2137dd88fb55f5a2e061e9495bc3da3c4f78a1e87a9fe439eedde8d4",
-      "heading": "4.2 update-version ワークフロー",
-      "position": 25,
-      "section_id": "DLID-bzpvbc1jezp4"
     },
     {
       "content_hash": "68a526a6f03e596bf68433691d57062816aa738d0ea098135c8db5d26cac76f5",
@@ -134,12 +120,6 @@
       "heading": "3.1 scan_version_targets.py",
       "position": 12,
       "section_id": "DLID-pjsrw8psmap7"
-    },
-    {
-      "content_hash": "7a694349f727586236a13c96b5db372e150c56172f48fee678fe4d9a46b31292",
-      "heading": "DES-023 バージョン管理ワークフロー設計書",
-      "position": 0,
-      "section_id": "DLID-g3n4wfswtwa0"
     },
     {
       "content_hash": "9061b189267382b88244f2179ead5df673008ff0af01195b574a70a9c12ec321",
@@ -190,16 +170,28 @@
       "section_id": "DLID-bat93ynk4m49"
     },
     {
+      "content_hash": "bae0c281c78c5361bc8c2f19bd587b5a6c9b2e6ab0f4afb1100cfc039f82b5c1",
+      "heading": "4.2 update-version ワークフロー",
+      "position": 25,
+      "section_id": "DLID-bzpvbc1jezp4"
+    },
+    {
       "content_hash": "c24150aa5eee8c2841b97109a22d425e8095c93dae666650a7d62be3a8c96363",
       "heading": "2.4 git",
       "position": 10,
       "section_id": "DLID-va9z2hv4bw7d"
     },
     {
-      "content_hash": "cac6a893bd9a2378e62bcb266667bca5bfadcc6cbede099249027d775a0f60d1",
-      "heading": "3.3 update_version_files.py",
-      "position": 15,
-      "section_id": "DLID-csq79ek72y16"
+      "content_hash": "c245ac9150af3eaba87d0efa8a01931081015f4e129ed7c0d152f2d53977f325",
+      "heading": "設計原則",
+      "position": 3,
+      "section_id": "DLID-wgc08vmgm7m3"
+    },
+    {
+      "content_hash": "c761154d5275b1484af96984c328a056c181060a174281d5dbe922af575bb1d1",
+      "heading": "Step 6 の詳細",
+      "position": 27,
+      "section_id": "DLID-pq5y545fa42z"
     },
     {
       "content_hash": "d8ab6674fd1b537faeffa4a0ee53a70ab1c86b3f5203452e90c27350b717047d",
@@ -226,39 +218,16 @@
       "section_id": "DLID-prmkhwzhx8nt"
     },
     {
-      "content_hash": "ea377efae49b21c979fa2637cd2fdce5cd9b8688c061ffb52cf344ee6d353b01",
-      "heading": "Step 6 の詳細",
-      "position": 27,
-      "section_id": "DLID-pq5y545fa42z"
+      "content_hash": "e148d0a4ab507f428a01dd748da40f7aa7726ea207111751b88ef4dd21c634ef",
+      "heading": "4. ワークフロー",
+      "position": 22,
+      "section_id": "DLID-92cdbh3ec6gm"
     },
     {
       "content_hash": "eeaac7e37c518fb9bc9d2b98ec86965c036531f7863658abce2ac3f65fe09935",
       "heading": "3.4 get_version_status.py",
       "position": 21,
       "section_id": "DLID-k05wvhrfeb0k"
-    },
-    {
-      "content_hash": "f0c5fe835f58ad8733499ae2f9d3ab05080e55ae6471c417a01a353d9e9c82ad",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-bqzmhp0gw1cc"
     }
-  ],
-  "summary": [
-    ".version-config.yaml の targets、changelog、git と、正規ソースや同期先を指定する version_file、version_path、sync_files の契約を示す。",
-    "setup-version-config は scan_version_targets.py の検出結果から設定草案を作り、同期先や scope を利用者と確認する。",
-    "get_version_status.py は base ブランチとの版数比較と scope・exclude による変更検出を行い、needs_bump と scope_missing を区別する。",
-    "calculate_version.py は patch・minor・major または直接指定から新バージョンを計算し、先頭の v または V を許容する。",
-    "update_version_files.py はテキスト置換結果を stdout に出す。I/O アダプタが対象ファイルに書き戻し、filter で対象の版数を絞り込む。",
-    "tag_format の宣言と実在タグを区別し、履歴取得時は prefix と v の有無を組み合わせて検索し、タグ作成時は既存タグの前例を優先する。",
-    "update-version はバージョン書き換え前に履歴を取得し、ファイル更新後に CHANGELOG を挿入する。README への影響判定、テスト、設定に応じた git 操作が続く。",
-    "同期先が対象外である場合と記載バージョンがずれている場合の扱いを区別し、置換モードや CLI の主要テストケースを示す。"
-  ],
-  "tasks": [
-    "setup-version-config の検出結果や .version-config.yaml のスキーマを変更する",
-    "update-version の自動検出、二重バンプ防止、同期処理を設計または調査する",
-    "版数置換の I/O アダプタ、filter、ドリフト処理を実装・検証する",
-    "リリースタグの検索規則や CHANGELOG 生成・挿入の手順を確認する"
-  ],
-  "title": "DES-023 バージョン管理ワークフロー設計書"
+  ]
 }

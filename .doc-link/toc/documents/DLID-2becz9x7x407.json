@@ -1,0 +1,38 @@
+{
+  "applied_hash": "fef1c00a9c098e19b86ef9de7ad0cba0278d692c69dc6b4c77f5fbcd1bcea4ed",
+  "content_hash": "fef1c00a9c098e19b86ef9de7ad0cba0278d692c69dc6b4c77f5fbcd1bcea4ed",
+  "doc_link_id": "DLID-2becz9x7x407",
+  "keywords": [
+    "forge:review",
+    "review 本体",
+    "バックエンド解決",
+    "retains_context",
+    "単位の編成",
+    "持ち分",
+    "終端処理",
+    "publish_units.py",
+    "段階的提示",
+    "fix_confident"
+  ],
+  "purpose": "/forge:review 本体（バックエンド非依存部）の設計を定める。バックエンド解決、対象の列挙と単位の編成・実行・統合、修正の安全検証、位置による振り分け、段階的提示、終端処理を扱う。",
+  "summary": [
+    "本体の役割と構成（対象列挙・単位編成・reviewer/evaluator 並行起動・統合・修正・終端）",
+    "バックエンドの解決手順、既定の候補順（agent-review）、retains_context の取得",
+    ".claude/.forge.yaml の review セクションと、候補順を設定へ出さない理由",
+    "終端処理の単一出口と 4 つの終端経路、reviewer/evaluator 失敗時の扱い",
+    "対象の列挙と持ち分、重点観点・到達目標の 2 軸、参照用の文書と規範の持ち込み",
+    "修正の安全検証、位置による振り分け（located/unlocated）、2 つの確信（fix_confident と confidence）",
+    "所見と評価の対応付け、consult への段階的提示の委譲",
+    "単位の編成規則、単位の一覧と共有データ、新設 script（M-02〜M-40）の契約、評価の統合、設計判断 D-1〜D-7",
+    "ユースケース、テスト設計、未確定事項（TBD-002・TBD-003）"
+  ],
+  "tasks": [
+    "/forge:review 本体の設計・改修",
+    "レビューバックエンドの新設・接続",
+    "review の新設 script（begin_units・publish_units 等）の実装・変更",
+    "レビューの終端処理・失敗時の扱いの変更",
+    "単位の編成・持ち分・文章量の基準の見直し",
+    "review 関連の設計書・要件定義書のレビューと整合確認"
+  ],
+  "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
+}

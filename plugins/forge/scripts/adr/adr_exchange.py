@@ -17,6 +17,8 @@ ADR は feature ごとに 1 つの ADR ファイルへ、すべて書く。記�
 - ``adr_request_{request_id}.json`` — 依頼（``open`` が書き、``check`` が消す）
 - ``adr_result_{request_id}.json`` — 判定（``finish`` が書き、``check`` が消す）
 - ADR ファイル — Agent が書く。本 script は消さない
+- 入力ファイル — ``open`` が依頼の公開に成功したときだけ削除する。失敗したとき（終了コード
+  ``1``）は削除しない（引数を直して、同じ入力ファイルで再実行できるように残す）
 
 判定は閉じた 3 値（``created`` / ``rejected`` / ``insufficient``）である。棄却と不足はエラーでは
 なく、判定できる結果であり、終了コードは ``0`` である。判定が記録されていないこと（Agent が
@@ -119,7 +121,7 @@ def _load_json(path):
 
 
 def _remove_inputs(paths):
-    """読み終えた入力ファイルを削除する。削除できなくても、依頼の成否には影響させない。"""
+    """公開に成功した依頼の入力ファイルを削除する。削除できなくても、依頼の成否には影響させない。"""
     for p in paths:
         try:
             Path(p).unlink(missing_ok=True)
@@ -136,10 +138,11 @@ def cmd_open(args):
         ("change", args.change_file),
     )
     input_files = [path for _, path in text_inputs if path]
-    try:
-        return _open(args, text_inputs)
-    finally:
+    code = _open(args, text_inputs)
+    if code == 0:
+        # 依頼を公開できたときだけ削除する。失敗したときは、引数を直して再実行できるよう残す
         _remove_inputs(input_files)
+    return code
 
 
 def _decide_adr_path(adr_dir, adr_id, feature):

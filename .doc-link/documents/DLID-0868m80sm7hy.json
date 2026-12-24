@@ -1,24 +1,10 @@
 {
-  "applied_hash": "de6ebb7a96099a7117e08d46098413a594ca14c23fcae4b7f616f9a7b7aabd45",
-  "content_hash": "de6ebb7a96099a7117e08d46098413a594ca14c23fcae4b7f616f9a7b7aabd45",
   "doc_link_id": "DLID-0868m80sm7hy",
-  "keywords": [
-    "agenda",
-    "議事記録機構",
-    "議題項目",
-    "単一の真実源",
-    "状態遷移",
-    "構造判定",
-    "変更情報",
-    "保存形式",
-    "機密情報の非記録",
-    "失敗の可視性"
-  ],
+  "indexed_hash": "5319a9712cb6712b5bea1dfbf71eaf6f3bd88bdd3e1a4ea426bd793d7b90b59e",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-  "purpose": "レビュー所見や議論の論点を利用者が全体として把握し、個別に扱えるよう、AI が記録の維持に使う出力量と読み取り量を減らす議事記録層の要件を定める。",
   "references": [
     {
       "check": {
@@ -27,8 +13,8 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 4,
-      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計nfr-003-dlid-9j1zv12z3263",
+      "position": 3,
+      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計-dlid-9j1zv12z3263",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
       "target_section_id": "DLID-9j1zv12z3263"
@@ -40,24 +26,11 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 5,
-      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#52-構造判定fnc-012の単位-dlid-a46n73dhbfp7",
+      "position": 4,
+      "recorded_path": "../design/DES-075_agenda_mechanism_design.md#52-構造判定の単位-dlid-a46n73dhbfp7",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
       "target_section_id": "DLID-a46n73dhbfp7"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/agenda/design/NOTES_open_design_questions.md",
-        "result": "match",
-        "scope": "docs/specs/consult/agenda/design"
-      },
-      "kind": "document",
-      "position": 6,
-      "recorded_path": "../design/NOTES_open_design_questions.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-n11844q5g8qn",
-      "target_section_id": null
     },
     {
       "check": {
@@ -66,11 +39,24 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "REQ-021_agenda_display.md",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-hsj370z603x4",
+      "target_section_id": "DLID-8tpfwph5wzfj"
     },
     {
       "check": {
@@ -79,8 +65,8 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 2,
-      "recorded_path": "../../requirements/REQ-017_consult_skill.md#nfr-001-提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
+      "position": 1,
+      "recorded_path": "../../requirements/REQ-017_consult_skill.md#提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
       "target_section_id": "DLID-3h0cxhatz7w5"
@@ -92,7 +78,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -104,38 +90,20 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
     {
-      "content_hash": "004cf5a08faba0ca7f6bf637efccf220f2e85ede4c95e0e48775a916347e27c6",
-      "heading": "FNC-012: 個別処理の前に構造の妥当性を判定する [MANDATORY]",
-      "position": 15,
-      "section_id": "DLID-5x3m6k1g1tct"
-    },
-    {
-      "content_hash": "28e8c859f6defc0b421a762492623f603c10cee56b0539afcd0b4fc5e34999af",
-      "heading": "NFR-003: 置き場・個数・寿命は導出根拠を持つ",
-      "position": 19,
-      "section_id": "DLID-9qsb2ca8mxkc"
-    },
-    {
-      "content_hash": "40175f68230beb390116360ef20582ce0bc766bc57920eb35599044c30cf151a",
-      "heading": "FNC-005: 入力は 1 回の構造化された受け渡し",
-      "position": 10,
-      "section_id": "DLID-0ezzkxkzbdrz"
-    },
-    {
-      "content_hash": "4044c2711f4a4558345c343b32557ffb4a9779185ed6f1e3a69f617ba3569266",
-      "heading": "FNC-013: 変更情報の保持",
-      "position": 16,
-      "section_id": "DLID-xztk84b3dz1y"
+      "content_hash": "01c72b09c1ead44556927d2a9bf134f01a1ebd4c999ada0ceac655de83f23b02",
+      "heading": "保存形式は値の境界を形式自身が持つ [MANDATORY]",
+      "position": 18,
+      "section_id": "DLID-anc8xcrd30b5"
     },
     {
       "content_hash": "45060e07d29f005824f609a2bde1c10153f17e25a4035bca1882bd2b23071575",
@@ -144,56 +112,74 @@
       "section_id": "DLID-e3n6b1dggqag"
     },
     {
+      "content_hash": "49ae2143ccbd27133c0de80d7ce915ef7207a9427e4ad0fa173255a5be7577f7",
+      "heading": "1.2 対象システムの性質",
+      "position": 3,
+      "section_id": "DLID-vzn4nrqrqnb7"
+    },
+    {
       "content_hash": "5051a9064f7d983f6f3c0b7b4c3183516e95c4bfec1ece766f7665badf597315",
       "heading": "1.1 なぜ機構が要るのか",
       "position": 2,
       "section_id": "DLID-8rs9a0e0fgdv"
     },
     {
-      "content_hash": "5d59702083ac5e8c8bcc1cc889e832c9c7e240c9c43f6cb61d878de261b08fce",
-      "heading": "NFR-001: 保存形式は値の境界を形式自身が持つ [MANDATORY]",
-      "position": 18,
-      "section_id": "DLID-anc8xcrd30b5"
+      "content_hash": "5d0873bf84f775025fa21153c602332383c515eadc2d9fc7877d2b8c118c7449",
+      "heading": "個別処理の前に構造の妥当性を判定する [MANDATORY]",
+      "position": 15,
+      "section_id": "DLID-5x3m6k1g1tct"
     },
     {
-      "content_hash": "60eec4e4b8774b6bf47c1dbbc407d4ff1a786ac9da1bcf168c9b39bf9eb8fa02",
-      "heading": "FNC-006: 次の行動を数えずに得られる",
+      "content_hash": "651cb26c3089c6280440dd64b2e84c244c284cc23749f86643526ff780c4b9f5",
+      "heading": "入力は 1 回の構造化された受け渡し",
+      "position": 10,
+      "section_id": "DLID-0ezzkxkzbdrz"
+    },
+    {
+      "content_hash": "6ea683c2b9a7635226bbfeaa1d4790bb074bb80b4f6f3910b98762ce836393fb",
+      "heading": "5. 非機能要件",
+      "position": 17,
+      "section_id": "DLID-rtze9y3hej5z"
+    },
+    {
+      "content_hash": "83a353f227ffada00dbe035ba16ab76c9033944b61be03bac6213e279740b5ee",
+      "heading": "変更情報の保持",
+      "position": 16,
+      "section_id": "DLID-xztk84b3dz1y"
+    },
+    {
+      "content_hash": "907b8129c27ad10a3f96feef009fee281d637e4f10c84ba2ae813a3b0ca859fa",
+      "heading": "呼び出し側からの受け取り方",
+      "position": 13,
+      "section_id": "DLID-w1fwjdysx0yb"
+    },
+    {
+      "content_hash": "b5f6193cb9742e294deaa5f8a2a304c6aee4b38439a9ca23081a08d742b25460",
+      "heading": "次の行動を数えずに得られる",
       "position": 11,
       "section_id": "DLID-stbrje0y3bn2"
     },
     {
-      "content_hash": "632221237f0eb5ce2b33ace689709faaf56077cb0d633f34e7afb266565ddd55",
-      "heading": "FNC-010: 既存記録の破棄",
-      "position": 14,
-      "section_id": "DLID-y6czm10qksc2"
-    },
-    {
-      "content_hash": "79813a3dfa9ad49641c6a8697a37b24cc26ea74cf61114ecaf5bcebc76906ed2",
-      "heading": "FNC-004: AI が生成するのは判断の内容だけ",
-      "position": 9,
-      "section_id": "DLID-mpxqmkdqyk0g"
-    },
-    {
-      "content_hash": "969976c36ced1050bc22c284f4ecd0adb216df558cd4793f982c96cb709ab342",
-      "heading": "NFR-004: 検証可能性",
+      "content_hash": "b972be3bf6065b4f2a126048e1353f42c01c2d0aec73a48536b3637d044270ab",
+      "heading": "検証可能性",
       "position": 20,
       "section_id": "DLID-0ez59rcybk15"
     },
     {
-      "content_hash": "99319ad29e652c773418e00ae6e2aecef9b49b6846417b7d89ebc5357c087009",
+      "content_hash": "bae95481dd8b0a035d76678938e237f5e68abe7459844e2580fd783f77635099",
+      "heading": "置き場・個数・寿命は導出根拠を持つ",
+      "position": 19,
+      "section_id": "DLID-9qsb2ca8mxkc"
+    },
+    {
+      "content_hash": "bdd936d3e94bb209847ec7134b613ef6a68413978b15e35f4a1376eb42221534",
       "heading": "REQ-019 議事記録機構 要件定義書",
       "position": 0,
       "section_id": "DLID-0fak8r53bb5k"
     },
     {
-      "content_hash": "a0266b4a8b136f83d0cb4423a6c3407060a22a7930ec8aa0a0142f8799589c16",
-      "heading": "1.2 対象システムの性質",
-      "position": 3,
-      "section_id": "DLID-vzn4nrqrqnb7"
-    },
-    {
-      "content_hash": "b7c01bfded686c129781bd5040e2e9679744782d7bd8c0b8b8ad8d923b61b2cd",
-      "heading": "FNC-008: 状態遷移の必要条件は機械可読な定義として持つ",
+      "content_hash": "c58e5f44a480e4a77dcb16fc4e361c445af7f3e6871a06d68055e014a1c1d17e",
+      "heading": "状態遷移の必要条件は機械可読な定義として持つ",
       "position": 12,
       "section_id": "DLID-xa1ts5q4hkhq"
     },
@@ -204,40 +190,16 @@
       "section_id": "DLID-f02tfrcmcj2z"
     },
     {
-      "content_hash": "caaa3464231e628182ac24cc6f1de6919afec5b15ccb346f5079a7b75dd1c2d5",
-      "heading": "5. 非機能要件",
-      "position": 17,
-      "section_id": "DLID-rtze9y3hej5z"
-    },
-    {
-      "content_hash": "cb1ca9db92715cc30b77f456928ac92d401131faa9383df613b9cef323c0bd47",
-      "heading": "6. 未確定事項",
-      "position": 23,
-      "section_id": "DLID-vsxb41v6bd30"
-    },
-    {
-      "content_hash": "cbe710c342dd719ee2b48c42e03bfb3f0fe5785879b88621e4094e35dbb82a51",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-362c0rpm3fex"
-    },
-    {
-      "content_hash": "e07590d097f6e95f26d6cd043b4166b9c92f07b6171c684c5a603ecff1d5ac70",
-      "heading": "NFR-006: 失敗の可視性",
-      "position": 22,
-      "section_id": "DLID-y6qky6vadxwn"
-    },
-    {
-      "content_hash": "e12f3b36b6798331746005fc1463cbc737b842ab25dd481a4713b2a51d46432d",
+      "content_hash": "caf6f1fa0e0c0d30af21575b517cdfffa4738c22c322cd7e24945a144eb7ba29",
       "heading": "4. 機能要件",
       "position": 8,
       "section_id": "DLID-pq91xamnasfx"
     },
     {
-      "content_hash": "e14d9634af1e7dca6ba5c415696427233c8f26dd68d2ca7b68ee2dcb656fe977",
-      "heading": "FNC-009: 呼び出し側からの受け取り方",
-      "position": 13,
-      "section_id": "DLID-w1fwjdysx0yb"
+      "content_hash": "e01dd31cc5dbd2afc2266c8734d6c3e7ad28fbbf365c46ccd9fe86fab4ec1f2b",
+      "heading": "6. 未確定事項",
+      "position": 23,
+      "section_id": "DLID-vsxb41v6bd30"
     },
     {
       "content_hash": "e699be3a04127b629ca74baaf335661976f3ecd143ae3963f06cb24d683c7e49",
@@ -246,10 +208,34 @@
       "section_id": "DLID-szve0vvs95td"
     },
     {
-      "content_hash": "f5b352cd76a223b1106cab827ecf19e3c3852a45ceaf660b71f3e2a5791bc426",
-      "heading": "NFR-005: 機密情報の非記録",
+      "content_hash": "e75c6ce6c1bede6d3eb62d2ad48995a67fc35922d3e1dd854252c3c59169658e",
+      "heading": "機密情報の非記録",
       "position": 21,
       "section_id": "DLID-stghnyntygh4"
+    },
+    {
+      "content_hash": "e854b2f3d4125d2e82f5d1a79c6fbfd1592b18fbf508bedc373e85065c0a08b0",
+      "heading": "AI が生成するのは判断の内容だけ",
+      "position": 9,
+      "section_id": "DLID-mpxqmkdqyk0g"
+    },
+    {
+      "content_hash": "f833fc6af8862c0557f4f675de3f2c1acc8b907bdb98099f184a2413226899ec",
+      "heading": "既存記録の破棄",
+      "position": 14,
+      "section_id": "DLID-y6czm10qksc2"
+    },
+    {
+      "content_hash": "fbad2450d19e86d24e5f4ef37b755e7e37427c82e00706830a856a51bae5f465",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-362c0rpm3fex"
+    },
+    {
+      "content_hash": "fcba995ba6fdaf954c92e5f7c2234019f19d28468bd0826f49deae4881bcd681",
+      "heading": "失敗の可視性",
+      "position": 22,
+      "section_id": "DLID-y6qky6vadxwn"
     },
     {
       "content_hash": "ffbfae2a4f1afcc21498de797303ae7471e0bff8057d35f4ac6a08856bf424cd",
@@ -257,23 +243,5 @@
       "position": 7,
       "section_id": "DLID-qd6wksz3ts4y"
     }
-  ],
-  "summary": [
-    "議題項目と状態の単一の真実源を記録とし、人間向けの提示は表示層に分離する。",
-    "AI の生成を判断の内容と状態の指示に限定し、書式・並び順・件数集計・提示との整合を任せない。",
-    "構造化された受け渡しでは一度に一つの値を渡し、次の項目・未記入欄・残件を自分で探さず取得できるようにする。",
-    "遷移の必要条件を機械可読に定義し、条件を満たさない遷移を拒否して不足が分かるようにする。",
-    "個別処理の前に呼び出し側が集合全体の構造を一度判定し、誤りがない場合も根拠とともに記録する。記録までは個別項目の状態遷移を拒否する。",
-    "記録の置き場・個数・寿命は呼び出し側の性質から導き、識別方法、重大度のキー、状態の語彙などを機構側で固定しない。",
-    "直前の更新で何が変わったかを判別できる情報を保持し、表示層が変更箇所を区別できるようにする。",
-    "値の境界を形式自身が持つ保存形式を要求し、自作パーサを使わない。入出力の失敗を既定値で補わず、機密の値は記録や提示に含めない。",
-    "単体テストを求め、既存の仕分けファイルと討議ファイルは失われる内容を利用者が事前に把握できる形で破棄する。"
-  ],
-  "tasks": [
-    "議事記録層と人間向け表示層の責務を設計・レビューする",
-    "議題項目の受け渡し、構造判定、状態遷移の契約を設計する",
-    "呼び出し側ごとの記録の置き場・個数・寿命と既存記録の破棄を検討する",
-    "議事記録の保存形式、入出力失敗、機密情報の扱いと単体テストを設計する"
-  ],
-  "title": "REQ-019 議事記録機構 要件定義書"
+  ]
 }

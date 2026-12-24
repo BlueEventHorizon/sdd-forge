@@ -70,7 +70,7 @@ flowchart TB
 
 #### Agent にする理由 DLID-c3rab2dbaja6
 
-ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス][reference] §1 の不具合の記録）。
+ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス §1][DLID-xze5hwxba0p2] の不具合の記録）。
 
 隔離が要る処理はカスタム Agent にする（[Claude Code 作成ガイド][authoring-guide]）。ADR ライターは、次の 2 つに当たる。
 
@@ -89,9 +89,9 @@ Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
-置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md][deterministic-generation-spec] §6）。先例の `plan-strategist` も、戦略書を直接書く。
+置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。先例の `plan-strategist` も、戦略書を直接書く。
 
-節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（同 §7）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（`review_criteria_design.md` の「ADR 運用」）が担う。
+節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md §7][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
 
 #### 返すのは判定だけにする DLID-h20h4aefv57b
 
@@ -135,12 +135,12 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 #### サブコマンド DLID-yctkbv77yrp2
 
-| サブコマンド   | 呼ぶ主体 | 動作                                                                                                |
-| -------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| `open`         | SKILL    | 入力ファイルを読み、依頼を組み立てて公開し、`request_id` を返す。入力ファイルは読んだあとに削除する |
-| `request-path` | Agent    | 公開済みの依頼の絶対パスだけを返す                                                                  |
-| `finish`       | Agent    | 判定（`created` / `rejected` / `insufficient`）を検査して記録する。上書きしない                     |
-| `check`        | SKILL    | 判定を返す。成否にかかわらず依頼と判定を削除する。ADR ファイルは残す                                |
+| サブコマンド   | 呼ぶ主体 | 動作                                                                                                            |
+| -------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `open`         | SKILL    | 入力ファイルを読み、依頼を組み立てて公開し、`request_id` を返す。入力ファイルは、公開に成功したときだけ削除する |
+| `request-path` | Agent    | 公開済みの依頼の絶対パスだけを返す                                                                              |
+| `finish`       | Agent    | 判定（`created` / `rejected` / `insufficient`）を検査して記録する。上書きしない                                 |
+| `check`        | SKILL    | 判定を返す。成否にかかわらず依頼と判定を削除する。ADR ファイルは残す                                            |
 
 #### 依頼のフィールド DLID-afdnjpjctb81
 
@@ -161,7 +161,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 #### `open` の入力 DLID-fppevddrxwt2
 
-入力ファイルは、SKILL が `.temp/forge/write-adr/adr-${CLAUDE_SESSION_ID}-{名前}.md` に書く。`open` は、読んだあとに削除する。
+入力ファイルは、SKILL が `.temp/forge/write-adr/adr-${CLAUDE_SESSION_ID}-{名前}.md` に書く。`open` は、依頼の公開に成功したときだけ削除する。失敗したときは、引数を直して同じ入力ファイルで再実行できるよう、削除しない。
 
 | 入力ファイル（`{名前}`） | オプション              | 依頼のフィールド | 必須の類型         |
 | ------------------------ | ----------------------- | ---------------- | ------------------ |
@@ -199,7 +199,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 #### 終了コードと出力 DLID-tpejtgtgt8fd
 
-終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）（DLID-bx8nv5ret6re）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（DLID-b45vs0dhdp44、DLID-25n54tq8nqbe）。キャッチの境界は [COMMON-REQ-002][common-req-002-error-handling-policy] に従う。
+終了コードは `0`（完了）・`1`（区別のないエラー）・`2`（引数を受理できない）だけを返す。標準出力は、`0` のとき結果の JSON、非 0 のとき `errors`（自然文の配列）を持つ JSON とする（`2` は `argparse` が標準エラー出力へ書く）（DLID-bx8nv5ret6re）。例外のキャッチは外部要因（`OSError`、判定ファイルの `ValueError`）に限り、内部のバグは握りつぶさない（DLID-b45vs0dhdp44、DLID-25n54tq8nqbe）。キャッチの境界は [REQ-042][req-042] に従う。
 
 判定の `rejected` と `insufficient` はエラーではなく、判定できる結果であり、終了コードは `0` である（DLID-z0vyz6ngyrd4）。
 
@@ -254,7 +254,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
 
-呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003][req-003] FNC-006 の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
+呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003 SKILL ローカル操作境界][DLID-hs0258njy1sb] の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
 
 ### 3.5 規範文書 DLID-83k0wa2c0p2y
 
@@ -263,7 +263,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 文書                        | 変更                                                                                                                                                                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `adr_principles_spec.md`    | 定義の核（優れた方式がありそうなのに採らなかった）、「誰が見ても正しい方式は書かない」、吟味の基準（書く内容は、渡された内容と読んだ文書に根拠のあるものだけ）、配置（feature ごとに 1 つの ADR ファイル）、否決の取り込み、失効の廃止、重大度カタログの更新 |
-| `adr_usage_spec.md`（新規） | 読み手向けの義務（棄却理由が依拠する前提の確認、ADR の番号の併記、拘束力を持たないこと）                                                                                                                                                                     |
+| `adr_usage_spec.md`（新規） | 読み手向けの義務（棄却理由が依拠する前提の確認、根拠にした決定の節の識別子の併記、拘束力を持たないこと）                                                                                                                                                     |
 | `adr_format.md`             | ADR ファイルの書式。決定ごとの節（`## N.`）と、4 つの小節。失効マーカーの廃止。ID への言及の記法                                                                                                                                                             |
 | `doc_structure_format.md`   | 推奨する文書種別に `adr` を足す                                                                                                                                                                                                                              |
 
@@ -316,7 +316,7 @@ sequenceDiagram
 **正常フロー**: 上図のとおり。判定が「作成」なら、feature の ADR ファイルに、決定が書かれている。
 **エラーフロー**:
 
-- `open` の失敗（`adr_dir` に ADR ファイルが 2 つ以上ある、入力ファイルが無い）: `errors` を利用者へ報告して止める
+- `open` の失敗（`adr_dir` に ADR ファイルが 2 つ以上ある、入力ファイルが無い）: `errors` を利用者へ報告して止める。入力ファイルは削除されないので、原因を直して同じ入力ファイルで再実行できる（入力ファイルが無いときは、そのファイルを書き直してから再実行する）
 - `finish` の失敗（判定と ADR ファイルの状態が合わない）: Agent は、内容を直して `finish` をやり直す。直せなければ呼ばずに終える
 - `check` の失敗（判定が記録されていない）: 異常として報告し、再実行か中止かを確認する
 
@@ -335,16 +335,16 @@ sequenceDiagram
 
 - **単体テスト対象**: `adr_exchange.py`（`tests/forge/adr/test_adr_exchange.py`）
 
-| 対象                 | 検証                                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `open`（記載先）     | ADR ファイルが無ければ採番した ID で新しく決め、1 つあればそのファイルを使い、2 つ以上あれば失敗する       |
-| `open`（依頼）       | 依頼の公開、`adr_dir` の作成、絶対パス化、`request_id` の生成と返却、`baseline_sha256` の記録              |
-| `open`（値の保存）   | 改行・引用符・バッククォート・非 ASCII を含む自由記述が、変形せずに依頼に届く。入力ファイルが削除される    |
-| `open`（引数の検査） | 閉じた `kind`、`adr_id` の形、類型ごとの必須の入力ファイル、ADR ファイルの数と `--adr-id` の要否           |
-| `request-path`       | 公開前は失敗する。返すのは絶対パスだけで、依頼の中身を標準出力に載せない                                   |
-| `finish`             | 判定の閉じた集合、判定と ADR ファイルの状態の対応（新しい・既存の両方）、上書きしない                      |
-| `check`              | 判定だけを返す。判定が無い・壊れている・未知の値は失敗する。成否にかかわらず依頼と判定を削除し、ADR を残す |
-| 出力契約             | 終了コードが 0・1・2 だけである。失敗は `errors` の配列で返る。例外は握りつぶされない                      |
+| 対象                 | 検証                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `open`（記載先）     | ADR ファイルが無ければ採番した ID で新しく決め、1 つあればそのファイルを使い、2 つ以上あれば失敗する                        |
+| `open`（依頼）       | 依頼の公開、`adr_dir` の作成、絶対パス化、`request_id` の生成と返却、`baseline_sha256` の記録                               |
+| `open`（値の保存）   | 改行・引用符・バッククォート・非 ASCII を含む自由記述が、変形せずに依頼に届く。成功時は入力ファイルが削除され、失敗時は残る |
+| `open`（引数の検査） | 閉じた `kind`、`adr_id` の形、類型ごとの必須の入力ファイル、ADR ファイルの数と `--adr-id` の要否                            |
+| `request-path`       | 公開前は失敗する。返すのは絶対パスだけで、依頼の中身を標準出力に載せない                                                    |
+| `finish`             | 判定の閉じた集合、判定と ADR ファイルの状態の対応（新しい・既存の両方）、上書きしない                                       |
+| `check`              | 判定だけを返す。判定が無い・壊れている・未知の値は失敗する。成否にかかわらず依頼と判定を削除し、ADR を残す                  |
+| 出力契約             | 終了コードが 0・1・2 だけである。失敗は `errors` の配列で返る。例外は握りつぶされない                                       |
 
 - **Agent の Role 制約**: `lint/lint_agent_frontmatter.py`（lint）に `adr-writer` の tools の allowlist を足し、`Agent`・`Skill`・`AskUserQuestion` を持たないことを検査する
 - **文面の検査**（`lint/provisional/lint_adr_writer_contract.py`。暫定の lint で、文字列の有無だけを見る）:
@@ -357,10 +357,12 @@ sequenceDiagram
 
 該当なし。
 
-[reference]: ../../../rules/plugin_claude_code_reference.md "c78f488a3ced DLID-d384sm5xwctj"
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "1cac4ec247b3 DLID-1585cw3yt8pa"
-[deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "cf68b2e36a57 DLID-5h7wqxcknyha"
-[common-req-002-error-handling-policy]: ../../common/requirements/COMMON-REQ-002_error_handling_policy.md "1fe6b5d5aa31 DLID-4wn8sb8y1f80"
-[req-003]: ../../forge/requirements/REQ-003_skill_script_separation.md "3b1c5409fe80 DLID-bgxgcq0pvkm7"
+[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "fbe6842a4ed6 DLID-1585cw3yt8pa"
+[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
+[req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
+[DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"
+[DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
+[DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
+[DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "c9febb663a3d DLID-0zyw4hj937y9"

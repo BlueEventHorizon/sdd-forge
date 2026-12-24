@@ -1,24 +1,10 @@
 {
-  "applied_hash": "b657151a70c03c62e2f39934e41b73d7905a4b67f22e1ad973b5e6b9595ab0d3",
-  "content_hash": "b657151a70c03c62e2f39934e41b73d7905a4b67f22e1ad973b5e6b9595ab0d3",
   "doc_link_id": "dl-tmj7zb",
-  "keywords": [
-    "reviewer",
-    "所見の受け渡し",
-    "書き出し失敗",
-    "正常終了",
-    "所見なし",
-    "不完全な受け渡し結果",
-    "分割レビュー",
-    "読み取り専用",
-    "evaluator",
-    "独立検証"
-  ],
+  "indexed_hash": "643bb0660a444990bc1b72182edf7f17ae4727cd35200c28262c376b574cb264",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-result-publication/requirements/REQ-040_review_result_publication.md",
-  "purpose": "reviewer の所見の受け渡し失敗を正常なレビュー結果と区別し、利用者が不完全な結果を信用して次へ進むことを防ぐ要件を定める。",
   "references": [
     {
       "check": {
@@ -28,7 +14,7 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#fnc-412-残る見落としを既知の限界として記録する-dl-1stdzw",
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "dl-1stdzw"
@@ -42,29 +28,16 @@
       "section_id": "dl-k4hadw"
     },
     {
-      "content_hash": "95ce8341989dc2720c5dc79249dfb0f58da89becc2c10f24bb891f4ed9a937f7",
+      "content_hash": "2c2654be11033e697f15ec7477a3272c7046a73c08827d01010610af877ecfce",
       "heading": "REQ-040 reviewer の所見の受け渡し",
       "position": 0,
       "section_id": "dl-v6y6rw"
     },
     {
-      "content_hash": "9c524bd2626166406069cf553b71e47b53e07b4ef384a02a8c3966295f3603c7",
+      "content_hash": "c8c06b23398ba960d82f7de4682f9939b207427b94e5a14ceec2ff3b5acd461e",
       "heading": "目的と範囲",
       "position": 1,
       "section_id": "dl-e1783w"
     }
-  ],
-  "summary": [
-    "確定した所見の受け渡しが成立しない単位は正常終了にしない。",
-    "不完全な受け渡し結果は公表しない。",
-    "所見がないと判断した単位は、所見なしを明示して正常終了できる。所見なしと結果未提出は区別する。",
-    "分割レビューだけでなく、単位が一つの場合にも適用する。",
-    "reviewer による所見発見の網羅性と、evaluator の評価の受け渡しは変更しない。",
-    "reviewer のレビュー対象に対する読み取り専用の契約と、evaluator による独立検証を維持する。"
-  ],
-  "tasks": [
-    "reviewer の所見の受け渡しと単位ごとの終了判定を設計・検証する。",
-    "レビュー結果の公表条件と、所見なし・受け渡し失敗の区別を確認する。"
-  ],
-  "title": "REQ-040 reviewer の所見の受け渡し"
+  ]
 }

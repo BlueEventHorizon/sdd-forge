@@ -1,0 +1,40 @@
+{
+  "applied_hash": "aeab801225bd7ccdda170274959d32e73efb3ed013f4a3d83fecee9233979b28",
+  "content_hash": "aeab801225bd7ccdda170274959d32e73efb3ed013f4a3d83fecee9233979b28",
+  "doc_link_id": "DLID-bgxgcq0pvkm7",
+  "keywords": [
+    "SKILL.md",
+    "script",
+    "責務分離",
+    "ローカル操作入口",
+    "ラッパー",
+    "固定値の束縛",
+    "呼び出し契約",
+    "誤用防御",
+    "認知負荷",
+    "オーケストレーター"
+  ],
+  "purpose": "SKILL.md と script の責務を分離し、SKILL.md には意図解釈・進行管理・分岐・対話だけを残し、固定値の適用や機械的処理は script とローカルな操作入口に担わせるための要件を定める。",
+  "summary": [
+    "背景: SKILL.md の常駐コンテキストへの script 固有情報の混入による認知負荷と、REQ-001 の責務境界との整合",
+    "目的: SKILL.md は判断と対話、script は決定論的処理を担い、AI に意味的な選択肢を残さない",
+    "SKILL.md の clean state: 残してよい情報と、書かない情報(固定値・禁止警告・誤用列挙・複数 flag 候補など)",
+    "入力の責務分類: 固定値・導出可能値・実行時データ・解釈を要する値ごとの担当",
+    "1 場面 1 確定済み呼び出し契約: 同一場面で呼び出しとオプションの自由な組み合わせを残さない",
+    "誤用防御の配置: script 内ガード、エラーメッセージ、docstring/--help、JIT 参照文書の順。SKILL.md の禁止警告は使わない",
+    "実測ベース: 実在するノイズだけを対象にし、合否は目視レビューと grep の Yes/No 判定",
+    "SKILL ローカル操作境界: 共通ロジックは共通 script、固定値は SKILL 配下のラッパーに束縛し、重複は契約固定のための境界として許容",
+    "Skill ツールで継承型 SKILL を起動する場合は、呼び出し元 SKILL.md を操作入口として固定値をリテラルで記述する",
+    "適用対象は forge の全 SKILL.md と全 script。非目標はラッパー数の最小化や統一エントリーポイントなど"
+  ],
+  "tasks": [
+    "SKILL.md の新規作成・改修",
+    "script の設計・実装・引数契約の決定",
+    "SKILL 固有のラッパー script の作成",
+    "SKILL.md と script の責務分離のレビュー",
+    "SKILL.md からの禁止警告・固定値・flag 露出の除去",
+    "継承型 SKILL を Skill ツールで起動する箇所の記述",
+    "SKILL の呼び出し契約の設計"
+  ],
+  "title": "REQ-003 SKILL.md と script の責務分離要件"
+}

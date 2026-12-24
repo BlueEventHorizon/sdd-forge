@@ -19,12 +19,14 @@ REF_DEF_RE = re.compile(
 #: リンク直後に続く `§X.Y`（`§5.2 / §5.6` のように複数続くことがある）。
 TRAILING_SECTION_RE = re.compile(r"\A(?:\s*§\d+(?:\.\d+)*(?:\s*/)?)+")
 SECTION_RE = re.compile(r"§(\d+(?:\.\d+)*)")
-ADR_SECTION_REF_RE = re.compile(r"ADR-(\d{3})\s*§(\d+(?:\.\d+)*)")
 HEADING_NUM_RE = re.compile(r"^#{2,6}\s+(\d+(?:\.\d+)*)\.?\s")
 INVALIDATION_RE = re.compile(r"⚠️失効")
 # 見出しの行末に機械的に付与される文書検索用の識別子。見出しの名前には含めない
-# （document_style_guide.md §1.1）。長形式（DLID-…）と短形式（dl-…）のどちらも付く。
-HEADING_ID_RE = re.compile(r"\s+(?:DLID|dl)-[0-9a-z]+\s*$")
+# （document_style_guide.md §1.1）。長形式（DLID-…）と短形式（dl-…）のどちらも付き、素の識別子と、
+# 識別子だけを持つ HTML コメント（`<!-- dl-xxxxxx -->`。見出しの直後に空白なしで付く形を含む）の形がある。
+HEADING_ID_RE = re.compile(
+    r"(?:[ \t]+(?:DLID|dl)-[0-9a-z]+|[ \t]*<!--[ \t]*(?:DLID|dl)-[0-9a-z]+[ \t]*-->)\s*$"
+)
 
 #: 決定の節が持つ 4 つの小節（番号の下 1 桁と名前）。
 DECISION_SUBSECTIONS = (

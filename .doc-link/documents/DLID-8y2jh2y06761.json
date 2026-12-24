@@ -1,20 +1,10 @@
 {
-  "applied_hash": "50ae36c7d841a9f888147af16d04d8057678646dd25f9ee9509d969d484728b8",
-  "content_hash": "50ae36c7d841a9f888147af16d04d8057678646dd25f9ee9509d969d484728b8",
   "doc_link_id": "DLID-8y2jh2y06761",
-  "keywords": [
-    "要件定義書",
-    "作成原則",
-    "責務",
-    "差分開発",
-    "存在期間",
-    "ステークホルダー"
-  ],
+  "indexed_hash": "aabb7dbf5c735ffe1a1eb4ed42b5c2337edffe181168caf7f7d7c8a96cdfa0e8",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/requirement_principles_spec.md",
-  "purpose": "プロジェクト固有のルールが無いときに参照する、要件定義書の汎用の作成原則として、責務・書かないもの・存在期間・改訂を定める。",
   "references": [
     {
       "check": {
@@ -58,32 +48,16 @@
   ],
   "sections": [
     {
-      "content_hash": "1e4cbc472a0d5974fbb9af806a3fa8b63df4777020c4948ae70d549aff9d7a3b",
+      "content_hash": "170f6efc7c5556ebf7cc4f10a6b8f600eb9815ff226b23838aa084bb13722a49",
       "heading": "要件定義書の定義",
       "position": 1,
       "section_id": "DLID-msg9bk6n4fcy"
     },
     {
-      "content_hash": "b902ce33968134c96bbe553c0d39c05a90ea5b018b5d222a85de38b2ca2d6307",
+      "content_hash": "2232ea63b4fca9ae943284ec0ca67ee750624bef1a2bc40884166ee456c27d90",
       "heading": "要件定義書 作成原則",
       "position": 0,
       "section_id": "DLID-ayakhapp41gd"
     }
-  ],
-  "summary": [
-    "要件定義書の責務（ユーザー視点で何を作るかを書く）",
-    "読者はステークホルダー全員であること",
-    "書かないもの（実装方法は設計書の責務。選択の余地が無い決定済み事項は書く）",
-    "存在期間は恒久だが不変ではないこと",
-    "差分開発による改訂と、旧要件定義書の merge 時の改訂",
-    "プロジェクト固有ルールがある場合はそちらを優先すること"
-  ],
-  "tasks": [
-    "要件定義書の作成",
-    "要件定義書のレビュー",
-    "要件と設計の書き分けの判断",
-    "差分開発での要件定義書の改訂",
-    "要件定義書の修正"
-  ],
-  "title": "要件定義書 作成原則"
+  ]
 }

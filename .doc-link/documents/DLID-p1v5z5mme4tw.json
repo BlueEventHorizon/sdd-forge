@@ -1,25 +1,24 @@
 {
-  "applied_hash": "e154a761ed396ca8619d76a3979f3ce7301da6d07b4438c496f7b24143bf7b84",
-  "content_hash": "e154a761ed396ca8619d76a3979f3ce7301da6d07b4438c496f7b24143bf7b84",
   "doc_link_id": "DLID-p1v5z5mme4tw",
-  "keywords": [
-    "evaluator",
-    "reviewer",
-    "独立評価",
-    "メタ観点",
-    "根本原因",
-    "見落とし",
-    "disposition",
-    "reason",
-    "flawed_premise",
-    "終了の値"
-  ],
+  "indexed_hash": "82bdcbdbe9558bf7ec646ddea7b5f8ccade58fc547d657a3256607edc1802635",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
-  "purpose": "reviewer の所見を evaluator が独立に検証し、誤った指摘を退け、本質的な原因や見落としを示すための判定と評価の要件を定める。",
   "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-yg0c67zs3zky",
+      "target_section_id": "DLID-hawzjn9swphd"
+    },
     {
       "check": {
         "found_path": "docs/specs/review/requirements/REQ-027_reviewer.md",
@@ -27,8 +26,8 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 2,
-      "recorded_path": "REQ-027_reviewer.md#fnc-307-対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me",
+      "position": 1,
+      "recorded_path": "REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me",
       "source_section_id": null,
       "target_doc_id": "DLID-y42g1frxwkf5",
       "target_section_id": "DLID-e5f36xyzh6me"
@@ -40,8 +39,8 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 3,
-      "recorded_path": "REQ-027_reviewer.md#fnc-308-target-種別ごとに扱う文書-dlid-61hb0xx1e7p1",
+      "position": 2,
+      "recorded_path": "REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1",
       "source_section_id": null,
       "target_doc_id": "DLID-y42g1frxwkf5",
       "target_section_id": "DLID-61hb0xx1e7p1"
@@ -61,16 +60,146 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-ef3qz6ph0ewg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-a2ppgaywcmds"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-h9m7w3pfay3q"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "REQ-029_review_exchange.md#finding_id-は-script-が採番する-dlid-q8epb0ynrd23",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-q8epb0ynrd23"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-54wxyg89kwrs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-x4jjtafe7tcd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-tgyfygv11b5m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-vkhhnwm47d31"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/error_classification_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 4,
-      "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
+      "kind": "section",
+      "position": 13,
+      "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#5-値を足すときの問い-dlid-nz2dafpnaf34",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
-      "target_section_id": null
+      "target_section_id": "DLID-nz2dafpnaf34"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/error_classification_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#21-エラーではないもの-判定できるもの-dlid-1evp4g4x9qr1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5ykqs19cdbks",
+      "target_section_id": "DLID-1evp4g4x9qr1"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/error_classification_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 15,
+      "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#4-原因-dlid-y2v68yz00rhw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5ykqs19cdbks",
+      "target_section_id": "DLID-y2v68yz00rhw"
     },
     {
       "check": {
@@ -78,126 +207,110 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 1,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
     {
-      "content_hash": "2554be3eb0e74ea730c4c3519ed3249cf01c5a19da977fa4545c493bdb8f7437",
+      "content_hash": "11834ac9c68a440ccad5dafee98439cd3fdc1fb9e34621d0176d0a55253e67b6",
       "heading": "要件一覧",
       "position": 4,
       "section_id": "DLID-f2pg54enw9nt"
     },
     {
-      "content_hash": "27ce22ac99184038a5c7dc1379e8997e5b5c42f1ed8e0ea0242e9a13de880305",
-      "heading": "対象システムの性質",
-      "position": 2,
-      "section_id": "DLID-gshdfxp6b0fm"
-    },
-    {
-      "content_hash": "2abaa8872614ed34f49c5ef06e553a5a13706c8fe8d4aa72a4639c50a3e9ba42",
-      "heading": "用語",
-      "position": 3,
-      "section_id": "DLID-edczn12sms00"
-    },
-    {
-      "content_hash": "2f30ed9f1ed77aca4959a8046a6f855dd4036b082a5592666f8dcef28d27b54d",
-      "heading": "FNC-208: evaluator の定義が持つ中身",
-      "position": 6,
-      "section_id": "DLID-047nk4rzb4gn"
-    },
-    {
-      "content_hash": "340cfce7772a04de69e19935cb1d237a86ed032c31b714105dcfd2bcc2c86fbf",
-      "heading": "DM-202: evaluator の入力",
-      "position": 14,
-      "section_id": "DLID-bgse98q4gaj3"
-    },
-    {
-      "content_hash": "3bcccee6c8aba8b4a514a1c0d394fb63c33e4303ec87a143ef57d0dea6140ed0",
-      "heading": "1. 作業",
-      "position": 7,
-      "section_id": "DLID-400vabqahndv"
-    },
-    {
-      "content_hash": "3c9f4b02b6f3730f027dfe4622295ed4a4db6bc036c36dda2ac79d384726c927",
-      "heading": "REQ-026 evaluator の独立評価とメタ観点 要件定義書",
-      "position": 0,
-      "section_id": "DLID-a6y12p85xfsn"
-    },
-    {
-      "content_hash": "59f7cfecac59a4ded43632debed033f1b6e2ee83576c07a9ead41d93b498b938",
-      "heading": "FNC-206: evaluator は reviewer の見落としを新規に指摘できる",
-      "position": 9,
-      "section_id": "DLID-ydyn01vdpd85"
-    },
-    {
-      "content_hash": "6c760bf7f39ca74d3b62beda9b553e38ed40b1190483b2fef067364b37e72ea1",
+      "content_hash": "22588880de20015a1c47222153b7cb3a6076cbecbf2bbeff1ed11a74ef6927a0",
       "heading": "2. 出力",
       "position": 10,
       "section_id": "DLID-jbp0nefgh62m"
     },
     {
-      "content_hash": "809e10a394b14c4fd8b4b5d1c45241e00cffdb615a4d25dc483769a741231aef",
-      "heading": "FNC-209: evaluator が評価として返すもの",
-      "position": 11,
-      "section_id": "DLID-4cwy5kqnhnv0"
-    },
-    {
-      "content_hash": "a909491168c9cf8b13c3bd79555c0a8bdbaec1815030340b93bab7a034852b02",
-      "heading": "0. evaluator の定義が持つもの",
-      "position": 5,
-      "section_id": "DLID-dtpfs3mwd46p"
-    },
-    {
-      "content_hash": "ad98a348f484c349098bff12ba5d027ae09b2d499355d7db27e9d6c0d6c78b1e",
+      "content_hash": "28ca77081771c674b69787d03714c6d6cc5d91b2d93eb8cbb894d96ceff90fdd",
       "heading": "データモデル",
       "position": 13,
       "section_id": "DLID-p4cd48fr9qby"
     },
     {
-      "content_hash": "ce58b480d42c295ccc563237aa45885fb27067ed839c8c7f489382d9a4c1a219",
-      "heading": "FNC-201: evaluator は指摘の奥にある本質・対象情報を疑う",
-      "position": 8,
-      "section_id": "DLID-yx9mk48pma60"
+      "content_hash": "44da19a632a2a656c88072847ecc9c3f22648d7d21790856336d7710c5f209cc",
+      "heading": "evaluator の入力",
+      "position": 14,
+      "section_id": "DLID-bgse98q4gaj3"
     },
     {
-      "content_hash": "e9b6463383f756098fff5bf44cc7ef28c44648080ee78561bb989ba044721ef1",
+      "content_hash": "6a9ed5b9a22e91599abea40ae06b73d7efd45c0914febb7074705c1555bcdab8",
       "heading": "未確定事項",
       "position": 15,
       "section_id": "DLID-wm4hb98xb73k"
     },
     {
-      "content_hash": "fb32b46184ee505b187e05cfb1e052808470af00f6436c062b8d8dbfc72e98e2",
-      "heading": "FNC-319: evaluator はエラー値を持たない",
+      "content_hash": "824f6c91f00cf9260a7849d02edfd7d02d2ef775ff610d26025f12f074ffe898",
+      "heading": "用語",
+      "position": 3,
+      "section_id": "DLID-edczn12sms00"
+    },
+    {
+      "content_hash": "83a6a5cd6ff4873e02bb103358522d5f5edb7e6e3dd36cb1c98157409f0ff211",
+      "heading": "evaluator は reviewer の見落としを新規に指摘できる",
+      "position": 9,
+      "section_id": "DLID-ydyn01vdpd85"
+    },
+    {
+      "content_hash": "96811ebb74e514e96122b27c144187e29d36afa14a51c348d317e1fc0d45fe81",
+      "heading": "evaluator はエラー値を持たない",
       "position": 12,
       "section_id": "DLID-rsk8xcyqgs2d"
     },
     {
-      "content_hash": "fd4daf1b68d87028715571fd0c27516dac587f8063a2b9fdce928a51d3640581",
+      "content_hash": "b4e42c1de92d03e3dd76bda7eb8db9c86066f47fbf9d7890ec074e169702095e",
+      "heading": "evaluator が評価として返すもの",
+      "position": 11,
+      "section_id": "DLID-4cwy5kqnhnv0"
+    },
+    {
+      "content_hash": "c48939972fd210609c65ce1c21b680b06329fe98dd7798acda5120406e62ab2a",
+      "heading": "対象システムの性質",
+      "position": 2,
+      "section_id": "DLID-gshdfxp6b0fm"
+    },
+    {
+      "content_hash": "c5f915cf32175356b0bc9bf1e0f20e3b88fc1c8cec8484aaac29b438b781f595",
+      "heading": "REQ-026 evaluator の独立評価とメタ観点 要件定義書",
+      "position": 0,
+      "section_id": "DLID-a6y12p85xfsn"
+    },
+    {
+      "content_hash": "e172fac542e0744811cc246dd0fd47217a14616e51039a9a2a002d60180b8110",
+      "heading": "evaluator は指摘の奥にある本質・対象情報を疑う",
+      "position": 8,
+      "section_id": "DLID-yx9mk48pma60"
+    },
+    {
+      "content_hash": "ee5743e670a455f7c09d156a5d76851f38f35b2357afb01995a06da51cc45348",
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-h7z4zvbt8y7e"
+    },
+    {
+      "content_hash": "f2d61dfd79120a65a401b076fca3d0e69715aa2d84ee2adf384f88e629be1531",
+      "heading": "0. evaluator の定義が持つもの",
+      "position": 5,
+      "section_id": "DLID-dtpfs3mwd46p"
+    },
+    {
+      "content_hash": "f3af564fa5f0a4a324f9ab576dc8a913732f8bfe846ae5871668223843eb9c7f",
+      "heading": "evaluator の定義が持つ中身",
+      "position": 6,
+      "section_id": "DLID-047nk4rzb4gn"
+    },
+    {
+      "content_hash": "f852ba81fca6b01dfa79514cbad86c9367c283758fe548538f98aaf4dc03b01a",
+      "heading": "1. 作業",
+      "position": 7,
+      "section_id": "DLID-400vabqahndv"
     }
-  ],
-  "summary": [
-    "所見の有無によらず、依頼の targets が指す対象をすべて全文読み、reviewer と共通の基準で対象ごとの種別を判定して対応する観点文書を読む。",
-    "原因の本質や共通性、対象情報の誤り、既存決定の扱い、目的に照らした合理的な読み方、自身の判定への反証という五つのメタ観点で disposition を判定する。",
-    "成立しない共通原因や根拠は作らず、共通原因がないと判断した場合はその根拠を reason に述べる。規範文書の欠陥はメタ観点を尽くした結果として扱う。",
-    "reviewer の見落としは新規に指摘できる。script が finding_id を採番し、evaluator が location を明示して disposition を valid とする。",
-    "全所見を確認してから評価を確定し、必要なら共通原因を持つ複数の所見を一つの評価に束ねる。所見も新規指摘もない場合は評価を返さず終了の値だけを渡す。",
-    "evaluator が渡す終了の値は正常終了の 0 のみで、値を書けない異常終了はその値が取れないことで表す。",
-    "依頼と所見は専用の入力ファイルに束ねず別々に読む。受け渡し・採番・終了の仕組み・データ構造は REQ-029 の共通契約に従う。",
-    "五つのメタ観点を evaluator が実際に実行できるかは未検証であり、実効性は実装後に検証する。"
-  ],
-  "tasks": [
-    "evaluator の定義を設計・実装・レビューするとき",
-    "独立評価の読解範囲、所見の当否判定、見落としの新規指摘を検証するとき",
-    "所見がない場合や異常終了時の evaluator の挙動を確認するとき"
-  ],
-  "title": "REQ-026 evaluator の独立評価とメタ観点 要件定義書"
+  ]
 }

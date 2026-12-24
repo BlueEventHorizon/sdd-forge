@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """forge 内蔵文書の検索索引（同梱ファイル）を、文書検索の管理状態から生成する。
 
-入力は、キー `forge-rules` で構築した索引（`.doc-link/tocs/forge-rules.json`）と、
-その各文書の文書情報（`.doc-link/documents/<文書 ID>.json`）である。出力は
+入力は、キー `forge-rules` で構築した索引（`.doc-link/toc/forge-rules.json`）と、
+その各文書の ToC の内容（`.doc-link/toc/documents/<文書 ID>.json`）・パス
+（`.doc-link/documents/<文書 ID>.json`）である。出力は
 `plugins/forge/toc/rules/rules_toc.yaml` で、`/forge:query-forge-rules` の worker が読む。
 
 同梱ファイルの形式は forge のものであり、文書検索 backend の形式ではない。配布物は
@@ -37,6 +38,9 @@ SOURCE_GLOBS = (
     "plugins/forge/skills/*/docs/**/*.md",
 )
 
+# 同梱ファイルの生成に必須の、ToC の内容のフィールド
+REQUIRED_INFO_FIELDS = ("title", "purpose")
+
 # 文書情報のフィールド → 同梱ファイルのフィールド（リスト）
 LIST_FIELDS = (
     ("summary", "content_details"),
@@ -68,25 +72,36 @@ def _read_json(path):
 
 
 def _document_id(item):
-    """索引の `documents` の 1 要素から、文書 ID を返す。
-
-    doc-link は、この要素の書き方を変えた。旧は `{"doc_link_id": …, …}` のオブジェクト、
-    新（0.1.6 以降）は文書 ID の文字列である。旧は、次に索引を再構築するまで残るので、両方を読む。
-    """
+    """索引の `documents` の 1 要素（文書 ID の文字列）から、文書 ID を返す。"""
     if isinstance(item, str):
         return item
-    if isinstance(item, dict) and isinstance(item.get("doc_link_id"), str):
-        return item["doc_link_id"]
-    raise BuildError(f"索引の documents の要素から文書 ID を読めない: {item!r}")
+    raise BuildError(f"索引の documents の要素が文書 ID の文字列ではない: {item!r}")
+
+
+def _load_entry(store, doc_id):
+    """文書 1 件の、`path`（DLID 索引）と ToC の内容（title ほか）を合わせて返す。"""
+    state = _read_json(store / "documents" / f"{doc_id}.json")
+    info = _read_json(store / "toc" / "documents" / f"{doc_id}.json")
+    path = state.get("path")
+    if not isinstance(path, str):
+        raise BuildError(f"DLID 索引の文書にパスが無い: {doc_id}")
+    for field in REQUIRED_INFO_FIELDS:
+        if field not in info:
+            raise BuildError(f"ToC の内容に {field} が無い: {doc_id}")
+    return {**info, "path": path}
 
 
 def load_entries(repo_root=REPO_ROOT):
-    """索引の各文書の文書情報を、パスの順で返す。文書の集合が一致しなければ BuildError。"""
+    """索引の各文書の文書情報を、パスの順で返す。文書の集合が一致しなければ BuildError。
+
+    配置は doc-link 0.2.13 以降のもの。ToC の一覧は `toc/<キー>.json`、ToC の内容は
+    `toc/documents/<文書 ID>.json`、文書のパスは DLID 索引の `documents/<文書 ID>.json` にある。
+    """
     store = repo_root / ".doc-link"
-    toc = _read_json(store / "tocs" / f"{TOC_KEY}.json")
+    toc = _read_json(store / "toc" / f"{TOC_KEY}.json")
     entries = {}
     for item in toc.get("documents", []):
-        doc = _read_json(store / "documents" / f"{_document_id(item)}.json")
+        doc = _load_entry(store, _document_id(item))
         entries[doc["path"]] = doc
 
     sources = set(source_paths(repo_root))
@@ -149,7 +164,7 @@ def main(argv=None):
             OUTPUT.parent.mkdir(parents=True, exist_ok=True)
             OUTPUT.write_text(text, encoding="utf-8")
             result = {"output": output, "file_count": len(entries)}
-    except (BuildError, OSError, KeyError) as exc:
+    except (BuildError, OSError) as exc:
         print(json.dumps({"errors": [str(exc)]}, ensure_ascii=False))
         return 1
 

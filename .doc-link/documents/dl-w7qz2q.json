@@ -1,24 +1,10 @@
 {
-  "applied_hash": "9834657d3a22a465ab4c7606fb7573df66bd9f23943be8edfccdb4c827d08581",
-  "content_hash": "9834657d3a22a465ab4c7606fb7573df66bd9f23943be8edfccdb4c827d08581",
   "doc_link_id": "dl-w7qz2q",
-  "keywords": [
-    "review",
-    "分割実行",
-    "単位",
-    "持ち分",
-    "関連文書",
-    "review_id",
-    "reviewer",
-    "evaluator",
-    "統合",
-    "REQ-036"
-  ],
+  "indexed_hash": "9834657d3a22a465ab4c7606fb7573df66bd9f23943be8edfccdb4c827d08581",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-split-execution/requirements/REQ-036_review_split_execution.md",
-  "purpose": "review の分割実行の要件を定める。対象を単位に分けて reviewer と evaluator の往復を単位ごとに回し、結果を統合して、大きな対象でも持ち分を全文読ませ見逃しを減らす。",
   "references": [
     {
       "check": {
@@ -28,7 +14,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "b78627a2f38d",
       "recorded_path": "../../review/requirements/REQ-026_evaluator_perspective.md",
       "source_section_id": null,
       "target_doc_id": "DLID-p1v5z5mme4tw",
@@ -42,7 +27,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "36bb4e693dd2",
       "recorded_path": "../../review/requirements/REQ-027_reviewer.md",
       "source_section_id": null,
       "target_doc_id": "DLID-y42g1frxwkf5",
@@ -56,7 +40,6 @@
       },
       "kind": "document",
       "position": 2,
-      "recorded_content_hash": "e700ce7cb455",
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -70,7 +53,6 @@
       },
       "kind": "document",
       "position": 3,
-      "recorded_content_hash": "ec990e74d6f6",
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -228,26 +210,5 @@
       "position": 0,
       "section_id": "dl-t30pzm"
     }
-  ],
-  "summary": [
-    "概要: 大きな変更でも対象のすべてを誰かが読む。本体が分割・検索・統合を担い、reviewer と evaluator の契約は変えない",
-    "差分開発として REQ-029 の FNC-312・DM-301・FNC-302・FNC-318 の意味を変える",
-    "用語: 単位・持ち分・参照用の文書・単独の検査・関係の検査・種・関連文書",
-    "FNC-401: 判断を単独の検査と関係の検査に分け、関係の検査は分けずに網羅する",
-    "FNC-402〜404: 対象のファイルごとに種と関連文書の単位を作る。持ち分は 6 ファイル前後を目安とし、大きい単位は種を残して関連文書を割る",
-    "FNC-405〜408: 単位ごとに固有の review_id で往復を回す。持ち分は全文読み、全対象が持ち分になることを script が検証する",
-    "FNC-409〜411: 統合後の所見は review_id と finding_id の組で識別し、吟味・提示・修正・終端は全単位を合わせて判断する",
-    "FNC-412: 検索の見落としなど残る見落としを既知の限界として記録する",
-    "検証方法とエラーケース（持ち分漏れ・検索不能・単位の失敗は回復不能）"
-  ],
-  "tasks": [
-    "review の分割実行の設計",
-    "review SKILL の実装・改修",
-    "対象の列挙と網羅検証 script の実装",
-    "大きな差分・ブランチのレビュー実行",
-    "reviewer・evaluator の依頼契約の確認",
-    "レビュー結果の統合・終端判断の実装",
-    "REQ-029 との差分の merge"
-  ],
-  "title": "REQ-036 review の分割実行 要件定義書"
+  ]
 }

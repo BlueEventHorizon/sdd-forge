@@ -74,7 +74,7 @@ MIGRATIONS = {
 
 ### マイグレーション追加手順 DLID-0xpfh4dyky1p
 
-既存の変換関数は変更せず、次の手順で追加する（DLID-h45cmdjeqtqj）。
+既存の変換関数は変更せず、次の手順で追加する（DLID-h45cmdjeqtqj、DLID-rb80k21gqzka）。
 
 1. `migrate_vN_to_vN1(content: str) -> str` を実装する
 2. `MIGRATIONS[N+1] = migrate_vN_to_vN1` を登録する
@@ -90,7 +90,7 @@ MIGRATIONS = {
 - 出力: `str`（マイグレーション後のテキスト）
 - バージョンマーカー（`# doc_structure_version: X.0`）はコメント行なので dict 変換すると消える。テキスト操作ならコメント行を自然に保持できる
 
-[COMMON-REQ-001 の設計パターン][DLID-frf6wff13ap4]は `data` を dict として描いているが、本適用では `str` とする。前バージョンの形式を受け取ってターゲットバージョンの形式を返す契約は `str` でも満たせる（DLID-mz7np712088p）。
+[REQ-041 の設計パターン][DLID-frf6wff13ap4]は `data` を dict として描いているが、本適用では `str` とする。前バージョンの形式を受け取ってターゲットバージョンの形式を返す契約は `str` でも満たせる（DLID-mz7np712088p）。
 
 ```python
 MIGRATIONS = {
@@ -276,5 +276,5 @@ version = get_version(content)  # "3.0"
 major = get_major_version(content)  # 3
 ```
 
-[DLID-frf6wff13ap4]: ../../common/requirements/COMMON-REQ-001_versioned_migration.md#設計パターン-dlid-frf6wff13ap4 "10b72cb1c883 DLID-frf6wff13ap4"
+[DLID-frf6wff13ap4]: ../../common/requirements/REQ-041_versioned_migration.md#設計パターン-dlid-frf6wff13ap4 "10b72cb1c883 DLID-frf6wff13ap4"
 [doc-structure-format]: ../../../../plugins/forge/docs/doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"

@@ -1,0 +1,41 @@
+{
+  "applied_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
+  "content_hash": "4a13604f97a7907fa344607026e44a637b437f15246cc230da461a9cb80b42b6",
+  "doc_link_id": "dl-7b21gs",
+  "keywords": [
+    "review の分割実行",
+    "単位の編成",
+    "持ち分",
+    "roster.json",
+    "review_id",
+    "評価統合",
+    "publish_units.py",
+    "measure_files.py",
+    "網羅の検証",
+    "REQ-036"
+  ],
+  "purpose": "REQ-036 を実現する review の分割実行の設計。対象を持ち分に分けて単位を編成し、単位ごとに reviewer と evaluator を回し、結果を統合して終端する流れと script の契約を定める。",
+  "summary": [
+    "旧設計（DES-066・DES-083・DES-084）の記述との差分と、シナリオ表（S-01〜S-03、E-01〜E-06、A-01〜A-03、O-01）",
+    "責務とクラス定義（レビュー進行、計画係、結果読出係、後始末係、評価統合など）とクラス図",
+    "単位の編成・公開・起動、結果の統合・修正・次ラウンド、終端の 3 つのシーケンス",
+    "共有データ定義（単位の一覧、単位ごとの依頼、所見・評価の結果、ラウンド番号、受け渡しファイル）",
+    "モジュール表（M-01〜M-61）と、単位の編成の規則（持ち分へのまとめ方・検索・文章量による分割）",
+    "設計上の判断 D-1〜D-7（持ち分ごとの検索、一括操作の script 化、publish_request.py が入力ファイルを削除しない点など）",
+    "未確定事項 TBD-001・TBD-002（文章量の基準 140,749 字）",
+    "詳細設計: 新設 script の引数・出力・失敗の契約、網羅の検証と全か無かの公開、結果の読み出し、ラウンド進行、削除",
+    "reviewer・evaluator・SKILL.md の指示の変更点と、テストの観点",
+    "要件 ID とシナリオ・責務・モジュールの追跡表"
+  ],
+  "tasks": [
+    "review の分割実行の実装（新設 script と SKILL.md の書き換え）",
+    "単位の編成規則・持ち分と参照用の文書の扱いの確認",
+    "begin_units.py・add_unit.py・publish_units.py など script のテスト作成",
+    "reviewer・evaluator の指示（references の読み方）の変更",
+    "review の設計書・実装のレビュー",
+    "publish_request.py の入力ファイル削除の変更（D-7）の確認",
+    "旧設計書（DES-066・DES-083・DES-084）との merge 作業",
+    "文章量の基準（TBD-001・TBD-002）の見直し"
+  ],
+  "title": "DES-094 review の分割実行 設計書"
+}

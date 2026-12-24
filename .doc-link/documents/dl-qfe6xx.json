@@ -1,24 +1,10 @@
 {
-  "applied_hash": "f2f9e078a59cf504b671a7e1f5fa16ee685720f91926866e0c428de6f37260c0",
-  "content_hash": "f2f9e078a59cf504b671a7e1f5fa16ee685720f91926866e0c428de6f37260c0",
   "doc_link_id": "dl-qfe6xx",
-  "keywords": [
-    "分割実行",
-    "review",
-    "reviewer",
-    "evaluator",
-    "持ち分",
-    "規範の写し",
-    "読み飛ばし",
-    "ADR-095",
-    "REQ-029",
-    "DES-066"
-  ],
+  "indexed_hash": "aaef93a57fd6a4f24f6e7f728532c2dbd79c81f135310567c5d4534883794aae",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md",
-  "purpose": "review の分割実行と、reviewer・evaluator への規範の届け方（共通規範の写しの埋め込み）に関する決定、その根拠となる実験結果、棄却した代替案と影響を記録する ADR。",
   "references": [
     {
       "check": {
@@ -27,7 +13,7 @@
         "scope": "docs/rules"
       },
       "kind": "document",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../../rules/forge_doc_access_principle.md",
       "source_section_id": null,
       "target_doc_id": "DLID-1t0vpykg6nq6",
@@ -40,7 +26,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "section",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
@@ -53,7 +39,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a",
       "source_section_id": null,
       "target_doc_id": "DLID-2becz9x7x407",
@@ -66,7 +52,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 0,
+      "position": 3,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -81,16 +67,16 @@
       "section_id": "dl-yt8n5s"
     },
     {
-      "content_hash": "0ccea84e90240c88481dd9a8f25d794d494c182ae1879de0020d978d5ea4887e",
-      "heading": "1.1 コンテキスト",
-      "position": 2,
-      "section_id": "dl-qqnjew"
-    },
-    {
       "content_hash": "4f183c4fcae4bd873b0760a6aa0cc9ad1c4f9173f14aeb54f17aabbc53a4a2f5",
       "heading": "2.2 決定",
       "position": 8,
       "section_id": "dl-6cctqv"
+    },
+    {
+      "content_hash": "70cf00a36bdc146ce91748cbfd8135ec19ed5183df8244da9f97fff4de32a03f",
+      "heading": "1. 大きな対象の review を、パスとディレクトリで割った持ち分に分けて実行する",
+      "position": 1,
+      "section_id": "dl-eptaeh"
     },
     {
       "content_hash": "7484033fce71fd0494af8d4a6b296e24c8f9cf643407b734d9861d651bb9ef6b",
@@ -99,10 +85,10 @@
       "section_id": "dl-9rkazc"
     },
     {
-      "content_hash": "8172c35023bab0c2621ae6533f12db2ffc3e26a3a7d39d75db4192a3b8ed2442",
-      "heading": "1.2 決定",
-      "position": 3,
-      "section_id": "dl-796wh7"
+      "content_hash": "9d392eaf194f4e421188c09a8dc85f1af90efef15975198bf19166469b9085e3",
+      "heading": "ADR-095 review-split-execution の決定記録",
+      "position": 0,
+      "section_id": "dl-k80f54"
     },
     {
       "content_hash": "b2986441cbd333583e2ce625945fc388cef3a6e213a59f997fb842b877369be7",
@@ -117,16 +103,16 @@
       "section_id": "dl-x51eg7"
     },
     {
-      "content_hash": "b98e8642d116b228f729196ad41af0cabd0d8e57ae343237b1674214ee81542e",
-      "heading": "1. 大きな対象の review を、パスとディレクトリで割った持ち分に分けて実行する",
-      "position": 1,
-      "section_id": "dl-eptaeh"
-    },
-    {
       "content_hash": "c64e3488a1531b1aa62097696d140c2dc302690ef871f37aa4bced3f721a2c33",
       "heading": "2. reviewer と evaluator が読む規範を、読み込みの指示ではなく埋め込んだ写しで確実に届ける",
       "position": 6,
       "section_id": "dl-eg09a6"
+    },
+    {
+      "content_hash": "ed6afb3ff2840de0c989541e8afea107f6ef2eb16a6e4d4f60691de3d5f64b75",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "dl-qqnjew"
     },
     {
       "content_hash": "f9bdc36254336e0fcef7d5d270c5e7f76aa66340a2f3b86b5494fb18aa0bea60",
@@ -135,29 +121,10 @@
       "section_id": "dl-axfgpx"
     },
     {
-      "content_hash": "fa569c1b6a9e8f41392777d722884a431a5cfb95eb6985ff0b997f8182e4dc7f",
-      "heading": "ADR-095 review-split-execution の決定記録",
-      "position": 0,
-      "section_id": "dl-k80f54"
+      "content_hash": "fc5b59057a921942b84c480fdb82142389cafd311fa0d876dda43020a022e5c1",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-796wh7"
     }
-  ],
-  "summary": [
-    "大きな対象の review を、パスとディレクトリで割った 6 ファイル前後の持ち分に分けて実行する決定",
-    "実験の根拠: 93 ファイルの差分や 47 文書の縮小版で、1 体が読む量には限りがあった",
-    "観点・関連・差分と検索で割る案や、全文読破を指示する案の棄却理由",
-    "分割実行の影響: 読み切りの保証は得られず、持ち分をまたぐ欠陥の再現率は検索に依存する",
-    "reviewer と evaluator が規範を読み飛ばす実態の集計（80 体分）",
-    "共通の 4 文書（観点・重大度・比例性・エラー分類）を原本から生成した写しとして定義に埋め込む決定",
-    "種別ごとの文書は写さず、対象ごとの一覧を script に求めて読ませる方針",
-    "skills 指定・SubagentStart hook・定義の文言強化など規範の届け方の棄却案と影響"
-  ],
-  "tasks": [
-    "review の分割実行の設計・実装・変更",
-    "reviewer・evaluator の定義の改訂",
-    "規範の写しの生成・埋め込みの設計",
-    "REQ-029・DES-066 の分割実行に関する節のレビュー",
-    "分割単位の編成規則を変える提案の可否判断",
-    "ADR を根拠にした提案の見送りの前提確認"
-  ],
-  "title": "ADR-095 review-split-execution の決定記録"
+  ]
 }

@@ -31,7 +31,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 ## 前提条件 DLID-6nj2v200fmvv
 
 - 本要件が「利用できる doc-link」と呼ぶのは、検索・DLID の付与・索引の構築の機能をいずれも起動できる状態である。可用性は機能が使えるかどうかだけで決まり、バージョンでは決まらない。
-- doc-link は、設定（`.doc-link/config.json`）と doc-db への接続の可否で、検索基盤を決める。設定が無い環境で doc-db が使われると、結果は上位の件数に限られ、取りこぼしうる（BL-003）。
+- doc-link は、設定（`.doc-link/config.json`）と doc-db への接続の可否で、検索基盤を決める。設定が無い環境で doc-db が使われると、結果は上位の件数に限られ、取りこぼしうる（[結果が取りこぼしうる場合の扱い][DLID-h379g03ajenq]）。
 
 ## 用語 DLID-s3tv2922rc2p
 
@@ -44,7 +44,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ## 機能要件 DLID-jpxgz3d2895a
 
-### FNC-001 doc-link への一本化 DLID-7h6e81ef5108
+### doc-link への一本化 DLID-7h6e81ef5108
 
 - wrapper は、doc-link の SKILL で検索と索引更新を行う。backend の順序・優先の指定・backend を指定する引数を持たない。
 - wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。置き場の解決を要する操作（検索・DLID の付与と索引の構築・参照の検査と title の記入・計画書の識別子の解決と行の範囲の取得）は、forge の他のスキルも必ず wrapper を使い、これらを担う doc-link の SKILL を直接呼ばない。
@@ -53,36 +53,36 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - doc-link の SKILL を起動できない場合、wrapper は、導入状態の確認を促して明示エラーとする。他の手段で代替しない。
 - doc-link が、利用者に確認できない文脈のために、確認の質問と選択肢を呼び出し元へ返して終えた場合、wrapper はそれを検索結果や更新の成功として扱わず、そのまま呼び出し元へ返す。検索していないこと、更新していないことを、空の結果や成功で代えない。
 
-### FNC-002 query の実行 DLID-0s750xdjzg2m
+### query の実行 DLID-0s750xdjzg2m
 
 - `query-db-rules` と `query-db-specs` は、検索のタスクを doc-link に渡し、返った文書の一覧を返す。
 - 検索のタスク（引数）は必須である。空、または空白だけのとき、query wrapper は、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする。検索していないので、空の結果で代えない。親の文脈から検索のタスクを補わない。
-- **query wrapper は索引を整備する手順を持たない。** 索引の維持は `update-db-*`（FNC-003）の責務である。
-- 索引が現物の文書と合っているかの検査は、doc-link が検索の前に行う。古いときに再構築するかの確認と、再構築も doc-link が行う（BL-002）。
-- 索引が未整備で検索そのものが成立しない場合、query wrapper は利用者の承認を得て、`update-db-*` に整備させ、完了後に検索を実行する（BL-004）。
-- query wrapper は、検索結果に現在の作業ツリーに存在しない文書のパスを含めない（BL-005）。
+- **query wrapper は索引を整備する手順を持たない。** 索引の維持は `update-db-*`（[update の実行][DLID-0ahk58mz1602]）の責務である。
+- 索引が現物の文書と合っているかの検査は、doc-link が検索の前に行う。古いときに再構築するかの確認と、再構築も doc-link が行う（[索引の鮮度][DLID-3twb17qrx0h3]）。
+- 索引が未整備で検索そのものが成立しない場合、query wrapper は利用者の承認を得て、`update-db-*` に整備させ、完了後に検索を実行する（[未整備と障害の区別][DLID-dwmqgeyz4y0s]）。
+- query wrapper は、検索結果に現在の作業ツリーに存在しない文書のパスを含めない（[検索結果のパス][DLID-6096zax3y0yw]）。
 - query wrapper は grep を doc-link の代替として使用しない。索引に基づかない結果を返すと、利用者は検索の網羅性を誤認する。
 - query wrapper は、既存の `Required documents:` を先頭とする検索結果形式を維持する。
 
-### FNC-003 update の実行 DLID-0ahk58mz1602
+### update の実行 DLID-0ahk58mz1602
 
 - `update-db-rules` と `update-db-specs` は、対象文書に DLID を付与したうえで、対象文書の現在状態を doc-link の索引へ反映する。DLID の無い文書は索引に入らないためである。
 - **DLID の付与は、対象文書（frontmatter と、すべての見出しの行末）を書き換える。** 書き込みの前に利用者の承認を求めない。索引の更新は利用者または呼び出し元が明示して起動する操作であり、文書を作るたびに承認を挟むと、文書作成に続く索引更新の流れが毎回止まるためである。DLID の付与に失敗した場合は、索引の構築へ進まず明示エラーとする。
 - **doc-link の索引と管理状態（プロジェクトルートの `.doc-link/`）と、DLID の入った文書は、利用者が git で追跡し、文書の変更と同じコミットに入れる。** update wrapper は commit を行わず、この運用を利用者へ伝える。DLID の入った文書だけを追跡すると、clone した側には DLID だけがあって索引が無い状態になる。
 - update wrapper は grep を doc-link の代替として使用しない。
 
-### FNC-004 実行経路の通知 DLID-77bkj6jbsh7m
+### 実行経路の通知 DLID-77bkj6jbsh7m
 
 - wrapper は、doc-link が検索基盤の切り替えを返した場合、その通知文を利用者へそのまま伝える。理由・原因・影響を、wrapper が書き足さず、言い換えない。
 - query wrapper は、doc-link が索引の鮮度（最新か、古い可能性があるか）を返した場合、それを利用者へ伝える。doc-link が検索の前に索引を再構築した場合は、その事実も伝える。
 - query wrapper は、doc-link が索引に入れなかった文書（DLID が無い文書など）を返した場合、その報告を利用者へそのまま伝える。
-- query wrapper は、doc-link が結果が上位の件数に限られ取りこぼしうることを返した場合、それを利用者へそのまま伝える（BL-003）。
+- query wrapper は、doc-link が結果が上位の件数に限られ取りこぼしうることを返した場合、それを利用者へそのまま伝える（[結果が取りこぼしうる場合の扱い][DLID-h379g03ajenq]）。
 - query wrapper は、索引の整備を伴う検索を実行した場合、その事実を利用者へ通知する。
 - query wrapper は、実在しないパスを検索結果から除外した場合、その件数を利用者へ通知する。
 - update wrapper は、対象文書に DLID を書き込んだ場合、書き込んだ文書と件数を利用者へ通知する。
 - wrapper は、処理を完了できない場合、doc-link が返した失敗理由を利用者へ通知する。
 
-### FNC-005 識別子の解決 dl-yyhwf3
+### 識別子の解決 dl-yyhwf3
 
 - `resolve-db-ids` は、DLID の並びを doc-link に渡して解決し、DLID ごとに、現在の文書のパスと、文書の中の行の範囲を返す。計画書のタスクが設計の節と必読の文書を DLID で指し、設計の節が要件の節を DLID で参照するため、実装のときに文書と節の位置を得るのに使う。
 - 範囲は、節なら見出しの行から、次の同位以上の見出しの手前まで、文書なら全体とする。見出しが記録されたパスの文書にちょうど 1 つ無いときは、位置を確かめられないこととして返す。
@@ -90,7 +90,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - doc-link が解決できなかった DLID（記録されたパスに無い・記録が無い）は、そのとおり返す。grep やファイル名の照合で別の場所を探して補わない。記録されたパスの外にある写しを、本物と取り違えるためである。
 - `resolve-db-ids` は索引を更新しない。解決できない DLID があるとき、索引の更新（`update-db-*`）を利用者へ促す。
 
-### FNC-006 参照の title の記入 dl-s4ksjn
+### 参照の title の記入 dl-s4ksjn
 
 - `update-db-links` は、指定された category の文書の参照（リファレンスリンク）を doc-link で検査し、title を持たないリンクの定義に、doc-link が示した title（参照先の内容の記録と識別子）を書き込む。フラグメントが、見出しに識別子を付ける前のアンカーのままのものは、doc-link が示した現在のアンカーへ一緒に直す。
 - title を持つリンクで、見出しの番号や文言が変わってアンカーが合わなくなったもの（アンカーの不一致）は、doc-link が示した現在のアンカーへ直す。指し先の節は title の識別子で確定しているためである。
@@ -101,27 +101,27 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ## 業務ルール DLID-rxptrkj7d4r1
 
-### BL-001 検索基盤を forge が選ばない DLID-5m3c34j2p6sv
+### 検索基盤を forge が選ばない DLID-5m3c34j2p6sv
 
 - 検索基盤の決定は doc-link が持つ。forge は、検索基盤を選ばず、検索基盤によって処理を分けず、doc-link の設定を読み書きしない。
 - `.claude/.forge.yaml` の `doc_backend` セクションは廃止する。残っていても効果が無い（未知のセクションは無視される）。
 - forge が doc-db と直接通信する経路は持たない。
 
-### BL-002 索引の鮮度 DLID-3twb17qrx0h3
+### 索引の鮮度 DLID-3twb17qrx0h3
 
 - 索引が古いと、検索はエラーにならず該当文書を**取りこぼす**。この欠落は利用者から見えない。
 - wrapper は、利用者に知らせずに索引を書き換えて鮮度を回復させない。書き換えは古かった事実を消し、利用者が索引の更新漏れに気づく機会を奪うためである。
 - **鮮度を推測で判定しない。** 索引の正しさは対象文書が変わったかどうかで決まり、前回生成からの経過時間では決まらない。wrapper は索引の内部配置・生成日時を直接解釈しない。
-- 鮮度の検査は doc-link が所有する。doc-link は検索の前に索引と現物の文書を照合し、古いときの扱いを利用者に確認する。wrapper はこの検査と確認に手を加えず、doc-link が返した鮮度を伝える（FNC-004）。
+- 鮮度の検査は doc-link が所有する。doc-link は検索の前に索引と現物の文書を照合し、古いときの扱いを利用者に確認する。wrapper はこの検査と確認に手を加えず、doc-link が返した鮮度を伝える（[実行経路の通知][DLID-77bkj6jbsh7m]）。
 - wrapper が、当該セッションでの文書変更を契機に索引更新を確認することはしない。他セッションの変更・利用者の直接編集・ブランチ切替は、当該セッションの記憶では検出できず、検出できる doc-link が担うためである。
 
-### BL-003 結果が取りこぼしうる場合の扱い DLID-h379g03ajenq
+### 結果が取りこぼしうる場合の扱い DLID-h379g03ajenq
 
 - 文書検索は、取りこぼしを出さないこと（false negative 厳禁）を規約とする。
-- doc-link が、結果が上位の件数に限られ取りこぼしうると返した場合、wrapper はその事実を、結果とともに利用者へ伝える（FNC-004）。結果を、取りこぼしの無い検索の結果として扱わせない。
+- doc-link が、結果が上位の件数に限られ取りこぼしうると返した場合、wrapper はその事実を、結果とともに利用者へ伝える（[実行経路の通知][DLID-77bkj6jbsh7m]）。結果を、取りこぼしの無い検索の結果として扱わせない。
 - forge は、検索で取りこぼしを出さないために、利用者のプロジェクトで検索基盤を ToC に固定する方法を、利用者向けの案内に示す。固定は、doc-link が公開する設定の入口（`doc-link:config-backend`）で、利用者が行う。forge は、設定ファイルを書かない。
 
-### BL-004 未整備と障害の区別 DLID-dwmqgeyz4y0s
+### 未整備と障害の区別 DLID-dwmqgeyz4y0s
 
 - doc-link の索引が構築されていない状態は、doc-link の障害ではなく **未整備** として扱う。
 - 未整備は解消してから使う。ただし**整備の着手前に利用者の承認を得る**。索引の整備は対象文書数に比例して時間がかかり、規模によっては利用者の作業を長時間停止させるためである。**承認以外に wrapper へ課す義務は無い**（規模・所要時間・件数の提示を求めない）。
@@ -131,18 +131,18 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - 整備に失敗した場合は、検索を続行せず明示エラーとする。
 - 障害を未整備として扱ってはならない。doc-link 側の問題を整備で隠蔽することになるためである。
 
-### BL-005 検索結果のパス DLID-6096zax3y0yw
+### 検索結果のパス DLID-6096zax3y0yw
 
 - 検索結果に含めるのは、現在の作業ツリーに実在する文書のパスに限る。索引は最後に構築した時点の状態であり、構築後に削除された文書が索引に残るため、実在しないパスは結果から除外する。
 - 除外はパスの実在確認だけで行い、検索の失敗として扱わない。
 
-### BL-006 索引母集団の所有 DLID-ahpj1cfwhn6g
+### 索引母集団の所有 DLID-ahpj1cfwhn6g
 
 - 索引される文書の集合は、doc-link が決める。forge は、渡した範囲（`.doc_structure.yaml` の置き場と除外）だけを示す。
 - **forge は、対象文書の件数を自前に数えて利用者へ提示したり、処理の分岐条件に使ったりしてはならない。** forge の数えた値は、doc-link が索引する件数と一致する保証を持たない。
 - 件数が必要な場合は、doc-link が返す値を使う。返す手段が無い場合は、件数に依存しない設計にする。推定値で代替してはならない。この規則は母集団の内容（どの文書が索引されるか）にも同じに適用する。
 
-### BL-007 失敗の扱い DLID-gtyprj256xxk
+### 失敗の扱い DLID-gtyprj256xxk
 
 - doc-link の SKILL を起動した後の失敗（検索・DLID の付与・索引の構築）は障害であり、doc-link が返した内容をそのまま報告して停止する。他の手段で代替せず、失敗を空の結果で代えない。
 - doc-link が設定ファイル（`.doc-link/config.json`）を受理できない場合も同じである。doc-link が返したファイルと箇所を報告する。forge が既定へ黙って落とさない。
@@ -150,13 +150,13 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ## 非機能要件 DLID-f9aes3abedrb
 
-### NFR-001 可観測性 DLID-mnfv8m3sawfg
+### 可観測性 DLID-mnfv8m3sawfg
 
 - 検索基盤の切り替え、索引の再構築、索引の整備の有無、および失敗は、利用者が識別できる出力として提供する。
 - doc-link が返した切り替えまたは整備の結果を隠蔽してはならない。
 - 完了までに時間を要する索引の整備では、その進行状況を利用者が識別できる出力として提供する。
 
-### NFR-002 後方互換性 DLID-0yq52qcna3hd
+### 後方互換性 DLID-0yq52qcna3hd
 
 - wrapper の名称と、検索結果の形式（`Required documents:`）は維持する。
 - 次は廃止する。
@@ -165,7 +165,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
   - forge から doc-db への直接の通信
 - `update-db-*` は引数を受け付けない。引数が渡されたとき（廃止した backend の指定を含む）は、黙って無視せず、受け付けないことを伝えて終了する。
 
-### NFR-003 可用性 DLID-9zjt80f1secs
+### 可用性 DLID-9zjt80f1secs
 
 - doc-link を利用できない状態を、検索または索引更新の成功として報告してはならない。
 
@@ -186,4 +186,10 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 現時点で未確定事項はない。
 
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
+[DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq
+[DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602
+[DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3
+[DLID-dwmqgeyz4y0s]: #未整備と障害の区別-dlid-dwmqgeyz4y0s
+[DLID-6096zax3y0yw]: #検索結果のパス-dlid-6096zax3y0yw
+[DLID-77bkj6jbsh7m]: #実行経路の通知-dlid-77bkj6jbsh7m

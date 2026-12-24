@@ -1,0 +1,38 @@
+{
+  "applied_hash": "69a589316bd3be374566c9ecf03e74e591e534e94be8f9e9dd25a59d81b6a19a",
+  "content_hash": "69a589316bd3be374566c9ecf03e74e591e534e94be8f9e9dd25a59d81b6a19a",
+  "doc_link_id": "DLID-5k6jt9qvf60d",
+  "keywords": [
+    "doc-link",
+    "文書検索 wrapper",
+    "query-db-rules",
+    "update-db-specs",
+    "resolve-db-ids",
+    "update-db-links",
+    "format_link_result.py",
+    "prepare_index_input.py",
+    "embed-dlid",
+    "index-docs"
+  ],
+  "purpose": "forge の 6 つの文書検索 wrapper が doc-link の SKILL だけを呼んで検索・索引更新・参照保守・識別子解決を行うための設計を定める。検索基盤の選択は doc-link に委ね、forge は持たない。",
+  "summary": [
+    "概要と設計方針: 検索基盤を forge は知らず、doc-link の可用性は起動できるかだけで決まる",
+    "doc_backend 設定の廃止と、ToC への固定を forge が書かず doc-link:config-backend で案内する方針",
+    "アーキテクチャ: コンポーネント図、モジュール一覧、依存方向（SKILL.md → 固有 wrapper → 共有 script → 設定）",
+    "識別子の解決（resolve-db-ids、locate_resolved_ids.py）と参照の title の記入（update-db-links、apply_link_titles.py）",
+    "query 処理: query-docs の呼び出し、鮮度は doc-link が検査、応答 4 分類、未整備時の承認と update-db-* への委譲",
+    "出力形式への変換（format_link_result.py、Required documents:）と、母集団の件数を数えない規約",
+    "update 処理: prepare_index_input.py、embed-dlid、update-db-links、index-docs の順序、DLID の付与、scope_changed の通知",
+    "ユースケースのシーケンス図、エラーハンドリングと通知の表",
+    "使用する既存コンポーネントとテスト設計（単体テスト、wrapper テスト、doc-link 契約テスト）"
+  ],
+  "tasks": [
+    "query-db-rules / query-db-specs の SKILL を設計・変更する作業",
+    "update-db-rules / update-db-specs / update-db-links の SKILL を設計・変更する作業",
+    "resolve-db-ids と locate_resolved_ids.py を変更する作業",
+    "doc-link の契約変更に wrapper を追従させる作業",
+    "wrapper の lint・契約テストを追加・変更する作業",
+    "文書検索の索引整備・DLID 付与の処理を実装・レビューする作業"
+  ],
+  "title": "DES-057 doc-link 文書検索 wrapper 設計書"
+}

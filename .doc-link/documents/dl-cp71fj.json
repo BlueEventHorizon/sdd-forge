@@ -1,0 +1,126 @@
+{
+  "doc_link_id": "dl-cp71fj",
+  "indexed_hash": "02aabe190489c16a4c054218b7e3dc5d44ae6b784a008a062a79724c4eb99713",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "plugins/forge/docs/document_management_spec.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/design_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "design_method.md#24-要件の参照-dl-yrgrx8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pdvdjb49qpr4",
+      "target_section_id": "dl-yrgrx8"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "document_style_guide.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "document_style_guide.md#見出しの書き方-dl-xbxsg4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "dl-xbxsg4"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-66d72jzybx1j"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/document_style_guide.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "document_style_guide.md#6-抽象例の命名-dlid-x6kmfz365pv2",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c59znr7b8f56",
+      "target_section_id": "DLID-x6kmfz365pv2"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/plan_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "plan_principles_spec.md#設計の節の指し方-critical-dl-msgns8",
+      "source_section_id": null,
+      "target_doc_id": "DLID-t8jcg5jkb5mj",
+      "target_section_id": "dl-msgns8"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "1526261f37b6d808c0220372e573e4de66be93b7e895bdd3ec92e54ebe468da8",
+      "heading": "2. 文書の ID",
+      "position": 2,
+      "section_id": "dl-h0trfh"
+    },
+    {
+      "content_hash": "44ee005d9b5dec879adae2277c0c1a485449178cd450a5b1797c10700820af0a",
+      "heading": "4. 連鎖",
+      "position": 4,
+      "section_id": "dl-chpgaa"
+    },
+    {
+      "content_hash": "537b6a82de0f6f9d85f54811080ff635b806305a373b26e948a19f069ccad9f5",
+      "heading": "5. 発見",
+      "position": 5,
+      "section_id": "dl-zjq07k"
+    },
+    {
+      "content_hash": "5785fcfa917e631f3c7d5530dcc616de7f670225e85adeab4292dd69855e987e",
+      "heading": "1. 対象",
+      "position": 1,
+      "section_id": "dl-gmc30r"
+    },
+    {
+      "content_hash": "83b69dcdeb7a5b6a5b77334a772d733548d7c12c0bc102429e0126e4d9c1b32f",
+      "heading": "3. 参照",
+      "position": 3,
+      "section_id": "dl-5a64nw"
+    },
+    {
+      "content_hash": "89b447c0f37d0f6d4976a35fec51d95fcdc4924b469ccbbf67e9d63b2ddc4fe3",
+      "heading": "文書の管理規範",
+      "position": 0,
+      "section_id": "dl-dpfay4"
+    }
+  ]
+}

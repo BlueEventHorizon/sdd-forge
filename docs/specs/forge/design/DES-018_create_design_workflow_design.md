@@ -108,7 +108,7 @@ flowchart TD
 
 使えるものが見つからなければ、そのまま Phase 4 へ進む。
 
-3.5 の検索が失敗したとき・行われなかったときは、Phase 4 へ進まず利用者に報告して指示を待つ（[DES-010][des-010] §3.5）。検索の結果を得ないまま「どちらにも当たらない」として扱わない。
+3.5 の検索が失敗したとき・行われなかったときは、Phase 4 へ進まず利用者に報告して指示を待つ（[DES-010 §3.5][DLID-ecx9m53ymvs3]）。検索の結果を得ないまま「どちらにも当たらない」として扱わない。
 
 3.5 の結果の扱い:
 
@@ -195,5 +195,5 @@ flowchart TD
 | `plugins/forge/docs/design_principles_spec.md`    | 設計原則ガイド        |
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
-[des-074]: DES-074_plan_format_design.md "bb0debc5e106 DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "55a2c575f692 DLID-ecx9m53ymvs3"

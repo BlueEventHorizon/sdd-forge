@@ -3,7 +3,7 @@
 
 review 本体が依頼を組み立てて公開する script が、次を満たすことを検証する。
 
-- targets の 3 形（paths / base_branch / diff）を、渡した順に並べる。paths は展開しない
+- --paths を、渡した順に targets へ並べる。paths は渡された値のまま置く。差分・ブランチの指定は受け付けない
 - references の重複を除く。focus / scope は変形せずに保持し、成功時にも入力ファイルを削除しない
 - 絶対パスでない --paths / --references を拒む。失敗時に作りかけを残さない。入力ファイルは成功時にも失敗時にも消さない
 - 標準出力は識別値だけで、依頼の本文を載せない
@@ -105,13 +105,13 @@ class PublishRequestTest(unittest.TestCase):
     def test_review_id_is_opaque_hex_and_unique(self):
         ids = set()
         for _ in range(3):
-            _, payload = self._publish("--diff")
+            _, payload = self._publish("--paths", str(self.doc_a))
             self.assertRegex(payload["review_id"], r"^[0-9a-f]{32}$")
             ids.add(payload["review_id"])
         self.assertEqual(len(ids), 3)
 
     def test_creates_request_and_round_one_directory(self):
-        _, payload = self._publish("--diff")
+        _, payload = self._publish("--paths", str(self.doc_a))
         base = self.root / ".temp" / "forge" / "review" / payload["review_id"]
         self.assertTrue((base / "review_request.json").is_file())
         self.assertTrue((base / "1").is_dir())
@@ -121,7 +121,7 @@ class PublishRequestTest(unittest.TestCase):
 
     def test_same_paths_regardless_of_working_directory(self):
         other = self.root / "docs"
-        _, payload = self._publish("--diff", cwd=str(other))
+        _, payload = self._publish("--paths", str(self.doc_a), cwd=str(other))
         self.assertTrue(
             (self.root / ".temp" / "forge" / "review" / payload["review_id"]).is_dir()
         )
@@ -129,50 +129,33 @@ class PublishRequestTest(unittest.TestCase):
 
     # --- targets --------------------------------------------------------------
 
-    def test_three_target_forms(self):
-        _, payload = self._publish(
-            "--paths",
-            str(self.doc_a),
-            str(self.doc_b),
-            "--base-branch",
-            "develop",
-            "--diff",
-        )
+    def test_paths_become_one_target_in_given_order(self):
+        _, payload = self._publish("--paths", str(self.doc_b), str(self.doc_a))
         self.assertEqual(
             self._request(payload["review_id"])["targets"],
-            [
-                {"paths": [str(self.doc_a), str(self.doc_b)]},
-                {"base_branch": "develop"},
-                {"diff": {}},
-            ],
+            [{"paths": [str(self.doc_b), str(self.doc_a)]}],
         )
 
-    def test_targets_keep_given_order_across_kinds(self):
+    def test_repeated_paths_keep_given_order(self):
         _, payload = self._publish(
-            "--diff",
-            "--paths",
-            str(self.doc_a),
-            "--base-branch",
-            "main",
-            "--paths",
-            str(self.doc_b),
+            "--paths", str(self.doc_b), "--paths", str(self.doc_a)
         )
         self.assertEqual(
             self._request(payload["review_id"])["targets"],
-            [
-                {"diff": {}},
-                {"paths": [str(self.doc_a)]},
-                {"base_branch": "main"},
-                {"paths": [str(self.doc_b)]},
-            ],
+            [{"paths": [str(self.doc_b)]}, {"paths": [str(self.doc_a)]}],
         )
 
-    def test_paths_directory_is_not_expanded(self):
-        _, payload = self._publish("--paths", str(self.docs))
-        self.assertEqual(
-            self._request(payload["review_id"])["targets"],
-            [{"paths": [str(self.docs)]}],
-        )
+    def test_diff_and_branch_targets_are_not_accepted(self):
+        """依頼は持ち分のファイルだけを持つ。差分・ブランチの指定は引数として受理しない。"""
+        for args in (["--diff"], ["--base-branch", "main"]):
+            with self.subTest(args=args):
+                completed = subprocess.run(
+                    [sys.executable, str(SCRIPT), str(self.root), *args],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(completed.returncode, 2)
+                self.assertEqual(self._review_dirs(), [])
 
     def test_no_target_fails(self):
         code, payload = self._publish("--references", str(self.doc_a))
@@ -184,7 +167,8 @@ class PublishRequestTest(unittest.TestCase):
 
     def test_references_are_deduplicated_keeping_first_order(self):
         _, payload = self._publish(
-            "--diff",
+            "--paths",
+            str(self.doc_a),
             "--references",
             str(self.doc_b),
             str(self.doc_a),
@@ -197,7 +181,7 @@ class PublishRequestTest(unittest.TestCase):
         )
 
     def test_optional_keys_are_absent_when_not_given(self):
-        _, payload = self._publish("--diff")
+        _, payload = self._publish("--paths", str(self.doc_a))
         self.assertEqual(set(self._request(payload["review_id"])), {"targets"})
 
     # --- focus / scope --------------------------------------------------------
@@ -206,7 +190,12 @@ class PublishRequestTest(unittest.TestCase):
         focus = self._write_input("review_focus.txt", TRICKY_TEXT)
         scope = self._write_input("review_scope.txt", TRICKY_TEXT[::-1])
         _, payload = self._publish(
-            "--diff", "--focus-file", str(focus), "--scope-file", str(scope)
+            "--paths",
+            str(self.doc_a),
+            "--focus-file",
+            str(focus),
+            "--scope-file",
+            str(scope),
         )
         request = self._request(payload["review_id"])
         self.assertEqual(request["focus"], TRICKY_TEXT)
@@ -214,12 +203,16 @@ class PublishRequestTest(unittest.TestCase):
 
     def test_crlf_is_not_translated(self):
         focus = self._write_input("review_focus.txt", "a\r\nb\r\n")
-        _, payload = self._publish("--diff", "--focus-file", str(focus))
+        _, payload = self._publish(
+            "--paths", str(self.doc_a), "--focus-file", str(focus)
+        )
         self.assertEqual(self._request(payload["review_id"])["focus"], "a\r\nb\r\n")
 
     def test_only_given_one_of_focus_or_scope(self):
         focus = self._write_input("review_focus.txt", "重点")
-        _, payload = self._publish("--diff", "--focus-file", str(focus))
+        _, payload = self._publish(
+            "--paths", str(self.doc_a), "--focus-file", str(focus)
+        )
         request = self._request(payload["review_id"])
         self.assertEqual(request["focus"], "重点")
         self.assertNotIn("scope", request)
@@ -228,7 +221,12 @@ class PublishRequestTest(unittest.TestCase):
         focus = self._write_input("review_focus.txt", "重点")
         scope = self._write_input("review_scope.txt", "目標")
         code, _ = self._publish(
-            "--diff", "--focus-file", str(focus), "--scope-file", str(scope)
+            "--paths",
+            str(self.doc_a),
+            "--focus-file",
+            str(focus),
+            "--scope-file",
+            str(scope),
         )
         self.assertEqual(code, 0)
         self.assertEqual(focus.read_text(encoding="utf-8"), "重点")
@@ -237,7 +235,8 @@ class PublishRequestTest(unittest.TestCase):
     def test_unreadable_focus_file_fails_without_leftovers(self):
         scope = self._write_input("review_scope.txt", "目標")
         code, payload = self._publish(
-            "--diff",
+            "--paths",
+            str(self.doc_a),
             "--focus-file",
             str(self.input_dir / "missing.txt"),
             "--scope-file",
@@ -251,7 +250,9 @@ class PublishRequestTest(unittest.TestCase):
     def test_non_utf8_input_fails(self):
         bad = self.input_dir / "review_focus.txt"
         bad.write_bytes(b"\xff\xfe\x00bad")
-        code, payload = self._publish("--diff", "--focus-file", str(bad))
+        code, payload = self._publish(
+            "--paths", str(self.doc_a), "--focus-file", str(bad)
+        )
         self.assertEqual(code, 1)
         self.assertIsInstance(payload["errors"], list)
         self.assertTrue(bad.exists())
@@ -270,7 +271,7 @@ class PublishRequestTest(unittest.TestCase):
 
     def test_relative_references_are_rejected(self):
         code, payload = self._publish(
-            "--diff", "--references", str(self.doc_a), "docs/b.md"
+            "--paths", str(self.doc_a), "--references", str(self.doc_a), "docs/b.md"
         )
         self.assertEqual(code, 1)
         self.assertIsInstance(payload["errors"], list)
@@ -295,7 +296,9 @@ class PublishRequestTest(unittest.TestCase):
         (self.root / ".temp").write_text("", encoding="utf-8")
         focus = self.docs / "review_focus.txt"
         focus.write_text("重点", encoding="utf-8")
-        code, payload = self._publish("--diff", "--focus-file", str(focus))
+        code, payload = self._publish(
+            "--paths", str(self.doc_a), "--focus-file", str(focus)
+        )
         self.assertEqual(code, 1)
         self.assertIsInstance(payload["errors"], list)
         self.assertTrue(focus.exists())
@@ -313,7 +316,8 @@ class PublishRequestTest(unittest.TestCase):
                 code = publish_mod.run_cli(
                     [
                         str(self.root),
-                        "--diff",
+                        "--paths",
+                        str(self.doc_a),
                         "--focus-file",
                         str(focus),
                         "--scope-file",
@@ -337,7 +341,7 @@ class PublishRequestTest(unittest.TestCase):
         with mock.patch.object(Path, "mkdir", autospec=True, side_effect=fake):
             out = io.StringIO()
             with redirect_stdout(out):
-                code = publish_mod.run_cli([str(self.root), "--diff"])
+                code = publish_mod.run_cli([str(self.root), "--paths", str(self.doc_a)])
         self.assertEqual(code, 1)
         self.assertEqual(self._review_dirs(), [])
 
@@ -359,7 +363,7 @@ class PublishRequestTest(unittest.TestCase):
 
         out = io.StringIO()
         with mock.patch.object(os, "replace", side_effect=spy), redirect_stdout(out):
-            code = publish_mod.run_cli([str(self.root), "--diff"])
+            code = publish_mod.run_cli([str(self.root), "--paths", str(self.doc_a)])
         self.assertEqual(code, 0)
         self.assertFalse(observed["dst_exists_before"])
         self.assertNotEqual(observed["src_name"], "review_request.json")
@@ -367,7 +371,7 @@ class PublishRequestTest(unittest.TestCase):
         self.assertTrue(observed["same_dir"])
 
     def test_no_draft_file_remains_after_publication(self):
-        _, payload = self._publish("--diff")
+        _, payload = self._publish("--paths", str(self.doc_a))
         base = self.root / ".temp" / "forge" / "review" / payload["review_id"]
         self.assertFalse([p for p in base.iterdir() if p.name.endswith(".tmp")])
 
@@ -394,7 +398,7 @@ class PublishRequestTest(unittest.TestCase):
             mock.patch.object(publish_mod.uuid, "uuid4", side_effect=lambda: next(ids)),
             redirect_stdout(out),
         ):
-            code = publish_mod.run_cli([str(self.root), "--diff"])
+            code = publish_mod.run_cli([str(self.root), "--paths", str(self.doc_a)])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out.getvalue())["review_id"], "b" * 32)
         self.assertEqual(list((base / ("a" * 32)).iterdir()), [])

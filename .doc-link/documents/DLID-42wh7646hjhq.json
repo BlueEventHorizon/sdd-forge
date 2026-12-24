@@ -1,24 +1,10 @@
 {
-  "applied_hash": "bb0debc5e106b9c919781ab058188d439ea40e5cf6757e56b9100c35c9916186",
-  "content_hash": "bb0debc5e106b9c919781ab058188d439ea40e5cf6757e56b9100c35c9916186",
   "doc_link_id": "DLID-42wh7646hjhq",
-  "keywords": [
-    "計画書",
-    "JSON スキーマ",
-    "design_section_ids",
-    "trace_links.py",
-    "計画漏れ",
-    "要件漏れ",
-    "frontmatter",
-    "temporary-feature",
-    "feature_marker.py",
-    "add_feature_marker.py"
-  ],
+  "indexed_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-074_plan_format_design.md",
-  "purpose": "プロジェクト固有の形式がない場合の計画書の JSON 形式と、要件・設計・計画の漏れの検出方法、差分開発の一時マーカーの判定・書き込み契約を定める。",
   "references": [
     {
       "check": {
@@ -26,12 +12,12 @@
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "../requirements/REQ-024_implementation_plan_spec.md",
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1",
       "source_section_id": null,
       "target_doc_id": "DLID-zehb6ge71vgb",
-      "target_section_id": null
+      "target_section_id": "DLID-150tzdrybmq1"
     },
     {
       "check": {
@@ -48,12 +34,25 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/start-implement/design/DES-088_start_implement_design.md",
+        "result": "match",
+        "scope": "docs/specs/start-implement/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f8gem0wa3ac4",
+      "target_section_id": "DLID-d84vr5bqpr5c"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/additive_development_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 4,
+      "position": 2,
       "recorded_path": "../../../../plugins/forge/docs/additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -65,12 +64,25 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "../../../../plugins/forge/docs/frontmatter_format.md",
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../../../../plugins/forge/docs/frontmatter_format.md#1-feature_type差分-feature-の一時マーカー-dlid-64qm6d9a3mg5",
       "source_section_id": null,
       "target_doc_id": "DLID-jtc4qnjwbdxf",
-      "target_section_id": null
+      "target_section_id": "DLID-64qm6d9a3mg5"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/frontmatter_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../../../plugins/forge/docs/frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-jtc4qnjwbdxf",
+      "target_section_id": "DLID-k0zm5s43evq4"
     },
     {
       "check": {
@@ -94,16 +106,10 @@
       "section_id": "DLID-90ptpxe2910n"
     },
     {
-      "content_hash": "31400d7d9a1807a29a209a0e79be7c547611a988f1644d91308650fdf5c8fccd",
-      "heading": "追加 feature の計画書（frontmatter を付与しない）",
-      "position": 2,
-      "section_id": "DLID-bj51jfdsfh51"
-    },
-    {
-      "content_hash": "33616e957b30005ef7fdf0d06ad68255496a19ff61b4bf009aa523acd812e936",
-      "heading": "計画書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-89nwcbbnh6wz"
+      "content_hash": "4bce50bf549f293961d33346844e773a3fa17e0048312def7e6ff9360290ae67",
+      "heading": "status の遷移",
+      "position": 6,
+      "section_id": "DLID-42csqzcr792e"
     },
     {
       "content_hash": "732ebf1ffff1abfa3ae9d622c43535b26d46b1701207fa996a3d2e8d4433596c",
@@ -112,13 +118,7 @@
       "section_id": "dl-pq6kpx"
     },
     {
-      "content_hash": "837c4b0179b5855a1c9f35c9c8edf4105a9f3cbf4b5a91a30fb057c6cedc66ac",
-      "heading": "`feature_marker.py` の並行状態判定の契約",
-      "position": 9,
-      "section_id": "DLID-59s7z6h118sr"
-    },
-    {
-      "content_hash": "911a3838bf2af02353238ae9a90fc8e2f9082ab8ffbb7d9995fa3f8ffd894aa6",
+      "content_hash": "98eecf902122990fd9b7fac490f39e2f42a02d2b3ceced89905351ea22f5ea9b",
       "heading": "一時マーカーの書き込み",
       "position": 11,
       "section_id": "dl-ke96gq"
@@ -142,10 +142,10 @@
       "section_id": "DLID-azv7wrdbxj39"
     },
     {
-      "content_hash": "d870d5eb4f1470683c89243f92d0a329de73a4e5dc8285c7a2643856e0672796",
-      "heading": "frontmatter の解析",
-      "position": 10,
-      "section_id": "DLID-5yq8gcm2pq9m"
+      "content_hash": "d8f7fa4307af595cffe37a572d399ca70b33dc9eb12799cc6bb2c64654bab5a9",
+      "heading": "`feature_marker.py` の並行状態判定の契約",
+      "position": 9,
+      "section_id": "DLID-59s7z6h118sr"
     },
     {
       "content_hash": "d9ba9a7f4ebc83919fc5c7502079deaf46a81e73f8a635c8019e417d5f36af87",
@@ -154,25 +154,22 @@
       "section_id": "DLID-24jey4ez4zdd"
     },
     {
-      "content_hash": "f6bcdf5e91283af0dba791725c2248be3202a8c9ca075a5222a55f7fc8713c83",
-      "heading": "status の遷移",
-      "position": 6,
-      "section_id": "DLID-42csqzcr792e"
+      "content_hash": "e595c4411a262ab1c167ca3cb4cb0dfdee65f9211881d4f763e4522e5afc9a0b",
+      "heading": "計画書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-89nwcbbnh6wz"
+    },
+    {
+      "content_hash": "eec0ce64b2a530e55a0cdc7544d52e98ec04b7569cca09efb3b3038cda1dfd7b",
+      "heading": "追加 feature の計画書（frontmatter を付与しない）",
+      "position": 2,
+      "section_id": "DLID-bj51jfdsfh51"
+    },
+    {
+      "content_hash": "f3541ca8feab566ed620445a255fbc02f638034b102f2a70608066d5ff14ea8b",
+      "heading": "frontmatter の解析",
+      "position": 10,
+      "section_id": "DLID-5yq8gcm2pq9m"
     }
-  ],
-  "summary": [
-    "計画書は機械的な読み取り・更新のために JSON を使い、トップレベルキーは tasks のみに限定し、frontmatter は付けない。",
-    "タスクの識別子・優先度・依存・状態、グループとビルド確認、受け入れ基準、必読文書とファイルのフィールドを定義する。",
-    "要件と設計の対応は設計本文への要件の節の識別子の直書き、設計とタスクの対応は design_section_ids を正本とする。",
-    "差分 feature の計画書かどうかは、タスクが指す設計の節を持つ設計書か、その節が直書きで受ける要件定義書の一時マーカーから判定する。",
-    "trace_links.py が feature をまたいだ節の識別子の完全一致を使い、要件漏れ・要件の無い設計・設計漏れの候補と計画漏れを検出する。",
-    "feature_marker.py は frontmatter を解析し、並行状態にある、並行状態にない、解析失敗を区別する。",
-    "add_feature_marker.py は既存の frontmatter と共存する形で一時マーカーを付与し、書き込み後の検証に失敗すれば取り消す。"
-  ],
-  "tasks": [
-    "計画書の JSON スキーマやタスクフィールドの意味を確認する",
-    "要件・設計・計画のトレーサビリティ検査を実装・検証する",
-    "差分 feature の判定や一時マーカーの解析・書き込みを実装・検証する"
-  ],
-  "title": "計画書 デフォルトフォーマット"
+  ]
 }

@@ -1,24 +1,10 @@
 {
-  "applied_hash": "e1846a1f68073520916ce9ca5b34e076386a446980181e8909b5f4ea4f9d54cf",
-  "content_hash": "e1846a1f68073520916ce9ca5b34e076386a446980181e8909b5f4ea4f9d54cf",
   "doc_link_id": "DLID-h9h90g9wcy8f",
-  "keywords": [
-    "What/How 境界",
-    "要件定義書",
-    "設計書",
-    "ユーザーマニュアル",
-    "定量目標",
-    "グレーゾーン",
-    "重大度カタログ",
-    "トレーサビリティ",
-    "ADR",
-    "差分開発"
-  ],
+  "indexed_hash": "9bf6b0817b9ed316d5ff70889b3e720aa464297b0703c8b6f1d83f3814204c88",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/spec_design_boundary_spec.md",
-  "purpose": "何を作るかを示す要件定義書と、どう作るかを示す設計書の境界を明確にし、記載内容の振り分けとレビュー時の判定を支援する。",
   "references": [
     {
       "check": {
@@ -132,16 +118,22 @@
       "section_id": "DLID-39y9thpan8nn"
     },
     {
+      "content_hash": "127a885a729fa2b62bbda20d2d85e90f5c65d508c92b82ca43b6a910c786331c",
+      "heading": "6. トレーサビリティ規範 (軽量版)",
+      "position": 19,
+      "section_id": "DLID-erf6ew4vws5y"
+    },
+    {
       "content_hash": "1fcbe57336ebea9dda0ccd0319dc115139a7974cefe8bbda45dc88767fba12d0",
       "heading": "5.2 G.2 図表",
       "position": 17,
       "section_id": "DLID-wydaetq75vfe"
     },
     {
-      "content_hash": "583ae94bd0a1e9b3be9c4e5a9383e571fe530ba351e438d846b058276454f872",
-      "heading": "3. カテゴリ別ガイド",
-      "position": 9,
-      "section_id": "DLID-hfsjyr16jnhr"
+      "content_hash": "8a656833478bb4ce2a2704a96c7dafb4e6e9672be23fb90fade2e021aeaec863",
+      "heading": "3.1 定量目標関連",
+      "position": 10,
+      "section_id": "DLID-w0t9mqnn3e2z"
     },
     {
       "content_hash": "8b91197b39e850bc0fc8924617eb9a3c31cf1d1ecea13619c559767af3860eab",
@@ -156,22 +148,10 @@
       "section_id": "DLID-rcmn4zsrqf2s"
     },
     {
-      "content_hash": "904dceb8df5e983e4f7fe6b06ba9d8f73005cbccdebf860649e0e6f5e2e192f1",
-      "heading": "6. トレーサビリティ規範 (軽量版)",
-      "position": 19,
-      "section_id": "DLID-erf6ew4vws5y"
-    },
-    {
       "content_hash": "994f41ac2931a4732ed9badd3e198d91218e30cd7d3d1b12c71292ae4e4e5ba6",
       "heading": "ADR との関係",
       "position": 4,
       "section_id": "DLID-0pep42ecx2x5"
-    },
-    {
-      "content_hash": "9ad618f7fa0467d0fc04865fb11c198c6da2a001a3c93d0bee7e021892af9cdd",
-      "heading": "3.1 定量目標関連",
-      "position": 10,
-      "section_id": "DLID-w0t9mqnn3e2z"
     },
     {
       "content_hash": "a6d9027af025445fa46774bb454d4867719c8a27f0c488d27bc6672f4ec074af",
@@ -204,6 +184,12 @@
       "section_id": "DLID-vnhcmf5afb17"
     },
     {
+      "content_hash": "b57e8d1d6ebc8485f156ebaee6d59745edd13c142c9bd1ae236ae649209af414",
+      "heading": "3. カテゴリ別ガイド",
+      "position": 9,
+      "section_id": "DLID-hfsjyr16jnhr"
+    },
+    {
       "content_hash": "c6cfde025f9def1ac4f3c39712e8e7648ea6959315dc247f3efa819f70051872",
       "heading": "最初の判断基準",
       "position": 6,
@@ -216,12 +202,6 @@
       "section_id": "DLID-sr157cgyrkgv"
     },
     {
-      "content_hash": "cf391b7a73ed3aa50b10588fbabe107c44663fe603a6059bfe5216a0852768b7",
-      "heading": "要件定義書と設計書の境界ガイド",
-      "position": 0,
-      "section_id": "DLID-dmnfe7cxwbte"
-    },
-    {
       "content_hash": "d14655ff873be83856c60d26837f0c3950e559710ee0be21c392c1fa242c7fc9",
       "heading": "要件定義書（What）",
       "position": 2,
@@ -232,22 +212,12 @@
       "heading": "判断基準に掛けないもの",
       "position": 8,
       "section_id": "DLID-11m2q18577s7"
+    },
+    {
+      "content_hash": "f487ab8a0c7b010361a5f5fe3f01d826e84fd365fc0ce2df3341958c846f7de6",
+      "heading": "要件定義書と設計書の境界ガイド",
+      "position": 0,
+      "section_id": "DLID-dmnfe7cxwbte"
     }
-  ],
-  "summary": [
-    "選択の余地がない決定済みの事項は根拠を確認して要件定義書に具体的に書き、それ以外はユーザーマニュアルに書く内容かで振り分ける。",
-    "設計書には現在の設計を書き、設計判断の理由の正式な置き場は ADR とし、設計そのものは転記しない。",
-    "確定済みの定量目標は要件定義書に、達成を狙う構造・方針は設計書に置き、未確定値は TBD とし、達成可否は運用・測定で検証する。",
-    "機能の存在理由とユーザーにもたらす価値は要件定義書にのみ書く。",
-    "概念型や実装型の表記とユーザー視点の図は要件定義書で許容し、詳細型設計や内部処理の図は設計書で扱う。",
-    "実装手段の混入、達成保証表現、型・図表の境界違反などを重大度カタログに対応付ける。",
-    "設計書に直書きした識別子が実在する要件の節を指すことと、要件外の追加では当該節から承認を記録した ADR へリンクしていることを確認する。差分開発では現行の要件定義書を基準とする。"
-  ],
-  "tasks": [
-    "要件定義書と設計書のどちらに記述するか判断する",
-    "定量目標・型・図表の記述をレビューする",
-    "境界違反の重大度と要件外設計の承認記録を確認する",
-    "差分開発の設計書で要件との対応を検証する"
-  ],
-  "title": "要件定義書と設計書の境界ガイド"
+  ]
 }

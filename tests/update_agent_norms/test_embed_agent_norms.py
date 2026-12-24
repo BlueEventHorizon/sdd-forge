@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lint import REPO_ROOT
+from tests import REPO_ROOT
 
 SCRIPT = (
     REPO_ROOT
@@ -66,6 +66,32 @@ class TestRenderDocument(unittest.TestCase):
         self.assertTrue(out.startswith("### 題\n"))
         self.assertIn("原本: `${CLAUDE_PLUGIN_ROOT}/docs/a.md`", out)
         self.assertIn("## 節", out)
+
+    def test_strips_short_form_identifiers_and_keeps_labels(self):
+        path = self.write(
+            "a.md",
+            "# 題 dl-aaaaaa\n\n## 節 [MANDATORY] dl-bbbbbb\n\n[節][dl-bbbbbb] を読む。\n\n"
+            '[dl-bbbbbb]: ./y.md#節-dl-bbbbbb "0123 dl-bbbbbb"\n',
+        )
+        out = self.embed.render_document(path)
+        self.assertIn("## 節 [MANDATORY]\n", out)
+        self.assertIn("[節][dl-bbbbbb] を読む。", out)
+        self.assertIn('[dl-bbbbbb]: ./y.md#節-dl-bbbbbb "0123"', out)
+        self.assertNotIn("dl-aaaaaa", out)
+
+    def test_strips_comment_form_identifiers(self):
+        """識別子だけを持つ HTML コメントの形（直後に空白なしで付く形を含む）も、写しに持ち込まない。"""
+        path = self.write(
+            "a.md",
+            "# 題<!-- dl-aaaaaa -->\n\n## 節 [MANDATORY] <!-- DLID-bbbbbbbbbbbb -->\n\n"
+            "本文<!-- メモ -->\n",
+        )
+        out = self.embed.render_document(path)
+        self.assertIn("## 節 [MANDATORY]\n", out)
+        self.assertTrue(out.startswith("### 題\n"))
+        self.assertNotIn("dl-aaaaaa", out)
+        self.assertNotIn("bbbbbbbbbbbb", out)
+        self.assertIn("本文<!-- メモ -->", out)
 
     def test_fence_is_longer_than_inner_fences(self):
         path = self.write(

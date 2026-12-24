@@ -1,24 +1,10 @@
 {
-  "applied_hash": "cf68b2e36a57612bf457d2bba4ab2bdbed5bbfa2ac8eab4a0ded567bcb29fc1d",
-  "content_hash": "cf68b2e36a57612bf457d2bba4ab2bdbed5bbfa2ac8eab4a0ded567bcb29fc1d",
   "doc_link_id": "DLID-5h7wqxcknyha",
-  "keywords": [
-    "並列 agent",
-    "出力契約",
-    "return value",
-    "orchestrator",
-    "race condition",
-    "Read-Modify-Write",
-    "共有リソース",
-    "中間ファイル",
-    "部分失敗",
-    "run_in_background"
-  ],
+  "indexed_hash": "4c152d612ebbec7bc6a10ca7372322f223c7a68ffad27ba08cab5f4eed11bfbe",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-022_parallel_agent_output_contract_design.md",
-  "purpose": "Claude Code の並列 agent が共有ファイルを上書きして結果を失う競合を避けるため、agent から orchestrator へ結果を渡す経路と双方の責務を定義する。",
   "references": [
     {
       "check": {
@@ -48,6 +34,19 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-s1ds8dcyfn7p",
+      "target_section_id": "DLID-ecx9m53ymvs3"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/forge/design/DES-013_context_gathering_design.md",
         "result": "match",
         "scope": "docs/specs/forge/design"
@@ -58,6 +57,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-1vfqj6r96sr4",
       "target_section_id": "DLID-jh3wrycz00ap"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ct64b13ee182",
+      "target_section_id": "DLID-1t4eyat3jpvp"
     }
   ],
   "sections": [
@@ -72,6 +84,12 @@
       "heading": "2.1 並列書き込み競合",
       "position": 3,
       "section_id": "DLID-jxjwdg9a5ba8"
+    },
+    {
+      "content_hash": "10678a162febfb4c03394468efd03abba5edc82ac82fea1ebc55b371c0ebdbb5",
+      "heading": "3.4 orchestrator の責務",
+      "position": 10,
+      "section_id": "DLID-t76fgnjg74rc"
     },
     {
       "content_hash": "19fd24cc4615424eb8329872526322e3171c5268b8c9b4abfa4b5957bab1f2ac",
@@ -92,6 +110,12 @@
       "section_id": "DLID-c9cvqtnbfsrh"
     },
     {
+      "content_hash": "340315813080a888b092cfb7f8a7da53948d2144e75911faa330e8f96cbcc21a",
+      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
+      "position": 0,
+      "section_id": "DLID-wca6306e5f7v"
+    },
+    {
       "content_hash": "47359e333d0f36ca7c5da14ecb5661e630e306f14a7bd8efaf75ba181efaab8c",
       "heading": "5.2 agent 内での Read-Modify-Write",
       "position": 15,
@@ -104,10 +128,10 @@
       "section_id": "DLID-w2n511gwsg50"
     },
     {
-      "content_hash": "6a57aa94c5c7c83a57b8968712d51a30b30797d02b0c4175fbb57f2b6de99739",
-      "heading": "3. 出力契約 [MANDATORY]",
-      "position": 5,
-      "section_id": "DLID-cxm356kf6bpe"
+      "content_hash": "5cf14f5e9d5ad5a79a3018106ed7cd3188d9e2dac6adbd87be7622dd2d534a1f",
+      "heading": "3.0 適用範囲",
+      "position": 6,
+      "section_id": "DLID-gh3xbgge1agm"
     },
     {
       "content_hash": "6b0ada343aba3b40948c68c18d15ac9a108ea85612d77e0a4314764b0c6ae08f",
@@ -152,41 +176,16 @@
       "section_id": "DLID-cbgtsrsztgb8"
     },
     {
-      "content_hash": "aa36783092e293c86f6a2308daf2e6b60f3867bd4753905cc5771caedae86fbe",
-      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
-      "position": 0,
-      "section_id": "DLID-wca6306e5f7v"
-    },
-    {
-      "content_hash": "ce453db61a111483c50278fcc812db5a7320d4a01fe82175448463b3b9e803a3",
-      "heading": "3.0 適用範囲",
-      "position": 6,
-      "section_id": "DLID-gh3xbgge1agm"
+      "content_hash": "d13f96ae8300779f3f2cc86fa504fe25957260122f5fdb0f33e0f0dd1bf0b6f4",
+      "heading": "3. 出力契約 [MANDATORY]",
+      "position": 5,
+      "section_id": "DLID-cxm356kf6bpe"
     },
     {
       "content_hash": "d618549d81e2b30939cf90defcb2a6da833767048349db7b857d884d243ec528",
       "heading": "3.3 agent の責務",
       "position": 9,
       "section_id": "DLID-6hcgvv2gh3x1"
-    },
-    {
-      "content_hash": "e3fafbeb83dac9d95b501a5d1bdd7bf623a8f662309dc1999c8d9ff7624f7f8d",
-      "heading": "3.4 orchestrator の責務",
-      "position": 10,
-      "section_id": "DLID-t76fgnjg74rc"
     }
-  ],
-  "summary": [
-    "同一の共有ファイルに複数の agent が書くと後勝ちになるため、結果の受け渡しに共有リソースを使わない。",
-    "各 agent は結果そのものを自己完結した return value で返し、中間ファイルやセッションディレクトリを作らない。",
-    "orchestrator は全 agent の完了を待ち、main context で返却値を統合する。収集結果に基づく成果物は orchestrator だけが書く。",
-    "一部の agent が結果を返さなかったときの扱いは orchestrator が決める。コンテキスト収集では後続工程へ進まず利用者に報告する。",
-    "書き込み系 agent による担当範囲の成果物編集や、識別値を介して script が扱う一過性データは、この結果受け渡し契約の対象外である。",
-    "start-requirements の reverse-engineering における既存コード収集を適用例とし、共有ファイルへの直接書き込み、Read-Modify-Write、ファイルロックへの依存をアンチパターンとして示す。"
-  ],
-  "tasks": [
-    "並列 agent の出力契約、完了待機、結果統合、部分失敗時の方針を設計、レビューする。",
-    "並列 agent の結果が失われる共有ファイルの書き込み競合を調査する。"
-  ],
-  "title": "DES-022 並列 agent 出力契約パターン 設計書"
+  ]
 }

@@ -59,7 +59,7 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 3.2 収集結果の受け渡し DLID-x938ggdm1j1v
 
-create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（文書のパスの一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は DES-022 並列 agent 出力契約に従う）。
+create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（文書のパスの一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
 
 return value の形式（例）:
 
@@ -70,9 +70,9 @@ return value の形式（例）:
 
 ### 3.3 既存コード収集 agent の指示方式 DLID-xjfj833rxmmz
 
-#### インライン prompt による自己完結性の確保（FNC-003 準拠） DLID-8hqa0500qbvd
+#### インライン prompt による自己完結性の確保 DLID-8hqa0500qbvd
 
-agent への指示は、SKILL.md（またはモード別ワークフロー文書）にインラインで記述した prompt テンプレートで渡す。テンプレートには以下を含め、agent は prompt だけで自己完結して動作する:
+agent への指示は、SKILL.md（またはモード別ワークフロー文書）にインラインで記述した prompt テンプレートで渡す。テンプレートには以下を含め、agent は prompt だけで自己完結して動作する（DLID-svjw8ytshy64）:
 
 1. **検索目的**: 解析対象・作業種別を埋め込んだ目的文
 2. **検索手段**: `Grep` / `Glob` の探索手順
@@ -215,7 +215,7 @@ Phase 5: AIレビュー [MANDATORY]（--auto モード）
 - reverse-engineering と from-figma は、完全新規かどうかにかかわらず、事前準備で既存仕様を検索する。reverse-engineering では既存の要件定義書を、from-figma では既存の要件定義書と設計書を確認する
 
 > **設計判断**: start-requirements の interactive モードでは既存コード収集 agent を使わない。
-> 要件定義は「何を実現するか」を定義する工程であり、既存実装への過度な依存は避ける（REQ-001 オーケストレータパターン要件の設計原則「What に集中」に準拠）。既存コードの確認は、関連する既存機能と影響範囲の特定に必要な範囲にとどめる。
+> 要件定義は「何を実現するか」を定義する工程であり、既存実装への過度な依存は避ける（[REQ-001][req-001] オーケストレータパターン要件の設計原則「What に集中」に準拠）。既存コードの確認は、関連する既存機能と影響範囲の特定に必要な範囲にとどめる。
 
 #### reverse-engineering のコンテキスト収集シーケンス DLID-57hsvrr9bw30
 
@@ -254,5 +254,7 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - フェーズ間の中間成果物を複数 worker で共有する必要がない（収集結果は main AI コンテキストに保持し、成果物は出力先ディレクトリへ直接書き出す）
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
-[des-018]: DES-018_create_design_workflow_design.md "d7c8f5412742 DLID-zfh5q9h29c8y"
-[des-017]: DES-017_create_requirements_workflow_design.md "49877eab5fe2 DLID-vzcznbpypja0"
+[des-018]: DES-018_create_design_workflow_design.md "26df249f8303 DLID-zfh5q9h29c8y"
+[des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
+[des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
+[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "404273cc3f28 DLID-ct64b13ee182"

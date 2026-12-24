@@ -1,24 +1,10 @@
 {
-  "applied_hash": "42dfdd57d5cb7d4e94953dc03c9480ebd4da8e4513e8bbf6a3eca89d96d98bd0",
-  "content_hash": "42dfdd57d5cb7d4e94953dc03c9480ebd4da8e4513e8bbf6a3eca89d96d98bd0",
   "doc_link_id": "DLID-8aaxgj88j28q",
-  "keywords": [
-    "差分開発",
-    "並行状態",
-    "旧仕様",
-    "仕様の適用者",
-    "実装者",
-    "識別子",
-    "伝達",
-    "merge",
-    "差分 feature",
-    "レビュー"
-  ],
+  "indexed_hash": "84720762ae6b681955fbdc301bb9e04d102a6f8a53b9d4616d5d651675531a30",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-025_additive_development_spec.md",
-  "purpose": "差分開発で実装完了まで新旧仕様が並行する間、並行状態の文書を機械的に識別し、識別結果を仕様の適用者へ伝え、旧仕様の記述の扱いを定める要件。",
   "references": [
     {
       "check": {
@@ -26,32 +12,26 @@
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
+      "kind": "section",
       "position": 0,
-      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
     {
-      "content_hash": "114a460d8854cbc27dd98c7abc6176ced9538e3a9a3c16141e48f01c1b44865b",
-      "heading": "FNC-001: 並行状態の機械的な識別",
-      "position": 9,
-      "section_id": "DLID-p6k9tmr74b91"
+      "content_hash": "499de91363ba8ebe1c21b36b1b6a7d42fe08a9579ee86e6cb3497f314f7ede8e",
+      "heading": "旧仕様の記述の扱い",
+      "position": 12,
+      "section_id": "DLID-f9fyez9hyp1e"
     },
     {
-      "content_hash": "11e35f57cdaaea72395b129b1ae737af74e3ec5b882b1f4e1b2fb35949942062",
-      "heading": "REQ-025 差分開発の仕組み 要件定義書",
-      "position": 0,
-      "section_id": "DLID-bamh1tbmy9yp"
-    },
-    {
-      "content_hash": "6919640550321d2c61beb6616744a8d6776110a831288d3e2c572fc039f869f7",
-      "heading": "1.2 対象システムの性質",
-      "position": 3,
-      "section_id": "DLID-acmwf5b2jbvc"
+      "content_hash": "5b6680d6190941db8863532d9db816bec7bd4077bf58d184c456ff54ec3304b3",
+      "heading": "識別できない場合の扱い",
+      "position": 13,
+      "section_id": "DLID-en3j2psrybjm"
     },
     {
       "content_hash": "75b7959d61a672b4ee76c75a1f946bbd54d097d1cddc0b0b445473bc962a0dc3",
@@ -60,7 +40,19 @@
       "section_id": "DLID-trxcyjafh33t"
     },
     {
-      "content_hash": "7d8a1beb834631cdea7fa7acaf6908253e15da1e0a0e1da8b5b91ac04bb54c9a",
+      "content_hash": "90fd2c53435e0a13e2ff6de2be8e53f3e04e858178bb25dbfaa10898e5a3d996",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-m8j34mtfhp19"
+    },
+    {
+      "content_hash": "97e73891d9fa127648090a2e23c874f5c87b7110b44cc32ffc758efba8766fd8",
+      "heading": "並行状態の機械的な識別",
+      "position": 9,
+      "section_id": "DLID-p6k9tmr74b91"
+    },
+    {
+      "content_hash": "a32cb6fc0e60e4bb8ab28e2f8caaf1e6180ef15684b6d0ff90592a399c3ad08f",
       "heading": "4. 機能要件",
       "position": 8,
       "section_id": "DLID-7h71m3dck6n6"
@@ -72,28 +64,10 @@
       "section_id": "DLID-64wz627rpww6"
     },
     {
-      "content_hash": "a990cc7a5f64eac3fc94793f93858b257b4039b668978068da8afa1836126043",
-      "heading": "FNC-004: 旧仕様の記述の扱い",
-      "position": 12,
-      "section_id": "DLID-f9fyez9hyp1e"
-    },
-    {
-      "content_hash": "b1808bde8e0d50f133c8461de709b8b925a32d6bb13aa6c6d7b519e14d8c3723",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-m8j34mtfhp19"
-    },
-    {
-      "content_hash": "b6e6be706f5a1dee3db27d2cfaf9667c2f1be14b84c0989ac9c1a297e4c6f0b4",
-      "heading": "FNC-003: 仕様の適用者への伝達",
-      "position": 11,
-      "section_id": "DLID-d6svge2n3372"
-    },
-    {
-      "content_hash": "b72a91230ee21327a46336152c2e996751fa476a11451273bd8c61e79b5e724e",
-      "heading": "FNC-005: 識別できない場合の扱い",
-      "position": 13,
-      "section_id": "DLID-en3j2psrybjm"
+      "content_hash": "ad0ec0106e6ab09083a6b004cb6296259f06fbf9b63e2e8a3c76e32beec10c20",
+      "heading": "1.2 対象システムの性質",
+      "position": 3,
+      "section_id": "DLID-acmwf5b2jbvc"
     },
     {
       "content_hash": "c2dd32ed0f05d6616cd47e40135c6a8f48b9a1450c1bd452326cc6ac35acae03",
@@ -114,37 +88,28 @@
       "section_id": "DLID-gx315g3rj5nc"
     },
     {
-      "content_hash": "e00bc07adcb2355e656dd798b4a91f89631404ebeb81c0deec3b94d365977874",
-      "heading": "FNC-002: 識別結果は状態だけを運ぶ",
-      "position": 10,
-      "section_id": "DLID-f1y4jm02t7e7"
+      "content_hash": "e5c6bcfc521cc4351479661e7dfe7cbb9dafb500dc263378e6f01f410f6fc90d",
+      "heading": "REQ-025 差分開発の仕組み 要件定義書",
+      "position": 0,
+      "section_id": "DLID-bamh1tbmy9yp"
     },
     {
       "content_hash": "f729d3ee200400854be1a7f5397d1ac65bf3508cd02a56835ba0671bb3fe3ca0",
       "heading": "2. 用語",
       "position": 4,
       "section_id": "DLID-9c38kemxsvrr"
+    },
+    {
+      "content_hash": "fb78de7ce8933f873bd8bf50f9e475da8b0e3e3f8e406ee7fbed06b585e3a1b0",
+      "heading": "仕様の適用者への伝達",
+      "position": 11,
+      "section_id": "DLID-d6svge2n3372"
+    },
+    {
+      "content_hash": "fd228de374824db0a2070f827931b72e86300793255b20020d810cd599ac122f",
+      "heading": "識別結果は状態だけを運ぶ",
+      "position": 10,
+      "section_id": "DLID-f1y4jm02t7e7"
     }
-  ],
-  "summary": [
-    "差分開発では実装完了まで旧仕様の文書を書き換えず、新旧 2 つの仕様が並行する",
-    "用語の定義（並行状態・旧仕様・仕様の適用者・実装者）",
-    "仕様の適用者ごとの伝達状況（実装は実現済み、レビューと上流の生成は未実現、merge は実現済み）",
-    "対象外（差分開発の判定条件、merge の手順、識別子の付け忘れ防止、forge 外への伝達）",
-    "FNC-001 並行状態の機械的な識別（識別子は並行期間だけ存在、計画書は持たない）",
-    "FNC-002 識別結果は状態だけを運び、行動を含めない",
-    "FNC-003 判断を始める前に適用者へ伝達し、存在しない場合も伝える",
-    "FNC-004 並行状態にある範囲では旧仕様の記述は現在の仕様ではない",
-    "FNC-005 識別できない場合は並行状態にないものとして扱わず、作業者へ伝える"
-  ],
-  "tasks": [
-    "差分 feature の要件定義書・設計書の作成",
-    "差分開発の実装（start-implement）",
-    "要件定義書・設計書・成果物のレビュー",
-    "上流文書（設計・計画・要件・UXUI）の生成",
-    "並行状態を終える merge の作業",
-    "並行状態の識別・伝達機構の設計",
-    "旧仕様と新仕様が併存する場面での判断"
-  ],
-  "title": "REQ-025 差分開発の仕組み 要件定義書"
+  ]
 }

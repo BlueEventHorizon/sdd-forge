@@ -2,7 +2,7 @@
 """
 migrate_doc_structure.py のテスト
 
-COMMON-REQ-001 準拠のマイグレーションフレームワークと各マイグレーション関数をテストする。
+REQ-041 準拠のマイグレーションフレームワークと各マイグレーション関数をテストする。
 
 実行:
     python3 -m unittest tests.forge.doc_structure.test_migrate_doc_structure -v
@@ -282,7 +282,7 @@ class TestMigrateV2ToV3(unittest.TestCase):
 
 
 # ===========================================================================
-# 4. apply_migrations テスト（COMMON-REQ-001 コアロジック）
+# 4. apply_migrations テスト（REQ-041 コアロジック）
 # ===========================================================================
 
 

@@ -1,24 +1,10 @@
 {
-  "applied_hash": "5887a0b2f59113c42b92f7bdb0697d955bbdb4031f162705159bf7155c7fdcc3",
-  "content_hash": "5887a0b2f59113c42b92f7bdb0697d955bbdb4031f162705159bf7155c7fdcc3",
   "doc_link_id": "DLID-5k6jt9qvf60d",
-  "keywords": [
-    "doc-link",
-    "query-db-rules",
-    "query-db-specs",
-    "update-db-rules",
-    "update-db-specs",
-    "update-db-links",
-    "resolve-db-ids",
-    "索引の鮮度",
-    "ToC",
-    "Required documents:"
-  ],
+  "indexed_hash": "69a589316bd3be374566c9ecf03e74e591e534e94be8f9e9dd25a59d81b6a19a",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
-  "purpose": "forge の文書検索・索引更新・参照保守・識別子解決を担う 6 つの wrapper について、doc-link との責務境界、処理手順、エラーと通知の扱い、検証方法を定める。",
   "references": [
     {
       "check": {
@@ -26,12 +12,25 @@
         "result": "match",
         "scope": "docs/specs/doc-db/requirements"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "../requirements/REQ-014_doc_link_search_wrapper_spec.md",
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
-      "target_section_id": null
+      "target_section_id": "DLID-0yq52qcna3hd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../requirements/REQ-014_doc_link_search_wrapper_spec.md#update-の実行-dlid-0ahk58mz1602",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0ahk58mz1602"
     },
     {
       "check": {
@@ -40,7 +39,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../forge/design/DES-061_forge_settings_file_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -53,7 +52,7 @@
         "scope": "docs/specs/remove-doc-backend-switching/adr"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md",
       "source_section_id": null,
       "target_doc_id": "DLID-n5fcf1vc0fks",
@@ -66,7 +65,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -83,13 +82,13 @@
     {
       "content_hash": "0463d2c646b66faae08d450c334a2649c7d679093213b951986735c0b7140887",
       "heading": "9. テスト設計",
-      "position": 32,
+      "position": 33,
       "section_id": "DLID-7950b1egeqdj"
     },
     {
       "content_hash": "0d641e0ef2aab2ee541a74fdb5ecb7af49bc9ce9acfd17b1f23674fff0f3542f",
       "heading": "処理の順序",
-      "position": 25,
+      "position": 26,
       "section_id": "DLID-z5gmqnxxa141"
     },
     {
@@ -105,6 +104,12 @@
       "section_id": "DLID-50yw6mv11h2t"
     },
     {
+      "content_hash": "163a46e467a5090d85f68df91c644e74f486eeefeae2004a9112ad356c386c9f",
+      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
+      "position": 0,
+      "section_id": "DLID-dc3wh98gayjp"
+    },
+    {
       "content_hash": "1930fc2f4dba791843a027f07f0d0194a9c11ca005e16df3400e7a0346d9a15f",
       "heading": "2. 設計方針",
       "position": 2,
@@ -113,8 +118,14 @@
     {
       "content_hash": "2979a2fbe79ff9a25e8d5b9ccfeb59eb82eabdc2f8721752e99f448699bdd958",
       "heading": "DLID の付与",
-      "position": 24,
+      "position": 25,
       "section_id": "DLID-7mkyn86tb1j6"
+    },
+    {
+      "content_hash": "2a18f2215900b0f2ed1b36976c8ceb89bcb3e97b8513822b38d77ac6b50df343",
+      "heading": "7. エラーハンドリングと通知",
+      "position": 31,
+      "section_id": "DLID-0g8ysbjknq5p"
     },
     {
       "content_hash": "2b5b537289ea71677394cfbb793b6fc9feb06f59601c6c684c0ebc12af585983",
@@ -123,10 +134,10 @@
       "section_id": "DLID-tc234ysj0x9k"
     },
     {
-      "content_hash": "2b916d45f6a093a6aa7ddac1a882c810f210ee36d5ffd05de885164671745d51",
-      "heading": "7. エラーハンドリングと通知",
-      "position": 30,
-      "section_id": "DLID-0g8ysbjknq5p"
+      "content_hash": "346df861787ad8b09359b16124150e8117f2222b8af18ae2cf3a6e6c9445e29d",
+      "heading": "宣言済みで文書の無い置き場・除外した置き場",
+      "position": 23,
+      "section_id": "DLID-p2rkqd870064"
     },
     {
       "content_hash": "46c5fc06a281ef14aef06423a081a261e09fd3b88d5709b9e788818c52a8a2f5",
@@ -137,13 +148,13 @@
     {
       "content_hash": "4932cfece037c900804044b8b12e42c084468585b7dc24fae21ed298c9c1ea23",
       "heading": "6.1 query シーケンス",
-      "position": 28,
+      "position": 29,
       "section_id": "DLID-qew19x68bd3r"
     },
     {
       "content_hash": "4f14477f0a3a217840ae4fc6eedabf6074e4110f625ec1c0fb0ddbf18f539608",
       "heading": "9.2 wrapper テスト",
-      "position": 34,
+      "position": 35,
       "section_id": "DLID-ax9hcb85vf31"
     },
     {
@@ -179,7 +190,7 @@
     {
       "content_hash": "652604ba6e9ded08ecb5b4adfa82f19ee4602b88dc8711ba45222d9d11dfa94a",
       "heading": "6. ユースケース設計",
-      "position": 27,
+      "position": 28,
       "section_id": "DLID-hnf88yv5srje"
     },
     {
@@ -195,28 +206,28 @@
       "section_id": "DLID-nhftacn954zk"
     },
     {
+      "content_hash": "6d510d6c514a1689ae55fb4b3d27a70a1e9f524fbac45384b2fa1d4b8da31660",
+      "heading": "5. update 処理設計",
+      "position": 22,
+      "section_id": "DLID-k5s5ny1z97qm"
+    },
+    {
       "content_hash": "75e306b42d2eb781c60c7d0907598b3792fcc7072f4cfb8b99583de4f9b36c04",
       "heading": "鮮度を推測で判定しない [MANDATORY]",
       "position": 16,
       "section_id": "DLID-c4hwzwzmgq8n"
     },
     {
-      "content_hash": "7fc42b420f536ed1252b1c28237ef50550c1034053772a21b939eb530a8fc32d",
-      "heading": "宣言済みで文書の無い置き場",
-      "position": 23,
-      "section_id": "DLID-p2rkqd870064"
+      "content_hash": "7ae60e1a4b496b39e9cf50838b3c7335524f1e36d0173edd34bb0780482c687d",
+      "heading": "文書スコープの変更",
+      "position": 24,
+      "section_id": "dl-c5yt14"
     },
     {
       "content_hash": "7feaeee7ffe66e11878c0161217078c7a8459dd68801ae0f720605207564f9ea",
       "heading": "Agent / Bash を選べない理由",
       "position": 19,
       "section_id": "DLID-wkg96pvwhv6t"
-    },
-    {
-      "content_hash": "8f9c6ed14d56575b5d0c0b6815e9a0bdfefe18b294f588cf90e1e83056628c65",
-      "heading": "索引の置き場と git",
-      "position": 26,
-      "section_id": "DLID-8h8tp75jeqvd"
     },
     {
       "content_hash": "8feb70321b1da6308736fe9b582a027fb40d26f655aca4c5bb1409d31f7b9ea1",
@@ -239,19 +250,25 @@
     {
       "content_hash": "9fb2f828b1132d2adfae7e8530f75a34b7ca0d39d5b6231b4722011b01c78453",
       "heading": "8. 使用する既存コンポーネント",
-      "position": 31,
+      "position": 32,
       "section_id": "DLID-k6nd1ndm97v1"
+    },
+    {
+      "content_hash": "a9a41983cd7623b44adf857f086903ba3b2fe6a1bf768553a8d66c7281b5ec4f",
+      "heading": "索引の置き場と git",
+      "position": 27,
+      "section_id": "DLID-8h8tp75jeqvd"
     },
     {
       "content_hash": "b251711ec2d67b504e5edb7ef363d8fb3c25d4ae30f2f132926af2a646583ce2",
       "heading": "10. 完全性確認",
-      "position": 36,
+      "position": 37,
       "section_id": "DLID-j3aqsraf1arh"
     },
     {
       "content_hash": "b46edc91fa90f1f5024609eb10a441450d05f62fbfb28fb73d14cd1e88aea5e6",
       "heading": "9.1 単体テスト",
-      "position": 33,
+      "position": 34,
       "section_id": "DLID-4tvqnx6kzkmm"
     },
     {
@@ -261,33 +278,21 @@
       "section_id": "dl-0sxvn7"
     },
     {
-      "content_hash": "bd9d0aba90d461eb6b93c6b797cea5beab23d770e02bdd2f6fdcf9385efe32c8",
-      "heading": "5. update 処理設計",
-      "position": 22,
-      "section_id": "DLID-k5s5ny1z97qm"
-    },
-    {
       "content_hash": "c11f076d11ed4bde48e060abe0e5c85031ccc357b67a48fef1146dd25c7c6463",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-xmjtkac0qmmj"
     },
     {
-      "content_hash": "ce28408a368f5ff26de7ecb53df2857dae57cf2167a50e351905eabd0f0217e7",
-      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
-      "position": 0,
-      "section_id": "DLID-dc3wh98gayjp"
-    },
-    {
       "content_hash": "d13ea7218435e234af89078d9d9e19b9d472a7cdf01e30d83b46e4dc4b05c44f",
       "heading": "6.2 update シーケンス",
-      "position": 29,
+      "position": 30,
       "section_id": "DLID-p34qhvk0s57r"
     },
     {
       "content_hash": "e30a589d4e6eebe581324d463d48272cb31f22c4ba2e20134013748ef5332f85",
       "heading": "9.3 doc-link 契約テスト",
-      "position": 35,
+      "position": 36,
       "section_id": "DLID-4rjt23bwyejr"
     },
     {
@@ -296,23 +301,5 @@
       "position": 9,
       "section_id": "DLID-at8e7cfamfj3"
     }
-  ],
-  "summary": [
-    "検索基盤の選択・切り替え、索引の鮮度判定と再構築の確認は doc-link が担う。forge は backend を指定せず、起動不可や検索失敗を他の手段で代替しない。",
-    "query-db-rules と query-db-specs は空の検索タスクを拒否し、category とタスクを doc-link:query-docs に渡す。未構築時は利用者の承認後に更新へ委譲し、整備後に 1 回だけ再検索する。",
-    "検索結果は 0 件でも成功とし、返された順序を維持して実在しないパスを除き、Required documents: 形式へ変換する。利用者への確認が返った場合は検索結果として扱わない。",
-    "update-db-rules と update-db-specs は引数を受け付けず、dprint と対象指定の解決、DLID の付与、参照の保守、索引の構築の順で進める。前段で失敗すれば後続へ進まない。",
-    "update-db-links は check-links の明細に基づき、欠けた title の記入、アンカーの修正、対象となる節番号の書き直しを行う。既存の title は書き換えない。",
-    "resolve-db-ids は resolve-dlid の結果を受け、locate_resolved_ids.py で解決済みの見出しの一意性を確かめて行範囲を付ける。未解決の識別子を別のパスで探さない。",
-    "廃止した doc_backend は検索基盤に影響しない。ToC に固定する手順は doc-link:config-backend へ案内し、forge は設定ファイルを書かない。",
-    "検索基盤の切り替え、鮮度、結果の取りこぼしの可能性、DLID の付与件数、宣言済みで文書の無い置き場などの通知と、明示エラーの扱いを定める。",
-    "共有 script の単体テスト、SKILL 固有 wrapper の入出力契約、doc-link の公開契約に対する静的検査を定め、索引や検索の内部判断には依存させない。"
-  ],
-  "tasks": [
-    "ルール・仕様の検索 wrapper を実装・改修し、未構築時の委譲、再検索、出力の契約を確認する",
-    "索引更新の工程順序、対象指定、DLID 付与、索引の Git 管理を確認する",
-    "参照リンクの title・アンカー保守や、DLID 解決結果への行範囲の付与を実装・検証する",
-    "doc-link の公開契約が変わった際に、wrapper の依存境界、エラーと通知、契約テストを見直す"
-  ],
-  "title": "DES-057 doc-link 文書検索 wrapper 設計書"
+  ]
 }

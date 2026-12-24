@@ -18,13 +18,13 @@ doc_link_id: DLID-1585cw3yt8pa
 | 実装戦略の策定 | カスタム Agent `forge:plan-strategist`（役割・制約・手順・出力を 1 ファイルで持つ） |
 | AIレビュー     | `/forge:review`                                                                     |
 
-要件定義書・設計書・ルールの収集は Agent に委譲せず、オーケストレータが検索スキルを直接呼ぶ（[DES-010][des-010] §3.1）。
+要件定義書・設計書・ルールの収集は Agent に委譲せず、オーケストレータが検索スキルを直接呼ぶ（[DES-010 §3.1][DLID-8k06jb24sm0m]）。
 
 実装戦略の策定をカスタム Agent とするのは、手順と制約を Agent の定義に固定するためである。
 
-この Agent は、依頼に挙がった要件定義書・設計書に加えて、**関連する既存の仕様書と既存コードを読む**。既存の仕様とコードを読まなければ戦略は立てられないためである。関連する既存の仕様書の検索は Agent が行わず、オーケストレータが Phase 2 で行って依頼に載せる。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである（[DES-010][des-010] §3.1）。
+この Agent は、依頼に挙がった要件定義書・設計書に加えて、**関連する既存の仕様書と既存コードを読む**。既存の仕様とコードを読まなければ戦略は立てられないためである。関連する既存の仕様書の検索は Agent が行わず、オーケストレータが Phase 2 で行って依頼に載せる。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである（[DES-010 §3.1][DLID-8k06jb24sm0m]）。
 
-差分開発で既存実装と旧仕様を読むが、実装期間中は旧仕様を書き換えてはならない（[additive_development_spec.md][additive-development-spec] §3）。Agent が書いてよいのは依頼が指す戦略書 1 ファイルだけであり、仕様書・コードの書き換えは制約として禁じる。
+差分開発で既存実装と旧仕様を読むが、実装期間中は旧仕様を書き換えてはならない（[additive_development_spec.md §3][DLID-hx0y9yd753zt]）。Agent が書いてよいのは依頼が指す戦略書 1 ファイルだけであり、仕様書・コードの書き換えは制約として禁じる。
 
 ### Agent との受け渡し DLID-mzg8wps2vabt
 
@@ -125,11 +125,11 @@ flowchart TD
 
 ### Phase 2: 文書の読み込み DLID-6haar131n8qv
 
-| Step | 内容                                                                                                                                                                                                                         | 実行者       |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 2.1  | 仕様書の検索結果 → 要件定義書・設計書を Read（設計書が無ければ利用者に手動指定してもらう。指定できなければ中止）。計画書ルールの検索結果 → プロジェクト固有ルールを Read                                                     | orchestrator |
-| 2.2  | 読み込んだ設計書・要件定義書の一時マーカー（`feature_type: temporary-feature`）を `feature_marker.py` で判定する。追加開発なら、追加開発の規範文書を Read する。引数では指定しない                                           | orchestrator |
-| 2.3  | `/forge:query-db-specs` で、関連する既存の仕様書（追加開発では旧仕様、型を問わず依存・接続する機能の仕様）を検索する。当該 feature の文書は除く。失敗時・検索が行われなかったときは後続へ進まない（[DES-010][des-010] §3.5） | orchestrator |
+| Step | 内容                                                                                                                                                                                                                                   | 実行者       |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2.1  | 仕様書の検索結果 → 要件定義書・設計書を Read（設計書が無ければ利用者に手動指定してもらう。指定できなければ中止）。計画書ルールの検索結果 → プロジェクト固有ルールを Read                                                               | orchestrator |
+| 2.2  | 読み込んだ設計書・要件定義書の一時マーカー（`feature_type: temporary-feature`）を `feature_marker.py` で判定する。追加開発なら、追加開発の規範文書を Read する。引数では指定しない                                                     | orchestrator |
+| 2.3  | `/forge:query-db-specs` で、関連する既存の仕様書（追加開発では旧仕様、型を問わず依存・接続する機能の仕様）を検索する。当該 feature の文書は除く。失敗時・検索が行われなかったときは後続へ進まない（[DES-010 §3.5][DLID-ecx9m53ymvs3]） | orchestrator |
 
 ### Phase 3: 実装戦略の策定 [MANDATORY] DLID-dnrsdv26yzjb
 
@@ -164,7 +164,7 @@ flowchart TD
 
 - 1 Agent が単独で実行・完結できる単位
 - 5〜10 項目程度
-- ビルド成功（コンパイル通過）が完了条件
+- ビルド成功（コンパイル通過）が完了条件。ただし、タスクグループの途中のタスクはビルドが通らなくてよく、ビルドを確認するのはグループの最後のタスクの完了時点である（DLID-xbe5cg11v3b0）
 
 **完全性チェック項目:**
 
@@ -194,7 +194,7 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 ### タスクは Agent 実行単位で分割 [MANDATORY] DLID-6p5tttv2ejmx
 
 1つのタスクは 1 Agent が単独で実行・完結できる粒度とする（DLID-scen8h18by0s）。
-タスク完了条件は「ビルド成功（コンパイル通過）」を最低基準とする。
+タスク完了条件は「ビルド成功（コンパイル通過）」を最低基準とする。ただし、タスクグループの途中のタスクは対象外で、グループの最後のタスクの完了時点で確認する（`build_check` を、途中のタスクは `skip`、最後のタスクは `on_group_complete` とする）。
 
 ### トレーサビリティの確保 DLID-n1z5h3gz1z56
 
@@ -221,9 +221,10 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 ---
 
-[des-010]: DES-010_create_skills_orchestrator_design.md "4e195f68f013 DLID-s1ds8dcyfn7p"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "3eef41786de3 DLID-t8jcg5jkb5mj"
-[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "83877aa6a3b5 DLID-540ak6kxrsxp"
-[des-074]: DES-074_plan_format_design.md "bb0debc5e106 DLID-42wh7646hjhq"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "60616a828da3 DLID-540ak6kxrsxp"
+[des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
+[DLID-hx0y9yd753zt]: ../../../../plugins/forge/docs/additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
+[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "55a2c575f692 DLID-ecx9m53ymvs3"

@@ -1,86 +1,53 @@
 {
-  "applied_hash": "60a6489b7df6e94cc78e4b50a436a8a21918de188e140e87880f054f595d9024",
-  "content_hash": "60a6489b7df6e94cc78e4b50a436a8a21918de188e140e87880f054f595d9024",
   "doc_link_id": "DLID-s1dhhaprgf1r",
-  "keywords": [
-    "proportionality",
-    "over-engineering",
-    "defensive implementation",
-    "three-point check",
-    "skip",
-    "create_issue",
-    "catastrophic failure",
-    "severe harm",
-    "review findings",
-    "speculative defense"
-  ],
+  "indexed_hash": "ccd49091a498550a73b54cb1a109df4736a1d472f5eec641bb915a2c63e72925",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/scope_proportionality_spec.md",
-  "purpose": "Defines the general proportionality principle for deciding whether to adopt a countermeasure (fix, feature, defensive code), gating over-engineering against speculative or catastrophic scenarios.",
   "references": [],
   "sections": [
     {
-      "content_hash": "1ba59f39383405c846711b74af4ee37ee12794e21f321b6cd86fe3eda3b2bb34",
-      "heading": "4. 3点チェック",
-      "position": 5,
-      "section_id": "DLID-pnek4x1wd2zz"
+      "content_hash": "0a7bfecdfadcd3e3a2d9ece85a80c0b65eb949542bb20bd3ac9ac4563713f734",
+      "heading": "2. 適用対象の限定",
+      "position": 2,
+      "section_id": "DLID-1aj260jem13f"
     },
     {
-      "content_hash": "4685d9b800d9411b93fc3563ad0eed297640aebe23829233015dc08a935084f6",
-      "heading": "5. 判定に迷う場合",
-      "position": 6,
-      "section_id": "DLID-gs9bqq4f8z4y"
-    },
-    {
-      "content_hash": "6bae9b54eafb2136902167909bfca03c0165274712c3ba351c61996b81110c57",
+      "content_hash": "17108fe013e470cdb0a56bbe847a73e6a9b531d3d127a479d9cee7c7ddbd9ba7",
       "heading": "1. 目的",
       "position": 1,
       "section_id": "DLID-m6fxr3vrrkw2"
     },
     {
-      "content_hash": "790f3e05689067ecb32ae86fdc9f621472aedd997015e9ffd8a73d343f6fbb88",
-      "heading": "3. スコープ外の明示: 通常運用と異常事態の区別",
-      "position": 4,
-      "section_id": "DLID-6e37eh3q93g4"
+      "content_hash": "2432f74d9ee5434b96a888d29d7886c22f9e631640d7e98dbf3b21441b23965c",
+      "heading": "4. 3点チェック",
+      "position": 5,
+      "section_id": "DLID-pnek4x1wd2zz"
     },
     {
-      "content_hash": "99ce98c123f9ee0b0640d446bffff5e1dbe2e1949fc3efe2cda39554452755ea",
+      "content_hash": "4685156a7ee1a5749b174e710c9943ed9b94ad711088e67e4343342a647bd2aa",
       "heading": "2.1 3点チェックを適用してはならない指摘",
       "position": 3,
       "section_id": "DLID-3j4sgqw8ts9b"
     },
     {
-      "content_hash": "f5da1af13ba182bab1e6e2ee98dc7b06c3b4d234e84ee99c0256cdbeb39fdabc",
+      "content_hash": "6d52e6abfb19ade36f3115be194403743a7b2962f45c2954efb805b13abbc32c",
+      "heading": "5. 判定に迷う場合",
+      "position": 6,
+      "section_id": "DLID-gs9bqq4f8z4y"
+    },
+    {
+      "content_hash": "7e99d365f1256e111d206989fc6bda02c7618c729822412f40898d7958abb857",
+      "heading": "3. 通常運用と異常事態の区別",
+      "position": 4,
+      "section_id": "DLID-6e37eh3q93g4"
+    },
+    {
+      "content_hash": "7fc231c26030448b6a14d051e8323a2a064b38a70a8c97fd66997ca62303c15e",
       "heading": "比例性の原則（過剰設計の抑止）",
       "position": 0,
       "section_id": "DLID-kt20g5g42csp"
-    },
-    {
-      "content_hash": "fa4619c319c4841e8bda7e1f665edb0279b9158e36ffc57b82f4ad4331f0a3e3",
-      "heading": "2. 適用対象の限定",
-      "position": 2,
-      "section_id": "DLID-1aj260jem13f"
     }
-  ],
-  "summary": [
-    "Rationale: unbounded defensive measures bloat systems and hide real errors",
-    "Scope limited to three types: catastrophic external failures, speculative rare defenses, unfounded quality improvements",
-    "Exclusions where the check must not be used to skip: rule violations, concrete runtime bugs, missing tests",
-    "Severe harm exclusion requires three conditions: severity, ordinary-operation path, irreversibility",
-    "Being found by review is not itself a reason to skip or adopt",
-    "Catastrophic factors out of scope: OS kill, power loss, filesystem corruption, disk exhaustion, hardware failure",
-    "Three-point check: other premises already broken, independent safety net, cost versus preventable harm",
-    "Ambiguity handling: unclear classification means normal fix; unclear check means skip or create_issue"
-  ],
-  "tasks": [
-    "Reviewing code or documents and deciding fix versus skip",
-    "Triaging review findings for over-engineering",
-    "Evaluating proposed defensive implementations",
-    "Deciding whether to create an issue for items needing consideration",
-    "Auto-fixing review findings",
-    "Writing or revising review criteria"
-  ],
-  "title": "比例性の原則（過剰設計の抑止）"
+  ]
 }

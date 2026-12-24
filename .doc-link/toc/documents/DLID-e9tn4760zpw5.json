@@ -1,0 +1,37 @@
+{
+  "applied_hash": "2c2844e1e1ca9493ce157dfcf76715345a1060efa93078cb9b1d4304c0f59743",
+  "content_hash": "2c2844e1e1ca9493ce157dfcf76715345a1060efa93078cb9b1d4304c0f59743",
+  "doc_link_id": "DLID-e9tn4760zpw5",
+  "keywords": [
+    "uxui レビュー基準",
+    "デザインシステム",
+    "HIG 準拠",
+    "document_style_guide.md",
+    "review_priorities_spec.md",
+    "spec_priorities_spec.md",
+    "P1 ルール合致",
+    "P2 矛盾・齟齬",
+    "P3 不要な複雑化",
+    "fix_confident"
+  ],
+  "purpose": "uxui 種別の文書をレビューするときに、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める基準。判断そのものは持たず、委譲先の規範と重大度カタログへ導く。",
+  "summary": [
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たず委譲先を参照する",
+    "uxui 種別の内蔵規範は当面 document_style_guide.md だけである",
+    "P1 はプロジェクト固有のデザインシステム・HIG 準拠規約で、未整備時は内蔵へフォールバックする",
+    "P2 は target ファイル内部と関連要件・設計書との矛盾・齟齬の検出である",
+    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定である",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順である",
+    "判定ルールは所見ごとに valid / invalid の評価を定める",
+    "当たる規定が無くても実在する問題は valid とし、reason に理由を書く",
+    "判断が難しい所見は valid とし、confidence と fix_confident を低い側で述べる"
+  ],
+  "tasks": [
+    "uxui 文書のレビュー",
+    "デザイントークン・UI コンポーネント・画面・UX 評価を扱う文書のレビュー",
+    "設計書の UI 設計のレビュー",
+    "レビュー指摘の評価（valid / invalid の判定）",
+    "uxui 種別のレビュー基準の保守"
+  ],
+  "title": "uxui レビュー基準"
+}

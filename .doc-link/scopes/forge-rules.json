@@ -1,0 +1,9 @@
+{
+  "dirs": [
+    "plugins/forge/docs",
+    "plugins/forge/skills/*/docs"
+  ],
+  "exclude": [],
+  "key": "forge-rules",
+  "paths": []
+}

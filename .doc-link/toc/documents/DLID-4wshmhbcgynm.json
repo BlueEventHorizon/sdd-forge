@@ -1,0 +1,38 @@
+{
+  "applied_hash": "98bae75b837b754a195ac712715fc7e7c72c897f537e89ba630e79aa86864e85",
+  "content_hash": "98bae75b837b754a195ac712715fc7e7c72c897f537e89ba630e79aa86864e85",
+  "doc_link_id": "DLID-4wshmhbcgynm",
+  "keywords": [
+    "target 種別",
+    "レビュー対象",
+    "resolve_review_docs.py",
+    "doc_type",
+    "code",
+    "requirement",
+    "design",
+    "plan",
+    "uxui",
+    "review_criteria_generic.md"
+  ],
+  "purpose": "reviewer と evaluator がレビュー対象ごとに target 種別を判定し、種別に応じて読む規範・観点文書を選ぶための、判定手順と種別ごとの文書対応を定める。",
+  "summary": [
+    "target 種別は code / requirement / design / plan / uxui の 5 つで、ADR は design として扱う",
+    "種別の判定は resolve_review_docs.py で設定を引き、設定ファイル .doc_structure.yaml は自分で読まない",
+    "doc_type ごとの次の動作と種別の対応表（plan・requirement・design・adr・null・その他）",
+    "requirement / design / adr は UI を扱う文書なら uxui に細分する",
+    "null はソースコードか否かをファイルで見分け、code か決まらないかを判定する",
+    "種別が決まらない対象は共通の文書だけで見て、所見にもエラーにもしない",
+    "全種別に共通の文書として review_criteria_generic.md など 4 文書を挙げる",
+    "code の観点・内蔵規範・プロジェクト固有・突き合わせ対象の表",
+    "requirement と design の観点・内蔵規範・突き合わせ対象の表",
+    "plan と uxui の観点・内蔵規範・突き合わせ対象の表"
+  ],
+  "tasks": [
+    "reviewer によるレビュー対象の種別判定",
+    "evaluator による指摘の評価で読む文書の選択",
+    "forge:review のレビュー観点の選定",
+    "resolve_review_docs.py の出力の解釈",
+    "レビュー観点文書の追加・改訂"
+  ],
+  "title": "レビュー対象の種別と読む文書"
+}

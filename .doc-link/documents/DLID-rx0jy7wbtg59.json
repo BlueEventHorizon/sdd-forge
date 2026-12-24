@@ -1,24 +1,10 @@
 {
-  "applied_hash": "996752510a5f18418735be23db1272658c5a64115b1251331ebb8b8cc45bc3ef",
-  "content_hash": "996752510a5f18418735be23db1272658c5a64115b1251331ebb8b8cc45bc3ef",
   "doc_link_id": "DLID-rx0jy7wbtg59",
-  "keywords": [
-    "UX/UI design",
-    "design tokens",
-    "Design Intent",
-    "component visual spec",
-    "tension axis",
-    "signature element",
-    "UX evaluation",
-    "Light/Dark mode",
-    "HIG",
-    "start-uxui-design"
-  ],
+  "indexed_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-uxui-design/docs/uxui_analysis_workflow.md",
-  "purpose": "Defines the six-phase workflow that turns a requirements document into UX/UI design outputs: design tokens, component visual specs and a UX evaluation, driven by a Design Intent.",
   "references": [],
   "sections": [
     {
@@ -60,7 +46,7 @@
     {
       "content_hash": "1169e3d8910033085a12c15f6ed7f37491a7e6e8183a2e0844ec91538cc95bd3",
       "heading": "4. 凡庸な既定値への後退禁止",
-      "position": 65,
+      "position": 64,
       "section_id": "DLID-npevcbwgchsh"
     },
     {
@@ -70,28 +56,10 @@
       "section_id": "DLID-rxgy09kt0se6"
     },
     {
-      "content_hash": "12733c89ee3fbd0b2e43fde13d9439fbee881d91debe12ae3d0f3894234137c7",
-      "heading": "6.3 参照の実在性検査",
-      "position": 57,
-      "section_id": "DLID-1jj39emhmvsq"
-    },
-    {
-      "content_hash": "16587f7c5e9e7b0d22271e4360fdec5fe1849444deaf8b0023a718592f7aab15",
-      "heading": "Phase 6: 文書生成・品質確認",
-      "position": 54,
-      "section_id": "DLID-rxkkx2rtxyxs"
-    },
-    {
       "content_hash": "1c221bbc22cca55ee74014d77cc1881c99f4e44f0370e402fe63824bcc2471de",
       "heading": "Phase 5: UX 自己評価",
       "position": 46,
       "section_id": "DLID-ckx7m1jqnmhk"
-    },
-    {
-      "content_hash": "21ee73bce41e2ae6b1fac22ab5e0a201f972a54efef621764911b3579298ff00",
-      "heading": "6.6 完了案内",
-      "position": 60,
-      "section_id": "DLID-3h4rd9h8p2j6"
     },
     {
       "content_hash": "22444292c3d25dcee6cc308da8819ad603723d1d3aa9b2a33e5eb6f541aed633",
@@ -100,16 +68,10 @@
       "section_id": "DLID-hywyja6mxbdc"
     },
     {
-      "content_hash": "22c2795f5f3a367928cd9e5cbd62c65084346aee5003e8a182dd3422477e92d2",
-      "heading": "UX/UI デザイン創造ワークフロー",
-      "position": 0,
-      "section_id": "DLID-am88frpvnh5j"
-    },
-    {
-      "content_hash": "23c55144417b9a5b3cbd9639fce2771ff505ec88397d8345b40c1ac4a988a880",
-      "heading": "6.4 specs ToC 更新",
-      "position": 58,
-      "section_id": "DLID-eashsr7j455k"
+      "content_hash": "291eeff453627409a39aadae1d328a945fa24ce5f4ee92405a8abf788c54e5fa",
+      "heading": "Phase 4: コンポーネント視覚設計",
+      "position": 36,
+      "section_id": "DLID-s4qgbzr91494"
     },
     {
       "content_hash": "2a579bc7bb692e008f0e95553ef8b2b5186d7e6119bbcbffb0ce2cd85f34f8af",
@@ -118,10 +80,22 @@
       "section_id": "DLID-2xt4ecc4kv26"
     },
     {
+      "content_hash": "2f8b4472cfe0977534cac3a60287db7b07012d4964439a55113a3236ef406102",
+      "heading": "1.2 要件からの情報整理",
+      "position": 9,
+      "section_id": "DLID-hd4jgxex9cnq"
+    },
+    {
       "content_hash": "3261f7fecc74c82d879c481d55b26d73836ef85ceb3816d552375da2e3b2bff5",
       "heading": "Phase 3: デザイントークン創造",
       "position": 25,
       "section_id": "DLID-5dyepk3gj9zh"
+    },
+    {
+      "content_hash": "334d700519bbd1335404bac123f409f89f5e3fe331ad04d38aa7a54895447b8b",
+      "heading": "Phase 1: 要件の読み込み",
+      "position": 7,
+      "section_id": "DLID-r41ek9c27snr"
     },
     {
       "content_hash": "3b6b003f66ce27e344107900a3c348fb51ec6b9ca55f365191edffdf0955edf3",
@@ -132,7 +106,7 @@
     {
       "content_hash": "416ef6281e23087cebf4c28ad555512ebd948e4540f1dcaff1148576dec119ea",
       "heading": "対話の基本原則",
-      "position": 61,
+      "position": 60,
       "section_id": "DLID-1p0vnbmtygdj"
     },
     {
@@ -140,12 +114,6 @@
       "heading": "1.4 ルール文書の取得",
       "position": 11,
       "section_id": "DLID-3xpk52fkcphn"
-    },
-    {
-      "content_hash": "4324f7a0dc6255d0ef047307e243761a21e504e56233f9e33a99152fe14de02d",
-      "heading": "1.2 要件からの情報整理",
-      "position": 9,
-      "section_id": "DLID-hd4jgxex9cnq"
     },
     {
       "content_hash": "44da935555fb6be1d48cbf361110ae93b0bb90d2ae774a6714e80a2dfeafc90a",
@@ -156,7 +124,7 @@
     {
       "content_hash": "471768a6f4ba385583743964f86eef42f1b615802d24b0f3e76648e07114c3eb",
       "heading": "アンチパターン",
-      "position": 66,
+      "position": 65,
       "section_id": "DLID-tnw91zfwsn8k"
     },
     {
@@ -170,6 +138,18 @@
       "heading": "2.0.4 確定結果の保持",
       "position": 16,
       "section_id": "DLID-6kjadrnext23"
+    },
+    {
+      "content_hash": "4f4f3d1e51ba625e4af5027366d743c6c3c661ac5bcd42d51e4738768dcba406",
+      "heading": "6.4 commit/push 確認",
+      "position": 58,
+      "section_id": "DLID-2qs967p4jnxr"
+    },
+    {
+      "content_hash": "59c6359acadcc1f95b0c40cb9e6cb76135f3799e37a3025e9acb8a965067edfe",
+      "heading": "6.3 specs ToC 更新",
+      "position": 57,
+      "section_id": "DLID-eashsr7j455k"
     },
     {
       "content_hash": "5b6e64293322f1f8ed3d56f79e2c0f55757043965ab5099df9d029709b8a1047",
@@ -190,19 +170,25 @@
       "section_id": "DLID-z0n35rm2mv86"
     },
     {
+      "content_hash": "646f582fbfa20024a073bd43d860055d5628df50f80dd06cc1eb9f7f5e5fb0ca",
+      "heading": "1.1 要件定義書の取得",
+      "position": 8,
+      "section_id": "DLID-shx9ntm77tvc"
+    },
+    {
       "content_hash": "66411f17b9a0f4934437d649b297933676f634225610194f65f8d1a148de359f",
       "heading": "3. 段階的な提示",
-      "position": 64,
+      "position": 63,
       "section_id": "DLID-vjy8yh8rahn3"
     },
     {
-      "content_hash": "6c3202126283048abf374536ac3810b545593cdb9036c1659c52136f2c168a16",
-      "heading": "本スキルの位置づけ",
-      "position": 1,
-      "section_id": "DLID-wrfa3wqcmz0n"
+      "content_hash": "6746a8105363538b842b1283532254377ccf71e70ad64bafb87096bfa840b152",
+      "heading": "Phase 6: 文書生成・品質確認",
+      "position": 54,
+      "section_id": "DLID-rxkkx2rtxyxs"
     },
     {
-      "content_hash": "6d46884999f9f4b54d39947ae638b8989868c1c28390227026329354246ac0c8",
+      "content_hash": "7268ff5d2af86a1c854be1761bfa30c16037df47bf1a193fc3cdafff5a0239f8",
       "heading": "6.1 文書ファイルの生成",
       "position": 55,
       "section_id": "DLID-y8hd8ej6717k"
@@ -226,22 +212,22 @@
       "section_id": "DLID-er4hevpz2v0t"
     },
     {
+      "content_hash": "78ee31fe04a8f603d2f752ffa8771f5e1c304eaf8721c79e19493b57e7ff851d",
+      "heading": "4.1 ASCII アートからの変換",
+      "position": 37,
+      "section_id": "DLID-683sa8jzmthw"
+    },
+    {
       "content_hash": "82baed982c1d39f33c528c4f652a5ca2309d183ce3cee3f244de6393ca8da5c2",
       "heading": "1. 視覚的な提示",
-      "position": 62,
+      "position": 61,
       "section_id": "DLID-7r01eb6tgqf2"
     },
     {
       "content_hash": "83bc16ca9083a603915da5fedf0708f3966024ace9e25d9cb9c49c7dc0e3bb2c",
       "heading": "2. 設計根拠の明示",
-      "position": 63,
+      "position": 62,
       "section_id": "DLID-8qz6xzhfpj49"
-    },
-    {
-      "content_hash": "8babcb501934ab72e67a01ea1041bcb0e469f9598555d39f6a2669ed3afa335e",
-      "heading": "1.1 要件定義書の取得",
-      "position": 8,
-      "section_id": "DLID-shx9ntm77tvc"
     },
     {
       "content_hash": "91a1cacd638695677deb7a96fd88ab378570409f060bd60c3673eb6be450fcb5",
@@ -274,12 +260,6 @@
       "section_id": "DLID-00d0zzv6v8nm"
     },
     {
-      "content_hash": "9e1f1d321ed7963a7a2b423d628e392fbff32f4b1e99794999f0544b131fa510",
-      "heading": "Phase 1: 要件の読み込み",
-      "position": 7,
-      "section_id": "DLID-r41ek9c27snr"
-    },
-    {
       "content_hash": "a0ee0878759c3ca2c4b178858c6278e3b12f2f6032e985f0d0b0e5906197dce0",
       "heading": "Light / Dark Mode",
       "position": 29,
@@ -304,12 +284,6 @@
       "section_id": "DLID-mcvey4gr67sj"
     },
     {
-      "content_hash": "b7de439980eeb2f136ac46702932901de1a837e49a8cb6697417279f42a94d3c",
-      "heading": "6.5 commit/push 確認",
-      "position": 59,
-      "section_id": "DLID-2qs967p4jnxr"
-    },
-    {
       "content_hash": "b83104698b180c60b4503f9734c69d9f121ce462c6080b6fc9529274e58f3871",
       "heading": "3.1 カラーパレットの設計",
       "position": 26,
@@ -320,6 +294,12 @@
       "heading": "2.0.3 ユーザー確認",
       "position": 15,
       "section_id": "DLID-tke8fb0xzez4"
+    },
+    {
+      "content_hash": "bf596d127a1be6a3aad184e6f5e45e5aac8d0ded59353345bf307eea1215b532",
+      "heading": "6.5 完了案内",
+      "position": 59,
+      "section_id": "DLID-3h4rd9h8p2j6"
     },
     {
       "content_hash": "c4564c3844d230ffce3a7778783ca3ca070fffd7ef6548a4bbd97bc86beff173",
@@ -394,16 +374,22 @@
       "section_id": "DLID-5vd18j1r81c8"
     },
     {
+      "content_hash": "e44730ba41c4ac08aa5cc190fa6342e5b0c5d0c3eee29ca8cf7b4847792828ca",
+      "heading": "UX/UI デザイン創造ワークフロー",
+      "position": 0,
+      "section_id": "DLID-am88frpvnh5j"
+    },
+    {
       "content_hash": "e742c96eb57b65e62ada76b2be7a65f7b92ad72457c39cefdc3ed829399284ba",
       "heading": "2.4 デザイン provocation の生成",
       "position": 22,
       "section_id": "DLID-mg9c7gt44q1v"
     },
     {
-      "content_hash": "f4ccb4195ac28b5195d17d75ca235ba916141da8d1d82d99d0b355d0a971b0b1",
-      "heading": "Phase 4: コンポーネント視覚設計",
-      "position": 36,
-      "section_id": "DLID-s4qgbzr91494"
+      "content_hash": "ebf103393c1efd275fb8b57707b678283718c35c4de84e54dead86759eacabab",
+      "heading": "本スキルの位置づけ",
+      "position": 1,
+      "section_id": "DLID-wrfa3wqcmz0n"
     },
     {
       "content_hash": "fa3dc89c695be7474a00c603e39badf119889928625a36d89a4fca0a642b2151",
@@ -416,33 +402,6 @@
       "heading": "4.4 UX ノートの付与",
       "position": 43,
       "section_id": "DLID-zpr041e7ez66"
-    },
-    {
-      "content_hash": "fd08bea92b8b25e9bc22a9ce5aa05f0c926ddad9943253e08d3c67d4665b7c7a",
-      "heading": "4.1 ASCII アートからの変換",
-      "position": 37,
-      "section_id": "DLID-683sa8jzmthw"
     }
-  ],
-  "summary": [
-    "Positioning of the skill between requirements and technical design, with inputs (requirements with ASCII screen specs) and outputs (THEME, CMP, UXEVAL documents)",
-    "Context management: per-phase knowledge retrieval via rules query, resident design philosophy, no agent isolation",
-    "Phase 1: loading requirements, organizing screens/components/functions, collecting reference designs, fetching rule documents",
-    "Phase 2.0: acquiring and confirming Design Intent (experience, tension axis, distinctiveness, references, anti-goals, signature) and branching of later phases",
-    "Phase 2: direction decision covering personality analysis, brand tension axis, cultural references, provocations, recommendation and confirmation",
-    "Phase 3: design token creation (colors with Light/Dark, typography, spacing, radius/shadow, signature tokenization, quality checklist)",
-    "Phase 4: converting ASCII layouts into component visual specs, naming, platform states (iOS/macOS), UX notes, signature placement check",
-    "Phase 5: UX self-evaluation using Norman three levels, Rams principles, HIG/Nielsen/Gestalt, distinctiveness and memorability metrics, summary format",
-    "Phase 6: generating THEME/CMP/UXEVAL files, AI review, specs index update, commit confirmation, completion guidance",
-    "Dialogue principles (visual presentation, rationale, diverge-select-concretize, no bland defaults) and anti-pattern table"
-  ],
-  "tasks": [
-    "Creating visual design from a requirements document",
-    "Designing design tokens (colors, typography, spacing, radius)",
-    "Defining UI component visual specifications",
-    "Determining Design Intent and design direction",
-    "Evaluating UX quality of a created design system",
-    "Editing or reviewing the start-uxui-design skill workflow"
-  ],
-  "title": "UX/UI デザイン創造ワークフロー"
+  ]
 }

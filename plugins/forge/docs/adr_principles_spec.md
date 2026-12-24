@@ -14,7 +14,7 @@ ADR は設計書ではない。設計書の規範は [design_principles_spec.md]
 
 - **責務**: 優れた方式がありそうなのに採らなかった決定について、なぜ採らなかったかを残す。**記録しなければ後から理由を辿れない決定に限る**。ADR は決定の理由の正式な置き場であり、設計書は理由を簡潔に触れてよいがそこが正式な置き場ではない
 - **書かないもの**: 仕様・ルールの本文（真実源が 2 つになる）／コード・ルール・仕様を見れば理由が分かる決定／選択肢の余地が無かった決定／選んだ方式が誰が見ても正しい決定／単に採用した・指示されたという作業の経緯
-- **例外**: 要件定義書に無い設計をユーザーの承認のもとで採った場合は、承認の事実と理由を書く。承認は仕様にもコードにも現れないため、記録が無ければレビューは規範違反と区別できない（[spec_design_boundary_spec.md §6][spec-design-boundary-spec-6]）
+- **例外**: 要件定義書に無い設計をユーザーの承認のもとで採った場合は、承認の事実と理由を書く。承認は仕様にもコードにも現れないため、記録が無ければレビューは規範違反と区別できない（[spec_design_boundary_spec.md §6][DLID-erf6ew4vws5y]）
 - **存在期間**: 恒久。拘束力を持たない（[adr_usage_spec.md][adr-usage-spec]）
 - **改訂**: 決定の撤回・転換・訂正は、同じ決定の節を書き直して行う。追記型ではない（下記「可変文書である」）
 
@@ -28,7 +28,7 @@ ADR は設計書ではない。設計書の規範は [design_principles_spec.md]
 
 **ADR は仕様を書く場所ではない。** 仕様の単一の真実源は要件定義書・設計書であり、ADR がそれを写すと真実源が 2 つになる。仕様は参照で示し、書いてよいのは決定の理解に必要な範囲の簡潔な記述に限る。仕様書と同等の粒度で書かない。
 
-参照は [document_style_guide.md §5][document-style-guide-5] の記法（リファレンスリンク）に従う。節を指す場合は、[document_style_guide.md §5.3][dl-81erxw] に従い、ラベルを節の識別子にした節へのリンクで指す。文書へのリンクの後ろに `§X.Y` を添えない。**ID だけを書いて参照の代わりにしない**（同 §5.1 系統 (3)）。
+参照は [document_style_guide.md §5][DLID-66d72jzybx1j] の記法（リファレンスリンク）に従う。節を指す場合は、[document_style_guide.md §5.3][dl-81erxw] に従い、ラベルを節の識別子にした節へのリンクで指す。文書へのリンクの後ろに `§X.Y` を添えない。**ID だけを書いて参照の代わりにしない**（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] 系統 (3)）。
 
 **ルール・規約を ADR に書かない。** 規範の置き場はルール文書・原則文書であり、ADR に写すと同じ問題が起きる。ADR に書けるのは「そのルールをなぜ採ったか／別案をなぜ採らなかったか」だけである。
 
@@ -85,10 +85,10 @@ ADR にしたい内容を渡されたとき、次の基準で判定する。
 ADR は追記型ではない。**節の中身は更新してよい**。書き損じは、書き直して正す。
 
 - 既存の決定を直すときは、**その決定の節を書き直す**。全面的に書き直すのは、簡潔さのために必要なときに限る
-- **節番号は変えない**。`ADR-NNN §X.Y` 形式の外部参照がコード・テストを含む各所にあり、付け替えると宛先を失う
+- **決定の節は、見出しの行末の識別子（DLID）で指される**。節番号は並びを示すだけで、参照の宛先にならない
 - 変遷は該当する節の中に書く。**専用の変遷ログ節・ステータス履歴節は作らない**
 
-履歴セクションの禁止と ADR の例外は [document_style_guide.md §7][document-style-guide-7] に従う。
+履歴セクションの禁止と ADR の例外は [document_style_guide.md §7][DLID-xqbx08m9fhrn] に従う。
 
 ### 決定の否決：同じ節を書き直す DLID-7sz8sjb88w6n
 
@@ -120,7 +120,7 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 
 | 論点                     | ✅ 許容                                                        | ❌ 不許容                                                                                          |
 | ------------------------ | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| 既存の決定の書き換え     | 同じ節の書き直し・簡潔化・語彙の言い換え                       | 節番号の付け替え・節の削除                                                                         |
+| 既存の決定の書き換え     | 同じ節の書き直し・簡潔化・語彙の言い換え                       | 節の削除                                                                                           |
 | 決定の否決               | 同じ節を書き直し、旧い案を代替案へ、正しい理由とともに移す     | 旧い決定を残して「失効」の印を付ける。別の ADR・別のファイルを足す。誤った理由を残したまま追記する |
 | 前提が変わっただけの転換 | 旧い案を代替案へ移し、当時は妥当だったことと変わった前提を書く | 変わった前提を書かない                                                                             |
 | 仕様への言及             | リファレンスリンクで指す。決定の理解に要る範囲の簡潔な記述     | 仕様書と同等の粒度で書く。仕様の写し。ID だけを書いて参照の代わりにする                            |
@@ -137,7 +137,7 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 | 否決された旧い決定の本文、または誤っていた理由が残っている                 | 🟡 major       | 読み手が間違った理由を読む                                               |
 | 決定の否決で、別の ADR を足した・「失効」の印を付けた                      | 🟡 major       | 否決された旧い理由が残り、新旧の決定が別の場所に分かれる                 |
 | 同じ feature の ADR が、複数のファイルに分かれている                       | 🟡 major       | 「検討済みか」を引くために開くファイルが増える                           |
-| 節番号の付け替え・節の削除                                                 | 🔴 critical    | `ADR-NNN §X.Y` 形式の外部参照（コード・テストを含む）が宛先を失う        |
+| 決定の節の削除                                                             | 🔴 critical    | 節の識別子（DLID）で指された記録が宛先を失う                             |
 | 仕様書と同等の粒度で仕様を記述している                                     | 🟡 major       | 仕様の真実源が 2 つになり、一方が古くなっても検出できない                |
 | ルール・規約の本文を ADR に写している                                      | 🟡 major       | 同上。規範の置き場はルール文書・原則文書である                           |
 | 決定に至っていない提案・未承認・未確認の内容を、決定として書いている       | 🟡 major       | 決定でないものが、提案を見送る根拠として使われる                         |
@@ -149,10 +149,11 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 | ID だけを書いた参照、変更対象ファイルの具体パスの列挙                      | 🟢 minor       | 参照先へ到達できない。後のファイル移動・分割で陳腐化する                 |
 | 他の決定の節を前提にしないと理解できない書き方をしている                   | 🟢 minor       | 1 つの節だけを引いた読み手が、決定を理解できない                         |
 
-[adr-format]: adr_format.md "3a31a2d6bfe3 DLID-ns59za8fens1"
-[adr-usage-spec]: adr_usage_spec.md "b87fce46708e DLID-m77gjek2tw2b"
-[design-principles-spec]: design_principles_spec.md "7d156e76b46b DLID-061pwjejh6yc"
-[spec-design-boundary-spec-6]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "904dceb8df5e DLID-erf6ew4vws5y"
-[document-style-guide-7]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
-[document-style-guide-5]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "c413ffbee324 DLID-66d72jzybx1j"
-[dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "7b29347e805a dl-81erxw"
+[adr-format]: adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
+[adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
+[design-principles-spec]: design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[DLID-erf6ew4vws5y]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "127a885a729f DLID-erf6ew4vws5y"
+[DLID-xqbx08m9fhrn]: document_style_guide.md#7-歴史的記録を置かない-dlid-xqbx08m9fhrn "a27a1eadf192 DLID-xqbx08m9fhrn"
+[DLID-66d72jzybx1j]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
+[dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "b5788bfadb48 dl-81erxw"
+[DLID-8e3fnkg4dw54]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"

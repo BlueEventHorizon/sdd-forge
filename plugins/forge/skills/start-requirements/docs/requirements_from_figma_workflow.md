@@ -20,6 +20,7 @@ doc_link_id: DLID-y2bsrqc7agea
 - **`${CLAUDE_PLUGIN_ROOT}/docs/spec_design_boundary_spec.md`** — 要件・設計の境界ガイド（What/How の判断基準）
 - **`${CLAUDE_PLUGIN_ROOT}/docs/spec_priorities_spec.md`** — 要件・設計で優先する価値観（構造品質の定量化禁止など）
 - **`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`** — 文書スタイル指針（タグ・見出し・参照記法・用語）
+- **`${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md`** — 文書の管理規範（識別・参照・連鎖・発見）
 
 ## 目的 DLID-40rwzr1tza7w
 
@@ -123,11 +124,11 @@ graph TD
 
 要件定義書のファイルを書く前に、`start-requirements/SKILL.md` の「要件定義書を書く直前の決定」の手順 3〜5（feature・出力先・ファイル名）に従って決める。このワークフローは、差分開発かどうかの判定（手順 2）を行わない。
 
-続けて、使用するプレフィックスごとに、`Skill` ツールで `next-spec-id` を呼び、次の連番を取得する。手動での番号決定は禁止。`args` の第 1 引数に、発行するプレフィックスを渡す（画面要件は `SCR`、UI コンポーネントは `CMP`、機能要件は `FNC`）。
+続けて、要件定義書ごとに、`Skill` ツールで `next-spec-id` を、`args` を `REQ` として呼び、次の連番を取得する。
 
-返された `next_id` をファイル名・要件 ID として使用する。`duplicates` が空でない場合は警告を表示する。
+返された `next_id` をファイル名と H1 の文書 ID として使用する。`duplicates` が空でない場合は警告を表示する。
 
-### 3.1 画面要件（SCR-xxx）の抽出 DLID-xv5tmrrjryj6
+### 3.1 画面要件の抽出 DLID-xv5tmrrjryj6
 
 各画面に対して:
 
@@ -146,13 +147,13 @@ graph TD
    - ASCII 図で視覚的な配置関係を表現
    - 配置図だけで Figma を見なくてもレイアウトが再現できること
 
-### 3.2 UI コンポーネント（CMP-xxx）の抽出 DLID-kv98ft8z986v
+### 3.2 UI コンポーネントの抽出 DLID-kv98ft8z986v
 
 - 再利用される部品を特定
 - 状態（通常、押下、無効など）を記録
 - プロパティと振る舞いを定義
 
-### 3.3 機能要件（FNC-xxx）の抽出 DLID-nmqpzy77pgjx
+### 3.3 機能要件の抽出 DLID-nmqpzy77pgjx
 
 - UI から推測される機能を列挙
 - 画面に表現されない機能をユーザーに確認
@@ -191,7 +192,7 @@ Figma から抽出した画像の扱い:
 ### 4.2 アセット管理方針の記載 DLID-879pk2jp4260
 
 ```markdown
-## アセット要件
+## アセット要件 {DLID}
 
 - アイコン: システム標準アイコン使用（可能な限り）
 - カスタム画像: アセット管理に配置予定
@@ -212,10 +213,10 @@ Figma から抽出した画像の扱い:
 ### 5.2 要件定義書の検証 DLID-s8gdrzx4xqwg
 
 - [ ] 全ての画面に要件定義書が存在
-- [ ] 要件 ID が正しく付与されている
 - [ ] UI で表現されない機能も記載されている
 - [ ] エラーケースが考慮されている
 - [ ] `requirement_format.md` のフォーマットに従っている
+- [ ] 文書 ID が採番されている
 
 ### 5.3 AI レビュー実施 DLID-ekjvz175mqep
 
@@ -227,21 +228,15 @@ Skill ツールで `/forge:review` を起動する:
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。
 
-### 5.4 参照の実在性検査 DLID-f7jzry981285
-
-<!-- 未実装: 参照の実在性検査 -->
-
-現時点では本節で行う処理は無い。次の節へ進む。
-
-### 5.5 specs ToC 更新 DLID-5a2syaga91c1
+### 5.4 specs ToC 更新 DLID-5a2syaga91c1
 
 `/forge:update-db-specs` を実行する。
 
-### 5.6 commit/push 確認 DLID-apk7wqb0zy6g
+### 5.5 commit/push 確認 DLID-apk7wqb0zy6g
 
 `/anvil:commit` を実行して commit/push を確認する。
 
-### 5.7 完了案内 DLID-dv56gkm2w771
+### 5.6 完了案内 DLID-dv56gkm2w771
 
 作成したファイルパスとともに、ユーザーが次に実行するコマンド例を案内する:
 

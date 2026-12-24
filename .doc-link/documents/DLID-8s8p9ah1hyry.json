@@ -1,24 +1,10 @@
 {
-  "applied_hash": "66cc3d93e1f8faf300e7bb0c0a6e3ece71b7d4535da585d7a743612de4ee92ce",
-  "content_hash": "66cc3d93e1f8faf300e7bb0c0a6e3ece71b7d4535da585d7a743612de4ee92ce",
   "doc_link_id": "DLID-8s8p9ah1hyry",
-  "keywords": [
-    "agenda_render.py",
-    "agenda.html",
-    "agenda_state.js",
-    "重大度バッジ",
-    "last_changed_fields",
-    "data-changed",
-    "自動再読み込み",
-    "file://",
-    "sessionStorage",
-    "HTML エスケープ"
-  ],
+  "indexed_hash": "0e895f72d12afe7b7bc8efd324c1d6bc68703448e581788875be048cb2ce7881",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
-  "purpose": "agenda.json から人間向けのローカル HTML を生成する表示層について、一覧・詳細・変更箇所の表示と、ブラウザでの自動追従を定める。",
   "references": [
     {
       "check": {
@@ -80,7 +66,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_path": "DES-075_agenda_mechanism_design.md#51-遷移の必要条件fnc-008-dlid-58fjknx8x76s",
+      "recorded_path": "DES-075_agenda_mechanism_design.md#51-遷移の必要条件-dlid-58fjknx8x76s",
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
       "target_section_id": "DLID-58fjknx8x76s"
@@ -97,6 +83,45 @@
       "source_section_id": null,
       "target_doc_id": "DLID-vyz6fzhdfk3a",
       "target_section_id": "DLID-f8rj3w7wjrzr"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "document",
+      "position": 9,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../requirements/REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj",
+      "source_section_id": null,
+      "target_doc_id": "DLID-hsj370z603x4",
+      "target_section_id": "DLID-8tpfwph5wzfj"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../requirements/REQ-021_agenda_display.md#提示は生成物であると読み取れる-dlid-esgfvdc3qqdb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-hsj370z603x4",
+      "target_section_id": "DLID-esgfvdc3qqdb"
     },
     {
       "check": {
@@ -120,28 +145,22 @@
       "section_id": "DLID-s0h8dynx7kf8"
     },
     {
-      "content_hash": "1a1ee7fd6859f8b6dd005218c64245ef82f923abdb7c0ab68308f65335f22d9c",
-      "heading": "3.2 CSS の適用対象（値は実装時に決定）",
-      "position": 9,
-      "section_id": "DLID-wda6nrx4kkk3"
+      "content_hash": "1c2ab5e9f6c177b63c4cad2e48dee3867e66c60ddc9fd203352ac6df2fb41547",
+      "heading": "4. 表示の更新方式（自動追従）",
+      "position": 11,
+      "section_id": "DLID-x0zexe72k996"
     },
     {
-      "content_hash": "1dfc0b8c725babfff17dc08acaca22e01558478955d94846389c9a436ef08ceb",
-      "heading": "3.1 状態表示は背景全面ではなく「ガターのドット 1 点」に集約する",
-      "position": 6,
-      "section_id": "DLID-yrbpcez5mcmf"
+      "content_hash": "2ed8bf1bebbde420387affadd7960c357e3fbbea215734b1306868632600857f",
+      "heading": "DES-077 agenda 表示層設計書",
+      "position": 0,
+      "section_id": "DLID-e7xf3zm4rsdg"
     },
     {
       "content_hash": "39f5eb28ebb66e27fcf75d5c27285a71c397c9e8dc4a23cbdc9f29f8a675408d",
       "heading": "2.2 初回表示のトリガー（`open` コマンド）",
       "position": 4,
       "section_id": "DLID-ybvr5jsha2k0"
-    },
-    {
-      "content_hash": "3e11b861360e3d5a10577c91dfc9ce59d3082fcf40e0e0dfead970a555883d45",
-      "heading": "DES-077 agenda 表示層設計書",
-      "position": 0,
-      "section_id": "DLID-e7xf3zm4rsdg"
     },
     {
       "content_hash": "4b85917fff2f3a8b848daac6936190648e369aa7a933848f2bcefe39457a53d4",
@@ -180,16 +199,22 @@
       "section_id": "DLID-h3hyw6q2h0k3"
     },
     {
-      "content_hash": "a971326d79637d4c64a1d60993a13fdfcf20858884791c926d80de81cb487580",
+      "content_hash": "ada1e17edc239e545fe6f42ce122204f8e40248d1d8776887127d7113ba21e2a",
+      "heading": "3.1 状態表示は背景全面ではなく「ガターのドット 1 点」に集約する",
+      "position": 6,
+      "section_id": "DLID-yrbpcez5mcmf"
+    },
+    {
+      "content_hash": "ba82fd2ff17e22a25d8fe5e47029227a31efe1adcb6821047584faaa1239960b",
+      "heading": "3.2 CSS の適用対象（値は実装時に決定）",
+      "position": 9,
+      "section_id": "DLID-wda6nrx4kkk3"
+    },
+    {
+      "content_hash": "bf81ec5195871f0642585ea19138e4db7facea8d018bea29804cdefe34d76fae",
       "heading": "3. テンプレートの構造",
       "position": 5,
       "section_id": "DLID-gmcgrtf5m2js"
-    },
-    {
-      "content_hash": "b624e7b4ae476694720b32dd58ea8ef3b4c49b25f8b3dab04f18e33777b4573d",
-      "heading": "4. 表示の更新方式（自動追従）",
-      "position": 11,
-      "section_id": "DLID-x0zexe72k996"
     },
     {
       "content_hash": "c3c8f58b8ec2135e8b078b7a2f600d6c5ef91b94c196e5c970ce8bf294b20695",
@@ -215,20 +240,5 @@
       "position": 2,
       "section_id": "DLID-gsa241gvajgp"
     }
-  ],
-  "summary": [
-    "agenda_render.py は agenda.json のみからアジェンダ表とリンクで到達できる項目カードを一つの HTML に生成し、出力値には html.escape() を使う。",
-    "ローカルの agenda.html は生成とは別に macOS の open で初回表示でき、HTML 自体は状態の保存に使わない。",
-    "重大度は config.severity_field が指定したキーを項目属性、項目直下の順で探し、パステル配色とテキストを併用したバッジで示す。",
-    "last_changed_fields から直前に変わった項目と欄を導出し、ガターのドット、一覧行と欄の data-changed 属性で示す。",
-    "一覧の状態は background・essence・decision の記入有無から求め、決着済みなら decision.outcome の自由記述を表示する。",
-    "サーバー不要の file:// 環境で script タグを差し替えて agenda_state.js を読み、世代番号が変わったときだけページ全体を再読み込みする。",
-    "自動再読み込みに伴うスクロール位置を sessionStorage で保持し、生成結果の単体テストと実ブラウザでの手動検証を分ける。"
-  ],
-  "tasks": [
-    "agenda の HTML テンプレート、一覧・項目カード、重大度や変更箇所の見せ方を実装・調整する",
-    "ローカル HTML の初回表示、自動再読み込み、スクロール位置保持を実装・検証する",
-    "議題の表示状態の導出や HTML エスケープをテストする"
-  ],
-  "title": "DES-077 agenda 表示層設計書"
+  ]
 }

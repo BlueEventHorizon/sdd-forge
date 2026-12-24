@@ -1,24 +1,10 @@
 {
-  "applied_hash": "16d2c082746ceb15927f8ff3c684f2988e5d1f7bdb4f5b5a48618a50754b2bb5",
-  "content_hash": "16d2c082746ceb15927f8ff3c684f2988e5d1f7bdb4f5b5a48618a50754b2bb5",
   "doc_link_id": "DLID-ckbysbfdrsv5",
-  "keywords": [
-    "SKILL.md",
-    "ローカル操作入口",
-    "共有低レベル script",
-    "固定文脈アダプタ",
-    "操作契約アダプタ",
-    "I/O アダプタ",
-    "複合操作アダプタ",
-    "一方向依存",
-    "公開契約",
-    "適合レビュー"
-  ],
+  "indexed_hash": "e0cc1659cb8732cbb461ac051fdd2587a238dd41f1393634cb51f1ae1472657a",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-024_skill_script_layout_design.md",
-  "purpose": "SKILL.md の意味的判断と script の決定論的処理を分離し、ローカル操作入口の設置判断・配置・命名・公開契約と一方向の依存関係を定める。",
   "references": [
     {
       "check": {
@@ -41,10 +27,36 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../requirements/REQ-003_skill_script_separation.md#fnc-002-入力の責務分類-dlid-n8d8fqs0gzgd",
+      "recorded_path": "../requirements/REQ-003_skill_script_separation.md#入力の責務分類-dlid-n8d8fqs0gzgd",
       "source_section_id": null,
       "target_doc_id": "DLID-bgxgcq0pvkm7",
       "target_section_id": "DLID-n8d8fqs0gzgd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-003_skill_script_separation.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bgxgcq0pvkm7",
+      "target_section_id": "DLID-hs0258njy1sb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-003_skill_script_separation.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-003_skill_script_separation.md#1-場面-1-確定済み呼び出し契約-dlid-1x48xq4bt7ma",
+      "source_section_id": null,
+      "target_doc_id": "DLID-bgxgcq0pvkm7",
+      "target_section_id": "DLID-1x48xq4bt7ma"
     }
   ],
   "sections": [
@@ -59,12 +71,6 @@
       "heading": "8.1 適合レビューの契機",
       "position": 24,
       "section_id": "DLID-6dhmmv0s1t7z"
-    },
-    {
-      "content_hash": "1050731d7a9b9841895f36eeb2ddc9cd78223dd85825179f06cd3d4bb21b14bf",
-      "heading": "9. 非採用案",
-      "position": 25,
-      "section_id": "DLID-xq3c5wwxnjnn"
     },
     {
       "content_hash": "1844d1b949d6986850190c615388bb2ea1d55b42c39ce4fe4119790cea95d8ec",
@@ -97,16 +103,16 @@
       "section_id": "DLID-1h7bv6sywsb8"
     },
     {
-      "content_hash": "5078475b8737c40d9b9de3c0d4312b74c4016b3b0e5d3a9b521295162cc82676",
-      "heading": "DES-024 SKILL.md と script の配置・契約設計",
-      "position": 0,
-      "section_id": "DLID-8apgjbg4ne1q"
-    },
-    {
       "content_hash": "670d6481af83afcc5d5ae36f2178c4c76a1ad551f13bd52cf89301aa0d8da45f",
       "heading": "3.1 script の配置",
       "position": 10,
       "section_id": "DLID-4e35kcws6dgt"
+    },
+    {
+      "content_hash": "753520d6892e2e6499a16f69f4b19bc39812d6de3a2b7a16d801b4fd292aec6f",
+      "heading": "9. 非採用案",
+      "position": 25,
+      "section_id": "DLID-xq3c5wwxnjnn"
     },
     {
       "content_hash": "7e7d80c66dd96020292048c5141b49d3edd8ea36527d885a0eedfa09785fd785",
@@ -187,6 +193,12 @@
       "section_id": "DLID-ak9x6fr0752w"
     },
     {
+      "content_hash": "e000cfc66f1d53f41b1379ad67d3a0606c2b6118a3a18e80132008e08ffc734c",
+      "heading": "DES-024 SKILL.md と script の配置・契約設計",
+      "position": 0,
+      "section_id": "DLID-8apgjbg4ne1q"
+    },
+    {
       "content_hash": "e065af7ab8540b19f52b76d12e856e4bcdf7e015353f2b3ca9c38f4258d38d8d",
       "heading": "7.2 順序付き位相を持つ操作入口",
       "position": 21,
@@ -204,20 +216,5 @@
       "position": 1,
       "section_id": "DLID-q7n29w40cw5f"
     }
-  ],
-  "summary": [
-    "SKILL.md は意図解釈・進行管理・対話を担い、script は固定値の適用・変換・検証を担う。AI に未決定の意味的選択が残るかで境界を判定する。",
-    "固定文脈・操作契約・I/O・複合操作の各アダプタを定義し、単なる改名や引数形式の変換ではラッパーを作らない。",
-    "単一 SKILL の操作入口と実体ロジックは plugins/forge/skills/{skill}/scripts/ に、再利用する汎用ロジックは plugins/forge/scripts/{domain}/ に配置する。",
-    "ローカル操作入口における類似した呼び出し契約は意図的に分離し、共有ラッパー層を設けず、低レベル CLI の追加引数を自動公開しない。",
-    "SKILL.md が直接呼ぶ入口のパス・引数・stdout・stderr・exit code を公開契約とし、ローカルラッパーだけが呼ぶ低レベル CLI は内部契約とする。",
-    "呼び出しを場面ごとに一意に確定する。順序付き位相の明示モードを許容し、外部 SKILL を起動する場合は固定値を起動箇所にリテラルで記述する。",
-    "操作名に基づくファイル命名、アダプタの実装テンプレート、許可・拒否テストと適合レビューの契機を示す。"
-  ],
-  "tasks": [
-    "SKILL.md に script や外部 SKILL の呼び出しを追加・変更する",
-    "SKILL ローカル script を新設・削除・共有領域に移動する",
-    "共有低レベル CLI の operation や引数を変更し、公開契約とテストを点検する"
-  ],
-  "title": "DES-024 SKILL.md と script の配置・契約設計"
+  ]
 }

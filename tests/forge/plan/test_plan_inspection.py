@@ -186,6 +186,36 @@ class InspectPlanTest(unittest.TestCase):
         )
         self.assertEqual(len(plan_inspection.inspect_plan(plan)), 3)
 
+    def test_on_group_complete_on_non_final_member_is_reported(self):
+        """ビルドの確認はグループの最後のタスクに置く。途中のメンバーへの指定は拒否する。"""
+        tasks = [
+            make_task("TASK-001"),
+            make_task("TASK-002", depends_on=["TASK-001"]),
+            make_task("TASK-003", depends_on=["TASK-002"]),
+        ]
+        for index, task in enumerate(tasks):
+            task["group_id"] = f"GROUP-001 ({index + 1}/3)"
+        tasks[0]["build_check"] = "on_group_complete"
+        result = plan_inspection.inspect_plan(make_plan(tasks))
+        self.assertEqual(len(result), 1)
+        self.assertIn("TASK-001", result[0])
+        self.assertIn("GROUP-001", result[0])
+        self.assertIn("on_group_complete", result[0])
+
+    def test_on_group_complete_on_final_member_is_accepted(self):
+        tasks = [make_task("TASK-001"), make_task("TASK-002", depends_on=["TASK-001"])]
+        tasks[0]["group_id"] = "GROUP-001 (1/2)"
+        tasks[0]["build_check"] = "skip"
+        tasks[1]["group_id"] = "GROUP-001 (2/2)"
+        tasks[1]["build_check"] = "on_group_complete"
+        self.assertEqual(plan_inspection.inspect_plan(make_plan(tasks)), [])
+
+    def test_on_group_complete_without_group_is_not_reported_here(self):
+        """グループに属さないタスクは、この検査の対象外である。"""
+        task = make_task("TASK-001")
+        task["build_check"] = "on_group_complete"
+        self.assertEqual(plan_inspection.inspect_plan(make_plan([task])), [])
+
     def test_does_not_mutate_input(self):
         plan = make_plan(
             [

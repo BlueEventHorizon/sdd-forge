@@ -23,6 +23,8 @@ model: inherit
 
 - `${CLAUDE_PLUGIN_ROOT}/docs/strategy_principles_spec.md` — 実装戦略書の定義と原則（責務・設計への依存・計画書との線引き・差分開発で最も難しいこと）
 - `${CLAUDE_PLUGIN_ROOT}/docs/additive_development_spec.md` — 差分開発の規範（旧仕様の置き換え §2 / 実装期間中に書き換えないもの §3 / merge §4）
+- `${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md` — 文書スタイル指針（タグ・見出し・参照記法・用語）
+- `${CLAUDE_PLUGIN_ROOT}/docs/document_management_spec.md` — 文書の管理規範（識別・参照・連鎖・発見）
 
 **本ファイルが定めるのは手順である。何を書くか・何を書かないかの規範は `strategy_principles_spec.md` が持つ。** 手順の各 Step は、そこに書かれた原則のもとで実行する。
 

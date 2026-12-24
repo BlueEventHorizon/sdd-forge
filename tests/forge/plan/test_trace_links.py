@@ -154,6 +154,48 @@ class PopulationTest(_Case):
         )
 
 
+class CommentFormHeadingTest(_Case):
+    """見出しの識別子が、識別子だけを持つ HTML コメントの形（`<!-- dl-xxxxxx -->`）の文書。"""
+
+    def setUp(self):
+        super().setUp()
+        self.write(
+            REQ_DETAIL,
+            _doc(
+                None,
+                "# 要件<!-- dl-reqdoc -->\n\n## 概要<!-- dl-reqovr -->\n\n"
+                "## 機能 <!-- dl-reqfnc -->\n\n"
+                "### FNC-001 A<!-- dl-reqaaa -->\n\n### FNC-002 B<!-- dl-reqbbb -->\n",
+            ),
+        )
+        self.write(
+            DES_DETAIL,
+            _doc(
+                None,
+                "# 詳細<!-- dl-desdoc -->\n\n## X<!-- dl-desxxx -->\n\ndl-reqaaa\n\n"
+                "## Y<!-- dl-desyyy -->\n\ndl-reqbbb\n",
+            ),
+        )
+
+    def test_headings_are_read_and_links_are_found(self):
+        result = self.report()
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(
+            result["links"],
+            [
+                {"requirement_id": "dl-reqovr", "design_section_ids": []},
+                {"requirement_id": "dl-reqaaa", "design_section_ids": ["dl-desxxx"]},
+                {"requirement_id": "dl-reqbbb", "design_section_ids": ["dl-desyyy"]},
+            ],
+        )
+
+    def test_omissions_are_reported_with_the_heading_without_the_comment(self):
+        self.assertEqual(
+            self.report()["requirement_omissions"],
+            [{"id": "dl-reqovr", "path": REQ_DETAIL, "heading": "概要"}],
+        )
+
+
 class RequirementToDesignTest(_Case):
     def test_requirement_omission(self):
         self.detail(x="A を実現する（dl-reqaaa）。", y="B を実現する（dl-reqbbb）。")

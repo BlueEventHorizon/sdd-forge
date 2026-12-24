@@ -54,7 +54,7 @@ evaluation・consult topic・consult brief・提示状態の定義は [REQ-017 �
 | 記録書込  | `<<file>>` consult brief 記録（正本はこのファイル）                         | 記録を書く                                                             | なし                                     |
 
 - **記録書込** は review に固有の責務である。review の値（`review_id`・`round_number`・`finding_ids`・評価JSON のパス）と、自分で採る通し番号から、置き場と識別子を決めて書く。評価JSON の中身は読まず、パスは置き場の基準にだけ使う（評価の内容は、親の claude が会話に持っているため）。他の用途の記録は、その用途の記録書込を足して扱う。
-- **対話進行** は、用途に依らない記録のルール（作り終えたら記録する、AI は JSON を組み立てない、失敗は利用者に伝える）を持つ。review に固有の扱い（採否を聞く評価の範囲、一覧と consult brief の表示形式、まとめて直す申し出、結果の返し方、記録の呼び方）は、review から委譲されたときの手順（文書）が持つ。review に固有の部分は、どちらも consult の SKILL とは別のファイルに置く（NFR-002）。
+- **対話進行** は、用途に依らない記録のルール（作り終えたら記録する、AI は JSON を組み立てない、失敗は利用者に伝える）を持つ。review に固有の扱い（採否を聞く評価の範囲、一覧と consult brief の表示形式、まとめて直す申し出、結果の返し方、記録の呼び方）は、review から委譲されたときの手順（文書）が持つ。review に固有の部分は、どちらも consult の SKILL とは別のファイルに置く（[REQ-017 用途非依存、および review に固有の処理の分離][DLID-rdzfsgbfkw52]）。
 - **brief作成** と **対話進行** は、どちらも同じ主体（メインの claude）が担う。責務を分けるのは、作り終えるまで話しかけないという順序（S-05）を、構造の上で表すためである。
 
 ### 3.2 クラス図 DLID-3hqhhdqret9k
@@ -168,7 +168,7 @@ sequenceDiagram
 
 - consult brief を述べるときは、一覧を再掲し、いま扱っている consult topic の詳細（箇条書き）の中で述べる（§4.1）。
 - 作成の完了までは、利用者への出力が発生しない。利用者への最初の出力は、作れない理由の通知、記録の失敗の通知、consult brief のいずれかである（S-05）。
-- 記録に失敗しても、consult brief の提示は続ける。記録の読み手が無くても consult は動作するため（REQ-017 FNC-014）、記録の失敗が議論を止める理由にならない。ただし失敗は隠さない（S-07）。
+- 記録に失敗しても、consult brief の提示は続ける。記録の読み手が無くても consult は動作するため（[REQ-017 consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する][DLID-kypk9cbr71yt]）、記録の失敗が議論を止める理由にならない。ただし失敗は隠さない（S-07）。
 - 利用者の応答が理解を求めるもの（「詳しく」「なぜ」）であれば、判断を促さずに答える（DLID-wc6j9x6q1zhs）。応答が何であっても、その consult topic にとどまり、決着は利用者が決めたときに成立する。
 
 ## 5. 契約 DLID-kv4rvx8m1ngp
@@ -182,7 +182,7 @@ sequenceDiagram
 | 受け渡し本文      | 要旨と推奨案の本文を、AI から記録書込へ渡すファイル       | 対話進行（AI）が書く、セッションごとに一意な名前のファイル（6.2） | 対話進行（AI）      | 記録書込                                                              | 書く直前に作られ、記録書込が成功したときに削除される。失敗して残ったときは、次の consult topic が上書きしてよい                | consult topic は順に進むため、同じ名前を同時に使わない |
 | 提示状態          | 一覧と各 consult topic の状態・結果                       | 会話                                                              | 対話進行            | 対話進行、利用者                                                      | 会話の間だけ存在し、永続化されない                                                                                             | なし                                                   |
 
-識別子は、`review_id`・`round_number`・記録書込が採る通し番号の組である（REQ-017 FNC-014）。通し番号は、置き場にある既存の記録の最大の番号に 1 を足した値（なければ 1）で、AI は数えない。評価は finding と 1 対 1 ではなく、同じ `finding_ids` の組を持つ評価が複数ありうるため、`finding_ids` は識別子にしない（記録には入れる）。
+識別子は、`review_id`・`round_number`・記録書込が採る通し番号の組である（[REQ-017 consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する][DLID-kypk9cbr71yt]）。通し番号は、置き場にある既存の記録の最大の番号に 1 を足した値（なければ 1）で、AI は数えない。評価は finding と 1 対 1 ではなく、同じ `finding_ids` の組を持つ評価が複数ありうるため、`finding_ids` は識別子にしない（記録には入れる）。
 
 ### 5.2 モジュール表 DLID-jk2tf42etwtg
 
@@ -224,7 +224,7 @@ sequenceDiagram
 - review 固有の記述は、手順文書が持ち、SKILL は持たない。対象は、上流から渡される評価の種類と「報告のみ」の扱い、✅ の評価へのまとめて直す申し出と `flawed_premise` の除外、採否と決着状況の返し方である（§6.6）。
 - 用途に依らない記録のルール（§6.6）と、review から委譲されたときの手順文書への案内を持つ。案内には、手順文書・記録 script・受け渡し本文の 2 つのファイルのパスを、SKILL が置換済みの絶対パスで示す。`docs/` 内の文書は直接 Read されるため、プレースホルダが置換されないからである（文書スタイル指針 §5.1）。
 
-**使える既存資産を使わない理由**: review の script の部品（出力・失敗の返し方・一時ファイルを経由した公開）は、記録書込と同じ役割を持つ。しかし受け渡しの規範が、各機能に自分の script を持たせ、仕組みの実装を 1 つに共有することを求めていない。review の部品を import すると、他のコンポーネントの内部へ依存する。同種の機能（ADR の受け渡し）も、自前の部品を持つ。agenda の記録（REQ-019）は、スキーマが要旨と推奨案の 2 欄と一致しないため、使わない。
+**使える既存資産を使わない理由**: review の script の部品（出力・失敗の返し方・一時ファイルを経由した公開）は、記録書込と同じ役割を持つ。しかし受け渡しの規範が、各機能に自分の script を持たせ、仕組みの実装を 1 つに共有することを求めていない。review の部品を import すると、他のコンポーネントの内部へ依存する。同種の機能（ADR の受け渡し）も、自前の部品を持つ。agenda の記録（[REQ-019][req-019]）は、スキーマが要旨と推奨案の 2 欄と一致しないため、使わない。
 
 ### 6.2 構造 DLID-1zx8h56t1meb
 
@@ -347,10 +347,10 @@ consult の SKILL の文面の検査（lint）は、構造だけを確かめる�
 
 ## 7. 追跡表 DLID-1qzf16xnkvds
 
-| 要件    | それを満たす設計要素                |
-| ------- | ----------------------------------- |
-| BL-002  | M-05・M-06（原文に基づいて作る）    |
-| TBD-006 | 要件定義書が持つ（10 行程度は暫定） |
+| 要件              | それを満たす設計要素                |
+| ----------------- | ----------------------------------- |
+| DLID-pzjtfk4cqhjs | M-05・M-06（原文に基づいて作る）    |
+| TBD-006           | 要件定義書が持つ（10 行程度は暫定） |
 
 ## 8. 未確定事項 DLID-3px7cfx6a0ne
 
@@ -360,4 +360,7 @@ consult の SKILL の文面の検査（lint）は、構造だけを確かめる�
 
 簡潔さの基準（REQ-017 TBD-006）は、要件定義書が持つ。
 
-[DLID-xs89h7sy9e8e]: ../requirements/REQ-017_consult_skill.md#2-用語-dlid-xs89h7sy9e8e "8364c9e74584 DLID-xs89h7sy9e8e"
+[DLID-xs89h7sy9e8e]: ../requirements/REQ-017_consult_skill.md#2-用語-dlid-xs89h7sy9e8e "f3fe3964e556 DLID-xs89h7sy9e8e"
+[DLID-rdzfsgbfkw52]: ../requirements/REQ-017_consult_skill.md#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52 "264c660fb7b8 DLID-rdzfsgbfkw52"
+[DLID-kypk9cbr71yt]: ../requirements/REQ-017_consult_skill.md#consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt "a27b5e5ab260 DLID-kypk9cbr71yt"
+[req-019]: ../agenda/requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"

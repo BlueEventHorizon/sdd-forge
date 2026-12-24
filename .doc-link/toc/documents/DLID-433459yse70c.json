@@ -1,0 +1,39 @@
+{
+  "applied_hash": "23f35c7f940204ddae524e36662f27f46b7655d373eb4880fe1572efb0195b7f",
+  "content_hash": "23f35c7f940204ddae524e36662f27f46b7655d373eb4880fe1572efb0195b7f",
+  "doc_link_id": "DLID-433459yse70c",
+  "keywords": [
+    "consult",
+    "consult topic",
+    "consult brief",
+    "進捗表",
+    "確信度",
+    "要旨と推奨案",
+    "対話進行",
+    "判断の取得",
+    "提示状態",
+    "review 委譲"
+  ],
+  "purpose": "consult スキルが利用者との対話で、consult topic の把握・consult brief の提示・進捗表による進行管理・判断の取得・記録をどう担うかを定める要件定義書。",
+  "summary": [
+    "責務: 全体の提示・個別の提示・進行・判断の取得と返却・記録",
+    "用途は review・対話による修正・新規作成の 3 つで、入力と表示の手段が異なる",
+    "consult topic の受領と検証、確信度を上げる調査",
+    "進捗表による複数 consult topic の進行管理と、進行の主導権",
+    "consult brief は要旨と推奨案の 2 欄、簡潔に、確信度（✅・☑️・無印）を明示",
+    "質疑応答、判断の取得、中断・保留・対象外、決着の主体は利用者",
+    "利用者が決めていないことを実行しない、提示の忠実性、機密情報の非提示",
+    "提示状態の置き場は用途ごとに 1 つ、用途固有処理の分離",
+    "consult brief の script による JSON 記録と失敗の可視性",
+    "スコープ・用語・未確定事項（TBD-002 から TBD-010）"
+  ],
+  "tasks": [
+    "consult スキルの設計・実装",
+    "/forge:review から consult への対話進行の委譲の設計",
+    "consult brief の表示形式や進捗表の設計",
+    "対話の用途の HTML 表示 script の設計",
+    "consult の SKILL 手順文書の作成・修正",
+    "consult 関連文書のレビュー"
+  ],
+  "title": "REQ-017 consult 対話進行スキル要件定義書"
+}

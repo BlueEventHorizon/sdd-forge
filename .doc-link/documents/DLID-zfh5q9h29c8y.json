@@ -1,24 +1,10 @@
 {
-  "applied_hash": "d7c8f5412742ccf2c9f75df2397a69798259c2e346977d4829a388c9f1ba8987",
-  "content_hash": "d7c8f5412742ccf2c9f75df2397a69798259c2e346977d4829a388c9f1ba8987",
   "doc_link_id": "DLID-zfh5q9h29c8y",
-  "keywords": [
-    "/forge:start-design",
-    "design_method.md",
-    "基本設計",
-    "詳細設計",
-    "設計パターン",
-    "再設計",
-    "差分開発型",
-    "feature_type: temporary-feature",
-    "trace_links.py",
-    "ADR"
-  ],
+  "indexed_hash": "26df249f8303a03a4894f9f9ceae708d2b37405192138a562d8281f142918a21",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-018_create_design_workflow_design.md",
-  "purpose": "/forge:start-design が要件定義書から基本設計・詳細設計を作り、既存仕様との照合、整合性確認、レビュー、完了処理まで進める手順と判断基準を定める。",
   "references": [
     {
       "check": {
@@ -26,12 +12,12 @@
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
-      "kind": "document",
-      "position": 0,
-      "recorded_path": "DES-010_create_skills_orchestrator_design.md",
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3",
       "source_section_id": null,
       "target_doc_id": "DLID-s1ds8dcyfn7p",
-      "target_section_id": null
+      "target_section_id": "DLID-ecx9m53ymvs3"
     },
     {
       "check": {
@@ -40,7 +26,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "DES-074_plan_format_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-42wh7646hjhq",
@@ -55,28 +41,28 @@
       "section_id": "DLID-m69z230xjq0m"
     },
     {
-      "content_hash": "20efb65bd4825f82747ed46089c59d8e69b643146e81e60d5bc2b7fd16488f3e",
-      "heading": "3. フェーズ詳細",
-      "position": 3,
-      "section_id": "DLID-9gr40fe33k3q"
-    },
-    {
       "content_hash": "4233bd00f0028a2b4530ecb3853811e0221fd22a60e8a82880f23411875b2d50",
       "heading": "What/How の境界",
       "position": 17,
       "section_id": "DLID-m62s7zaxsvmh"
     },
     {
+      "content_hash": "4493a48da6397773be565c51936a738ec48d50acc8f4b4976cbdc4d965da4fde",
+      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
+      "position": 7,
+      "section_id": "DLID-s04c2xfmj5wg"
+    },
+    {
+      "content_hash": "47660c818066016aec1cf96124d7c08512b250b3089bcafaee30bda462796ca5",
+      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-p687k8559rm5"
+    },
+    {
       "content_hash": "4cf36e43da208b1941a10ea1aa209135637b88aa85ff819aba6826c7d4936677",
       "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
       "position": 11,
       "section_id": "DLID-ja755kw1rp0x"
-    },
-    {
-      "content_hash": "4e8561d9bdf8d0e10a4f25ccad7cd4843ed4f18411ff6dfbd35ab32b7634d791",
-      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-p687k8559rm5"
     },
     {
       "content_hash": "5992d23f5e259555e3ec7a87e9eb126dc50d1fa100f2a1f311d3c28c70d115f0",
@@ -145,10 +131,10 @@
       "section_id": "DLID-j81rapws0gk5"
     },
     {
-      "content_hash": "d10bea9e1b50cfee0b416a574dca3634f7df43315f5b1f9d4e256e3be830bd93",
-      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
-      "position": 7,
-      "section_id": "DLID-s04c2xfmj5wg"
+      "content_hash": "d5f8969bb2219a7a06b9620782e15e2a75fe4ea314fabfcf215c227854c8c731",
+      "heading": "3. フェーズ詳細",
+      "position": 3,
+      "section_id": "DLID-9gr40fe33k3q"
     },
     {
       "content_hash": "d96d67297190b909c84e7aaac59382e73d9b3e3d51e94db97021bb02a39a4aa7",
@@ -168,22 +154,5 @@
       "position": 9,
       "section_id": "DLID-15encjhkfnbk"
     }
-  ],
-  "summary": [
-    "要件定義書、用語集、feature、出力先を確認し、出力先で決まるモードとプロジェクト全体や既存仕様との関係で決まる型を区別して状態を示す。",
-    "要件定義書とプロジェクトのルールを入力に design_method.md の Step 0〜4 で基本設計を行い、シナリオと基本設計の承認、設計 ID の採番を行う。",
-    "基本設計の責務・契約・共有データから既存の実装と設計パターンを探し、必要なら再設計して再承認を得る。",
-    "既存の要件定義書・設計書との照合で差分開発型と一時マーカーの要否を確かめる。検索結果を得られない場合は詳細設計に進まない。",
-    "詳細設計では修正せずに使える既存実装を再利用し、既存実装の変更・削除・統合・分割は実装戦略書の責務とする。",
-    "要件の識別子の直書きと trace_links.py による候補検出を用いて、要件の漏れや要件の無い設計を確認する。",
-    "入力に無い設計が必要になったら停止して利用者に報告し、要件への追記か、承認を ADR に記録したうえでの設計書への記載かを決める。",
-    "自己レビュー、AI レビュー、ユーザーレビューを経て仕様検索インデックスを更新し、commit/push を確認する。"
-  ],
-  "tasks": [
-    "/forge:start-design のフェーズ構成、設計書作成、承認の手順を実装・改訂する。",
-    "既存の設計との重複、差分開発型、一時マーカー、要件定義への差し戻しを判定する。",
-    "設計における既存実装の再利用と実装戦略書の責務の境界を確認する。",
-    "要件と設計の対応、レビュー、完了処理を確認する。"
-  ],
-  "title": "DES-018 forge 設計書作成ワークフロー 設計書"
+  ]
 }

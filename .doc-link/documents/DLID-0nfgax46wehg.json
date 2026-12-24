@@ -1,24 +1,10 @@
 {
-  "applied_hash": "4af40f3fb86243cc610d51ba677efabca376e520ebda91b5254c029c495caca3",
-  "content_hash": "4af40f3fb86243cc610d51ba677efabca376e520ebda91b5254c029c495caca3",
   "doc_link_id": "DLID-0nfgax46wehg",
-  "keywords": [
-    "doc-link",
-    "wrapper",
-    "query-db-rules",
-    "update-db-specs",
-    "update-db-links",
-    "resolve-db-ids",
-    "DLID",
-    "索引の鮮度",
-    "検索基盤",
-    "ToC"
-  ],
+  "indexed_hash": "fdd6a6d42e50af72bb534f30e62b81111a14d953d57fedffc0cf00f22f73d264",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
-  "purpose": "forge の 6 つの wrapper が、文書検索・索引更新・参照保守・識別子解決の backend を doc-link の 1 本に一本化するための機能要件・業務ルール・非機能要件・エラーケースを定める。",
   "references": [
     {
       "check": {
@@ -36,16 +22,16 @@
   ],
   "sections": [
     {
-      "content_hash": "1b3f89f25c48a7f6d02706d405b6d472177a6c2900adcb9ce46fad58d26d4b13",
-      "heading": "非機能要件",
-      "position": 22,
-      "section_id": "DLID-f9aes3abedrb"
+      "content_hash": "0deed1db296aa7b69f7cfb23b7336d93409c64d054d8eb69ad9627a1e750f6a8",
+      "heading": "可観測性",
+      "position": 23,
+      "section_id": "DLID-mnfv8m3sawfg"
     },
     {
-      "content_hash": "2315566556d7cb39c902f990d595d47aa4b4a1a405faeeeeea000d2a5fa0c552",
-      "heading": "BL-005 検索結果のパス",
-      "position": 19,
-      "section_id": "DLID-6096zax3y0yw"
+      "content_hash": "199b1240c92d485111a512b26d782bdd5dd6c4083c4ae40e7be0d510a6412df4",
+      "heading": "識別子の解決",
+      "position": 12,
+      "section_id": "dl-yyhwf3"
     },
     {
       "content_hash": "2510d047dd60338e3e43a3939faec2cbdb7dca60e67b39f88a112ec92058b03b",
@@ -54,40 +40,16 @@
       "section_id": "DLID-9gswy2tgms28"
     },
     {
-      "content_hash": "2cd39bb86aa0ad61b80a92c1970029af2adf483e6e8a17de3c02a84afbc66a37",
-      "heading": "FNC-001 doc-link への一本化",
-      "position": 8,
-      "section_id": "DLID-7h6e81ef5108"
+      "content_hash": "2b715d429f3b45ab6e8b94c4d743df549fb4b52afba04b348aa2986302dde2ec",
+      "heading": "非機能要件",
+      "position": 22,
+      "section_id": "DLID-f9aes3abedrb"
     },
     {
-      "content_hash": "32e413dff6da9f85a1be2a5aa726db706a5a6cb4e1243b742ab23c55cdc58890",
-      "heading": "NFR-002 後方互換性",
-      "position": 24,
-      "section_id": "DLID-0yq52qcna3hd"
-    },
-    {
-      "content_hash": "337d80048aa23af6b617353294aa7e90cade5ef95be5a213aaa1aa0be695f2a5",
-      "heading": "FNC-006 参照の title の記入",
-      "position": 13,
-      "section_id": "dl-s4ksjn"
-    },
-    {
-      "content_hash": "39222e15527f9f0fed168eb208d4a7c688bcf26f56680df35d08008864b48863",
-      "heading": "前提条件",
-      "position": 5,
-      "section_id": "DLID-6nj2v200fmvv"
-    },
-    {
-      "content_hash": "4108df9a678d3166705239a626eb1ec1c7ec29b5c5830a50b51ae68492c62edd",
-      "heading": "FNC-004 実行経路の通知",
-      "position": 11,
-      "section_id": "DLID-77bkj6jbsh7m"
-    },
-    {
-      "content_hash": "450522268f1f3950a1f08ee74ee9c7217c363e5428af47dcb3b0dbf9849ea424",
-      "heading": "BL-001 検索基盤を forge が選ばない",
-      "position": 15,
-      "section_id": "DLID-5m3c34j2p6sv"
+      "content_hash": "43e5b17ce201f1e650156423acc019d14cf687400aa9326b975a6c49880ae1a0",
+      "heading": "索引母集団の所有",
+      "position": 20,
+      "section_id": "DLID-ahpj1cfwhn6g"
     },
     {
       "content_hash": "4b029462fc227f00c1a5247dad5bb62eeb6488cb43a424f09878fef63a738132",
@@ -96,22 +58,34 @@
       "section_id": "DLID-42pcybj3x14n"
     },
     {
-      "content_hash": "4d1d6061673b4f8e76fed26666c6e34c10e095235abc5ba53c06043e889f7ae8",
-      "heading": "FNC-002 query の実行",
+      "content_hash": "518f8c3a8073aea8ed14e46678f7a9f4bf6d1f7e1f5fcde958dae01682e5345f",
+      "heading": "実行経路の通知",
+      "position": 11,
+      "section_id": "DLID-77bkj6jbsh7m"
+    },
+    {
+      "content_hash": "59657127dc4d2ba27722e6f068ace4713a1a744d3db1950b4d508b6453d8654c",
+      "heading": "参照の title の記入",
+      "position": 13,
+      "section_id": "dl-s4ksjn"
+    },
+    {
+      "content_hash": "596df0fbcb25e25c4b1b999cf483322398504f401c82f93595760c145f156113",
+      "heading": "doc-link への一本化",
+      "position": 8,
+      "section_id": "DLID-7h6e81ef5108"
+    },
+    {
+      "content_hash": "6135a21feb25919aecde2ec0b867eb581589c5ea50f38c1e6a5acc888d45e83d",
+      "heading": "query の実行",
       "position": 9,
       "section_id": "DLID-0s750xdjzg2m"
     },
     {
-      "content_hash": "6b21f632668bf8daddecdce1e52d4ef4ea191b69455365e891d7be9d7e16ee1c",
-      "heading": "FNC-005 識別子の解決",
-      "position": 12,
-      "section_id": "dl-yyhwf3"
-    },
-    {
-      "content_hash": "70794cce81dd85da127848e0e74fca8c9625c1f6bcd70a38d8e559e262d59cb7",
-      "heading": "FNC-003 update の実行",
-      "position": 10,
-      "section_id": "DLID-0ahk58mz1602"
+      "content_hash": "66c5c2ad8fe4aa1b8b31bd27771da3e7c10840f6f02a7e5e06c633cd6b655ea9",
+      "heading": "検索結果のパス",
+      "position": 19,
+      "section_id": "DLID-6096zax3y0yw"
     },
     {
       "content_hash": "734a3203b520c0566b66f65a56b9367555377abbbc9cff60d2d7b219684b35c5",
@@ -120,16 +94,10 @@
       "section_id": "DLID-7qbptkn94wd7"
     },
     {
-      "content_hash": "7516a7c7d4d75c2f951548405ad514515a42b3b9cbdb96a44fedcae6096595f9",
-      "heading": "NFR-001 可観測性",
-      "position": 23,
-      "section_id": "DLID-mnfv8m3sawfg"
-    },
-    {
-      "content_hash": "7c94f2956a634d735d615daf60c0f52e0cc91ce0089286950ecd5ba8a7c29d7a",
-      "heading": "BL-003 結果が取りこぼしうる場合の扱い",
-      "position": 17,
-      "section_id": "DLID-h379g03ajenq"
+      "content_hash": "7ae1ad6fd1801876b62d19aa0d3968036791692731190be8f500247b3f73a9b0",
+      "heading": "失敗の扱い",
+      "position": 21,
+      "section_id": "DLID-gtyprj256xxk"
     },
     {
       "content_hash": "7f88e1618688601f71eb8fa110df01f5513918c6b91f971b500262ed16508d4c",
@@ -144,22 +112,52 @@
       "section_id": "DLID-s3tv2922rc2p"
     },
     {
-      "content_hash": "8361c1341abff42adf8668ca8f47317bcfce94584f5d1543bf45e61b69310aea",
-      "heading": "BL-007 失敗の扱い",
-      "position": 21,
-      "section_id": "DLID-gtyprj256xxk"
+      "content_hash": "812ab0f2aed6d03cb5659b5854763b46df51d722493eb70f855a9ca316841658",
+      "heading": "前提条件",
+      "position": 5,
+      "section_id": "DLID-6nj2v200fmvv"
     },
     {
-      "content_hash": "84f66fac521942416cd793383564c1484e6d7a53c6505b3b2c8ba4fbaddd08af",
+      "content_hash": "87f3aca16d7a89a6588f516b90bb633042c440ccad54e85dd1b6ceba159ecec9",
+      "heading": "後方互換性",
+      "position": 24,
+      "section_id": "DLID-0yq52qcna3hd"
+    },
+    {
+      "content_hash": "903b2724b2a839bf4106342d275cc1f5182d8785fde5ed3aced45e7cc347f23d",
+      "heading": "未整備と障害の区別",
+      "position": 18,
+      "section_id": "DLID-dwmqgeyz4y0s"
+    },
+    {
+      "content_hash": "93a61c038a229d70d9d7ce6417bb06bbc71ee50a2a4434d048215a50e52604c9",
+      "heading": "検索基盤を forge が選ばない",
+      "position": 15,
+      "section_id": "DLID-5m3c34j2p6sv"
+    },
+    {
+      "content_hash": "947c0db1c8a29fc8d569873451d8ba820f06b258670beff7e09a335be4cc1498",
+      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
+      "position": 0,
+      "section_id": "DLID-80hnpav0rfja"
+    },
+    {
+      "content_hash": "a003c4093a2dafe352437f043c63a86f46f5be0d5bc32acb0f33f04eb2ed5c03",
+      "heading": "可用性",
+      "position": 25,
+      "section_id": "DLID-9zjt80f1secs"
+    },
+    {
+      "content_hash": "a54d2b085eae72400a9b7fb435aa56cbd1377bec456777009391ad4ad649abd0",
       "heading": "業務ルール",
       "position": 14,
       "section_id": "DLID-rxptrkj7d4r1"
     },
     {
-      "content_hash": "a480fba9f266552a211f542eae90e8e60a17f2cfd83cda0051c2928d8a3713a2",
-      "heading": "機能要件",
-      "position": 7,
-      "section_id": "DLID-jpxgz3d2895a"
+      "content_hash": "a7b15ef4e783af63e6bb181b17aaa296acc90d83d89dd7022d01c674ebd33bfd",
+      "heading": "結果が取りこぼしうる場合の扱い",
+      "position": 17,
+      "section_id": "DLID-h379g03ajenq"
     },
     {
       "content_hash": "ae84b8016da6070b0060f8dc5a45dd30d9fa42ddf6cf7f15c4f011b92c93f805",
@@ -168,34 +166,22 @@
       "section_id": "DLID-0m8d1t1k3wt9"
     },
     {
-      "content_hash": "c81df1f7bccf2afcaaf1cd46b9e78ecc9ae8b50c399e0d365fe58987412ddd9d",
-      "heading": "REQ-014 doc-link 文書検索 wrapper 要件定義書",
-      "position": 0,
-      "section_id": "DLID-80hnpav0rfja"
+      "content_hash": "b196d97ad16f25f14a368dc715579c9e0988945b36edfa983c2fc7f433f35701",
+      "heading": "機能要件",
+      "position": 7,
+      "section_id": "DLID-jpxgz3d2895a"
     },
     {
-      "content_hash": "d54d79d917f8962f6c381ab905bdb168e91fb8bcd02a56374b512f6fe72a1e9e",
-      "heading": "BL-002 索引の鮮度",
+      "content_hash": "d44dce0f626b6373e5ce4df2f772a83ba70418c9254ac3fff8ca09c19fa89963",
+      "heading": "update の実行",
+      "position": 10,
+      "section_id": "DLID-0ahk58mz1602"
+    },
+    {
+      "content_hash": "da882d2d585fa67b3afe3cd3943a521ecf352d8cb5dbf6862d808cbe780c8589",
+      "heading": "索引の鮮度",
       "position": 16,
       "section_id": "DLID-3twb17qrx0h3"
-    },
-    {
-      "content_hash": "d6d2140b553be1cc9289922f163a003d8881d38f3b9cd437e45e4c99240eda48",
-      "heading": "BL-006 索引母集団の所有",
-      "position": 20,
-      "section_id": "DLID-ahpj1cfwhn6g"
-    },
-    {
-      "content_hash": "e067beadd3f426c3683ec00c7890c35f10d4ba2ee7d2ac3cbd12ac336b9e7e8b",
-      "heading": "BL-004 未整備と障害の区別",
-      "position": 18,
-      "section_id": "DLID-dwmqgeyz4y0s"
-    },
-    {
-      "content_hash": "eead359e4818263a08462795bc6a39f2a5c67830dbb979368dba431335f280f5",
-      "heading": "NFR-003 可用性",
-      "position": 25,
-      "section_id": "DLID-9zjt80f1secs"
     },
     {
       "content_hash": "f95e2e9e616a47fdc1519411b7d18a548ca53a3d7973af937702e452db4dc1ce",
@@ -203,27 +189,5 @@
       "position": 1,
       "section_id": "DLID-fw22p0f4sy1n"
     }
-  ],
-  "summary": [
-    "概要・スコープ（対象と対象外）・前提条件・用語",
-    "FNC-001 doc-link への一本化と、wrapper 経由の原則",
-    "FNC-002 query の実行（検索タスク必須、Required documents: 形式の維持、grep 代替の禁止）",
-    "FNC-003 update の実行（DLID の付与、索引の構築、git 追跡の運用）",
-    "FNC-004 実行経路・索引の鮮度・取りこぼしの利用者への通知",
-    "FNC-005 resolve-db-ids による DLID の解決と行の範囲の返却",
-    "FNC-006 update-db-links による参照の title 記入とアンカーの修正",
-    "業務ルール BL-001〜BL-007（検索基盤を選ばない、鮮度、取りこぼし、未整備と障害の区別、パスの実在、母集団、失敗の扱い）",
-    "非機能要件 NFR-001〜003（可観測性・後方互換性・可用性）",
-    "エラーケースの分類と回復の手段の表"
-  ],
-  "tasks": [
-    "query-db-rules / query-db-specs の設計・実装・修正",
-    "update-db-rules / update-db-specs / update-db-links の設計・実装・修正",
-    "resolve-db-ids の設計・実装・修正",
-    "doc-link 連携の設計・レビュー",
-    "索引の未整備・鮮度・取りこぼしの扱いの検討",
-    "wrapper の要件定義書・設計書のレビュー",
-    "forge の他スキルから文書検索や索引更新を呼ぶ実装"
-  ],
-  "title": "REQ-014 doc-link 文書検索 wrapper 要件定義書"
+  ]
 }

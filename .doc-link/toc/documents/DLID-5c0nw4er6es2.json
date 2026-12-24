@@ -1,0 +1,37 @@
+{
+  "applied_hash": "f4f4ffdff64fe15d726955f189fd6c62f7d89e5ee7c27fabdf35ea21f80fbedc",
+  "content_hash": "f4f4ffdff64fe15d726955f189fd6c62f7d89e5ee7c27fabdf35ea21f80fbedc",
+  "doc_link_id": "DLID-5c0nw4er6es2",
+  "keywords": [
+    "対話型要件定義",
+    "要件定義書",
+    "ドラフト",
+    "完全新規",
+    "差分開発型",
+    "純粋追加型",
+    "feature_type",
+    "doc_status",
+    "未確定事項",
+    "グロッサリー"
+  ],
+  "purpose": "Figma や画面設計書が無い状況で、要件定義書のドラフトを先に書き、ユーザーとの対話で仕上げる start-requirements の対話型ワークフローと、その対話原則・特例ルールを定める。",
+  "summary": [
+    "必須文書の読み込みと、ドラフトを先に書いて議論する目的・対応ケース",
+    "Phase 0: 壁打ち内容の確認と、既存の要件定義書の有無による完全新規の判定",
+    "Phase 1: query-db-rules / query-db-specs によるルール・既存資産の取得と外部情報の調査",
+    "Phase 2: ビジョン・価値・スコープの確認項目",
+    "Phase 3: 純粋追加型 / 差分開発型の判定と承認、置き場の決定、next-spec-id による採番、doc_status: draft のドラフト作成",
+    "Phase 4: 体験フロー、用語集、システム的 feature の探索順、要件作成、型の再判定と add_feature_marker.py による一時マーカー付与",
+    "Phase 5: 品質チェック、未確定事項（TBD）の整理、/forge:review、update-db-specs、commit、完了案内",
+    "対話の基本原則 8 項目とアンチパターン",
+    "特例ルール（未確定事項の扱い、レビュー時の重要度）と質問テンプレート集"
+  ],
+  "tasks": [
+    "Figma が無い状態での要件定義書の作成",
+    "新規アプリの要件定義",
+    "既存アプリへの機能追加の要件定義",
+    "差分開発型・純粋追加型の判定",
+    "要件定義書のレビュー時の曖昧表現・How 混入の重要度判定"
+  ],
+  "title": "対話型要件定義ワークフロー"
+}

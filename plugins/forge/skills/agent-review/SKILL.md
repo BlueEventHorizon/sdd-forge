@@ -20,7 +20,7 @@ allowed-tools: Read
 
 ## 可用性検査
 
-Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read して条件 1〜4 を、次の 6 ファイルを Read して条件 5 を、個別に確認します。
+Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read して条件 1〜4 を、次の 5 ファイルを Read して条件 5 を、個別に確認します。
 
 1. 定義ファイルが存在し、名前が `reviewer` である
 2. frontmatter の `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール（`Write` / `Edit` / Notebook 編集）・Agent 起動・Skill 起動を含まない
@@ -33,7 +33,7 @@ Agent を起動せず、`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` を Read し�
    - `${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py`
    - `${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md`
 
-**条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、reviewer が差分・ブランチ対象を自分で確定し、所見を書き出す script を呼ぶために必要だからです（これを外すと差分・ブランチ対象のレビューも所見の書き出しも成立しません）。
+**条件 2 で「外部通信ツールを含まない」と断定しません**。`Bash` は外部通信も成果物の変更も可能にするため、断定すると検査条文が事実と食い違います。`Bash` を許可するのは、所見を書き出す script を呼び、持ち分の変更の経緯を読み取りの git 操作で確かめるために必要だからです（これを外すと所見の書き出しが成立しません）。
 
 不足ごとに `axis` / `detail` / `remedy` を持つ要素を `missing` へ追加します。全条件を満たす場合だけ `{"available": true, "missing": [], "retains_context": false}` を返します。
 

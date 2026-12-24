@@ -1,0 +1,37 @@
+{
+  "applied_hash": "82bdcbdbe9558bf7ec646ddea7b5f8ccade58fc547d657a3256607edc1802635",
+  "content_hash": "82bdcbdbe9558bf7ec646ddea7b5f8ccade58fc547d657a3256607edc1802635",
+  "doc_link_id": "DLID-p1v5z5mme4tw",
+  "keywords": [
+    "evaluator",
+    "メタ観点",
+    "disposition",
+    "独立評価",
+    "新規指摘",
+    "flawed_premise",
+    "finding_id",
+    "reviewer",
+    "review 機構",
+    "終了の値"
+  ],
+  "purpose": "evaluator が所見を reviewer とは独立に検証し、誤った指摘を退けて本当の原因を示すための、evaluator 固有の振る舞い（メタ観点・新規指摘・評価として返すもの）を定める。",
+  "summary": [
+    "evaluator は reviewer とは異なる層を見るメタ観点で disposition を判定する",
+    "メタ観点 5 項目（本質的な原因・元情報の誤り・既存の決定の扱い・合理的な読み方・自分の判定の誤り）",
+    "本質や原因が無いときは作り出さず、その判断と根拠を reason に述べる",
+    "対象は所見の有無によらずすべて全文読み、target 種別ごとの文書も読む",
+    "reviewer の見落としを新規に指摘でき、finding_id は script が採番し disposition は valid とする",
+    "評価は判断確定後に書き出し、所見 0 件でも評価が 0 件とは限らない",
+    "evaluator はエラー値を持たず、終了の値は正常の \"0\" だけを渡す",
+    "入力は依頼と所見を別々に読み、束ねた入力ファイルを作らない",
+    "メタ観点が実際に実行できるかは未検証（TBD-001）"
+  ],
+  "tasks": [
+    "evaluator agent の定義・振る舞いの設計や変更",
+    "所見の当否（disposition）の判定基準を確認する作業",
+    "review 機構の要件定義書のレビュー",
+    "evaluator による新規指摘の扱いの実装・検証",
+    "evaluator のエラー値や終了の値の扱いの確認"
+  ],
+  "title": "REQ-026 evaluator の独立評価とメタ観点 要件定義書"
+}

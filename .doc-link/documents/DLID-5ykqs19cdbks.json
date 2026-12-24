@@ -1,24 +1,10 @@
 {
-  "applied_hash": "649d833d2f2cb2427941b1ce1f2866034d02530661e08d13aa11723d32504f84",
-  "content_hash": "649d833d2f2cb2427941b1ce1f2866034d02530661e08d13aa11723d32504f84",
   "doc_link_id": "DLID-5ykqs19cdbks",
-  "keywords": [
-    "エラー",
-    "エラー分類",
-    "回復可能",
-    "回復不能",
-    "フェイタル",
-    "原因",
-    "バグ",
-    "障害",
-    "終了コード",
-    "重大度カタログ"
-  ],
+  "indexed_hash": "1682df41eccc0c2a48e42939b28342a5bbc4e34cfe1ac6d3bb38ee5f91c537c4",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/error_classification_spec.md",
-  "purpose": "エラーとは何か、どう分類するか、原因をどう扱うかを定め、エラーを区別して伝える値を足す基準を示す。",
   "references": [
     {
       "check": {
@@ -28,7 +14,7 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "scope_proportionality_spec.md#3-スコープ外の明示-通常運用と異常事態の区別-dlid-6e37eh3q93g4",
+      "recorded_path": "scope_proportionality_spec.md#3-通常運用と異常事態の区別-dlid-6e37eh3q93g4",
       "source_section_id": null,
       "target_doc_id": "DLID-s1dhhaprgf1r",
       "target_section_id": "DLID-6e37eh3q93g4"
@@ -40,6 +26,12 @@
       "heading": "3. 分類",
       "position": 4,
       "section_id": "DLID-6xpqvaspw0tv"
+    },
+    {
+      "content_hash": "1107e9dc2a175918526feb4b5a2a9fed26c138534ed53e6ef184bc2f7d2c0840",
+      "heading": "4. 原因",
+      "position": 6,
+      "section_id": "DLID-y2v68yz00rhw"
     },
     {
       "content_hash": "631c905a8086aaf9a39ff1e5bbb94a7d121aec1279032585c23c1badc6057972",
@@ -54,16 +46,16 @@
       "section_id": "DLID-ryzrg0r8bhah"
     },
     {
+      "content_hash": "9e7595bf385bd7b61b84adeb5a0a76939879bea8b72f53f97a3d043ff7bcece8",
+      "heading": "エラーの定義・分類・原因",
+      "position": 0,
+      "section_id": "DLID-xgwskmwyrwc8"
+    },
+    {
       "content_hash": "c5e8f59f025de14d2090a9200979f442f85a79e4f93b2fe017d5deb6e145c6be",
       "heading": "2.1 エラーではないもの: 判定できるもの",
       "position": 3,
       "section_id": "DLID-1evp4g4x9qr1"
-    },
-    {
-      "content_hash": "c9e36765543eb2ae695295a58dce2d18d75f8c01e23837d6bfa61458e4a678a5",
-      "heading": "4. 原因",
-      "position": 6,
-      "section_id": "DLID-y2v68yz00rhw"
     },
     {
       "content_hash": "ca03ab85b8d0695e8db39033fc8972132c6bed7cba765d2c78842b4020109b59",
@@ -82,32 +74,6 @@
       "heading": "3.1 回復の手段",
       "position": 5,
       "section_id": "DLID-sj5h69q7936w"
-    },
-    {
-      "content_hash": "ffef3109a32fa3773306e380b530539bec3d6c0164a1f435d6313a8bf13a8f3c",
-      "heading": "エラーの定義・分類・原因",
-      "position": 0,
-      "section_id": "DLID-xgwskmwyrwc8"
     }
-  ],
-  "summary": [
-    "本文書の目的と対象（終了コード・agent の終了の値・エラーケース節・API の応答コード）",
-    "エラーの定義（処理が意図した流れで進まなくなる事象）",
-    "エラーではないもの（判定できるもの）",
-    "回復可能と回復不能（フェイタル）の分類",
-    "回復の手段はリトライとは限らないこと",
-    "原因（バグ・障害・利用者の入力・環境）と対処する主体",
-    "原因ごとに専用の値や回復経路を作らないこと",
-    "値を足すときに確かめる問い",
-    "重大度カタログ"
-  ],
-  "tasks": [
-    "script の終了コードの設計",
-    "agent が返す終了の値の設計",
-    "要件定義書のエラーケース節の作成",
-    "エラー値・分類を足すかの判断",
-    "エラー処理のレビュー",
-    "API の応答コードの設計"
-  ],
-  "title": "エラーの定義・分類・原因"
+  ]
 }

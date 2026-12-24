@@ -1,24 +1,10 @@
 {
-  "applied_hash": "a2beb557db6bf362c8d7d7dca4e03bf0cbc1788481381fe473f397a3cfa99292",
-  "content_hash": "a2beb557db6bf362c8d7d7dca4e03bf0cbc1788481381fe473f397a3cfa99292",
   "doc_link_id": "DLID-d9fpywv4txra",
-  "keywords": [
-    "doc-link",
-    "query-db-rules",
-    "query-db-specs",
-    "update-db-rules",
-    "update-db-specs",
-    "update-db-links",
-    "resolve-db-ids",
-    "Required documents:",
-    ".doc_structure.yaml",
-    "desired-state"
-  ],
+  "indexed_hash": "d3c304b1b3bd77a39fbc6ad1dbf33b5af1f16d28ef408b615569fc7800bcb8f6",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-001_forge_query_abstraction_design.md",
-  "purpose": "forge が文書検索と索引更新を doc-link に委譲する際の、ラッパー SKILL の役割・引数・出力・実行契約を定める。",
   "references": [
     {
       "check": {
@@ -61,6 +47,123 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-nhftacn954zk"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-hf2cgt2ddzbz"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#44-未整備時の索引整備-dlid-3b5hjten57kb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-3b5hjten57kb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 13,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#22-doc-link-の可用性は起動できるかだけで決まる-dlid-yq768xtzc2j6",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-yq768xtzc2j6"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#43-応答の扱い-dlid-x2yyy7vdk5y6",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-x2yyy7vdk5y6"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-50yw6mv11h2t"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-k5s5ny1z97qm"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "dl-tetrc9"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "dl-0sxvn7"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
         "result": "match",
         "scope": "docs/specs/doc-db/requirements"
@@ -71,20 +174,52 @@
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0yq52qcna3hd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "document",
+      "position": 5,
+      "recorded_path": "DES-061_forge_settings_file_design.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-6m16v4qqxjf4",
+      "target_section_id": null
     }
   ],
   "sections": [
     {
-      "content_hash": "089b06f8f33432fb9ed2f0d0e41a59ef08b0928bee6c8971b7b6dc39debfa463",
+      "content_hash": "3bedeca09b69824beb3e2e117b77f8249f2b0b0dbd2cc32d5ca5102dbc210694",
+      "heading": "出力契約",
+      "position": 6,
+      "section_id": "DLID-hd1qxqjh75zb"
+    },
+    {
+      "content_hash": "419a25a33c53178b51acf6a0ae33e555ab25a2d5b2e84903713504c9c8c86776",
+      "heading": "4. update 系（update-db-rules / update-db-specs）",
+      "position": 8,
+      "section_id": "DLID-rss6sm014v22"
+    },
+    {
+      "content_hash": "427f527e86e04bceb1c167af3627ca249fb1788963fffe6afa486301ffbfcbe9",
       "heading": "3. query 系（query-db-rules / query-db-specs）",
       "position": 3,
       "section_id": "DLID-znnpebr7dff1"
-    },
-    {
-      "content_hash": "4078473b16610f0ac6bf867a418523969fe2105897115fcb7ebf14b1e811487c",
-      "heading": "2. スキル一覧",
-      "position": 2,
-      "section_id": "DLID-pjt0tkpp21dn"
     },
     {
       "content_hash": "46310b45d7e91133ad6adc7479b112bfb9c175cb848411b37433ba645eb8385a",
@@ -93,40 +228,46 @@
       "section_id": "DLID-t4aqg7pynjpc"
     },
     {
+      "content_hash": "5b7eb076a39f023eece307404db4b4398a7dfd5873803c2e8207170b1fc21b92",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-ydzpz760snsr"
+    },
+    {
       "content_hash": "7720ab3f4f1412ae4e23da57fd306e522cd93d707c68c0d8054fdb309da4262b",
       "heading": "6. テスト",
       "position": 12,
       "section_id": "DLID-4037xyweqrx7"
     },
     {
-      "content_hash": "a6ec3f7b52516b2252eb6543e0bf1e69766bffc8823220a3e6b7960780480dcf",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
-    },
-    {
-      "content_hash": "ad38b2b9797a05745c29cf573436b6dcdd17c3ecc7cee2a5d89f2b539a2dcf7d",
+      "content_hash": "922d331db1f60f29b9eee24d1d74cc980f9526e5d5bf6ff99f4ac5dbe43b9b74",
       "heading": "実行フロー",
       "position": 5,
       "section_id": "DLID-zz92w9m4ase9"
     },
     {
-      "content_hash": "b86d266294aaed7ca42ec2c0285658ef033dcf5e066004a1f8876441adbd260f",
+      "content_hash": "98245af88216094907a817eecd922797f978ae5dee69b9f4433e6dd959d2ed8c",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
+    },
+    {
+      "content_hash": "b284fda0fb71fc121823366a065e869b010cebab4747737d730659e6933116f3",
       "heading": "5. 前提",
       "position": 11,
       "section_id": "DLID-ygc32kzymb13"
     },
     {
-      "content_hash": "c13b7fbb5ba910d4e2ceb35835cad0f52c813956037380abf907715170ab2517",
-      "heading": "4. update 系（update-db-rules / update-db-specs）",
-      "position": 8,
-      "section_id": "DLID-rss6sm014v22"
+      "content_hash": "d0454e9eb85df7d99972a7bb6676cdc450f01304893dd4453bb9f0fa286dca36",
+      "heading": "2. スキル一覧",
+      "position": 2,
+      "section_id": "DLID-pjt0tkpp21dn"
     },
     {
-      "content_hash": "d492f550931a7cbf3b722d16a33144ac2238f383f0c5e433b37794a5cd74e52c",
-      "heading": "出力契約",
-      "position": 6,
-      "section_id": "DLID-hd1qxqjh75zb"
+      "content_hash": "dc0a4c5ce70ba4c8bc7152e7ae0cbeb50cb30a010c27ec9704919fe3c56e2280",
+      "heading": "実行フロー",
+      "position": 9,
+      "section_id": "DLID-96j4qec7pz12"
     },
     {
       "content_hash": "dedfd81de28cfb140eaa1ac65380234c0c7cfde24145a62be9d0263104280f71",
@@ -139,32 +280,6 @@
       "heading": "引数",
       "position": 4,
       "section_id": "DLID-pp87841fj7g2"
-    },
-    {
-      "content_hash": "e8783822b8a596574057adb0716171e7c4f5bb48040359cbfe446415d9e1cb59",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-ydzpz760snsr"
-    },
-    {
-      "content_hash": "fcff05b63bd2b68ab56a1fe2a222add8d6a77f106d8e5cb7208655a40a603ec1",
-      "heading": "実行フロー",
-      "position": 9,
-      "section_id": "DLID-96j4qec7pz12"
     }
-  ],
-  "summary": [
-    "ルールと仕様の検索・索引更新は category を固定し、参照保守は category を引数で受け、識別子の解決は category を受け取らない。",
-    "検索は必須のタスク記述を受け取り、空白だけなら明示エラーとし、親の文脈による補完や代替検索を行わない。",
-    "検索基盤の選択と索引の鮮度判定は doc-link が担い、検索結果はスクリプトが Required documents: 形式の相対パス一覧へ整形する。",
-    "検索は継承型 SKILL とし、索引の整備が必要で検索が成立しない場合だけ、承認を得て更新側へ委譲する。",
-    "索引更新は引数を取らず、対象指定の解決と整形、DLID 付与、参照の title の記入、索引構築の順で進める。",
-    ".doc_structure.yaml を対象集合の正本とし、渡した対象指定に含まれないパスは索引から切り離す。",
-    "参照保守では title・アンカー・表示名の節番号を扱い、識別子の解決では文書パスと行の範囲を返す。"
-  ],
-  "tasks": [
-    "文書検索・索引更新ラッパーの引数、出力、呼び出し権限を変更または検証する。",
-    "検索不能時のエラー処理や、索引整備・参照保守・識別子解決の責務を確認する。"
-  ],
-  "title": "DES-001 文書検索ラッパー（forge → doc-link）設計書"
+  ]
 }

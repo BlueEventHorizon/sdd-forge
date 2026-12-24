@@ -1,24 +1,10 @@
 {
-  "applied_hash": "7d156e76b46ba8a7e9e606d35e8f740cb38c6f259b01bcfc66cdd20fd6fdd413",
-  "content_hash": "7d156e76b46ba8a7e9e606d35e8f740cb38c6f259b01bcfc66cdd20fd6fdd413",
   "doc_link_id": "DLID-061pwjejh6yc",
-  "keywords": [
-    "設計書",
-    "作成原則",
-    "重大度",
-    "依存方向",
-    "責務分割",
-    "SPOF",
-    "定量目標",
-    "Mermaid",
-    "YAGNI",
-    "レビュー"
-  ],
+  "indexed_hash": "b60afa14a08e61e43684518c3c40539e4373395b97e5f28f6eef04c0788db8ba",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/design_principles_spec.md",
-  "purpose": "プロジェクト固有のルールがないときに参照する、設計書作成の汎用原則を定める。設計書の責務、記載してはいけない内容、判断基準、アーキテクチャ規範、違反時の重大度カタログを扱う。",
   "references": [
     {
       "check": {
@@ -203,18 +189,6 @@
       "section_id": "DLID-ny8nvb0ykr5r"
     },
     {
-      "content_hash": "43da26cb84835fe9cf4b4bfc587713dc6d70bf97a98993f3b812706a84e3748f",
-      "heading": "定量目標の扱い",
-      "position": 3,
-      "section_id": "DLID-zvkde77pz34a"
-    },
-    {
-      "content_hash": "4e3ea57fb92f20edef10c5ae4114d5eb747725765cb1621ae3ec059f6a3d2ca5",
-      "heading": "重大度カタログ",
-      "position": 21,
-      "section_id": "DLID-9khqhrkz2vrt"
-    },
-    {
       "content_hash": "53ac6a9f353a871810d328dca35e60cf9dd1b5522742c0d79a28e0167f92dddd",
       "heading": "グレーゾーン許容範囲",
       "position": 20,
@@ -239,10 +213,10 @@
       "section_id": "DLID-qgewqb6xv0ag"
     },
     {
-      "content_hash": "660ee4d2e74fc1bffd114259ae8eddd4b484d4abb49984d80f60797bf638f26c",
-      "heading": "設計書の定義",
-      "position": 1,
-      "section_id": "DLID-bcjhepy60vkb"
+      "content_hash": "65d9cc6230850c41d56664447f512f522064621b97fc0695562ef8307950c396",
+      "heading": "設計書 作成原則",
+      "position": 0,
+      "section_id": "DLID-mvjghckvewxj"
     },
     {
       "content_hash": "7eebd5daeb9f67ae2b10e2982f95ca768702ec77c99fd5ceb5796ab58c499bcd",
@@ -257,16 +231,16 @@
       "section_id": "DLID-s7gx56aem0k4"
     },
     {
-      "content_hash": "8841e8c741f34687f1af7190ff11038495511946dd1eb23a3a39c1cc862d9ef0",
-      "heading": "記載してはいけない内容",
-      "position": 2,
-      "section_id": "DLID-08n9p5c56ryr"
-    },
-    {
       "content_hash": "903c1645793928637a987562e44d7e9239c51e912bcdc12b08c0d032ef4d2df6",
       "heading": "よくある失敗パターン (本文書既存)",
       "position": 24,
       "section_id": "DLID-237zvff56fhd"
+    },
+    {
+      "content_hash": "9e76562780f6d71750508f6d34f8747f3ba3698432993f574790e665c1bb31d7",
+      "heading": "重大度カタログ",
+      "position": 21,
+      "section_id": "DLID-9khqhrkz2vrt"
     },
     {
       "content_hash": "a13ca9d169c43ebc3e9e6e44b557b4db454ddf4341e7becb6dd49b5b20a97453",
@@ -281,10 +255,10 @@
       "section_id": "DLID-8j1czzj3eg8v"
     },
     {
-      "content_hash": "a4b3cec3c8496c692d7467f5745a6c26fcb9524e050acd4d2010752f51fa8e3f",
-      "heading": "設計書 作成原則",
-      "position": 0,
-      "section_id": "DLID-mvjghckvewxj"
+      "content_hash": "aae6ebc5fd69dd521c5558324dd3af79f9350ff9b6f62c8eb37b02f5c628510a",
+      "heading": "定量目標の扱い",
+      "position": 3,
+      "section_id": "DLID-zvkde77pz34a"
     },
     {
       "content_hash": "bb5b2a735d46d1acb2ab8f0d1500fa2a62b6b6cfda17ef40549459c6a0eceabd",
@@ -299,10 +273,22 @@
       "section_id": "DLID-agb0ykss1erj"
     },
     {
+      "content_hash": "c7d0e0446df604e8361f3a87d4bea078564778e34ad2216428ee055ec76b9204",
+      "heading": "記載してはいけない内容",
+      "position": 2,
+      "section_id": "DLID-08n9p5c56ryr"
+    },
+    {
       "content_hash": "d07c2a3f419001da9cb70de3a630e570fd3d26c0c3dd5bc18c63472c65e1c2e7",
       "heading": "規範",
       "position": 19,
       "section_id": "DLID-yvheref94rq8"
+    },
+    {
+      "content_hash": "d325ae7a759eb1e27ffbbd0aad33eae21bd5fce912cb14f871cd6b434d6ef0d5",
+      "heading": "追加 feature 用 frontmatter",
+      "position": 26,
+      "section_id": "DLID-tg0r1w833qbz"
     },
     {
       "content_hash": "e01ce7c06d2d3f53992b2d75df3c025c174f4fa50aaf0b952becbe150ede2ec2",
@@ -329,35 +315,16 @@
       "section_id": "DLID-wexxdtv7j43m"
     },
     {
-      "content_hash": "ed481039b113ac6ebdfd9131a6ea23552ec58fc5f916b7abd20e9bd190a4a373",
-      "heading": "追加 feature 用 frontmatter",
-      "position": 26,
-      "section_id": "DLID-tg0r1w833qbz"
-    },
-    {
       "content_hash": "f185a18f6163e3e07f9965e7c0c62a4d5b67c1b125d5417b97ced9909d97fc3d",
       "heading": "図表使用ガイドライン",
       "position": 7,
       "section_id": "DLID-hrmjtg07zdw8"
+    },
+    {
+      "content_hash": "f7906f0c927cb2850a12d7809db234ed5bf78861255e914813b3bcf4ab911c7e",
+      "heading": "設計書の定義",
+      "position": 1,
+      "section_id": "DLID-bcjhepy60vkb"
     }
-  ],
-  "summary": [
-    "設計書の定義として、How を記述する責務、書かないもの、恒久だが不変ではない存在期間、差分開発による改訂を示す",
-    "記載してはいけない内容として、多量のソースコード、理由のない技術選択、要件にない機能、定量目標の保証表現を挙げる",
-    "定量目標は達成を保証せず、達成を狙う構造・方針・代替案までを書き、実地検証の結果は設計書に書かない",
-    "判断基準は実装者がこれで実装できるかであり、設計規模が大きい場合の階層構造ガイドラインとオプションセクションを示す",
-    "図表は Mermaid を推奨し、履歴セクションは置かず、実装との食い違いは報告して確認する保守のルールを定める",
-    "アーキテクチャ依存方向、責務分割・凝集度、可用性・SPOF の各規範と、許容されるグレーゾーンを示す",
-    "重大度カタログとして、記載禁止内容・成果物・よくある失敗・アーキテクチャ関連の違反パターンを critical・major・minor に対応付ける",
-    "追加 feature 設計書に feature_type: temporary-feature の frontmatter が無いことを major とする"
-  ],
-  "tasks": [
-    "設計書の作成",
-    "設計書のレビュー",
-    "設計書の改訂・保守",
-    "設計の定量目標の扱いの判断",
-    "アーキテクチャ・責務分割の妥当性確認",
-    "設計書レビューでの重大度の判定"
-  ],
-  "title": "設計書 作成原則"
+  ]
 }

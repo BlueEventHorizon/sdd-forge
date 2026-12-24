@@ -10,7 +10,7 @@ doc_link_id: DLID-jtc4qnjwbdxf
 
 ## 1. feature_type（差分 feature の一時マーカー） DLID-64qm6d9a3mg5
 
-**判定**: 「追加 feature か」の判定は [additive_development_spec.md §1][additive-development-spec-1]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正には付与しない（false positive 防止）。
+**判定**: 「追加 feature か」の判定は [additive_development_spec.md §1][DLID-7mman45bq4r2]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正には付与しない（false positive 防止）。
 
 ### 1.1 要件定義書・設計書（Markdown） DLID-k0zm5s43evq4
 
@@ -29,7 +29,7 @@ feature_note:
 
 ### 1.2 計画書（frontmatter を付与しない） DLID-zbs6pkr4ph7r
 
-計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、[計画書の種別判定][plan-type]に従い、タスクが指す設計の節から §1.1 の `feature_type: temporary-feature` を辿って判定する。型は文書ごとに判定され、設計だけが差分開発型のこともある。
+計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、[計画書の種別判定][DLID-ec9yzsk5466p]に従い、タスクが指す設計の節から §1.1 の `feature_type: temporary-feature` を辿って判定する。型は文書ごとに判定され、設計だけが差分開発型のこともある。
 
 ---
 
@@ -116,8 +116,8 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 要件と設計の対応を数える処理は、`spec_type` によらない。要件定義書と設計書の、子を持たない見出しの節をすべて数える。
 
-[additive-development-spec]: additive_development_spec.md "edc308b70e79 DLID-cyrk9xr8vcap"
-[additive-development-spec-1]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "9688447a7a66 DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
-[design-method]: design_method.md "5c9f38129917 DLID-pdvdjb49qpr4"
-[plan-type]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"
+[additive-development-spec]: additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
+[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
+[requirement-format]: requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "561109951ebe DLID-pdvdjb49qpr4"
+[DLID-ec9yzsk5466p]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

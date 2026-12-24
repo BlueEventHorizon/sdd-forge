@@ -1,26 +1,24 @@
 {
-  "applied_hash": "17bb6ff90a292d9a24567cd9a45a50ef34b263c7d7da4bd3adda0748ad9283e7",
-  "content_hash": "17bb6ff90a292d9a24567cd9a45a50ef34b263c7d7da4bd3adda0748ad9283e7",
   "doc_link_id": "DLID-y2bsrqc7agea",
-  "keywords": [
-    "Figma",
-    "requirements",
-    "design tokens",
-    "theme",
-    "screen requirements",
-    "SCR",
-    "CMP",
-    "FNC",
-    "static assets",
-    "workflow"
-  ],
+  "indexed_hash": "324f4f5f7597b7bc1f5a1b6dc160cb64a6291fa21221bacc4bff6f715a989d7b",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_from_figma_workflow.md",
-  "purpose": "Workflow for extracting requirements from Figma design files, building design tokens and a theme, and producing requirement documents for screens, components and functions.",
   "references": [],
   "sections": [
+    {
+      "content_hash": "052be9b5f8081a4f1dfce47797c2be513fe9051c89a00056eff847467c683666",
+      "heading": "4.2 アセット管理方針の記載",
+      "position": 23,
+      "section_id": "DLID-879pk2jp4260"
+    },
+    {
+      "content_hash": "05cc51493cb5c7b8e7fce12bb74d7688e39c3c29749f1a7e8d6168434a9a5446",
+      "heading": "3.2 UI コンポーネントの抽出",
+      "position": 17,
+      "section_id": "DLID-kv98ft8z986v"
+    },
     {
       "content_hash": "06b16ba130b256228713d8cef8b486f24527f3b2829ffa7fabce653be3321566",
       "heading": "1.2 ユーザーへの確認",
@@ -40,12 +38,6 @@
       "section_id": "DLID-ekjvz175mqep"
     },
     {
-      "content_hash": "21a56a320d9702f239bf418ddbced2e6087df3a1addb0e7d08f7540ac17c9f8b",
-      "heading": "3.3 機能要件（FNC-xxx）の抽出",
-      "position": 18,
-      "section_id": "DLID-nmqpzy77pgjx"
-    },
-    {
       "content_hash": "233d366c56b9d1fee74def0daccda1e60bb4cd38b72b45d33020903bc3bf4d22",
       "heading": "2.3 デザイントークン抽出手順",
       "position": 13,
@@ -58,16 +50,22 @@
       "section_id": "DLID-r27q7xy0esp2"
     },
     {
+      "content_hash": "2d02963c17387982edec7b4e203643163b9847f6aceb88f5607a9bec7e1d90d6",
+      "heading": "必須文書",
+      "position": 1,
+      "section_id": "DLID-sa3k15bj8mh3"
+    },
+    {
+      "content_hash": "30d914ed01979520ba2352bc98e0c48a0f7d8bc1de3349e437549c007914d3d1",
+      "heading": "Phase 3: 要件定義書作成",
+      "position": 14,
+      "section_id": "DLID-158c1nz8hr6x"
+    },
+    {
       "content_hash": "328e87cbfb5fcdbb3a5fef4805efa79ecd85ee264dfd5d5e02c402caa5e1b63a",
       "heading": "第2層: テーマ（意味的定義）",
       "position": 11,
       "section_id": "DLID-e12e12twpp8d"
-    },
-    {
-      "content_hash": "332683a7f77004a51984b1a4c04ce6cd5d25c7290d8251302ffa8512139cf829",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 24,
-      "section_id": "DLID-73wdem49bsnv"
     },
     {
       "content_hash": "34d271d62cedb69c7e640c8843894f179bbeca45aba375e59477a3b231333d5d",
@@ -82,16 +80,22 @@
       "section_id": "DLID-2y2a6zjjwj1e"
     },
     {
-      "content_hash": "390325b4ab93f1c02e9aa544754771f9cc54d5387cfa225f7634c47de7b8c4c2",
-      "heading": "3.1 画面要件（SCR-xxx）の抽出",
-      "position": 16,
-      "section_id": "DLID-xv5tmrrjryj6"
-    },
-    {
       "content_hash": "39858d216f3a1c60c102a73196fe33a1361fb42985f881ad4c66e203fa12cb42",
       "heading": "3.5 グロッサリー作成",
       "position": 20,
       "section_id": "DLID-7brb6aec23dt"
+    },
+    {
+      "content_hash": "3db569e599317b8478da14a1ffda427f8dcba1e81c7baee23ce7313a2dc9a9df",
+      "heading": "3.3 機能要件の抽出",
+      "position": 18,
+      "section_id": "DLID-nmqpzy77pgjx"
+    },
+    {
+      "content_hash": "41e3a0738a9668e699faafcedc35900ba7cdb7212b699567945dc5b04f424955",
+      "heading": "Figma 要件定義書作成ワークフロー",
+      "position": 0,
+      "section_id": "DLID-78kh6rsk7vwc"
     },
     {
       "content_hash": "447d7a2b5c28874f9d045626ab6890e9d78b47d1f141698d3848c710e9e3609d",
@@ -106,28 +110,16 @@
       "section_id": "DLID-g0yvwb6wncj2"
     },
     {
-      "content_hash": "5ffd879bdd96938de14239a7170698e1f405be09d000f39907c16c0aacca761b",
-      "heading": "5.4 参照の実在性検査",
-      "position": 28,
-      "section_id": "DLID-f7jzry981285"
+      "content_hash": "58d88d6749eb8312027d6fffe7a1d87e8f03454ce37f1aeb13eaf9b2e9ba7d8c",
+      "heading": "3.1 画面要件の抽出",
+      "position": 16,
+      "section_id": "DLID-xv5tmrrjryj6"
     },
     {
-      "content_hash": "6ac8de11033100164ad42c5f1b997164b941838c519f255abfa2e58a80b01595",
-      "heading": "5.5 specs ToC 更新",
-      "position": 29,
-      "section_id": "DLID-5a2syaga91c1"
-    },
-    {
-      "content_hash": "7666b1ba350ae64e546487f3bcfab83e01185b3767851b474768b5a2011c2e0e",
-      "heading": "3.0 置き場の決定と ID 採番",
-      "position": 15,
-      "section_id": "DLID-stsseyt9d18c"
-    },
-    {
-      "content_hash": "7aae237443d6f01f46779aca5e795cd348a96bcabf6c7c711223301a8670a891",
-      "heading": "5.6 commit/push 確認",
-      "position": 30,
-      "section_id": "DLID-apk7wqb0zy6g"
+      "content_hash": "77610b4141b13db179b62343ae44a50674b7c1e2dc442fb0866941ee042f299a",
+      "heading": "5.2 要件定義書の検証",
+      "position": 26,
+      "section_id": "DLID-s8gdrzx4xqwg"
     },
     {
       "content_hash": "80a91828c50af040eff1b6b32475517fe206775c8e4d56ec56b373252e82dce5",
@@ -142,40 +134,16 @@
       "section_id": "DLID-wh7b94yz3q14"
     },
     {
+      "content_hash": "8e0de1c64e9b4900829fc03ff9d3a72c984f5fca99d9b264b298cc27dc43eae1",
+      "heading": "Phase 4: 静的アセット管理",
+      "position": 21,
+      "section_id": "DLID-84q67ed4ca46"
+    },
+    {
       "content_hash": "939ba39d061e32172672ef3ba9676f9515c170f775d0a5697eb85656670f11a7",
       "heading": "5.1 デザイントークンの検証",
       "position": 25,
       "section_id": "DLID-egj04rw5qs2z"
-    },
-    {
-      "content_hash": "93b485484d6038b56cb5742f085429abd3cc0901d2ad1d328cc11a7d1f2e2523",
-      "heading": "Phase 3: 要件定義書作成",
-      "position": 14,
-      "section_id": "DLID-158c1nz8hr6x"
-    },
-    {
-      "content_hash": "95e543099ae849944fab5f46b5cfe63ae2fd0e3b816037b98ec31b6014bba4fb",
-      "heading": "3.2 UI コンポーネント（CMP-xxx）の抽出",
-      "position": 17,
-      "section_id": "DLID-kv98ft8z986v"
-    },
-    {
-      "content_hash": "a565ac06e1cd36db33516f9b1571674f4c20f971886e02c45501749539ef96d0",
-      "heading": "5.2 要件定義書の検証",
-      "position": 26,
-      "section_id": "DLID-s8gdrzx4xqwg"
-    },
-    {
-      "content_hash": "a6e18135e373de4bbaeab32638b85104ef2661e30edfa7e4d3055810efb159e6",
-      "heading": "4.2 アセット管理方針の記載",
-      "position": 23,
-      "section_id": "DLID-879pk2jp4260"
-    },
-    {
-      "content_hash": "aa31e225bb4edb9e9ae01021ffc9792a1e4700843a03d2571b689f82fbcdd196",
-      "heading": "5.7 完了案内",
-      "position": 31,
-      "section_id": "DLID-dv56gkm2w771"
     },
     {
       "content_hash": "b8dfc6fe79e21621a8d1fb0cb717b22897138424ac07b0c9b03b498e499f624a",
@@ -184,54 +152,46 @@
       "section_id": "DLID-tcjwycnz40b8"
     },
     {
-      "content_hash": "be44031b3be9c13c3c7b9e8e926df586cf5a5df407657bbcc1e4861b113ae357",
-      "heading": "Phase 4: 静的アセット管理",
-      "position": 21,
-      "section_id": "DLID-84q67ed4ca46"
-    },
-    {
       "content_hash": "bffa716bd4eaceefc1822042764b084bd2e37d0d7dc6fcf80bda4f8c8fe8b3b2",
       "heading": "3.4 デザインにない要件の補完",
       "position": 19,
       "section_id": "DLID-qaddwwqf81qj"
     },
     {
-      "content_hash": "d4b0aa3e37beb53ebeaf954f3505717605a194eb03056cd500f41c1bcb4a94d3",
-      "heading": "Figma 要件定義書作成ワークフロー",
-      "position": 0,
-      "section_id": "DLID-78kh6rsk7vwc"
+      "content_hash": "c67f42e619fd3181ff1ef7c8f6275f5a383b0349546b2d316905272eb1ad5393",
+      "heading": "5.6 完了案内",
+      "position": 30,
+      "section_id": "DLID-dv56gkm2w771"
     },
     {
-      "content_hash": "e62e481d10bdc5608c3b270ccaf43ca853799d80f00fe06e843ab90b6635ffd2",
-      "heading": "必須文書",
-      "position": 1,
-      "section_id": "DLID-sa3k15bj8mh3"
+      "content_hash": "cb377a8e86a5a355906c8af5050bf6fe4309778373016ffaa2fba4eec43c4cf0",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 24,
+      "section_id": "DLID-73wdem49bsnv"
+    },
+    {
+      "content_hash": "cbce836b47a1972b7d65949c21525eba9de3b90c67e1a92bab1da45fbab3c27b",
+      "heading": "3.0 置き場の決定と ID 採番",
+      "position": 15,
+      "section_id": "DLID-stsseyt9d18c"
+    },
+    {
+      "content_hash": "d537b4964279cc02e715f8fdc2292f6be9c6571aa7a462b84779f960fb98cea5",
+      "heading": "5.5 commit/push 確認",
+      "position": 29,
+      "section_id": "DLID-apk7wqb0zy6g"
     },
     {
       "content_hash": "e644187fe20244725b6f734940c7ba5617c49cf8872dafd5f7bf2f5091f7740d",
       "heading": "目的",
       "position": 2,
       "section_id": "DLID-40rwzr1tza7w"
+    },
+    {
+      "content_hash": "e8659f0fd8ff77134493ae6f5e12a89e5363e48a8e6131fb7c0b03c14b077572",
+      "heading": "5.4 specs ToC 更新",
+      "position": 28,
+      "section_id": "DLID-5a2syaga91c1"
     }
-  ],
-  "summary": [
-    "Required reading list of requirement principles, format, error classification, and style guides",
-    "Five-phase flow: preparation, design system, requirement writing, static assets, quality check",
-    "Phase 1 checks Figma MCP availability, confirms with the user, and retrieves rules and specs",
-    "Two-layer design system: design tokens and semantic themes, plus reusable component identification",
-    "Screen requirements (SCR) with screen-specific part names and ASCII layout diagrams",
-    "Component (CMP) and function (FNC) requirements, plus supplementing requirements absent from the design",
-    "Output location decision and ID numbering via next-spec-id",
-    "Static asset handling policy for icons, illustrations, logos and backgrounds",
-    "Quality checklists, AI review, specs index update, commit, and completion guidance"
-  ],
-  "tasks": [
-    "Creating requirement documents from a Figma design file",
-    "Design-first development of a new app",
-    "Redesigning an existing app using Figma",
-    "Extracting design tokens from Figma",
-    "Defining screen and UI component requirements",
-    "Reviewing the start-requirements Figma mode workflow"
-  ],
-  "title": "Figma 要件定義書作成ワークフロー"
+  ]
 }

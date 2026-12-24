@@ -4,7 +4,7 @@ doc_link_id: DLID-z571pg6rda7f
 
 # 用語集 デフォルトフォーマット DLID-42d51easw9qm
 
-用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][document-style-guide-9] に従う。
+用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][DLID-dgkks0jxv46c] に従う。
 
 ---
 
@@ -12,7 +12,7 @@ doc_link_id: DLID-z571pg6rda7f
 
 - doc_type は `glossary` とする（[doc_structure_format.md][doc-structure-format]）
 - 用語集は 2 層である。プロジェクトの用語集（プロジェクトに 1 つ。feature を持たない置き場に置く）と、feature の用語集（feature ごとに、要るときだけ 1 つ。その feature の置き場に置く）
-- 用語集は、要件定義書と同じ ID 体系で採番する。プロジェクトに要件 ID の体系が無いときは、[requirement_format.md][requirement-format] の要件ID カタログの `GLS` を使う
+- 用語集の ID は、要件定義書と同じ形とする（[requirement_format.md][requirement-format]）。用語集だけの番号の体系（`GLS-` など）は持たない
 - 採番は、`next-spec-id` スキルで行う（要件定義書・設計書と同じ）。手で番号を決めない
 - ファイル名は `{用語集 ID}_{name}_glossary.md` とする。`{name}` は英語のスネークケースで、その用語集が対象とする範囲（プロジェクト名、または feature 名）を表す名前にする
 
@@ -31,7 +31,7 @@ doc_link_id: DLID-z571pg6rda7f
 用語集を使う要件定義書・設計書は、タイトル行の直後に、用語集の ID を 1 行で書く。複数あるときは `、` で区切る。
 
 ```markdown
-# {要件ID} {機能名} 要件定義書
+# {文書 ID} {機能名} 要件定義書 {DLID}
 
 用語集: [{用語集の ID}][{ラベル}]
 
@@ -39,14 +39,18 @@ doc_link_id: DLID-z571pg6rda7f
 ```
 
 - 書くのは、その文書が使う用語集（プロジェクトの用語集と、その feature の用語集）の ID である。プロジェクトの用語集を先に書く
-- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][document-style-guide-5-1] の系統 (3)）。リンクの定義は文書末尾に置く
-- 用語集の ID は、リンクの表示名から取り出せる（`[GLS-001][gls-001]` なら `GLS-001`）
+- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (3)）。リンクの定義は文書末尾に置く
+- 用語集の ID は、リンクの表示名から取り出せる（`[REQ-039][req-039]` なら `REQ-039`）
 - 用語集が無い文書には、この行を書かない
 
 ## 本体フォーマット DLID-1dx3mwg7gq3g
 
 ```markdown
-# {用語集 ID} {対象} 用語集
+---
+doc_link_id: { DLID }
+---
+
+# {用語集 ID} {対象} 用語集 {DLID}
 
 | 用語         | 定義                                    | 前提の用語 | 使わない言い換え                 |
 | ------------ | --------------------------------------- | ---------- | -------------------------------- |
@@ -60,7 +64,8 @@ doc_link_id: DLID-z571pg6rda7f
 | 前提の用語       | 定義の理解に必要な、別の用語。前提の用語を先の行に定義する。無ければ `なし`                     |
 | 使わない言い換え | 同じ概念を指すが、使わない別名。本文でこれが現れたら、用語の取り違えとして扱う。無ければ `なし` |
 
-[document-style-guide-5-1]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "a4a5866602fb DLID-8e3fnkg4dw54"
-[document-style-guide-9]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
+[DLID-8e3fnkg4dw54]: document_style_guide.md#51-パス表記-dlid-8e3fnkg4dw54 "b0a6ddeb2491 DLID-8e3fnkg4dw54"
+
+[DLID-dgkks0jxv46c]: document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
 [doc-structure-format]: doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
-[requirement-format]: requirement_format.md "fc972edd5a7d DLID-c13gr4qbk4vm"
+[requirement-format]: requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"

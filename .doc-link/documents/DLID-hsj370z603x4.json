@@ -1,24 +1,10 @@
 {
-  "applied_hash": "81736acdd614b5e9ce8bddac9f76414c305ce6035d48210fcee9c8fde09eb851",
-  "content_hash": "81736acdd614b5e9ce8bddac9f76414c305ce6035d48210fcee9c8fde09eb851",
   "doc_link_id": "DLID-hsj370z603x4",
-  "keywords": [
-    "agenda",
-    "表示層",
-    "データ保存層",
-    "議題項目",
-    "俯瞰可能性",
-    "変更箇所の可視化",
-    "提示と記録の一致",
-    "識別子からの直接到達",
-    "生成物",
-    "HTML"
-  ],
+  "indexed_hash": "6210267fc2f957104f753dfbc8a6f2c17c3ba351583050c63ae6d7564cede88f",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
-  "purpose": "agenda の記録から人間向けの提示を生成する表示層を、記録の永続化や状態遷移の判定を担うデータ保存層から分離し、その要件を定める。",
   "references": [
     {
       "check": {
@@ -26,12 +12,38 @@
         "result": "match",
         "scope": "docs/specs/consult/agenda/design"
       },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "../design/DES-077_agenda_display_design.md",
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../design/DES-077_agenda_display_design.md#21-html-の採用理由-dlid-ckyqfkz34eb2",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
-      "target_section_id": null
+      "target_section_id": "DLID-ckyqfkz34eb2"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../design/DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-gmcgrtf5m2js"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/design/DES-077_agenda_display_design.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/design"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../design/DES-077_agenda_display_design.md#4-表示の更新方式自動追従-dlid-x0zexe72k996",
+      "source_section_id": null,
+      "target_doc_id": "DLID-8s8p9ah1hyry",
+      "target_section_id": "DLID-x0zexe72k996"
     },
     {
       "check": {
@@ -61,16 +73,29 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "REQ-019_agenda_record.md#保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-anc8xcrd30b5"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
       },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md",
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": null
+      "target_section_id": "DLID-r645syjzxag1"
     }
   ],
   "sections": [
@@ -81,10 +106,10 @@
       "section_id": "DLID-qpq27hwr6hys"
     },
     {
-      "content_hash": "18c09e8c36a7625b53897834b8a5890f4d359e0e7ac97dc3c694d5a21a2e66ed",
-      "heading": "REQ-021 agenda 表示層 要件定義書",
-      "position": 0,
-      "section_id": "DLID-nb1h0s06p0nd"
+      "content_hash": "1dbca8a78ec8fc80ffec628a3565e2dab6215d64335ec314f63322ebc6e8caf5",
+      "heading": "提示は生成物であると読み取れる",
+      "position": 14,
+      "section_id": "DLID-esgfvdc3qqdb"
     },
     {
       "content_hash": "1e646130f13774f9c09a76ee1fbde5df58a911b22b58941e69da43366cf45588",
@@ -93,28 +118,34 @@
       "section_id": "DLID-ydrnv3rj1wpx"
     },
     {
-      "content_hash": "28ba7b332bd38399056be0ba43e2c22528297fa863319d792c0ba8d3dc098cb5",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-7e30hh9s68g4"
-    },
-    {
-      "content_hash": "3d1e17ce4a8f9b63308e523d38fac06d1d9e797e7fda6d373276c6b87c602aad",
+      "content_hash": "416c851dba682dbbc1a5d1d2c18ea77663b693c14ff78138aaf2fc355e8f339c",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-g22r7ashxvjs"
     },
     {
-      "content_hash": "536cfb5b722495661d1a20255b447ad03da33e8d806ff90741f05dc0e6568f4e",
+      "content_hash": "4a90bfc718dcfb66a2c0862a3653d1e7d54096b52c81136291d99973a931d0a4",
       "heading": "5. 未確定事項",
       "position": 15,
       "section_id": "DLID-g93e2ykran8s"
     },
     {
-      "content_hash": "55d8f7520a552a3c52f75db7d1cccfe3762dcd4007349b49365ac9de8a3c7fa3",
-      "heading": "NFR-001: 提示は生成物であると読み取れる",
-      "position": 14,
-      "section_id": "DLID-esgfvdc3qqdb"
+      "content_hash": "4d12356d7f6dd83c033f24814ad50271d95c5d1c058041869936111fe0c87b1d",
+      "heading": "識別子からの直接到達",
+      "position": 12,
+      "section_id": "DLID-wfxec5hcjrpq"
+    },
+    {
+      "content_hash": "5259167edca5eedb020c38ed084eab75ced22235ec33ba2c2a3fae1ad8a06afd",
+      "heading": "俯瞰可能性",
+      "position": 8,
+      "section_id": "DLID-ccxz0c24ryz8"
+    },
+    {
+      "content_hash": "597bd81b281f619416c28a4f83091b4eb4a9cdf45dc00a418ee0c1e28f456398",
+      "heading": "提示と記録の一致",
+      "position": 10,
+      "section_id": "DLID-kr6q98nabe64"
     },
     {
       "content_hash": "65fc8152970bba1e5b0c731180763a2eeb59c1e43f021945d1ce9d39c380be78",
@@ -123,67 +154,46 @@
       "section_id": "DLID-yvvtp14pscfz"
     },
     {
-      "content_hash": "807f663fef47518510efa335c59c3b7764b8ad5e4f125ab96ebc9ebf3daa81b4",
-      "heading": "3. 機能要件",
-      "position": 7,
-      "section_id": "DLID-n5xnh9ta6c48"
-    },
-    {
-      "content_hash": "84690813efb0737e14afb41f177cc6e0739f739df8768f73c6f2f368e0dff047",
-      "heading": "FNC-001: 俯瞰可能性",
-      "position": 8,
-      "section_id": "DLID-ccxz0c24ryz8"
-    },
-    {
-      "content_hash": "8b6c34eb13908a396c665ae54e04078564097eaeef8849cd30796134c0d065a5",
-      "heading": "FNC-005: 識別子からの直接到達",
-      "position": 12,
-      "section_id": "DLID-wfxec5hcjrpq"
-    },
-    {
-      "content_hash": "a277452e4d6143b8900dd94ca24ee8f48c393ca6be61a102bf69658c510fe7dc",
-      "heading": "FNC-002: 変更箇所の可視化",
-      "position": 9,
-      "section_id": "DLID-8tpfwph5wzfj"
-    },
-    {
-      "content_hash": "ac2a0ee9357e4c5598c48203d6ec62f387a1757e87c1930deb580e0ecac90a89",
-      "heading": "FNC-004: AI は人間向けの提示物を読まない",
-      "position": 11,
-      "section_id": "DLID-kz9f21jfcs5e"
-    },
-    {
       "content_hash": "bbeecc7efb929619738a8dafe3a04100cae3f36101099c8a2011689b02f68927",
       "heading": "2.1 対象",
       "position": 5,
       "section_id": "DLID-x9v6z51p5nq0"
     },
     {
-      "content_hash": "e89e80c1c53d2b6bf01ff5eee7fec457ac94a04254ff6d0cc2c80a647c463dfa",
+      "content_hash": "c57958159d42338f560705552c00f6dafb95adbeddc1a5973737ba3c0657b34a",
       "heading": "4. 非機能要件",
       "position": 13,
       "section_id": "DLID-dz00mz8vwn1x"
     },
     {
-      "content_hash": "ec64b44aeac4661023f7e365079568865f36f3089e431c032ec76dd5849ee7f6",
-      "heading": "FNC-003: 提示と記録の一致",
-      "position": 10,
-      "section_id": "DLID-kr6q98nabe64"
+      "content_hash": "c739d12841221b96b5de9d4971ae2e6dce808ddb4132cc6a3d4eb83539ef592a",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-7e30hh9s68g4"
+    },
+    {
+      "content_hash": "cc44dca1397d2d4e30c505e67d2e12775083a22d34457f5e2eca271a47f69b2a",
+      "heading": "3. 機能要件",
+      "position": 7,
+      "section_id": "DLID-n5xnh9ta6c48"
+    },
+    {
+      "content_hash": "d52cf8e8513808c75cf9c9234829d760a320bb9a1439ec5309039ae7f9e90e72",
+      "heading": "AI は人間向けの提示物を読まない",
+      "position": 11,
+      "section_id": "DLID-kz9f21jfcs5e"
+    },
+    {
+      "content_hash": "de39c1002054c3370def1662c47d6859d3ac13638c89d33cc5b9501290c1dd88",
+      "heading": "変更箇所の可視化",
+      "position": 9,
+      "section_id": "DLID-8tpfwph5wzfj"
+    },
+    {
+      "content_hash": "e07cfabc0f3aba0eefedab2a39ab548c05e579c78c71886c8acb220e52955642",
+      "heading": "REQ-021 agenda 表示層 要件定義書",
+      "position": 0,
+      "section_id": "DLID-nb1h0s06p0nd"
     }
-  ],
-  "summary": [
-    "議題項目の全体・各項目の状態・残件を一つのアジェンダで俯瞰でき、取り下げや対象外の項目も理由を確認できるよう残す。",
-    "直前の更新で変わった箇所を、提示上で他と区別できるようにする。",
-    "提示は記録から生成して内容の一致を保ち、記録と提示への独立した書き込みや AI による提示の直接の書き込みを設けない。",
-    "AI が状態を知るために、人間向けの提示物を読み戻す必要がないようにする。",
-    "利用者が項目の識別子（番号）を指定して直接到達でき、提示自体から生成物と判別できるようにする。",
-    "提示の契機と問いの立て方は各 SKILL、提示の作法は consult の SKILL に委ね、議題項目自体の正しさは扱わない。",
-    "提示形式には HTML を採用し、形式の選定理由、テンプレートの構造、更新方式は agenda:DES-077 が定める。"
-  ],
-  "tasks": [
-    "agenda 表示層の設計・実装・レビューで、保存層や呼び出し側との責務の境界を確認する。",
-    "アジェンダの俯瞰性、直前の変更の可視化、項目番号からの直接到達を検証する。",
-    "提示と記録の一致、AI による読み戻しや直接書き込みの不要性、提示が生成物と分かることを確認する。"
-  ],
-  "title": "REQ-021 agenda 表示層 要件定義書"
+  ]
 }

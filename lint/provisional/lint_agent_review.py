@@ -189,7 +189,7 @@ class AgentReviewTest(unittest.TestCase):
             self.assertNotIn(marker, self.agent)
 
 
-# 種別ごとの、上乗せする観点文書と内蔵規範（REQ-027 FNC-308）
+# 種別ごとの、上乗せする観点文書と内蔵規範（REQ-027「target 種別ごとに扱う文書」）
 COMMON_DOCS = (
     "review_criteria_generic.md",
     "review_priorities_spec.md",
@@ -252,12 +252,9 @@ class ReviewerDefinitionTest(unittest.TestCase):
         """reviewer 以外の主体のラッパー（evaluator_* と body_*）が現れない。"""
         self.assertNotRegex(self.agent, r"evaluator_|body_")
 
-    def test_reviewer_is_told_to_read_review_target_types(self):
+    def test_reviewer_refers_to_review_target_types(self):
         path = "${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md"
-        self.assertTrue(
-            any(path in line and "Read" in line for line in self.agent.splitlines()),
-            "review_target_types.md を Read する指示が無い",
-        )
+        self.assertIn(path, self.agent, "review_target_types.md への参照が無い")
 
     def test_reviewer_reads_every_listed_document_even_without_findings(self):
         """対象の全件を 1 回で一覧 script に渡し、一覧の文書を所見 0 件でも読む。"""
@@ -308,6 +305,13 @@ class ReviewerDefinitionTest(unittest.TestCase):
         for link in links:
             self.assertTrue((TARGET_TYPES_PATH.parent / link).is_file(), link)
 
+    def test_reviewer_targets_carry_only_paths_and_it_does_not_resolve_targets(self):
+        """対象は `paths` だけで渡され、reviewer は自分で対象を確定しない。"""
+        self.assertIn("`paths`", self.agent)
+        self.assertIn("自分で対象を確定しない", self.agent)
+        for key in ("`base_branch`", "`diff`"):
+            self.assertNotIn(key, self.agent)
+
     def test_reviewer_carries_the_required_instructions(self):
         """reviewer.md が、レビューに必要な指示を持っていること。"""
         for phrase in (
@@ -315,8 +319,6 @@ class ReviewerDefinitionTest(unittest.TestCase):
             "加えて",  # focus は通常のレビューへの加算
             "自己検証",
             "規約が見当たらない",
-            "削除とリネーム",
-            "旧パスを指す参照",
             "失効した棄却理由",  # ADR の棄却理由
             "比例性",
             "`advisor` ツールを呼ばない",

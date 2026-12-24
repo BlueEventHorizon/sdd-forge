@@ -1,24 +1,10 @@
 {
-  "applied_hash": "4308e738c77192b6b7ae9ee146a51a05666aa6c27293bcfc758d4f772fc703a2",
-  "content_hash": "4308e738c77192b6b7ae9ee146a51a05666aa6c27293bcfc758d4f772fc703a2",
   "doc_link_id": "DLID-n5fcf1vc0fks",
-  "keywords": [
-    "ADR-093",
-    "remove-doc-backend-switching",
-    "文書検索 wrapper",
-    "索引更新",
-    "doc-link",
-    "doc-db",
-    "ToC",
-    "doc-link:config-backend",
-    "doc_backend",
-    "取りこぼし"
-  ],
+  "indexed_hash": "7f377b4e5238ed6728d0ac7111073a14bc87b43f0b56442fddee3fe49a87d34a",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md",
-  "purpose": "forge の文書検索と索引更新の backend を doc-link に一本化し、検索基盤の選択を doc-link に委ねる決定の背景、棄却した代替案、利用者への影響を記録する。",
   "references": [
     {
       "check": {
@@ -32,6 +18,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#23-設定の廃止-dlid-s1kgjnv5dn9t",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-s1kgjnv5dn9t"
     },
     {
       "check": {
@@ -49,13 +48,7 @@
   ],
   "sections": [
     {
-      "content_hash": "3acf7a0e191ce235afe278a4fe131ae319f23dec9474aaf190974ad66c0e2c3f",
-      "heading": "1.4 影響",
-      "position": 5,
-      "section_id": "DLID-6mzgpvymsv9g"
-    },
-    {
-      "content_hash": "3fff0542415c0554fda2213e3f1d66fb23fbce0d430e13f674cd76315aba31f1",
+      "content_hash": "58d2dc47bd272a3493a09b474b4a3e264ce1003a30942a726969d792e82b2630",
       "heading": "ADR-093 remove-doc-backend-switching の決定記録",
       "position": 0,
       "section_id": "DLID-3b38rwcnvjbw"
@@ -73,7 +66,13 @@
       "section_id": "DLID-cc4p747ddj1k"
     },
     {
-      "content_hash": "de994e833b48d104d2d4f7c4737de73be6a5fd241646325dec079381a5f1174e",
+      "content_hash": "8a9c4deec2c9f568dcec20bfd1c7030e965d5eeb0b0949c82ab7dbf5aba9032b",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "DLID-6mzgpvymsv9g"
+    },
+    {
+      "content_hash": "b0eb8de4f6c1d74182d17540bcab002e1ba63f8c4643b98046f49525342b9b35",
       "heading": "1. 文書検索の backend を doc-link の 1 本にする",
       "position": 1,
       "section_id": "DLID-hjp631sr578n"
@@ -84,19 +83,5 @@
       "position": 2,
       "section_id": "DLID-t8s7mmadhnjh"
     }
-  ],
-  "summary": [
-    "doc-link 0.2.0 が doc-db と ToC の選択・切り替えを担うため、forge 側の backend 選択と役割が重複する。",
-    "doc-db の検索は結果が上位件数に限られ、関連度が maybe に固定されるため、取りこぼしを出さない規約を満たさない。ToC は rules と specs の両方で検索成功を確認した。",
-    "forge は検索と索引更新を doc-link に委ね、backend の順序・優先指定・指定引数、doc-db の可用性判定や直接通信を持たない。",
-    "利用者は doc-link:config-backend で検索基盤を ToC に固定する。forge が .doc-link/config.json を直接書く案は、設定の所有境界と公開された窓口の規約に反するため棄却した。",
-    "ToC に固定せず doc-db が使用された場合は、検索結果とともに doc-link が返した事実を利用者に伝える。",
-    ".claude/.forge.yaml 内の旧 doc_backend 指定は無視されるが、対応 YAML サブセット外の構文があれば設定ファイル全体の解析が失敗する。"
-  ],
-  "tasks": [
-    "forge の文書検索 wrapper や索引更新の責務を変更・レビューする。",
-    "ToC 固定の利用者向け手順や、doc-db 使用時の検索結果の通知を見直す。",
-    "旧 doc_backend 設定や関連する YAML 解析エラーの扱いを確認する。"
-  ],
-  "title": "ADR-093 remove-doc-backend-switching の決定記録"
+  ]
 }

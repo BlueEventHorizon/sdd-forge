@@ -233,7 +233,7 @@ Required documents:
 
 ## 5. update 処理設計 DLID-k5s5ny1z97qm
 
-update SKILL は引数を受け付けない。引数が渡されたとき（廃止した backend の指定を含む）は、黙って無視せず、受け付けないことを伝えて終了する（[REQ-014][req-014] NFR-002）。引数を受け付けるなら、廃止した指定が効かないまま実行される。
+update SKILL は引数を受け付けない。引数が渡されたとき（廃止した backend の指定を含む）は、黙って無視せず、受け付けないことを伝えて終了する（[REQ-014 後方互換性][DLID-0yq52qcna3hd]）。引数を受け付けるなら、廃止した指定が効かないまま実行される。
 
 update SKILL は、次の順に処理する。
 
@@ -251,12 +251,18 @@ title は文書の中身なので、3 は 4 より前に置く。後に置くと
 
 索引入力準備 CLI は成功時に exit code `0` と `status=success`、dprint・設定解決・入力検証のいずれかが失敗した場合に exit code `20` と `status=operation_error` を返す。SKILL は exit code だけで後続へ進むかを選択し、準備失敗時は doc-link の SKILL を呼ばない。
 
-### 宣言済みで文書の無い置き場 DLID-p2rkqd870064
+### 宣言済みで文書の無い置き場・除外した置き場 DLID-p2rkqd870064
 
-doc-link は、渡した対象指定のうち一致するものが無かった指定を、問題（`no_match`）として返す。このうち 1 で得た `root_dirs` と同じものは、`.doc_structure.yaml` が宣言していて、まだ文書が置かれていない置き場である。
-宣言は置き場の実在を求めないので、SKILL はこれを問題として伝えず、「宣言済みで文書の無い置き場」として分けて伝える。宣言の書き間違いも同じ欄に現れるため、利用者から見えなくはならない。
+doc-link は、渡した対象指定のうち、一致するものが無かった指定を問題（`no_match`）として、除外指定に当たった指定を問題（`excluded`）として返す。このうち 1 で得た `root_dirs` と同じものは、`.doc_structure.yaml` が宣言した置き場である。`no_match` は、まだ文書が置かれていない置き場であり、`excluded` は、同じ宣言の除外指定に当たった置き場である（置き場を種別の解決のために宣言しつつ、索引からは除く場合など）。
+宣言は置き場の実在を求めず、除外は意図した宣言なので、SKILL はこれらを問題として伝えず、「宣言済みで文書の無い置き場」「宣言済みで除外した置き場」として分けて伝える。宣言の書き間違いも同じ欄に現れるため、利用者から見えなくはならない。
 
 **forge は、置き場の実在を自分で判定して対象指定から外さない。** 一致の判定は対象の展開の一部であり、doc-link 側が所有する。forge が外すと、glob の解釈が食い違ったときに、実在する置き場の文書が索引から黙って落ちる。
+
+### 文書スコープの変更<!-- dl-c5yt14 -->
+
+`doc-link:embed-dlid` と `doc-link:index-docs` は、成功したときに渡した対象指定を、そのキーの文書スコープとして記録する。同じキーの記録を、既存と違う指定で置き換えたときは、どちらも `scope_changed`（変更前後の対象指定 `before`・`after` と、警告の文）を返す。置き換えが無いとき（初回の記録・同じ内容の記録）は `null` である。
+
+SKILL は、どちらの呼び出しの戻り値であっても、`scope_changed` が `null` でなければ、`before`・`after` と警告の文をそのまま利用者へ伝え、このキーの索引が新しい範囲と合わなくなりうる（再構築が要りうる）ことを添える。意図した変更かは、利用者が決める。forge は、変更の是非を判定せず、記録を書き換えない。
 
 ### DLID の付与 DLID-7mkyn86tb1j6
 
@@ -274,7 +280,7 @@ doc-link は、DLID の無い文書を索引に入れない。そのため索引
 
 ### 索引の置き場と git DLID-8h8tp75jeqvd
 
-doc-link の索引と管理状態は、project root の `.doc-link/` に置かれる。`.doc-link/` と DLID の入った文書を git で追跡し、文書の変更と同じコミットに入れることは、[REQ-014][req-014] FNC-003 が定める。update SKILL は、この運用を Notes に書いて利用者へ伝える。forge は commit を行わない。
+doc-link の索引と管理状態は、project root の `.doc-link/` に置かれる。`.doc-link/` と DLID の入った文書を git で追跡し、文書の変更と同じコミットに入れることは、[REQ-014 update の実行][DLID-0ahk58mz1602] が定める。update SKILL は、この運用を Notes に書いて利用者へ伝える。forge は commit を行わない。
 
 ## 6. ユースケース設計 DLID-hnf88yv5srje
 
@@ -340,7 +346,7 @@ sequenceDiagram
 
 ## 7. エラーハンドリングと通知 DLID-0g8ysbjknq5p
 
-エラーの定義と分類（回復可能・回復不能）は、[error_classification_spec.md][error-classification-spec] に従う。下表は、本設計が回復の手段を持つ条件と、分類を誤りやすい条件を挙げる。表に無いエラーは回復不能として扱う。
+エラーの定義と分類（回復可能・回復不能）は、[error_classification_spec.md][error-classification-spec] に従う。下表は、本設計が回復の手段を持つ条件と、分類を誤りやすい条件を挙げる（DLID-9gswy2tgms28）。表に無いエラーは回復不能として扱う。
 
 | 条件                                           | 動作                                                                     |
 | ---------------------------------------------- | ------------------------------------------------------------------------ |
@@ -356,7 +362,7 @@ sequenceDiagram
 | 検索結果に実在しないパスが含まれた             | 該当パスを除外し件数を通知する。成功として扱う（§4.5）                   |
 | doc-link の索引が現物と合っていない            | doc-link が再構築の要否を利用者に確認する。SKILL は鮮度を伝える          |
 
-利用者向け通知は、doc-link が返した検索基盤の切り替え・索引の鮮度・結果が取りこぼしうること、索引の整備の有無、DLID を書き込んだ文書と件数、宣言済みで文書の無い置き場を含める。
+利用者向け通知は、doc-link が返した検索基盤の切り替え・索引の鮮度・結果が取りこぼしうること、索引の整備の有無、DLID を書き込んだ文書と件数、宣言済みで文書の無い置き場・除外した置き場、doc-link が返した文書スコープの変更（`scope_changed`）を含める。
 完了までに時間を要する索引の整備の進行状況は、doc-link が利用者に届く形で出す（DLID-mnfv8m3sawfg）。
 
 ## 8. 使用する既存コンポーネント DLID-k6nd1ndm97v1
@@ -409,7 +415,8 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
 
-[req-014]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md "4af40f3fb862 DLID-0nfgax46wehg"
-[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "4308e738c771 DLID-n5fcf1vc0fks"
+[adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7f377b4e5238 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
-[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "649d833d2f2c DLID-5ykqs19cdbks"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
+[DLID-0yq52qcna3hd]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
+[DLID-0ahk58mz1602]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"

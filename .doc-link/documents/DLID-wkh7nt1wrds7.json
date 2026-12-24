@@ -1,25 +1,14 @@
 {
-  "applied_hash": "0e4a099e332f8b2be143f85317143d2763d4bbe38e57f4a93497badd20c5ea42",
-  "content_hash": "0e4a099e332f8b2be143f85317143d2763d4bbe38e57f4a93497badd20c5ea42",
   "doc_link_id": "DLID-wkh7nt1wrds7",
-  "keywords": [
-    "anti-pattern",
-    "review",
-    "fallback",
-    "rule conformance",
-    "auto-append prohibition",
-    "issue filing",
-    "distributed template"
-  ],
+  "indexed_hash": "ef954894853d5dde4275e0bbb7d2e48a77adfd910bc12e468cf126161797ab29",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/forge_anti_patterns.md",
-  "purpose": "Skeleton of the base anti-pattern collection that the review skill uses as a fallback for rule-conformance checks when project rules are missing or insufficient.",
   "references": [],
   "sections": [
     {
-      "content_hash": "0379935de716decbecaec6eb5e1955a2c61e5ef4b6dc55f8cf90e7f143c3636b",
+      "content_hash": "07f759d2194655def2a39580e9378576569ba7b20b5b8f955fe22a1e6270ad59",
       "heading": "forge アンチパターン集",
       "position": 0,
       "section_id": "DLID-jwz7ktrdvkky"
@@ -43,6 +32,12 @@
       "section_id": "DLID-bb7dc2rq8vfh"
     },
     {
+      "content_hash": "6f437ebdb6772f06e6bb24b7d2b46d954fb5941dbd04088516d5327280a95e83",
+      "heading": "AI 自動追記禁止方針 [MANDATORY]",
+      "position": 1,
+      "section_id": "DLID-8z7kgpp3ygb7"
+    },
+    {
       "content_hash": "c7b5dc103be457f9ec54b59891263acdd95fb8444c32653cb46ba2d4c8b6245b",
       "heading": "設計",
       "position": 4,
@@ -53,27 +48,6 @@
       "heading": "コード",
       "position": 3,
       "section_id": "DLID-mwzgw5p5w4jf"
-    },
-    {
-      "content_hash": "e5546184e92a19c7c06776c90fff3c5ece6555577fdc823d382fd7b845824578",
-      "heading": "AI 自動追記禁止方針 [MANDATORY]",
-      "position": 1,
-      "section_id": "DLID-8z7kgpp3ygb7"
     }
-  ],
-  "summary": [
-    "Distributed template used as the P1 rule-conformance fallback during review",
-    "Referenced when project-specific rules are not set up or insufficient, to check against industry-standard anti-patterns",
-    "Scope is limited to placing the template; initial content is headings only",
-    "Prohibition on automatic AI additions to this file",
-    "Flow for newly found anti-patterns: judge as issue-worthy, file an issue, then add via human-reviewed PR",
-    "Rationale: changing a distributed file during review breaks release management",
-    "Empty category headings: code, design, plan, document"
-  ],
-  "tasks": [
-    "Running code, design, plan or document review without project rules",
-    "Deciding whether to add an anti-pattern to the collection",
-    "Handling a newly discovered anti-pattern during review"
-  ],
-  "title": "forge アンチパターン集"
+  ]
 }

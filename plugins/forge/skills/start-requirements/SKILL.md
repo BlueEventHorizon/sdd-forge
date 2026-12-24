@@ -112,7 +112,7 @@ feature・出力先・ファイル名は、ここでは決めない。要件定�
 
 ### 6. 見出しの識別子
 
-書く前に、新しく書く見出しの数（新しい文書なら frontmatter の文書 ID の分を足す）を数え、Skill ツールで `/doc-link:issue-dlid` を、その数を引数に 1 回呼ぶ。返った識別子を、見出しの行末と frontmatter の `doc_link_id` に 1 つずつ書く。見出しには番号や項目の ID の前置きを付けない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）。発行が失敗したときは、識別子を自分で作らず、エラーを利用者へ報告して止まる。
+書く前に、新しく書く見出しの数（新しい文書なら frontmatter の文書 ID の分を足す）を数え、Skill ツールで `/doc-link:issue-dlid` を、その数を引数に 1 回呼ぶ。返った識別子を、見出しの行末と frontmatter の `doc_link_id` に 1 つずつ書く。見出しには番号や項目の ID の前置きを付けない（`${CLAUDE_PLUGIN_ROOT}/docs/document_style_guide.md`「見出しの書き方」）。索引が一度も作られていないことを理由に発行が失敗したときは、Skill ツールで `/forge:update-db-specs` を引数なしで起動してから、発行を 1 回だけやり直す。それ以外の理由で失敗したとき、または索引の更新かやり直しが失敗したときは、識別子を自分で作らず、エラーを利用者へ報告して止まる。
 
 ---
 

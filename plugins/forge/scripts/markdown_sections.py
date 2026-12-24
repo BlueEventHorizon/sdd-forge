@@ -11,7 +11,8 @@
 - コードブロック（```` ``` ```` / `~~~` で囲まれた範囲）の中の `#` 行は見出しとして数えない
 - 節は、見出しの行から、次の同位以上の見出しの手前まで（小節を含む）
 - 文書検索の識別子は、短い形式（`dl-` と 6 文字）と長い形式（`DLID-` と 12 文字）である。見出しの
-  行末の識別子は、見出しの文字列の最後の、空白で区切られた語がこの形のもの
+  行末の識別子は、識別子だけを持つ HTML コメント（`<!-- dl-xxxxxx -->`。見出しの文字列の直後に空白なしで
+  付く形も、空白を挟む形も含む）か、見出しの文字列の最後の、空白で区切られた語がこの形のもの（素の識別子）
 - 直書きは、本文に書かれた識別子である。次は直書きとして数えない: 見出しの行（行末の識別子はその節自身のもの）、
   frontmatter（文書の識別子）、リファレンスリンクの定義の行（title の識別子）、リファレンスリンクのラベル
   （`[表示名][識別子]` など。リンクは参照であり、直書きではない）、コードブロックの中
@@ -26,6 +27,8 @@ HEADING_LINE = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*?)\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 #: 文書検索の識別子（短い形式と長い形式）
 IDENTIFIER = re.compile(r"dl-[0-9a-z]{6}|DLID-[0-9a-z]{12}")
+#: 見出しの行末の、識別子だけを持つ HTML コメント（`見出し<!-- dl-xxxxxx -->`・`見出し <!-- dl-xxxxxx -->`）
+COMMENT_IDENTIFIER = re.compile(r"\s*<!--\s*(" + IDENTIFIER.pattern + r")\s*-->\s*$")
 #: リファレンスリンクの定義の行
 DEFINITION_LINE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s")
 #: リファレンスリンクのラベルの中の識別子（`[表示名][識別子]`・`[識別子][]`・`[識別子]`）
@@ -58,7 +61,13 @@ class Section:
 
 
 def heading_identifier(text):
-    """見出しの文字列の行末の文書検索の識別子を返す。無ければ None。"""
+    """見出しの文字列の行末の文書検索の識別子を返す。無ければ None。
+
+    コメントの形（`<!-- dl-xxxxxx -->`）を先に見て、無ければ素の識別子（行末の語）を見る。
+    """
+    commented = COMMENT_IDENTIFIER.search(text)
+    if commented is not None:
+        return commented.group(1)
     words = text.split()
     if words and IDENTIFIER.fullmatch(words[-1]):
         return words[-1]
@@ -66,7 +75,10 @@ def heading_identifier(text):
 
 
 def strip_identifier(text):
-    """見出しの文字列から、行末の文書検索の識別子を除いて返す。"""
+    """見出しの文字列から、行末の文書検索の識別子（コメントの形を含む）を除いて返す。"""
+    commented = COMMENT_IDENTIFIER.search(text)
+    if commented is not None:
+        return text[: commented.start()].rstrip()
     identifier = heading_identifier(text)
     if identifier is None:
         return text

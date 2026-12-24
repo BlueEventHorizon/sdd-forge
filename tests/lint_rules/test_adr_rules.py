@@ -136,6 +136,20 @@ class TestFormatChecksDetectViolations(unittest.TestCase):
         )
         self.assertEqual([], structure_violations(self._adr(text)))
 
+    def test_comment_form_heading_identifiers_are_not_part_of_the_names(self):
+        """識別子だけを持つ HTML コメントの形（直後に空白なしで付く形を含む）も、小節の名前に含めない。"""
+        for template in (
+            "{} <!-- dl-abc123 -->",
+            "{}<!-- dl-abc123 -->",
+            "{}<!-- DLID-abc123def456 -->",
+        ):
+            with self.subTest(template=template):
+                text = "\n".join(
+                    template.format(line) if line.startswith("#") else line
+                    for line in GOOD_ADR.splitlines()
+                )
+                self.assertEqual([], structure_violations(self._adr(text)))
+
     def test_multiple_decisions_in_one_file_are_allowed(self):
         """1 つのファイルに、決定の節が複数並ぶ。"""
         self.assertEqual(2, GOOD_ADR.count("\n## "))

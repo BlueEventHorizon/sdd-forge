@@ -1,0 +1,35 @@
+{
+  "applied_hash": "43713147261503233a6da59ee4f37d6c4cb97394ed7a5ef11f2e646b49e6bcb5",
+  "content_hash": "43713147261503233a6da59ee4f37d6c4cb97394ed7a5ef11f2e646b49e6bcb5",
+  "doc_link_id": "dl-d01exn",
+  "keywords": [
+    "agent-review",
+    "reviewer",
+    "可用性検査",
+    "retains_context",
+    "permissionMode",
+    "read-only git 照会",
+    "resolve_review_backend.py",
+    "詳細設計",
+    "非永続性"
+  ],
+  "purpose": "agent-review バックエンドの詳細設計として、reviewer の Agent 定義の制約、可用性検査の条件と返却値、保持しない状態と資源、テスト設計を定める。",
+  "summary": [
+    "reviewer の Agent 定義では Write・Edit などを許可せず、Read・Grep・Glob・Bash を許可し、permission mode を plan とする",
+    "Bash は reviewer が呼ぶ script と read-only git 照会に限り、変更系 git 操作と advisor ツールの呼び出しは禁じる",
+    "可用性検査は Agent を起動せず、reviewer.md の定義と script・文書の存在を条件 1〜5 で確認する",
+    "すべて満たせば available true、不足は条件ごとに axis・detail・remedy で missing に並べる",
+    "retains_context は常に false で、resolve_review_backend.py の宣言と一致させる",
+    "Agent セッション、transcript、履歴、DB、常駐プロセス、解放すべき資源を保持しない",
+    "依頼・所見・評価は本体が管理する保持物でありバックエンドの状態ではない",
+    "テスト設計は lint と契約テストで可用性検査・申告・read-only 制約・非永続性を確かめる"
+  ],
+  "tasks": [
+    "reviewer Agent 定義の作成・変更",
+    "agent-review の可用性検査の実装",
+    "retains_context の申告と resolve_review_backend.py の整合確認",
+    "read-only 制約の lint・契約テストの作成",
+    "agent-review バックエンドの設計レビュー"
+  ],
+  "title": "DES-096 agent-review バックエンド設計（詳細設計）"
+}

@@ -1,25 +1,10 @@
 {
-  "applied_hash": "fdd6a6d42e50af72bb534f30e62b81111a14d953d57fedffc0cf00f22f73d264",
-  "content_hash": "fdd6a6d42e50af72bb534f30e62b81111a14d953d57fedffc0cf00f22f73d264",
   "doc_link_id": "DLID-0nfgax46wehg",
-  "keywords": [
-    "doc-link",
-    "wrapper",
-    "query-db-rules",
-    "update-db-specs",
-    "resolve-db-ids",
-    "update-db-links",
-    "DLID",
-    "索引の鮮度",
-    "取りこぼし",
-    "ToC",
-    "未整備"
-  ],
+  "indexed_hash": "fdd6a6d42e50af72bb534f30e62b81111a14d953d57fedffc0cf00f22f73d264",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
-  "purpose": "forge の 6 つの wrapper が文書検索・索引更新・参照保守・識別子解決の backend を doc-link の 1 本とするための要件を定め、検索基盤の選択を doc-link に委ねる境界と失敗時の扱いを明確にする。",
   "references": [
     {
       "check": {
@@ -204,27 +189,5 @@
       "position": 1,
       "section_id": "DLID-fw22p0f4sy1n"
     }
-  ],
-  "summary": [
-    "概要とスコープ（6 つの wrapper を対象とし、doc-db と ToC の選択・切替・設定ファイルの書き込みは対象外）",
-    "前提条件と用語（利用できる doc-link、wrapper、検索基盤、DLID の定義）",
-    "doc-link への一本化（backend 指定を持たない、置き場の解決を要する操作は必ず wrapper を使う）",
-    "query の実行（検索のタスクは必須、grep で代替しない、Required documents: 形式の維持、未整備時は承認を得て update-db-* で整備）",
-    "update の実行（DLID の付与、索引と .doc-link/ と文書を同じコミットで追跡する運用の伝達）",
-    "実行経路の通知（検索基盤の切り替え、索引の鮮度、取りこぼしうる結果、除外したパスの件数、DLID の書き込み件数、失敗理由）",
-    "識別子の解決（resolve-db-ids）と参照の title の記入（update-db-links）",
-    "業務ルール（forge は検索基盤を選ばない、索引の鮮度を推測しない、取りこぼしの扱い、未整備と障害の区別、索引母集団は doc-link が所有する、失敗の扱い）",
-    "非機能要件（可観測性、後方互換性、可用性）と廃止事項（doc_backend、backend 引数、doc-db への直接通信）",
-    "エラーケースの一覧（条件・分類・回復の手段）"
-  ],
-  "tasks": [
-    "query-db-rules・query-db-specs の設計・実装・修正",
-    "update-db-rules・update-db-specs・update-db-links の設計・実装・修正",
-    "resolve-db-ids の設計・実装・修正",
-    "doc-link と連携する forge のスキルの作成・改修",
-    "文書検索の結果・索引の鮮度・取りこぼしの扱いに関するレビュー",
-    "未整備の索引の整備と失敗時のエラー報告の実装",
-    "doc_backend の廃止や backend 引数の廃止に関する移行作業"
-  ],
-  "title": "REQ-014 doc-link 文書検索 wrapper 要件定義書"
+  ]
 }

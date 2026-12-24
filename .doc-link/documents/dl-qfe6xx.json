@@ -1,24 +1,10 @@
 {
-  "applied_hash": "aaef93a57fd6a4f24f6e7f728532c2dbd79c81f135310567c5d4534883794aae",
-  "content_hash": "aaef93a57fd6a4f24f6e7f728532c2dbd79c81f135310567c5d4534883794aae",
   "doc_link_id": "dl-qfe6xx",
-  "keywords": [
-    "分割実行",
-    "review",
-    "reviewer",
-    "evaluator",
-    "持ち分",
-    "規範の写し",
-    "読み飛ばし",
-    "ADR-095",
-    "SubagentStart hook",
-    "種別ごとの文書"
-  ],
+  "indexed_hash": "aaef93a57fd6a4f24f6e7f728532c2dbd79c81f135310567c5d4534883794aae",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md",
-  "purpose": "大きな review 対象を持ち分に分けて実行する決定と、reviewer・evaluator が読む規範を埋め込んだ写しで確実に届ける決定について、背景・決定・棄却した代替案・影響を記録する。",
   "references": [
     {
       "check": {
@@ -140,25 +126,5 @@
       "position": 3,
       "section_id": "dl-796wh7"
     }
-  ],
-  "summary": [
-    "ADR-095 review-split-execution の決定記録",
-    "大きな対象の review を、パスとディレクトリで割った 6 ファイル前後の持ち分に分け、持ち分ごとに reviewer と evaluator を起動して統合する決定",
-    "実験の根拠として、93 ファイルの差分や 47 文書の縮小版で、1 体が読む量に限りがあることを確認した",
-    "分割の代替案（全文読破の指示、差分と検索、観点で割る、関連だけで束を作る）の棄却理由",
-    "分割実行の影響として、読み切りの保証は得られず、持ち分をまたぐ欠陥は検索に依存し、検索と起動の回数が増える",
-    "reviewer と evaluator が規範を読み飛ばす実測（4 回分の集計）と、その原因",
-    "共通の 4 文書（観点・重大度・比例性・エラー分類）を、原本から機械生成した写しとして定義へ埋め込む決定",
-    "対象の種別ごとの文書は写さず、script が返す対象ごとの一覧で読ませる方針",
-    "規範の届け方の代替案（文言強化、分割実行の廃止、skills、SubagentStart hook など）の棄却理由と影響"
-  ],
-  "tasks": [
-    "review の分割実行の設計・実装・変更",
-    "reviewer・evaluator の定義の作成・改訂",
-    "reviewer と evaluator へ規範を届ける方式の設計",
-    "規範の写しの生成と埋め込みの運用",
-    "review 対象の持ち分の編成規則の検討",
-    "分割実行や規範の届け方に関する提案を、過去の棄却理由に照らして見直す作業"
-  ],
-  "title": "ADR-095 review-split-execution の決定記録"
+  ]
 }

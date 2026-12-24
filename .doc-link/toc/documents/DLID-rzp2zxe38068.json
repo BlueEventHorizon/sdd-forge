@@ -1,0 +1,38 @@
+{
+  "applied_hash": "cdd24c67ecfc8882d82cdd9a1a33e324bebf0db6faf9313b075e63f49a8b6b9e",
+  "content_hash": "cdd24c67ecfc8882d82cdd9a1a33e324bebf0db6faf9313b075e63f49a8b6b9e",
+  "doc_link_id": "DLID-rzp2zxe38068",
+  "keywords": [
+    "agent-review",
+    "reviewer",
+    "可用性検査",
+    "retains_context",
+    "read-only",
+    "カスタム Agent",
+    "permissionMode",
+    "resolve_review_backend.py",
+    "/forge:review",
+    "レビューバックエンド"
+  ],
+  "purpose": "read-only カスタム Agent reviewer を実行主体とする agent-review バックエンド SKILL の設計を定める。可用性検査の条件、Agent 定義の制約、状態を持たない方針、テスト設計を規定する。",
+  "summary": [
+    "agent-review SKILL は可用性検査だけを担い、reviewer の起動と所見の受け渡しは /forge:review 本体が行う",
+    "アーキテクチャ: 本体・agent-review SKILL・reviewer Agent・reviewer が呼ぶ script と文書の関係を mermaid 図で示す",
+    "コンポーネントの責務分担（agent-review SKILL、reviewer Agent、/forge:review 本体）",
+    "reviewer の Agent 定義: 編集系ツール・Agent 起動・Skill 起動の不許可、Bash は script と read-only git 照会に限定、permission mode は plan、advisor ツールの禁止",
+    "read-only git 照会の許可範囲（status、diff、show、log など）と、変更操作の禁止列挙",
+    "可用性検査の条件 1〜5（定義ファイル、tools、model と permissionMode、役割の規定、script と文書の存在）と missing の報告形式",
+    "retains_context は常に false で、resolve_review_backend.py の宣言と一致させる。別のバックエンドへは切り替えない",
+    "状態と資源: Agent セッション、transcript、履歴、DB レコード、常駐プロセスを保持しない",
+    "テスト設計: 可用性検査、申告、read-only 制約、非永続性を lint と契約テストで確かめる"
+  ],
+  "tasks": [
+    "agent-review バックエンドの設計変更・実装",
+    "reviewer Agent 定義（ツール制約・permission mode）の編集",
+    "可用性検査の実装・修正",
+    "retains_context の申告と resolve_review_backend.py の整合確認",
+    "agent-review 関連の lint・契約テストの作成",
+    "/forge:review のバックエンド選択まわりのレビュー"
+  ],
+  "title": "DES-072 agent-review バックエンド設計"
+}

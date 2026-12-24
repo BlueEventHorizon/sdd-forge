@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_forge_toc.py の、索引（.doc-link/tocs/<キー>.json）の読み取りのテスト。
+"""build_forge_toc.py の、索引（.doc-link/toc/<キー>.json）の読み取りのテスト。
 
-doc-link は、索引の `documents` の書き方を変えた。旧は `{"doc_link_id": …, "applied_hash": …}` の
-オブジェクト、新（0.1.6 以降）は文書 ID の文字列である。旧は、次に索引を再構築するまで残る。
-どちらの索引からも、同じ文書情報を読めることを確かめる。
+doc-link 0.2.13 の配置を読む。ToC の一覧は `toc/<キー>.json`（文書 ID の文字列の配列）、
+ToC の内容は `toc/documents/<文書 ID>.json`、文書のパスは DLID 索引の
+`documents/<文書 ID>.json` にある。3 つから、同じ文書情報を組み立てられることを確かめる。
 
 実行:
     python3 -m unittest tests.update_forge_toc.test_build_forge_toc -v
@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lint import REPO_ROOT
+from tests import REPO_ROOT
 
 BUILD_SCRIPT = (
     REPO_ROOT
@@ -50,42 +50,81 @@ class TestLoadEntries(unittest.TestCase):
         source = self.root / DOC_PATH
         source.parent.mkdir(parents=True)
         source.write_text("# sample\n", encoding="utf-8")
-        store = self.root / ".doc-link"
-        (store / "documents").mkdir(parents=True)
-        (store / "tocs").mkdir(parents=True)
-        self.doc = {
+        self.store = self.root / ".doc-link"
+        (self.store / "documents").mkdir(parents=True)
+        (self.store / "toc" / "documents").mkdir(parents=True)
+        self.info = {
             "doc_link_id": DOC_ID,
-            "path": DOC_PATH,
             "title": "sample",
             "purpose": "purpose",
             "summary": ["a"],
             "tasks": ["b"],
             "keywords": ["c"],
         }
-        (store / "documents" / f"{DOC_ID}.json").write_text(
-            json.dumps(self.doc), encoding="utf-8"
+        self._write_state({"doc_link_id": DOC_ID, "path": DOC_PATH})
+        (self.store / "toc" / "documents" / f"{DOC_ID}.json").write_text(
+            json.dumps(self.info), encoding="utf-8"
+        )
+
+    def _write_state(self, state):
+        (self.store / "documents" / f"{DOC_ID}.json").write_text(
+            json.dumps(state), encoding="utf-8"
         )
 
     def _write_toc(self, documents):
         toc = {"toc_key": "forge-rules", "documents": documents}
-        path = self.root / ".doc-link" / "tocs" / "forge-rules.json"
+        path = self.store / "toc" / "forge-rules.json"
         path.write_text(json.dumps(toc), encoding="utf-8")
 
-    def test_old_format_documents_are_objects(self):
-        self._write_toc([{"doc_link_id": DOC_ID, "applied_hash": "x"}])
-        self.assertEqual(self.build.load_entries(self.root), [self.doc])
-
-    def test_new_format_documents_are_id_strings(self):
+    def test_entry_joins_toc_content_and_path(self):
         self._write_toc([DOC_ID])
-        self.assertEqual(self.build.load_entries(self.root), [self.doc])
+        self.assertEqual(
+            self.build.load_entries(self.root), [{**self.info, "path": DOC_PATH}]
+        )
 
-    def test_unknown_item_type_is_a_build_error(self):
+    def test_item_that_is_not_an_id_string_is_a_build_error(self):
         self._write_toc([123])
         with self.assertRaises(self.build.BuildError):
             self.build.load_entries(self.root)
 
-    def test_object_without_document_id_is_a_build_error(self):
-        self._write_toc([{"applied_hash": "x"}])
+    def test_object_item_is_a_build_error(self):
+        # 旧配置の要素の形（オブジェクト）は読まない
+        self._write_toc([{"doc_link_id": DOC_ID, "applied_hash": "x"}])
+        with self.assertRaises(self.build.BuildError):
+            self.build.load_entries(self.root)
+
+    def test_state_without_path_is_a_build_error(self):
+        self._write_state({"doc_link_id": DOC_ID})
+        self._write_toc([DOC_ID])
+        with self.assertRaises(self.build.BuildError):
+            self.build.load_entries(self.root)
+
+    def test_missing_toc_content_is_a_build_error(self):
+        (self.store / "toc" / "documents" / f"{DOC_ID}.json").unlink()
+        self._write_toc([DOC_ID])
+        with self.assertRaises(self.build.BuildError):
+            self.build.load_entries(self.root)
+
+    def test_toc_content_without_required_field_names_the_document(self):
+        # title・purpose が欠けたときは、KeyError ではなく、文書 ID を添えた BuildError にする
+        for field in ("title", "purpose"):
+            with self.subTest(field=field):
+                info = {k: v for k, v in self.info.items() if k != field}
+                (self.store / "toc" / "documents" / f"{DOC_ID}.json").write_text(
+                    json.dumps(info), encoding="utf-8"
+                )
+                self._write_toc([DOC_ID])
+                with self.assertRaises(self.build.BuildError) as ctx:
+                    self.build.load_entries(self.root)
+                self.assertIn(field, str(ctx.exception))
+                self.assertIn(DOC_ID, str(ctx.exception))
+
+    def test_old_layout_toc_is_a_build_error(self):
+        # 旧配置（.doc-link/tocs/）だけがあり、新配置の ToC が無い
+        (self.store / "tocs").mkdir()
+        (self.store / "tocs" / "forge-rules.json").write_text(
+            json.dumps({"documents": [DOC_ID]}), encoding="utf-8"
+        )
         with self.assertRaises(self.build.BuildError):
             self.build.load_entries(self.root)
 

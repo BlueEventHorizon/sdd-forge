@@ -1,0 +1,39 @@
+{
+  "applied_hash": "7a2dd8aa7808ff45d2998023a3877ef8833d5ffdda8deacea8b21e46768b23a4",
+  "content_hash": "7a2dd8aa7808ff45d2998023a3877ef8833d5ffdda8deacea8b21e46768b23a4",
+  "doc_link_id": "DLID-mmxpd4dms815",
+  "keywords": [
+    "文書型",
+    "役割分担",
+    "*_format.md",
+    "*_principles_spec.md",
+    "SKILL.md",
+    "review_criteria",
+    "基本形",
+    "規範本体",
+    "開発ルール",
+    "1 文書 1 種類"
+  ],
+  "purpose": "forge の plugins/forge/ 配下の規範文書について、どの種類のファイルに何を書くかを定める開発ルール。ファイル種別ごとの役割分担を示し、規範と手順の混在を防ぐ。",
+  "summary": [
+    "開発者が遵守する開発ルールであり、配布物ではない",
+    "基本形を定めるもので、すべての文書がいずれかに当てはまる必要はない",
+    "*_format.md は構造・テンプレート・識別子や命名の体系を書き、原則・判断基準・実行手順は書かない",
+    "*_principles_spec.md は原則・規範・禁止事項・判断基準・重大度カタログを書き、テンプレート・実行手順は書かない",
+    "SKILL.md と SKILL が読む手順文書はフロー・Phase・実行手順・分岐を書き、規範本体は書かない",
+    "criteria/review_criteria_*.md は照合順序・委譲先の一覧・観点の切り分け・評価の切替条件を書き、規範本体の再掲はしない",
+    "接尾辞を持つ文書はその基本形に従う",
+    "1 文書 1 種類を基本とする",
+    "規範の本文は 1 か所に置き、SKILL や criteria は参照する"
+  ],
+  "tasks": [
+    "forge 配布物の規範文書の新規作成",
+    "規範文書の記述内容の置き場所の判断",
+    "*_format.md の執筆・改訂",
+    "*_principles_spec.md の執筆・改訂",
+    "SKILL.md の執筆・改訂",
+    "review_criteria の執筆・改訂",
+    "文書のレビュー"
+  ],
+  "title": "forge 配布物の文書型と役割"
+}

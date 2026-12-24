@@ -1,0 +1,40 @@
+{
+  "applied_hash": "fc086f7d41eaf0437e66a8666d41c0ab5315672b175253b88cda80385b61ca33",
+  "content_hash": "fc086f7d41eaf0437e66a8666d41c0ab5315672b175253b88cda80385b61ca33",
+  "doc_link_id": "DLID-gywvb5vjpvh4",
+  "keywords": [
+    "doc-link",
+    "query-docs",
+    "embed-dlid",
+    "index-docs",
+    "wrapper",
+    "doc-db",
+    "ToC",
+    "DLID",
+    "backend switching removal",
+    "Required documents"
+  ],
+  "purpose": "Design for the document search wrappers (query-db-*, update-db-*) that delegate search and index updates solely to doc-link, with forge owning no backend selection, availability checks, or doc-db communication.",
+  "summary": [
+    "Overview: four wrappers call only doc-link SKILLs; backend choice belongs to doc-link",
+    "Design principles: forge is unaware of the search backend, relays doc-link notices verbatim, and never uses doc-link version for decisions",
+    "Removal of the doc_backend setting and the guidance to pin ToC via .doc-link/config.json",
+    "Architecture: component diagram, one-way dependency rules, and module list with responsibilities",
+    "Query flow: single query-docs call, four response categories, zero hits are valid, no guessing of index freshness",
+    "Unbuilt-index handling: approval via AskUserQuestion, then delegation to update-db-* SKILL without args and one retry",
+    "Output formatting: format_link_result.py drops nonexistent paths and builds the Required documents list; no counting of the document population",
+    "Update flow: prepare input with dprint, embed-dlid, then index-docs; declared-but-empty locations; ordering and git tracking of .doc-link",
+    "Sequence diagrams, error handling table, user notifications, existing components reused",
+    "Test design: unit tests, wrapper lint checks, doc-link contract checks, and completeness check against REQ-036"
+  ],
+  "tasks": [
+    "Implementing or modifying the query-db-rules and query-db-specs SKILLs",
+    "Implementing or modifying the update-db-rules and update-db-specs SKILLs",
+    "Changing prepare_index_input.py, format_link_result.py, or required_documents.py",
+    "Reviewing doc-link integration and removal of doc backend switching",
+    "Writing lint and tests for wrapper boundaries and doc-link contracts",
+    "Designing error handling and user notifications for document search",
+    "Writing user guidance for pinning ToC search in README"
+  ],
+  "title": "DES-092 doc-link 文書検索 wrapper 設計書"
+}

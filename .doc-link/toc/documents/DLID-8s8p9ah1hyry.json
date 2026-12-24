@@ -1,0 +1,39 @@
+{
+  "applied_hash": "0e895f72d12afe7b7bc8efd324c1d6bc68703448e581788875be048cb2ce7881",
+  "content_hash": "0e895f72d12afe7b7bc8efd324c1d6bc68703448e581788875be048cb2ce7881",
+  "doc_link_id": "DLID-8s8p9ah1hyry",
+  "keywords": [
+    "agenda_render",
+    "agenda.html",
+    "agenda_state.js",
+    "data-changed",
+    "severity-badge",
+    "status-pill",
+    "content_version",
+    "sessionStorage",
+    "file://",
+    "自動追従"
+  ],
+  "purpose": "agenda の表示層（agenda_render.py）の設計を定める。HTML の生成形式、テンプレート構造、状態・変更箇所・重大度の表現、自動追従の更新方式、テスト観点を示す。",
+  "summary": [
+    "概要と HTML 採用理由、open コマンドによる初回表示",
+    "テンプレートの構造（アジェンダ表と項目カード、生成物注記、html.escape の適用）",
+    "状態表示をガターのドット 1 点に集約する方針",
+    "重大度をパステル配色とテキストラベルで表し、config.severity_field を参照する方針",
+    "変更箇所を欄（dt と dd）の粒度で data-changed により示す方針",
+    "CSS の適用対象（セレクタごとの対象。具体値は実装後に調整）",
+    "状態欄を background、essence、decision の記入有無から導出する規則",
+    "agenda_state.js の世代番号比較による自動再読み込み（file:// で script src を利用）",
+    "スクロール位置を sessionStorage で保持する方式",
+    "テスト設計（単体テスト対象と手動検証観点）"
+  ],
+  "tasks": [
+    "agenda_render.py の実装・修正",
+    "agenda.html の見た目・テンプレートの変更",
+    "重大度バッジ・変更箇所表示の変更",
+    "自動追従（agenda_state.js）の変更",
+    "表示層のテスト作成",
+    "agenda 表示の設計レビュー"
+  ],
+  "title": "DES-077 agenda 表示層設計書"
+}

@@ -1,24 +1,10 @@
 {
-  "applied_hash": "23373847050d126b5559f7323d0774d1f6d9e0985f5e9e7a9fa9e259da58bd44",
-  "content_hash": "23373847050d126b5559f7323d0774d1f6d9e0985f5e9e7a9fa9e259da58bd44",
   "doc_link_id": "DLID-s3cjh3q3c0vc",
-  "keywords": [
-    "consult",
-    "consult brief",
-    "consult topic",
-    "進捗表",
-    "対話進行",
-    "記録書込",
-    "review_handling.md",
-    "record_review_brief.py",
-    "要旨と推奨案",
-    "確信度"
-  ],
+  "indexed_hash": "23373847050d126b5559f7323d0774d1f6d9e0985f5e9e7a9fa9e259da58bd44",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md",
-  "purpose": "review から委譲された consult の対話進行フローを設計する。一覧（進捗表）による進行、consult brief の作成・提示・記録、review 固有処理の分離、記録 script の契約と手順を定める。",
   "references": [
     {
       "check": {
@@ -212,27 +198,5 @@
       "position": 0,
       "section_id": "DLID-pmmymvrc1vrq"
     }
-  ],
-  "summary": [
-    "概要: 全体の提示（一覧の再掲）と個別の提示（consult brief）の 2 つを担う設計範囲",
-    "シナリオ S-01〜S-17 の一覧と、常時型・異常型の扱い先",
-    "責務: 対話進行・brief作成・記録書込のクラス定義とクラス図",
-    "一覧による進行: 列定義、状態の語彙、決着・終了意思・0 件の扱い",
-    "consult topic の提示と記録: 調査後に作り終えてから話しかける順序、記録失敗時の扱い",
-    "契約: 共有データ定義とモジュール表 M-01〜M-07、AI 出力の検証方法",
-    "詳細設計: 記録 script の呼び出し・終了コード・consult_brief記録の構造・採番と公開のアルゴリズム",
-    "review から委譲されたときの手順文書の内容と表示形式",
-    "テストの観点と、brief作成の出力の構造の約束（要旨・推奨案・確信度・10 行程度）",
-    "追跡表と未確定事項 TBD-001（対話の用途の設計）"
-  ],
-  "tasks": [
-    "consult の SKILL.md の設計・実装・改訂",
-    "record_review_brief.py の実装・修正",
-    "record_review_brief.py のテスト作成",
-    "review から consult への委譲手順（review_handling.md）の作成・改訂",
-    "consult brief の表示形式・一覧の形式の変更",
-    "REQ-017 に対する設計レビュー",
-    "consult の対話の用途の設計（TBD-001）"
-  ],
-  "title": "DES-078 consult 対話進行フロー設計書"
+  ]
 }

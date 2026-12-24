@@ -1,24 +1,10 @@
 {
-  "applied_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
-  "content_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
   "doc_link_id": "DLID-fs55bq3pe0nd",
-  "keywords": [
-    "ADR-089",
-    "継承型 SKILL",
-    "責務宣言",
-    "fork 型 SKILL",
-    "exclude-newer",
-    "exclude-newer-package",
-    "uv run --locked",
-    "PEP 723",
-    "[tool.uv]",
-    "pyproject.toml"
-  ],
+  "indexed_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/common/adr/ADR-089_common.md",
-  "purpose": "継承型 SKILL の責務宣言の規範を残す決定と、公開直後の版を取り込まない uv の設定をメタデータに宣言する決定を、背景・決め手・棄却した代替案とともに記録する。",
   "references": [],
   "sections": [
     {
@@ -87,26 +73,5 @@
       "position": 10,
       "section_id": "DLID-1rkmq4twnf1g"
     }
-  ],
-  "summary": [
-    "ADR-089 は common 領域の 2 件の決定を記録する",
-    "決定 1: 継承型 SKILL の冒頭に責務宣言を書く規範を、問題が起きていなくても削除しない",
-    "fork 型 SKILL は公式の不具合のため採用せず、全 SKILL が継承型で親の context を引き継ぐ",
-    "責務宣言は fork 境界による隔離の代わりの防御で、適用範囲はすべての継承型 SKILL",
-    "棄却案: 規範ごと削除する案、対象を他の SKILL から起動されるものに限る案",
-    "決定 2: exclude-newer は、コマンドのオプションではなく PEP 723 メタデータか pyproject.toml の [tool.uv] に宣言する",
-    "メタデータに宣言すると、ロックと uv run --locked がフラグ無しで整合する。exclude-newer-package も同様に通った",
-    "棄却案: uv add / uv lock に --exclude-newer を付ける運用は、同じ指定なしの uv run --locked が失敗する",
-    "挙動は uv 0.13.5（macOS）の実験で確かめた結果で、他の版は未確認",
-    "各決定の影響の節には、渡された内容から導ける影響は示されていないと記されている"
-  ],
-  "tasks": [
-    "SKILL.md を新規作成・改訂するときの責務宣言の確認",
-    "継承型 SKILL の責務宣言の規範の削除や縮小の提案を検討するとき",
-    "script の PEP 723 メタデータに uv の依存設定を書くとき",
-    "pyproject.toml の [tool.uv] を設定・変更するとき",
-    "uv の exclude-newer 運用の見直しやレビュー",
-    "uv run --locked が lockfile needs to be updated で失敗した原因の調査"
-  ],
-  "title": "ADR-089 common の決定記録"
+  ]
 }

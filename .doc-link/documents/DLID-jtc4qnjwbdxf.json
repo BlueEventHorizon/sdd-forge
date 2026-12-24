@@ -1,24 +1,10 @@
 {
-  "applied_hash": "d1bdf7bc908cbe1f29d5fb3f74d9544de76114c1ad02090ab2858c265c16aa3d",
-  "content_hash": "d1bdf7bc908cbe1f29d5fb3f74d9544de76114c1ad02090ab2858c265c16aa3d",
   "doc_link_id": "DLID-jtc4qnjwbdxf",
-  "keywords": [
-    "frontmatter",
-    "feature_type",
-    "temporary-feature",
-    "feature_note",
-    "doc_status",
-    "not_implemented",
-    "spec_type",
-    "design_basic",
-    "requirement_detail",
-    "差分開発"
-  ],
+  "indexed_hash": "d1bdf7bc908cbe1f29d5fb3f74d9544de76114c1ad02090ab2858c265c16aa3d",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/frontmatter_format.md",
-  "purpose": "forge が要件定義書・設計書に付与する frontmatter キー（feature_type・doc_status・spec_type）の定義を集約した単一の真実源。",
   "references": [
     {
       "check": {
@@ -171,25 +157,5 @@
       "position": 13,
       "section_id": "dl-vdnfsc"
     }
-  ],
-  "summary": [
-    "feature_type による差分 feature の一時マーカー",
-    "要件定義書・設計書の feature_note の文言",
-    "計画書には frontmatter を付与しない",
-    "doc_status（draft・not_implemented）の値域",
-    "doc_status の付与対象・記法・解除条件",
-    "他のツールのキーとの衝突回避",
-    "spec_type（基本と詳細）の値域",
-    "spec_type の付与対象と書く時点",
-    "基本の文書との組の対応"
-  ],
-  "tasks": [
-    "要件定義書・設計書の作成",
-    "差分開発の feature 判定",
-    "frontmatter の付与・削除",
-    "文書のレビュー",
-    "実装の必読文書の収集",
-    "計画書の作成"
-  ],
-  "title": "追加 feature frontmatter 定義"
+  ]
 }

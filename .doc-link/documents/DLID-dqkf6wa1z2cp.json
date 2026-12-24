@@ -1,23 +1,10 @@
 {
-  "applied_hash": "34fc83b7b3f2c4b277689997c255007cd8ae4d9cf2d63747bd11265190b14dbe",
-  "content_hash": "34fc83b7b3f2c4b277689997c255007cd8ae4d9cf2d63747bd11265190b14dbe",
   "doc_link_id": "DLID-dqkf6wa1z2cp",
-  "keywords": [
-    "段階的マイグレーション",
-    "バージョン検出",
-    "MIGRATIONS",
-    "CURRENT_VERSION",
-    "detected_version",
-    "純粋関数",
-    "後方互換性",
-    "マイグレーションレジストリ",
-    "migrate_doc_structure.py"
-  ],
+  "indexed_hash": "34fc83b7b3f2c4b277689997c255007cd8ae4d9cf2d63747bd11265190b14dbe",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/common/requirements/REQ-041_versioned_migration.md",
-  "purpose": "バージョン付きデータ形式の後方互換性を保つため、旧バージョンのデータを1バージョンずつ現行バージョンへ変換する段階的マイグレーションの要件を定める。",
   "references": [],
   "sections": [
     {
@@ -104,25 +91,5 @@
       "position": 3,
       "section_id": "DLID-tvjgnm415wg7"
     }
-  ],
-  "summary": [
-    "概要と適用範囲（メジャーバージョン番号を持つデータ形式）",
-    "適用例として .doc_structure.yaml と migrate_doc_structure.py",
-    "FR-01 バージョン検出（識別子なしは v1 と見なす）",
-    "FR-02 段階的マイグレーション（レジストリ、昇順のチェーン実行）",
-    "FR-03 マイグレーション関数の規約（冪等・副作用なし）",
-    "FR-04 エラーハンドリング（例外は伝播、未知の将来バージョンはスキップ）",
-    "FR-05 拡張性（関数の登録と定数更新だけで対応）",
-    "非機能要件（メモリ上の変換のみ、標準ライブラリ基本）",
-    "設計パターン（CURRENT_VERSION、MIGRATIONS、apply_migrations）と新バージョン追加手順",
-    "用語定義"
-  ],
-  "tasks": [
-    "バージョン付きデータ形式のマイグレーション設計",
-    "マイグレーション関数の実装・追加",
-    "新バージョン追加時の手順確認",
-    ".doc_structure.yaml のバージョン移行の変更",
-    "マイグレーション処理のレビュー"
-  ],
-  "title": "REQ-041: 段階的バージョンマイグレーション要件定義書"
+  ]
 }

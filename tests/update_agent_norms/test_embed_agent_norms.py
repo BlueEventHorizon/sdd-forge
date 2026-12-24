@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from lint import REPO_ROOT
+from tests import REPO_ROOT
 
 SCRIPT = (
     REPO_ROOT

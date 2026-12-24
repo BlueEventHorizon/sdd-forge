@@ -1,24 +1,10 @@
 {
-  "applied_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
-  "content_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
   "doc_link_id": "DLID-yg0c67zs3zky",
-  "keywords": [
-    "レビューポリシー",
-    "/forge:review",
-    "優先度体系",
-    "criteria",
-    "対象軸",
-    "介入軸",
-    "--auto",
-    "確信",
-    "backend",
-    "reviewer / evaluator"
-  ],
+  "indexed_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-013_review_policy.md",
-  "purpose": "forge の /forge:review が従うレビューポリシーの要件を定める。観点の優先度体系、対象軸・介入軸・バックエンド軸、確信による自動修正の可否、規定が無くても実在する問題を指摘する扱いを示す。",
   "references": [
     {
       "check": {
@@ -540,27 +526,5 @@
       "position": 28,
       "section_id": "DLID-wg15jjn9pgcq"
     }
-  ],
-  "summary": [
-    "背景と思想転換: 過剰提案・二重検出を避け、明確になった基準は文書で共有し、残りは reviewer と evaluator の判断に任せる",
-    "レビュー結果は気づきであり指示ではない。採否は本体が決め、品質は入力の適正さで担保する",
-    "観点の優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、criteria の固定 3 セクション構造",
-    "対象軸（--diff / --branch / --files / --dirs）と、本体が script で列挙して持ち分として渡す仕組み",
-    "介入軸（--interactive / --auto）と、確信（✅ / ☑️ / 無印）が自動修正の可否を決める規則",
-    "重点観点（--focus）・到達目標（--scope）・規範の持ち込み（--project-rules / --project-specs）",
-    "レビューバックエンド軸（--backend）、解決順、可用性検査、入出力契約、失敗の扱い",
-    "全所見の自己検証と、evaluator による独立評価・全所見が評価に紐づく機械的保証",
-    "文書参照の恒久観点化、forge 内蔵ルールのフォールバック、規定が無くても実在する問題を指摘として扱う規定",
-    "適用対象の一覧と未確定事項（TBD-1302〜TBD-1304）"
-  ],
-  "tasks": [
-    "/forge:review の SKILL.md・script の設計や改修",
-    "reviewer・evaluator の定義の作成・修正",
-    "review_criteria_*.md の作成・修正・レビュー",
-    "レビュー観点・重大度の判断基準の確認",
-    "レビューバックエンドの追加・解決順の変更",
-    "review_priorities_spec.md や principles 文書の拡充",
-    "レビュー関連の要件・設計書の作成とレビュー"
-  ],
-  "title": "REQ-013 レビューポリシー要件"
+  ]
 }

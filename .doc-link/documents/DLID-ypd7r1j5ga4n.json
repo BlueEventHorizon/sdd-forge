@@ -1,24 +1,10 @@
 {
-  "applied_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
-  "content_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
   "doc_link_id": "DLID-ypd7r1j5ga4n",
-  "keywords": [
-    "start-implement",
-    "実装計画書",
-    "タスクグループ",
-    "進行状態",
-    "executor agent",
-    "オーケストレータ",
-    "最終確認",
-    "TaskContext",
-    "TaskResult",
-    "再実行"
-  ],
+  "indexed_hash": "571023753624719302f61b9c5407cf732321a9bcc2afd00b701a2b4bd5ebbf66",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
-  "purpose": "/forge:start-implement が、計画書のタスクの選択から実装・レビュー・最終確認・完了、中断やエラーからの再開までを、状態を失わず行うための振る舞いとデータ形式を定める要件定義書。",
   "references": [
     {
       "check": {
@@ -380,28 +366,5 @@
       "position": 11,
       "section_id": "DLID-0k4wtqqzmj04"
     }
-  ],
-  "summary": [
-    "概要と課題: 中断後に再開できない、成果の正否を判断できない、実装とレビューの往復が多い、という課題の解決",
-    "タスクの選択と提示: 優先度順の選択、タスクグループの未着手メンバーの扱い、計画書が無い・実行可能なタスクが無い場合の終了",
-    "進行状態の保持と再開: 計画書に進行状態を持ち、書くのはオーケストレータだけ。実行中のタスクが残る場合の利用者への確認",
-    "エラーの扱いと再実行: 失敗の状態、依存するタスクの未着手への戻し、再実行は 1 回まで",
-    "任せる前の把握と準備: タスクの内容・必読文書・到達点と範囲外の把握、未コミット変更の確認",
-    "完了の条件と最終確認: 受け入れ基準と根拠の設計書・要件定義書に照らす確認、要件の完了の判定",
-    "タスクグループ: ビルドが通る単位、実装済みの状態、全メンバー実装後に 1 回のレビュー、まとめて完了",
-    "レビューの依頼と結果の扱い、計画書の形式と更新、構造化データの受け渡し、並列実行、executor agent の制約",
-    "完了後の流れ: commit の確認フロー、継続の確認、全タスク完了時の merge の案内",
-    "データ形式: Plan・Task・TaskContext・TaskResult・VerificationPlan・VerificationResult の定義"
-  ],
-  "tasks": [
-    "/forge:start-implement の設計・実装・改修",
-    "実装計画書のタスクの選択・進行状態の更新ロジックの実装",
-    "executor agent の制約・TaskResult の検査の実装",
-    "TaskContext の生成と必読文書の収集の実装",
-    "最終確認・完了判定・タスクグループの扱いの実装",
-    "失敗・中断からの再実行と状態遷移の設計",
-    "start-implement に関する要件・設計・テストのレビュー",
-    "完了後の commit と merge 案内の設計"
-  ],
-  "title": "REQ-034 start-implement 要件定義書"
+  ]
 }

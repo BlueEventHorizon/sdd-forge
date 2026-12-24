@@ -1,22 +1,10 @@
 {
-  "applied_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
-  "content_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
   "doc_link_id": "DLID-42wh7646hjhq",
-  "keywords": [
-    "計画書",
-    "plan.json",
-    "design_section_ids",
-    "required_documents",
-    "trace_links.py",
-    "feature_marker.py",
-    "temporary-feature",
-    "add_feature_marker.py"
-  ],
+  "indexed_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-074_plan_format_design.md",
-  "purpose": "計画書の JSON 形式（`{feature}_plan.json` のスキーマとフィールド定義）、漏れの検出、`feature_marker.py` の並行状態判定と `add_feature_marker.py` の書き込みの契約を定める開発文書。",
   "references": [
     {
       "check": {
@@ -183,23 +171,5 @@
       "position": 10,
       "section_id": "DLID-5yq8gcm2pq9m"
     }
-  ],
-  "summary": [
-    "計画書を JSON とする選定理由",
-    "追加 feature の計画書に frontmatter を付与せず、差分 feature かどうかを設計の節から判定する規則",
-    "JSON スキーマ `{feature}_plan.json` と `tasks` のフィールド定義",
-    "`status` の遷移と優先度の目安",
-    "`trace_links.py` による要件漏れ・要件の無い設計・設計漏れ・計画漏れの検出",
-    "`feature_marker.py` の frontmatter 解析と 3 値の判定（並行状態にある・ない・解析失敗）",
-    "`add_feature_marker.py` による一時マーカーの書き込みの契約"
-  ],
-  "tasks": [
-    "計画書の形式やスキーマの変更",
-    "`start-plan` による計画書の生成・検査の実装",
-    "`start-implement` が計画書を読む処理の実装",
-    "`trace_links.py` の変更",
-    "`feature_marker.py`・`add_feature_marker.py` の変更",
-    "差分 feature の判定の確認"
-  ],
-  "title": "計画書 デフォルトフォーマット"
+  ]
 }

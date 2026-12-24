@@ -1,24 +1,10 @@
 {
-  "applied_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
-  "content_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
   "doc_link_id": "DLID-9byg0qbksas5",
-  "keywords": [
-    "関連選定係",
-    "rules-query-worker",
-    "Bash",
-    "read-only",
-    "return value",
-    "script 経由の JSON",
-    "agent データ受け渡し規範",
-    "内蔵ドキュメント検索",
-    "受け渡し係の照合",
-    "ADR"
-  ],
+  "indexed_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/adr/ADR-091_forge.md",
-  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only から Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その理由・棄却した代替案・影響を記録する。",
   "references": [
     {
       "check": {
@@ -162,24 +148,5 @@
       "position": 1,
       "section_id": "DLID-wjpj3mxgggen"
     }
-  ],
-  "summary": [
-    "従来の関連選定係は Bash を持たない read-only 設計で、lint が検査していた",
-    "agent データ受け渡し規範は、識別値だけを運び依頼と結果を script が JSON で書くことを求める",
-    "この型を使うには関連選定係が Bash を持つ必要がある",
-    "read-only に戻して return value で返す提案が出る見込みと、それが誤りである理由",
-    "要件へ戻さず設計書に書く理由と、利用者の承認の引用",
-    "決定: tools に Bash を持ち、結果を script 経由の JSON で受け渡す",
-    "書き込みの禁止は Role 制約と受け渡し係の照合（内蔵索引のパスに限る）が支える",
-    "棄却した代替案: read-only のまま return value で返し、規範の例外とする",
-    "影響: 受け渡しの型が他の agent と同じになる"
-  ],
-  "tasks": [
-    "関連選定係（rules-query-worker）の設計・変更",
-    "内蔵ドキュメント検索の設計・レビュー",
-    "agent のツール構成（Bash の有無）の判断",
-    "agent データ受け渡しの方式の設計",
-    "read-only 設計への差し戻し提案の検討"
-  ],
-  "title": "ADR-091 forge の決定記録"
+  ]
 }

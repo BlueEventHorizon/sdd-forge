@@ -1,0 +1,38 @@
+{
+  "applied_hash": "bda4099bf7e5487265ce74619877a3c6d0f700e6326fa7c01db2a036716240e3",
+  "content_hash": "bda4099bf7e5487265ce74619877a3c6d0f700e6326fa7c01db2a036716240e3",
+  "doc_link_id": "DLID-1t0vpykg6nq6",
+  "keywords": [
+    "ドキュメントアクセス原則",
+    "3 つの経路",
+    "直接参照",
+    "query-db-rules",
+    "query-db-specs",
+    "生成した写し",
+    "wrapper",
+    "backend",
+    "CLAUDE_PLUGIN_ROOT",
+    "アンチパターン"
+  ],
+  "purpose": "forge 内部（SKILL・agent・scripts）からドキュメントへ到達する経路を 3 つに限定し、文書検索 backend の必須の wrapper と、やってはいけない参照方法を定める開発ルール。",
+  "summary": [
+    "ドキュメントへの到達経路は A 直接参照・B クエリ・C 生成した写しの 3 つのみ",
+    "Route A は forge 内蔵 docs を ${CLAUDE_PLUGIN_ROOT}/docs/xxx.md で直接 Read する。skill 自身の docs 以外は直接参照しない",
+    "Route B はプロジェクト固有の spec / rules を /forge:query-db-specs・/forge:query-db-rules で動的に探す",
+    "Route C は読み飛ばせない規範を原本から機械生成して agent 定義に埋め込み、一致を lint が検査する",
+    "forge 内蔵 docs は固定パス、プロジェクト spec/rules はクエリとする理由",
+    "アンチパターン: 内蔵 docs のクエリ検索、配布物からのプロジェクト文書参照、内部ロジックを内蔵 doc 化、session_dir 経由の受け渡し、他 skill の docs 直接参照",
+    "文書検索 backend の必須の wrapper は query-db-rules・query-db-specs・update-db-rules・update-db-specs・update-db-links・resolve-db-ids の 6 スキル",
+    "wrapper 以外は backend のスキルを直接呼ばず、その名前も書かない。backend を説明する場所は層ごとに 1 箇所",
+    "外部利用では /forge:query-forge-rules を使う（本原則の対象外）"
+  ],
+  "tasks": [
+    "SKILL.md・agent・scripts から文書を参照する処理の設計・実装",
+    "プロジェクト spec/rules を検索する手順の作成",
+    "agent 定義への規範の写しの埋め込みと lint 設計",
+    "文書検索 backend を呼ぶ処理のレビュー",
+    "配布物の文書執筆時の参照方法の確認",
+    "skill 間で共有する文書の配置判断"
+  ],
+  "title": "forge ドキュメントアクセス原則"
+}

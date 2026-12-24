@@ -1,22 +1,10 @@
 {
-  "applied_hash": "3a2d8388a5e4ed2e612b3665e5375efa93052b4147539d6623711dcd74f2013d",
-  "content_hash": "3a2d8388a5e4ed2e612b3665e5375efa93052b4147539d6623711dcd74f2013d",
   "doc_link_id": "DLID-vjef3sn14bg0",
-  "keywords": [
-    "リバースエンジニアリング",
-    "要件定義書",
-    "ソースコード解析",
-    "既存アプリ",
-    "要件抽出",
-    "start-requirements",
-    "next-spec-id",
-    "画面遷移"
-  ],
+  "indexed_hash": "3a2d8388a5e4ed2e612b3665e5375efa93052b4147539d6623711dcd74f2013d",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/skills/start-requirements/docs/requirements_reverse_engineering_workflow.md",
-  "purpose": "既存アプリのソースコードを解析して要件を逆算し、要件定義書を作成する start-requirements のワークフローを、事前準備から完了案内までの 5 Phase で定める。",
   "references": [],
   "sections": [
     {
@@ -211,21 +199,5 @@
       "position": 31,
       "section_id": "DLID-prjjwpcgwwfx"
     }
-  ],
-  "summary": [
-    "必須文書の読み込みと、機能は保持しデザインは刷新する基本方針",
-    "Phase 1: ユーザー確認、query-db-rules / query-db-specs、既存コード収集 agent の起動と結果確認",
-    "Phase 2: プロジェクト構造・画面・コンポーネントの解析と、デザイン要素の扱い",
-    "Phase 3: 要件抽出の優先順位と、ユーザーアクション・条件分岐・永続化・エラーの要件化手順",
-    "機能抽出チェックリスト",
-    "Phase 4: 置き場の決定、next-spec-id による採番、作成順序、What に集中する記載原則、グロッサリー作成",
-    "Phase 5: 品質チェック、/forge:review、/forge:update-db-specs、/anvil:commit、完了案内"
-  ],
-  "tasks": [
-    "既存アプリのソースコードからの要件定義書作成",
-    "レガシーアプリの再構築・新アーキテクチャへの作り直し",
-    "start-requirements の reverse-engineering モードの実行",
-    "既存コードからの画面遷移・機能要件の抽出"
-  ],
-  "title": "要件定義書作成ワークフロー（既存アプリ解析版）"
+  ]
 }

@@ -1,23 +1,10 @@
 {
-  "applied_hash": "4c152d612ebbec7bc6a10ca7372322f223c7a68ffad27ba08cab5f4eed11bfbe",
-  "content_hash": "4c152d612ebbec7bc6a10ca7372322f223c7a68ffad27ba08cab5f4eed11bfbe",
   "doc_link_id": "DLID-5h7wqxcknyha",
-  "keywords": [
-    "並列 agent",
-    "return value",
-    "race condition",
-    "出力契約",
-    "orchestrator",
-    "中間ファイル",
-    "共有リソース",
-    "Agent ツール",
-    "アンチパターン"
-  ],
+  "indexed_hash": "4c152d612ebbec7bc6a10ca7372322f223c7a68ffad27ba08cab5f4eed11bfbe",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-022_parallel_agent_output_contract_design.md",
-  "purpose": "並列 agent が共有リソースへ同時に書き込む競合を起こさないため、結果を return value で orchestrator へ返す出力契約と、設計時のチェックリストを定める設計書。",
   "references": [
     {
       "check": {
@@ -200,24 +187,5 @@
       "position": 9,
       "section_id": "DLID-6hcgvv2gh3x1"
     }
-  ],
-  "summary": [
-    "問題: 並列 agent の同一ファイルへの Write は後勝ちで上書きされる",
-    "Claude Code 環境の制約: ファイルロックが無く、受け渡しは戻り値のみ",
-    "適用範囲: 結果の受け渡し経路が対象で、書き込み系 agent の成果物編集は対象外",
-    "基本原則: agent は結果を return value で返し、共有リソースを使わない",
-    "結果受け渡しのための中間ファイルを作らない",
-    "agent と orchestrator の責務",
-    "適用例: start-requirements の reverse-engineering の既存コード収集",
-    "アンチパターン: 共有ファイル書き込み・Read-Modify-Write・ファイルロック・中間ファイル",
-    "新しい並列 agent を設計する際のチェックリスト"
-  ],
-  "tasks": [
-    "並列 agent を設計する",
-    "収集系 agent の出力形式を定める",
-    "orchestrator の統合処理を実装する",
-    "agent 結果の受け渡し方式をレビューする",
-    "部分失敗時の方針を決める"
-  ],
-  "title": "DES-022 並列 agent 出力契約パターン 設計書"
+  ]
 }

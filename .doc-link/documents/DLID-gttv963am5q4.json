@@ -1,24 +1,10 @@
 {
-  "applied_hash": "554982feb81f35cc8285f98b096b277aaec53db05e03f697946561bab05a0f07",
-  "content_hash": "554982feb81f35cc8285f98b096b277aaec53db05e03f697946561bab05a0f07",
   "doc_link_id": "DLID-gttv963am5q4",
-  "keywords": [
-    "doc-link",
-    "wrapper",
-    "query-db",
-    "update-db",
-    "DLID",
-    "ToC",
-    "doc-db",
-    "index freshness",
-    "backend switching",
-    "Required documents"
-  ],
+  "indexed_hash": "554982feb81f35cc8285f98b096b277aaec53db05e03f697946561bab05a0f07",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/remove-doc-backend-switching/requirements/REQ-036_doc_link_search_wrapper_spec.md",
-  "purpose": "Requirements for making doc-link the single backend of the forge query-db and update-db wrappers, defining search, index update, DLID writing, notification, and failure behavior without forge choosing the search infrastructure.",
   "references": [
     {
       "check": {
@@ -28,7 +14,6 @@
       },
       "kind": "document",
       "position": 0,
-      "recorded_content_hash": "4976d725a8a5",
       "recorded_path": "../../doc-db/requirements/REQ-014_doc_db_backend_selection_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
@@ -42,7 +27,6 @@
       },
       "kind": "document",
       "position": 1,
-      "recorded_content_hash": "94496cc6d044",
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -206,27 +190,5 @@
       "position": 20,
       "section_id": "DLID-jvd7b8gy6w38"
     }
-  ],
-  "summary": [
-    "Overview: the four wrappers use doc-link only; doc-link owns doc-db versus ToC switching",
-    "Scope: wrappers, relaying doc-link results, index preparation, DLID writing, route and failure notices; excludes doc-db operation and grep substitutes",
-    "Prerequisites and glossary: usable doc-link, wrapper, search infrastructure, DLID",
-    "FNC-001: unify on doc-link, no backend arguments, explicit error when the SKILL cannot start, pass confirmation questions back to the caller",
-    "FNC-002: query wrappers return document lists in the Required documents format, never use grep, and ask approval to prepare a missing index via update-db",
-    "FNC-003: update wrappers write DLIDs then update the index without approval or commit, and tell users to track .doc-link in git",
-    "FNC-004: notify users of backend switches, index freshness, truncated results, preparation, excluded paths, DLID writes, and failure reasons",
-    "Business rules BL-001 to BL-007: forge does not choose backend, index freshness, truncation, unprepared versus failure, path existence, population ownership, failure handling",
-    "Non-functional requirements: observability, backward compatibility (doc_backend removed), availability",
-    "Error case table with recovery classification and open item TBD-001 about pinning ToC via config"
-  ],
-  "tasks": [
-    "Implementing or modifying query-db-rules and query-db-specs wrapper SKILLs",
-    "Implementing or modifying update-db-rules and update-db-specs wrapper SKILLs",
-    "Removing doc-db backend switching and the doc_backend setting",
-    "Designing the doc-link integration for document search",
-    "Writing user guidance for pinning the search backend to ToC",
-    "Reviewing wrapper error handling and user notifications",
-    "Handling unprepared index approval flow"
-  ],
-  "title": "REQ-036 doc-link 文書検索 wrapper 要件定義書"
+  ]
 }

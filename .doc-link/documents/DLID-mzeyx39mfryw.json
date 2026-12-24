@@ -1,24 +1,10 @@
 {
-  "applied_hash": "f2bdbf8748880d33280261cf17179015d772d16ddf8d90b2e62b1f7e2adeb32a",
-  "content_hash": "f2bdbf8748880d33280261cf17179015d772d16ddf8d90b2e62b1f7e2adeb32a",
   "doc_link_id": "DLID-mzeyx39mfryw",
-  "keywords": [
-    "evaluator",
-    "評価",
-    "メタ観点",
-    "disposition",
-    "finding_id",
-    "evaluator_add_evaluation",
-    "seal_result.py",
-    "本体の吟味",
-    "consult",
-    "ラウンド"
-  ],
+  "indexed_hash": "f2bdbf8748880d33280261cf17179015d772d16ddf8d90b2e62b1f7e2adeb32a",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/review/design/DES-083_evaluator_perspective_design.md",
-  "purpose": "evaluator が所見を独立に評価して評価を書くまでと、本体が所見・評価を吟味してラウンドを進め終えるまで（S10〜S20）の設計を定め、実装とテストの基準にする。",
   "references": [
     {
       "check": {
@@ -773,27 +759,5 @@
       "position": 2,
       "section_id": "DLID-k8330d17mc44"
     }
-  ],
-  "summary": [
-    "reviewer と共通の仕組みと、evaluator が異なる入力・作業・出力の 3 点",
-    "S10〜S20 のシーケンスとエラーフロー、本体・evaluator・JSON・script のクラス図",
-    "evaluator の定義が持つもの、依頼と所見の入力、対象のすべてを読み所見を判定する作業",
-    "5 つのメタ観点が評価に現れる形と、新規指摘（--new）の扱い",
-    "reason の書き方、severity・basis・confidence・fix_confident の付け方",
-    "本体の仕事（読み出し・吟味・提示・終端判断・次のラウンド・削除）の判断内容",
-    "consult の暫定措置（agenda を使わず状態を会話コンテキストに持つ）",
-    "評価の結果 evaluate_result.json の構造と、所見と評価の関係の保証、finding_id の採番",
-    "evaluator のラッパー、append_result.py・seal_result.py・count_actionable.py など script の契約",
-    "テスト設計と未確定事項 TBD-001"
-  ],
-  "tasks": [
-    "evaluator.md の作成・改訂",
-    "review SKILL の本体の吟味・終端判断・ラウンド進行の実装",
-    "evaluator_* ラッパーと評価に関わる script の実装・修正",
-    "評価の JSON（evaluate_result.json）の構造変更",
-    "evaluator と本体の定義の契約テスト・lint の作成",
-    "レビュー機構の設計レビュー",
-    "finding_id の採番の変更"
-  ],
-  "title": "DES-083 evaluator の独立評価とメタ観点 設計書"
+  ]
 }

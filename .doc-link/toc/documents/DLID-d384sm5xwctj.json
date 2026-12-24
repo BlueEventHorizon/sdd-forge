@@ -1,0 +1,33 @@
+{
+  "applied_hash": "c78f488a3ced7040680ebeb4ad8a5bbbf2688f943c7cead7ccea180a52ce9b15",
+  "content_hash": "c78f488a3ced7040680ebeb4ad8a5bbbf2688f943c7cead7ccea180a52ce9b15",
+  "doc_link_id": "DLID-d384sm5xwctj",
+  "keywords": [
+    "invocation routes",
+    "context: fork",
+    "subagent_type",
+    "built-in Agent",
+    "custom Agent",
+    "Bash subprocess",
+    "AskUserQuestion",
+    "ScheduleWakeup",
+    "provenance",
+    "Claude Code reference"
+  ],
+  "purpose": "Collects facts about Claude Code mechanisms relied on when building plugins from SKILLs and Agents, plus the vocabulary this document set defines, with provenance notes.",
+  "summary": [
+    "How to record sources: survey date, version, official/observed/issue",
+    "Five invocation routes and their short names with context and output behavior",
+    "Known context: fork defects table with upstream issue status",
+    "Valid subagent_type values: built-in Agents and plugin-namespaced custom Agents",
+    "Observations on Agent launching: background-only, no AskUserQuestion, ScheduleWakeup scope"
+  ],
+  "tasks": [
+    "Choosing between SKILL and Agent invocation routes",
+    "Deciding whether to adopt fork-type SKILLs",
+    "Writing subagent_type values in prompts",
+    "Recording provenance for Claude Code behavior facts",
+    "Designing background Agent workflows"
+  ],
+  "title": "Claude Code リファレンス（SKILL / プラグイン / Agent）"
+}

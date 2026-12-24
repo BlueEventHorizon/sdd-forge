@@ -1,24 +1,10 @@
 {
-  "applied_hash": "645760fd64a80f6bc06f88f1c35390b5894608f411d353e9cd007b88d30042f7",
-  "content_hash": "645760fd64a80f6bc06f88f1c35390b5894608f411d353e9cd007b88d30042f7",
   "doc_link_id": "DLID-fpfqhpad552k",
-  "keywords": [
-    "confirmed_fix",
-    "修正安全ガードレール",
-    "allowlist",
-    "構文検証",
-    "baseline",
-    "syntax_unverified",
-    "dprint",
-    "verify_fix_safety.py",
-    "collect_modified_files.py",
-    "波及修正"
-  ],
+  "indexed_hash": "645760fd64a80f6bc06f88f1c35390b5894608f411d353e9cd007b88d30042f7",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-047_fix_safety_guardrails_design.md",
-  "purpose": "/forge:review 本体が confirmed_fix を適用する際に、対象外の変更や新規の構文違反を検出し、修正の維持・取り消しを判断する安全境界を定める。",
   "references": [],
   "sections": [
     {
@@ -87,20 +73,5 @@
       "position": 10,
       "section_id": "DLID-5s3d3ywckrjz"
     }
-  ],
-  "summary": [
-    "capture_syntax_baseline.py で修正前の状態を取得し、既存の構文・フォーマット違反と新規違反を区別する。",
-    "confirmed_fix は所見ごとに逐次適用し、無関係な体裁変更やリファクタリングを避け、編集ファイルを verify_fix_safety.py で検証する。",
-    "検証では allowlist 逸脱と構文を調べる。Markdown・JSON・YAML・TOML は dprint、Python は ast.parse、Shell は bash -n を用いる。",
-    "ラウンド終了時に collect_modified_files.py が NUL 区切り git porcelain 出力から変更集合を独立取得し、対象と正当な波及修正の和集合に照らして再検証する。",
-    "review 本体が事故的な逸脱を戻し、正当な波及修正は理由を記録して維持する。syntax_unverified は変更を維持したうえで、未検証の理由を修正報告に明記する。",
-    "reviewer は所見、evaluator は評価、review 本体は修正・取り消しの判断を担当し、スクリプトは検出と報告だけを行う。",
-    "テストでは dprint の状態区分、拡張子別検証、ファイルへの副作用がないこと、特殊文字を含む変更パスの抽出を確認する。"
-  ],
-  "tasks": [
-    "/forge:review の修正適用・取り消し・波及修正のフローを実装または変更する",
-    "allowlist や構文検証の結果と、ラウンド終端の変更ファイル確認を確認する",
-    "baseline・安全検証・変更ファイル収集の回帰テストを設計する"
-  ],
-  "title": "DES-047 review 本体の修正安全ガードレール設計書"
+  ]
 }

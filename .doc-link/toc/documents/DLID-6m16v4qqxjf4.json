@@ -1,0 +1,33 @@
+{
+  "applied_hash": "98b8dc077eaf13069a83bcb1639d07312e1da3f8be4aa5e556c0f7197bf66ff0",
+  "content_hash": "98b8dc077eaf13069a83bcb1639d07312e1da3f8be4aa5e556c0f7197bf66ff0",
+  "doc_link_id": "DLID-6m16v4qqxjf4",
+  "keywords": [
+    ".claude/.forge.yaml",
+    "forge_settings.py",
+    "プロジェクト設定",
+    "設定セクション",
+    "スキーマの所有",
+    "YAML サブセット",
+    "SettingsError",
+    "未知セクション",
+    "前方互換",
+    "既定動作"
+  ],
+  "purpose": "プロジェクトごとに forge の挙動を調整する任意の設定ファイル .claude/.forge.yaml の配置・構造・読み取り・エラーの扱いを定める。",
+  "summary": [
+    ".claude/.forge.yaml は手書きで作成・編集し、git でチームに共有する任意ファイルとする。.doc_structure.yaml と .version-config.yaml は独立して維持する。",
+    "トップレベルを機能領域ごとの snake_case セクションとし、スキーマ・既定値・値の検証は各セクションを所有する設計が担う。",
+    "未知セクションは、ファイル全体が制約付き YAML サブセットで解析できる場合に、既知セクションの読み取りへ影響しない。",
+    "plugins/forge/scripts/forge_settings.py に読み取りを一元化し、標準ライブラリでネストした mapping・スカラー・文字列リスト・コメントを扱う。",
+    "公開 I/F は load(project_root) と section(project_root, name) に限定し、ファイルまたは対象セクションの不在は空 dict で表す。",
+    "読み取り不能・解析不能や対象セクションが mapping でない場合は SettingsError とし、解析エラーは行位置を示して設定本文の全文を出さない。",
+    "スカラーの型変換とリスト要素の文字列契約を定め、セクションの独立性、既定動作、対象外構文などのテストを示す。"
+  ],
+  "tasks": [
+    "forge のプロジェクト設定セクションを追加し、スキーマ・既定動作・所有境界を定義する",
+    "共有設定の読み取りや設定エラーの報告を実装・変更する",
+    "YAML サブセット、未知セクション、値の型、読み取り失敗のテストを設計する"
+  ],
+  "title": "DES-061 forge プロジェクト設定ファイル設計"
+}

@@ -1,0 +1,40 @@
+{
+  "applied_hash": "1a14780d886f4bd543fc17509619b845bd7be6ea5aa1a32eb446a7bdb8a820bb",
+  "content_hash": "1a14780d886f4bd543fc17509619b845bd7be6ea5aa1a32eb446a7bdb8a820bb",
+  "doc_link_id": "DLID-s1ds8dcyfn7p",
+  "keywords": [
+    "オーケストレータ",
+    "start-design",
+    "start-plan",
+    "start-requirements",
+    "コンテキスト収集",
+    "query-db-rules",
+    "query-db-specs",
+    "既存コード収集 agent",
+    "return value",
+    "セッションディレクトリ"
+  ],
+  "purpose": "start-design / start-plan / start-requirements の 3 スキルをオーケストレータ構成にする設計を定め、共通のコンテキスト収集の方式と、スキルごとの収集の適用範囲を示す。",
+  "summary": [
+    "3 スキルを review スキルと同じオーケストレータパターンで構成する概要",
+    "オーケストレータ構造と責務分担（メインコンテキスト・文書検索・既存コード収集 Agent・AIレビュー・後処理）",
+    "文書作成をメインコンテキストで行う設計判断（AskUserQuestion による対話のため）",
+    "共通コンテキスト収集フレームワーク（文書検索と既存コード探索の 2 種類）",
+    "収集結果の return value による受け渡しと、インライン prompt による agent の自己完結性",
+    "収集失敗・検索未実施・0 件のときの扱いと、収集結果の表示形式",
+    "start-design の入力の収集（要件定義書の特定とルール検索）",
+    "start-plan のフェーズ構成とコンテキスト収集の適用マトリクス",
+    "start-requirements の既存コード収集 agent の適用マトリクスとモード別の検索",
+    "create-* スキルがセッションディレクトリを使わない設計判断"
+  ],
+  "tasks": [
+    "start-design スキルの設計・改修",
+    "start-plan スキルの設計・改修",
+    "start-requirements スキルの設計・改修",
+    "オーケストレータ型スキルの新規設計",
+    "コンテキスト収集の手順の実装・変更",
+    "文書検索スキルを呼ぶ箇所の失敗時処理の実装",
+    "設計書・要件定義書・計画書の作成スキルのレビュー"
+  ],
+  "title": "DES-010 create-* スキル オーケストレータ化設計書"
+}

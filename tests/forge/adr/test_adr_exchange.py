@@ -180,13 +180,38 @@ class OpenTest(AdrExchangeTestBase):
         self._opened()
         self.assertFalse((self.inputs / "decision.md").exists())
 
-    def test_open_deletes_input_files_even_when_it_fails(self):
-        """ADR ファイルが 2 つあって失敗しても、入力ファイルは残さない。"""
+    def test_open_keeps_input_files_when_it_fails(self):
+        """ADR ファイルが 2 つあって失敗したときは、再実行できるよう入力ファイルを残す。"""
         self._existing_adr()
         (self.adr_dir / "ADR-002_bar.md").write_text("# x\n", encoding="utf-8")
         code, _ = self._open()
         self.assertEqual(code, 1)
-        self.assertFalse((self.inputs / "decision.md").exists())
+        self.assertTrue((self.inputs / "decision.md").exists())
+
+    def test_open_can_be_rerun_with_same_inputs_after_failure(self):
+        """feature 名が空で失敗しても、feature 名だけ直せば同じ入力ファイルで公開できる。"""
+        code, _ = self._open(feature="")
+        self.assertEqual(code, 1)
+        decision = self.inputs / "decision.md"
+        self.assertTrue(decision.exists())
+        code, payload = run(
+            "open",
+            "--kind",
+            "judgement",
+            "--feature",
+            "foo",
+            "--adr-dir",
+            str(self.adr_dir),
+            "--adr-id",
+            "ADR-001",
+            "--decision-file",
+            str(decision),
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["status"], "ok")
+        request = self._request(payload["request_id"])
+        self.assertEqual(request["decision"], "決定の内容\n")
+        self.assertFalse(decision.exists())
 
     def test_open_fails_when_input_file_is_missing(self):
         code, payload = run(

@@ -1,24 +1,10 @@
 {
-  "applied_hash": "8b2ec0f90404022e4e5627acd0e228447312326c52c4e1e1915e02a3257f37ea",
-  "content_hash": "8b2ec0f90404022e4e5627acd0e228447312326c52c4e1e1915e02a3257f37ea",
   "doc_link_id": "DLID-t8jcg5jkb5mj",
-  "keywords": [
-    "計画書",
-    "plan.json",
-    "design_section_ids",
-    "required_documents",
-    "required_files",
-    "build_check",
-    "タスクグループ",
-    "トレーサビリティ",
-    "受け入れ基準",
-    "重大度カタログ"
-  ],
+  "indexed_hash": "8b2ec0f90404022e4e5627acd0e228447312326c52c4e1e1915e02a3257f37ea",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/plan_principles_spec.md",
-  "purpose": "計画書（{feature}_plan.json）の構成・タスクの粒度・必読のフィールド・グループ化・依存関係・受け入れ基準・テスト・トレーサビリティの汎用原則と、違反時の重大度を定める。",
   "references": [
     {
       "check": {
@@ -308,27 +294,5 @@
       "position": 20,
       "section_id": "DLID-m7gn7hh44spj"
     }
-  ],
-  "summary": [
-    "計画書の定義（責務・存在期間・JSON 形式）",
-    "タスク ID と優先度の範囲",
-    "構成ルール（tasks のみ）と design_section_ids による設計の節の指し方",
-    "タスクの粒度と「やるべき内容」の記載原則",
-    "必読のフィールド required_documents と required_files の仕様",
-    "タスクグループ（group_id・build_check）と互換コードを書かない規範",
-    "依存関係管理と暗黙依存の検出",
-    "受け入れ基準規範とテスト規範",
-    "トレーサビリティ規範（要件・設計・タスクの漏れ検査）",
-    "重大度カタログと追加 feature の計画書の判定"
-  ],
-  "tasks": [
-    "計画書の作成",
-    "計画書のレビュー",
-    "タスクの分割とグループ化",
-    "タスクの依存関係の整理",
-    "受け入れ基準・テストの設計",
-    "要件漏れ・設計漏れの検査",
-    "必読の文書の指定"
-  ],
-  "title": "計画書 作成原則"
+  ]
 }

@@ -74,7 +74,7 @@ forge の文書検索は doc-link に委ねる。doc-link は**本リポジト�
 
 - **配布物** = `plugins/` 配下。利用者環境へ配られるもの。`plugins/*/docs/` は SKILL.md がランタイムで Read する配布物の一部
 - **プロジェクト文書** = リポジトリルートの `docs/` 配下。本プロジェクト自身のための文書で、配布しない
-- **ローカル skill** = `.claude/skills/` 配下。本プロジェクト専用で配布しない（旧 anvil plugin から移した Issue 駆動・Figma 系の skill を含む。`/<skill>` で起動する）。ローカル skill の要件・設計は skill 側に置き（例: `.claude/skills/impl-issue/docs/`）、`docs/specs/` には置かない
+- **ローカル skill** = `.claude/skills/` 配下。本プロジェクト専用で配布しない（`/<skill>` で起動する）。ローカル skill の要件・設計は skill 側に置き、`docs/specs/` には置かない
 
 ## 重要規約
 

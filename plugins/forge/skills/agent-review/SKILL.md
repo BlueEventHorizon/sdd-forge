@@ -6,6 +6,7 @@ description: |
   available / missing / retains_context を本体へ返す。本体からのみ起動される。
 user-invocable: false
 allowed-tools: Read
+argument-hint: ""
 ---
 
 このスキルはレビューの可用性検査だけを行います。reviewer の起動、対象解決、依頼の構築、所見の読み取り、評価、修正、親が依頼している他の作業を引き継いではなりません。reviewer を起動し所見を扱うのはレビュー本体です。

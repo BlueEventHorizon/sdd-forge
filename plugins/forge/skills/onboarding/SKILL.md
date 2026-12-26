@@ -9,6 +9,7 @@ description: |
   トリガー: "作業をやって", "これを調べて"
 allowed-tools: Read, Bash, AskUserQuestion
 user-invocable: true
+argument-hint: ""
 ---
 
 このスキルは、必読文書の読み込みと、規範ブロックの CLAUDE.md への転記（承認のうえ）のみを行う。親が依頼している他の作業を引き継いではならない。

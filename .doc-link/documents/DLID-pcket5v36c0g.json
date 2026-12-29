@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-pcket5v36c0g",
-  "indexed_hash": "60d18d6ff6bd70884cd1d346f9b5b6e3dbf7984095d1ea8ffc4cbf343852cddc",
+  "indexed_hash": "b2836a62573eeeec6ef8188d04449d1f7fd49d70c0ce840427eae6fc26c6d77c",
   "last_check": {
     "result": "success"
   },
@@ -26,7 +26,7 @@
         "scope": "docs/rules"
       },
       "kind": "section",
-      "position": 5,
+      "position": 4,
       "recorded_path": "../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2",
       "source_section_id": null,
       "target_doc_id": "DLID-d384sm5xwctj",
@@ -39,23 +39,10 @@
         "scope": "docs/specs/common/requirements"
       },
       "kind": "document",
-      "position": 3,
+      "position": 2,
       "recorded_path": "../../common/requirements/REQ-042_error_handling_policy.md",
       "source_section_id": null,
       "target_doc_id": "DLID-4wn8sb8y1f80",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
-        "result": "match",
-        "scope": "docs/specs/forge/design"
-      },
-      "kind": "document",
-      "position": 1,
-      "recorded_path": "../../forge/design/DES-019_create_plan_workflow_design.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-1585cw3yt8pa",
       "target_section_id": null
     },
     {
@@ -65,7 +52,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../../forge/design/DES-022_parallel_agent_output_contract_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-5h7wqxcknyha",
@@ -78,7 +65,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 4,
+      "position": 3,
       "recorded_path": "../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb",
       "source_section_id": null,
       "target_doc_id": "DLID-bgxgcq0pvkm7",
@@ -91,7 +78,7 @@
         "scope": "plugins/forge/docs/criteria"
       },
       "kind": "document",
-      "position": 8,
+      "position": 7,
       "recorded_path": "../../../../plugins/forge/docs/criteria/review_criteria_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0zyw4hj937y9",
@@ -104,7 +91,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -117,7 +104,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 7,
+      "position": 6,
       "recorded_path": "../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -126,16 +113,16 @@
   ],
   "sections": [
     {
-      "content_hash": "06c2df7106060d74b805114f225d5d49331241e552729a3d6e3bde6a3a6217b8",
-      "heading": "2. アーキテクチャ",
-      "position": 2,
-      "section_id": "DLID-3c8ddx1ay951"
-    },
-    {
       "content_hash": "0bd7a19fd379fefd30f6d9702e977abce31369346822f79dfd0f046a3d462e77",
       "heading": "検査",
       "position": 18,
       "section_id": "DLID-c569e10kaqyw"
+    },
+    {
+      "content_hash": "0d109f5c1f41bfb2ddd84aea7eb0623afcc70f249798ba6d8160c478356c5d4b",
+      "heading": "2. アーキテクチャ",
+      "position": 2,
+      "section_id": "DLID-3c8ddx1ay951"
     },
     {
       "content_hash": "18951e8764b1c6c74d9a06aacd90d8b8e44b0c3365b6595eda253ca5b9f51092",
@@ -144,10 +131,16 @@
       "section_id": "DLID-z4q6tnfdh8y3"
     },
     {
-      "content_hash": "230588fc35b8f2adca4da0780bb75fd65c94e47d6b5a63f0a67728fdd944ec20",
+      "content_hash": "1fc1a09884c713eabaaa34c95510b768d378b477eb0f1c8ebf00afb5e3979f03",
       "heading": "2.2 設計判断",
       "position": 4,
       "section_id": "DLID-bjr6bz0fjtwp"
+    },
+    {
+      "content_hash": "230489cd632d12aa7b837ce53e6e2b4d684fd1ba2f8006792a24ba75767729c6",
+      "heading": "ADR の本文は Agent が直接書く",
+      "position": 8,
+      "section_id": "DLID-vv2cn0yss8w4"
     },
     {
       "content_hash": "2767d6dc7fc3f2164ec3e268120e657bf13e829eb13e88184b73b0ef82a1675c",
@@ -166,12 +159,6 @@
       "heading": "4.1 ユースケース一覧",
       "position": 24,
       "section_id": "DLID-506m30wbwkpe"
-    },
-    {
-      "content_hash": "45b0fdb9540cc03990c142b724f6f52863b2c43ee6b8b68f89bf8d280d483466",
-      "heading": "DES-085 ADR ライター 設計書",
-      "position": 0,
-      "section_id": "DLID-6v2tm05rfrxk"
     },
     {
       "content_hash": "45b1b7f1b18e8aa947642e7f137c67c1c5de08665372e234b604593861bbf33d",
@@ -222,10 +209,22 @@
       "section_id": "DLID-4aq4vdrgqs81"
     },
     {
+      "content_hash": "96571455d56c5f898baa558d470e196f2989d5c8903e2ffeb58d27afaf5bec41",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-a4ca7y4rr10y"
+    },
+    {
       "content_hash": "a192ea681cea6f2306ef7e493d0ed902dc5023002cc62ef8b6c091f4ff07cdfe",
       "heading": "終了コードと出力",
       "position": 19,
       "section_id": "DLID-tpejtgtgt8fd"
+    },
+    {
+      "content_hash": "a5cb1e0c4dbca32e49adf3dc5eb6ce132823220669bf8f23c8a9549847a23ff8",
+      "heading": "入口を SKILL にする理由",
+      "position": 6,
+      "section_id": "DLID-k7bvbds56vfg"
     },
     {
       "content_hash": "a98a96f99c1029aaed9130a911fef5265df5434b4833385a86b8105351763078",
@@ -246,16 +245,16 @@
       "section_id": "DLID-h20h4aefv57b"
     },
     {
+      "content_hash": "b9bead02ebb187d1b4e73e65431e29ffe6ed903cf524c1d39d7f43b0ed71dafc",
+      "heading": "DES-085 ADR ライター 設計書",
+      "position": 0,
+      "section_id": "DLID-6v2tm05rfrxk"
+    },
+    {
       "content_hash": "be2622b116bc9541afaab6c56b12f25d6c7710b592151068b0e24ea1b4e16d71",
       "heading": "2.1 責務",
       "position": 3,
       "section_id": "DLID-83xxh6bb41br"
-    },
-    {
-      "content_hash": "bf160aa5b1bc041bd98b5eabce4cd342cab143febc1628293f0f5ed19f3e0e49",
-      "heading": "ADR の本文は Agent が直接書く",
-      "position": 8,
-      "section_id": "DLID-vv2cn0yss8w4"
     },
     {
       "content_hash": "c43eff1ca4ade0a40a8efa3691a02f6571e0d91ab55e42eaf81aa612571b9cc0",
@@ -264,22 +263,10 @@
       "section_id": "DLID-0c5xt8c0hd3v"
     },
     {
-      "content_hash": "ca2c46964053de86c0dceb27bc26461b60ce9b1c4cc606f033b5f0d2bbbf557c",
-      "heading": "5. 使用する既存コンポーネント",
-      "position": 26,
-      "section_id": "DLID-c38fbs9k94gk"
-    },
-    {
       "content_hash": "e5dc41385f7f1441dd33aa4b09b3fd67f23634e09bf45046f7d22ceab2f3e399",
       "heading": "3.5 規範文書",
       "position": 22,
       "section_id": "DLID-83k0wa2c0p2y"
-    },
-    {
-      "content_hash": "e9f9e0d14272c6ca05068769664cdaab73034f93b0ae822bf8690c72cd20866f",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-a4ca7y4rr10y"
     },
     {
       "content_hash": "ecfe44ffc58fd8c6186fd9879c2ee254e5f6747c91a85194626a0be73284d2d8",
@@ -288,16 +275,16 @@
       "section_id": "DLID-q099rj29v2kh"
     },
     {
+      "content_hash": "f344a519fe7324ec83c8b7edb0c898ea801bfb3a161523dd70287b466c61885e",
+      "heading": "5. 使用する既存コンポーネント",
+      "position": 26,
+      "section_id": "DLID-c38fbs9k94gk"
+    },
+    {
       "content_hash": "f5bea44bdb53def1923b433c442f0482735e1bd49cb1da443d450e41690f7f3c",
       "heading": "7. 未確定事項",
       "position": 28,
       "section_id": "DLID-v1bpcwfejxzq"
-    },
-    {
-      "content_hash": "fac85401e45ea67c4ceee273701c3b96a8a9ea86cf818a673adc6bf06ff79775",
-      "heading": "入口を SKILL にする理由",
-      "position": 6,
-      "section_id": "DLID-k7bvbds56vfg"
     }
   ]
 }

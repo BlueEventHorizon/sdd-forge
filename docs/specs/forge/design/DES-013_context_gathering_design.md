@@ -48,4 +48,4 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "55a2c575f692 DLID-ecx9m53ymvs3"
 [DLID-594p7wtejzgg]: DES-010_create_skills_orchestrator_design.md#3-共通コンテキスト収集フレームワーク-dlid-594p7wtejzgg "e106d6f0973c DLID-594p7wtejzgg"
 [DLID-xjfj833rxmmz]: DES-010_create_skills_orchestrator_design.md#33-既存コード収集-agent-の指示方式-dlid-xjfj833rxmmz "8c1e28f38add DLID-xjfj833rxmmz"
-[DLID-jsc1res7bbed]: DES-010_create_skills_orchestrator_design.md#4-スキル別設計-dlid-jsc1res7bbed "9dbbef5e9f59 DLID-jsc1res7bbed"
+[DLID-jsc1res7bbed]: DES-010_create_skills_orchestrator_design.md#4-スキル別設計-dlid-jsc1res7bbed "753eb20cc13d DLID-jsc1res7bbed"

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-540ak6kxrsxp",
-  "indexed_hash": "60616a828da37872f530647b5d6f1dcb51a059a1a63085c54e2f1f241f7edb6f",
+  "indexed_hash": "e6e733f3e2fde74b73749a519b24190fe90df5d4309858fe13eae9ba2fd2efed",
   "last_check": {
     "result": "success"
   },
@@ -13,7 +13,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 0,
+      "position": 1,
       "recorded_path": "additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -26,7 +26,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 1,
+      "position": 2,
       "recorded_path": "additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -39,11 +39,24 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 2,
+      "position": 3,
       "recorded_path": "additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
       "target_section_id": "DLID-p13gsmchs01j"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "strategy_method.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-2fe99w",
+      "target_section_id": null
     }
   ],
   "sections": [
@@ -72,7 +85,7 @@
       "section_id": "DLID-xqv8kaw9twzn"
     },
     {
-      "content_hash": "9be98302bafc622b586fb64785a8b8940aeac55468e3d3f5382edac297bd6ba9",
+      "content_hash": "cfb666419169a98a7ea8365e1db1ce3e636792aedf8b857a981bdf73b41b4f76",
       "heading": "実装戦略書 作成原則",
       "position": 0,
       "section_id": "DLID-fwyy5a0yrjzb"

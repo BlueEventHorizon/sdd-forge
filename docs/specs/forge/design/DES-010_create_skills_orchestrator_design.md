@@ -195,7 +195,7 @@ Phase 5: AIレビュー [MANDATORY]（--auto モード）
 | ---------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------ |
 | 仕様書の検索     | ○    | Phase 1: 要件定義書 + 設計書（対象 Feature）。Phase 2: 関連する既存の仕様書（対象 Feature の文書を除く。実装戦略の策定の入力） |
 | ルールの検索     | ○    | 計画書フォーマット（あれば）                                                                                                   |
-| 既存コードの探索 | ✕    | 不要（計画書は実装を参照しない）                                                                                               |
+| 既存コードの探索 | ✕    | 収集 agent は使わない。既存コードは、Phase 3 の実装戦略の策定で、オーケストレータが自分で読む（[DES-019][des-019]）            |
 
 ---
 
@@ -255,6 +255,7 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
 [des-018]: DES-018_create_design_workflow_design.md "26df249f8303 DLID-zfh5q9h29c8y"
+[des-019]: DES-019_create_plan_workflow_design.md "027fb64c42bc DLID-1585cw3yt8pa"
 [des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
 [des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "404273cc3f28 DLID-ct64b13ee182"
+[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "0a26688b31c5 DLID-ct64b13ee182"

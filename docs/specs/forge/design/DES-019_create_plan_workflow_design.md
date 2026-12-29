@@ -9,44 +9,23 @@ doc_link_id: DLID-1585cw3yt8pa
 `/forge:start-plan` は設計書から実装戦略を策定し、タスクを抽出して計画書を作成するオーケストレータスキル。
 文書取得 → 実装戦略策定 → タスク抽出・分割 → 計画書作成 → AIレビュー → 人間承認の流れで動作する。
 
-### Agent への委譲 DLID-97wpyk7t2vmk
+### 委譲 DLID-97wpyk7t2vmk
 
 以下の工程を委譲する（DLID-z95x19p40s6p）:
 
-| 工程           | Agent                                                                               |
-| -------------- | ----------------------------------------------------------------------------------- |
-| 実装戦略の策定 | カスタム Agent `forge:plan-strategist`（役割・制約・手順・出力を 1 ファイルで持つ） |
-| AIレビュー     | `/forge:review`                                                                     |
+| 工程       | 委譲先          |
+| ---------- | --------------- |
+| AIレビュー | `/forge:review` |
 
 要件定義書・設計書・ルールの収集は Agent に委譲せず、オーケストレータが検索スキルを直接呼ぶ（[DES-010 §3.1][DLID-8k06jb24sm0m]）。
 
-実装戦略の策定をカスタム Agent とするのは、手順と制約を Agent の定義に固定するためである。
+**実装戦略の策定は委譲しない。オーケストレータが自分で行う**（DLID-cf9v4hahqs5p）。戦略書は、策定の後、同じオーケストレータが利用者の承認にかけ、タスクへ分解する。策定を別の Agent に委ねると、オーケストレータは、戦略の根拠（読んだ文書とコード、気づいた食い違い）を持たないまま、戦略書を直し、承認を求め、タスクを作ることになる。
 
-この Agent は、依頼に挙がった要件定義書・設計書に加えて、**関連する既存の仕様書と既存コードを読む**。既存の仕様とコードを読まなければ戦略は立てられないためである。関連する既存の仕様書の検索は Agent が行わず、オーケストレータが Phase 2 で行って依頼に載せる。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである（[DES-010 §3.1][DLID-8k06jb24sm0m]）。
+オーケストレータは、要件定義書・設計書に加えて、**関連する既存の仕様書と既存コードを読む**。既存の仕様とコードを読まなければ戦略は立てられないためである。策定の手順と戦略書の構成は、[実装戦略書の策定手順][strategy-method] が持つ。
 
-差分開発で既存実装と旧仕様を読むが、実装期間中は旧仕様を書き換えてはならない（[additive_development_spec.md §3][DLID-hx0y9yd753zt]）。Agent が書いてよいのは依頼が指す戦略書 1 ファイルだけであり、仕様書・コードの書き換えは制約として禁じる。
+差分開発で既存実装と旧仕様を読むが、実装期間中は旧仕様を書き換えてはならない（[additive_development_spec.md §3][DLID-hx0y9yd753zt]）。策定で書いてよいのは戦略書 1 ファイルだけである。
 
-### Agent との受け渡し DLID-mzg8wps2vabt
-
-一過性の依頼と終了の値は識別値を介して受け渡す（DLID-1t4eyat3jpvp）。受け渡しは [forge_agent_data_exchange_rules.md][forge-agent-data-exchange-rules] に従う。戦略書は大きくなりうるため、依頼の中身も戦略書の本文も prompt / return value に載せない。
-
-| 本書が決める事項 | 内容                                                                                                                                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 識別値           | `output_dir`（計画書と同じディレクトリ）と `feature` の 2 つ。feature ディレクトリで分離されているため、実行ごとの識別子は持たない                                                                                                   |
-| 置き場           | `output_dir`。計画書・`tasks/` と同じ場所                                                                                                                                                                                            |
-| 依頼             | `{feature}_strategy_request.json`。フィールドは `feature` / `requirement_docs`（0 件以上）/ `design_docs`（1 件以上）/ `rules_docs` / `related_spec_docs`（0 件以上）/ `existing_strategy` / `strategy_path`（パスはすべて絶対パス） |
-| 結果             | 戦略書 `{feature}_strategy.md`（Agent が直接書く）と、終了の値 `{feature}_strategy_result.json`                                                                                                                                      |
-| エラー値         | 持たない（空集合）。渡された文書が読めないのは収集直後の状態ではバグか障害が原因であり、原因ごとの値は作らない。関連仕様や既存実装が見つからないのは戦略書に明記して続ける判定事項である                                             |
-| 片付け           | 成否にかかわらず依頼と終了の値の記録を削除する。戦略書は計画書と同じライフサイクルで残す                                                                                                                                             |
-
-script は `plugins/forge/scripts/plan/strategy_exchange.py` の 1 本で、4 つのサブコマンドを持つ。本スキルと Agent の双方が呼ぶため、スキルの内側ではなく共有 script の置き場に置く。
-
-| サブコマンド   | 呼ぶ主体        | 動作                                                                                 |
-| -------------- | --------------- | ------------------------------------------------------------------------------------ |
-| `open`         | start-plan      | 依頼を組み立てて公開する。既存戦略書の有無を判定して依頼に入れ、前回の終了の値を消す |
-| `request-path` | plan-strategist | 公開済みの依頼の絶対パスだけを返す                                                   |
-| `finish`       | plan-strategist | 戦略書が書かれていることを確かめ、終了の値 `"0"` を記録する。上書きしない            |
-| `check`        | start-plan      | 終了の値が `"0"` なら戦略書のパスを返す。成否にかかわらず依頼と記録を削除する        |
+設計書・要件定義書の誤りや矛盾、設計書の記述と戦略の処置の食い違いに気づいたときは、解釈を戦略書に書いて進めず、策定を止めて利用者へ報告する。
 
 ---
 
@@ -70,13 +49,13 @@ flowchart TD
     READ --> STRATEGY_PHASE
 
     subgraph STRATEGY_PHASE["Phase 3: 実装戦略策定"]
-        OPEN["依頼を置く<br>strategy_exchange open"] --> SA["forge:plan-strategist<br>戦略書を直接書く"]
-        SA --> CHECK["成否の判定<br>strategy_exchange check"]
-        CHECK -->|"成功"| APPROVAL{"ユーザー承認?"}
-        CHECK -->|"失敗・再実行"| OPEN
-        CHECK -->|"失敗・中止"| ABORT([中止])
-        APPROVAL -->|"修正要望"| FIX["呼び出し元が戦略書を直接修正"]
-        FIX --> APPROVAL
+        METHOD["策定の手順を読む"] --> SA["orchestrator が策定し<br>戦略書を書く"]
+        SA -->|"設計の誤り・矛盾に気づいた"| STOP([止めて利用者へ報告])
+        SA --> CHECK["調査の記録を確かめる<br>check_strategy_survey"]
+        CHECK -->|"記録が欠けている"| SA
+        CHECK -->|"欠けなし"| APPROVAL{"ユーザー承認?"}
+        APPROVAL -->|"修正要望"| FIX["orchestrator が戦略書を修正し<br>変更点を示す"]
+        FIX --> CHECK
     end
 
     APPROVAL -->|"承認"| MODE_CHECK{モード?}
@@ -133,17 +112,19 @@ flowchart TD
 
 ### Phase 3: 実装戦略の策定 [MANDATORY] DLID-dnrsdv26yzjb
 
-| Step | 内容                                                                                                                                  | 実行者                |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| 3.1  | `strategy_exchange open` で依頼を置く（要件定義書・設計書・ルール文書・関連する既存の仕様書のパス。既存戦略書の有無は script が判定） | orchestrator          |
-| 3.2  | `forge:plan-strategist` を識別値（`output_dir` / `feature`）だけで起動する                                                            | forge:plan-strategist |
-| 3.3  | `strategy_exchange check` で成否を判定する                                                                                            | orchestrator          |
-| 3.4  | 戦略書のパスを提示し、ユーザー承認を取得する。修正要望は orchestrator が直接直す（Agent が書くのは 1 回だけ）                         | orchestrator          |
+| Step | 内容                                                                                                                   | 実行者       |
+| ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 3.1  | 策定の手順（[実装戦略書の策定手順][strategy-method]）を読む                                                            | orchestrator |
+| 3.2  | 手順に従って策定し、戦略書を書く。既存の戦略書があれば土台にする。設計の誤り・矛盾に気づいたら、止めて利用者へ報告する | orchestrator |
+| 3.3  | `check_strategy_survey.py` で、戦略書の「調査した範囲」が入力のすべての文書と逆引きを記録しているかを確かめる          | orchestrator |
+| 3.4  | 戦略書のパスを提示し、ユーザー承認を取得する。修正要望は orchestrator が直し、変更点を示して、3.3 をやり直す           | orchestrator |
 
 **入力**: Phase 2 で確定した設計書パス（1 件以上）・要件定義書パス（あれば）+ 計画書ルールの検索結果のルール文書パス + Phase 2 で検索した関連する既存の仕様書のパス
-**出力**: `{output_dir}/{feature}_strategy.md`（Agent が直接書く）。orchestrator が受け取るのは成否と戦略書のパスだけ
+**出力**: `{output_dir}/{feature}_strategy.md`（orchestrator が書く）
 
-戦略書の構成と判断基準は [実装戦略の原則][strategy-principles-spec] に従う。
+戦略書の判断基準は [実装戦略の原則][strategy-principles-spec] に、策定の手順と構成は [実装戦略書の策定手順][strategy-method] に従う。
+
+調査の記録の検査は `plugins/forge/scripts/plan/check_strategy_survey.py` が行う。戦略書のパスと、入力の文書のパスを受け取り、「調査した範囲」の節に、各文書のファイル名と状態（読んだ / 読めなかった）を持つ行と、逆引きの行があるかを見る。読んだことの証明ではなく、記録の欠け（読み飛ばし）を機械的に見つけるためのものである。欠けが見つかっても、検査は完了しているので終了コードは 0 で、結果は `complete` と `missing` が持つ（[script のエラー出力][plugin-script-error-output-rules]）。何も書き込まない。
 
 差分開発型（要件定義書・設計書が `feature_type: temporary-feature` を持つ）の場合、戦略書は既存実装と新仕様の不一致と、各々への処置（修正 / 削除 / 新規作成 / 統合 / 分割）を含む。要件定義書を入力に含めるのは、差分開発型かどうかの判定と新旧の突き合わせに要るためである。
 
@@ -221,9 +202,10 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 ---
 
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
+[strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "78950c4dd462 dl-2fe99w"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
-[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "60616a828da3 DLID-540ak6kxrsxp"
+[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "e6e733f3e2fd DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
 [DLID-hx0y9yd753zt]: ../../../../plugins/forge/docs/additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"

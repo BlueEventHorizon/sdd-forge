@@ -1,41 +1,39 @@
 {
-  "applied_hash": "404273cc3f286f7cc29fda95f7da39c6368c06ed6c41ffdd36cf7ab620d79aa6",
-  "content_hash": "404273cc3f286f7cc29fda95f7da39c6368c06ed6c41ffdd36cf7ab620d79aa6",
+  "applied_hash": "0a26688b31c56dfb363c4313fefc5b124274e4e18d22816fb0dc667f8226d4c7",
+  "content_hash": "0a26688b31c56dfb363c4313fefc5b124274e4e18d22816fb0dc667f8226d4c7",
   "doc_link_id": "DLID-ct64b13ee182",
   "keywords": [
-    "オーケストレータ",
-    "God-Skill",
+    "オーケストレータパターン",
+    "God-Skill 問題",
     "委譲",
     "並列実行",
     "return value",
-    "自己完結",
-    "完了処理",
+    "コンテキスト消費",
     "query スキル",
-    "文書フォーマット",
-    "入力解釈"
+    "共通完了処理フロー",
+    "start-plan",
+    "文書フォーマット"
   ],
-  "purpose": "forge の user-invocable スキルをオーケストレータとして設計し、作業を委譲する構造、データの受け渡し、完了処理、入力解釈の責務を定める要件。",
+  "purpose": "forge の user-invocable スキルをオーケストレータとして設計し、God-Skill 問題を避けるための要件（委譲、データの受け渡し、文書フォーマット、完了処理、引数解釈）を定める。",
   "summary": [
-    "God-Skill 問題（コンテキスト消費・追従精度低下・並列不可・圧縮による消失）の背景",
-    "適用対象のスキル（start-design・start-plan・start-implement・start-requirements・review）",
-    "オーケストレータは進行管理・判断分岐・対話を担い、詳細作業は委譲する",
-    "文書検索は query スキルへ Skill ツールで直接委譲し、間に Agent を挟まない",
-    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に置く",
-    "並列実行可能な構造と、return value・識別値によるデータ受け渡し",
-    "文書フォーマットの選定基準（計画書は JSON、要件定義書・設計書は Markdown）",
-    "文書生成系オーケストレーターの共通完了処理フロー（review・update-db-specs・commit）",
-    "ユーザー入力の解釈は AI が行い、引数解析用の script を作らない",
-    "スキルごとのオーケストレータ化状況とデータ受け渡し方法の表"
+    "全工程を単一コンテキストで実行する God-Skill 問題（コンテキスト消費、追従精度の低下、並列処理の不可、圧縮による消失）",
+    "オーケストレータは進行管理・判断分岐・ユーザー対話を担い、詳細作業はスキルや Agent に委譲し、文書検索は query スキルを Skill ツールで直接呼ぶ",
+    "start-plan の実装戦略の策定は委譲せず、オーケストレータ自身が行う",
+    "agent に渡す参照文書は自己完結型とし、原則 plugins/forge/docs/ に配置する",
+    "独立した工程は並列実行できる構造にし、結果は return value で返す。例外として 1 回の処理内のデータは識別値を渡して script が書いた JSON を読む",
+    "計画書は JSON、要件定義書・設計書は Markdown という文書フォーマットの選定基準",
+    "文書生成系の共通完了処理は /forge:review --files {差分ファイル} --auto、/forge:update-db-specs、/anvil:commit の順で、独立した finalize スキルは設けない",
+    "ユーザー入力の解釈は AI が直接行い、引数解析用スクリプトは作らない",
+    "review、start-design、start-plan、start-requirements、start-implement のオーケストレータ化の状況とデータの受け渡し方法"
   ],
   "tasks": [
-    "forge スキルのオーケストレータ設計",
-    "SKILL.md の委譲範囲の決定",
-    "agent 間のデータ受け渡し設計",
-    "並列実行 agent の設計",
-    "文書生成系スキルの完了処理の実装",
-    "agent 向け参照文書の作成・配置",
-    "forge が生成する文書のフォーマット選定",
-    "コマンド引数の解釈方式の設計"
+    "forge の user-invocable スキルを新規作成・改修するときのオーケストレータ設計",
+    "スキルの工程を Agent や別スキルへ委譲するか本体で行うかの判断",
+    "agent とのデータ受け渡し方式や並列実行の設計",
+    "agent に渡す参照文書の作成と配置先の決定",
+    "forge が生成・管理する文書のフォーマット（JSON / Markdown）の選定",
+    "文書生成系オーケストレータの完了処理の実装",
+    "スキルのコマンド引数の解釈方法の設計"
   ],
   "title": "REQ-001 オーケストレータパターン要件"
 }

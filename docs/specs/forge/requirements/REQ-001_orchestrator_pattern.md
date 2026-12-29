@@ -19,7 +19,7 @@ forge スキルは多くの作業工程を持つ（文書収集・分析・実�
 オーケストレータ + 委譲の構造を採るスキル:
 
 - `start-design` — 文書検索を query スキルへ、レビューを `review` へ、Skill ツールで委譲する
-- `start-plan` — 文書検索を query スキルへ、実装戦略の策定をカスタム Agent へ委譲する
+- `start-plan` — 文書検索を query スキルへ、レビューを `review` へ、Skill ツールで委譲する。実装戦略の策定は委譲せず、オーケストレータが行う。策定した主体が、戦略の根拠（読んだ文書とコード、気づいた食い違い）を持ったまま、利用者の承認とタスクの抽出を行うためである
 - `start-implement` — Agent ツールでカスタム / 汎用 Agent へ委譲し、結果を return value で収集する
 - `start-requirements` — ワークフロー文書側から query スキル・Agent へ委譲する
 - `review` — 依頼を組み立てて reviewer・evaluator（カスタム Agent）を起動し、返った所見と評価を吟味して、修正・終端判断まで進める
@@ -103,11 +103,11 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 
 ## 3. 適用対象 DLID-0wz5a4q3pg07
 
-| スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                                                       |
-| ---------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| review                                         | 済み               | reviewer・evaluator が script 経由で書いた所見と評価のパスを得て、本体が直接読み、吟味・修正する                                                                        |
-| start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（パスの一覧）。agent を起動する工程は agent の return value（`start-plan` の実装戦略の策定は、識別値で渡し、script が成否を判定する） |
-| start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す                                 |
+| スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                       |
+| ---------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| review                                         | 済み               | reviewer・evaluator が script 経由で書いた所見と評価のパスを得て、本体が直接読み、吟味・修正する                                        |
+| start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（パスの一覧）。agent を起動する工程は agent の return value                                           |
+| start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す |
 
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [DLID-z95x19p40s6p]: #オーケストレータ設計-dlid-z95x19p40s6p

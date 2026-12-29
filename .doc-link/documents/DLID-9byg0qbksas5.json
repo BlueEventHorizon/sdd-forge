@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-9byg0qbksas5",
-  "indexed_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
+  "indexed_hash": "5b31aa6ff8cf7f362b06e85c89b322589aee79b1c423499a7fe8511b8cb8d51f",
   "last_check": {
     "result": "success"
   },
@@ -44,6 +44,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-d9fpywv4txra",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-019_create_plan_workflow_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../design/DES-019_create_plan_workflow_design.md#委譲-dlid-97wpyk7t2vmk",
+      "source_section_id": null,
+      "target_doc_id": "DLID-1585cw3yt8pa",
+      "target_section_id": "DLID-97wpyk7t2vmk"
     },
     {
       "check": {
@@ -99,6 +112,19 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../requirements/REQ-001_orchestrator_pattern.md#適用対象-dlid-cf9v4hahqs5p",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ct64b13ee182",
+      "target_section_id": "DLID-cf9v4hahqs5p"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/forge/requirements/REQ-035_builtin_docs_search_spec.md",
         "result": "match",
         "scope": "docs/specs/forge/requirements"
@@ -109,9 +135,28 @@
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_method.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 10,
+      "recorded_path": "../../../../plugins/forge/docs/strategy_method.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-2fe99w",
+      "target_section_id": null
     }
   ],
   "sections": [
+    {
+      "content_hash": "0a7a1fba3629e81010cf164788d6c609dce26bc1f78e3802703b2accb40bad92",
+      "heading": "2. start-plan の実装戦略の策定を、カスタム Agent へ委譲せず、オーケストレータが行う",
+      "position": 6,
+      "section_id": "dl-5eg79r"
+    },
     {
       "content_hash": "2b6d427b35279362b6720222a9ca42782c8cf200842642ca8ce63f6630bd4a78",
       "heading": "1.3 検討した代替案",
@@ -119,10 +164,10 @@
       "section_id": "DLID-kt22z81n4t27"
     },
     {
-      "content_hash": "2e9deea7a93c84393419dee012745c7e5f7e73ceceee1f3ec7a7f44825f2949c",
-      "heading": "ADR-091 forge の決定記録",
-      "position": 0,
-      "section_id": "DLID-nw62e7j4zbar"
+      "content_hash": "35aff3549b44173e1321127b030151ff7c6aef9246bd6395aa5f5c1dbb67b75a",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-1rsfep"
     },
     {
       "content_hash": "3efa1e9ced3ae08f671ffd96d60251342b3e83c6c55364fe0759024ab9e40b45",
@@ -137,10 +182,34 @@
       "section_id": "DLID-4d5ynpb3kd0m"
     },
     {
+      "content_hash": "6411c492be05ae23a4cb146843fe19112040f2592ca1bdd4beefe4389b47e2de",
+      "heading": "2.3 検討した代替案",
+      "position": 9,
+      "section_id": "dl-j0x2v9"
+    },
+    {
       "content_hash": "aaf6f34fe24fe5d089161b9f2ef8b57f458671da6b77fed3ffb872cc56c5a48a",
       "heading": "1.2 決定",
       "position": 3,
       "section_id": "DLID-xpjcrcmwf6aj"
+    },
+    {
+      "content_hash": "b56ff6ff86ae6d86934182f4205673e5437d2b3f322f687d4ceada5db62a22a9",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-mtg7ma"
+    },
+    {
+      "content_hash": "c98f3dfc1006a1dacad5da8a09e1a2ccf9d5fcee235d3a8c2d4612a064e1bcb8",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-13689t"
+    },
+    {
+      "content_hash": "d22fae2f3cff4ed08e7ffa97e3dc5e0ed5c74045c6cdedeb9534011ffd83e50f",
+      "heading": "ADR-091 forge の決定記録",
+      "position": 0,
+      "section_id": "DLID-nw62e7j4zbar"
     },
     {
       "content_hash": "f85f993fb3fbaa2fe458f8bcfe2f4445ab064a04d2444a36e97dc5219438128a",

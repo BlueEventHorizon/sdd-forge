@@ -18,7 +18,7 @@ ADR ライターは、3 つの部品からなる。
 - カスタム Agent `adr-writer`: 隔離した context で、依頼を吟味し、ADR ファイルへ記載する
 - 受け渡しの script `adr_exchange.py`: 識別値の生成、依頼の公開、判定の記録、後始末を行う
 
-構成は `start-plan`（SKILL）と `plan-strategist`（カスタム Agent）の先例（[DES-019][des-019]）に倣う。呼び出し元と Agent の間で運ぶのは識別値だけで、依頼の中身は script が公開したファイルを Agent が読み、判定は script が記録する。
+呼び出し元と Agent の間で運ぶのは識別値だけで、依頼の中身は script が公開したファイルを Agent が読み、判定は script が記録する。
 
 ADR は、feature ごとに 1 つの ADR ファイルへ、すべて書く。決定ごとにファイルを分けない。
 
@@ -79,7 +79,7 @@ ADR の判断を、設計と同じ context で行うと、設計の途中経過�
 
 #### 入口を SKILL にする理由 DLID-k7bvbds56vfg
 
-Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・`reviewer` と同じ）。呼び出し元が複数（利用者の直接起動、`start-design`）あっても、依頼の形と完了処理を、入口 1 か所に保つ。
+Agent は単独で起動できず、SKILL 経由になる（`reviewer`・`executor` と同じ）。呼び出し元が複数（利用者の直接起動、`start-design`）あっても、依頼の形と完了処理を、入口 1 か所に保つ。
 
 #### feature ごとに 1 つの ADR ファイルへ書く DLID-j8ws7xdq02yy
 
@@ -89,7 +89,7 @@ Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
-置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。先例の `plan-strategist` も、戦略書を直接書く。
+置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。
 
 節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md §7][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
 
@@ -322,14 +322,13 @@ sequenceDiagram
 
 ## 5. 使用する既存コンポーネント DLID-c38fbs9k94gk
 
-| コンポーネント            | ファイルパス                                                                                 | 用途                                               |
-| ------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 受け渡しの型の先例        | `plugins/forge/scripts/plan/strategy_exchange.py`、`plugins/forge/agents/plan-strategist.md` | `open` / `request-path` / `finish` / `check` の型  |
-| 出力先の解決              | `plugins/forge/skills/doc-structure/SKILL.md`                                                | 文書種別 `adr` の出力先、宣言が無い場合の引き継ぎ  |
-| 採番                      | `plugins/forge/skills/next-spec-id/SKILL.md`                                                 | ADR ファイルの番号。`ADR`・共有 `ADR,DES`          |
-| Agent の frontmatter 検査 | `lint/lint_agent_frontmatter.py`（lint）                                                     | tools の allowlist の回帰検査                      |
-| ADR の参照と書式の検査    | `lint/lint_adr.py`（lint）                                                                   | `adr/` 配下の ADR ファイルを `rglob` で走査する    |
-| ADR のレビュー観点        | `plugins/forge/docs/criteria/review_criteria_design.md`                                      | `target_files` に ADR が含まれる場合の「ADR 運用」 |
+| コンポーネント            | ファイルパス                                            | 用途                                               |
+| ------------------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| 出力先の解決              | `plugins/forge/skills/doc-structure/SKILL.md`           | 文書種別 `adr` の出力先、宣言が無い場合の引き継ぎ  |
+| 採番                      | `plugins/forge/skills/next-spec-id/SKILL.md`            | ADR ファイルの番号。`ADR`・共有 `ADR,DES`          |
+| Agent の frontmatter 検査 | `lint/lint_agent_frontmatter.py`（lint）                | tools の allowlist の回帰検査                      |
+| ADR の参照と書式の検査    | `lint/lint_adr.py`（lint）                              | `adr/` 配下の ADR ファイルを `rglob` で走査する    |
+| ADR のレビュー観点        | `plugins/forge/docs/criteria/review_criteria_design.md` | `target_files` に ADR が含まれる場合の「ADR 運用」 |
 
 ## 6. テスト設計 DLID-t44kffx8ndn2
 
@@ -358,7 +357,6 @@ sequenceDiagram
 該当なし。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "fbe6842a4ed6 DLID-1585cw3yt8pa"
 [des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
 [req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
 [DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"

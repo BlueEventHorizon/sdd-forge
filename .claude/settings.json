@@ -179,9 +179,8 @@
       "Skill(review)",
 
       "Bash(touch *)",
-      "Bash(open *)"
-    ],
-    "ask": [
+      "Bash(open *)",
+
       "Bash(git mv *)",
       "Bash(git push *)",
       "Bash(git checkout *)",
@@ -199,13 +198,19 @@
       "Bash(cp *)",
       "Bash(mv *)",
       "Bash(mkdir *)"
-    ]
+    ],
+    "ask": []
   },
   "hooks": {
     "Stop": [
       {
         "matcher": "",
-        "hooks": []
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"処理が完了しました\" with title \"Claude Code\" sound name \"Glass\"'"
+          }
+        ]
       }
     ],
     "Notification": [

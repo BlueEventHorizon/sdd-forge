@@ -1,0 +1,237 @@
+{
+  "doc_link_id": "dl-2fe99w",
+  "indexed_hash": "78950c4dd462cfabc45afcebe6135aedc2fa9fe37d7173adba70da53ed181005",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "plugins/forge/docs/strategy_method.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-p13gsmchs01j"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-hx0y9yd753zt"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-hqaw0262vj18"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "strategy_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "strategy_principles_spec.md#実装戦略書の定義-dlid-1q1x4fbdgmf6",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "DLID-1q1x4fbdgmf6"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "strategy_principles_spec.md#差分開発で最も難しいこと-dlid-jzfkn19jkack",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "DLID-jzfkn19jkack"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "strategy_principles_spec.md#手順で縛らない-dlid-xqv8kaw9twzn",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "DLID-xqv8kaw9twzn"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "strategy_principles_spec.md#対象は実装であって旧仕様の文書ではない-dlid-0g84f9zw6dkw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "DLID-0g84f9zw6dkw"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "strategy_principles_spec.md#追加開発ワークフローとの関係-dlid-x4sk8dy3bxgq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "DLID-x4sk8dy3bxgq"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "006520e1f860a6f8e5112397dc9f165e03b9e60d4b901dc30c22c755585f544a",
+      "heading": "3. 入力の誤りと矛盾に気づいたとき [CRITICAL]",
+      "position": 15,
+      "section_id": "dl-jzx0z2"
+    },
+    {
+      "content_hash": "00b8fc2948d66a15db126fe160862a564510109fdc6a6aca6635662fd52d396a",
+      "heading": "Step 4. アプローチを選ぶ",
+      "position": 12,
+      "section_id": "dl-vyzapv"
+    },
+    {
+      "content_hash": "0d3032f32a9ab2bbb9710a059306ee370015489bc3943705ba76f9c0cfc61b18",
+      "heading": "Step 6. プロジェクト固有のルールを適用する",
+      "position": 14,
+      "section_id": "dl-qrft3e"
+    },
+    {
+      "content_hash": "11d09e34f04dc7fb851e09b1b878184b910f811a0fa98f3715cc8688834e27ed",
+      "heading": "1. 入力",
+      "position": 1,
+      "section_id": "dl-bpyrm7"
+    },
+    {
+      "content_hash": "14ced603d2b747478ed75824f39caa7e17cd8a8de63742ffffd7f37e3c7c126e",
+      "heading": "2. 手順",
+      "position": 2,
+      "section_id": "dl-gktwmw"
+    },
+    {
+      "content_hash": "19fae72d97b16ceba29ea981367f98384f03e0fc7ae95d8bba9e92aa6d1e0cba",
+      "heading": "Step 5. フェーズに分ける",
+      "position": 13,
+      "section_id": "dl-c7dx7p"
+    },
+    {
+      "content_hash": "2bb3d0cba792eea37a76363e9a4b2065c308088579db1044ac98633e3d316922",
+      "heading": "処置の決定",
+      "position": 9,
+      "section_id": "dl-jba2xf"
+    },
+    {
+      "content_hash": "60d519f56641bdfe2bd7328c04b4cf57a061d20d72be3fc562a8d6f4ec4fb989",
+      "heading": "関連する既存の仕様書とルール文書",
+      "position": 5,
+      "section_id": "dl-0r02rd"
+    },
+    {
+      "content_hash": "617c02ce530a1fb4769e745c16f653cdb2fc0a933f251cb97b2ec2a78906cc64",
+      "heading": "要件定義書と設計書",
+      "position": 4,
+      "section_id": "dl-cn3edv"
+    },
+    {
+      "content_hash": "90d1ec9804748438f6323b3d18353c57b1f7b9e91748e46cd68b14878eee79bb",
+      "heading": "実装戦略書の策定手順",
+      "position": 0,
+      "section_id": "dl-va5tqs"
+    },
+    {
+      "content_hash": "985232fc7d94248d89bc42e57a3650dac4a435302f6faddb5c0c45617af0fdcd",
+      "heading": "Step 3. リスクを分析する",
+      "position": 11,
+      "section_id": "dl-waep3j"
+    },
+    {
+      "content_hash": "989bcbc1af5bb5cf0130cd8c082b5d9fdd919de67971a2efae9fef03074f6565",
+      "heading": "4. 戦略書の構成",
+      "position": 16,
+      "section_id": "dl-mthbs2"
+    },
+    {
+      "content_hash": "a2d8fe98ae973caf518e7553f08d3e859898f4244eb3215d0bc4e9455a1efe3d",
+      "heading": "Step 1. 読むべきものをすべて読む",
+      "position": 3,
+      "section_id": "dl-v0t740"
+    },
+    {
+      "content_hash": "aaf1d7bd27b53fbfd44bd55cdebb90726e845a8ea2833a553b606ba22f8dc8fc",
+      "heading": "旧実装を残す必要があるかの判定",
+      "position": 10,
+      "section_id": "dl-cc624f"
+    },
+    {
+      "content_hash": "bc99cba2d5e249e096928ae7998acb5483f995704ef565e158b525ec8167a9ae",
+      "heading": "Step 2. 既存実装との不一致を分析する",
+      "position": 7,
+      "section_id": "dl-4dszsk"
+    },
+    {
+      "content_hash": "cd16e0690d6ae989652adfc50ddb6563009ff2ee536394387a932b88152e4bb5",
+      "heading": "既存コード",
+      "position": 6,
+      "section_id": "dl-79tmh1"
+    },
+    {
+      "content_hash": "e40e68266670affd035c7f16417b56c88480194ac6809867f2af6bb6b4a46dbb",
+      "heading": "不一致の洗い出し",
+      "position": 8,
+      "section_id": "dl-8h2ra9"
+    },
+    {
+      "content_hash": "f43da2bc0329973bbfc9858c93384c5079fa06639e294b7b60d5f5876e648016",
+      "heading": "5. 策定後の変更",
+      "position": 17,
+      "section_id": "dl-c37ve5"
+    }
+  ]
+}

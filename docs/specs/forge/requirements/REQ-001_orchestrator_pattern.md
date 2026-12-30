@@ -106,7 +106,7 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 | スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                       |
 | ---------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
 | review                                         | 済み               | reviewer・evaluator が script 経由で書いた所見と評価のパスを得て、本体が直接読み、吟味・修正する                                        |
-| start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（パスの一覧）。agent を起動する工程は agent の return value                                           |
+| start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（関連する文書とセクションの DLID の一覧）。agent を起動する工程は agent の return value               |
 | start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す |
 
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"

@@ -23,8 +23,8 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 | Skill 名                 | 役割                                                             | category                       | user-invocable |
 | ------------------------ | ---------------------------------------------------------------- | ------------------------------ | -------------- |
-| `/forge:query-db-rules`  | ルール文書を検索しパスリストを返す                               | rules                          | true           |
-| `/forge:query-db-specs`  | 仕様文書を検索しパスリストを返す                                 | specs                          | true           |
+| `/forge:query-db-rules`  | ルール文書を検索し、関連する文書とセクションを DLID で返す       | rules                          | true           |
+| `/forge:query-db-specs`  | 仕様文書を検索し、関連する文書とセクションを DLID で返す         | specs                          | true           |
 | `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                         | rules                          | true           |
 | `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                           | specs                          | true           |
 | `/forge:update-db-links` | 参照を検査し、title の記入・アンカーと表示名の節番号の修正を行う | specs または rules（必須引数） | true           |
@@ -65,9 +65,11 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 出力契約 DLID-hd1qxqjh75zb
 
-応答の先頭は `Required documents:` 形式のパスリスト（プロジェクトルート相対）。この形式は script が構築し、
-SKILL は自分で組み立てない（DLID-0s750xdjzg2m、DLID-0yq52qcna3hd、DLID-n8d8fqs0gzgd）。
-この形式は検索基盤によらない（[REQ-014 後方互換性][DLID-0yq52qcna3hd]）。
+応答の先頭は `Related documents:` 形式の一覧である。文書ごとに、文書 ID・関連の強さ・関連理由と、関連するセクションのセクション ID・見出しを持つ。文書のパスは持たない。この形式は script が構築し、
+SKILL は自分で組み立てない（DLID-0s750xdjzg2m、DLID-n8d8fqs0gzgd）。
+この形式は検索基盤によらない。形式の詳細は [DES-057 §4.5][DLID-hf2cgt2ddzbz] が定める。
+
+呼び出し側は、読みたい文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得る。SKILL は、関連の強さでもセクションの有無でも絞らない。
 
 ### SKILL 契約 [MANDATORY] DLID-t4aqg7pynjpc
 
@@ -131,16 +133,15 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
-[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "69a589316bd3 DLID-5k6jt9qvf60d"
-[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "fdd6a6d42e50 DLID-0nfgax46wehg"
-[DLID-0yq52qcna3hd]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
+[des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "3dbce923f899 DLID-5k6jt9qvf60d"
+[req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "4744fcbbc979 DLID-0nfgax46wehg"
 [des-061]: DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [DLID-50yw6mv11h2t]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t "1158318d54f4 DLID-50yw6mv11h2t"
 [DLID-k5s5ny1z97qm]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm "6d510d6c514a DLID-k5s5ny1z97qm"
 [dl-tetrc9]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9 "0dcff76e881c dl-tetrc9"
-[dl-0sxvn7]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7 "b94af3b10bb4 dl-0sxvn7"
-[DLID-nhftacn954zk]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk "68aa04b08393 DLID-nhftacn954zk"
-[DLID-hf2cgt2ddzbz]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz "588758697604 DLID-hf2cgt2ddzbz"
+[dl-0sxvn7]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7 "417f0d42774b dl-0sxvn7"
+[DLID-nhftacn954zk]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk "8fc9b8080973 DLID-nhftacn954zk"
+[DLID-hf2cgt2ddzbz]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz "1bb8b17d96ae DLID-hf2cgt2ddzbz"
 [DLID-3b5hjten57kb]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#44-未整備時の索引整備-dlid-3b5hjten57kb "9c3f57a40a56 DLID-3b5hjten57kb"
 [DLID-yq768xtzc2j6]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#22-doc-link-の可用性は起動できるかだけで決まる-dlid-yq768xtzc2j6 "5e1514fcbc5e DLID-yq768xtzc2j6"
-[DLID-x2yyy7vdk5y6]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#43-応答の扱い-dlid-x2yyy7vdk5y6 "01f6ceee5cf2 DLID-x2yyy7vdk5y6"
+[DLID-x2yyy7vdk5y6]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#43-応答の扱い-dlid-x2yyy7vdk5y6 "e8b5767985b1 DLID-x2yyy7vdk5y6"

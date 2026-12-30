@@ -65,10 +65,10 @@ class PublishUnitsTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def add_unit(self, owned, references=None):
+    def add_unit(self, owned, reference_ids=None):
         args = [str(self.root), self.rid, "--owned", *owned]
-        if references:
-            args += ["--references", *references]
+        if reference_ids:
+            args += ["--reference-ids", *reference_ids]
         code, _ = run(ADD, *args)
         self.assertEqual(code, 0)
 
@@ -118,7 +118,7 @@ class PublishUnitsTest(unittest.TestCase):
         self.assertEqual(self.request_dirs(), [])
 
     def test_publishes_all_units_and_roster(self):
-        self.add_unit([self.files[0]], [self.files[2]])
+        self.add_unit([self.files[0]], ["dl-sec001"])
         self.add_unit([self.files[1], self.files[2]])
         code, payload = self.publish()
         self.assertEqual(code, 0)
@@ -148,8 +148,19 @@ class PublishUnitsTest(unittest.TestCase):
         self.assertFalse((self.dir / "roster_draft.json").exists())
         first = self.request(ids[0])
         self.assertEqual(first["targets"], [{"paths": [self.files[0]]}])
-        self.assertEqual(first["references"], [self.files[2]])
-        self.assertNotIn("references", self.request(ids[1]))
+        self.assertEqual(first["reference_ids"], ["dl-sec001"])
+        self.assertNotIn("references", first)
+        self.assertEqual(set(self.request(ids[1])), {"targets", "focus", "scope"})
+
+    def test_reference_ids_are_carried_into_each_request(self):
+        self.add_unit([self.files[0]], ["dl-sec001", "DLID-doc0001"])
+        self.add_unit([self.files[1], self.files[2]])
+        code, payload = self.publish()
+        self.assertEqual(code, 0)
+        ids = [u["review_id"] for u in payload["units"]]
+        first, second = self.request(ids[0]), self.request(ids[1])
+        self.assertEqual(first["reference_ids"], ["dl-sec001", "DLID-doc0001"])
+        self.assertNotIn("reference_ids", second)
 
     def test_overlapping_owned_is_allowed(self):
         self.add_unit([self.files[0], self.files[1]])

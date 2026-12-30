@@ -1,38 +1,37 @@
 {
-  "applied_hash": "289a258439b011e380464ede915a8505d4642668e2fff73769d53edc4a40a0f3",
-  "content_hash": "289a258439b011e380464ede915a8505d4642668e2fff73769d53edc4a40a0f3",
+  "applied_hash": "1b2838675bd419620189bf1023d954b700652236cbd38f53035e08117484ad03",
+  "content_hash": "1b2838675bd419620189bf1023d954b700652236cbd38f53035e08117484ad03",
   "doc_link_id": "DLID-5vrs9fnet7de",
   "keywords": [
-    "review 機構",
-    "共通契約",
+    "review 本体",
+    "evaluator",
     "review_id",
     "round_number",
     "finding_id",
-    "終了の値",
-    "分割実行",
-    "持ち分",
+    "retains_context",
     "disposition",
-    "retains_context"
+    "flawed_premise",
+    "分割実行",
+    "終了の値"
   ],
-  "purpose": "review 機構の共通契約を定める。レビューの進み方、対象の単位への分割と統合、agent との受け渡し、finding_id の採番、終了の値、本体の仕事、依頼・結果のデータ構造を規定する。",
+  "purpose": "review 本体と reviewer/evaluator agent の共通契約（レビューの進み方、単位への分割と統合、受け渡し、finding_id の採番、書き出しと終了の値、本体の仕事、データ構造）を定める要件定義書。",
   "summary": [
-    "対象を単位に分け、単位ごとに独立した reviewer と evaluator の往復を回し、結果を統合する分割実行",
-    "review_id と round_number だけを agent へ渡し、script が書いた JSON を絶対パスで直接読む受け渡し",
-    "finding_id は script が単位内で連番採番し、reviewer と evaluator が連番を分け合う",
-    "終了の値（文字列 \"0\" とエラー値）で成否を表し、書けない異常終了を扱う",
-    "全 finding_id がいずれかの evaluation に紐づくことを書く時点で保証する",
-    "review 本体の仕事、retains_context による分岐、終端条件、flawed_premise を自動修正しない規定",
-    "持ち分と参照用の文書、関連文書の検索、大きい単位の割り方、全対象を覆う検証",
-    "依頼・結果・finding・evaluation の構成と disposition・severity・confidence の値",
-    "パスと位置の表記、残る見落としの既知の限界、検証方法、エラーケース"
+    "review_id と round_number だけを運び、依頼は script が組み立てて公開し、agent はパスを得て JSON を直接読む受け渡しの契約",
+    "finding_id は script が単位内で 1 本の連番として採番し、reviewer と evaluator が分け合う",
+    "判断を確定させてから書き出し、終了の値で成否を表し、全 finding_id が evaluation に紐づくことを書く時点で保証する",
+    "review 本体が最終決定者としてレビューを進行させ、retains_context を得て分岐する",
+    "対応を要するものが尽きるか利用者が終えると決めたときに終端し、flawed_premise は自動修正の対象にしない",
+    "大きな対象は持ち分と関連文書の単位に分け、独立した reviewer と evaluator の往復として回し、持ち分を全文読む",
+    "全対象がいずれかの単位の持ち分になることを script が検証し、所見と評価は全単位を合わせて吟味・提示・修正・終端判断する",
+    "依頼・結果・finding・evaluation の JSON 構成、disposition・severity・confidence の値、絶対パスと位置の表記",
+    "分割実行の検証方法、残る見落としの既知の限界、エラーケース"
   ],
   "tasks": [
-    "review 本体（review SKILL）の設計・実装・修正",
-    "reviewer agent・evaluator agent の定義の作成・修正",
-    "レビュー依頼・所見・評価の JSON を読み書きする script の実装",
-    "レビュー対象の単位分割と関連文書検索の設計",
-    "finding_id の採番や終了の値の処理の実装・検証",
-    "review 機構の要件定義書・設計書のレビューと整合確認"
+    "review SKILL（review 本体）の設計・実装・改修",
+    "reviewer/evaluator agent の受け渡し・書き出し・終了の値の実装や変更",
+    "分割実行（単位の分割、関連文書の検索、結果の統合）の設計・検証",
+    "依頼・所見・評価の JSON 構造を扱う script の実装・テスト",
+    "review のレビュー終端・失敗時の扱いの確認"
   ],
   "title": "REQ-029 review 機構の共通契約 要件定義書"
 }

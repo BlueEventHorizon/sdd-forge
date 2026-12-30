@@ -59,7 +59,9 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 3.2 収集結果の受け渡し DLID-x938ggdm1j1v
 
-create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（文書のパスの一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
+create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（関連する文書とセクションを DLID で示す一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
+
+検索結果はパスを持たない。オーケストレータは、読む文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得て、その範囲を読む。関連するかもしれないと返された文書は、オーケストレータが読んで、要るものだけを使う。
 
 return value の形式（例）:
 
@@ -88,9 +90,9 @@ sequenceDiagram
     participant C as 既存コード収集 agent
 
     O->>S: 仕様書を検索
-    S-->>O: 仕様書のパスの一覧
+    S-->>O: 仕様書の文書・セクションの DLID の一覧
     O->>R: ルールを検索
-    R-->>O: ルールのパスの一覧
+    R-->>O: ルールの文書・セクションの DLID の一覧
     opt 既存コードを探索するモード
         O->>C: code 探索を委譲
         C->>C: Grep/Glob で探索
@@ -120,11 +122,11 @@ sequenceDiagram
 ### ✅ コンテキスト収集完了
 
 **specs (N件)**
-- `specs/login/requirements/login_spec.md` — ログイン機能の要件定義書
-- `specs/login/design/login_design.md` — 既存設計書
+- DLID-xxxxxxxxxxxx [yes] ログイン機能の要件定義書
+- DLID-yyyyyyyyyyyy [maybe] 既存設計書
 
 **rules (N件)**
-- `rules/design_workflow.md` — 設計書作成ワークフロー
+- DLID-zzzzzzzzzzzz [yes] 設計書作成ワークフロー
 
 **code (N件)**
 - `src/auth/LoginService.swift` — ログイン処理の既存実装
@@ -228,9 +230,9 @@ sequenceDiagram
 
     Note over O: reverse-engineering モード
     O->>R: ルールを検索
-    R-->>O: ルールのパスの一覧
+    R-->>O: ルールの文書・セクションの DLID の一覧
     O->>S: 既存の仕様書を検索
-    S-->>O: 仕様書のパスの一覧
+    S-->>O: 仕様書の文書・セクションの DLID の一覧
     O->>C: code 探索（ソースコード）
     C-->>O: return value（ソースコードリスト）
 ```
@@ -254,8 +256,8 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - フェーズ間の中間成果物を複数 worker で共有する必要がない（収集結果は main AI コンテキストに保持し、成果物は出力先ディレクトリへ直接書き出す）
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
-[des-018]: DES-018_create_design_workflow_design.md "26df249f8303 DLID-zfh5q9h29c8y"
-[des-019]: DES-019_create_plan_workflow_design.md "027fb64c42bc DLID-1585cw3yt8pa"
+[des-018]: DES-018_create_design_workflow_design.md "57b0e58f120c DLID-zfh5q9h29c8y"
+[des-019]: DES-019_create_plan_workflow_design.md "4f0ac26c3799 DLID-1585cw3yt8pa"
 [des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
 [des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "0a26688b31c5 DLID-ct64b13ee182"
+[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "5566292b74ab DLID-ct64b13ee182"

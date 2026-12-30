@@ -1,39 +1,38 @@
 {
-  "applied_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
-  "content_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
+  "applied_hash": "b38ea94c4ee98b8d7311b19597810fdd6ed91e781408c927e4cad7fe3e2f96e1",
+  "content_hash": "b38ea94c4ee98b8d7311b19597810fdd6ed91e781408c927e4cad7fe3e2f96e1",
   "doc_link_id": "DLID-rx0jy7wbtg59",
   "keywords": [
     "UX/UI デザイン",
+    "start-uxui-design",
     "Design Intent",
     "デザイントークン",
     "コンポーネント視覚仕様",
+    "HIG",
     "provocation",
     "署名要素",
-    "ブランドの緊張軸",
-    "UX 自己評価",
-    "start-uxui-design",
-    "HIG"
+    "Distinctiveness",
+    "design_philosophy.md"
   ],
-  "purpose": "要件定義書から UX/UI デザインを創造する Phase 1-6 のワークフローを定める。Design Intent の取得、デザイントークン設計、コンポーネント視覚設計、UX 自己評価、文書生成までの手順と判断基準を示す。",
+  "purpose": "要件定義書の画面仕様から、デザイントークン・コンポーネント視覚仕様・UX 評価を創造する start-uxui-design の UX/UI デザインワークフロー（Phase 1-6）を定める",
   "summary": [
-    "本スキルの位置づけ（start-requirements と start-design の間）と、入力・出力の定義",
-    "コンテキスト管理。常駐の design_philosophy.md と、query-forge-rules 経由の Phase 別知識取得",
-    "Phase 1: 要件定義書の取得、情報整理、参考デザイン収集、ルール文書の取得",
-    "Phase 2.0: Design Intent の取得優先順、構造（design_intent）、ユーザー確認、保持方法",
-    "Phase 2: 性格分析、ブランドの緊張軸、参照文化、provocation、方向性の提案と確定。Design Intent による発動条件の分岐",
-    "Phase 3: カラー・タイポグラフィ・スペーシング・角丸・シャドウの設計、署名ルールのトークン化、品質検証",
-    "Phase 4: ASCII アートからの視覚仕様への変換、命名、iOS / macOS の状態定義、UX ノート、署名要素の配置確認",
-    "Phase 5: Norman・Rams・HIG のチェックと Distinctiveness / Memorability の評価、評価サマリー",
-    "Phase 6: 文書生成、/forge:review、/forge:update-db-specs、/anvil:commit、完了案内",
-    "対話の基本原則（発散→選択→具体化、凡庸な既定値への後退禁止）とアンチパターン"
+    "start-requirements と start-design の間に位置し、要件定義書を入力とする。Figma デザインがある場合は from-figma モードでの要件抽出に進み、知識ベースは query-forge-rules で Phase 別に取得する",
+    "Phase 1 で要件定義書・参考デザイン・ルール文書を読み込み、要件定義書が無ければスキルを終了する",
+    "Phase 2.0 で Design Intent を確定し、distinctiveness.importance と signature_required により後続の処理の実行・SKIP が分岐する",
+    "Phase 2 で性格分析・緊張軸・参照文化・provocation の発散を経て、デザイン方向性を確定する",
+    "Phase 3 でカラー（Light / Dark）・タイポグラフィ・8pt グリッドのスペーシング・角丸・シャドウ・署名ルールのトークンを設計し検証する",
+    "Phase 4 で ASCII アートを HIG 準拠の視覚仕様へ変換し、コンポーネントの命名・状態・UX ノート・署名要素を定める",
+    "Phase 5 で Norman 3 層・Rams・HIG / Nielsen / Gestalt・Distinctiveness / Memorability の観点から自己評価する",
+    "Phase 6 でデザイントークン文書・UI コンポーネント一覧文書・UX 評価サマリーを生成し、レビュー・ToC 更新・commit/push 確認・完了案内を行う",
+    "対話は consult の新規作成に従い、視覚的提示・根拠の明示・段階的提示・凡庸な既定値への後退禁止を原則とし、アンチパターンを列挙する"
   ],
   "tasks": [
     "要件定義書からビジュアルデザインを創造する",
-    "デザイントークンを設計する",
-    "UI コンポーネントの視覚仕様を定義する",
-    "Design Intent を確定する",
-    "UX 自己評価を実施する",
-    "start-uxui-design スキルを実行・改訂する"
+    "デザイントークン（色・タイポグラフィ・スペーシング・角丸・シャドウ）を設計する",
+    "ASCII アートの画面仕様から UI コンポーネントの視覚仕様を定義する",
+    "Design Intent を確定しデザイン方向性を決める",
+    "作成したデザインシステムの UX を自己評価する",
+    "start-uxui-design スキルを実行・改修する"
   ],
   "title": "UX/UI デザイン創造ワークフロー"
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-zfh5q9h29c8y",
-  "indexed_hash": "26df249f8303a03a4894f9f9ceae708d2b37405192138a562d8281f142918a21",
+  "indexed_hash": "57b0e58f120cd32798e1ef2c0b8a15057dc669e031a120cf4d79a761f67223ce",
   "last_check": {
     "result": "success"
   },
@@ -53,12 +53,6 @@
       "section_id": "DLID-s04c2xfmj5wg"
     },
     {
-      "content_hash": "47660c818066016aec1cf96124d7c08512b250b3089bcafaee30bda462796ca5",
-      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-p687k8559rm5"
-    },
-    {
       "content_hash": "4cf36e43da208b1941a10ea1aa209135637b88aa85ff819aba6826c7d4936677",
       "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
       "position": 11,
@@ -83,16 +77,22 @@
       "section_id": "DLID-ne34jaxpqn0q"
     },
     {
-      "content_hash": "6d6c9e36680211efad3ff6d041390422e24bbdc6d77e1d40221032ff2813d48e",
-      "heading": "Phase 1: 入力の収集",
-      "position": 5,
-      "section_id": "DLID-f0z1e8ngeqnj"
+      "content_hash": "6d9bd164ead2cfa32a3e255b2896faaab3dad47bc4f241d119ff6dd0496f8659",
+      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-p687k8559rm5"
     },
     {
       "content_hash": "7406cda4c68352e36c02b7e8bea31adba4db05a8174dc21ccc86ccd2eeb63d3f",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-cscqnnsf7aaq"
+    },
+    {
+      "content_hash": "7a68c537d6d40302b4bcc9b3401ff19fbd8896ffb597abe7885de526773b5867",
+      "heading": "3. フェーズ詳細",
+      "position": 3,
+      "section_id": "DLID-9gr40fe33k3q"
     },
     {
       "content_hash": "7edd65310f308ecd223f8bc6ee5143d96f27e4b917406541dc9751329f98973b",
@@ -131,16 +131,16 @@
       "section_id": "DLID-j81rapws0gk5"
     },
     {
-      "content_hash": "d5f8969bb2219a7a06b9620782e15e2a75fe4ea314fabfcf215c227854c8c731",
-      "heading": "3. フェーズ詳細",
-      "position": 3,
-      "section_id": "DLID-9gr40fe33k3q"
-    },
-    {
       "content_hash": "d96d67297190b909c84e7aaac59382e73d9b3e3d51e94db97021bb02a39a4aa7",
       "heading": "既存の実装・設計パターンの活用 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-0yks7kkbwzw2"
+    },
+    {
+      "content_hash": "dd3b1304c7c062ccdcd9e8b94647d31c4fae4159a51047d22a6505a03a072615",
+      "heading": "Phase 1: 入力の収集",
+      "position": 5,
+      "section_id": "DLID-f0z1e8ngeqnj"
     },
     {
       "content_hash": "dee167b6dc7a378535093dd715459750ff18868fac004bc9063eb878ad4c68b6",

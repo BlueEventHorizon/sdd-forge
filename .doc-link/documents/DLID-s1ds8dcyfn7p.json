@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-s1ds8dcyfn7p",
-  "indexed_hash": "b6be1f5c47c13bcd307149eb9bcfd420e887e158359ef274b33907684b2ecbf1",
+  "indexed_hash": "fa9a36d7e0c6d3580809ed2ef43bdb15cb72035e2b440a9e64cae554a0a8dff5",
   "last_check": {
     "result": "success"
   },
@@ -104,24 +104,6 @@
       "section_id": "DLID-5t4zehyzcgv3"
     },
     {
-      "content_hash": "2a9a106d92fa2b429196a36a5700ace6410c6241a258a6414aafe509099700a4",
-      "heading": "reverse-engineering のコンテキスト収集シーケンス",
-      "position": 20,
-      "section_id": "DLID-57hsvrr9bw30"
-    },
-    {
-      "content_hash": "2bbd9a8041b546a7f49e55bcf151440040837e21af5e9ff095111ef54bac5ddf",
-      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
-      "position": 0,
-      "section_id": "DLID-dr1pscmyyp6b"
-    },
-    {
-      "content_hash": "3677179bbae5ca03dbcfbc08697c7e529172a64863158f08c26625453e3f6ac0",
-      "heading": "4.3 start-requirements",
-      "position": 18,
-      "section_id": "DLID-nrgfa8zy309t"
-    },
-    {
       "content_hash": "37147952296914a99ead5743d42c4e298da8846a23317dbc2ef0cb1bb216cc29",
       "heading": "インライン prompt による自己完結性の確保",
       "position": 9,
@@ -134,16 +116,28 @@
       "section_id": "DLID-a7qcmtpn4jjb"
     },
     {
+      "content_hash": "4c758f6e46f14b6cc01199be8350ba6f605d4d5a95a892c93ecfd677a5adee55",
+      "heading": "reverse-engineering のコンテキスト収集シーケンス",
+      "position": 20,
+      "section_id": "DLID-57hsvrr9bw30"
+    },
+    {
       "content_hash": "514d1dc54d4e006aa30416e0c662b49857bebe5f52ec0e85fb02aaf2f33365a1",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-rv94hqqtj274"
     },
     {
-      "content_hash": "55a2c575f692a2e7315f18252bee7930ed8644d515196ff02f71171f05fe2fa6",
+      "content_hash": "569315f27b07430fdf2d4aa4ee45662046ac546831850e614f9a44a9d74341b2",
       "heading": "3.5 失敗時の扱いと表示",
       "position": 11,
       "section_id": "DLID-ecx9m53ymvs3"
+    },
+    {
+      "content_hash": "593317aac2b0ddd11dadf80b8ae19bbe18f00961e1cc01de4255cadc791bef10",
+      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
+      "position": 0,
+      "section_id": "DLID-dr1pscmyyp6b"
     },
     {
       "content_hash": "65063d81d84f08838e84d5efbee45935cb02790e0babd3993f92a8c62c4091da",
@@ -152,10 +146,16 @@
       "section_id": "DLID-7r2d232cbg8r"
     },
     {
-      "content_hash": "753eb20cc13d9e15310ad50a298186bcef1f4f90b075174fb873f372a3c42433",
-      "heading": "4. スキル別設計",
-      "position": 12,
-      "section_id": "DLID-jsc1res7bbed"
+      "content_hash": "6d3325a08582ff03e5742a72f1fa8960bc07a93e93a77b46c11a9a9a03321d99",
+      "heading": "3.2 収集結果の受け渡し",
+      "position": 7,
+      "section_id": "DLID-x938ggdm1j1v"
+    },
+    {
+      "content_hash": "6f1f55c1a50b05ed790da9ded951b5054f2f6309135485e75670c3dfe61af734",
+      "heading": "3.4 収集の順序と統合",
+      "position": 10,
+      "section_id": "DLID-qttrvs40e53e"
     },
     {
       "content_hash": "797c64f23e71ca2fd378a5c822b9a01fc440c3ed9ca6b64b598c81ff23ad25d2",
@@ -170,16 +170,10 @@
       "section_id": "DLID-xjfj833rxmmz"
     },
     {
-      "content_hash": "94263ca46edd5ec3fc1c4779e4f1778ff334e914c7e3bad9e2feaa98040c573a",
-      "heading": "3.2 収集結果の受け渡し",
-      "position": 7,
-      "section_id": "DLID-x938ggdm1j1v"
-    },
-    {
-      "content_hash": "ab696c992dcde8ec3544a2b38f622e23afd84a45793c08025a0373f5829380d4",
-      "heading": "3.4 収集の順序と統合",
-      "position": 10,
-      "section_id": "DLID-qttrvs40e53e"
+      "content_hash": "a1baffdd11afc12a67cffed455d6e1674888527a233379617fc2b4b8dfa7067f",
+      "heading": "4.3 start-requirements",
+      "position": 18,
+      "section_id": "DLID-nrgfa8zy309t"
     },
     {
       "content_hash": "b4ba334a706bc94f5a450696e8eead67fdab5cf2a913fdeb724a0d15504219cf",
@@ -200,7 +194,7 @@
       "section_id": "DLID-bt8tcf4e4pbr"
     },
     {
-      "content_hash": "e106d6f0973cc81522eeed129ad9d54801990e1d4a386ba13fb07fd341fe6c34",
+      "content_hash": "d4daf9fe233f65b097043aaf204213fd445ebc3b8be02c16ca5891e1e5e5c97a",
       "heading": "3. 共通コンテキスト収集フレームワーク",
       "position": 5,
       "section_id": "DLID-594p7wtejzgg"
@@ -210,6 +204,12 @@
       "heading": "フェーズ構成",
       "position": 16,
       "section_id": "DLID-0n5y4yb2nym8"
+    },
+    {
+      "content_hash": "faaabd7949f81b703258c3beb9afb15f95dd588cccbf85c1089093acf9cd47a3",
+      "heading": "4. スキル別設計",
+      "position": 12,
+      "section_id": "DLID-jsc1res7bbed"
     }
   ]
 }

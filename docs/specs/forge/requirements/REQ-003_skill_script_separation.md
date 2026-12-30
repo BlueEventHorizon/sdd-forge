@@ -107,4 +107,4 @@ forge プラグインの全 SKILL.md と全 script (共有 / SKILL 固有とも)
 - flag 数・位置引数数・script 数による構造品質の判定
 - 定量目標値の固定
 
-[req-001]: REQ-001_orchestrator_pattern.md "0a26688b31c5 DLID-ct64b13ee182"
+[req-001]: REQ-001_orchestrator_pattern.md "5566292b74ab DLID-ct64b13ee182"

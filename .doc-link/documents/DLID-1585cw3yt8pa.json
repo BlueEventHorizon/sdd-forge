@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1585cw3yt8pa",
-  "indexed_hash": "027fb64c42bc75e1d3eb20ba44d331f107e2ab972bc7c9a75adcefd74e5ab076",
+  "indexed_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
   "last_check": {
     "result": "success"
   },
@@ -113,12 +113,6 @@
   ],
   "sections": [
     {
-      "content_hash": "04f12652e9b5c6164a746e64872a31dd55ad00e2f6b202b6dc8eefd78eb668d9",
-      "heading": "Phase 2: 文書の読み込み",
-      "position": 7,
-      "section_id": "DLID-6haar131n8qv"
-    },
-    {
       "content_hash": "12c75904f38ddcc16324789aebc57c0fd15ba9bcb1202511ca5f071dbc774a10",
       "heading": "1. 概要",
       "position": 1,
@@ -129,6 +123,12 @@
       "heading": "前提確認フェーズ [MANDATORY]",
       "position": 5,
       "section_id": "DLID-x1errzwrs1rq"
+    },
+    {
+      "content_hash": "4dd1bb7d476116c067911882e3840edc037ff2bbd761b230e250d9bd5347153a",
+      "heading": "3. フェーズ詳細",
+      "position": 4,
+      "section_id": "DLID-ak08wk3hkraz"
     },
     {
       "content_hash": "4ee72b76c56c719329617279695d8e8ef74adad0fc1cb5aaff02fb30bcbd3277",
@@ -143,6 +143,12 @@
       "section_id": "DLID-6p5tttv2ejmx"
     },
     {
+      "content_hash": "5bcc8a4ddafb6e60757bee6598499340b3d9287b645a0830692d64e527072992",
+      "heading": "Phase 2: 文書の読み込み",
+      "position": 7,
+      "section_id": "DLID-6haar131n8qv"
+    },
+    {
       "content_hash": "5ee047326b3ef46b4d8c5e11a46c865ce062d3c6cb136af9ade069b3077e9229",
       "heading": "2. フローチャート",
       "position": 3,
@@ -153,18 +159,6 @@
       "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
       "position": 8,
       "section_id": "DLID-dnrsdv26yzjb"
-    },
-    {
-      "content_hash": "7130f4f5a33f7e9df6e31086a71a37f69167374d7571b592cd3472261db97268",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
-    },
-    {
-      "content_hash": "715970b16275537cad9c3c1598ba37117b8f96497dec41f62e11cf541066bbbd",
-      "heading": "3. フェーズ詳細",
-      "position": 4,
-      "section_id": "DLID-ak08wk3hkraz"
     },
     {
       "content_hash": "a9fc3ec0dc6e94928b7769b9eba78d2b45badf98d2b62bd5523a4879153ab6ac",
@@ -191,7 +185,13 @@
       "section_id": "DLID-mv6wm17gsrvy"
     },
     {
-      "content_hash": "ea7efe0932c91f3663a7419c87533b16efc854f5fc398a754be9dcb4b791e2a3",
+      "content_hash": "d5223fb65afa9e4993924f12f05c454f71aa4dd61bd07cf6716456d6e7fea24a",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
+    },
+    {
+      "content_hash": "d855f9db1b081d295e1f6d47fe60a432b91de6d1e6714db89348b6e039345b19",
       "heading": "Phase 1: コンテキスト収集 [MANDATORY]",
       "position": 6,
       "section_id": "DLID-hj1350cj4mab"

@@ -127,14 +127,36 @@ class ReviewSkillContractTest(unittest.TestCase):
             target = root / "a.md"
             target.write_text("# a\n", encoding="utf-8")
             reference = root / "rule.md"
-            reference.write_text("# rule\n", encoding="utf-8")
+            reference.write_text("# rule\n\n## 節\n\n本文\n", encoding="utf-8")
+            located = root / "located.json"
+            located.write_text(
+                json.dumps(
+                    {
+                        "items": [
+                            {
+                                "dlid": "dl-sec001",
+                                "status": "resolved",
+                                "kind": "section",
+                                "located": True,
+                                "path": "rule.md",
+                                "start_line": 3,
+                                "end_line": 5,
+                            }
+                        ],
+                        "all_located": True,
+                        "problems": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
             focus = root / "focus.txt"
             focus.write_text("重点観点\n複数行\n", encoding="utf-8")
             scope = root / "scope.txt"
             scope.write_text("到達目標\n", encoding="utf-8")
             extra = {
                 "{持ち分の絶対パス…}": str(target),
-                "{参照用の文書の絶対パス…}": str(reference),
+                "{located_file}": str(located),
+                "{参照の DLID…}": "dl-sec001",
                 "<diff|branch|files|dirs>": "files",
                 "a,b,...": "a.md",
                 "{focus_file}": str(focus),
@@ -161,23 +183,13 @@ class ReviewSkillContractTest(unittest.TestCase):
             ids = {"{roster_id}": roster_id}
             measured = run(
                 "measure_files",
-                {
-                    "{参照候補の絶対パス…}": shlex.join(
-                        [str(reference), f"{root}/./{target.name}", str(reference)]
-                    ),
-                },
+                keep=("--project-root", "--reference-ids"),
             )
-            self.assertEqual(measured["references"], [str(reference)])
-            self.assertEqual(measured["references_chars"], len("# rule\n"))
+            self.assertEqual(measured["reference_ids"], ["dl-sec001"])
+            self.assertEqual(measured["references_chars"], len("## 節\n\n本文\n"))
+            self.assertNotIn("references", measured)
             self.assertEqual(
-                run(
-                    "add_unit",
-                    {
-                        **ids,
-                        "{参照用の文書の絶対パス…}": shlex.join(measured["references"]),
-                    },
-                    keep=("--references",),
-                ),
+                run("add_unit", ids, keep=("--reference-ids",)),
                 {"unit_index": 1},
             )
             published = run(

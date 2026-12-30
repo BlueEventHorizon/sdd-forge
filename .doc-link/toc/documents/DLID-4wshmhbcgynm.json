@@ -1,38 +1,34 @@
 {
-  "applied_hash": "98bae75b837b754a195ac712715fc7e7c72c897f537e89ba630e79aa86864e85",
-  "content_hash": "98bae75b837b754a195ac712715fc7e7c72c897f537e89ba630e79aa86864e85",
+  "applied_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
+  "content_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
   "doc_link_id": "DLID-4wshmhbcgynm",
   "keywords": [
+    "レビュー対象種別",
     "target 種別",
-    "レビュー対象",
+    "reviewer",
+    "evaluator",
     "resolve_review_docs.py",
     "doc_type",
-    "code",
-    "requirement",
-    "design",
-    "plan",
-    "uxui",
-    "review_criteria_generic.md"
+    ".doc_structure.yaml",
+    "レビュー観点",
+    "内蔵規範",
+    "uxui"
   ],
-  "purpose": "reviewer と evaluator がレビュー対象ごとに target 種別を判定し、種別に応じて読む規範・観点文書を選ぶための、判定手順と種別ごとの文書対応を定める。",
+  "purpose": "reviewer と evaluator が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための手順と対応表を定める",
   "summary": [
     "target 種別は code / requirement / design / plan / uxui の 5 つで、ADR は design として扱う",
-    "種別の判定は resolve_review_docs.py で設定を引き、設定ファイル .doc_structure.yaml は自分で読まない",
-    "doc_type ごとの次の動作と種別の対応表（plan・requirement・design・adr・null・その他）",
-    "requirement / design / adr は UI を扱う文書なら uxui に細分する",
-    "null はソースコードか否かをファイルで見分け、code か決まらないかを判定する",
-    "種別が決まらない対象は共通の文書だけで見て、所見にもエラーにもしない",
-    "全種別に共通の文書として review_criteria_generic.md など 4 文書を挙げる",
-    "code の観点・内蔵規範・プロジェクト固有・突き合わせ対象の表",
-    "requirement と design の観点・内蔵規範・突き合わせ対象の表",
-    "plan と uxui の観点・内蔵規範・突き合わせ対象の表"
+    "対象の全件のパスを resolve_review_docs.py に 1 回で渡して設定から doc_type を引き、設定ファイル .doc_structure.yaml は自分で読まない",
+    "script の JSON に errors があるときは、種別を決めずにレビューを止める",
+    "返った doc_type と必要に応じたファイルの読解で種別を決め、UI を扱う requirement / design / adr は uxui、null でソースコードなら code とする",
+    "種別が決まらない対象は推測で寄せず、全種別に共通の文書だけで見る。決まらないことは所見にもエラーにもしない",
+    "全 target 種別に共通の文書は、汎用レビュー観点・重大度の判断基準・比例性の原則・エラーの定義と分類の 4 つ",
+    "code / requirement / design / plan / uxui ごとに、レビュー観点・内蔵規範・プロジェクト固有規約・突き合わせ対象を上乗せする"
   ],
   "tasks": [
-    "reviewer によるレビュー対象の種別判定",
-    "evaluator による指摘の評価で読む文書の選択",
-    "forge:review のレビュー観点の選定",
-    "resolve_review_docs.py の出力の解釈",
-    "レビュー観点文書の追加・改訂"
+    "レビュー対象の target 種別を判定する作業",
+    "reviewer や evaluator が、レビューで読む観点文書と規範を選ぶ作業",
+    "コード・要件定義書・設計書・ADR・計画書・UI / UX 文書のレビューと指摘の評価",
+    "target 種別ごとの対応文書や判定手順を追加・変更する作業"
   ],
   "title": "レビュー対象の種別と読む文書"
 }

@@ -299,7 +299,7 @@ executor agent は、次を守ること。
 [DLID-scen8h18by0s]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクの粒度-dlid-scen8h18by0s "45bda9117f24 DLID-scen8h18by0s"
 [DLID-150tzdrybmq1]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
 [DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
-[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "712c78d4c514 DLID-brb6j4xfwzr3"
+[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "565f25334c9a DLID-brb6j4xfwzr3"
 [DLID-d6svge2n3372]: ../../forge/requirements/REQ-025_additive_development_spec.md#仕様の適用者への伝達-dlid-d6svge2n3372 "fb78de7ce893 DLID-d6svge2n3372"
 [DLID-nmdgxxj3d192]: #タスクの選択と提示-dlid-nmdgxxj3d192
 [DLID-1t4eyat3jpvp]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"

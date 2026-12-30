@@ -1,35 +1,35 @@
 {
-  "applied_hash": "027fb64c42bc75e1d3eb20ba44d331f107e2ab972bc7c9a75adcefd74e5ab076",
-  "content_hash": "027fb64c42bc75e1d3eb20ba44d331f107e2ab972bc7c9a75adcefd74e5ab076",
+  "applied_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
+  "content_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
-    "計画書",
+    "計画書作成ワークフロー",
     "実装戦略書",
-    "オーケストレータ",
     "タスク分割",
-    "check_strategy_survey",
+    "check_strategy_survey.py",
     "write_plan.py",
+    "design_section_ids",
+    "required_documents",
     "trace_links.py",
-    "差分開発",
-    "委譲"
+    "追加開発"
   ],
-  "purpose": "/forge:start-plan が設計書から実装戦略を策定し、タスクを抽出して計画書を作成するワークフローの設計を定める",
+  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成するオーケストレータスキル /forge:start-plan のワークフローを定める",
   "summary": [
-    "文書取得、実装戦略策定、タスク抽出・分割、計画書作成、AIレビュー、人間承認の順に進む",
-    "委譲するのは AIレビュー（/forge:review）で、実装戦略の策定はオーケストレータ自身が行う",
-    "オーケストレータは関連する既存の仕様書と既存コードを読み、設計の誤り・矛盾に気づいたら策定を止めて利用者へ報告する",
-    "設計書は必須入力、要件定義書は任意で、feature_marker.py で追加開発かどうかを判定する",
-    "check_strategy_survey.py で戦略書の「調査した範囲」の記録の欠けを確かめてから、ユーザー承認を取得する",
-    "計画書は候補 JSON を組み立て、識別子の解決と漏れの確認の後に write_plan.py で書き出す",
-    "タスクは 1 Agent が単独で完結できる単位とし、required_files に戦略書を必ず含める",
-    "漏れは trace_links.py で求め、更新モードでは既存計画書の反映状況と未着手タスクを確認する"
+    "前提確認、コンテキスト収集、文書読み込み、実装戦略策定、計画書作成、AIレビュー、完了処理のフェーズ構成",
+    "実装戦略の策定は委譲せずオーケストレータが行い、戦略書を書いてユーザー承認を得る。AIレビューは /forge:review に委譲する",
+    "要件定義書・設計書・ルールは検索スキルで収集し、DLID を解決して読む。設計書は必須入力で、要件定義書は任意",
+    "check_strategy_survey.py で戦略書の調査した範囲の記録漏れを検査する",
+    "タスクは候補 JSON を write_plan.py に渡して書き出し、required_files に戦略書を必ず含める",
+    "タスク粒度(1 Agent で完結できる単位)と完全性チェック項目",
+    "trace_links.py による要件漏れ・設計漏れ・計画漏れの確認と、更新モードでの既存計画書の確認"
   ],
   "tasks": [
-    "start-plan スキルの設計・修正",
-    "実装戦略の策定フェーズや戦略書の承認手順を変更する作業",
-    "計画書のタスク分割・粒度・完全性チェックを見直す作業",
-    "戦略書の調査記録の検査を修正する作業"
+    "/forge:start-plan スキルの実装・修正",
+    "実装戦略書の策定と承認の流れの確認",
+    "設計書からのタスク抽出・分割の手順確認",
+    "計画書の更新モードの挙動確認",
+    "計画書の漏れ検出とトレーサビリティの確認"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

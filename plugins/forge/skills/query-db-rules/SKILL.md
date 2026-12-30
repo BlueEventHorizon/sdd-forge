@@ -34,7 +34,7 @@ allowed-tools: Skill, Read, Bash, AskUserQuestion
 
 ### Step 0: 検索のタスクを確かめる
 
-この SKILL の引数は、検索のタスク（タスクの記述・自然文）であり、必須である。引数（Step 1 のコマンドの `<` と `>` の間）が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーで終了する。親の文脈から検索のタスクを補わない。検索していないので、空の結果（`Required documents:` だけの一覧）で代えない。
+この SKILL の引数は、検索のタスク（タスクの記述・自然文）であり、必須である。引数（Step 1 のコマンドの `<` と `>` の間）が空、または空白だけのときは、`doc-link:query-docs` を呼ばず、検索のタスクが無いことを伝えて明示エラーで終了する。親の文脈から検索のタスクを補わない。検索していないので、空の結果（`Related documents:` だけの一覧）で代えない。
 
 ### Step 1: 検索する
 
@@ -62,13 +62,17 @@ doc-link の SKILL を起動できない場合（導入されていない等）�
 
 ### Step 2: 出力形式へ整える
 
-検索結果の各文書の記録されたパスを、返された順のまま、位置引数として渡す。0 件のときは引数なしで呼ぶ。
+検索結果の `documents` を、返された値のまま、標準入力で渡す。0 件のときは `{"documents": []}` を渡す。
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_backend/format_link_result.py" "<パス 1>" "<パス 2>"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_backend/format_link_result.py" --project-root "${CLAUDE_PROJECT_DIR}" <<'DOCUMENTS'
+{"documents": [{"doc_link_id": "…", "recorded_path": "…", "relevance": "yes", "reason": "…", "sections": [{"section_id": "…", "heading": "…"}]}]}
+DOCUMENTS
 ```
 
-JSON の `result` を検索結果として Step 4 へ進む。パスの一覧を自分で組み立てない。
+- 文書ごとに、`doc_link_id`・`recorded_path`・`relevance`・`reason`・`sections` を、返された値のまま、返された順で書く。値を補わない・言い換えない・絞らない
+- 終了コード 0: JSON の `result` を検索結果として Step 4 へ進む。自分で組み立てない。`recorded_path` は、文書の実在の確認に使われるだけで、結果には載らない
+- 終了コード 1: JSON の `errors` を添えて明示エラーとして終了する
 
 ### Step 3: 未整備の索引を整備する
 
@@ -85,25 +89,34 @@ forge が数えた値はその件数と一致する保証を持たない。
 
 ### Step 4: 結果を返す
 
-`Required documents:` 形式のパスリストを先頭に置き、その後に次を添える。
+`Related documents:` 形式の一覧（`result`）を先頭に置き、その後に次を添える。パスを書き足さない。
 
 - doc-link が検索基盤の切り替えを返した場合: その通知文。理由・原因・影響を書き足さず、言い換えない
 - doc-link が返した索引の鮮度の通知（最新か、古い可能性があるか）。
   doc-link が検索の前に索引を再構築した場合は、その事実
 - doc-link が、索引に入れなかった文書（DLID が無い文書など）を返した場合: その報告
 - doc-link が、結果が上位の件数に限られ取りこぼしうると返した場合: その通知
-- doc-link が返した、パスについての注意と、並びが関連度の順でないこと
+- doc-link が返した、並びが関連度の順でないこと
 - Step 3 で索引を整備した場合: その事実
-- 実在しないパスを結果から除外した場合（JSON の `notices`）: その件数
+- 実在しない文書を結果から除外した場合（JSON の `notices`）: その件数
 
 ## Output Format
 
 ```
-Required documents:
+Related documents:
 
-- docs/rules/xxx.md
-- docs/rules/yyy.md
+- <文書 ID> [yes] <関連理由>
+  - <セクション ID> <見出し>
+  - <セクション ID> <見出し>
+- <文書 ID> [maybe] <関連理由>
+  - （セクションの指定なし）
 ```
+
+- 文書とセクションを、DLID（文書 ID・セクション ID）で返す。**パスは返さない**
+- `[yes]` は関連する文書、`[maybe]` は判断がつかないが関連するかもしれない文書である
+- 文書の下の行は、その文書の中の関連するセクションである。「（セクションの指定なし）」は、検索がその文書のセクションを返さなかったことを表す
+- 読むときは、読みたい文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、文書のパスと行の範囲を得て、その範囲を読む。文書 ID は文書の全体、セクション ID はそのセクションの範囲になる
+- 何を読むかは、検索を依頼した側が決める。本 SKILL は、関連の強さでもセクションの有無でも絞らない
 
 ## Notes
 

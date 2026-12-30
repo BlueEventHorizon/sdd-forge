@@ -10,8 +10,8 @@ fork 型 SKILL を採用せず Agent 起動に置き換える方針は `docs/rul
 1. 各 .md ファイルが YAML frontmatter を持つこと
 2. 必須キー (`name` / `description` / `tools` / `model`) がすべて存在すること
 3. `tools` 値が既知 Agent の期待 allowlist と一致すること
-   - reviewer: Read, Grep, Glob, Bash（read-only、対象を自分で探索するため Grep/Glob を持つ）
-   - evaluator: Read, Grep, Glob, Bash（read-only、reviewer と同じ独立調査能力を持つ）
+   - reviewer: Read, Grep, Glob, Bash, Skill（read-only、対象を自分で探索するため Grep/Glob を持つ。Skill は、依頼が DLID で指す参照の位置を得る `/forge:resolve-db-ids` を呼ぶためで、それ以外を呼ばない制約は agent 定義が持つ）
+   - evaluator: Read, Grep, Glob, Bash, Skill（read-only、reviewer と同じ独立調査能力を持つ。Skill の扱いも reviewer と同じ）
    - rules-query-worker: Read, Grep, Glob（read-only、内蔵 ToC と文書の Read だけで完結するため Bash を持たない）
    - adr-writer: Read, Grep, Glob, Bash, Write, Edit（仕様・ルール・コードを読んで吟味するため Read/Grep/Glob、受け渡しの script を呼ぶため Bash、ADR ファイルを書くため Write / Edit を持つ。Agent / Skill / AskUserQuestion は持たず、利用者に質問しない。書いてよいのは依頼の記載先の ADR ファイルだけという制約は agent 定義が持つ）
    - executor: Read, Write, Edit, Grep, Glob, Bash（タスクコンテキストと必読文書を読むため Read/Grep/Glob、実装するため Write / Edit、受け渡しの script とビルド・テストを実行するため Bash を持つ。Agent / Skill / AskUserQuestion は持たない。編集可能ファイルの allowlist は課さない。1 タスクだけを実装し、範囲外・計画書・設計書・要件定義書を変更しないという制約は agent 定義が持つ）
@@ -38,8 +38,8 @@ AGENTS_DIR = REPO_ROOT / "plugins" / "forge" / "agents"
 # 既知 Agent の tools allowlist (frozenset で順序非依存に比較)。値は各 Agent の
 # frontmatter 自体が正であり、本表はその値との回帰比較用スナップショット。
 EXPECTED_TOOLS: dict[str, frozenset[str]] = {
-    "reviewer": frozenset({"Read", "Grep", "Glob", "Bash"}),
-    "evaluator": frozenset({"Read", "Grep", "Glob", "Bash"}),
+    "reviewer": frozenset({"Read", "Grep", "Glob", "Bash", "Skill"}),
+    "evaluator": frozenset({"Read", "Grep", "Glob", "Bash", "Skill"}),
     "rules-query-worker": frozenset({"Read", "Grep", "Glob"}),
     "adr-writer": frozenset({"Read", "Grep", "Glob", "Bash", "Write", "Edit"}),
     "executor": frozenset({"Read", "Write", "Edit", "Grep", "Glob", "Bash"}),
@@ -170,7 +170,7 @@ class TestAgentFrontmatter(unittest.TestCase):
         self.assertTrue(reviewer.is_file())
         fm = _parse_frontmatter_keys(_extract_frontmatter(reviewer))
         tools = _parse_tools(fm["tools"])
-        self.assertEqual(tools, frozenset({"Read", "Grep", "Glob", "Bash"}))
+        self.assertEqual(tools, frozenset({"Read", "Grep", "Glob", "Bash", "Skill"}))
         self.assertTrue({"Edit", "Write", "Agent"}.isdisjoint(tools))
         self.assertEqual(fm["model"].strip('"').strip("'"), "inherit")
         self.assertEqual(fm.get("permissionMode"), "plan")
@@ -180,7 +180,7 @@ class TestAgentFrontmatter(unittest.TestCase):
         self.assertTrue(evaluator.is_file())
         fm = _parse_frontmatter_keys(_extract_frontmatter(evaluator))
         tools = _parse_tools(fm["tools"])
-        self.assertEqual(tools, frozenset({"Read", "Grep", "Glob", "Bash"}))
+        self.assertEqual(tools, frozenset({"Read", "Grep", "Glob", "Bash", "Skill"}))
         self.assertTrue({"Edit", "Write", "Agent"}.isdisjoint(tools))
         self.assertEqual(fm["model"].strip('"').strip("'"), "inherit")
         self.assertEqual(fm.get("permissionMode"), "plan")

@@ -1,40 +1,37 @@
 {
-  "applied_hash": "8336feb137e7c0a6910374e1a157ea1f111b66ad941934530e2e5a884408baf0",
-  "content_hash": "8336feb137e7c0a6910374e1a157ea1f111b66ad941934530e2e5a884408baf0",
+  "applied_hash": "1d69446b097eb768ed5f00a7572047a16ee56cb569bd520551ec8f3adc424f78",
+  "content_hash": "1d69446b097eb768ed5f00a7572047a16ee56cb569bd520551ec8f3adc424f78",
   "doc_link_id": "DLID-j50s0xwkwx00",
   "keywords": [
     "reviewer",
+    "受け渡し機構",
     "review_id",
     "round_number",
-    "finding_id",
+    "publish_request.py",
+    "resolve_review_path.py",
+    "resolve_review_docs.py",
     "retains_context",
     "target 種別",
-    "reviewer_add_finding",
-    "review_request.json",
-    "review_result.json",
-    "resolve_review_docs.py"
+    "target_unreadable"
   ],
-  "purpose": "レビューの開始から reviewer の区間までの本体と reviewer の仕事、受け渡し、採番、書き出しと終了の値を定め、実装とテストの基準にする。",
+  "purpose": "レビューの開始から reviewer の区間までの本体と reviewer の仕事、受け渡し、採番、書き出しと終了の値の設計を定める。",
   "summary": [
-    "1 つの単位についての流れと、設計の骨格 3 点（JSON は script が書く等）",
-    "S1〜S9 のシーケンスと、本体・reviewer・script・JSON のクラス図",
-    "本体の仕事（依頼の組み立て、使う reviewer と retains_context の判断）",
-    "reviewer の定義が持つもの、対象と references の読み方、target 種別の判定",
-    "所見を渡す手順（reviewer_add_finding・reviewer_finish・reviewer_abort）",
-    "置き場、依頼 review_request.json、所見の結果 review_result.json の構造",
-    "終了の値と成否の判定、finding_id の採番",
-    "script の共通の約束と、publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の契約",
-    "reviewer のラッパー、resolve_review_backend.py・resolve_doc_structure.py・resolve_review_docs.py の契約",
+    "JSON は script が書き、script は決定論の処理だけを担い、reviewer には --kind を固定したラッパーだけを渡すという設計の骨格",
+    "使う reviewer の決定から reviewer の区間（S1〜S9）までのシーケンスとクラス図",
+    "review 本体の仕事。単位の編成と依頼の公開、バックエンドの retains_context による分岐",
+    "reviewer の定義が持つ項目、持ち分の全文読み、reference_ids の読み方、target 種別の判定、所見の渡し方",
+    "置き場、依頼 review_request.json、所見の結果 review_result.json の構造と、終了の値による成否、finding_id の採番",
+    "publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の責務・入出力・動作・エラーと、script の共通の約束、ラッパー",
+    "resolve_review_backend.py と resolve_doc_structure.py（--match-path）の改修、resolve_review_docs.py の契約",
     "単体・契約・lint・統合のテスト設計"
   ],
   "tasks": [
-    "reviewer.md の作成・改訂",
-    "review SKILL の依頼の組み立てと reviewer 起動の実装",
-    "publish_request.py・append_result.py・seal_result.py・resolve_review_path.py の実装・修正",
-    "reviewer_* ラッパーの実装・修正",
-    "resolve_review_docs.py・resolve_doc_structure.py の改修",
-    "review_request.json・review_result.json の構造変更",
-    "レビュー機構の設計レビュー"
+    "reviewer の定義 reviewer.md の作成・改修",
+    "review SKILL の本体が依頼を組み立てて reviewer を起動する手順の実装・変更",
+    "plugins/forge/scripts/review/ の受け渡し script とラッパーの実装・改修",
+    "target 種別の判定と種別ごとに読む文書の決定に関わる script の改修",
+    "レビューの依頼・所見の結果の JSON 構造や終了の値の確認",
+    "受け渡し機構のテストの作成・変更"
   ],
   "title": "DES-084 reviewer と受け渡し機構 設計書"
 }

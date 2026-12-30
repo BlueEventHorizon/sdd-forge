@@ -158,6 +158,38 @@ class TestCli(unittest.TestCase):
         self.assertEqual(data["status"], "ok")
         self.assertTrue(data["any_marker"])
 
+    def test_marker_documents_are_also_returned_by_document_id(self):
+        """並行状態にある文書を、文書 ID でも返す。文書 ID の無い文書は別に返す。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            plain = write_doc(tmp, "a.md", ["doc_link_id: DLID-plain0000001"])
+            with_id = write_doc(
+                tmp,
+                "b.md",
+                ["doc_link_id: DLID-marked000001", "feature_type: temporary-feature"],
+            )
+            quoted = write_doc(
+                tmp,
+                "c.md",
+                ["feature_type: temporary-feature", 'doc_link_id: "dl-qt0001"'],
+            )
+            without_id = write_doc(tmp, "d.md", ["feature_type: temporary-feature"])
+            proc = self._run(plain, with_id, quoted, without_id)
+        self.assertEqual(proc.returncode, 0)
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["marker_paths"], [with_id, quoted, without_id])
+        self.assertEqual(
+            data["marker_doc_link_ids"], ["DLID-marked000001", "dl-qt0001"]
+        )
+        self.assertEqual(data["marker_without_doc_link_id"], [without_id])
+
+    def test_no_marker_returns_empty_document_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = write_doc(tmp, "a.md", ["doc_link_id: DLID-plain0000001"])
+            proc = self._run(a)
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["marker_doc_link_ids"], [])
+        self.assertEqual(data["marker_without_doc_link_id"], [])
+
     def test_no_marker_exits_0(self):
         """マーカーが無いことは、完了した結果である（終了コードは 0）"""
         with tempfile.TemporaryDirectory() as tmp:

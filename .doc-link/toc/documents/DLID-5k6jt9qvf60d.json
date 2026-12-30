@@ -1,38 +1,39 @@
 {
-  "applied_hash": "69a589316bd3be374566c9ecf03e74e591e534e94be8f9e9dd25a59d81b6a19a",
-  "content_hash": "69a589316bd3be374566c9ecf03e74e591e534e94be8f9e9dd25a59d81b6a19a",
+  "applied_hash": "3dbce923f899489587630ade6ab184e42019195b1fc99c92c2a28125bf881d1a",
+  "content_hash": "3dbce923f899489587630ade6ab184e42019195b1fc99c92c2a28125bf881d1a",
   "doc_link_id": "DLID-5k6jt9qvf60d",
   "keywords": [
     "doc-link",
-    "文書検索 wrapper",
-    "query-db-rules",
-    "update-db-specs",
+    "query-db",
+    "update-db",
     "resolve-db-ids",
     "update-db-links",
     "format_link_result.py",
-    "prepare_index_input.py",
-    "embed-dlid",
-    "index-docs"
+    "locate_resolved_ids.py",
+    "DLID",
+    "索引の鮮度",
+    "検索基盤"
   ],
-  "purpose": "forge の 6 つの文書検索 wrapper が doc-link の SKILL だけを呼んで検索・索引更新・参照保守・識別子解決を行うための設計を定める。検索基盤の選択は doc-link に委ね、forge は持たない。",
+  "purpose": "forge の 6 つの文書検索 wrapper が、検索基盤の選択を持たず doc-link の SKILL だけを呼んで検索・索引更新・参照の保守・識別子の解決を行うための設計を定める",
   "summary": [
-    "概要と設計方針: 検索基盤を forge は知らず、doc-link の可用性は起動できるかだけで決まる",
-    "doc_backend 設定の廃止と、ToC への固定を forge が書かず doc-link:config-backend で案内する方針",
-    "アーキテクチャ: コンポーネント図、モジュール一覧、依存方向（SKILL.md → 固有 wrapper → 共有 script → 設定）",
-    "識別子の解決（resolve-db-ids、locate_resolved_ids.py）と参照の title の記入（update-db-links、apply_link_titles.py）",
-    "query 処理: query-docs の呼び出し、鮮度は doc-link が検査、応答 4 分類、未整備時の承認と update-db-* への委譲",
-    "出力形式への変換（format_link_result.py、Required documents:）と、母集団の件数を数えない規約",
-    "update 処理: prepare_index_input.py、embed-dlid、update-db-links、index-docs の順序、DLID の付与、scope_changed の通知",
-    "ユースケースのシーケンス図、エラーハンドリングと通知の表",
-    "使用する既存コンポーネントとテスト設計（単体テスト、wrapper テスト、doc-link 契約テスト）"
+    "設計方針として、検索基盤の選択と切り替えは doc-link が所有し、forge は backend の順序・可用性判定・バージョン条件・`doc_backend` 設定を持たない",
+    "コンポーネント図とモジュール一覧で、SKILL → SKILL 固有 wrapper → 共有 script → 設定の一方向依存と各モジュールの責務を示す",
+    "`resolve-db-ids` は doc-link の `resolve-dlid` の結果を `locate_resolved_ids.py` で検査して行の範囲を付け、`--inline` の有無で返し方を分ける",
+    "`update-db-links` は `check-links` の明細を `apply_link_titles.py` に渡し、title の記入・アンカー修正・節番号の書き直しを行う",
+    "query は `doc-link:query-docs` を呼び、応答を成功・未整備・確認の質問・障害の 4 つに分けて扱い、未整備時は承認を得て `update-db-*` に整備させる",
+    "検索結果は `format_link_result.py` が実在しない文書を除いて `Related documents:` 形式に整え、文書とセクションを DLID で返す",
+    "update は準備 CLI、`doc-link:embed-dlid`、`/forge:update-db-links`、`doc-link:index-docs` の順に処理し、引数は受け付けない",
+    "索引の鮮度の検査は doc-link が行い、forge は索引の古さを推測せず、対象文書の件数も数えない",
+    "エラーハンドリングと利用者通知の一覧、単体テスト・wrapper テスト・doc-link 契約テストの検証項目を定める"
   ],
   "tasks": [
-    "query-db-rules / query-db-specs の SKILL を設計・変更する作業",
-    "update-db-rules / update-db-specs / update-db-links の SKILL を設計・変更する作業",
-    "resolve-db-ids と locate_resolved_ids.py を変更する作業",
-    "doc-link の契約変更に wrapper を追従させる作業",
-    "wrapper の lint・契約テストを追加・変更する作業",
-    "文書検索の索引整備・DLID 付与の処理を実装・レビューする作業"
+    "`query-db-rules`・`query-db-specs` の SKILL の実装・修正・レビュー",
+    "`update-db-rules`・`update-db-specs`・`update-db-links` の SKILL の実装・修正・レビュー",
+    "`resolve-db-ids` による DLID の解決処理の実装・修正",
+    "`plugins/forge/scripts/doc_backend/` の共有 script の変更",
+    "doc-link の公開契約の改訂に追従する変更",
+    "文書検索 wrapper の単体テスト・lint の追加や修正",
+    "文書検索の失敗・未整備時の挙動や利用者通知の設計判断"
   ],
   "title": "DES-057 doc-link 文書検索 wrapper 設計書"
 }

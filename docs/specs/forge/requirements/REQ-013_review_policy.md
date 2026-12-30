@@ -262,7 +262,7 @@ reviewer へ渡す対象は、**本体が script で列挙したファイル**�
 
 ### 規範の持ち込み DLID-brb6j4xfwzr3
 
-呼び出し元が既に収集済みのルール・仕様のパス一覧を渡せる任意の軸を持つ（`--project-rules` / `--project-specs`）。既定は指定なしである。指定の有無にかかわらず、本体は持ち分ごとに規範と関連文書を検索する（[REQ-029 関連は、文書は意味の検索で、コードは構造で求める][dl-mtw257]）。
+呼び出し元が既に収集済みのルール・仕様を、DLID（文書 ID かセクション ID）の一覧で渡せる任意の軸を持つ（`--project-rules` / `--project-specs`）。パスでは受け取らない。レビューは参照用の文書を DLID で運び、読む主体が読む時点で位置を得るためである（[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）。既定は指定なしである。指定の有無にかかわらず、本体は持ち分ごとに規範と関連文書を検索する（[REQ-029 関連は、文書は意味の検索で、コードは構造で求める][dl-mtw257]）。
 
 - 渡された値は、**検索の結果とは別に、全単位の参照用の文書に加える**。検索は省かない。上流スキル（`/forge:start-implement` 等）が収集するのはタスクに対する規範であり、本体の検索が求めるのは持ち分ごとの関連文書であって、求めるものが違うためである
 - 片方のみ渡された場合は、渡された軸の値を加え、検索の結果は両方の軸で使う
@@ -391,8 +391,9 @@ criteria から判断を除去するための前提として、principles 側を
 | TBD-1303 | uxui 種別の委譲先ルール文書の整備（HIG・デザインシステム規約等）。[principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）][DLID-rzhfmwn43h2m] の拡充対象 5 文書に uxui 系は含まれないため別途整備が必要 |
 | TBD-1304 | ルール未整備プロジェクトでの動作確認手段（forge 内蔵ルールのみで一定の検出が成立するかを検証する方法）                                                                                                            |
 
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
-[des-066]: ../design/DES-066_review_body_design.md "fef1c00a9c09 DLID-2becz9x7x407"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
+[DLID-vkhhnwm47d31]: ../../review/requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
+[des-066]: ../design/DES-066_review_body_design.md "628860d95530 DLID-2becz9x7x407"
 [des-061]: ../design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [DLID-rzhfmwn43h2m]: #principles-拡充重大度カタログ化--グレーゾーン許容範囲明示化-dlid-rzhfmwn43h2m
 [DLID-kxa86gd4s3hd]: #介入軸interaction-dlid-kxa86gd4s3hd
@@ -405,7 +406,7 @@ criteria から判断を除去するための前提として、principles 側を
 [DLID-j9rnhfn8fnkz]: #ai-が誤判定しにくい-cli-構造-dlid-j9rnhfn8fnkz
 [DLID-yf6ggq88393d]: ../../review/requirements/REQ-029_review_exchange.md#依頼は対象の種別を載せない-dlid-yf6ggq88393d "314dac6a1094 DLID-yf6ggq88393d"
 [dl-rsrve1]: ../../review/requirements/REQ-029_review_exchange.md#全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
-[dl-n8abzy]: ../../review/requirements/REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "15ed35ece07e dl-n8abzy"
+[dl-n8abzy]: ../../review/requirements/REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "165018eb676e dl-n8abzy"
 [DLID-q0ssnejpxx6r]: ../../review/requirements/REQ-029_review_exchange.md#値は変形せずに受け渡される-dlid-q0ssnejpxx6r "82cc9f6c132d DLID-q0ssnejpxx6r"
 [DLID-m83167k8pae9]: #文書参照の恒久観点化-dlid-m83167k8pae9
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
@@ -413,7 +414,7 @@ criteria から判断を除去するための前提として、principles 側を
 [DLID-tgyfygv11b5m]: ../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
 [DLID-egkqafq162sq]: ../../review/requirements/REQ-029_review_exchange.md#結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
 [DLID-xfyh1r4gprc1]: #重点観点focus-dlid-xfyh1r4gprc1
-[dl-mtw257]: ../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "61ab51db85dc dl-mtw257"
+[dl-mtw257]: ../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "6f0248077a13 dl-mtw257"
 [DLID-5b0xje4t2263]: #全所見の自己検証-dlid-5b0xje4t2263
 [DLID-e1znbm6339cf]: ../../review/requirements/REQ-029_review_exchange.md#全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "91c0b1ced8e3 DLID-e1znbm6339cf"
 [DLID-brb6j4xfwzr3]: #規範の持ち込み-dlid-brb6j4xfwzr3

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-f8gem0wa3ac4",
-  "indexed_hash": "42ea62a7d5b1b315d66db82e16db1dbcb27e96d8367478eb5000a31677b450db",
+  "indexed_hash": "75c00ad715620b8f791e0a76ec67fa8810d1ced3dc761d6bed77db4f1bedfcab",
   "last_check": {
     "result": "success"
   },
@@ -360,6 +360,12 @@
   ],
   "sections": [
     {
+      "content_hash": "003f9e32aa9f6a4170ecf0f43eaf84537b7b0247c7a19b3eb81c82b0013ac135",
+      "heading": "5.2 モジュール表",
+      "position": 16,
+      "section_id": "DLID-frtgdfbp7q7f"
+    },
+    {
       "content_hash": "09b81925867adc06ccd2ba854974dc9a36bdea2cea82bcf5f9e33beb4b33dd22",
       "heading": "6.2 データの具体構造",
       "position": 32,
@@ -384,12 +390,6 @@
       "section_id": "DLID-37kff0mb98wh"
     },
     {
-      "content_hash": "20cc98d5b6b3a15dbe4a63ff1be199cd798aa1dbcb48af9c898a96fcb55e8dc4",
-      "heading": "6.3 アルゴリズム",
-      "position": 38,
-      "section_id": "DLID-d84vr5bqpr5c"
-    },
-    {
       "content_hash": "3519a87515723d8de248da3375a8b36a278090c2f5f31ae5e8bdfa7e028038bf",
       "heading": "6.5 動作の原理",
       "position": 49,
@@ -408,12 +408,6 @@
       "section_id": "DLID-q1msdqnm74tq"
     },
     {
-      "content_hash": "40e0d2c56c3c1a911955a7952fd2fbc854b4b94ab3aebb3a6e83a8e32b000904",
-      "heading": "レビュー依頼",
-      "position": 45,
-      "section_id": "DLID-g9wet62w432m"
-    },
-    {
       "content_hash": "412f29f739f06bb2100876e1a213fd64da024f99eb1027170b55cd7869797ebf",
       "heading": "4.2 準備と実装（SC-07〜11）",
       "position": 8,
@@ -426,10 +420,10 @@
       "section_id": "DLID-kvk757yk9gc9"
     },
     {
-      "content_hash": "41b9726f34157909ed08555938e9ef8a63750e4b25e1634ba36e30edb555a9ad",
-      "heading": "6.1 手段と配置",
-      "position": 31,
-      "section_id": "DLID-x9kmdwcnrtk1"
+      "content_hash": "44312812999de2edc585fb249defd5d11a5805611acd6397b9d6e711a92d3ae0",
+      "heading": "6.3 アルゴリズム",
+      "position": 38,
+      "section_id": "DLID-d84vr5bqpr5c"
     },
     {
       "content_hash": "47d049532ef714fcce57d4a4547e4dd6b6b78c3519093741f507795216054e61",
@@ -438,7 +432,7 @@
       "section_id": "DLID-nkcyzm5c8jmg"
     },
     {
-      "content_hash": "527a4263ecef7ff8b7db38b95be8101d811c7bb9ab7ace78feb8ba572aa13fa6",
+      "content_hash": "5311bd044d00ac802b7e20c6099bf143ec6dbc737aba6db2a631ab6831adc983",
       "heading": "6. 詳細設計",
       "position": 30,
       "section_id": "DLID-phzkga11f0m6"
@@ -504,6 +498,18 @@
       "section_id": "DLID-m11z81yht912"
     },
     {
+      "content_hash": "937b203383cdcd921f9dc6da9ca9a16c9fe0138a59fce1e9205866803781de47",
+      "heading": "5. 契約",
+      "position": 14,
+      "section_id": "DLID-qtmtm50gcdkc"
+    },
+    {
+      "content_hash": "93b9ae17771972982d8af409f8e0379536d68777f4d36b24cd7a4b3b0bb04929",
+      "heading": "並行文書判定（種別: Script）",
+      "position": 28,
+      "section_id": "DLID-9c3ejst78wra"
+    },
+    {
       "content_hash": "96ce917b43712e48753c4ff34d2132151fe6a0233cd7f718077f3c02c038cdf0",
       "heading": "レビュー依頼（種別: SKILL。`/forge:review` を起動する）",
       "position": 27,
@@ -514,12 +520,6 @@
       "heading": "計画書検査（種別: Script。呼び出し元: `/forge:start-plan`）",
       "position": 21,
       "section_id": "DLID-x0emvmhj5e6w"
-    },
-    {
-      "content_hash": "985ef15fe50dcab8c154a6dd9fefd5d6f846b2b923ed67503173fd5a8f111e42",
-      "heading": "5. 契約",
-      "position": 14,
-      "section_id": "DLID-qtmtm50gcdkc"
     },
     {
       "content_hash": "9b2b4692b5f8acaf81a02483374f3987c1f53eb1f86ed5fdf3c1894d2db1028f",
@@ -588,6 +588,18 @@
       "section_id": "DLID-mvnktxf6qvm0"
     },
     {
+      "content_hash": "d6bd2ca1e3fc595be1d8ccda4535c2d8683a3ec07569600b8241d4f42ab16cad",
+      "heading": "6.1 手段と配置",
+      "position": 31,
+      "section_id": "DLID-x9kmdwcnrtk1"
+    },
+    {
+      "content_hash": "de16888cc2a3bfc49dcbdebc8a38cdc643afe59286905373e718e0ae5ff961f0",
+      "heading": "必読収集の土台",
+      "position": 42,
+      "section_id": "DLID-216c95kf63wz"
+    },
+    {
       "content_hash": "de5565a7f2381e59a605afc4be8d52e3a00749faa748ca52f1fc82f04d52ce19",
       "heading": "状態の遷移",
       "position": 39,
@@ -606,6 +618,12 @@
       "section_id": "DLID-cta65efx5p4j"
     },
     {
+      "content_hash": "e54f90e53eb7fec4bd16a9b433e5970c02243612ee51e608105abd6307c1adf5",
+      "heading": "レビュー依頼",
+      "position": 45,
+      "section_id": "DLID-g9wet62w432m"
+    },
+    {
       "content_hash": "e616b5ada9dde398b2da525a1a1049f5c72bcbb8c3dec9dcc14b241a5cd35e42",
       "heading": "文脈作成（種別: Script）",
       "position": 24,
@@ -616,12 +634,6 @@
       "heading": "タスク選択（種別: Script）",
       "position": 19,
       "section_id": "DLID-vq1k331dghzn"
-    },
-    {
-      "content_hash": "eba8604b7f115d7766bd86167be817682205d8a0a257e498a1ccb78b0e19ac41",
-      "heading": "並行文書判定（種別: Script）",
-      "position": 28,
-      "section_id": "DLID-9c3ejst78wra"
     },
     {
       "content_hash": "edca07cf1829e6e988c8196e69a0ad803d915c225371c55c8a25344f77de1d7d",
@@ -642,18 +654,6 @@
       "section_id": "DLID-2fjsc14r9qws"
     },
     {
-      "content_hash": "f01c9a2e7ece9f0a50e95f7c021da8479132be65a5316b7d3d26cda894406653",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
-    },
-    {
-      "content_hash": "f5ccf46d1e22c5a1fdabe5e07446ac86d6c596f92a5c9f19e700ebb7eb8af89d",
-      "heading": "必読収集の土台",
-      "position": 42,
-      "section_id": "DLID-216c95kf63wz"
-    },
-    {
       "content_hash": "f703b70d6ff3321c9cbb72056f7ff71452ce409dd08f50c48b617f3fb866e066",
       "heading": "executor agent の結果",
       "position": 35,
@@ -666,10 +666,10 @@
       "section_id": "DLID-tdx9smapjdqm"
     },
     {
-      "content_hash": "f935e13bbd739b6e38a0e8fcce3b13c71a6d3cc554d0a5e0186e2d7144c33560",
-      "heading": "5.2 モジュール表",
-      "position": 16,
-      "section_id": "DLID-frtgdfbp7q7f"
+      "content_hash": "f9d64cf546e895896610a600879caa204c8dfb6d795fe4342857eceb6d0f5238",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
     },
     {
       "content_hash": "fa789dd9f2b7a89fabe49f32d98ed45d9628da045abe852581e75825ca3b3d02",

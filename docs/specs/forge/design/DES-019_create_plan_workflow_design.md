@@ -133,7 +133,7 @@ flowchart TD
 | Step | 内容                                                                                                                                                                                                          |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 4.1  | 更新モード時: 既存計画書の確認（要件・設計反映状況、未着手タスク把握）                                                                                                                                        |
-| 4.2  | 実装戦略のフェーズ分割に基づきタスク抽出・分割                                                                                                                                                                |
+| 4.2  | 実装戦略のフェーズ分割に基づき、目的が共通するまとまりでタスクを抽出                                                                                                                                          |
 | 4.3  | 候補 JSON を組み立て、識別子を解決し、漏れを確かめてから、`write_plan.py` へ渡して計画書へ書き出す（DLID-47mx8a943xcd、DLID-8qjc3qxbgw1e）。構造とタスク ID の一意性は script が検査する（DLID-nm82ax96h21w） |
 | 4.4  | 完全性チェック [MANDATORY]                                                                                                                                                                                    |
 
@@ -143,9 +143,10 @@ flowchart TD
 
 **タスク粒度 [MANDATORY]:**
 
-- 1 Agent が単独で実行・完結できる単位
-- 5〜10 項目程度
-- ビルド成功（コンパイル通過）が完了条件。ただし、タスクグループの途中のタスクはビルドが通らなくてよく、ビルドを確認するのはグループの最後のタスクの完了時点である（DLID-xbe5cg11v3b0）
+- 1 Agent が単独で実行・完結できる単位。これが大きさの上限である（DLID-scen8h18by0s）
+- 目的が共通する作業は、タスクグループにまとめる。途中のタスクの完了時点でビルド・テストが通ることだけを理由に、独立したタスクに分けない（DLID-0k4wtqqzmj04）
+- 大きさは、やるべき内容の項目数（5〜10 項目程度が目安）だけでなく、受け入れ基準の数と、変更するファイルの数も合わせて見る
+- ビルド成功（コンパイル通過）が完了条件。確認するのは、タスクグループ（グループに属さないタスクでは、そのタスク）の完了時点である。タスクグループの途中のタスクはビルドが通らなくてよい（DLID-xbe5cg11v3b0）
 
 **完全性チェック項目:**
 
@@ -204,7 +205,7 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "78950c4dd462 dl-2fe99w"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "e6e733f3e2fd DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"

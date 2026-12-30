@@ -1,35 +1,36 @@
 {
-  "applied_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
-  "content_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
+  "applied_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
+  "content_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
-    "計画書作成ワークフロー",
+    "計画書作成",
     "実装戦略書",
-    "タスク分割",
-    "check_strategy_survey.py",
+    "タスク粒度",
+    "タスクグループ",
+    "check_strategy_survey",
     "write_plan.py",
-    "design_section_ids",
-    "required_documents",
     "trace_links.py",
-    "追加開発"
+    "design_section_ids",
+    "トレーサビリティ"
   ],
-  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成するオーケストレータスキル /forge:start-plan のワークフローを定める",
+  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成する `/forge:start-plan` オーケストレータのワークフロー設計を定める",
   "summary": [
-    "前提確認、コンテキスト収集、文書読み込み、実装戦略策定、計画書作成、AIレビュー、完了処理のフェーズ構成",
-    "実装戦略の策定は委譲せずオーケストレータが行い、戦略書を書いてユーザー承認を得る。AIレビューは /forge:review に委譲する",
-    "要件定義書・設計書・ルールは検索スキルで収集し、DLID を解決して読む。設計書は必須入力で、要件定義書は任意",
-    "check_strategy_survey.py で戦略書の調査した範囲の記録漏れを検査する",
-    "タスクは候補 JSON を write_plan.py に渡して書き出し、required_files に戦略書を必ず含める",
-    "タスク粒度(1 Agent で完結できる単位)と完全性チェック項目",
-    "trace_links.py による要件漏れ・設計漏れ・計画漏れの確認と、更新モードでの既存計画書の確認"
+    "オーケストレータの役割と委譲の範囲。AIレビューは `/forge:review` に委譲し、実装戦略の策定は委譲せず自分で行う",
+    "前提確認から実装戦略策定、計画書作成、AIレビュー、コミットまでのフローチャート",
+    "前提確認と、`/forge:query-db-specs`・`/forge:query-db-rules` によるコンテキスト収集、文書の読み込みと追加開発の判定",
+    "実装戦略書の策定手順、`check_strategy_survey.py` による調査記録の確認、ユーザー承認",
+    "計画書の作成・更新とタスク粒度の規則、`required_files`・`required_documents` の指定、完全性チェック",
+    "AIレビューと完了処理（`/forge:update-db-specs`、`/anvil:commit`）",
+    "タスク分割とトレーサビリティの設計原則（`trace_links.py` による漏れの検出、`design_section_ids`）",
+    "更新モードでの既存計画書の確認と、次ステップ `/forge:start-implement` の案内"
   ],
   "tasks": [
-    "/forge:start-plan スキルの実装・修正",
-    "実装戦略書の策定と承認の流れの確認",
-    "設計書からのタスク抽出・分割の手順確認",
-    "計画書の更新モードの挙動確認",
-    "計画書の漏れ検出とトレーサビリティの確認"
+    "`/forge:start-plan` の SKILL.md の実装・修正",
+    "設計書から実装戦略書を策定する手順の確認・変更",
+    "計画書のタスク抽出・分割の粒度や完了条件の検討",
+    "計画書の要件漏れ・設計漏れ・計画漏れの確認方法の確認",
+    "計画書作成ワークフローのレビュー・完了処理の変更"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

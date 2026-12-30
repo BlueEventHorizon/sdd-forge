@@ -163,7 +163,7 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "75c00ad71562 DLID-f8gem0wa3ac4"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
 [DLID-150tzdrybmq1]: ../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"

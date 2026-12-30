@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1585cw3yt8pa",
-  "indexed_hash": "4f0ac26c3799dd13f8b452e5d9f5baed70d4efe7d320e919bd6e4dd5bb9f13a9",
+  "indexed_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
   "last_check": {
     "result": "success"
   },
@@ -119,16 +119,16 @@
       "section_id": "DLID-10n4ke3bkt22"
     },
     {
+      "content_hash": "40c1354ad9c2777e6fa7278618f8e29a83187be543f93b4e408256362901a7af",
+      "heading": "3. フェーズ詳細",
+      "position": 4,
+      "section_id": "DLID-ak08wk3hkraz"
+    },
+    {
       "content_hash": "4ca7584cc95ffb7f3043980da37eeb73e3a6fe8f6c520f0bd228525bbd590665",
       "heading": "前提確認フェーズ [MANDATORY]",
       "position": 5,
       "section_id": "DLID-x1errzwrs1rq"
-    },
-    {
-      "content_hash": "4dd1bb7d476116c067911882e3840edc037ff2bbd761b230e250d9bd5347153a",
-      "heading": "3. フェーズ詳細",
-      "position": 4,
-      "section_id": "DLID-ak08wk3hkraz"
     },
     {
       "content_hash": "4ee72b76c56c719329617279695d8e8ef74adad0fc1cb5aaff02fb30bcbd3277",
@@ -141,6 +141,12 @@
       "heading": "タスクは Agent 実行単位で分割 [MANDATORY]",
       "position": 13,
       "section_id": "DLID-6p5tttv2ejmx"
+    },
+    {
+      "content_hash": "5939596d59c175c270cef5f61862eb3594c690145f7be57edd78d2d537d3f36d",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "5bcc8a4ddafb6e60757bee6598499340b3d9287b645a0830692d64e527072992",
@@ -159,6 +165,12 @@
       "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
       "position": 8,
       "section_id": "DLID-dnrsdv26yzjb"
+    },
+    {
+      "content_hash": "80b13f0c4957b902c36aa89df0d195b2256ce975f780dd299e3ac8563a47ccfd",
+      "heading": "Phase 4: 計画書の作成・更新",
+      "position": 9,
+      "section_id": "DLID-9gebcqqx39a4"
     },
     {
       "content_hash": "a9fc3ec0dc6e94928b7769b9eba78d2b45badf98d2b62bd5523a4879153ab6ac",
@@ -185,22 +197,10 @@
       "section_id": "DLID-mv6wm17gsrvy"
     },
     {
-      "content_hash": "d5223fb65afa9e4993924f12f05c454f71aa4dd61bd07cf6716456d6e7fea24a",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
-    },
-    {
       "content_hash": "d855f9db1b081d295e1f6d47fe60a432b91de6d1e6714db89348b6e039345b19",
       "heading": "Phase 1: コンテキスト収集 [MANDATORY]",
       "position": 6,
       "section_id": "DLID-hj1350cj4mab"
-    },
-    {
-      "content_hash": "ee9065774d6dd63ea79052a34bdf77fbddcbcde0ec4685aec9289dd7bc04798c",
-      "heading": "Phase 4: 計画書の作成・更新",
-      "position": 9,
-      "section_id": "DLID-9gebcqqx39a4"
     },
     {
       "content_hash": "f03247cc8739c3413762fb6ab76f15bc3b2d4b514e04ae5c557473bebf56bd45",

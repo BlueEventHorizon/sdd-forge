@@ -113,6 +113,6 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 [design-method]: ../design_method.md "561109951ebe DLID-pdvdjb49qpr4"
 [adr-format]: ../adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
-[review-criteria-plan]: review_criteria_plan.md "4699cfd1a37d DLID-31c3mp46a5p2"
-[plan-principles-spec]: ../plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[review-criteria-plan]: review_criteria_plan.md "827d0e1b8950 DLID-31c3mp46a5p2"
+[plan-principles-spec]: ../plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
 [review-criteria-uxui]: review_criteria_uxui.md "2c2844e1e1ca DLID-e9tn4760zpw5"

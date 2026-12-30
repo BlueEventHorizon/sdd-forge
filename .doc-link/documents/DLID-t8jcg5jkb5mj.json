@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-t8jcg5jkb5mj",
-  "indexed_hash": "8b2ec0f90404022e4e5627acd0e228447312326c52c4e1e1915e02a3257f37ea",
+  "indexed_hash": "579a805ca6ef695030a65051373aa4082dc8a09f159720db9ef34fa25e6a157f",
   "last_check": {
     "result": "success"
   },
@@ -61,6 +61,12 @@
   ],
   "sections": [
     {
+      "content_hash": "0030e9b43d88dc57df7f577ded8586069fc4d8e88a1fe6edb305cf7b0845b7e1",
+      "heading": "「やるべき内容」記載原則 (本文書既存)",
+      "position": 32,
+      "section_id": "DLID-7c62r93g2733"
+    },
+    {
       "content_hash": "051b3da6cd62767b642cc17486ca223b19359664f8d6dac8f12a14e6a5094245",
       "heading": "対応の持ち方",
       "position": 4,
@@ -73,22 +79,28 @@
       "section_id": "DLID-ec9yzsk5466p"
     },
     {
+      "content_hash": "0890008d23b606328787f7ea7e6f4c35e1e7a3678bd72e72534143cbcc701377",
+      "heading": "「やるべき内容」の記載原則",
+      "position": 7,
+      "section_id": "DLID-cw91n937zpya"
+    },
+    {
       "content_hash": "0bc49dd8be9dafdc576eeb5f36d11b6833662a68b4e80573cbf363842b0e1514",
       "heading": "必読のフィールドの仕様",
       "position": 8,
       "section_id": "DLID-j3d40t180zkp"
     },
     {
+      "content_hash": "0fb384af058f22db8c06c2324fec14dfef057560af42cfe1a089723e3cb85f31",
+      "heading": "受け入れ基準・テスト",
+      "position": 36,
+      "section_id": "DLID-4dsbexysxmb0"
+    },
+    {
       "content_hash": "1a4e578f4086affc5ee4185640684f4ac764b32596fc149e0fbdd2707e373f3b",
       "heading": "依存関係管理",
       "position": 35,
       "section_id": "DLID-03b4bz75c06e"
-    },
-    {
-      "content_hash": "1cd4441d4d61feaf8d66ad7fc47143c0ef1451ee3a75e13b1f54863ef01295b8",
-      "heading": "「やるべき内容」記載原則 (本文書既存)",
-      "position": 32,
-      "section_id": "DLID-7c62r93g2733"
     },
     {
       "content_hash": "206152e9bacf040ecd7f621e14b2579b976167fddca507a3396d39228db3eeb1",
@@ -103,28 +115,16 @@
       "section_id": "DLID-t29mc0tqd38r"
     },
     {
-      "content_hash": "2a15d153843f84eac32feb2cefa5b6001ec7900d8e7a732c386d21fe0557cf7a",
-      "heading": "「やるべき内容」の記載原則",
-      "position": 7,
-      "section_id": "DLID-cw91n937zpya"
-    },
-    {
-      "content_hash": "328a7f91a4f072597e1a185feff601fd9288d792a73de9b0e790cc80a34741e3",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
-    },
-    {
       "content_hash": "35c761a2eaa5d3bc71e7709f78ffd0d8bffc0e64fbee4afc5442b1f20f1dcf82",
       "heading": "タスクID と優先度",
       "position": 2,
       "section_id": "DLID-mdkq79c4qd6p"
     },
     {
-      "content_hash": "40c313d6e3dc47aa0b5df0679489522a10ef66b0d2bf27f984be16f4204d331e",
-      "heading": "重大度カタログ",
-      "position": 29,
-      "section_id": "DLID-mpf05ws34t7a"
+      "content_hash": "44e5e535b1107761fa728f20edf043fe2786e7b99e5b14ba0c85dec9261391af",
+      "heading": "タスクの粒度",
+      "position": 6,
+      "section_id": "DLID-r8sd382mhd5n"
     },
     {
       "content_hash": "464d8cb0ed102140442ab779f80a2ec4f3e85d485cc3afd97a59766e1137e5d0",
@@ -133,22 +133,16 @@
       "section_id": "dl-msgns8"
     },
     {
-      "content_hash": "49d282ffb7700d2ea69116c6ef11c74da32a4e7f2a09e408ca665f1b18629eb1",
-      "heading": "タスク受け入れ基準規範",
-      "position": 17,
-      "section_id": "DLID-9e2r2530nhe4"
-    },
-    {
       "content_hash": "4d403ba29814e8e425f155c6a1ee40bfc33ffcd6f04d68c32856e92fd77dd837",
       "heading": "規範",
       "position": 27,
       "section_id": "DLID-nd1nmnd49a3w"
     },
     {
-      "content_hash": "5371d496a7747499559c7a63affa97d954276085b0b1ed6af3a959973147b7c1",
-      "heading": "タスクの粒度 (本文書既存)",
-      "position": 31,
-      "section_id": "DLID-y8exynwkks9q"
+      "content_hash": "4da2572cace2dab213d35da36f8514ab94987f9b7c89af1429e69059a28fe79e",
+      "heading": "規範",
+      "position": 18,
+      "section_id": "DLID-ma5efhstsw9g"
     },
     {
       "content_hash": "547488688747eaebfc84373d5848b455ef7603ad8859e53270924091400a2abc",
@@ -157,16 +151,10 @@
       "section_id": "DLID-xfv3s4gpt29h"
     },
     {
-      "content_hash": "64d6c28dd7d9b74ad25b2bdce450e44bf8a24620a7511212e77ca8f590143938",
-      "heading": "規範",
-      "position": 18,
-      "section_id": "DLID-ma5efhstsw9g"
-    },
-    {
-      "content_hash": "658fc2cf09ef6d34833d0e97ffe1d4a171c9411c38c8f889931cf5eaf0a9745e",
-      "heading": "タスクグループ (本文書既存)",
-      "position": 34,
-      "section_id": "DLID-5n325z5f9me3"
+      "content_hash": "637b331d5547ccb87b6b9d659feee55fe1a32a27331ca9f9313e60fbba770490",
+      "heading": "タスク受け入れ基準規範",
+      "position": 17,
+      "section_id": "DLID-9e2r2530nhe4"
     },
     {
       "content_hash": "6909b0aa3e31df28188797de286f4737a9b96f6fbd62729245fae152f3bba0d7",
@@ -175,34 +163,34 @@
       "section_id": "DLID-a2pk8p2vmw7t"
     },
     {
-      "content_hash": "74855bde63a3eff7b27c0fedc36ebc82b2fc6d263a32ebb621233b71efa1b6f5",
-      "heading": "タスクグループ",
-      "position": 9,
-      "section_id": "DLID-08e6yj4j4ym4"
-    },
-    {
       "content_hash": "7809d809a89b286a962a5cda34f3eab1fa8f2de6f7724c79294a027174f9050c",
       "heading": "規範",
       "position": 21,
       "section_id": "DLID-gdrnzb94s04m"
     },
     {
-      "content_hash": "7a3313e1e21b763b9b12efe4097e522694e846cd9697552ce1d0a740cd5ff000",
-      "heading": "タスクの粒度",
-      "position": 6,
-      "section_id": "DLID-r8sd382mhd5n"
+      "content_hash": "7cc2c38e26217176306be9326f9dc2a8825d39b10db758dd9184f392848797bd",
+      "heading": "タスクの粒度 (本文書既存)",
+      "position": 31,
+      "section_id": "DLID-y8exynwkks9q"
+    },
+    {
+      "content_hash": "80b6c0755ea98f5034cc121a6cafafb8f57a264e8433556d37812717d8e2f3ab",
+      "heading": "グループ化の判定基準",
+      "position": 10,
+      "section_id": "DLID-rj1h8g63x5wv"
+    },
+    {
+      "content_hash": "92dc328274cdf26d19a62bd0a39410b7a76136eea56c33b4ae0353744ae1b679",
+      "heading": "重大度カタログ",
+      "position": 29,
+      "section_id": "DLID-mpf05ws34t7a"
     },
     {
       "content_hash": "937de0b041f80931e67033bc5c241a67959687e73f2d1124c99854702241aa2c",
       "heading": "グループサイズ（判断の観点）",
       "position": 11,
       "section_id": "DLID-9gzzgfncarkg"
-    },
-    {
-      "content_hash": "96cdc0b9b1a13d1a8de2e5bafe1752a4c43ce1d37af10a262ccb9d8ab00706de",
-      "heading": "グループ化の判定基準",
-      "position": 10,
-      "section_id": "DLID-rj1h8g63x5wv"
     },
     {
       "content_hash": "9785086ef799e360f30e5b96a0896fdaae3e192c99eeae5a6e24b5617bd39d23",
@@ -229,16 +217,22 @@
       "section_id": "DLID-edpd3vqv9h50"
     },
     {
+      "content_hash": "b6ac021afff518cb8086a71f342d19181d2ebe200cbc878459f2af7f733a5ed6",
+      "heading": "早期検証の妥当性（判断の観点）",
+      "position": 14,
+      "section_id": "DLID-rxnxt07saxea"
+    },
+    {
       "content_hash": "bc2f005a52e82f8fc8a7fb00335b389a3e66bb54fd2b79f3f6e611d1a7079714",
       "heading": "典型的な暗黙依存パターン",
       "position": 25,
       "section_id": "DLID-x6vcftsykrx7"
     },
     {
-      "content_hash": "c9302dfea8e0dd51d96be49f113efee34020adf8cfed50f460e9e5aa27f00a94",
-      "heading": "受け入れ基準・テスト",
-      "position": 36,
-      "section_id": "DLID-4dsbexysxmb0"
+      "content_hash": "c54a80fe82bfd1ba0188d8f279f64de42daaf68a921069cb5afa5a6988ba25c3",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
     },
     {
       "content_hash": "ca6cbce4888f4be53d979bb3cbc04a895c1f345c546c49ddf07faffe22f93c6b",
@@ -271,22 +265,28 @@
       "section_id": "DLID-c56jyqmjpqne"
     },
     {
-      "content_hash": "dc255f9b900cd50d9678b99131f92af980464271bdb8396a1bf2b50fee374463",
-      "heading": "早期検証の妥当性（判断の観点）",
-      "position": 14,
-      "section_id": "DLID-rxnxt07saxea"
-    },
-    {
       "content_hash": "e1208a3a9c0450aa2c16805a1952e63968764e6538c8844bae5bb6814cab14da",
       "heading": "例外 (許容範囲)",
       "position": 22,
       "section_id": "DLID-q6j7b0z7126s"
     },
     {
+      "content_hash": "ed90f47b841cc80727ac7121e64b530753cc67802ee2761673a20aa73548619c",
+      "heading": "タスクグループ (本文書既存)",
+      "position": 34,
+      "section_id": "DLID-5n325z5f9me3"
+    },
+    {
       "content_hash": "ef512d0a900f05de454c0382ce72a6461bb56576938bc5fe78e4afd1c8172813",
       "heading": "グループ化の記載方法",
       "position": 12,
       "section_id": "DLID-0hfjk3sjsbt8"
+    },
+    {
+      "content_hash": "efd57b07cfe80a02b5649f76289507efc4ae4af5431bbcc8ae11d0c7637b58e1",
+      "heading": "タスクグループ",
+      "position": 9,
+      "section_id": "DLID-08e6yj4j4ym4"
     },
     {
       "content_hash": "f31346571abb9da37fab86e8eadd9445d512d13661edb4af113ea77ac7bd6232",

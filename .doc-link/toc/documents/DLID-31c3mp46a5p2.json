@@ -1,32 +1,34 @@
 {
-  "applied_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
-  "content_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "applied_hash": "827d0e1b8950d5d27413237bdcb6681760bdd9b1141c7557c0db79ff58831502",
+  "content_hash": "827d0e1b8950d5d27413237bdcb6681760bdd9b1141c7557c0db79ff58831502",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
     "plan レビュー基準",
-    "計画書",
     "plan.json",
-    "SSOT参照",
-    "チェック順",
-    "判定ルール",
+    "計画書レビュー",
+    "P1 ルール合致",
+    "P2 矛盾・齟齬",
+    "P3 不要な複雑化",
     "追加 feature",
-    "fix_confident"
+    "重大度カタログ",
+    "fix_confident",
+    "plan_principles_spec.md"
   ],
-  "purpose": "plan.json 形式の計画書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
+  "purpose": "計画書（plan.json）のレビューで照合すべき委譲先文書、チェック順、所見の判定ルールを定める。重大度判定とグレーゾーン許容範囲は委譲先 principles に任せ、本文書は判断を持たない。",
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "P1 の委譲先文書一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
-    "P2 矛盾検出の対象と、追加 feature の旧仕様との相反を矛盾扱いしない除外規定",
-    "P3 不要な複雑化の判定は spec_priorities_spec.md の §3・§4 を参照して Yes/No で行う",
-    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
-    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める",
-    "当たる規定が無い実在の問題も valid とし、severity は §2.5 から選ぶ"
+    "SoT は review_priorities_spec.md で、severity は委譲先 principles の重大度カタログから取得する",
+    "P1・P2・P3 の委譲先文書の一覧と役割（plan_principles_spec.md、additive_development_spec.md、spec_priorities_spec.md、関連設計書・要件定義書など）",
+    "優先順位は「プロジェクト固有 > 内蔵」で、委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "P1 ルール合致は、タスク内容の原則、要件・設計との対応、プロジェクト固有 rules の順で照合し、JSON 構造・必須フィールドは対象外とする",
+    "P2 は対象 plan.json と設計書・要件定義書の間の相反記述を突合し、不足・欠落は対象外とする",
+    "追加 feature の計画書では、旧仕様との相反記述は差分宣言として P2 矛盾扱いしない",
+    "P3 は、より少ない要素（タスク・依存・フェーズ）で同じ目的を達成できる代替案と倒錯パターンの有無を Yes/No で判定する",
+    "所見の評価（valid / invalid）と、reason・confidence・fix_confident の扱いを定める判定ルール"
   ],
   "tasks": [
     "計画書（plan.json）のレビュー",
-    "plan レビュー基準の委譲先やチェック順の確認",
-    "レビュー所見の valid / invalid 評価の判定",
-    "追加 feature の計画書に対する矛盾判定"
+    "計画書レビューの所見を valid / invalid に判定する作業",
+    "追加 feature の計画書で旧仕様との矛盾を扱う判断"
   ],
   "title": "plan レビュー基準"
 }

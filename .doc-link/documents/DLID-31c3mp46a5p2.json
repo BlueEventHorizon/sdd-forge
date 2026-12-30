@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-31c3mp46a5p2",
-  "indexed_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "indexed_hash": "827d0e1b8950d5d27413237bdcb6681760bdd9b1141c7557c0db79ff58831502",
   "last_check": {
     "result": "success"
   },
@@ -13,7 +13,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 5,
+      "position": 6,
       "recorded_path": "../additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -26,7 +26,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 6,
+      "position": 7,
       "recorded_path": "../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -53,6 +53,19 @@
       },
       "kind": "section",
       "position": 4,
+      "recorded_path": "../plan_principles_spec.md#タスクの粒度-dlid-r8sd382mhd5n",
+      "source_section_id": null,
+      "target_doc_id": "DLID-t8jcg5jkb5mj",
+      "target_section_id": "DLID-r8sd382mhd5n"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/plan_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 5,
       "recorded_path": "../plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p",
       "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
@@ -91,7 +104,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 10,
+      "position": 11,
       "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -104,7 +117,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 11,
+      "position": 12,
       "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -130,7 +143,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 7,
+      "position": 8,
       "recorded_path": "../spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -143,7 +156,20 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 12,
+      "position": 10,
+      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": "DLID-5qwy79z8q3p1"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 13,
       "recorded_path": "../spec_priorities_spec.md#8-重大度カタログ-dlid-hx44sczxqdw7",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -156,33 +182,14 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 8,
+      "position": 9,
       "recorded_path": "../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
       "target_section_id": "DLID-2sm20c4wkebx"
-    },
-    {
-      "check": {
-        "found_path": "plugins/forge/docs/spec_priorities_spec.md",
-        "result": "match",
-        "scope": "plugins/forge/docs"
-      },
-      "kind": "section",
-      "position": 9,
-      "recorded_path": "../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1",
-      "source_section_id": null,
-      "target_doc_id": "DLID-f9ny9e932trv",
-      "target_section_id": "DLID-5qwy79z8q3p1"
     }
   ],
   "sections": [
-    {
-      "content_hash": "15e986ffc5e58054ef369242650bfa84bdf2974a80240940d4095462c632a539",
-      "heading": "plan レビュー基準",
-      "position": 0,
-      "section_id": "DLID-yk277h9z9t3b"
-    },
     {
       "content_hash": "5c425d700cbb08841e5bcb5a09f7b6275e959c9a597ae717692f63f32693831f",
       "heading": "1. SSOT参照",
@@ -190,10 +197,16 @@
       "section_id": "DLID-n3jvsdm4v0j1"
     },
     {
-      "content_hash": "6a8e444adbe55567568465af529725ea69676a9f7108da79b89e7505b811eb91",
+      "content_hash": "7d1debcdf3342312a07f0927a17c77e11e80005b4eafb56d76f92ddc4f1cd74c",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-a05t66c2p4ec"
+    },
+    {
+      "content_hash": "9ea8acb0f589344bfa7bc0d8fe7451d803d1d4ec619fcb419604d01c318837f4",
+      "heading": "plan レビュー基準",
+      "position": 0,
+      "section_id": "DLID-yk277h9z9t3b"
     },
     {
       "content_hash": "edffe8656da777ec32548619c967adb810b995ecc9264b69b157b9c7c2ad99f5",

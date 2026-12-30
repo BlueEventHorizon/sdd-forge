@@ -82,9 +82,9 @@ flowchart TD
 
 プロジェクトのルールを収集する。要件定義書は事前準備で特定済みである。既存の実装・設計パターンは、ここでは集めない。
 
-| 入力                 | 手段                                                                 | 出力                           |
-| -------------------- | -------------------------------------------------------------------- | ------------------------------ |
-| プロジェクトのルール | `/forge:query-db-rules`（Skill ツールで直接呼ぶ。DLID-z95x19p40s6p） | 検索結果（ルールのパスの一覧） |
+| 入力                 | 手段                                                                 | 出力                             |
+| -------------------- | -------------------------------------------------------------------- | -------------------------------- |
+| プロジェクトのルール | `/forge:query-db-rules`（Skill ツールで直接呼ぶ。DLID-z95x19p40s6p） | 検索結果（ルールの DLID の一覧） |
 
 ### Phase 2: 基本設計（要件だけで） DLID-m69z230xjq0m
 
@@ -195,5 +195,5 @@ flowchart TD
 | `plugins/forge/docs/design_principles_spec.md`    | 設計原則ガイド        |
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
-[des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
-[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "55a2c575f692 DLID-ecx9m53ymvs3"
+[des-074]: DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
+[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"

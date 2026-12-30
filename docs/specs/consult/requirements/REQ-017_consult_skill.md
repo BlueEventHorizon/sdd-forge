@@ -310,21 +310,21 @@ consult brief を作れないとき（原文へ到達できない）、および
 [bansal]: https://arxiv.org/abs/2006.14779
 [DLID-ef3qz6ph0ewg]: ../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-a2ppgaywcmds]: ../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
-[DLID-re14qnpddq46]: #複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46
-[DLID-1k6rwj364nkv]: #consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv
-[DLID-yjhztv8cbfgk]: #判断の取得-mandatory-dlid-yjhztv8cbfgk
-[DLID-kypk9cbr71yt]: #consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt
-[DLID-3yrjjddg89ps]: #利用者が決めていないことを実行しない-mandatory-dlid-3yrjjddg89ps
-[DLID-mcg2thayy8d5]: #機密情報の非提示-mandatory-dlid-mcg2thayy8d5
-[DLID-je896wq267ex]: #consult-brief-は要旨と推奨案の-2-欄とする-mandatory-dlid-je896wq267ex
-[DLID-3h0cxhatz7w5]: #提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5
-[DLID-z9yax57g2wdd]: #決着の主体は利用者-mandatory-dlid-z9yax57g2wdd
-[DLID-rdzfsgbfkw52]: #用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52
-[DLID-md1rgx15594v]: #consult-brief-は簡潔にする-mandatory-dlid-md1rgx15594v
-[DLID-np97d3xgtxjp]: #中断保留対象外-mandatory-dlid-np97d3xgtxjp
-[DLID-wc6j9x6q1zhs]: #質疑応答-mandatory-dlid-wc6j9x6q1zhs
-[DLID-qfn8m7scj7jw]: #確信度の明示-mandatory-dlid-qfn8m7scj7jw
-[DLID-92hnb6qb0wme]: #文脈の再掲-mandatory-dlid-92hnb6qb0wme
-[DLID-jepbam5b5rpm]: #consult-brief-はメインの-claude-が作る-mandatory-dlid-jepbam5b5rpm
-[DLID-bb5zgbwt1518]: #各-consult-topic-の直前に-consult-brief-を作り終えてから話しかける-mandatory-dlid-bb5zgbwt1518
+[DLID-re14qnpddq46]: #複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46 "273628371a7c DLID-re14qnpddq46"
+[DLID-1k6rwj364nkv]: #consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv "c52c5b84ab72 DLID-1k6rwj364nkv"
+[DLID-yjhztv8cbfgk]: #判断の取得-mandatory-dlid-yjhztv8cbfgk "e73ce4fa90c3 DLID-yjhztv8cbfgk"
+[DLID-kypk9cbr71yt]: #consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt "a27b5e5ab260 DLID-kypk9cbr71yt"
+[DLID-3yrjjddg89ps]: #利用者が決めていないことを実行しない-mandatory-dlid-3yrjjddg89ps "4922643a649b DLID-3yrjjddg89ps"
+[DLID-mcg2thayy8d5]: #機密情報の非提示-mandatory-dlid-mcg2thayy8d5 "3df610fda523 DLID-mcg2thayy8d5"
+[DLID-je896wq267ex]: #consult-brief-は要旨と推奨案の-2-欄とする-mandatory-dlid-je896wq267ex "aff039517c3b DLID-je896wq267ex"
+[DLID-3h0cxhatz7w5]: #提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5 "6cdd76bc3579 DLID-3h0cxhatz7w5"
+[DLID-z9yax57g2wdd]: #決着の主体は利用者-mandatory-dlid-z9yax57g2wdd "892d7bf10e38 DLID-z9yax57g2wdd"
+[DLID-rdzfsgbfkw52]: #用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52 "264c660fb7b8 DLID-rdzfsgbfkw52"
+[DLID-md1rgx15594v]: #consult-brief-は簡潔にする-mandatory-dlid-md1rgx15594v "266464579c7f DLID-md1rgx15594v"
+[DLID-np97d3xgtxjp]: #中断保留対象外-mandatory-dlid-np97d3xgtxjp "a9f84f6994da DLID-np97d3xgtxjp"
+[DLID-wc6j9x6q1zhs]: #質疑応答-mandatory-dlid-wc6j9x6q1zhs "63e971b8453a DLID-wc6j9x6q1zhs"
+[DLID-qfn8m7scj7jw]: #確信度の明示-mandatory-dlid-qfn8m7scj7jw "299eaffd5a1f DLID-qfn8m7scj7jw"
+[DLID-92hnb6qb0wme]: #文脈の再掲-mandatory-dlid-92hnb6qb0wme "aa8635f9bea2 DLID-92hnb6qb0wme"
+[DLID-jepbam5b5rpm]: #consult-brief-はメインの-claude-が作る-mandatory-dlid-jepbam5b5rpm "b09fadb5a917 DLID-jepbam5b5rpm"
+[DLID-bb5zgbwt1518]: #各-consult-topic-の直前に-consult-brief-を作り終えてから話しかける-mandatory-dlid-bb5zgbwt1518 "6b2268932ce9 DLID-bb5zgbwt1518"
 [DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

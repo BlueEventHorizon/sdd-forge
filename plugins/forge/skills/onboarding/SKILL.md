@@ -9,6 +9,7 @@ description: |
   トリガー: "作業をやって", "これを調べて"
 allowed-tools: Read, Bash, AskUserQuestion
 user-invocable: true
+argument-hint: ""
 ---
 
 このスキルは、必読文書の読み込みと、規範ブロックの CLAUDE.md への転記（承認のうえ）のみを行う。親が依頼している他の作業を引き継いではならない。
@@ -23,6 +24,7 @@ user-invocable: true
 - `${CLAUDE_PLUGIN_ROOT}/docs/adr_usage_spec.md` — ADR を読むときの義務（ADR の作成は `/forge:write-adr` に依頼する）
 - `${CLAUDE_PLUGIN_ROOT}/docs/forge_anti_patterns.md` — 実装・文書で踏んではならないアンチパターン
 - `${CLAUDE_PLUGIN_ROOT}/docs/scope_proportionality_spec.md` — 比例性の原則（過剰設計の抑止）
+- `${CLAUDE_PLUGIN_ROOT}/docs/delegation_principles_spec.md` — 別のコンテキストに任せた成果物は親がレビューする
 
 ## 2. 規範ブロックの状態を確認する
 

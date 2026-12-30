@@ -4,8 +4,9 @@
 review 本体が依頼を組み立てて公開する script が、次を満たすことを検証する。
 
 - --paths を、渡した順に targets へ並べる。paths は渡された値のまま置く。差分・ブランチの指定は受け付けない
-- references の重複を除く。focus / scope は変形せずに保持し、成功時にも入力ファイルを削除しない
-- 絶対パスでない --paths / --references を拒む。失敗時に作りかけを残さない。入力ファイルは成功時にも失敗時にも消さない
+- 参照は DLID（--reference-ids）で載せ、重複を除く。パスで指す参照は受け付けない
+- focus / scope は変形せずに保持し、成功時にも入力ファイルを削除しない
+- 絶対パスでない --paths を拒む。失敗時に作りかけを残さない。入力ファイルは成功時にも失敗時にも消さない
 - 標準出力は識別値だけで、依頼の本文を載せない
 - 依頼は 1 回の操作で公開し、公開後に書き換えない
 """
@@ -94,12 +95,12 @@ class PublishRequestTest(unittest.TestCase):
         _, payload = self._publish(
             "--paths",
             str(self.doc_a),
-            "--references",
-            str(self.doc_b),
+            "--reference-ids",
+            "dl-sec001",
             "--focus-file",
             str(focus),
         )
-        for key in ("targets", "focus", "scope", "references", "path"):
+        for key in ("targets", "focus", "scope", "reference_ids", "path"):
             self.assertNotIn(key, payload)
 
     def test_review_id_is_opaque_hex_and_unique(self):
@@ -158,27 +159,51 @@ class PublishRequestTest(unittest.TestCase):
                 self.assertEqual(self._review_dirs(), [])
 
     def test_no_target_fails(self):
-        code, payload = self._publish("--references", str(self.doc_a))
+        code, payload = self._publish("--reference-ids", "dl-sec001")
         self.assertEqual(code, 1)
         self.assertIsInstance(payload["errors"], list)
         self.assertEqual(self._review_dirs(), [])
 
     # --- references -----------------------------------------------------------
 
-    def test_references_are_deduplicated_keeping_first_order(self):
-        _, payload = self._publish(
+    def test_reference_ids_are_deduplicated_keeping_first_order(self):
+        code, payload = self._publish(
             "--paths",
             str(self.doc_a),
-            "--references",
-            str(self.doc_b),
-            str(self.doc_a),
-            str(self.doc_b),
-            str(self.docs / ".." / "docs" / "a.md"),
+            "--reference-ids",
+            "dl-sec002",
+            "DLID-doc0001",
+            "dl-sec002",
         )
-        self.assertEqual(
-            self._request(payload["review_id"])["references"],
-            [str(self.doc_b), str(self.doc_a)],
+        self.assertEqual(code, 0)
+        request = self._request(payload["review_id"])
+        self.assertEqual(request["reference_ids"], ["dl-sec002", "DLID-doc0001"])
+        self.assertNotIn("references", request)
+
+    def test_path_references_option_is_not_accepted(self):
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                str(self.root),
+                "--paths",
+                str(self.doc_a),
+                "--references",
+                str(self.doc_b),
+            ],
+            capture_output=True,
+            text=True,
         )
+        self.assertEqual(completed.returncode, 2)
+        self.assertEqual(self._review_dirs(), [])
+
+    def test_reference_id_that_is_not_one_token_is_rejected(self):
+        code, payload = self._publish(
+            "--paths", str(self.doc_a), "--reference-ids", "dl-sec001 dl-sec002"
+        )
+        self.assertEqual(code, 1)
+        self.assertIsInstance(payload["errors"], list)
+        self.assertEqual(self._review_dirs(), [])
 
     def test_optional_keys_are_absent_when_not_given(self):
         _, payload = self._publish("--paths", str(self.doc_a))
@@ -268,14 +293,6 @@ class PublishRequestTest(unittest.TestCase):
         self.assertIsInstance(payload["errors"], list)
         self.assertEqual(self._review_dirs(), [])
         self.assertTrue(focus.exists())
-
-    def test_relative_references_are_rejected(self):
-        code, payload = self._publish(
-            "--paths", str(self.doc_a), "--references", str(self.doc_a), "docs/b.md"
-        )
-        self.assertEqual(code, 1)
-        self.assertIsInstance(payload["errors"], list)
-        self.assertEqual(self._review_dirs(), [])
 
     def test_error_output_is_json_with_errors_array_only(self):
         _, payload = self._publish("--paths", "relative.md")

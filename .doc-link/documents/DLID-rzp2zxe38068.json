@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-rzp2zxe38068",
-  "indexed_hash": "cdd24c67ecfc8882d82cdd9a1a33e324bebf0db6faf9313b075e63f49a8b6b9e",
+  "indexed_hash": "c003a4efbeebd4a56da5b7bf519ced6122d411f220e54647eaeff2cf1e0b1c5c",
   "last_check": {
     "result": "success"
   },
@@ -13,7 +13,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 8,
+      "position": 9,
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
@@ -26,7 +26,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 7,
+      "position": 8,
       "recorded_path": "../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338",
       "source_section_id": null,
       "target_doc_id": "DLID-mzeyx39mfryw",
@@ -65,7 +65,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 3,
+      "position": 4,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -78,7 +78,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 4,
+      "position": 5,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -91,7 +91,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 5,
+      "position": 6,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -104,7 +104,7 @@
         "scope": "docs/specs/review/design"
       },
       "kind": "section",
-      "position": 6,
+      "position": 7,
       "recorded_path": "../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr",
       "source_section_id": null,
       "target_doc_id": "DLID-j50s0xwkwx00",
@@ -130,14 +130,33 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 9,
+      "position": 10,
       "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "DLID-ev812da28dh4"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#分割検索統合は本体の責務である-dl-qavcdy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-qavcdy"
     }
   ],
   "sections": [
+    {
+      "content_hash": "16f8836b2949b3d269f25a05d42e9bee3b36cf0c188fb354a71f1d7ae950cf32",
+      "heading": "3. 可用性検査",
+      "position": 5,
+      "section_id": "DLID-4cx7ghbfm5vh"
+    },
     {
       "content_hash": "184391babfbfaeae32446ad3270e894e75f82527d407e02d47a5f54d6665a081",
       "heading": "2.1 コンポーネント",
@@ -145,16 +164,10 @@
       "section_id": "DLID-x7dezwckz2wf"
     },
     {
-      "content_hash": "1dcbf8869dc7cb0f209e4fd5dce96c5a73cbaf0fa94dcf5bf9262309ec3378fe",
+      "content_hash": "410bbd16936ae1fb9483e582c048a78d5c0407ec873856a386279216e03477b2",
       "heading": "2.2 Agent 定義",
       "position": 4,
       "section_id": "DLID-82ad5ghtp1b3"
-    },
-    {
-      "content_hash": "4dfe13e82e085ef75d2235189f273cb369990a6ec48491466048e341706b8f40",
-      "heading": "2. アーキテクチャ",
-      "position": 2,
-      "section_id": "DLID-t6ybwc54kjbd"
     },
     {
       "content_hash": "572212c5a48d89efa1053863de425d9357d1c08c94477f9debe7928b08ff5013",
@@ -169,28 +182,28 @@
       "section_id": "DLID-0bwzvms367gn"
     },
     {
+      "content_hash": "7c9c76c3db77d8e73f57cc30b2316ac75f4d5d01eaa9234a8fc0e3cd62e98d04",
+      "heading": "DES-072 agent-review バックエンド設計",
+      "position": 0,
+      "section_id": "DLID-rzvsae6xtwn4"
+    },
+    {
       "content_hash": "a08be4c9ee2d4a0974353448569e0aec57aabc168c50949f8d5cf8d7c67369d0",
       "heading": "4. 状態と資源",
       "position": 6,
       "section_id": "DLID-2pnw1jwfgczr"
     },
     {
-      "content_hash": "abfeeb156eb4a4e164ea1c55658cf8e958e842fdf19f9cf630f3425febdd428d",
-      "heading": "3. 可用性検査",
-      "position": 5,
-      "section_id": "DLID-4cx7ghbfm5vh"
-    },
-    {
-      "content_hash": "db285e352d44b18e2c78e8758e8239267dc6daf65a21fea3f01d9a30476c28aa",
-      "heading": "DES-072 agent-review バックエンド設計",
-      "position": 0,
-      "section_id": "DLID-rzvsae6xtwn4"
-    },
-    {
       "content_hash": "f30e046e7d0861f8aea1a9276732eeb2e81d70a918e3efc3358a70d2b5dc3234",
       "heading": "5. テスト設計",
       "position": 7,
       "section_id": "DLID-jpyr5zkgvxzj"
+    },
+    {
+      "content_hash": "f48a04837725e9b70bf9650963d3f393f352d4362dccc936e0208da11823a46d",
+      "heading": "2. アーキテクチャ",
+      "position": 2,
+      "section_id": "DLID-t6ybwc54kjbd"
     }
   ]
 }

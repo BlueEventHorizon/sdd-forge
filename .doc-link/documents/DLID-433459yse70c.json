@@ -8,6 +8,227 @@
   "references": [
     {
       "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "#決着の主体は利用者-mandatory-dlid-z9yax57g2wdd",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-z9yax57g2wdd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-rdzfsgbfkw52"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "#consult-brief-は簡潔にする-mandatory-dlid-md1rgx15594v",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-md1rgx15594v"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 13,
+      "recorded_path": "#中断保留対象外-mandatory-dlid-np97d3xgtxjp",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-np97d3xgtxjp"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "#質疑応答-mandatory-dlid-wc6j9x6q1zhs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-wc6j9x6q1zhs"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 15,
+      "recorded_path": "#確信度の明示-mandatory-dlid-qfn8m7scj7jw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-qfn8m7scj7jw"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 16,
+      "recorded_path": "#文脈の再掲-mandatory-dlid-92hnb6qb0wme",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-92hnb6qb0wme"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 17,
+      "recorded_path": "#consult-brief-はメインの-claude-が作る-mandatory-dlid-jepbam5b5rpm",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-jepbam5b5rpm"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 18,
+      "recorded_path": "#各-consult-topic-の直前に-consult-brief-を作り終えてから話しかける-mandatory-dlid-bb5zgbwt1518",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-bb5zgbwt1518"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "#複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-re14qnpddq46"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "#consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-1k6rwj364nkv"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "#判断の取得-mandatory-dlid-yjhztv8cbfgk",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-yjhztv8cbfgk"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "#consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-kypk9cbr71yt"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "#利用者が決めていないことを実行しない-mandatory-dlid-3yrjjddg89ps",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-3yrjjddg89ps"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "#機密情報の非提示-mandatory-dlid-mcg2thayy8d5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-mcg2thayy8d5"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "#consult-brief-は要旨と推奨案の-2-欄とする-mandatory-dlid-je896wq267ex",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-je896wq267ex"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "#提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-3h0cxhatz7w5"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
         "result": "match",
         "scope": "docs/specs/review/requirements"
@@ -39,7 +260,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 2,
+      "position": 19,
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

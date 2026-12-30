@@ -1,6 +1,6 @@
 {
-  "applied_hash": "60d18d6ff6bd70884cd1d346f9b5b6e3dbf7984095d1ea8ffc4cbf343852cddc",
-  "content_hash": "60d18d6ff6bd70884cd1d346f9b5b6e3dbf7984095d1ea8ffc4cbf343852cddc",
+  "applied_hash": "882b5d3ad624d60f19891e93adfea0cf7590a641e80565487a58e96ca4f359db",
+  "content_hash": "882b5d3ad624d60f19891e93adfea0cf7590a641e80565487a58e96ca4f359db",
   "doc_link_id": "DLID-pcket5v36c0g",
   "keywords": [
     "ADR",
@@ -9,31 +9,29 @@
     "adr_exchange.py",
     "承認記録",
     "判断記録",
-    "created / rejected / insufficient",
-    "baseline_sha256",
+    "棄却・不足の判定",
     "カスタム Agent",
-    "DES-085"
+    "baseline_sha256",
+    "--defer-finish"
   ],
-  "purpose": "ADR ライター（SKILL write-adr、Agent adr-writer、script adr_exchange.py）の設計を定める。feature ごとに 1 つの ADR ファイルへ書く構成、受け渡し、判定、検査、テストの方針を示す。",
+  "purpose": "ADR ライター（入口 SKILL write-adr、カスタム Agent adr-writer、受け渡し script adr_exchange.py）の設計を定め、ADR の依頼・吟味・記載・判定記録・完了処理の仕組みを示す",
   "summary": [
-    "構成: 入口の SKILL write-adr、隔離した Agent adr-writer、受け渡しの script adr_exchange.py の 3 部品",
-    "設計判断: Agent にする理由、入口を SKILL にする理由、feature ごとに 1 つの ADR ファイルへ書くこと、本文は Agent が直接書くこと、返すのは判定だけにすること",
-    "adr_exchange.py: 識別値と置き場、記載先の決定表、サブコマンド open / request-path / finish / check、依頼のフィールド、入力ファイル、検査、終了コード",
-    "判定は created / rejected / insufficient の 3 値で、finish が判定と ADR ファイルの状態の対応を検査する",
-    "adr-writer Agent: tools、書き込み範囲、必読文書、入力、出力、異常時の扱い、類型ごとの吟味",
-    "write-adr SKILL: 引数、処理の流れ（出力先の解決から完了処理まで）、判定による分岐",
-    "規範文書（adr_principles_spec.md、adr_usage_spec.md、adr_format.md、doc_structure_format.md）の変更内容",
-    "ユースケース UC-01 から UC-06、シーケンス図、エラーフロー",
-    "使用する既存コンポーネントと、テスト設計（単体テスト、lint、文面の検査、評価テスト）"
+    "部品の責務分担と、呼び出し元と Agent の間は識別値だけを運ぶ構成",
+    "Agent と SKILL に分ける理由、feature ごとに 1 つの ADR ファイルへ書く方針などの設計判断",
+    "adr_exchange.py の識別値、記載先の決定、サブコマンド open / request-path / finish / check、依頼フィールド、検査、終了コード",
+    "adr-writer Agent の tools と書き込み境界、類型（承認記録・判断記録・更新）ごとの吟味と判定",
+    "write-adr SKILL の引数と、出力先の解決から採番・Agent 起動・判定分岐・完了処理までの流れ",
+    "ADR の規範文書（adr_principles_spec.md、adr_format.md、adr_usage_spec.md など）の変更内容",
+    "ユースケース、シーケンス図、エラーフロー、使用する既存コンポーネント",
+    "adr_exchange.py の単体テスト、lint、評価テストのテスト設計"
   ],
   "tasks": [
-    "ADR ライター（write-adr、adr-writer）の実装・改修",
-    "adr_exchange.py の実装・テストの作成",
-    "ADR ファイルの作成・更新・記載先の決定の仕組みの確認",
-    "start-design からの承認記録の依頼の設計・実装",
-    "ADR 関連の規範文書・書式の改訂",
-    "adr-writer の tools の allowlist や lint の変更",
-    "ADR ライターの設計レビュー"
+    "write-adr SKILL の実装・修正",
+    "adr-writer Agent の定義の実装・修正",
+    "adr_exchange.py の実装・修正とテスト作成",
+    "ADR の規範文書（定義・吟味基準・書式・読み手の義務）の改訂",
+    "start-design など呼び出し元から ADR の承認記録を依頼する処理の設計",
+    "ADR ライターの lint と評価テストの追加・修正"
   ],
   "title": "DES-085 ADR ライター 設計書"
 }

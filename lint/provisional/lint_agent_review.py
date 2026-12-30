@@ -99,6 +99,8 @@ class AgentReviewTest(unittest.TestCase):
             "scripts/review/reviewer_abort.py",
             "scripts/review/resolve_review_docs.py",
             "docs/criteria/review_target_types.md",
+            "skills/resolve-db-ids/SKILL.md",
+            "scripts/doc_backend/locate_resolved_ids.py",
         }
         self.assertEqual(set(paths), expected)
         for path in expected:
@@ -113,7 +115,8 @@ class AgentReviewTest(unittest.TestCase):
         self.assertRegex(head, r"(?m)^name: reviewer$")
         tools = re.search(r"(?m)^tools: \[(.*)\]$", head).group(1)
         self.assertEqual(
-            {t.strip() for t in tools.split(",")}, {"Read", "Grep", "Glob", "Bash"}
+            {t.strip() for t in tools.split(",")},
+            {"Read", "Grep", "Glob", "Bash", "Skill"},
         )
         self.assertRegex(head, r"(?m)^model: inherit$")
         self.assertRegex(head, r"(?m)^permissionMode: plan$")
@@ -122,6 +125,7 @@ class AgentReviewTest(unittest.TestCase):
             "対象を変更し得るコマンドを実行しない",
             "修正、commit、push を行わない",
             "他の Agent または Skill を起動しない",
+            "`/forge:resolve-db-ids` と、その手順が呼ぶ Skill だけ",
             "外部サービスへ書き込まない",
             "`git status`、`git diff`、`git show`、`git log`、`git merge-base`、`git rev-parse`、`git ls-files`",
             "reviewer_finish",

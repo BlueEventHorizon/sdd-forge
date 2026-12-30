@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-4wshmhbcgynm",
-  "indexed_hash": "98bae75b837b754a195ac712715fc7e7c72c897f537e89ba630e79aa86864e85",
+  "indexed_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
   "last_check": {
     "result": "success"
   },
@@ -308,10 +308,10 @@
   ],
   "sections": [
     {
-      "content_hash": "2a2e82fc8327b12eb7416ee414e225146563bdd80c40c8774deb9db597a1b249",
-      "heading": "レビュー対象の種別と読む文書",
-      "position": 0,
-      "section_id": "DLID-a3nc5ac2jq91"
+      "content_hash": "0548c680928acf5da375576d25feb1b72fd34977fa6c090eb99c94f12507ecef",
+      "heading": "3. 種別ごとに上乗せする文書",
+      "position": 6,
+      "section_id": "DLID-y7ny461sst3j"
     },
     {
       "content_hash": "3c778098b736253097ee5147068fa466aae36d1039b8a1bc5eadaad8917e2e40",
@@ -338,6 +338,12 @@
       "section_id": "DLID-0vayzdt2agj4"
     },
     {
+      "content_hash": "72f3f73520c1e3aca44a96cc16d3097b79bf64a7eefc4294cc77816a75ab427f",
+      "heading": "レビュー対象の種別と読む文書",
+      "position": 0,
+      "section_id": "DLID-a3nc5ac2jq91"
+    },
+    {
       "content_hash": "7b40ea08afb5e9954f5f6a4630f8387d4ada6b456d17dcbfacdb8deaece3b46a",
       "heading": "1.3 決まらない対象",
       "position": 4,
@@ -354,12 +360,6 @@
       "heading": "3.1 code（ソースコード）",
       "position": 7,
       "section_id": "DLID-8vpdyxy3p22b"
-    },
-    {
-      "content_hash": "91224b0badbf9b22a75045f4cb6da82c7f6f597bf6c20d662a8e91acf2030333",
-      "heading": "3. 種別ごとに上乗せする文書",
-      "position": 6,
-      "section_id": "DLID-y7ny461sst3j"
     },
     {
       "content_hash": "a29a4b76f286b2dd0e61cb85b32ce35f6312b4ce6300741e9a6f7c3dae0d8c76",

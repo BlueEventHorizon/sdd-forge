@@ -202,7 +202,7 @@ reviewer と同じ材料（対象・target 種別・観点文書）を、同じ�
 | reviewer  | 対象に問題が無いかを探し、あれば所見にする（規範への違反と、当たる規定が無くても対象に実在する問題）                                                |
 | evaluator | 所見が規範と対象の実態に照らして成立するかを判定し、確定させた問題と根拠を評価に書く。当たる規定が無いことだけを理由に退けない（DLID-yt8pafsnntw9） |
 
-対象は、依頼の `paths`（持ち分）である。持ち分は、所見の有無によらず全文読む。依頼の `references` には、プロジェクトの規範と、持ち分に関連する文書の両方が載る。いずれも文書ごと読み飛ばさない。規範は本文を読み、関連文書は持ち分との照合に要る節を読んでよい。所見の当否を確かめるときに、規範と関連文書の該当箇所を読む。evaluator は関連文書を自分で探さない。新規に指摘する所見の位置は、持ち分の中に限る（[DES-084 §4.2][DLID-9g02qf2eewvf]）。
+対象は、依頼の `paths`（持ち分）である。持ち分は、所見の有無によらず全文読む。依頼の `reference_ids` には、プロジェクトの規範と、持ち分に関連する文書・セクションの両方が、DLID で載る。evaluator は、Skill ツールで `/forge:resolve-db-ids` を、`--inline` に続けて DLID をすべて並べた引数で 1 回だけ起動し、返った位置（文書のパスと行の範囲）を読む。指された範囲を読み飛ばさない。位置を確かめられなかった DLID は、別の場所を探して補わない。所見の当否を確かめるときに、規範と関連文書の該当箇所を読む。evaluator は関連文書を自分で探さない。新規に指摘する所見の位置は、持ち分の中に限る（[DES-084 §4.2][DLID-9g02qf2eewvf]）。
 
 evaluator が対象と観点文書を読むのは、所見の当否を自ら確かめ、見落としを見つけるためである。読まずに判定すれば、reviewer の主張を追認するか退けるかを根拠なく決めることになり、独立評価にならない。
 
@@ -626,7 +626,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | TBD-001 | [REQ-026 evaluator は指摘の奥にある本質・対象情報を疑う][DLID-yx9mk48pma60] の 5 つのメタ観点を evaluator が実際に働かせられるかは未検証（[REQ-026 の未確定事項][DLID-wm4hb98xb73k] にある同じ事項を継承する。未決定である）。§4.1 の「評価に現れる形」が実際に観測できるかで検証する | 実装後 |
 
-[des-084]: DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
+[des-084]: DES-084_reviewer_design.md "1d69446b097e DLID-j50s0xwkwx00"
 [dl-j5avhh]: ../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh "330f6a01a0c0 dl-j5avhh"
 [DLID-0vngzm7zyfx6]: DES-084_reviewer_design.md#2-シーケンス-dlid-0vngzm7zyfx6 "b72398c5886b DLID-0vngzm7zyfx6"
 [DLID-wvq7y3ksxx2n]: DES-084_reviewer_design.md#3-クラス図-dlid-wvq7y3ksxx2n "3444067fffbb DLID-wvq7y3ksxx2n"
@@ -634,25 +634,25 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [DLID-jmxtvwpmaq9a]: DES-084_reviewer_design.md#61-共通の約束-dlid-jmxtvwpmaq9a "cd92f475cb3b DLID-jmxtvwpmaq9a"
 [DLID-a41tadb2jvsq]: DES-084_reviewer_design.md#55-finding_id-dlid-a41tadb2jvsq "e334d7cc212a DLID-a41tadb2jvsq"
 [DLID-00ybm2nj7t3f]: DES-084_reviewer_design.md#54-終了の値と成否-dlid-00ybm2nj7t3f "48457a19c8c1 DLID-00ybm2nj7t3f"
-[DLID-9g02qf2eewvf]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
+[DLID-9g02qf2eewvf]: DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "625b8e0a4f82 DLID-9g02qf2eewvf"
 [dl-bjp7y5]: DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
-[DLID-c44w3621c3ve]: DES-084_reviewer_design.md#52-依頼review_requestjson-dlid-c44w3621c3ve "49b26aa6cfb8 DLID-c44w3621c3ve"
+[DLID-c44w3621c3ve]: DES-084_reviewer_design.md#52-依頼review_requestjson-dlid-c44w3621c3ve "8754b5d28ac4 DLID-c44w3621c3ve"
 [DLID-dxmkn50sg9df]: DES-084_reviewer_design.md#53-所見の結果review_resultjson-dlid-dxmkn50sg9df "37b7e0efc957 DLID-dxmkn50sg9df"
-[DLID-2kbjb8vdva8t]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "b1bc5e15adb9 DLID-2kbjb8vdva8t"
-[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "11376491bdf6 dl-gk2qpt"
+[DLID-2kbjb8vdva8t]: DES-084_reviewer_design.md#41-review-本体-dlid-2kbjb8vdva8t "8b222610d1fc DLID-2kbjb8vdva8t"
+[dl-gk2qpt]: ../../forge/design/DES-066_review_body_design.md#315-新設-script-の契約-dl-gk2qpt "eb8723cf80a1 dl-gk2qpt"
 [dl-89vqzr]: ../../forge/design/DES-066_review_body_design.md#316-評価の統合-dl-89vqzr "cb2e261642d1 dl-89vqzr"
-[DLID-674fb63dr76c]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "37899737dbb7 DLID-674fb63dr76c"
+[DLID-674fb63dr76c]: DES-084_reviewer_design.md#6-script-dlid-674fb63dr76c "b54c193be79d DLID-674fb63dr76c"
 [DLID-dvrryerg0thv]: DES-084_reviewer_design.md#63-append_resultpy-dlid-dvrryerg0thv "16f363ba2daa DLID-dvrryerg0thv"
 [DLID-0fqp5q41k524]: DES-084_reviewer_design.md#65-resolve_review_pathpy-dlid-0fqp5q41k524 "f07d89d7901b DLID-0fqp5q41k524"
 [DLID-ay2jzjm585n9]: DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
-[DLID-hbc58a2a8q8a]: DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "2a9615242d05 DLID-hbc58a2a8q8a"
+[DLID-hbc58a2a8q8a]: DES-084_reviewer_design.md#7-テスト設計-dlid-hbc58a2a8q8a "0951f5ce052d DLID-hbc58a2a8q8a"
 [DLID-985bfy86h0pz]: ../requirements/REQ-029_review_exchange.md#レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "4f2bfb87878a DLID-985bfy86h0pz"
 [DLID-54wxyg89kwrs]: ../requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-047nk4rzb4gn]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-の定義が持つ中身-dlid-047nk4rzb4gn "f3af564fa5f0 DLID-047nk4rzb4gn"
-[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "b5585703c91a DLID-61hb0xx1e7p1"
+[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "89ba275c2f3e DLID-61hb0xx1e7p1"
 [DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
 [DLID-yx9mk48pma60]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60 "e172fac542e0 DLID-yx9mk48pma60"
-[DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
+[DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
 [DLID-egkqafq162sq]: ../requirements/REQ-029_review_exchange.md#結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
 [DLID-ef3qz6ph0ewg]: ../requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
 [DLID-4cwy5kqnhnv0]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0 "b4e42c1de92d DLID-4cwy5kqnhnv0"

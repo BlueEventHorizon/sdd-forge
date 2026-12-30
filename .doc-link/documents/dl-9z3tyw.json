@@ -1,0 +1,135 @@
+{
+  "doc_link_id": "dl-9z3tyw",
+  "indexed_hash": "bb6c6e5166b1ff7bb9b2efbd35895ad4afd79fd61abeb8b3ecf865e63e7c5f8e",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/use-update-links/requirements/REQ-044_use_update_links_spec.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#参照の-title-の記入-dl-s4ksjn",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "dl-s4ksjn"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#前提条件-dlid-6nj2v200fmvv",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-6nj2v200fmvv"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#用語-dlid-s3tv2922rc2p",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-s3tv2922rc2p"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "24fb91be33ee5dfd0e8a4f32659b653ad0e1e36fae609d466b79d4b336878e20",
+      "heading": "スコープ",
+      "position": 2,
+      "section_id": "dl-758mn4"
+    },
+    {
+      "content_hash": "5e2fe7c53b4b291aee1772e19e552f1403dd3cea81362621ed0af1389fe8da3b",
+      "heading": "エラーケース",
+      "position": 12,
+      "section_id": "dl-c0g40y"
+    },
+    {
+      "content_hash": "6cb6101d014332c89ed4f33d3549dca373d86e666cdd9d0e2c6da4f8430a1fda",
+      "heading": "未確定事項",
+      "position": 13,
+      "section_id": "dl-pg1myp"
+    },
+    {
+      "content_hash": "80ba13c4d95b24b3d50d240fa5aae444203a73a019e6c3aba40cbede87b0e5bf",
+      "heading": "書き直す参照",
+      "position": 8,
+      "section_id": "dl-4nnpdy"
+    },
+    {
+      "content_hash": "8d14897cc15aacd2904100228e630dd47f6b46bad101a104f0633e3690a79d3b",
+      "heading": "結果の伝達",
+      "position": 11,
+      "section_id": "dl-eprykm"
+    },
+    {
+      "content_hash": "8e265351105327df97ca1363b5164b5c0e5f5eb4cd2ea610165a6ee60744f87f",
+      "heading": "機能要件",
+      "position": 6,
+      "section_id": "dl-82g1fh"
+    },
+    {
+      "content_hash": "b00a784e7c31da49ee508ed3f66f570a2772374b19348cce3c7f9857cf9b9f92",
+      "heading": "表示名の節番号を書き直す",
+      "position": 9,
+      "section_id": "dl-wfwam1"
+    },
+    {
+      "content_hash": "bc025ee86fcc4ac279a400b9cb107c6c074301c986e77a26d7cb8fdc7cbccd02",
+      "heading": "参照の書き直しは doc-link が行う",
+      "position": 7,
+      "section_id": "dl-ktchba"
+    },
+    {
+      "content_hash": "c23873dfc82d015a770710867167c670524b59a2f98be49ee6ec62eaae0ddd48",
+      "heading": "対象外",
+      "position": 4,
+      "section_id": "dl-8m7pgb"
+    },
+    {
+      "content_hash": "de6d8944714a5e45e975c3a833d25326dd21d7bfc86b9fc13ff5b896ad577ce2",
+      "heading": "前提条件",
+      "position": 5,
+      "section_id": "dl-f8za5b"
+    },
+    {
+      "content_hash": "de997bdbae4bdf49e6bd114a489ebd512ce7baccb855957bda7ed58c5617fdfe",
+      "heading": "対象",
+      "position": 3,
+      "section_id": "dl-2b72y0"
+    },
+    {
+      "content_hash": "dfc42e319fc68c3ff3b50a906c11fb889a1005532e74f6579540645d753c8904",
+      "heading": "索引の更新からの呼び出し",
+      "position": 10,
+      "section_id": "dl-337nmb"
+    },
+    {
+      "content_hash": "eef10ad7b3ba86baabec6510dbbb14a855db5f52bb0e67836e5298d4c5bf50b4",
+      "heading": "REQ-044 参照の書き直しを doc-link に任せる 要件定義書",
+      "position": 0,
+      "section_id": "dl-ftjrmf"
+    },
+    {
+      "content_hash": "f85ff7ed1b220430961d04c4af0b3cb8e065683fc74bf95353d29dac2d2c3672",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "dl-p30dg3"
+    }
+  ]
+}

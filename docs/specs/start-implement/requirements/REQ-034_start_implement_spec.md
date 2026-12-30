@@ -93,7 +93,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 - 最終確認は、成果（変更差分・検証結果）が、タスクの内容（受け入れ基準を含む）と、根拠の設計書・要件定義書に合っているかについて行うこと
 - 確認は、オーケストレータ自身が書いた実装の指示に照らさないこと。受け入れ基準と、根拠の設計書・要件定義書に照らすこと
 - 確認に通らなかったときは、不足を示して、エラーとして扱い、失敗の状態にすること
-- レビューの所見は気づきであり、結果を受け入れるかどうかはオーケストレータが決めること（[REQ-013 §1.4][DLID-k7qh170y65d3]）
+- レビューの指摘は気づきであり、結果を受け入れるかどうかはオーケストレータが最終確認で決めること（[REQ-013 §1.4][DLID-k7qh170y65d3]）
 - タスクグループに属さないタスクは、実装の成功後にレビューし、最終確認に通れば完了にすること
 - タスクを完了にしたとき、紐づくタスクが 1 件以上あり、そのすべてが完了した要件も完了にすること。紐づくタスクが 1 件も無い要件は、完了にしないこと
 
@@ -111,15 +111,17 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 理由: 意味や目的が共通するタスクグループを 1 回でレビューすると、1 つの変更として理解でき、レビューの往復も減る。共通しない範囲へ広げると、不具合の検出が後ろに延び、レビューの対象も散らばる。全メンバーの実装後にレビューするため、先行メンバーを完了にする前に後続メンバーを実装する必要があり、実装済みの状態が要る。
 
-### レビューの依頼と結果の扱い DLID-bqxhr7x7ef9m
+### レビューと結果の扱い DLID-bqxhr7x7ef9m
 
-レビューには、今回の[到達目標][DLID-ae2bp46ra1hh]、[規範][DLID-brb6j4xfwzr3]、[並行状態にある文書][DLID-d6svge2n3372]を渡すこと。
+タスク実行単位の実装の成果は、オーケストレータがレビューすること。レビューのために Agent を起動しないこと。
 
-- レビューは、確信のある所見だけを確認なしに修正し、確信の無い所見は利用者へ提示する形で起動すること
+レビューは、今回の[到達目標][DLID-ae2bp46ra1hh]、[規範][DLID-brb6j4xfwzr3]、[並行状態にある文書][DLID-d6svge2n3372]に照らし、対象の種別のレビュー観点で行うこと。実装の指示には照らさないこと。
+
+- 確信のある指摘は確認なしに直し、確信の無い指摘は利用者へ示して採否を得ること
 - レビューの修正でファイルが変わったとき、検証（ビルド・テスト）を再実行し、成功してから完了にすること
-- レビューが承認以外で終わったとき、自動では完了にせず、終わり方と未対応の所見を報告し、次の対処を利用者が決めること
+- 対応を要する指摘が残るとき、自動では完了にせず、終わり方と残った指摘を報告し、次の対処を利用者が決めること
 
-理由: 並行状態の文書を渡さないと、レビューは旧仕様を規範にして所見を出しうる。修正で壊れた状態を完了にしてはならない。レビューの所見は気づきであり、承認以外で終わった結果をどう扱うかは、利用者が決める。
+理由: executor agent の成果は別のコンテキストで作られる。オーケストレータは実装を書いていないので別の目になり、任せた意図と集めた文書を持つ。別の Agent にレビューさせると、同じ文書を読み直すことになり、起動の量が変更の量に応じて増える。並行状態の文書に照らさないと、旧仕様を規範にした指摘になる。修正で壊れた状態を完了にしてはならない。
 
 ### 計画書の形式と更新 DLID-8qjc3qxbgw1e
 
@@ -295,21 +297,21 @@ executor agent は、次を守ること。
 
 [req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "e0a537a5e767 DLID-zehb6ge71vgb"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [DLID-scen8h18by0s]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクの粒度-dlid-scen8h18by0s "45bda9117f24 DLID-scen8h18by0s"
 [DLID-150tzdrybmq1]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
 [DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
-[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "712c78d4c514 DLID-brb6j4xfwzr3"
+[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "565f25334c9a DLID-brb6j4xfwzr3"
 [DLID-d6svge2n3372]: ../../forge/requirements/REQ-025_additive_development_spec.md#仕様の適用者への伝達-dlid-d6svge2n3372 "fb78de7ce893 DLID-d6svge2n3372"
-[DLID-nmdgxxj3d192]: #タスクの選択と提示-dlid-nmdgxxj3d192
+[DLID-nmdgxxj3d192]: #タスクの選択と提示-dlid-nmdgxxj3d192 "676a51b4aae9 DLID-nmdgxxj3d192"
 [DLID-1t4eyat3jpvp]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
-[DLID-0k4wtqqzmj04]: #タスクグループ-dlid-0k4wtqqzmj04
-[DLID-gvpe8h2qq3mj]: #完了後の流れ-dlid-gvpe8h2qq3mj
-[DLID-a6nwrzqgqeyn]: #エラーの扱いと再実行-dlid-a6nwrzqgqeyn
-[DLID-76nggm5bpkce]: #完了の条件と最終確認-dlid-76nggm5bpkce
+[DLID-0k4wtqqzmj04]: #タスクグループ-dlid-0k4wtqqzmj04 "f146874c445c DLID-0k4wtqqzmj04"
+[DLID-gvpe8h2qq3mj]: #完了後の流れ-dlid-gvpe8h2qq3mj "785c3aa10971 DLID-gvpe8h2qq3mj"
+[DLID-a6nwrzqgqeyn]: #エラーの扱いと再実行-dlid-a6nwrzqgqeyn "db31d2e26141 DLID-a6nwrzqgqeyn"
+[DLID-76nggm5bpkce]: #完了の条件と最終確認-dlid-76nggm5bpkce "0ba002131be6 DLID-76nggm5bpkce"
 [DLID-xbe5cg11v3b0]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクグループ-dlid-xbe5cg11v3b0 "2246da823a34 DLID-xbe5cg11v3b0"
 [DLID-psw6bs9prnas]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#トレーサビリティの保持-dlid-psw6bs9prnas "c41b2a98bfbe DLID-psw6bs9prnas"
-[DLID-mp22ejtsg74g]: #進行状態の保持と再開-dlid-mp22ejtsg74g
+[DLID-mp22ejtsg74g]: #進行状態の保持と再開-dlid-mp22ejtsg74g "c35e3775fb35 DLID-mp22ejtsg74g"
 [DLID-47mx8a943xcd]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#文書フォーマットの選定基準-dlid-47mx8a943xcd "decc9da1735e DLID-47mx8a943xcd"
 [DLID-cebcwgcfajye]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#共通完了処理フロー-dlid-cebcwgcfajye "9d375b7ac465 DLID-cebcwgcfajye"
 [DLID-jkqvwxc9njpw]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#計画書の一時性-dlid-jkqvwxc9njpw "7ce8dff088b7 DLID-jkqvwxc9njpw"

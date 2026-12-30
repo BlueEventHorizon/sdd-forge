@@ -61,7 +61,7 @@ class TestUpdateMainVersionWrapper(unittest.TestCase):
         """subprocess.run が --version-path 付きで呼ばれる"""
         with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
             mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="", stderr=""
+                args=[], returncode=0, stdout=b"", stderr=""
             )
             argv = [
                 "update_main_version.py",
@@ -88,19 +88,19 @@ class TestUpdateMainVersionWrapper(unittest.TestCase):
         """書き戻しのため stdout を capture する"""
         with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
             mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="", stderr=""
+                args=[], returncode=0, stdout=b"", stderr=""
             )
             with mock.patch.object(sys, "argv", ["w", "f", "1.0.0", "1.0.1", "$.v"]):
                 self.wrapper.main()
         kw = mock_run.call_args.kwargs
-        self.assertTrue(kw.get("capture_output"))
-        self.assertTrue(kw.get("text"))
+        self.assertEqual(kw.get("stdout"), subprocess.PIPE)
+        self.assertNotIn("text", kw)
 
     def test_exit_code_transparent_zero(self):
         """低レベル return 0 → ラッパー return 0"""
         with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
             mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="", stderr=""
+                args=[], returncode=0, stdout=b"", stderr=""
             )
             with mock.patch.object(sys, "argv", ["w", "f", "1.0.0", "1.0.1", "$.v"]):
                 rc = self.wrapper.main()
@@ -112,7 +112,7 @@ class TestUpdateMainVersionWrapper(unittest.TestCase):
             with self.subTest(code=code):
                 with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
                     mock_run.return_value = subprocess.CompletedProcess(
-                        args=[], returncode=code, stdout="", stderr=""
+                        args=[], returncode=code, stdout=b"", stderr=""
                     )
                     with mock.patch.object(
                         sys, "argv", ["w", "f", "1.0.0", "1.0.1", "$.v"]
@@ -129,7 +129,7 @@ class TestUpdateMainVersionWrapper(unittest.TestCase):
                 mock_run.return_value = subprocess.CompletedProcess(
                     args=[],
                     returncode=0,
-                    stdout=updated_text,
+                    stdout=updated_text.encode(),
                     stderr='{"status": "ok"}',
                 )
                 with mock.patch.object(
@@ -148,7 +148,7 @@ class TestUpdateMainVersionWrapper(unittest.TestCase):
                 mock_run.return_value = subprocess.CompletedProcess(
                     args=[],
                     returncode=1,
-                    stdout="partial",
+                    stdout=b"partial",
                     stderr='{"status": "error"}',
                 )
                 with mock.patch.object(

@@ -18,7 +18,7 @@ ADR ライターは、3 つの部品からなる。
 - カスタム Agent `adr-writer`: 隔離した context で、依頼を吟味し、ADR ファイルへ記載する
 - 受け渡しの script `adr_exchange.py`: 識別値の生成、依頼の公開、判定の記録、後始末を行う
 
-構成は `start-plan`（SKILL）と `plan-strategist`（カスタム Agent）の先例（[DES-019][des-019]）に倣う。呼び出し元と Agent の間で運ぶのは識別値だけで、依頼の中身は script が公開したファイルを Agent が読み、判定は script が記録する。
+呼び出し元と Agent の間で運ぶのは識別値だけで、依頼の中身は script が公開したファイルを Agent が読み、判定は script が記録する。
 
 ADR は、feature ごとに 1 つの ADR ファイルへ、すべて書く。決定ごとにファイルを分けない。
 
@@ -79,7 +79,7 @@ ADR の判断を、設計と同じ context で行うと、設計の途中経過�
 
 #### 入口を SKILL にする理由 DLID-k7bvbds56vfg
 
-Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・`reviewer` と同じ）。呼び出し元が複数（利用者の直接起動、`start-design`）あっても、依頼の形と完了処理を、入口 1 か所に保つ。
+Agent は単独で起動できず、SKILL 経由になる（`reviewer`・`executor` と同じ）。呼び出し元が複数（利用者の直接起動、`start-design`）あっても、依頼の形と完了処理を、入口 1 か所に保つ。
 
 #### feature ごとに 1 つの ADR ファイルへ書く DLID-j8ws7xdq02yy
 
@@ -89,7 +89,7 @@ Agent は単独で起動できず、SKILL 経由になる（`plan-strategist`・
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
-置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。先例の `plan-strategist` も、戦略書を直接書く。
+置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。
 
 節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md §7][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
 
@@ -205,16 +205,16 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 ### 3.3 `adr-writer` Agent DLID-20trhab84r93
 
-| 項目     | 内容                                                                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| tools    | `Read` / `Grep` / `Glob` / `Bash` / `Write` / `Edit`。`Agent`・`Skill`・`AskUserQuestion` は持たない                                                                                                    |
-| model    | `inherit`                                                                                                                                                                                               |
-| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない（DLID-dp503jwc4awz）                                                                                                         |
-| Bash     | 受け渡しの script（`request-path`、`finish`）だけ                                                                                                                                                       |
-| 必読     | `adr_principles_spec.md`、`adr_format.md`、`document_style_guide.md`。呼び出し元は渡さない                                                                                                              |
-| 入力     | 識別値の 2 つ（`adr_dir`、`request_id`）だけ。依頼の中身は、識別値を `request-path` へ渡して得た絶対パスのファイルを直接読んで知る。フィールドは[依頼のフィールド](#依頼のフィールド-dlid-afdnjpjctb81) |
-| 出力     | return value に、棄却と不足のときだけ、理由を自然文で書く。作成のときは書かない。ADR の本文は載せない。判定は `finish` で 1 回だけ記録する                                                              |
-| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く（DLID-f9vadqr43cqf）                                                                                  |
+| 項目     | 内容                                                                                                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| tools    | `Read` / `Grep` / `Glob` / `Bash` / `Write` / `Edit`。`Agent`・`Skill`・`AskUserQuestion` は持たない                                                                                  |
+| model    | `inherit`                                                                                                                                                                             |
+| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない（DLID-dp503jwc4awz）                                                                                       |
+| Bash     | 受け渡しの script（`request-path`、`finish`）だけ                                                                                                                                     |
+| 必読     | `adr_principles_spec.md`、`adr_format.md`、`document_style_guide.md`。呼び出し元は渡さない                                                                                            |
+| 入力     | 識別値の 2 つ（`adr_dir`、`request_id`）だけ。依頼の中身は、識別値を `request-path` へ渡して得た絶対パスのファイルを直接読んで知る。フィールドは[依頼のフィールド][DLID-afdnjpjctb81] |
+| 出力     | return value に、棄却と不足のときだけ、理由を自然文で書く。作成のときは書かない。ADR の本文は載せない。判定は `finish` で 1 回だけ記録する                                            |
+| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く（DLID-f9vadqr43cqf）                                                                |
 
 吟味の基準は、規範文書（`adr_principles_spec.md`「吟味の基準」）が持つ。Agent 定義は、その節に従うことと、類型ごとの扱い（下表）だけを持ち、基準の本文を再掲しない。
 
@@ -252,7 +252,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 棄却 | 理由を利用者へ提示して終える。ADR ファイルには何も書かれていない                                          |
 | 不足 | 理由（足りない情報）を利用者に確認して補い、2 からやり直す                                                |
 
-8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
+8. **完了処理**（`--defer-finish` が無いとき）: 起動した主体自身による ADR のレビュー（ADR ライターは別のコンテキストであり、成果物は受け取った親がレビューする。依頼の内容と会話の事実に照らし、ADR の規範は読まない（DLID-q2kg3vm2crbt）。Agent を起動しない）、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
 
 呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003 SKILL ローカル操作境界][DLID-hs0258njy1sb] の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
 
@@ -322,14 +322,13 @@ sequenceDiagram
 
 ## 5. 使用する既存コンポーネント DLID-c38fbs9k94gk
 
-| コンポーネント            | ファイルパス                                                                                 | 用途                                               |
-| ------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 受け渡しの型の先例        | `plugins/forge/scripts/plan/strategy_exchange.py`、`plugins/forge/agents/plan-strategist.md` | `open` / `request-path` / `finish` / `check` の型  |
-| 出力先の解決              | `plugins/forge/skills/doc-structure/SKILL.md`                                                | 文書種別 `adr` の出力先、宣言が無い場合の引き継ぎ  |
-| 採番                      | `plugins/forge/skills/next-spec-id/SKILL.md`                                                 | ADR ファイルの番号。`ADR`・共有 `ADR,DES`          |
-| Agent の frontmatter 検査 | `lint/lint_agent_frontmatter.py`（lint）                                                     | tools の allowlist の回帰検査                      |
-| ADR の参照と書式の検査    | `lint/lint_adr.py`（lint）                                                                   | `adr/` 配下の ADR ファイルを `rglob` で走査する    |
-| ADR のレビュー観点        | `plugins/forge/docs/criteria/review_criteria_design.md`                                      | `target_files` に ADR が含まれる場合の「ADR 運用」 |
+| コンポーネント            | ファイルパス                                            | 用途                                               |
+| ------------------------- | ------------------------------------------------------- | -------------------------------------------------- |
+| 出力先の解決              | `plugins/forge/skills/doc-structure/SKILL.md`           | 文書種別 `adr` の出力先、宣言が無い場合の引き継ぎ  |
+| 採番                      | `plugins/forge/skills/next-spec-id/SKILL.md`            | ADR ファイルの番号。`ADR`・共有 `ADR,DES`          |
+| Agent の frontmatter 検査 | `lint/lint_agent_frontmatter.py`（lint）                | tools の allowlist の回帰検査                      |
+| ADR の参照と書式の検査    | `lint/lint_adr.py`（lint）                              | `adr/` 配下の ADR ファイルを `rglob` で走査する    |
+| ADR のレビュー観点        | `plugins/forge/docs/criteria/review_criteria_design.md` | `target_files` に ADR が含まれる場合の「ADR 運用」 |
 
 ## 6. テスト設計 DLID-t44kffx8ndn2
 
@@ -358,11 +357,11 @@ sequenceDiagram
 該当なし。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-019]: ../../forge/design/DES-019_create_plan_workflow_design.md "fbe6842a4ed6 DLID-1585cw3yt8pa"
 [des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
 [req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
 [DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"
 [DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
 [DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
 [DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
-[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "c9febb663a3d DLID-0zyw4hj937y9"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "27abc2e6555c DLID-0zyw4hj937y9"
+[DLID-afdnjpjctb81]: #依頼のフィールド-dlid-afdnjpjctb81 "5cfe248f4f77 DLID-afdnjpjctb81"

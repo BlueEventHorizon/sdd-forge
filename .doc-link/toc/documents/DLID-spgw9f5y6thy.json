@@ -1,37 +1,33 @@
 {
-  "applied_hash": "58bee40bd5215142b4bf1dbbddfd5320c8cc7c58531a4c2d3415f0694b3be49f",
-  "content_hash": "58bee40bd5215142b4bf1dbbddfd5320c8cc7c58531a4c2d3415f0694b3be49f",
+  "applied_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
+  "content_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
     "code レビュー基準",
+    "コードレビュー",
+    "review_priorities_spec.md",
+    "重大度カタログ",
     "SSOT参照",
-    "チェック順",
-    "判定ルール",
-    "valid",
-    "invalid",
-    "fix_confident",
-    "deterministic_generation_spec.md",
-    "forge_anti_patterns.md",
-    "review_priorities_spec.md"
+    "query-db-rules",
+    "アンチパターン",
+    "矛盾・齟齬",
+    "不要な複雑化",
+    "fix_confident"
   ],
-  "purpose": "code レビューで、どの委譲先文書をどの順で照合し、所見をどう評価するかを定める。重大度や許容範囲は持たず、委譲先 principles を参照する。",
+  "purpose": "コードレビューで照合する委譲先文書の一覧と優先順位、チェック順、所見の判定ルールを定める code レビュー基準",
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "P1 で照合する委譲先文書の一覧（プロジェクト固有ルール、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md）",
-    "複数文書間の優先順位は「プロジェクト固有 > 内蔵」",
-    "委譲先ルールが未整備のときは forge 内蔵ルールへフォールバックする",
-    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
-    "P3 は Yes/No で代替案の有無を判定する",
-    "判定ルールの表: 規範違反は valid、当たる規定が無くても実在する問題は valid",
-    "false positive・グレーゾーン許容範囲内は invalid",
-    "判断が難しいときは valid とし confidence と fix_confident を低い側で述べる"
+    "重大度判定とグレーゾーン許容範囲は委譲先 principles が持ち、本ファイルは判断を持たない",
+    "P1 の照合先は query-db-rules で解決するプロジェクト固有規約、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md、strategy_principles_spec.md で、複数文書間はプロジェクト固有を内蔵より優先する",
+    "P1 ルール合致では、新しく作るファイル・クラス・関数について同じ役割の実装が現行のコードに無いかも探す",
+    "P2 は設計書と target ファイル間の相反記述の突合で、不足・欠落は対象外",
+    "P3 は、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する不要な複雑化の判定",
+    "所見は valid か invalid で評価し、人間の判断が要る場合は valid として confidence と fix_confident を低い側で述べる"
   ],
   "tasks": [
-    "code レビューの実施",
-    "code レビュー用 evaluator・reviewer の観点の確認",
-    "レビュー指摘の valid・invalid 評価",
-    "コードと関連設計書の矛盾検出",
-    "レビュー基準文書の改訂"
+    "実装コードのレビュー",
+    "コードレビューの所見の妥当性と severity の判定",
+    "コードと関連設計書の矛盾の検出",
+    "同じ役割の実装の重複や不要な複雑化の確認"
   ],
   "title": "code レビュー基準"
 }

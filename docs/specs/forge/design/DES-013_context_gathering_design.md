@@ -22,8 +22,8 @@ forge の create-\* スキルが使用するコンテキスト収集タスクの
 
 | タスク名       | 実行主体         | 出力                               | 検索手段                 | 説明                                     |
 | -------------- | ---------------- | ---------------------------------- | ------------------------ | ---------------------------------------- |
-| 仕様書調査     | オーケストレータ | 検索スキルが返す文書のパスの一覧   | `/forge:query-db-specs`  | 要件定義書・設計書・計画書を特定         |
-| 実装ルール調査 | オーケストレータ | 検索スキルが返す文書のパスの一覧   | `/forge:query-db-rules`  | プロジェクト固有の開発ルール・規約を特定 |
+| 仕様書調査     | オーケストレータ | 検索スキルが返す DLID の一覧       | `/forge:query-db-specs`  | 要件定義書・設計書・計画書を特定         |
+| 実装ルール調査 | オーケストレータ | 検索スキルが返す DLID の一覧       | `/forge:query-db-rules`  | プロジェクト固有の開発ルール・規約を特定 |
 | 既存コード調査 | 汎用 agent       | `## 既存実装 (N 件)` + bullet list | `Grep` / `Glob` 直接探索 | 関連ソースコード・テスト・類似実装を特定 |
 
 agent の bullet list の各行は `` `path` — 関連理由を 1 行 `` の形式とする。見出しの文言・件数上限は各 SKILL.md の prompt テンプレートが確定する。
@@ -42,10 +42,10 @@ start-design / start-plan / start-requirements の適用マトリクス・agent 
 
 セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（[REQ-001 参照文書の自己完結性][DLID-svjw8ytshy64]）。
 
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "42ea62a7d5b1 DLID-f8gem0wa3ac4"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "842e51273ca2 DLID-f8gem0wa3ac4"
 [DLID-svjw8ytshy64]: ../requirements/REQ-001_orchestrator_pattern.md#参照文書の自己完結性-dlid-svjw8ytshy64 "8d0e5f6eedb7 DLID-svjw8ytshy64"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
-[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "55a2c575f692 DLID-ecx9m53ymvs3"
-[DLID-594p7wtejzgg]: DES-010_create_skills_orchestrator_design.md#3-共通コンテキスト収集フレームワーク-dlid-594p7wtejzgg "e106d6f0973c DLID-594p7wtejzgg"
+[DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"
+[DLID-594p7wtejzgg]: DES-010_create_skills_orchestrator_design.md#3-共通コンテキスト収集フレームワーク-dlid-594p7wtejzgg "d4daf9fe233f DLID-594p7wtejzgg"
 [DLID-xjfj833rxmmz]: DES-010_create_skills_orchestrator_design.md#33-既存コード収集-agent-の指示方式-dlid-xjfj833rxmmz "8c1e28f38add DLID-xjfj833rxmmz"
-[DLID-jsc1res7bbed]: DES-010_create_skills_orchestrator_design.md#4-スキル別設計-dlid-jsc1res7bbed "9dbbef5e9f59 DLID-jsc1res7bbed"
+[DLID-jsc1res7bbed]: DES-010_create_skills_orchestrator_design.md#4-スキル別設計-dlid-jsc1res7bbed "faaabd7949f8 DLID-jsc1res7bbed"

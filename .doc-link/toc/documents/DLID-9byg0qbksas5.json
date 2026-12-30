@@ -1,37 +1,37 @@
 {
-  "applied_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
-  "content_hash": "b2c59d922d77fc2053abfbdd4cda6076e20a54ccaac917316f00ba2a3b3528c4",
+  "applied_hash": "4079e8a43276b8527bad029cee3c6c6907296a99bdb317b96501c0845fe4f522",
+  "content_hash": "4079e8a43276b8527bad029cee3c6c6907296a99bdb317b96501c0845fe4f522",
   "doc_link_id": "DLID-9byg0qbksas5",
   "keywords": [
+    "ADR-091",
     "関連選定係",
     "rules-query-worker",
-    "Bash",
-    "read-only",
-    "return value",
-    "script 経由の JSON",
     "agent データ受け渡し規範",
-    "内蔵ドキュメント検索",
-    "受け渡し係の照合",
-    "ADR"
+    "read-only",
+    "start-plan",
+    "実装戦略書",
+    "オーケストレータ",
+    "委譲した成果物のレビュー",
+    "adr-writer"
   ],
-  "purpose": "内蔵ドキュメント検索の関連選定係を、read-only から Bash を持ち script 経由の JSON で結果を渡す構成へ転換した決定と、その理由・棄却した代替案・影響を記録する。",
+  "purpose": "forge の決定記録として、内蔵検索の関連選定係の構成と、start-plan の実装戦略の策定および委譲した成果物のレビューを親が担う決定を、その背景・棄却した代替案・影響とともに残す",
   "summary": [
-    "従来の関連選定係は Bash を持たない read-only 設計で、lint が検査していた",
-    "agent データ受け渡し規範は、識別値だけを運び依頼と結果を script が JSON で書くことを求める",
-    "この型を使うには関連選定係が Bash を持つ必要がある",
-    "read-only に戻して return value で返す提案が出る見込みと、それが誤りである理由",
-    "要件へ戻さず設計書に書く理由と、利用者の承認の引用",
-    "決定: tools に Bash を持ち、結果を script 経由の JSON で受け渡す",
-    "書き込みの禁止は Role 制約と受け渡し係の照合（内蔵索引のパスに限る）が支える",
-    "棄却した代替案: read-only のまま return value で返し、規範の例外とする",
-    "影響: 受け渡しの型が他の agent と同じになる"
+    "関連選定係（rules-query-worker）を read-only から Bash を持つ構成へ転換し、script 経由の JSON で結果を受け渡す決定",
+    "書き込みの禁止は物理的な許可ではなく、Role 制約と受け渡し係の照合（内蔵索引のパスに限る）で支える方針",
+    "read-only のまま return value で結果を返す代替案は、受け渡しの型が 2 種類になるため棄却",
+    "実装戦略書の策定を Agent へ委譲して設計との食い違いが伝わらなかった事例と、委譲成果物のレビューで Agent が大量起動した問題",
+    "start-plan の実装戦略の策定はカスタム Agent へ委譲せず、オーケストレータが行い、設計書・要件定義書の誤りは策定を止めて利用者へ報告する決定",
+    "別のコンテキストで作られた成果物（executor agent の実装、adr-writer の ADR）は、別の Agent を起動せず親がレビューする決定",
+    "規定の追加、逆引きの切り出し、実装や ADR 記載の移管、別 Agent によるレビューなどの代替案の棄却理由",
+    "影響として、戦略の根拠を持つ主体が承認とタスク分解を行う一方、オーケストレータの文脈消費が増えること"
   ],
   "tasks": [
-    "関連選定係（rules-query-worker）の設計・変更",
-    "内蔵ドキュメント検索の設計・レビュー",
-    "agent のツール構成（Bash の有無）の判断",
-    "agent データ受け渡しの方式の設計",
-    "read-only 設計への差し戻し提案の検討"
+    "内蔵ドキュメント検索の関連選定係のツール構成や受け渡し方式を変更・レビューする作業",
+    "関連選定係を read-only に戻す提案を検討する作業",
+    "start-plan の実装戦略の策定を Agent へ委譲する提案を検討する作業",
+    "委譲した成果物のレビュー方式を設計・変更する作業",
+    "start-implement や write-adr のレビュー手順を変更する作業",
+    "Agent への委譲と親が行う作業の切り分けを判断する作業"
   ],
   "title": "ADR-091 forge の決定記録"
 }

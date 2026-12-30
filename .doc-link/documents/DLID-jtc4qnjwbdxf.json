@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-jtc4qnjwbdxf",
-  "indexed_hash": "d1bdf7bc908cbe1f29d5fb3f74d9544de76114c1ad02090ab2858c265c16aa3d",
+  "indexed_hash": "661251ff504d1a90f4d01ac1a09ec136de725236129f5d4e7b99f47fc0e3de07",
   "last_check": {
     "result": "success"
   },
@@ -80,7 +80,7 @@
       "section_id": "DLID-zbs6pkr4ph7r"
     },
     {
-      "content_hash": "2438b866b7d8a892d3627b53f529fc95a1d89cc6c304e4e2014ba28989a4fdde",
+      "content_hash": "3533a69d10b193f0283ef7415555a78aae0408c0ce5083384ce6115651afc4f0",
       "heading": "追加 feature frontmatter 定義",
       "position": 0,
       "section_id": "DLID-mtbb2d3xdgax"
@@ -98,7 +98,7 @@
       "section_id": "DLID-t8x7fvx8m2b7"
     },
     {
-      "content_hash": "5d6fb640974ebe8d65e9cd78d993986e949b968525dbf4739fd5e8d8933852a4",
+      "content_hash": "7a55c68329c2e4eb5a859395efff8a909a7482147515c82319efadf577841ade",
       "heading": "4. spec_type（文書の種別）",
       "position": 10,
       "section_id": "dl-rr8076"
@@ -146,16 +146,16 @@
       "section_id": "DLID-syzf2fybw615"
     },
     {
-      "content_hash": "ddfc71eb3261d4bf49537ca4c2a3ef77f8fa92c37b064a3c7b294374b96a016d",
-      "heading": "4.2 付与対象と書く時点",
-      "position": 12,
-      "section_id": "dl-5tms2d"
-    },
-    {
       "content_hash": "e6aed14408976ae1c418c8ed1221c43b3ceff007a3a1e4a17d8a60966a1b2904",
       "heading": "4.3 組の対応",
       "position": 13,
       "section_id": "dl-vdnfsc"
+    },
+    {
+      "content_hash": "ef95ae732e10c24f99e4db3d14df759662b26254ba75fccd6f17ad3793fe7e6c",
+      "heading": "4.2 付与対象と書く時点",
+      "position": 12,
+      "section_id": "dl-5tms2d"
     }
   ]
 }

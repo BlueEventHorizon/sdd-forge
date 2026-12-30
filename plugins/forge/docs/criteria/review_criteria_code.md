@@ -18,6 +18,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | P1       | 関連設計書 (`.doc_structure.yaml` の doc_type `design`)                                                | specs      | target に対応する関連設計書 (規範本体 + 重大度カタログ)                                                                           |
 | P1       | [deterministic_generation_spec.md][deterministic-generation-spec]                                      | principles | 決定論的な生成物の作り手 (AI が組み立てる生成物・検査の置き場・適用しない場面、規範本体 + [§8][DLID-axndvsqatjb8] 重大度カタログ) |
 | P1       | [forge_anti_patterns.md][forge-anti-patterns]                                                          | principles | 内蔵のフォールバック (業界標準のアンチパターンとの照合。プロジェクト固有の規約が未整備または不十分なときに使う)                   |
+| P1       | [strategy_principles_spec.md「計画と実装は現行の実装を起点にする」][strategy-principles-spec]          | principles | 同じ役割の実装を並べて作っていないか (規範本体 + [重大度カタログ][dl-33xp9c])                                                     |
 | P2       | 関連設計書と実装の整合性チェック対象                                                                   | specs      | 矛盾検出 (P1 で参照した設計書 + target ファイル間の相反記述を突合)                                                                |
 | P3       | [review_priorities_spec.md §1.3][DLID-qr4s774n83st]                                                    | principles | 不要な複雑化判定 (Yes/No 判定原則)                                                                                                |
 
@@ -27,7 +28,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 種別ごとに「どの委譲先文書から先に読むか」の順序。規範本体は再掲しない:
 
-1. **P1 ルール合致**: `(query-db-rules: "コードレビューに関するプロジェクト固有の実装・コーディング・出力フォーマット規約")` → 関連設計書 → [deterministic_generation_spec.md][deterministic-generation-spec] (対象が生成物を作る・検査するコードのとき) の順で対象コードと照合する。プロジェクト固有の規約が未整備または不十分なときは、[forge_anti_patterns.md][forge-anti-patterns] と照合する
+1. **P1 ルール合致**: `(query-db-rules: "コードレビューに関するプロジェクト固有の実装・コーディング・出力フォーマット規約")` → 関連設計書 → [deterministic_generation_spec.md][deterministic-generation-spec] (対象が生成物を作る・検査するコードのとき) の順で対象コードと照合する。プロジェクト固有の規約が未整備または不十分なときは、[forge_anti_patterns.md][forge-anti-patterns] と照合する。対象が新しく作るファイル・クラス・関数は、同じ役割の実装が現行のコードに無いかを探し、[strategy_principles_spec.md][strategy-principles-spec] と照合する
 2. **P2 矛盾・齟齬**: P1 で参照した設計書と target ファイル間で、同一対象への相反記述 (インターフェース定義 / データモデル / 処理フロー等) を突き合わせる (不足・欠落は P2 対象外)
 3. **P3 不要な複雑化**: [review_priorities_spec.md §1.3][DLID-qr4s774n83st] の判定方法で、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する
 
@@ -44,6 +45,8 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
+[strategy-principles-spec]: ../strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
+[dl-33xp9c]: ../strategy_principles_spec.md#重大度カタログ "1f65a0480c69 dl-33xp9c"
 [forge-anti-patterns]: ../forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
 [DLID-axndvsqatjb8]: ../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8 "96d389b1a872 DLID-axndvsqatjb8"
 [dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"

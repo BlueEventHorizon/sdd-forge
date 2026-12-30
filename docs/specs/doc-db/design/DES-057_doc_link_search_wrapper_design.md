@@ -63,7 +63,6 @@ flowchart LR
     PrepareWrapper[index 準備固有 wrapper]
     Prepare[prepare_index_input.py]
     Format[format_link_result.py]
-    Required[required_documents.py]
     LinkQuery[doc-link query-docs]
     LinkEmbed[doc-link embed-dlid]
     LinkIndex[doc-link index-docs]
@@ -87,14 +86,13 @@ flowchart LR
     UpdateSkill --> LinkIndex
     PrepareWrapper --> Prepare
     Prepare --> Config
-    Format --> Required
 ```
 
 `query-db-*` から `update-db-*` への辺は、未整備時の索引整備を委譲する経路である（§4.4）。索引を整備する手順は `update-db-*` 側だけが持ち、`query-db-*` は索引入力の準備の wrapper を持たない。
 SKILL 間の依存は `query-db-* → update-db-*` と `update-db-specs` / `update-db-rules` → `update-db-links` の一方向に限る。`update-db-*` から `query-db-*` を呼ばず、`update-db-links` は索引の更新を呼ばないため循環しない。
 
 依存方向は `SKILL.md → SKILL 固有 wrapper → 共有 script → 設定` の一方向とする。共有 script から SKILL や SKILL 固有 wrapper を呼ばない。
-CLI エントリ script（`prepare_index_input.py` / `format_link_result.py`）は互いを呼び出さない。helper モジュール（`required_documents.py`）の import は許容する。
+CLI エントリ script（`prepare_index_input.py` / `format_link_result.py`）は互いを呼び出さない。
 
 ### 3.2 モジュール一覧 DLID-nhftacn954zk
 
@@ -104,8 +102,7 @@ CLI エントリ script（`prepare_index_input.py` / `format_link_result.py`）�
 | 各 `update-db-*/SKILL.md`                      | 索引入力の準備、DLID の付与、索引の構築、通知                        | doc-link                     |
 | `update-db-*/scripts/prepare_index_input.py`   | category を固定し、引数なしで索引入力準備 CLI を呼ぶ                 | 共有の準備 CLI               |
 | `scripts/doc_backend/prepare_index_input.py`   | dprint 適用と、doc-link 用の dirs / exclude の解決                   | dprint runner、doc-structure |
-| `scripts/doc_backend/format_link_result.py`    | 検索結果のパスから、実在しないものを除いて出力形式を構築する         | required documents           |
-| `scripts/doc_backend/required_documents.py`    | 出力形式の構築と、パスの実在確認                                     | Python 標準ライブラリ        |
+| `scripts/doc_backend/format_link_result.py`    | 検索結果から、実在しない文書を除いて、DLID で返す出力形式を構築する  | Python 標準ライブラリ        |
 | `resolve-db-ids/SKILL.md`                      | doc-link の識別子の解決の呼び出し、解決結果の受け渡し、通知          | doc-link                     |
 | `scripts/doc_backend/locate_resolved_ids.py`   | 解決結果の検査と、文書の中の行の範囲の付与、結果の置き場への公開     | markdown sections            |
 | `scripts/markdown_sections.py`                 | 見出しと節の範囲・見出しの行末の識別子の判定（コードブロックを除く） | Python 標準ライブラリ        |
@@ -121,7 +118,14 @@ forge 内に、doc-link の索引を探索する script や、索引の生成日
 
 ### 3.3 識別子の解決 dl-0sxvn7
 
-`resolve-db-ids` は、doc-link の `resolve-dlid` を 1 回だけ呼び、その結果（DLID ごとの状態・種類・記録されたパス・見出し）を、受け渡しの置き場（`.temp/forge/resolve-db-ids/`）へそのまま書く。`locate_resolved_ids.py` がそれを読み、解決済みの DLID ごとに、記録されたパスの文書で見出しと完全に一致する見出しがちょうど 1 つあることを確かめ、行の範囲を付けた結果を同じ置き場へ公開して、そのパスを返す。
+`resolve-db-ids` は、doc-link の `resolve-dlid` を 1 回だけ呼び、その結果（DLID ごとの状態・種類・記録されたパス・見出し）を、返された値のまま `locate_resolved_ids.py` へ標準入力で渡す。`locate_resolved_ids.py` は、解決済みの DLID ごとに、記録されたパスの文書で見出しと完全に一致する見出しがちょうど 1 つあることを確かめ、行の範囲を付ける。
+
+結果の返し方は 2 つある。呼び出し側が、`resolve-db-ids` の引数の先頭の `--inline` で選ぶ。
+
+| 返し方          | 動作                                                                              | 使う場面                                                                                        |
+| --------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `--inline` なし | 結果を置き場（`.temp/forge/resolve-db-ids/`）へ公開し、そのパスを返す             | 結果のファイルを、後続の script に渡すとき                                                      |
+| `--inline` あり | 結果（DLID ごとの位置と、確かめられなかったものの一覧）を、標準出力でその場に返す | 呼んだ主体がその場で読むとき。結果のファイルを削除する手段を持たない主体（Agent）はこちらを使う |
 
 - **解決結果の検査は `locate_resolved_ids.py` の 1 か所だけで行う。** 結果を読む側（`start-implement` の必読収集）は、もう一度は検査しない
 - 見出しの判定は、`review/append_result.py` と同じ共通部品 `markdown_sections.py` を使う。見出しの判定を 2 か所に持たない
@@ -184,9 +188,9 @@ SKILL は、`doc-link:query-docs` の応答を次の 4 つに分ける。
 - 索引の鮮度（最新か、古い可能性があるか）と、検索の前に再構築した事実
 - 索引に入れなかった文書（DLID が無い新しい文書など）の報告。そのまま伝える（§4.2）
 - 結果が上位の件数に限られ、取りこぼしうること（DLID-h379g03ajenq）
-- パスについての注意と、並びが関連度の順ではないこと
+- 並びが関連度の順ではないこと
 
-doc-link が返した結果の、`documents` の並びと関連の強弱は、doc-link が決める。wrapper は並べ替えない。
+doc-link が返した結果の、`documents` の並びと関連の強弱は、doc-link が決める。wrapper は並べ替えず、絞らない。パスについての注意は伝えない。結果にパスを載せないためである（§4.5）。
 
 ### 4.4 未整備時の索引整備 DLID-3b5hjten57kb
 
@@ -213,16 +217,28 @@ doc-link が未構築と返した場合、SKILL は次の順に処理する（DL
 
 ### 4.5 出力形式への変換 DLID-hf2cgt2ddzbz
 
-doc-link の検索結果は、文書ごとに記録されたパスを持つ。SKILL は、そのパスを返された順のまま `format_link_result.py` へ位置引数で渡す。0 件のときは引数なしで呼ぶ。
-この CLI が、現在の作業ツリーに実在しないパスを除き（DLID-6096zax3y0yw）、既存の `Required documents:` 形式の文字列を決定論的に構築する（DLID-0yq52qcna3hd）。SKILL は形式を組み立てない。
+doc-link の検索結果（`documents`）は、文書ごとに、文書 ID・記録されたパス・関連の強弱（`yes` は関連する、`maybe` は判断がつかないが関連するかもしれない）・関連理由・関連するセクション（セクション ID と見出し）を持つ。SKILL は、`documents` を、返された値のまま、返された順で、`format_link_result.py` へ標準入力の JSON で渡す。0 件のときは、空の配列を渡す。位置引数は受け付けない。
+
+この CLI が、記録されたパスに実在しない文書を除き（DLID-6096zax3y0yw）、`Related documents:` 形式の文字列を決定論的に構築する（DLID-0s750xdjzg2m）。SKILL は形式を組み立てない。
 
 ```text
-Required documents:
+Related documents:
 
-- docs/rules/example.md
+- <文書 ID> [yes] <関連理由>
+  - <セクション ID> <見出し>
+- <文書 ID> [maybe] <関連理由>
+  - （セクションの指定なし）
 ```
 
-実在しないパスが生じうるのは、索引が古いまま検索された場合である。除いた件数は通知する。実在確認はパスの存在判定のみで行い、内容の読み取り・checksum 比較は行わない。
+- 文書とセクションを DLID で返す。パスは返さない。記録されたパスは、文書の実在の確認にだけ使う
+- 関連の強弱とセクションは、doc-link が返した値のまま運ぶ。関連理由は、一覧の 1 行に収めるため、空白と改行の連なりを 1 つの空白にまとめる
+- 「（セクションの指定なし）」は、doc-link がその文書のセクションを返さなかったことを表す
+- 関連の強弱でもセクションの有無でも絞らず、並べ替えない
+- CLI は、一覧の文字列のほかに、実在する文書ごとの文書 ID・関連の強弱・関連理由・セクションを、構造のまま返す
+
+読む側は、読みたい文書 ID・セクション ID を `resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得る（§3.3）。文書 ID は文書の全体、セクション ID はそのセクションの範囲になる。
+
+実在しない文書が生じうるのは、索引が古いまま検索された場合である。除いた件数は通知する。実在確認は、記録されたパスの存在判定のみで行い、内容の読み取り・checksum 比較は行わない。絶対パスと、プロジェクトルートの外へ出るパスは、実在しないものとして除く。
 
 ### 4.6 母集団の件数を数えない [MANDATORY] DLID-tc234ysj0x9k
 
@@ -299,8 +315,8 @@ sequenceDiagram
     Note over Link,Caller: 検索基盤の選択・doc-db の起動の確認・索引が古いときの再構築の確認は doc-link が行う
     alt 検索結果が返った
         Link-->>Skill: 文書の一覧と通知
-        Skill->>Format: 記録されたパス
-        Format-->>Skill: Required documents と除外件数
+        Skill->>Format: 検索結果の documents
+        Format-->>Skill: Related documents と除外件数
         Skill-->>Caller: 通知 と result
     else 索引が未構築
         Link-->>Skill: 初回の構築が必要
@@ -310,8 +326,8 @@ sequenceDiagram
         Update-->>Skill: 整備完了（失敗なら明示エラー）
         Skill->>Link: query-docs 再実行
         Link-->>Skill: 文書の一覧と通知
-        Skill->>Format: 記録されたパス
-        Format-->>Skill: Required documents と除外件数
+        Skill->>Format: 検索結果の documents
+        Format-->>Skill: Related documents と除外件数
         Skill-->>Caller: 整備の通知 と result
     else 利用者に確認できない文脈
         Link-->>Skill: 確認の質問と選択肢
@@ -359,7 +375,7 @@ sequenceDiagram
 | `update-db-*` に引数が渡された                 | 引数を受け付けないことを伝えて終了する。黙って無視しない（§5）           |
 | `query-db-*` の検索のタスク（引数）が空        | doc-link を呼ばず、検索のタスクが無いことを伝える明示エラー（§4.1）      |
 | doc-link が利用者への確認を返して終えた        | 検索・更新していない。質問と選択肢をそのまま呼び出し元へ返す（§4.3・§5） |
-| 検索結果に実在しないパスが含まれた             | 該当パスを除外し件数を通知する。成功として扱う（§4.5）                   |
+| 検索結果に実在しない文書が含まれた             | 該当する文書を除外し件数を通知する。成功として扱う（§4.5）               |
 | doc-link の索引が現物と合っていない            | doc-link が再構築の要否を利用者に確認する。SKILL は鮮度を伝える          |
 
 利用者向け通知は、doc-link が返した検索基盤の切り替え・索引の鮮度・結果が取りこぼしうること、索引の整備の有無、DLID を書き込んだ文書と件数、宣言済みで文書の無い置き場・除外した置き場、doc-link が返した文書スコープの変更（`scope_changed`）を含める。
@@ -369,7 +385,7 @@ sequenceDiagram
 
 | コンポーネント         | ファイルパス / 所在                                             | 用途                                          |
 | ---------------------- | --------------------------------------------------------------- | --------------------------------------------- |
-| 4 wrapper SKILL        | `plugins/forge/skills/{query,update}-db-{rules,specs}/SKILL.md` | 公開名・出力契約を維持                        |
+| 4 wrapper SKILL        | `plugins/forge/skills/{query,update}-db-{rules,specs}/SKILL.md` | 公開名を維持                                  |
 | doc-structure resolver | `plugins/forge/scripts/doc_structure/resolve_doc_structure.py`  | rules / specs の対象解決を再利用              |
 | dprint runner          | `plugins/forge/scripts/doc_structure/run_dprint_fmt.sh`         | doc-link の索引の構築前のフォーマットを再利用 |
 
@@ -379,14 +395,13 @@ sequenceDiagram
 
 ### 9.1 単体テスト DLID-4tvqnx6kzkmm
 
-| 対象                     | 検証項目                                                                                                                               |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `prepare_index_input.py` | dprint 失敗伝播、dirs / exclude 出力、設定エラー                                                                                       |
-| `format_link_result.py`  | 渡された順の維持、実在しないパス・絶対パス・root の外へ出るパスの除外と件数通知、0 件、`Required documents:` 形式                      |
-| `required_documents.py`  | 出力形式の構築、パスの実在確認                                                                                                         |
-| `locate_resolved_ids.py` | 節・文書の行の範囲、見出しが無い・複数ある・読めない・root の外のときの扱い、未解決の通過、入力の置き場と形の検査、入力の削除          |
-| `apply_link_titles.py`   | title の無い定義への記入、アンカーの修正、既存の title・インラインリンク・判断の要る検出事項を書き換えないこと、明細の置き場と形の検査 |
-| `markdown_sections.py`   | 節の終わり（同位以上の見出し）、コードブロックの除外、最後の節、内側の同名の節の除外                                                   |
+| 対象                     | 検証項目                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prepare_index_input.py` | dprint 失敗伝播、dirs / exclude 出力、設定エラー                                                                                                                                                                         |
+| `format_link_result.py`  | 渡された順の維持、実在しない文書（絶対パス・root の外へ出るパスを含む）の除外と件数通知、0 件、`Related documents:` 形式、出力にパスが無いこと、関連の強弱・セクションをそのまま運ぶこと、入力の形の検査、位置引数の拒否 |
+| `locate_resolved_ids.py` | 節・文書の行の範囲、見出しが無い・複数ある・読めない・root の外のときの扱い、未解決の通過、標準入力の形の検査、`--inline` の返し方                                                                                       |
+| `apply_link_titles.py`   | title の無い定義への記入、アンカーの修正、既存の title・インラインリンク・判断の要る検出事項を書き換えないこと、明細の置き場と形の検査                                                                                   |
+| `markdown_sections.py`   | 節の終わり（同位以上の見出し）、コードブロックの除外、最後の節、内側の同名の節の除外                                                                                                                                     |
 
 時計、process、filesystem は差し替え可能な境界を設け、利用者の home 設定に依存しない。
 
@@ -414,9 +429,10 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 
 - 決着済み: forge が検索基盤を選ぶ設計から、doc-link に委ねる設計へ転換する。doc-link 0.2.0 が doc-db を含む検索基盤の切り替えを所有したため（それ以前の doc-link は ToC だけを扱っていた）、forge の選択と二重になるためである。判断と棄却した代替案は [ADR-093][adr-093] に記録した。
 - 外部依存: doc-link の応答の種類は、doc-link の `query-docs` の公開契約に依拠する。契約が改訂された場合は、§4.3 と §9.3 を同じ変更で追従させる。
+- 外部依存: doc-link の `query-docs` と `resolve-dlid` は、結果を標準出力にだけ返し、ファイルへ書く手段を持たない。そのため SKILL が、返った値を `format_link_result.py`・`locate_resolved_ids.py` の標準入力へ書き写す（§3.3・§4.5）。doc-link が結果をファイルで返すようになったら、パスを受け渡す形へ改める。
 
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7f377b4e5238 DLID-n5fcf1vc0fks"
 [des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[DLID-0yq52qcna3hd]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "87f3aca16d7a DLID-0yq52qcna3hd"
+[DLID-0yq52qcna3hd]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "68c955dce814 DLID-0yq52qcna3hd"
 [DLID-0ahk58mz1602]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"

@@ -120,7 +120,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 葉の節は、子の見出しを持たない節である。母集団は、文書の種別（`spec_type`）や、基本と詳細を分けて書いているかによらない。
 
-- 要件漏れ・要件の無い設計・設計漏れは候補である。要件でない節（概要・用語など）は要件漏れに、特定の要件を実現しない節（基本設計の全体像・全体に共通の約束・テスト設計など）は要件の無い設計に、タスクが実現するものではない節（基本設計の全体像など）は設計漏れに入るので、当否は呼び出し元の AI が要件と設計を読んで確かめる
+- 要件漏れ・要件の無い設計・設計漏れは候補である。要件でない節（概要・用語など）は要件漏れに、特定の要件を実現しない節（基本設計の全体像・全体に共通の約束・テスト設計など）は要件の無い設計に、タスクが実現するものではない節（基本設計の全体像など）は設計漏れに入るので、当否は呼び出し元の AI が要件と設計を読んで確かめる。基本要件（全体の概要のように、どの設計も知っているべきもの）の節は、要件でないとして片づけず、直書きが無くても、設計全体が満たすことを確かめる
 - feature の設計書に直書きされた識別子のうち、要件定義書の節の識別子でないもの（どの文書にも無い、または要件定義書の節でない）は、候補ではなく誤りとして返す。要件定義書の節なら、子の見出しを持つ節も受け付ける
 - feature をまたいで数える。ある feature の設計書が、別の feature の要件を実現することがあるためである
 - 照合は節の識別子の完全一致とする。設計の節の親や子を、直書きしている節として数えない。漏れの側に倒すためである
@@ -163,10 +163,10 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "42ea62a7d5b1 DLID-f8gem0wa3ac4"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "bb0fbf72cd1d DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "842e51273ca2 DLID-f8gem0wa3ac4"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
 [DLID-150tzdrybmq1]: ../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
-[DLID-d84vr5bqpr5c]: ../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c "20cc98d5b6b3 DLID-d84vr5bqpr5c"
+[DLID-d84vr5bqpr5c]: ../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c "f25820841a4a DLID-d84vr5bqpr5c"
 [DLID-64qm6d9a3mg5]: ../../../../plugins/forge/docs/frontmatter_format.md#1-feature_type差分-feature-の一時マーカー-dlid-64qm6d9a3mg5 "9c559e823e39 DLID-64qm6d9a3mg5"
 [DLID-k0zm5s43evq4]: ../../../../plugins/forge/docs/frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"

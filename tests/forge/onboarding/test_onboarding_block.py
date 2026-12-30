@@ -392,5 +392,39 @@ class TestCli(unittest.TestCase):
             self.assertIn("error", json.loads(proc.stdout))
 
 
+class TestNewlinePreservation(unittest.TestCase):
+    def _run(self, tmp, target, mode, text=SAMPLE_SOURCE):
+        source = _write_source(tmp, text)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(_SCRIPT_PATH),
+                "--source",
+                str(source),
+                "--target",
+                str(target),
+                mode,
+            ],
+            capture_output=True,
+            text=True,
+        )
+        return json.loads(proc.stdout)
+
+    def test_crlf_target_stays_crlf_through_append_and_update(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            target = tmp / "CLAUDE.md"
+            target.write_bytes(b"# CLAUDE.md\r\n\r\nbody\r\n")
+            for text in (SAMPLE_SOURCE, SAMPLE_SOURCE.replace("Hoge", "Fuga")):
+                out = self._run(tmp, target, "--write", text)
+                self.assertEqual(out["written_status"], "fresh")
+                after = target.read_bytes()
+                self.assertTrue(after.startswith(b"# CLAUDE.md\r\n\r\nbody\r\n"))
+                self.assertEqual(after.count(b"\n"), after.count(b"\r\n"))
+                self.assertEqual(
+                    self._run(tmp, target, "--check", text)["status"], "fresh"
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

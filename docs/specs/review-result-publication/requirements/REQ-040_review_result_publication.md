@@ -18,4 +18,4 @@ feature_note: reviewer の所見の受け渡しが成立しない単位を正常
 - 所見がないと判断した単位は、所見なしを明示して正常終了できる。所見なしの結果と、結果を渡さなかった状態を区別する。
 - reviewer のレビュー対象に対する読み取り専用の契約と、evaluator による独立検証を維持する。
 
-[dl-1stdzw]: ../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw "dee0c9acd270 dl-1stdzw"
+[dl-1stdzw]: ../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw "e72285df0d92 dl-1stdzw"

@@ -1,39 +1,35 @@
 {
-  "applied_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
-  "content_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
+  "applied_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
+  "content_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
   "doc_link_id": "DLID-fs55bq3pe0nd",
   "keywords": [
-    "ADR-089",
     "継承型 SKILL",
     "責務宣言",
     "fork 型 SKILL",
     "exclude-newer",
-    "exclude-newer-package",
-    "uv run --locked",
     "PEP 723",
-    "[tool.uv]",
-    "pyproject.toml"
+    "uv run --locked",
+    "DLID",
+    "参照用の文書",
+    "reviewer",
+    "evaluator"
   ],
-  "purpose": "継承型 SKILL の責務宣言の規範を残す決定と、公開直後の版を取り込まない uv の設定をメタデータに宣言する決定を、背景・決め手・棄却した代替案とともに記録する。",
+  "purpose": "common の決定記録として、継承型 SKILL の責務宣言の存続、uv の exclude-newer の宣言場所、検索結果と参照用の文書を DLID で運ぶ方式について、決定の理由と棄却した代替案を残す",
   "summary": [
-    "ADR-089 は common 領域の 2 件の決定を記録する",
-    "決定 1: 継承型 SKILL の冒頭に責務宣言を書く規範を、問題が起きていなくても削除しない",
-    "fork 型 SKILL は公式の不具合のため採用せず、全 SKILL が継承型で親の context を引き継ぐ",
-    "責務宣言は fork 境界による隔離の代わりの防御で、適用範囲はすべての継承型 SKILL",
-    "棄却案: 規範ごと削除する案、対象を他の SKILL から起動されるものに限る案",
-    "決定 2: exclude-newer は、コマンドのオプションではなく PEP 723 メタデータか pyproject.toml の [tool.uv] に宣言する",
-    "メタデータに宣言すると、ロックと uv run --locked がフラグ無しで整合する。exclude-newer-package も同様に通った",
-    "棄却案: uv add / uv lock に --exclude-newer を付ける運用は、同じ指定なしの uv run --locked が失敗する",
-    "挙動は uv 0.13.5（macOS）の実験で確かめた結果で、他の版は未確認",
-    "各決定の影響の節には、渡された内容から導ける影響は示されていないと記されている"
+    "fork 型 SKILL を採らずすべて継承型であるため、SKILL 冒頭の責務宣言の規範は、問題が起きていなくても残し、すべての継承型 SKILL に適用する",
+    "公開直後の版を外す exclude-newer は、コマンドのオプションではなく script の PEP 723 メタデータか pyproject.toml の [tool.uv] に宣言する",
+    "コマンドに --exclude-newer を付ける運用は、後の uv run --locked がロック更新要求で失敗するため棄却した（uv 0.13.5 での実験）",
+    "検索の窓口は、パスの一覧ではなく DLID で、関連の強さ・関連理由・関連するセクションを落とさずに返す",
+    "レビューの依頼は参照用の文書を DLID の一覧で運び、持ち分だけはパスのままとする。reviewer と evaluator には DLID の解決に限り Skill ツールを許可する",
+    "関連するかもしれない文書はレビュー本体が読んで絞り、関連する仕様は返ったセクションだけ、ルール文書は全体を参照用の文書にする",
+    "参照用の文書の量は DLID が指す行の範囲の文字数で測る。検索や判断で外れたものが単位に入らないことは既知の限界として残る"
   ],
   "tasks": [
-    "SKILL.md を新規作成・改訂するときの責務宣言の確認",
-    "継承型 SKILL の責務宣言の規範の削除や縮小の提案を検討するとき",
-    "script の PEP 723 メタデータに uv の依存設定を書くとき",
-    "pyproject.toml の [tool.uv] を設定・変更するとき",
-    "uv の exclude-newer 運用の見直しやレビュー",
-    "uv run --locked が lockfile needs to be updated で失敗した原因の調査"
+    "継承型 SKILL の責務宣言を追加・削除・見直しする",
+    "uv の依存の追加やロックで exclude-newer の指定方法を決める",
+    "文書検索の窓口が返す形式を設計・変更する",
+    "レビューの依頼が参照用の文書を運ぶ方式や分量の基準を見直す",
+    "reviewer と evaluator に許可するツールを検討する"
   ],
   "title": "ADR-089 common の決定記録"
 }

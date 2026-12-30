@@ -73,43 +73,31 @@ class LocateCliTest(unittest.TestCase):
         doc.write_text(REQ_TEXT, encoding="utf-8")
         self.lines = REQ_TEXT.splitlines()
 
-    def write_input(self, payload, name="input-s1.json"):
-        path = self.place / name
+    def run_cli(self, payload, *extra):
         text = (
             payload
             if isinstance(payload, str)
             else json.dumps(payload, ensure_ascii=False)
         )
-        path.write_text(text, encoding="utf-8")
-        return path
-
-    def run_cli(self, input_path):
         return subprocess.run(
-            [
-                sys.executable,
-                str(SCRIPT),
-                "--project-root",
-                str(self.root),
-                "--input",
-                str(input_path),
-            ],
+            [sys.executable, str(SCRIPT), "--project-root", str(self.root), *extra],
+            input=text,
             capture_output=True,
             text=True,
         )
 
     def run_ok(self, results):
-        input_path = self.write_input({"results": results})
-        proc = self.run_cli(input_path)
+        proc = self.run_cli({"results": results})
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         out = json.loads(proc.stdout)
         located = json.loads(Path(out["path"]).read_text(encoding="utf-8"))
-        return out, located, input_path
+        return out, located
 
     def line_of(self, text):
         return self.lines.index(text) + 1
 
     def test_section_gets_line_range(self):
-        out, located, input_path = self.run_ok(
+        out, located = self.run_ok(
             [_section("dl-fnc001", "FNC-001: Foo を作る dl-fnc001")]
         )
         self.assertTrue(out["all_located"])
@@ -124,24 +112,51 @@ class LocateCliTest(unittest.TestCase):
             item["end_line"], self.line_of("### FNC-002: Bar を作る dl-fnc002") - 1
         )
         self.assertEqual(item["path"], REQ)
-        self.assertFalse(input_path.exists())
         self.assertEqual(Path(out["path"]).parent, self.place)
+        self.assertEqual(list(self.place.iterdir()), [Path(out["path"])])
+
+    def test_inline_returns_items_without_writing_a_file(self):
+        proc = self.run_cli(
+            {"results": [_section("dl-fnc001", "FNC-001: Foo を作る dl-fnc001")]},
+            "--inline",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        out = json.loads(proc.stdout)
+        self.assertNotIn("path", out)
+        self.assertTrue(out["all_located"])
+        self.assertEqual(out["problems"], [])
+        self.assertEqual(
+            out["items"][0]["start_line"],
+            self.line_of("### FNC-001: Foo を作る dl-fnc001"),
+        )
+        self.assertEqual(list(self.place.iterdir()), [])
+
+    def test_inline_reports_unlocated_items(self):
+        proc = self.run_cli(
+            {"results": [{"dlid": "dl-none01", "kind": None, "status": "no_record"}]},
+            "--inline",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        out = json.loads(proc.stdout)
+        self.assertFalse(out["all_located"])
+        self.assertFalse(out["items"][0]["located"])
+        self.assertIn("dl-none01", out["problems"][0])
 
     def test_heading_in_code_block_is_not_counted(self):
         """コードブロックの中の同じ文字列の行は、見出しの重複として数えない"""
-        out, located, _ = self.run_ok(
+        out, located = self.run_ok(
             [_section("dl-fnc001", "FNC-001: Foo を作る dl-fnc001")]
         )
         self.assertTrue(located["items"][0]["located"])
 
     def test_last_section_runs_to_end(self):
-        _, located, _ = self.run_ok(
+        _, located = self.run_ok(
             [_section("dl-fnc002", "FNC-002: Bar を作る dl-fnc002")]
         )
         self.assertEqual(located["items"][0]["end_line"], len(self.lines))
 
     def test_document_covers_whole_file(self):
-        _, located, _ = self.run_ok(
+        _, located = self.run_ok(
             [
                 {
                     "dlid": "dl-doc001",
@@ -156,9 +171,7 @@ class LocateCliTest(unittest.TestCase):
         self.assertIsNone(item["heading"])
 
     def test_missing_heading_is_a_problem(self):
-        out, located, _ = self.run_ok(
-            [_section("dl-gone01", "FNC-009: 無い dl-gone01")]
-        )
+        out, located = self.run_ok([_section("dl-gone01", "FNC-009: 無い dl-gone01")])
         self.assertFalse(out["all_located"])
         self.assertFalse(located["items"][0]["located"])
         self.assertIsNone(located["items"][0]["start_line"])
@@ -166,21 +179,21 @@ class LocateCliTest(unittest.TestCase):
 
     def test_duplicate_heading_is_a_problem(self):
         (self.root / REQ).write_text("# A dl-a\n\n# A dl-a\n", encoding="utf-8")
-        out, located, _ = self.run_ok([_section("dl-a", "A dl-a")])
+        out, located = self.run_ok([_section("dl-a", "A dl-a")])
         self.assertFalse(located["items"][0]["located"])
         self.assertIn("複数", out["problems"][0])
 
     def test_unreadable_document_is_a_problem(self):
-        out, _, _ = self.run_ok([_section("dl-x", "X dl-x", path="docs/none.md")])
+        out, _ = self.run_ok([_section("dl-x", "X dl-x", path="docs/none.md")])
         self.assertFalse(out["all_located"])
         self.assertIn("読めません", out["problems"][0])
 
     def test_path_outside_project_is_a_problem(self):
-        out, _, _ = self.run_ok([_section("dl-x", "X dl-x", path="../outside.md")])
+        out, _ = self.run_ok([_section("dl-x", "X dl-x", path="../outside.md")])
         self.assertIn("外", out["problems"][0])
 
     def test_unresolved_entries_pass_through(self):
-        out, located, _ = self.run_ok(
+        out, located = self.run_ok(
             [
                 {"dlid": "dl-none01", "kind": None, "status": "no_record"},
                 {
@@ -203,7 +216,7 @@ class LocateCliTest(unittest.TestCase):
         self.assertEqual(len(out["problems"]), 2)
 
     def test_items_keep_input_order(self):
-        _, located, _ = self.run_ok(
+        _, located = self.run_ok(
             [
                 _section("dl-fnc002", "FNC-002: Bar を作る dl-fnc002"),
                 _section("dl-fnc001", "FNC-001: Foo を作る dl-fnc001"),
@@ -213,15 +226,7 @@ class LocateCliTest(unittest.TestCase):
             [i["dlid"] for i in located["items"]], ["dl-fnc002", "dl-fnc001"]
         )
 
-    def test_input_outside_place_is_rejected(self):
-        path = self.root / "input.json"
-        path.write_text(json.dumps({"results": []}), encoding="utf-8")
-        proc = self.run_cli(path)
-        self.assertEqual(proc.returncode, 1)
-        self.assertTrue(json.loads(proc.stdout)["errors"])
-        self.assertTrue(path.exists())
-
-    def test_malformed_input_is_rejected_and_kept(self):
+    def test_malformed_input_is_rejected(self):
         for payload in (
             "not json",
             {"results": "x"},
@@ -238,11 +243,10 @@ class LocateCliTest(unittest.TestCase):
             },
         ):
             with self.subTest(payload=payload):
-                path = self.write_input(payload)
-                proc = self.run_cli(path)
+                proc = self.run_cli(payload)
                 self.assertEqual(proc.returncode, 1, proc.stdout)
-                self.assertTrue(json.loads(proc.stdout)["errors"])
-                self.assertTrue(path.exists())
+                self.assertEqual(list(json.loads(proc.stdout).keys()), ["errors"])
+                self.assertEqual(list(self.place.iterdir()), [])
 
     def test_missing_argument_exit_2(self):
         proc = subprocess.run(

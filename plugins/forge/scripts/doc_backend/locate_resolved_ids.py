@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""文書検索のための識別子の解決結果に、文書の中の位置（行の範囲）を付けて置く CLI。
+"""文書検索のための識別子の解決結果に、文書の中の位置（行の範囲）を付けて返す CLI。
 
 `/forge:resolve-db-ids` が使う。doc-link の DLID 解決（`doc-link:resolve-dlid`）の結果を、
-AI が `Write` でそのまま入力ファイルに書き、本 CLI に渡す。本 CLI は、解決済みの識別子ごとに、
-記録されたパスの文書を読んで位置を確かめ、行の範囲を付けた結果を置き場に書いて、そのパスを返す。
+AI がそのまま標準入力で本 CLI に渡す。本 CLI は、解決済みの識別子ごとに、記録されたパスの
+文書を読んで位置を確かめ、行の範囲を付けた結果を返す。結果は、置き場のファイルに書いてその
+パスを返すか、`--inline` のときは標準出力にそのまま返す（ファイルを書かない）。
 解決結果を検査するのは本 CLI だけである。結果を読む側（`start-implement` の
 `collect_required_reading.py` 等）は、もう一度は検査しない。
 
@@ -19,13 +20,12 @@ AI が `Write` でそのまま入力ファイルに書き、本 CLI に渡す。
 
 ## 入力
 
-`--input` に、`doc-link:resolve-dlid` の標準出力の JSON（`{"results": [...]}`）を
-そのまま書いたファイルを渡す。ファイルは `<project-root>/.temp/forge/resolve-db-ids/` の下に
-置く。本 CLI は、読み終えたら入力ファイルを削除する（終了コード 0 のときだけ）。
+標準入力に、`doc-link:resolve-dlid` の標準出力の JSON（`{"results": [...]}`）をそのまま渡す。
+入力のファイルは作らない。同じセッションの複数の主体が同時に呼んでも、互いに干渉しない。
 
 ## 出力
 
-結果は `<project-root>/.temp/forge/resolve-db-ids/located-<16 進 32 桁>.json` に書く。
+結果の形は次のとおりである。
 
 ```json
 {
@@ -53,18 +53,27 @@ AI が `Write` でそのまま入力ファイルに書き、本 CLI に渡す。
   実体パスではない）。それ以外は空配列
 - `problems` は、解決されていない識別子と、位置を確かめられなかった識別子を自然文にしたもの
 
-標準出力には、結果のファイルの絶対パスと、要約を返す。
+`--inline` が無いとき、結果を `<project-root>/.temp/forge/resolve-db-ids/located-<16 進 32 桁>.json`
+に書き、標準出力には、結果のファイルの絶対パスと要約を返す。結果のファイルは、読み終えた
+呼び出し側が削除する。
 
 ```json
 {"path": "<絶対パス>", "all_located": true, "problems": []}
+```
+
+`--inline` のとき、ファイルを書かず、標準出力に結果と要約を返す。結果を script に渡さず、
+呼んだ主体がその場で読むとき（ファイルを削除する手段を持たない主体を含む）に使う。
+
+```json
+{"items": [...], "all_located": true, "problems": []}
 ```
 
 ## 終了コード
 
 | code | 意味                                                                         |
 | ---- | ---------------------------------------------------------------------------- |
-| 0    | 結果を書いた（解決されていない・位置を確かめられない識別子があっても 0）     |
-| 1    | 区別のないエラー（入力を読めない・形が不正・置き場の外・結果を書けない 等）  |
+| 0    | 結果を返した（解決されていない・位置を確かめられない識別子があっても 0）     |
+| 1    | 区別のないエラー（標準入力を JSON として読めない・形が不正・結果を書けない） |
 | 2    | 引数を受理できない（`argparse`）                                             |
 
 ## 依存
@@ -99,23 +108,11 @@ def place_dir(project_root: Path) -> Path:
     return (project_root / PLACE).resolve()
 
 
-def _check_input_location(project_root: Path, input_path: Path) -> Path:
-    resolved = input_path.resolve()
-    place = place_dir(project_root)
-    if resolved.parent != place:
-        raise InputError(f"入力ファイルは {place} の直下に置いてください: {input_path}")
-    return resolved
-
-
-def _load_results(input_path: Path) -> list:
+def _load_results(text: str) -> list:
     try:
-        raw = json.loads(input_path.read_text(encoding="utf-8"))
-    except OSError as exc:
-        raise InputError(
-            f"入力ファイルを読めません: {input_path}（{exc.strerror or exc!r}）"
-        )
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise InputError(f"入力ファイルが JSON として読めません: {input_path}（{exc}）")
+        raw = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise InputError(f"標準入力が JSON として読めません（{exc}）")
     if not isinstance(raw, dict) or not isinstance(raw.get("results"), list):
         raise InputError(
             "入力は results 配列を持つ JSON オブジェクトである必要があります"
@@ -265,33 +262,36 @@ def _emit(payload: dict) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="DLID の解決結果に行の範囲を付けて置き場に書く"
+        description="DLID の解決結果（標準入力の JSON）に行の範囲を付けて返す"
     )
     parser.add_argument("--project-root", required=True)
-    parser.add_argument("--input", required=True)
+    parser.add_argument(
+        "--inline",
+        action="store_true",
+        help="結果をファイルに書かず、標準出力にそのまま返す",
+    )
     args = parser.parse_args(argv)
 
     project_root = Path(args.project_root).resolve()
     try:
-        input_path = _check_input_location(project_root, Path(args.input))
-        results = _load_results(input_path)
-        located = locate(project_root, results)
-        output = _publish(project_root, located)
+        results = _load_results(sys.stdin.read())
     except InputError as exc:
         _emit({"errors": [str(exc)]})
         return 1
+    located = locate(project_root, results)
+    summary = {
+        "all_located": all(item["located"] for item in located["items"]),
+        "problems": located["problems"],
+    }
+    if args.inline:
+        _emit({"items": located["items"], **summary})
+        return 0
+    try:
+        output = _publish(project_root, located)
     except OSError as exc:
         _emit({"errors": [f"結果を書けません（{exc.strerror or exc!r}）"]})
         return 1
-
-    input_path.unlink(missing_ok=True)
-    _emit(
-        {
-            "path": str(output),
-            "all_located": all(item["located"] for item in located["items"]),
-            "problems": located["problems"],
-        }
-    )
+    _emit({"path": str(output), **summary})
     return 0
 
 

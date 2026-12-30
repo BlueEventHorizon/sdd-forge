@@ -34,6 +34,84 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 10,
+      "recorded_path": "#呼び出し側からの受け取り方-dlid-w1fwjdysx0yb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-w1fwjdysx0yb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 11,
+      "recorded_path": "#個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-5x3m6k1g1tct"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "#機密情報の非記録-dlid-stghnyntygh4",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-stghnyntygh4"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "#ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-mpxqmkdqyk0g"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "#状態遷移の必要条件は機械可読な定義として持つ-dlid-xa1ts5q4hkhq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-xa1ts5q4hkhq"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "#保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-anc8xcrd30b5"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
         "result": "match",
         "scope": "docs/specs/consult/agenda/requirements"
@@ -52,7 +130,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 5,
+      "position": 7,
       "recorded_path": "REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
@@ -91,7 +169,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 6,
+      "position": 12,
       "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

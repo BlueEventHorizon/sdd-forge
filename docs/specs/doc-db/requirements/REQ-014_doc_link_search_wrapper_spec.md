@@ -55,14 +55,16 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ### query の実行 DLID-0s750xdjzg2m
 
-- `query-db-rules` と `query-db-specs` は、検索のタスクを doc-link に渡し、返った文書の一覧を返す。
+- `query-db-rules` と `query-db-specs` は、検索のタスクを doc-link に渡し、関連する文書とセクションを、DLID（文書 ID・セクション ID）で返す。
 - 検索のタスク（引数）は必須である。空、または空白だけのとき、query wrapper は、doc-link を呼ばず、検索のタスクが無いことを伝えて明示エラーとする。検索していないので、空の結果で代えない。親の文脈から検索のタスクを補わない。
 - **query wrapper は索引を整備する手順を持たない。** 索引の維持は `update-db-*`（[update の実行][DLID-0ahk58mz1602]）の責務である。
 - 索引が現物の文書と合っているかの検査は、doc-link が検索の前に行う。古いときに再構築するかの確認と、再構築も doc-link が行う（[索引の鮮度][DLID-3twb17qrx0h3]）。
 - 索引が未整備で検索そのものが成立しない場合、query wrapper は利用者の承認を得て、`update-db-*` に整備させ、完了後に検索を実行する（[未整備と障害の区別][DLID-dwmqgeyz4y0s]）。
-- query wrapper は、検索結果に現在の作業ツリーに存在しない文書のパスを含めない（[検索結果のパス][DLID-6096zax3y0yw]）。
+- query wrapper は、検索結果に現在の作業ツリーに存在しない文書を含めない（[検索結果に含める文書][DLID-6096zax3y0yw]）。
 - query wrapper は grep を doc-link の代替として使用しない。索引に基づかない結果を返すと、利用者は検索の網羅性を誤認する。
-- query wrapper は、既存の `Required documents:` を先頭とする検索結果形式を維持する。
+- query wrapper は、検索結果を `Related documents:` を先頭とする形式で返す。文書ごとに、文書 ID・関連の強さ（関連する、または、判断がつかないが関連するかもしれない）・関連理由・関連するセクションのセクション ID と見出しを返す。doc-link がセクションを返さなかった文書は、そのことが分かる形で返す。
+- query wrapper は、文書のパスを返さない。パスは文書の移動で変わり、検索の後に文書を直すと行の位置もずれるためである。読む側は、読む時点で `resolve-db-ids` に DLID を渡して、文書のパスと行の範囲を得る（[識別子の解決][dl-yyhwf3]）。
+- query wrapper は、doc-link が返した文書とセクションを、関連の強さでもセクションの有無でも絞らず、並べ替えない。何を読むかは、何を求めて検索したかを知っている、検索を依頼した側が決める。
 
 ### update の実行 DLID-0ahk58mz1602
 
@@ -78,7 +80,7 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - query wrapper は、doc-link が索引に入れなかった文書（DLID が無い文書など）を返した場合、その報告を利用者へそのまま伝える。
 - query wrapper は、doc-link が結果が上位の件数に限られ取りこぼしうることを返した場合、それを利用者へそのまま伝える（[結果が取りこぼしうる場合の扱い][DLID-h379g03ajenq]）。
 - query wrapper は、索引の整備を伴う検索を実行した場合、その事実を利用者へ通知する。
-- query wrapper は、実在しないパスを検索結果から除外した場合、その件数を利用者へ通知する。
+- query wrapper は、実在しない文書を検索結果から除外した場合、その件数を利用者へ通知する。
 - update wrapper は、対象文書に DLID を書き込んだ場合、書き込んだ文書と件数を利用者へ通知する。
 - wrapper は、処理を完了できない場合、doc-link が返した失敗理由を利用者へ通知する。
 
@@ -131,10 +133,10 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 - 整備に失敗した場合は、検索を続行せず明示エラーとする。
 - 障害を未整備として扱ってはならない。doc-link 側の問題を整備で隠蔽することになるためである。
 
-### 検索結果のパス DLID-6096zax3y0yw
+### 検索結果に含める文書 DLID-6096zax3y0yw
 
-- 検索結果に含めるのは、現在の作業ツリーに実在する文書のパスに限る。索引は最後に構築した時点の状態であり、構築後に削除された文書が索引に残るため、実在しないパスは結果から除外する。
-- 除外はパスの実在確認だけで行い、検索の失敗として扱わない。
+- 検索結果に含めるのは、現在の作業ツリーに実在する文書に限る。索引は最後に構築した時点の状態であり、構築後に削除された文書が索引に残るため、doc-link が記録したパスに実在しない文書は、結果から除外する。
+- 除外は、記録されたパスの実在確認だけで行い、検索の失敗として扱わない。記録されたパスは、この確認にだけ使い、結果には載せない。
 
 ### 索引母集団の所有 DLID-ahpj1cfwhn6g
 
@@ -158,8 +160,9 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 
 ### 後方互換性 DLID-0yq52qcna3hd
 
-- wrapper の名称と、検索結果の形式（`Required documents:`）は維持する。
+- wrapper の名称は維持する。
 - 次は廃止する。
+  - 検索結果の形式 `Required documents:`（文書のパスの一覧）。`Related documents:`（DLID で返す形式）に置き換えた（[query の実行][DLID-0s750xdjzg2m]）
   - `update-db-*` の backend を指定する引数（wrapper 間の受け渡し専用で、利用者向けの機能ではなかった）
   - `.claude/.forge.yaml` の `doc_backend`
   - forge から doc-db への直接の通信
@@ -187,9 +190,11 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 現時点で未確定事項はない。
 
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq
-[DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602
-[DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3
-[DLID-dwmqgeyz4y0s]: #未整備と障害の区別-dlid-dwmqgeyz4y0s
-[DLID-6096zax3y0yw]: #検索結果のパス-dlid-6096zax3y0yw
-[DLID-77bkj6jbsh7m]: #実行経路の通知-dlid-77bkj6jbsh7m
+[DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq "a7b15ef4e783 DLID-h379g03ajenq"
+[DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"
+[DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3 "da882d2d585f DLID-3twb17qrx0h3"
+[DLID-dwmqgeyz4y0s]: #未整備と障害の区別-dlid-dwmqgeyz4y0s "903b2724b2a8 DLID-dwmqgeyz4y0s"
+[DLID-6096zax3y0yw]: #検索結果に含める文書-dlid-6096zax3y0yw "55d176a654c4 DLID-6096zax3y0yw"
+[dl-yyhwf3]: #識別子の解決-dl-yyhwf3 "199b1240c92d dl-yyhwf3"
+[DLID-0s750xdjzg2m]: #query-の実行-dlid-0s750xdjzg2m "ba426dc270f7 DLID-0s750xdjzg2m"
+[DLID-77bkj6jbsh7m]: #実行経路の通知-dlid-77bkj6jbsh7m "a10f67b3ae8b DLID-77bkj6jbsh7m"

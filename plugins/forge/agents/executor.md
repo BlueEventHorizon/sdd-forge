@@ -104,7 +104,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 
 実装の前に、関連する既存のコードを把握する（読み取りだけの段階。作成・修正は Step 4 で行う）。Grep・Glob・Read で次を確かめる。
 
-- 類似の実装（重複を作らない。同じ役割のものを並べて新設しない）
+- 同じ役割の実装（重複を作らない。同じ役割のものを並べて新設しない）。`strategy_doc` があれば、そこに記録された使う・直す・置き換える・新しく作るの扱いに従う。ファイルや機能を新しく作るときは、戦略書が新しく作るとしているものを除き、同じ役割の実装を探し、探した語・範囲・結果を `notes` に書く
 - 変更対象のファイルの現在の状態
 - import・依存の関係
 - 関連するテストファイルの有無
@@ -153,19 +153,19 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 
 最終応答は、結果（JSON object 1 つ）**だけ**である。Markdown の報告や、JSON の前後の説明文を付けない。コードフェンスで囲まない。結果は、次の項目を過不足なく持つ。他の項目を足さない。
 
-| フィールド                  | 意味                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `task_id`                   | 実行したタスクの ID。タスクコンテキストの `task_id` と同じ値                                                              |
-| `status`                    | `SUCCESS` / `FAILURE`                                                                                                     |
-| `files_modified`            | 作成・変更したファイルのプロジェクトルート相対パスの配列。重複させない。変更が無ければ `[]`                               |
-| `summary`                   | 実装内容の要約。1〜2 行                                                                                                   |
-| `verification`              | 検証の結果。下記の 4 項目を持つ object                                                                                    |
-| `verification.build`        | `success` / `skipped` / `failed`。実行して成功したら `success`、実行しなかったら `skipped`、エラーのまま終えたら `failed` |
-| `verification.build_reason` | `success` のときは `null`。それ以外は理由                                                                                 |
-| `verification.tests`        | `success` / `skipped` / `failed`。`optional` で実行しなかったときも `skipped`                                             |
-| `verification.tests_reason` | `success` のときは `null`。それ以外は理由                                                                                 |
-| `notes`                     | 推測した軽微な仕様、想定内のエラー、範囲外だが必要と判断した事項とその理由、注意事項。無ければ `[]`                       |
-| `error`                     | `FAILURE` の直接の原因。設計書・要件定義書の誤りと判断したときは、誤りの内容と修正案。`SUCCESS` のときは `null`           |
+| フィールド                  | 意味                                                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `task_id`                   | 実行したタスクの ID。タスクコンテキストの `task_id` と同じ値                                                                                      |
+| `status`                    | `SUCCESS` / `FAILURE`                                                                                                                             |
+| `files_modified`            | 作成・変更したファイルのプロジェクトルート相対パスの配列。重複させない。変更が無ければ `[]`                                                       |
+| `summary`                   | 実装内容の要約。1〜2 行                                                                                                                           |
+| `verification`              | 検証の結果。下記の 4 項目を持つ object                                                                                                            |
+| `verification.build`        | `success` / `skipped` / `failed`。実行して成功したら `success`、実行しなかったら `skipped`、エラーのまま終えたら `failed`                         |
+| `verification.build_reason` | `success` のときは `null`。それ以外は理由                                                                                                         |
+| `verification.tests`        | `success` / `skipped` / `failed`。`optional` で実行しなかったときも `skipped`                                                                     |
+| `verification.tests_reason` | `success` のときは `null`。それ以外は理由                                                                                                         |
+| `notes`                     | 推測した軽微な仕様、想定内のエラー、範囲外だが必要と判断した事項とその理由、新しく作ったもののために同じ役割を探した記録、注意事項。無ければ `[]` |
+| `error`                     | `FAILURE` の直接の原因。設計書・要件定義書の誤りと判断したときは、誤りの内容と修正案。`SUCCESS` のときは `null`                                   |
 
 `SUCCESS` と返してよいのは、次をすべて満たすときだけである。
 

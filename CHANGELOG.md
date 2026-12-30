@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [forge 0.2.2] - 2026-12-30
+
+### forge
+
+- **変更**: `/forge:query-db-rules` と `/forge:query-db-specs` は、結果をパスではなく、文書検索の識別子（DLID。文書とセクション）と関連の強さで返す。文書を読むときは、識別子を `/forge:resolve-db-ids` に渡して場所を得る。
+- **変更**: 要件定義書・設計書は 1 つの文書に書くのを基本とし、基本と詳細に分けることを必須にしない。
+- **refactor**: レビューの参照用の文書を、パスではなくセクション単位で受け渡す。参照の量が基準を超えて、大きな対象をレビューできないことを減らす。
+- **refactor**: 別のコンテキストで作られた成果物は、受け取った親がレビューする。実装後のレビューと ADR のレビューに適用する。
+- **refactor**: `/forge:start-plan` の実装戦略は、専用の Agent に任せず、スキルの実行主体が策定する。Agent `plan-strategist` を廃止した。
+- **fix**: 利用者のファイルを書き換える script が、CRLF の改行を LF に変えないようにした（#47）。
+- **fix**: 計画と実装を現行の実装から組み立てる定めを足し、既存機能の作り直しを防ぐ（#50）。
+- **fix**: 計画書の規則が、目的の同じ作業を細かいタスクに分けさせる不具合を直した（#51）。
+
+## [marketplace 0.2.2] - 2026-12-30
+
+### marketplace
+
+- **chore**: forge 0.2.2 のリリースに伴い marketplace バージョンをバンプ
+
 ## [forge 0.2.1] - 2026-12-24
 
 ### forge

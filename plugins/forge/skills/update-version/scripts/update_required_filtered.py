@@ -21,18 +21,15 @@ def main() -> int:
     file_, cur, new, filter_ = (sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4])
     result = subprocess.run(
         [sys.executable, str(LOW_LEVEL), file_, cur, new, "--filter", filter_],
-        capture_output=True,
-        text=True,
+        stdout=subprocess.PIPE,
         check=False,
     )
-    if result.stderr:
-        sys.stderr.write(result.stderr)
     if result.returncode == 0 and result.stdout:
         # 成功時のみ書き戻す。optional skipped (stdout 空・exit 0) は書かない。
-        Path(file_).write_text(result.stdout, encoding="utf-8")
+        Path(file_).write_bytes(result.stdout)
     elif result.stdout:
         # エラー時に stdout が出ていれば透過する（互換）。
-        sys.stdout.write(result.stdout)
+        sys.stdout.buffer.write(result.stdout)
     return result.returncode
 
 

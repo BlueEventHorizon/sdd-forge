@@ -59,7 +59,7 @@ class TestUpdateOptionalDependentWrapper(unittest.TestCase):
         """--optional がハードコードされている"""
         with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
             mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="", stderr=""
+                args=[], returncode=0, stdout=b"", stderr=""
             )
             with mock.patch.object(sys, "argv", ["w", "f.json", "1.0.0", "1.0.1"]):
                 self.wrapper.main()
@@ -70,20 +70,20 @@ class TestUpdateOptionalDependentWrapper(unittest.TestCase):
     def test_captures_stdout(self):
         with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
             mock_run.return_value = subprocess.CompletedProcess(
-                args=[], returncode=0, stdout="", stderr=""
+                args=[], returncode=0, stdout=b"", stderr=""
             )
             with mock.patch.object(sys, "argv", ["w", "f", "1.0.0", "1.0.1"]):
                 self.wrapper.main()
         kw = mock_run.call_args.kwargs
-        self.assertTrue(kw.get("capture_output"))
-        self.assertTrue(kw.get("text"))
+        self.assertEqual(kw.get("stdout"), subprocess.PIPE)
+        self.assertNotIn("text", kw)
 
     def test_exit_code_transparent(self):
         for code in (0, 1, 42):
             with self.subTest(code=code):
                 with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
                     mock_run.return_value = subprocess.CompletedProcess(
-                        args=[], returncode=code, stdout="", stderr=""
+                        args=[], returncode=code, stdout=b"", stderr=""
                     )
                     with mock.patch.object(sys, "argv", ["w", "f", "1.0.0", "1.0.1"]):
                         rc = self.wrapper.main()
@@ -98,7 +98,7 @@ class TestUpdateOptionalDependentWrapper(unittest.TestCase):
                 mock_run.return_value = subprocess.CompletedProcess(
                     args=[],
                     returncode=0,
-                    stdout=updated_text,
+                    stdout=updated_text.encode(),
                     stderr='{"status": "ok"}',
                 )
                 with mock.patch.object(
@@ -116,7 +116,7 @@ class TestUpdateOptionalDependentWrapper(unittest.TestCase):
             target.write_text(original)
             with mock.patch.object(self.wrapper.subprocess, "run") as mock_run:
                 mock_run.return_value = subprocess.CompletedProcess(
-                    args=[], returncode=0, stdout="", stderr='{"status": "skipped"}'
+                    args=[], returncode=0, stdout=b"", stderr='{"status": "skipped"}'
                 )
                 with mock.patch.object(
                     sys, "argv", ["w", str(target), "0.1.0", "0.1.1"]
@@ -134,7 +134,7 @@ class TestUpdateOptionalDependentWrapper(unittest.TestCase):
                 mock_run.return_value = subprocess.CompletedProcess(
                     args=[],
                     returncode=1,
-                    stdout="partial",
+                    stdout=b"partial",
                     stderr='{"status": "error"}',
                 )
                 with mock.patch.object(

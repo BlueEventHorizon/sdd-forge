@@ -19,16 +19,13 @@ def main() -> int:
     file_, cur, new = sys.argv[1], sys.argv[2], sys.argv[3]
     result = subprocess.run(
         [sys.executable, str(LOW_LEVEL), file_, cur, new],
-        capture_output=True,
-        text=True,
+        stdout=subprocess.PIPE,
         check=False,
     )
-    if result.stderr:
-        sys.stderr.write(result.stderr)
     if result.returncode == 0 and result.stdout:
-        Path(file_).write_text(result.stdout, encoding="utf-8")
+        Path(file_).write_bytes(result.stdout)
     elif result.stdout:
-        sys.stdout.write(result.stdout)
+        sys.stdout.buffer.write(result.stdout)
     return result.returncode
 
 

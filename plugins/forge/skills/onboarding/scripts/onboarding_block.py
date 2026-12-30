@@ -34,12 +34,15 @@ import shlex
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from newline import detect_newline  # noqa: E402
+
 # 転記元。このスクリプトは skills/onboarding/scripts/ に置かれる
 SOURCE = Path(__file__).resolve().parent.parent / "copy_block.md"
 
 # 転記先（CLAUDE.md）側のマーカー
 MARKER_START_RE = re.compile(
-    r"^<!--\s*FORGE_ONBOARDING_START(?:\s+hash=([0-9a-f]+))?\s*-->[ \t]*$",
+    r"^<!--\s*FORGE_ONBOARDING_START(?:\s+hash=([0-9a-f]+))?\s*-->[ \t]*\r?$",
     re.MULTILINE,
 )
 MARKER_END = "<!-- FORGE_ONBOARDING_END -->"
@@ -183,7 +186,8 @@ def splice(target_text: str, block: str) -> str:
     found = locate_block(target_text)
     if found is None:
         base = target_text.rstrip()
-        return f"{base}\n\n{block}\n" if base else f"{block}\n"
+        eol = detect_newline(target_text)
+        return f"{base}{eol}{eol}{block}{eol}" if base else f"{block}{eol}"
     start, end, _ = found
     return target_text[:start] + block + target_text[end:]
 
@@ -293,7 +297,9 @@ def main(argv: list[str] | None = None) -> int:
 
     target = Path(args.target)
     exists = target.is_file()
-    current = target.read_text(encoding="utf-8") if exists else ""
+    current = target.read_text(encoding="utf-8", newline="") if exists else ""
+    # 転記先の改行に揃える（ハッシュは LF の本文から求めるので変わらない）
+    block = block.replace("\n", detect_newline(current))
 
     try:
         status = evaluate(current, block) if exists else "absent"
@@ -341,13 +347,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     text = new_file_text(block) if not exists else splice(current, block)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="")
     result["action"] = (
         "created" if not exists else ("updated" if status == "stale" else "appended")
     )
     # 書き込み直後の一致確認は script 内で完結させる（AI に再実行させる手順を 1 つ減らす）。
     # verify を回すのは、フォーマッタがブロックを書き換えうる場合だけ
-    result["written_status"] = evaluate(target.read_text(encoding="utf-8"), block)
+    result["written_status"] = evaluate(
+        target.read_text(encoding="utf-8", newline=""), block
+    )
     if result["written_status"] != "fresh":
         result["next"] = "書き込み直後に一致しなかった。報告して中止する"
     else:

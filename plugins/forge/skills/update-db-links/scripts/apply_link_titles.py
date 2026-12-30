@@ -132,14 +132,18 @@ class _Texts:
     def __init__(self, project_root):
         self.root = project_root
         self.lines = {}
+        self.returns = {}
         self.changed = set()
 
     def get(self, path, label):
         if path not in self.lines:
             try:
-                self.lines[path] = path.read_text(encoding="utf-8").split("\n")
+                raw = path.read_text(encoding="utf-8", newline="").split("\n")
             except (OSError, UnicodeDecodeError) as exc:
                 raise ApplyError(f"{label}を読めません: {path}（{exc}）")
+            # 行は CR を除いて持ち、書くときに戻す（行ごとの改行を変えないため）
+            self.lines[path] = [line.removesuffix("\r") for line in raw]
+            self.returns[path] = ["\r" if line.endswith("\r") else "" for line in raw]
         return self.lines[path]
 
     def set(self, path, index, line):
@@ -149,7 +153,9 @@ class _Texts:
     def flush(self):
         for path in sorted(self.changed):
             try:
-                path.write_text("\n".join(self.lines[path]), encoding="utf-8")
+                pairs = zip(self.lines[path], self.returns[path])
+                text = "\n".join(line + cr for line, cr in pairs)
+                path.write_text(text, encoding="utf-8", newline="")
             except OSError as exc:
                 raise ApplyError(
                     f"参照元を書けません: {path}（{exc.strerror or exc!r}）"

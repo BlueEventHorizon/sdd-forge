@@ -28,16 +28,13 @@ def main() -> int:
             "--version-path",
             version_path,
         ],
-        capture_output=True,
-        text=True,
+        stdout=subprocess.PIPE,
         check=False,
     )
-    if result.stderr:
-        sys.stderr.write(result.stderr)
     if result.returncode == 0 and result.stdout:
-        Path(file_).write_text(result.stdout, encoding="utf-8")
+        Path(file_).write_bytes(result.stdout)
     elif result.stdout:
-        sys.stdout.write(result.stdout)
+        sys.stdout.buffer.write(result.stdout)
     return result.returncode
 
 

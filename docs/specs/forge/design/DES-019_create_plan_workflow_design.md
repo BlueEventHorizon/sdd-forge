@@ -207,9 +207,9 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "a58fdd91b1dc dl-2fe99w"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "bb0fbf72cd1d DLID-t8jcg5jkb5mj"
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
-[des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
 [DLID-hx0y9yd753zt]: ../../../../plugins/forge/docs/additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"

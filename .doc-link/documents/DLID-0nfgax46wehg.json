@@ -8,6 +8,110 @@
   "references": [
     {
       "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "#結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-h379g03ajenq"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "#update-の実行-dlid-0ahk58mz1602",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0ahk58mz1602"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "#索引の鮮度-dlid-3twb17qrx0h3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-3twb17qrx0h3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "#未整備と障害の区別-dlid-dwmqgeyz4y0s",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-dwmqgeyz4y0s"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "#検索結果に含める文書-dlid-6096zax3y0yw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-6096zax3y0yw"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "#識別子の解決-dl-yyhwf3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "dl-yyhwf3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "#query-の実行-dlid-0s750xdjzg2m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0s750xdjzg2m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "#実行経路の通知-dlid-77bkj6jbsh7m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-77bkj6jbsh7m"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/error_classification_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"

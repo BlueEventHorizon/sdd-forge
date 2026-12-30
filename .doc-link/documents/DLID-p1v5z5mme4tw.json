@@ -13,11 +13,63 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 11,
+      "position": 15,
       "recorded_path": "../../forge/requirements/REQ-013_review_policy.md#所見評価の独立検証と全所見が評価に紐づくことの機械的な保証-dlid-hawzjn9swphd",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
       "target_section_id": "DLID-hawzjn9swphd"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 12,
+      "recorded_path": "#evaluator-の入力-dlid-bgse98q4gaj3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-p1v5z5mme4tw",
+      "target_section_id": "DLID-bgse98q4gaj3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "#evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60",
+      "source_section_id": null,
+      "target_doc_id": "DLID-p1v5z5mme4tw",
+      "target_section_id": "DLID-yx9mk48pma60"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "#evaluator-が評価として返すもの-dlid-4cwy5kqnhnv0",
+      "source_section_id": null,
+      "target_doc_id": "DLID-p1v5z5mme4tw",
+      "target_section_id": "DLID-4cwy5kqnhnv0"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "#evaluator-は-reviewer-の見落としを新規に指摘できる-dlid-ydyn01vdpd85",
+      "source_section_id": null,
+      "target_doc_id": "DLID-p1v5z5mme4tw",
+      "target_section_id": "DLID-ydyn01vdpd85"
     },
     {
       "check": {
@@ -66,71 +118,6 @@
       },
       "kind": "section",
       "position": 10,
-      "recorded_path": "REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-ef3qz6ph0ewg"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 3,
-      "recorded_path": "REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-a2ppgaywcmds"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 4,
-      "recorded_path": "REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-h9m7w3pfay3q"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 5,
-      "recorded_path": "REQ-029_review_exchange.md#finding_id-は-script-が採番する-dlid-q8epb0ynrd23",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-q8epb0ynrd23"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 6,
-      "recorded_path": "REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-54wxyg89kwrs"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 7,
       "recorded_path": "REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -143,7 +130,7 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 8,
+      "position": 11,
       "recorded_path": "REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
@@ -156,11 +143,76 @@
         "scope": "docs/specs/review/requirements"
       },
       "kind": "section",
-      "position": 9,
+      "position": 13,
       "recorded_path": "REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31",
       "source_section_id": null,
       "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": "DLID-vkhhnwm47d31"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-ef3qz6ph0ewg"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-a2ppgaywcmds"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-h9m7w3pfay3q"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "REQ-029_review_exchange.md#finding_id-は-script-が採番する-dlid-q8epb0ynrd23",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-q8epb0ynrd23"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "DLID-54wxyg89kwrs"
     },
     {
       "check": {
@@ -169,7 +221,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 13,
+      "position": 17,
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#5-値を足すときの問い-dlid-nz2dafpnaf34",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -182,7 +234,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 14,
+      "position": 18,
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#21-エラーではないもの-判定できるもの-dlid-1evp4g4x9qr1",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -195,7 +247,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 15,
+      "position": 19,
       "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md#4-原因-dlid-y2v68yz00rhw",
       "source_section_id": null,
       "target_doc_id": "DLID-5ykqs19cdbks",
@@ -208,7 +260,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 12,
+      "position": 16,
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

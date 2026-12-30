@@ -168,10 +168,10 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 [req-029]: REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
-[DLID-e5f36xyzh6me]: #対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me
-[DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1
+[DLID-e5f36xyzh6me]: #対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
+[DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "89ba275c2f3e DLID-61hb0xx1e7p1"
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
-[DLID-v2m03ahq2mbc]: #対象を読む-dlid-v2m03ahq2mbc
+[DLID-v2m03ahq2mbc]: #対象を読む-dlid-v2m03ahq2mbc "2a48eac3a4bc DLID-v2m03ahq2mbc"
 [DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
 [dl-rsrve1]: REQ-029_review_exchange.md#全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
 [dl-n8abzy]: REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "165018eb676e dl-n8abzy"

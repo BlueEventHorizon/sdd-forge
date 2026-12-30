@@ -1,0 +1,34 @@
+{
+  "applied_hash": "bb6c6e5166b1ff7bb9b2efbd35895ad4afd79fd61abeb8b3ecf865e63e7c5f8e",
+  "content_hash": "bb6c6e5166b1ff7bb9b2efbd35895ad4afd79fd61abeb8b3ecf865e63e7c5f8e",
+  "doc_link_id": "dl-9z3tyw",
+  "keywords": [
+    "update-db-links",
+    "doc-link",
+    "参照の書き直し",
+    "リファレンスリンク",
+    "DLID",
+    "古いパス",
+    "古いアンカー",
+    "節番号",
+    "update-db-rules",
+    "update-db-specs"
+  ],
+  "purpose": "forge の update-db-links がリファレンスリンクの定義の書き直しを doc-link に任せる際の、対象範囲・機能要件・エラーケースを定める要件定義書。",
+  "summary": [
+    "update-db-links は指定された category の文書を対象に doc-link の参照の書き直しを起動し、値の決定と定義の解析・書き直しを自分では行わない",
+    "書き込み前に利用者の承認を求めず起動を承認とし、索引は更新しない",
+    "書き直す対象は値が 1 つに決まる定義の title の記入、移動した文書の古いパス、改名した見出しの古いアンカーに限る",
+    "アンカーが書き直された参照の表示名の節番号（§{番号}）は、update-db-links が指し先の見出しの今の番号へ書き直す",
+    "update-db-rules と update-db-specs は DLID の付与の後、索引の構築の前に update-db-links を呼ぶ",
+    "書き直した件数と文書、書き直せなかった参照と理由、読めなかった・検査できなかったものを利用者へ伝える",
+    "起動不能や書き直しの失敗は回復不能とし、forge が代替せず、成功扱いにしない"
+  ],
+  "tasks": [
+    "update-db-links の参照の書き直し機能の設計・実装・レビュー",
+    "update-db-rules や update-db-specs から update-db-links を呼ぶ手順の設計・変更",
+    "参照の書き直しの失敗時の扱いと利用者への報告内容の確認",
+    "REQ-014 の参照の title の記入や前提条件のうち本書が現在の仕様とする範囲の確認"
+  ],
+  "title": "REQ-044 参照の書き直しを doc-link に任せる 要件定義書"
+}

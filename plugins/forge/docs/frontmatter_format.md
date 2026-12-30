@@ -77,12 +77,12 @@ frontmatter は、forge 以外のツール（文書検索など）も自分の�
 
 ## 4. spec_type（文書の種別） dl-rr8076
 
-要件定義書と設計書には、それぞれ基本と詳細がある。`spec_type` は、文書がどちらに当たるかを示す。
+`spec_type` は、要件定義書・設計書を分けたときに、文書が基本と詳細のどちらに当たるかを示す。
 
 - **基本の文書（`_basic`）:** 全体像を書く。単位は場合によって決める。プロジェクト全体のアーキテクチャのこともあれば、モジュール・機能の全体像のこともある
 - **詳細の文書（`_detail`）:** 個々の要件、個別の手段・構造・手順を書く
 
-基本と詳細は性質が違うので、分けて書く。既存の文書で、基本の内容と詳細の内容を一緒に書いているものは許容する。
+要件定義書・設計書は、1 つの文書に書くのが基本である。基本要件・基本設計（全体の概要・全体のアーキテクチャのように、どの設計も知っているべきもの）を切り出したいときは、別の文書に分けてもよい。内容の性質の違い・文書の長さ・作業の段階は、それだけでは分ける理由にならない。`spec_type` は、分けた文書にだけ付ける。
 
 ### 4.1 値域 dl-re1ee3
 
@@ -97,7 +97,7 @@ frontmatter は、forge 以外のツール（文書検索など）も自分の�
 
 ### 4.2 付与対象と書く時点 dl-5tms2d
 
-- 基本と詳細を分けて書いた要件定義書・設計書に付ける。基本の文書には必ず付ける（実装の必読の収集が、`spec_type` で基本の文書を探すため）。両方を一緒に書いた既存の文書には付けない
+- 基本と詳細を分けて書いた要件定義書・設計書に付ける。基本の文書には必ず付ける（実装の必読の収集が、`spec_type` で基本の文書を探すため）。1 つにまとめた文書には付けない
 - 計画書・ADR・用語集には付けない
 - 文書を作る時点で、作る側（文書を作る SKILL）が書く。後から推測で付けない
 - 値は 1 つだけである
@@ -118,6 +118,6 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 [additive-development-spec]: additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
 [DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"
-[design-method]: design_method.md "561109951ebe DLID-pdvdjb49qpr4"
+[requirement-format]: requirement_format.md "011343110145 DLID-c13gr4qbk4vm"
+[design-method]: design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
 [DLID-ec9yzsk5466p]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

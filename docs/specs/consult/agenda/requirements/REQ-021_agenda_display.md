@@ -86,7 +86,7 @@ AI が状態を知るために、人間向けの提示物を読む必要がな�
 [req-019]: REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
 [DLID-f02tfrcmcj2z]: REQ-019_agenda_record.md#2-用語-dlid-f02tfrcmcj2z "c9649dcdd71b DLID-f02tfrcmcj2z"
 [DLID-anc8xcrd30b5]: REQ-019_agenda_record.md#保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5 "01c72b09c1ea DLID-anc8xcrd30b5"
-[DLID-kr6q98nabe64]: #提示と記録の一致-dlid-kr6q98nabe64
+[DLID-kr6q98nabe64]: #提示と記録の一致-dlid-kr6q98nabe64 "597bd81b281f DLID-kr6q98nabe64"
 [DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
 [DLID-ckyqfkz34eb2]: ../design/DES-077_agenda_display_design.md#21-html-の採用理由-dlid-ckyqfkz34eb2 "7db53f6fea16 DLID-ckyqfkz34eb2"
 [DLID-gmcgrtf5m2js]: ../design/DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js "bf81ec519587 DLID-gmcgrtf5m2js"

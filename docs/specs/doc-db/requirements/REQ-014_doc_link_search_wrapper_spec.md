@@ -190,11 +190,11 @@ forge の `query-db-rules`、`query-db-specs`、`update-db-rules`、`update-db-s
 現時点で未確定事項はない。
 
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq
-[DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602
-[DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3
-[DLID-dwmqgeyz4y0s]: #未整備と障害の区別-dlid-dwmqgeyz4y0s
-[DLID-6096zax3y0yw]: #検索結果に含める文書-dlid-6096zax3y0yw
-[dl-yyhwf3]: #識別子の解決-dl-yyhwf3
-[DLID-0s750xdjzg2m]: #query-の実行-dlid-0s750xdjzg2m
-[DLID-77bkj6jbsh7m]: #実行経路の通知-dlid-77bkj6jbsh7m
+[DLID-h379g03ajenq]: #結果が取りこぼしうる場合の扱い-dlid-h379g03ajenq "a7b15ef4e783 DLID-h379g03ajenq"
+[DLID-0ahk58mz1602]: #update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"
+[DLID-3twb17qrx0h3]: #索引の鮮度-dlid-3twb17qrx0h3 "da882d2d585f DLID-3twb17qrx0h3"
+[DLID-dwmqgeyz4y0s]: #未整備と障害の区別-dlid-dwmqgeyz4y0s "903b2724b2a8 DLID-dwmqgeyz4y0s"
+[DLID-6096zax3y0yw]: #検索結果に含める文書-dlid-6096zax3y0yw "55d176a654c4 DLID-6096zax3y0yw"
+[dl-yyhwf3]: #識別子の解決-dl-yyhwf3 "199b1240c92d dl-yyhwf3"
+[DLID-0s750xdjzg2m]: #query-の実行-dlid-0s750xdjzg2m "ba426dc270f7 DLID-0s750xdjzg2m"
+[DLID-77bkj6jbsh7m]: #実行経路の通知-dlid-77bkj6jbsh7m "a10f67b3ae8b DLID-77bkj6jbsh7m"

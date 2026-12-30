@@ -642,32 +642,32 @@ severity を転記したカタログの節を指す。カタログに当たる�
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[dl-1stdzw]: #残る見落としを既知の限界として記録する-dl-1stdzw
-[DLID-ev812da28dh4]: #本体は-retains_context-を得て分岐する-dlid-ev812da28dh4
-[DLID-985bfy86h0pz]: #レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz
-[dl-gc8dt7]: #終端と失敗は全単位を合わせて判断する-dl-gc8dt7
-[DLID-yet8ka1bmhgx]: #本体はレビューを進行させる-dlid-yet8ka1bmhgx
-[DLID-vkhhnwm47d31]: #依頼の構成-dlid-vkhhnwm47d31
-[DLID-ef3qz6ph0ewg]: #finding-の構成-dlid-ef3qz6ph0ewg
-[dl-7xp60z]: #統合後の所見は単位の-review_id-と-finding_id-の組で識別する-dl-7xp60z
-[DLID-q8epb0ynrd23]: #finding_id-は-script-が採番する-dlid-q8epb0ynrd23
-[DLID-a2ppgaywcmds]: #evaluation-の構成-dlid-a2ppgaywcmds
-[DLID-egkqafq162sq]: #結果の構成-dlid-egkqafq162sq
-[dl-y3xbe9]: #吟味提示修正は全単位を合わせた集合に対して行う-dl-y3xbe9
-[DLID-h1phx6rya2yd]: #入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd
-[DLID-exx76kevyb9g]: #依頼はレビューの間変えない-dlid-exx76kevyb9g
-[dl-n8abzy]: #対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy
-[DLID-54wxyg89kwrs]: #終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs
-[dl-mtw257]: #関連は文書は意味の検索でコードは構造で求める-dl-mtw257
-[DLID-tgyfygv11b5m]: #入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m
-[DLID-11vx93r04apm]: #flawed_premise-は自動修正の対象にしない-dlid-11vx93r04apm
-[dl-st1r9x]: #大きい単位は持ち分を毎回残して関連文書を割る-dl-st1r9x
-[dl-qavcdy]: #分割検索統合は本体の責務である-dl-qavcdy
-[dl-rsrve1]: #全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1
-[dl-2f5yf8]: #単位ごとに独立した-reviewer-と-evaluator-の往復として回す-dl-2f5yf8
-[DLID-q588mmgw86pw]: #パスと位置の表記-dlid-q588mmgw86pw
-[DLID-e1znbm6339cf]: #全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf
-[DLID-h9m7w3pfay3q]: #扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q
+[dl-1stdzw]: #残る見落としを既知の限界として記録する-dl-1stdzw "e72285df0d92 dl-1stdzw"
+[DLID-ev812da28dh4]: #本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
+[DLID-985bfy86h0pz]: #レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "4f2bfb87878a DLID-985bfy86h0pz"
+[dl-gc8dt7]: #終端と失敗は全単位を合わせて判断する-dl-gc8dt7 "102c36a4a236 dl-gc8dt7"
+[DLID-yet8ka1bmhgx]: #本体はレビューを進行させる-dlid-yet8ka1bmhgx "de5543aa85a0 DLID-yet8ka1bmhgx"
+[DLID-vkhhnwm47d31]: #依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
+[DLID-ef3qz6ph0ewg]: #finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"
+[dl-7xp60z]: #統合後の所見は単位の-review_id-と-finding_id-の組で識別する-dl-7xp60z "1886f8fafba8 dl-7xp60z"
+[DLID-q8epb0ynrd23]: #finding_id-は-script-が採番する-dlid-q8epb0ynrd23 "9ee40ec5129d DLID-q8epb0ynrd23"
+[DLID-a2ppgaywcmds]: #evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
+[DLID-egkqafq162sq]: #結果の構成-dlid-egkqafq162sq "ee5fde1fbbdd DLID-egkqafq162sq"
+[dl-y3xbe9]: #吟味提示修正は全単位を合わせた集合に対して行う-dl-y3xbe9 "87805b315210 dl-y3xbe9"
+[DLID-h1phx6rya2yd]: #入力は-script-が組み立てる-mandatory-dlid-h1phx6rya2yd "23c490466ea0 DLID-h1phx6rya2yd"
+[DLID-exx76kevyb9g]: #依頼はレビューの間変えない-dlid-exx76kevyb9g "9445198eb60c DLID-exx76kevyb9g"
+[dl-n8abzy]: #対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "165018eb676e dl-n8abzy"
+[DLID-54wxyg89kwrs]: #終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
+[dl-mtw257]: #関連は文書は意味の検索でコードは構造で求める-dl-mtw257 "6f0248077a13 dl-mtw257"
+[DLID-tgyfygv11b5m]: #入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"
+[DLID-11vx93r04apm]: #flawed_premise-は自動修正の対象にしない-dlid-11vx93r04apm "610af21e5ac7 DLID-11vx93r04apm"
+[dl-st1r9x]: #大きい単位は持ち分を毎回残して関連文書を割る-dl-st1r9x "e0493d3ee1b5 dl-st1r9x"
+[dl-qavcdy]: #分割検索統合は本体の責務である-dl-qavcdy "571d8b6b3f7c dl-qavcdy"
+[dl-rsrve1]: #全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
+[dl-2f5yf8]: #単位ごとに独立した-reviewer-と-evaluator-の往復として回す-dl-2f5yf8 "ea7fe132e4ac dl-2f5yf8"
+[DLID-q588mmgw86pw]: #パスと位置の表記-dlid-q588mmgw86pw "af09404287f9 DLID-q588mmgw86pw"
+[DLID-e1znbm6339cf]: #全-finding_id-はいずれかの-evaluation-に紐づく-dlid-e1znbm6339cf "91c0b1ced8e3 DLID-e1znbm6339cf"
+[DLID-h9m7w3pfay3q]: #扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
 [DLID-a6s8swg9v5g4]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md#2-判断基準-dlid-a6s8swg9v5g4 "a6fd9b590f2f DLID-a6s8swg9v5g4"
 [DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
 [DLID-7qnb25crwrge]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#5-適用範囲-dlid-7qnb25crwrge "4a5da8ec1167 DLID-7qnb25crwrge"

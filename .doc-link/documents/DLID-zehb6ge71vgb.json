@@ -21,12 +21,38 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-025_additive_development_spec.md",
+        "found_path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
         "result": "match",
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
       "position": 2,
+      "recorded_path": "#タスクグループ-dlid-xbe5cg11v3b0",
+      "source_section_id": null,
+      "target_doc_id": "DLID-zehb6ge71vgb",
+      "target_section_id": "DLID-xbe5cg11v3b0"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "#実行可能タスクの一意な決定-dlid-150tzdrybmq1",
+      "source_section_id": null,
+      "target_doc_id": "DLID-zehb6ge71vgb",
+      "target_section_id": "DLID-150tzdrybmq1"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-025_additive_development_spec.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 4,
       "recorded_path": "REQ-025_additive_development_spec.md#並行状態の機械的な識別-dlid-p6k9tmr74b91",
       "source_section_id": null,
       "target_doc_id": "DLID-8aaxgj88j28q",
@@ -52,7 +78,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 3,
+      "position": 5,
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

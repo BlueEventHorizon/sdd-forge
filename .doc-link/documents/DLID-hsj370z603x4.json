@@ -13,7 +13,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 4,
+      "position": 5,
       "recorded_path": "../design/DES-077_agenda_display_design.md#21-html-の採用理由-dlid-ckyqfkz34eb2",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -26,7 +26,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 5,
+      "position": 6,
       "recorded_path": "../design/DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -39,7 +39,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 6,
+      "position": 7,
       "recorded_path": "../design/DES-077_agenda_display_design.md#4-表示の更新方式自動追従-dlid-x0zexe72k996",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -86,12 +86,25 @@
     },
     {
       "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-021_agenda_display.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "#提示と記録の一致-dlid-kr6q98nabe64",
+      "source_section_id": null,
+      "target_doc_id": "DLID-hsj370z603x4",
+      "target_section_id": "DLID-kr6q98nabe64"
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/spec_priorities_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 3,
+      "position": 4,
       "recorded_path": "../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

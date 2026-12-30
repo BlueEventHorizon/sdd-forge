@@ -195,5 +195,5 @@ flowchart TD
 | `plugins/forge/docs/design_principles_spec.md`    | 設計原則ガイド        |
 | `plugins/forge/docs/spec_design_boundary_spec.md` | 要件/設計の境界ガイド |
 
-[des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[des-074]: DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"

@@ -1,34 +1,33 @@
 {
-  "applied_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
-  "content_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
+  "applied_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
+  "content_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
   "doc_link_id": "DLID-42wh7646hjhq",
   "keywords": [
     "計画書",
-    "plan.json",
+    "plan_format",
+    "JSON スキーマ",
     "design_section_ids",
-    "required_documents",
+    "status",
     "trace_links.py",
     "feature_marker.py",
+    "add_feature_marker.py",
     "temporary-feature",
-    "add_feature_marker.py"
+    "漏れの検出"
   ],
-  "purpose": "計画書の JSON 形式（`{feature}_plan.json` のスキーマとフィールド定義）、漏れの検出、`feature_marker.py` の並行状態判定と `add_feature_marker.py` の書き込みの契約を定める開発文書。",
+  "purpose": "計画書のデフォルトの JSON 形式と、feature_marker.py の並行状態判定の契約、add_feature_marker.py の一時マーカー書き込みの契約を定義する開発文書",
   "summary": [
-    "計画書を JSON とする選定理由",
-    "追加 feature の計画書に frontmatter を付与せず、差分 feature かどうかを設計の節から判定する規則",
-    "JSON スキーマ `{feature}_plan.json` と `tasks` のフィールド定義",
-    "`status` の遷移と優先度の目安",
-    "`trace_links.py` による要件漏れ・要件の無い設計・設計漏れ・計画漏れの検出",
-    "`feature_marker.py` の frontmatter 解析と 3 値の判定（並行状態にある・ない・解析失敗）",
-    "`add_feature_marker.py` による一時マーカーの書き込みの契約"
+    "計画書に JSON を採用する理由と、frontmatter を付けず design_section_ids から差分 feature かを判定する方式",
+    "{feature}_plan.json の JSON スキーマと tasks の各フィールド定義（型・必須・説明）",
+    "status の取り得る値と優先度 1-99 の目安",
+    "trace_links.py による要件漏れ・要件の無い設計・設計漏れ・計画漏れの検出条件と扱い",
+    "feature_marker.py が frontmatter の feature_type を解析し、並行状態にある・ない・解析失敗の 3 値で判定する契約",
+    "add_feature_marker.py による一時マーカーの冪等な書き込みと、書き込み後の検証・失敗時の取り消し"
   ],
   "tasks": [
-    "計画書の形式やスキーマの変更",
-    "`start-plan` による計画書の生成・検査の実装",
-    "`start-implement` が計画書を読む処理の実装",
-    "`trace_links.py` の変更",
-    "`feature_marker.py`・`add_feature_marker.py` の変更",
-    "差分 feature の判定の確認"
+    "計画書の形式・JSON スキーマ・フィールドを確認または変更する作業",
+    "要件・設計・計画の漏れ検出（trace_links.py）を実装・修正する作業",
+    "feature_marker.py の並行状態判定を実装・修正・利用する作業",
+    "add_feature_marker.py による一時マーカーの書き込みを実装・修正する作業"
   ],
   "title": "計画書 デフォルトフォーマット"
 }

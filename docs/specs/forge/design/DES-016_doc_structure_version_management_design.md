@@ -277,4 +277,4 @@ major = get_major_version(content)  # 3
 ```
 
 [DLID-frf6wff13ap4]: ../../common/requirements/REQ-041_versioned_migration.md#設計パターン-dlid-frf6wff13ap4 "10b72cb1c883 DLID-frf6wff13ap4"
-[doc-structure-format]: ../../../../plugins/forge/docs/doc_structure_format.md "90f6028cb9b4 DLID-cbr02jpbxfcs"
+[doc-structure-format]: ../../../../plugins/forge/docs/doc_structure_format.md "f829098d892a DLID-cbr02jpbxfcs"

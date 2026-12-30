@@ -93,7 +93,7 @@ doc_link_id: DLID-540ak6kxrsxp
 | 現行の実装と同じ役割のものを、新しく作っている（直す・置き換える・使うをせず、並べている） | 🔴 critical    | 重複・不整合の温床。どちらが正しいかが分からなくなる |
 | 実装戦略書・計画書が新しく作るとするものに、同じ役割の実装を探した記録が無い               | 🟡 major       | 作り直しを防げたかを確かめられない                   |
 
-[dl-1g1pfy]: #計画と実装は現行の実装を起点にする
+[dl-1g1pfy]: #計画と実装は現行の実装を起点にする "21303e7658f3 dl-1g1pfy"
 [DLID-hqaw0262vj18]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"
 [strategy-method]: strategy_method.md "a58fdd91b1dc dl-2fe99w"
 [additive-development-spec]: additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"

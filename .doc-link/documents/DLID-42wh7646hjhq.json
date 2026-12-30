@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-42wh7646hjhq",
-  "indexed_hash": "fa6665afcb0a3f46e650d5733858c171874ea00c12c4ad4cbc84a1a7528be972",
+  "indexed_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
   "last_check": {
     "result": "success"
   },
@@ -112,7 +112,13 @@
       "section_id": "DLID-42csqzcr792e"
     },
     {
-      "content_hash": "732ebf1ffff1abfa3ae9d622c43535b26d46b1701207fa996a3d2e8d4433596c",
+      "content_hash": "83557456d27580162283ced717c7ed2469a22f5487ac12aac511bc232eff0445",
+      "heading": "計画書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-89nwcbbnh6wz"
+    },
+    {
+      "content_hash": "8af92b3f17e9237b8f041e2b0f15a4975a20ac4cdf3479f9888befbde3674bf7",
       "heading": "漏れの検出",
       "position": 8,
       "section_id": "dl-pq6kpx"
@@ -152,12 +158,6 @@
       "heading": "フォーマット選定理由",
       "position": 1,
       "section_id": "DLID-24jey4ez4zdd"
-    },
-    {
-      "content_hash": "e595c4411a262ab1c167ca3cb4cb0dfdee65f9211881d4f763e4522e5afc9a0b",
-      "heading": "計画書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-89nwcbbnh6wz"
     },
     {
       "content_hash": "eec0ce64b2a530e55a0cdc7544d52e98ec04b7569cca09efb3b3038cda1dfd7b",

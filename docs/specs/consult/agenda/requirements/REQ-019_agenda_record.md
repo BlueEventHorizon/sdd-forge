@@ -199,11 +199,11 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 [DLID-yynrjazhvb1x]: ../../requirements/REQ-017_consult_skill.md#7-未確定事項-dlid-yynrjazhvb1x "d68f74ce5293 DLID-yynrjazhvb1x"
 [DLID-9j1zv12z3263]: ../design/DES-075_agenda_mechanism_design.md#7-置き場個数寿命設計-dlid-9j1zv12z3263 "bfe41ecf483e DLID-9j1zv12z3263"
 [DLID-a46n73dhbfp7]: ../design/DES-075_agenda_mechanism_design.md#52-構造判定の単位-dlid-a46n73dhbfp7 "afc0a495aba3 DLID-a46n73dhbfp7"
-[DLID-stghnyntygh4]: #機密情報の非記録-dlid-stghnyntygh4
-[DLID-mpxqmkdqyk0g]: #ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g
+[DLID-stghnyntygh4]: #機密情報の非記録-dlid-stghnyntygh4 "e75c6ce6c1be DLID-stghnyntygh4"
+[DLID-mpxqmkdqyk0g]: #ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g "e854b2f3d412 DLID-mpxqmkdqyk0g"
 [DLID-8tpfwph5wzfj]: REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj "de39c1002054 DLID-8tpfwph5wzfj"
-[DLID-xa1ts5q4hkhq]: #状態遷移の必要条件は機械可読な定義として持つ-dlid-xa1ts5q4hkhq
-[DLID-anc8xcrd30b5]: #保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5
-[DLID-w1fwjdysx0yb]: #呼び出し側からの受け取り方-dlid-w1fwjdysx0yb
-[DLID-5x3m6k1g1tct]: #個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct
+[DLID-xa1ts5q4hkhq]: #状態遷移の必要条件は機械可読な定義として持つ-dlid-xa1ts5q4hkhq "c58e5f44a480 DLID-xa1ts5q4hkhq"
+[DLID-anc8xcrd30b5]: #保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5 "01c72b09c1ea DLID-anc8xcrd30b5"
+[DLID-w1fwjdysx0yb]: #呼び出し側からの受け取り方-dlid-w1fwjdysx0yb "907b8129c27a DLID-w1fwjdysx0yb"
+[DLID-5x3m6k1g1tct]: #個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct "5d0873bf84f7 DLID-5x3m6k1g1tct"
 [DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"

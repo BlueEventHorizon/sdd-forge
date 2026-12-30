@@ -130,7 +130,7 @@ evaluator は依頼と、reviewer が返した所見を読む。専用の入力�
 [req-029]: REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
 [evaluator]: ../../../../plugins/forge/agents/evaluator.md
 [DLID-e5f36xyzh6me]: REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
-[DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "6de9c891ac06 DLID-61hb0xx1e7p1"
+[DLID-61hb0xx1e7p1]: REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "89ba275c2f3e DLID-61hb0xx1e7p1"
 [DLID-yx9mk48pma60]: #evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60
 [DLID-a2ppgaywcmds]: REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds "79d8a30a6df3 DLID-a2ppgaywcmds"
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"

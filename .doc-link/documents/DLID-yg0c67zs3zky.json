@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-yg0c67zs3zky",
-  "indexed_hash": "ea3983d3161754783ff15f2f7222b334992b014dbcf380401d02ee416868743b",
+  "indexed_hash": "21e279650d88080cb9c2e614cc686c79ac13b191d2bb2d80bdc447fd9388a420",
   "last_check": {
     "result": "success"
   },
@@ -216,6 +216,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/adr_usage_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 28,
+      "recorded_path": "../../../../plugins/forge/docs/adr_usage_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-m77gjek2tw2b",
+      "target_section_id": null
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/design_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -225,6 +238,19 @@
       "recorded_path": "../../../../plugins/forge/docs/design_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-061pwjejh6yc",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 29,
+      "recorded_path": "../../../../plugins/forge/docs/deterministic_generation_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-tm2m7nv23dqd",
       "target_section_id": null
     },
     {
@@ -268,6 +294,19 @@
     },
     {
       "check": {
+        "found_path": "plugins/forge/docs/error_classification_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 30,
+      "recorded_path": "../../../../plugins/forge/docs/error_classification_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5ykqs19cdbks",
+      "target_section_id": null
+    },
+    {
+      "check": {
         "found_path": "plugins/forge/docs/forge_anti_patterns.md",
         "result": "match",
         "scope": "plugins/forge/docs"
@@ -290,6 +329,19 @@
       "recorded_path": "../../../../plugins/forge/docs/plan_principles_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-t8jcg5jkb5mj",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/requirement_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 31,
+      "recorded_path": "../../../../plugins/forge/docs/requirement_format.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-c13gr4qbk4vm",
       "target_section_id": null
     },
     {
@@ -355,6 +407,19 @@
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 27,
+      "recorded_path": "../../../../plugins/forge/docs/strategy_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
       "target_section_id": null
     }
   ],
@@ -426,22 +491,28 @@
       "section_id": "DLID-fktvvgbgsrcx"
     },
     {
+      "content_hash": "457dc70663addf9ecb2e4d08b60af7aa3a60138f966b2f2648d39c841e933f8f",
+      "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
+      "position": 27,
+      "section_id": "DLID-rzhfmwn43h2m"
+    },
+    {
       "content_hash": "46a1816aec77dfdc7580081e15a60aecf1e2497bc534db4e8b88de38862eb796",
       "heading": "レビューバックエンド軸（backend）",
       "position": 14,
       "section_id": "DLID-rg6pyvdzt9z1"
     },
     {
+      "content_hash": "4f0df453763c31e2f49d8ce2a55d089db293b11d65f22c6d05c73d4d8965d0f1",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
+    },
+    {
       "content_hash": "565f25334c9a23ac862519fecd44ec33488517d830ff22dd57e750b2114e3d92",
       "heading": "規範の持ち込み",
       "position": 18,
       "section_id": "DLID-brb6j4xfwzr3"
-    },
-    {
-      "content_hash": "5fe92fc7c4528d27d8ee6bfdee21a096c34b283b88412ac9638bac0e0c0e43a9",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "7ee2eaca1dc2ccf6732b0090e19deb87237ab9cab829985816e20dbf12fb857b",
@@ -466,6 +537,12 @@
       "heading": "criteria の固定 3 セクション構造",
       "position": 25,
       "section_id": "DLID-gr748jvn5yc7"
+    },
+    {
+      "content_hash": "97a4299b4ac28f4d69ed69afeeea031b4ddf381de64e0120acfab710dcdc0a9f",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "9a6dd2eb81024abc102b6d9c0cf82bc1aaf0b5efac841ae9729bb0cdc0658658",
@@ -498,22 +575,10 @@
       "section_id": "DLID-5npderh0vzee"
     },
     {
-      "content_hash": "b3dfcbf15023a35471d73e8b18b93a08b7b133324f3398993d7356042c38906a",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
-    },
-    {
       "content_hash": "c81879047cc58ee1303fff17d1b43a0fbf11ba5d07d3c1b8b882c152ce08bb63",
       "heading": "重点観点（focus）",
       "position": 13,
       "section_id": "DLID-xfyh1r4gprc1"
-    },
-    {
-      "content_hash": "ce3212a0867996c46e1cbf172dcc64f992e8e0db6765809703283b7cae9742a6",
-      "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
-      "position": 27,
-      "section_id": "DLID-rzhfmwn43h2m"
     },
     {
       "content_hash": "db99d166897f768b5d4e995aa3d3ea65d27b5c2f05b7f63bf9e8cbe88e82c0df",

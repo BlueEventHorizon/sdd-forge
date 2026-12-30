@@ -1,36 +1,35 @@
 {
-  "applied_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
-  "content_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
+  "applied_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
+  "content_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
     "計画書作成",
-    "実装戦略書",
+    "実装戦略",
+    "タスク分割",
     "タスク粒度",
-    "タスクグループ",
     "check_strategy_survey",
     "write_plan.py",
     "trace_links.py",
     "design_section_ids",
-    "トレーサビリティ"
+    "オーケストレータ"
   ],
-  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成する `/forge:start-plan` オーケストレータのワークフロー設計を定める",
+  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成するオーケストレータスキル /forge:start-plan のワークフローと設計原則を定める。",
   "summary": [
-    "オーケストレータの役割と委譲の範囲。AIレビューは `/forge:review` に委譲し、実装戦略の策定は委譲せず自分で行う",
-    "前提確認から実装戦略策定、計画書作成、AIレビュー、コミットまでのフローチャート",
-    "前提確認と、`/forge:query-db-specs`・`/forge:query-db-rules` によるコンテキスト収集、文書の読み込みと追加開発の判定",
-    "実装戦略書の策定手順、`check_strategy_survey.py` による調査記録の確認、ユーザー承認",
-    "計画書の作成・更新とタスク粒度の規則、`required_files`・`required_documents` の指定、完全性チェック",
-    "AIレビューと完了処理（`/forge:update-db-specs`、`/anvil:commit`）",
-    "タスク分割とトレーサビリティの設計原則（`trace_links.py` による漏れの検出、`design_section_ids`）",
-    "更新モードでの既存計画書の確認と、次ステップ `/forge:start-implement` の案内"
+    "/forge:start-plan は文書取得、実装戦略策定、タスク抽出・分割、計画書作成、AIレビュー、人間承認の順で動作し、AIレビューは /forge:review に委譲する",
+    "実装戦略の策定は委譲せずオーケストレータが自分で行い、設計の誤りや矛盾に気づいたら策定を止めて利用者へ報告する",
+    "前提確認と Phase 1・2 で、/forge:query-db-specs と /forge:query-db-rules で仕様書・ルールを収集し、/forge:resolve-db-ids で解決して読み込む",
+    "戦略書の「調査した範囲」の記録の欠けを check_strategy_survey.py で機械的に検査し、戦略書はユーザー承認を得る",
+    "戦略書は実現することごとの既存実装の扱いを持ち、差分開発型では既存実装と新仕様の不一致と処置も含む",
+    "計画書は目的が共通するまとまりでタスクを抽出し、write_plan.py で書き出し、required_files に戦略書を必ず含める",
+    "タスク粒度は 1 Agent が完結できる単位を上限とし、ビルド成功はタスクグループまたは単独タスクの完了時点で確認する",
+    "design_section_ids と trace_links.py による漏れ検出でトレーサビリティを確保し、AIレビュー後に /forge:update-db-specs と /anvil:commit を実行する"
   ],
   "tasks": [
-    "`/forge:start-plan` の SKILL.md の実装・修正",
-    "設計書から実装戦略書を策定する手順の確認・変更",
-    "計画書のタスク抽出・分割の粒度や完了条件の検討",
-    "計画書の要件漏れ・設計漏れ・計画漏れの確認方法の確認",
-    "計画書作成ワークフローのレビュー・完了処理の変更"
+    "/forge:start-plan の SKILL.md やワークフローの実装・変更",
+    "実装戦略書の策定・承認フローや調査記録の検査の確認",
+    "計画書のタスク抽出・分割の粒度やビルド確認の規則の検討",
+    "計画書の更新モードと要件・設計とのトレーサビリティ確認の設計"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

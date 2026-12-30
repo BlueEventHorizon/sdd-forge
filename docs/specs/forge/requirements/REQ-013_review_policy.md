@@ -358,7 +358,7 @@ criteria が持たないセクション: `## Perspective:` 形式の固有観点
 
 criteria から判断を除去するための前提として、principles 側を拡充する。
 
-**重大度カタログ化**: 各 principles 文書の規範ごとに、違反時の重大度（🔴 致命的 / 🟡 品質問題 / 🟢 改善提案）を明示する。対象は [spec_priorities_spec.md][spec-priorities-spec] / [spec_design_boundary_spec.md][spec-design-boundary-spec] / [design_principles_spec.md][design-principles-spec] / [adr_principles_spec.md][adr-principles-spec] / [plan_principles_spec.md][plan-principles-spec]。
+**重大度カタログ化**: 各 principles 文書の規範ごとに、違反時の重大度（🔴 致命的 / 🟡 品質問題 / 🟢 改善提案）を明示する。対象は [spec_priorities_spec.md][spec-priorities-spec] / [spec_design_boundary_spec.md][spec-design-boundary-spec] / [design_principles_spec.md][design-principles-spec] / [adr_principles_spec.md][adr-principles-spec] / [plan_principles_spec.md][plan-principles-spec] / [strategy_principles_spec.md][strategy-principles-spec] / [adr_usage_spec.md][adr-usage-spec] / [deterministic_generation_spec.md][deterministic-generation-spec] / [error_classification_spec.md][error-classification-spec] / [requirement_format.md][requirement-format]。
 
 **グレーゾーン許容範囲の明示化**: 判定が割れやすい論点について「どの解釈を許容し、どれを許容しないか」を断定で明示する。レビュー時の false positive 警告を criteria 側に持たせず、principles で執筆者にも見える形にする。
 
@@ -433,3 +433,8 @@ criteria から判断を除去するための前提として、principles 側を
 [adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
 [document-style-guide]: ../../../../plugins/forge/docs/document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
+[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
+[adr-usage-spec]: ../../../../plugins/forge/docs/adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
+[deterministic-generation-spec]: ../../../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
+[error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
+[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "870c20f08a24 DLID-c13gr4qbk4vm"

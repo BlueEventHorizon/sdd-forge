@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-540ak6kxrsxp",
-  "indexed_hash": "e6e733f3e2fde74b73749a519b24190fe90df5d4309858fe13eae9ba2fd2efed",
+  "indexed_hash": "59c627bfbc25158e1082db239755863a0988689295dad767871f1ab352f62359",
   "last_check": {
     "result": "success"
   },
@@ -13,7 +13,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
+      "position": 2,
       "recorded_path": "additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -26,7 +26,20 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 2,
+      "position": 0,
+      "recorded_path": "additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cyrk9xr8vcap",
+      "target_section_id": "DLID-hqaw0262vj18"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/additive_development_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 3,
       "recorded_path": "additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -39,7 +52,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 3,
+      "position": 4,
       "recorded_path": "additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -52,7 +65,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 0,
+      "position": 1,
       "recorded_path": "strategy_method.md",
       "source_section_id": null,
       "target_doc_id": "dl-2fe99w",
@@ -63,13 +76,25 @@
     {
       "content_hash": "1bad6db5169c516c422eb30edfd0896040f99e451bd2c1169f532a72bc8b3e70",
       "heading": "追加開発ワークフローとの関係",
-      "position": 6,
+      "position": 7,
       "section_id": "DLID-x4sk8dy3bxgq"
+    },
+    {
+      "content_hash": "1f65a0480c69e7e9d034d1ed8ea64a149db7b9df7f0cdcfd9f22e1aff16ab47f",
+      "heading": "重大度カタログ",
+      "position": 8,
+      "section_id": "dl-33xp9c"
+    },
+    {
+      "content_hash": "21303e7658f3941c6f9c2cbef23ac4b0d32ff8b4757708a726dfb82403c830b4",
+      "heading": "計画と実装は現行の実装を起点にする",
+      "position": 2,
+      "section_id": "dl-1g1pfy"
     },
     {
       "content_hash": "3e20c51dabce7b16b382afcbe75fcf3624d1d588b41a0dc2801e3b03cbd8a689",
       "heading": "差分開発で最も難しいこと",
-      "position": 3,
+      "position": 4,
       "section_id": "DLID-jzfkn19jkack"
     },
     {
@@ -81,26 +106,26 @@
     {
       "content_hash": "5bf16765e3cc2cdb4fd25dfa34399f21f3099adeebc10ee3c583feaacb7ffe2c",
       "heading": "手順で縛らない",
-      "position": 4,
+      "position": 5,
       "section_id": "DLID-xqv8kaw9twzn"
-    },
-    {
-      "content_hash": "cfb666419169a98a7ea8365e1db1ce3e636792aedf8b857a981bdf73b41b4f76",
-      "heading": "実装戦略書 作成原則",
-      "position": 0,
-      "section_id": "DLID-fwyy5a0yrjzb"
     },
     {
       "content_hash": "e654ffe295515ec1deb017bf61528ab9b2e6b621a41e1b6b9b10aa70674a0ea6",
       "heading": "計画書との線引き",
-      "position": 2,
+      "position": 3,
       "section_id": "DLID-9vrrxypvrb4q"
     },
     {
       "content_hash": "eab1fc08386b8a057d3976b6999c097bb5cd0ab97194ec25f9e90b5506fcf04d",
       "heading": "対象は実装であって旧仕様の文書ではない",
-      "position": 5,
+      "position": 6,
       "section_id": "DLID-0g84f9zw6dkw"
+    },
+    {
+      "content_hash": "ed7800cb26da4ee1134d0998b4ae52c50b84b67555453a9158b4a31d04866eec",
+      "heading": "実装戦略書 作成原則",
+      "position": 0,
+      "section_id": "DLID-fwyy5a0yrjzb"
     }
   ]
 }

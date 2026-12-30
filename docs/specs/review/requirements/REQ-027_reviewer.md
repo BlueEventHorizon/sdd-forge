@@ -96,12 +96,12 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 
 **code（ソースコード）**
 
-| 区分             | 内容                                                          |
-| ---------------- | ------------------------------------------------------------- |
-| レビュー観点     | `criteria/review_criteria_code.md`                            |
-| 内蔵規範         | `deterministic_generation_spec.md` / `forge_anti_patterns.md` |
-| プロジェクト固有 | 実装・コーディング・出力フォーマット規約                      |
-| 突き合わせ対象   | 対象に対応する関連設計書                                      |
+| 区分             | 内容                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| レビュー観点     | `criteria/review_criteria_code.md`                                                            |
+| 内蔵規範         | `deterministic_generation_spec.md` / `forge_anti_patterns.md` / `strategy_principles_spec.md` |
+| プロジェクト固有 | 実装・コーディング・出力フォーマット規約                                                      |
+| 突き合わせ対象   | 対象に対応する関連設計書                                                                      |
 
 **requirement（要件定義書）**
 
@@ -123,12 +123,12 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 
 **plan（計画書）**
 
-| 区分             | 内容                                                                                                             |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| レビュー観点     | `criteria/review_criteria_plan.md`                                                                               |
-| 内蔵規範         | `plan_principles_spec.md` / `additive_development_spec.md` / `frontmatter_format.md` / `spec_priorities_spec.md` |
-| プロジェクト固有 | 依存関係・ワークフロー規約                                                                                       |
-| 突き合わせ対象   | 対象の計画書内部 / 関連設計書・要件定義書                                                                        |
+| 区分             | 内容                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| レビュー観点     | `criteria/review_criteria_plan.md`                                                                                                               |
+| 内蔵規範         | `plan_principles_spec.md` / `additive_development_spec.md` / `frontmatter_format.md` / `spec_priorities_spec.md` / `strategy_principles_spec.md` |
+| プロジェクト固有 | 依存関係・ワークフロー規約                                                                                                                       |
+| 突き合わせ対象   | 対象の計画書内部 / 関連設計書・要件定義書                                                                                                        |
 
 **uxui（UI / UX に関わる文書）**
 

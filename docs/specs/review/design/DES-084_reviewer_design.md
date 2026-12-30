@@ -495,7 +495,7 @@ script は `plugins/forge/scripts/review/` に置く。基本の script が処�
 [DLID-q588mmgw86pw]: ../requirements/REQ-029_review_exchange.md#パスと位置の表記-dlid-q588mmgw86pw "af09404287f9 DLID-q588mmgw86pw"
 [DLID-ev812da28dh4]: ../requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"
 [DLID-rg6pyvdzt9z1]: ../../forge/requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
-[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "6de9c891ac06 DLID-61hb0xx1e7p1"
+[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "89ba275c2f3e DLID-61hb0xx1e7p1"
 [DLID-38bnbha783nq]: ../requirements/REQ-027_reviewer.md#reviewer-が挙げるエラー値-dlid-38bnbha783nq "544dfd3296cc DLID-38bnbha783nq"
 [DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
 [DLID-ef3qz6ph0ewg]: ../requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg "6dbbab21a487 DLID-ef3qz6ph0ewg"

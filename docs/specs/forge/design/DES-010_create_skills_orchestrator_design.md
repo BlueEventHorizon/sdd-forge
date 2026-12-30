@@ -257,7 +257,7 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
 [des-018]: DES-018_create_design_workflow_design.md "57b0e58f120c DLID-zfh5q9h29c8y"
-[des-019]: DES-019_create_plan_workflow_design.md "1aed24eaac91 DLID-1585cw3yt8pa"
+[des-019]: DES-019_create_plan_workflow_design.md "4f6b365fcf4b DLID-1585cw3yt8pa"
 [des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
 [des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
 [req-001]: ../requirements/REQ-001_orchestrator_pattern.md "5566292b74ab DLID-ct64b13ee182"

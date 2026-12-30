@@ -96,4 +96,4 @@ doc_link_id: DLID-9byg0qbksas5
 [DLID-enxqx6yrwa65]: ../design/DES-090_builtin_docs_search_design.md#89-旧設計書との関係-dlid-enxqx6yrwa65 "6e5162f289f9 DLID-enxqx6yrwa65"
 [DLID-cf9v4hahqs5p]: ../requirements/REQ-001_orchestrator_pattern.md#適用対象-dlid-cf9v4hahqs5p "e86fabdc395a DLID-cf9v4hahqs5p"
 [DLID-97wpyk7t2vmk]: ../design/DES-019_create_plan_workflow_design.md#委譲-dlid-97wpyk7t2vmk "aa6b1b81650f DLID-97wpyk7t2vmk"
-[strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "78950c4dd462 dl-2fe99w"
+[strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "a58fdd91b1dc dl-2fe99w"

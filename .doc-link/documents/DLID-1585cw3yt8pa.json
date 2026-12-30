@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1585cw3yt8pa",
-  "indexed_hash": "1aed24eaac918b094682265105e3b582806cb5f15ae362eab4b2bd5e95ed09cd",
+  "indexed_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
   "last_check": {
     "result": "success"
   },
@@ -119,12 +119,6 @@
       "section_id": "DLID-10n4ke3bkt22"
     },
     {
-      "content_hash": "40c1354ad9c2777e6fa7278618f8e29a83187be543f93b4e408256362901a7af",
-      "heading": "3. フェーズ詳細",
-      "position": 4,
-      "section_id": "DLID-ak08wk3hkraz"
-    },
-    {
       "content_hash": "4ca7584cc95ffb7f3043980da37eeb73e3a6fe8f6c520f0bd228525bbd590665",
       "heading": "前提確認フェーズ [MANDATORY]",
       "position": 5,
@@ -137,16 +131,16 @@
       "section_id": "DLID-fpja9extqv6d"
     },
     {
+      "content_hash": "582e1ca66acbe350b7978452050d7d312b6a3d73959a36b9180a8db9064cba2f",
+      "heading": "3. フェーズ詳細",
+      "position": 4,
+      "section_id": "DLID-ak08wk3hkraz"
+    },
+    {
       "content_hash": "59353443c68d5a6e8ea3fb59aeea2cd48c6016ed72e86c9a6944d93df7b0e5ee",
       "heading": "タスクは Agent 実行単位で分割 [MANDATORY]",
       "position": 13,
       "section_id": "DLID-6p5tttv2ejmx"
-    },
-    {
-      "content_hash": "5939596d59c175c270cef5f61862eb3594c690145f7be57edd78d2d537d3f36d",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "5bcc8a4ddafb6e60757bee6598499340b3d9287b645a0830692d64e527072992",
@@ -155,16 +149,16 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
+      "content_hash": "5ebcf03f25e298c103be8c604e03890c051173e50e7939ac48e96b34e88c65bc",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
+    },
+    {
       "content_hash": "5ee047326b3ef46b4d8c5e11a46c865ce062d3c6cb136af9ade069b3077e9229",
       "heading": "2. フローチャート",
       "position": 3,
       "section_id": "DLID-yk1afykxtqtw"
-    },
-    {
-      "content_hash": "6ba61371986ec4f6cbca5d8ec6181d9311b225c9e5b3b65b0febfae73ca96c6f",
-      "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
-      "position": 8,
-      "section_id": "DLID-dnrsdv26yzjb"
     },
     {
       "content_hash": "80b13f0c4957b902c36aa89df0d195b2256ce975f780dd299e3ac8563a47ccfd",
@@ -195,6 +189,12 @@
       "heading": "更新モードの既存資産確認",
       "position": 15,
       "section_id": "DLID-mv6wm17gsrvy"
+    },
+    {
+      "content_hash": "c5915f2e464b9faec5133faa3b0c1cb9b103ef3d3074f131a7a6269d62aca67a",
+      "heading": "Phase 3: 実装戦略の策定 [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-dnrsdv26yzjb"
     },
     {
       "content_hash": "d855f9db1b081d295e1f6d47fe60a432b91de6d1e6714db89348b6e039345b19",

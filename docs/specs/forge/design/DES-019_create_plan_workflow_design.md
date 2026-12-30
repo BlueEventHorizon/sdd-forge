@@ -126,6 +126,8 @@ flowchart TD
 
 調査の記録の検査は `plugins/forge/scripts/plan/check_strategy_survey.py` が行う。戦略書のパスと、入力の文書のパスを受け取り、「調査した範囲」の節に、各文書のファイル名と状態（読んだ / 読めなかった）を持つ行と、逆引きの行があるかを見る。読んだことの証明ではなく、記録の欠け（読み飛ばし）を機械的に見つけるためのものである。欠けが見つかっても、検査は完了しているので終了コードは 0 で、結果は `complete` と `missing` が持つ（[script のエラー出力][plugin-script-error-output-rules]）。何も書き込まない。
 
+型を問わず、戦略書は、実現することごとの既存の実装の扱い（使う / 直す / 置き換える / 新しく作る）を持つ。新しく作るものには、同じ役割の実装を探した語・範囲・結果を書く。同じ役割のものを並べて作ることを、計画の前に防ぐためである。
+
 差分開発型（要件定義書・設計書が `feature_type: temporary-feature` を持つ）の場合、戦略書は既存実装と新仕様の不一致と、各々への処置（修正 / 削除 / 新規作成 / 統合 / 分割）を含む。要件定義書を入力に含めるのは、差分開発型かどうかの判定と新旧の突き合わせに要るためである。
 
 ### Phase 4: 計画書の作成・更新 DLID-9gebcqqx39a4
@@ -204,9 +206,9 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 ---
 
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
-[strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "78950c4dd462 dl-2fe99w"
+[strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "a58fdd91b1dc dl-2fe99w"
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
-[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "e6e733f3e2fd DLID-540ak6kxrsxp"
+[strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
 [DLID-hx0y9yd753zt]: ../../../../plugins/forge/docs/additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"

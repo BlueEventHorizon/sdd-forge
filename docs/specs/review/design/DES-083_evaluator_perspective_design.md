@@ -649,7 +649,7 @@ evaluator は、次のラッパーを通して基本の script を呼ぶ。`--ki
 [DLID-985bfy86h0pz]: ../requirements/REQ-029_review_exchange.md#レビューは対応を要するものが尽きるか利用者が終えると決めたときに終わる-dlid-985bfy86h0pz "4f2bfb87878a DLID-985bfy86h0pz"
 [DLID-54wxyg89kwrs]: ../requirements/REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-047nk4rzb4gn]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-の定義が持つ中身-dlid-047nk4rzb4gn "f3af564fa5f0 DLID-047nk4rzb4gn"
-[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "6de9c891ac06 DLID-61hb0xx1e7p1"
+[DLID-61hb0xx1e7p1]: ../requirements/REQ-027_reviewer.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "89ba275c2f3e DLID-61hb0xx1e7p1"
 [DLID-e5f36xyzh6me]: ../requirements/REQ-027_reviewer.md#対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me "116ad1a768fc DLID-e5f36xyzh6me"
 [DLID-yx9mk48pma60]: ../requirements/REQ-026_evaluator_perspective.md#evaluator-は指摘の奥にある本質対象情報を疑う-dlid-yx9mk48pma60 "e172fac542e0 DLID-yx9mk48pma60"
 [DLID-vkhhnwm47d31]: ../requirements/REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"

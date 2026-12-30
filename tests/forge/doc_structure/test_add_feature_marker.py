@@ -201,5 +201,21 @@ class TestCli(unittest.TestCase):
         self.assertEqual(self._run().returncode, 2)
 
 
+class TestNewlinePreservation(unittest.TestCase):
+    def test_keeps_crlf(self):
+        for before in (
+            "# 見出し\r\n本文\r\n",
+            "---\r\ndoc_link_id: x\r\n---\r\n本文\r\n",
+        ):
+            with self.subTest(before=before), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "d.md"
+                path.write_bytes(before.encode())
+                _, errors = afm.add_marker(str(path))
+                self.assertEqual(errors, [])
+                after = path.read_bytes()
+                self.assertIn(b"feature_type: temporary-feature\r\n", after)
+                self.assertEqual(after.count(b"\n"), after.count(b"\r\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

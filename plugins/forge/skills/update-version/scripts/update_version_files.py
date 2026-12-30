@@ -322,7 +322,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        content = Path(args.file_path).read_text(encoding="utf-8")
+        content = Path(args.file_path).read_text(encoding="utf-8", newline="")
     except FileNotFoundError:
         if args.optional:
             # optional モード: ファイル不在は対象外（DES-023 §5.2 「sync_file 不在 + optional: true → スキップ」）
@@ -346,7 +346,7 @@ def main():
             filter_pattern=args.filter_pattern,
         )
         # 更新後の内容を stdout に出力
-        print(updated, end="")
+        sys.stdout.buffer.write(updated.encode("utf-8"))
         # ステータスを stderr に出力
         status = {
             "status": "ok",

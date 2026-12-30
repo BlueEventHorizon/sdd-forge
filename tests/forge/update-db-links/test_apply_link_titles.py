@@ -77,6 +77,14 @@ class ApplyLinkTitlesTest(unittest.TestCase):
     def lines(self):
         return self.doc.read_text(encoding="utf-8").split("\n")
 
+    def test_keeps_crlf(self):
+        self.doc.write_bytes(DOC.replace("\n", "\r\n").encode())
+        code, out = self.run_cli([_finding(5, "b.md")])
+        self.assertEqual(code, 0)
+        self.assertEqual(out["skipped"], [])
+        expected = DOC.replace("[b]: b.md\n", '[b]: b.md "abc123 dl-b00001"\n')
+        self.assertEqual(self.doc.read_bytes(), expected.replace("\n", "\r\n").encode())
+
     def test_writes_title_to_definition_without_title(self):
         code, out = self.run_cli([_finding(5, "b.md")])
         self.assertEqual(code, 0)

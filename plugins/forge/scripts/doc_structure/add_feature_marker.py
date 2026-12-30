@@ -29,6 +29,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import feature_marker  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from newline import detect_newline  # noqa: E402
+
 _FRONTMATTER_DELIMITER = "---"
 _FORMAT_DOC = Path(__file__).resolve().parents[2] / "docs" / "frontmatter_format.md"
 _HEADING_PREFIX = "### 1.1 "
@@ -79,11 +82,14 @@ def load_marker_lines():
 
 def insert_marker(text, marker_lines):
     """マーカーを足した本文を返す。frontmatter があればその内側へ、無ければ先頭へ新設する。"""
-    added = "".join(f"{ln}\n" for ln in marker_lines)
+    eol = detect_newline(text)
+    added = "".join(f"{ln}{eol}" for ln in marker_lines)
     lines = text.splitlines(keepends=True)
     if lines and lines[0].strip() == _FRONTMATTER_DELIMITER:
         return lines[0] + added + "".join(lines[1:])
-    return f"{_FRONTMATTER_DELIMITER}\n{added}{_FRONTMATTER_DELIMITER}\n\n{text}"
+    return (
+        f"{_FRONTMATTER_DELIMITER}{eol}{added}{_FRONTMATTER_DELIMITER}{eol}{eol}{text}"
+    )
 
 
 def add_marker(path):
@@ -100,8 +106,10 @@ def add_marker(path):
         return None, [str(exc)]
 
     try:
-        original = Path(path).read_text(encoding="utf-8")
-        Path(path).write_text(insert_marker(original, marker_lines), encoding="utf-8")
+        original = Path(path).read_text(encoding="utf-8", newline="")
+        Path(path).write_text(
+            insert_marker(original, marker_lines), encoding="utf-8", newline=""
+        )
     except OSError as exc:
         return None, [f"{path}: 書き込みに失敗しました（{exc.strerror or exc}）"]
 
@@ -109,7 +117,7 @@ def add_marker(path):
     if error is not None or not verified:
         reason = error or "書き込んだマーカーを読み取れません"
         try:
-            Path(path).write_text(original, encoding="utf-8")
+            Path(path).write_text(original, encoding="utf-8", newline="")
         except OSError as exc:
             return None, [
                 f"{path}: マーカーの付与を検証できず、書き込みの取り消しにも失敗しました。"

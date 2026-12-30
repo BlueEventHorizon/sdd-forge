@@ -1,0 +1,29 @@
+{
+  "doc_link_id": "dl-x9dqfe",
+  "indexed_hash": "d85605c522423e881f092bbe3124e4d4453d6e135f4d7121a88cffd9d342307e",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "plugins/forge/docs/delegation_principles_spec.md",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "7521942bd8249e6b1fd1b1444900debd8fe95f91c1512f6b68495a3c2038d181",
+      "heading": "原則",
+      "position": 1,
+      "section_id": "dl-tknfpv"
+    },
+    {
+      "content_hash": "a0250b747379999563be05ae97ebc490a6ce7a883807659bb458799cd2029f1e",
+      "heading": "別のコンテキストに任せた成果物の扱い",
+      "position": 0,
+      "section_id": "dl-xsj5f9"
+    },
+    {
+      "content_hash": "d8c9cef40b10cd650d22e624b96ccc383441e58b652c5802274fa090dc715e9b",
+      "heading": "重大度カタログ",
+      "position": 2,
+      "section_id": "dl-c2eqhz"
+    }
+  ]
+}

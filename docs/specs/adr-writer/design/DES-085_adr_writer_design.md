@@ -252,7 +252,7 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 | 棄却 | 理由を利用者へ提示して終える。ADR ファイルには何も書かれていない                                          |
 | 不足 | 理由（足りない情報）を利用者に確認して補い、2 からやり直す                                                |
 
-8. **完了処理**（`--defer-finish` が無いとき）: `/forge:review --files {ADR ファイル} --auto`、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
+8. **完了処理**（`--defer-finish` が無いとき）: 起動した主体自身による ADR のレビュー（ADR ライターは別のコンテキストであり、成果物は受け取った親がレビューする。依頼の内容と会話の事実に照らし、ADR の規範は読まない（DLID-q2kg3vm2crbt）。Agent を起動しない）、`/forge:update-db-specs`、commit の確認（`anvil:commit`）の順に行う（DLID-8mwndmhgbxgh）
 
 呼び出し元（`start-design`）は、この入口に承認記録を依頼する（DLID-t5421eb9gn5d）。`--defer-finish` は、[REQ-003 SKILL ローカル操作境界][DLID-hs0258njy1sb] の固定値の束縛に従い、起動箇所にリテラルで書く（DLID-hs0258njy1sb）。
 

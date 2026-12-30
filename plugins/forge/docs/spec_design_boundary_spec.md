@@ -189,7 +189,7 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 要件の識別子の直書きの置き場と書き方は [design_method.md §2.4][dl-yrgrx8] が定める。要件からタスクまでの網羅性は計画書の検査で扱う。
 
 [requirement-principles-spec]: requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
-[design-principles-spec]: design_principles_spec.md "b60afa14a08e DLID-061pwjejh6yc"
+[design-principles-spec]: design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
 [DLID-2sm20c4wkebx]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"

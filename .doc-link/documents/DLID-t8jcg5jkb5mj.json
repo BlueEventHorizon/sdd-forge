@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-t8jcg5jkb5mj",
-  "indexed_hash": "579a805ca6ef695030a65051373aa4082dc8a09f159720db9ef34fa25e6a157f",
+  "indexed_hash": "bb0fbf72cd1d7d7176abdbd0267a48bcde4017a6b33606dd986d0da887b5bee7",
   "last_check": {
     "result": "success"
   },
@@ -133,12 +133,6 @@
       "section_id": "dl-msgns8"
     },
     {
-      "content_hash": "4d403ba29814e8e425f155c6a1ee40bfc33ffcd6f04d68c32856e92fd77dd837",
-      "heading": "規範",
-      "position": 27,
-      "section_id": "DLID-nd1nmnd49a3w"
-    },
-    {
       "content_hash": "4da2572cace2dab213d35da36f8514ab94987f9b7c89af1429e69059a28fe79e",
       "heading": "規範",
       "position": 18,
@@ -161,6 +155,12 @@
       "heading": "計画書の定義",
       "position": 1,
       "section_id": "DLID-a2pk8p2vmw7t"
+    },
+    {
+      "content_hash": "6b7619f9fcd3928b1c6c8442fbc7093725f803f51e58eae18fcc17283234603e",
+      "heading": "規範",
+      "position": 27,
+      "section_id": "DLID-nd1nmnd49a3w"
     },
     {
       "content_hash": "7809d809a89b286a962a5cda34f3eab1fa8f2de6f7724c79294a027174f9050c",
@@ -193,6 +193,12 @@
       "section_id": "DLID-9gzzgfncarkg"
     },
     {
+      "content_hash": "94426c010600bdb9f9e9f8a9e9606ab6bfca75d689ce0316413b795237af423d",
+      "heading": "トレーサビリティ規範",
+      "position": 26,
+      "section_id": "DLID-c56jyqmjpqne"
+    },
+    {
       "content_hash": "9785086ef799e360f30e5b96a0896fdaae3e192c99eeae5a6e24b5617bd39d23",
       "heading": "グレーゾーン許容範囲",
       "position": 28,
@@ -223,16 +229,16 @@
       "section_id": "DLID-rxnxt07saxea"
     },
     {
+      "content_hash": "b895efdda7d2693a1a543efc822c2ceb8ed8c9ab2259ab6390eab4cc81535989",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
+    },
+    {
       "content_hash": "bc2f005a52e82f8fc8a7fb00335b389a3e66bb54fd2b79f3f6e611d1a7079714",
       "heading": "典型的な暗黙依存パターン",
       "position": 25,
       "section_id": "DLID-x6vcftsykrx7"
-    },
-    {
-      "content_hash": "c54a80fe82bfd1ba0188d8f279f64de42daaf68a921069cb5afa5a6988ba25c3",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
     },
     {
       "content_hash": "ca6cbce4888f4be53d979bb3cbc04a895c1f345c546c49ddf07faffe22f93c6b",
@@ -257,12 +263,6 @@
       "heading": "計画書の構成ルール",
       "position": 3,
       "section_id": "DLID-ghcj7v176j0d"
-    },
-    {
-      "content_hash": "d5761b9e40ea92c453c0919a2963255b1a663067e648b112defb76adf84df993",
-      "heading": "トレーサビリティ規範",
-      "position": 26,
-      "section_id": "DLID-c56jyqmjpqne"
     },
     {
       "content_hash": "e1208a3a9c0450aa2c16805a1952e63968764e6538c8844bae5bb6814cab14da",

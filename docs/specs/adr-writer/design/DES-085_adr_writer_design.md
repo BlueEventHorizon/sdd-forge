@@ -205,16 +205,16 @@ ADR ライターは独立した書き手であり、「作成」は、できた�
 
 ### 3.3 `adr-writer` Agent DLID-20trhab84r93
 
-| 項目     | 内容                                                                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| tools    | `Read` / `Grep` / `Glob` / `Bash` / `Write` / `Edit`。`Agent`・`Skill`・`AskUserQuestion` は持たない                                                                                                    |
-| model    | `inherit`                                                                                                                                                                                               |
-| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない（DLID-dp503jwc4awz）                                                                                                         |
-| Bash     | 受け渡しの script（`request-path`、`finish`）だけ                                                                                                                                                       |
-| 必読     | `adr_principles_spec.md`、`adr_format.md`、`document_style_guide.md`。呼び出し元は渡さない                                                                                                              |
-| 入力     | 識別値の 2 つ（`adr_dir`、`request_id`）だけ。依頼の中身は、識別値を `request-path` へ渡して得た絶対パスのファイルを直接読んで知る。フィールドは[依頼のフィールド](#依頼のフィールド-dlid-afdnjpjctb81) |
-| 出力     | return value に、棄却と不足のときだけ、理由を自然文で書く。作成のときは書かない。ADR の本文は載せない。判定は `finish` で 1 回だけ記録する                                                              |
-| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く（DLID-f9vadqr43cqf）                                                                                  |
+| 項目     | 内容                                                                                                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| tools    | `Read` / `Grep` / `Glob` / `Bash` / `Write` / `Edit`。`Agent`・`Skill`・`AskUserQuestion` は持たない                                                                                  |
+| model    | `inherit`                                                                                                                                                                             |
+| 書き込み | 依頼の `adr_path` だけ（ADR ファイル）。仕様・ルール・コードを書き換えない（DLID-dp503jwc4awz）                                                                                       |
+| Bash     | 受け渡しの script（`request-path`、`finish`）だけ                                                                                                                                     |
+| 必読     | `adr_principles_spec.md`、`adr_format.md`、`document_style_guide.md`。呼び出し元は渡さない                                                                                            |
+| 入力     | 識別値の 2 つ（`adr_dir`、`request_id`）だけ。依頼の中身は、識別値を `request-path` へ渡して得た絶対パスのファイルを直接読んで知る。フィールドは[依頼のフィールド][DLID-afdnjpjctb81] |
+| 出力     | return value に、棄却と不足のときだけ、理由を自然文で書く。作成のときは書かない。ADR の本文は載せない。判定は `finish` で 1 回だけ記録する                                            |
+| 異常     | 最後まで終えられないときは、`finish` を呼ばずに終える。何が起きたかは return value に自然文で書く（DLID-f9vadqr43cqf）                                                                |
 
 吟味の基準は、規範文書（`adr_principles_spec.md`「吟味の基準」）が持つ。Agent 定義は、その節に従うことと、類型ごとの扱い（下表）だけを持ち、基準の本文を再掲しない。
 
@@ -363,4 +363,5 @@ sequenceDiagram
 [DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
 [DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
 [DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
-[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "c9febb663a3d DLID-0zyw4hj937y9"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "27abc2e6555c DLID-0zyw4hj937y9"
+[DLID-afdnjpjctb81]: #依頼のフィールド-dlid-afdnjpjctb81 "5cfe248f4f77 DLID-afdnjpjctb81"

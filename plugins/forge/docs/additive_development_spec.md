@@ -286,6 +286,6 @@ specs/
 
 追加 feature 文書の frontmatter キー定義（`feature_type`/`feature_note`/`doc_status`）は [frontmatter_format.md][frontmatter-format] を単一の真実源とする。
 
-[frontmatter-format]: frontmatter_format.md "d1bdf7bc908c DLID-jtc4qnjwbdxf"
+[frontmatter-format]: frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"
 [strategy-principles-spec]: strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
 [DLID-ec9yzsk5466p]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

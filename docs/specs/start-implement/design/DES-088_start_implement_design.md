@@ -776,7 +776,7 @@ Python の標準ライブラリだけを使う（`json`・`argparse`・`pathlib`
 [forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
 [plugin-claude-code-authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
-[des-074]: ../../forge/design/DES-074_plan_format_design.md "fa6665afcb0a DLID-42wh7646hjhq"
+[des-074]: ../../forge/design/DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [plugin-implementation-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
 [DLID-a7fnn8q6pm8m]: ../../forge/design/DES-024_skill_script_layout_design.md#62-依存方向-dlid-a7fnn8q6pm8m "8595a93053f7 DLID-a7fnn8q6pm8m"
 [DLID-kkp4fjbdb71x]: ../../forge/design/DES-024_skill_script_layout_design.md#22-操作契約アダプタ-dlid-kkp4fjbdb71x "9ded9182ba90 DLID-kkp4fjbdb71x"

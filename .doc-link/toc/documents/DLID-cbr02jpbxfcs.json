@@ -1,39 +1,38 @@
 {
-  "applied_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
-  "content_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
+  "applied_hash": "f829098d892a9819d8f0d41c8ebbcdfbbce5f894655763bc73c6b3463eb0b2e2",
+  "content_hash": "f829098d892a9819d8f0d41c8ebbcdfbbce5f894655763bc73c6b3463eb0b2e2",
   "doc_link_id": "DLID-cbr02jpbxfcs",
   "keywords": [
     ".doc_structure.yaml",
     "root_dirs",
     "doc_types_map",
-    "doc_type",
     "patterns.exclude",
+    "doc_type",
     "target_glob",
     "resolve_doc_structure.py",
-    "doc_structure_version",
-    "Feature-Based",
-    "plan の除外"
+    "Feature 検出",
+    "plan の除外",
+    "doc_structure_version"
   ],
-  "purpose": ".doc_structure.yaml の配置・スキーマ・doc_type の宣言規則と、forge が置き場や検索対象パスをそこから解決する方法を定める仕様。",
+  "purpose": "ドキュメントの配置場所と種別を宣言するプロジェクトレベルの設定ファイル .doc_structure.yaml のフォーマットを定め、forge がパス解決に使う仕様と利用方法を示す。",
   "summary": [
-    ".doc_structure.yaml の概要とプロジェクトルートへの配置",
-    "rules / specs カテゴリのスキーマと forge が使用するフィールド",
-    "root_dirs の書き方と glob パターン（*, **）",
-    "doc_types_map と推奨 doc_type 名（requirement, design, plan, adr, glossary, rule など）",
-    "forge が置き場を解決する doc_type と、宣言が無い・重複する場合の扱い",
-    "patterns.exclude の規則と plan を索引から除外する理由",
-    "doc_structure_version によるバージョン管理",
-    "Flat / Feature-Based / Nested / Exclude 付きの構成サンプル",
-    "resolve_doc_structure.py と Python からの利用方法（Consumer Guide）",
-    "文書検索の索引へのパス受け渡し"
+    ".doc_structure.yaml はプロジェクトルート（.git/ と同階層）に配置し、rules と specs のカテゴリごとに root_dirs・doc_types_map・patterns を持つ",
+    "forge が使用する必須フィールドは root_dirs と doc_types_map、任意フィールドは patterns.exclude と patterns.target_glob（デフォルトは **/*.md）",
+    "root_dirs はプロジェクトルートからの相対パスで、glob の * は1レベル、** は任意の深さにマッチする",
+    "推奨 doc_type 名として specs は requirement・design・plan・adr・glossary・api・reference、rules は rule・workflow・guide を示す",
+    "forge は要件定義書・設計書・計画書・ADR・用語集の置き場を doc_types_map から解決し、宣言が無い doc_type は解決できずに止まる",
+    "patterns.exclude はディレクトリ名の完全一致でマッチし、/ を含むパターンはパス部分文字列としてマッチする",
+    "計画書などの一時文書を索引に載せないため、specs では plan のディレクトリ名を exclude に入れる。exclude は置き場の解決には適用されない",
+    "コメント行 doc_structure_version で X.Y 形式のバージョンを管理する",
+    "Flat、Feature-Based、Nested Feature-Based、Exclude 付きの構成サンプルを示す",
+    "resolve_doc_structure.py を CLI または Python から使う方法と、update-db-rules / update-db-specs が索引対象パスを解決して渡す仕組みを示す"
   ],
   "tasks": [
-    ".doc_structure.yaml の作成・編集",
-    "文書の配置場所・doc_type の設計",
-    "resolve_doc_structure.py の利用・改修",
-    "文書検索の索引対象パス・除外設定の確認",
-    "Feature 構成（flat / feature-based / nested）の選定",
-    "update-db-rules / update-db-specs の挙動確認"
+    ".doc_structure.yaml の新規作成・編集",
+    "要件定義書・設計書・計画書・ADR・用語集の置き場の設定や解決失敗の調査",
+    "文書検索の索引対象から除外するディレクトリの指定",
+    "Feature やサブ Feature を含むディレクトリ構成の設計",
+    "resolve_doc_structure.py を使ったパス解決の実装・利用"
   ],
   "title": ".doc_structure.yaml フォーマット仕様"
 }

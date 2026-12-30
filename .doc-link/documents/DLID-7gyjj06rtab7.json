@@ -8,6 +8,19 @@
   "references": [
     {
       "check": {
+        "found_path": "docs/specs/adr-writer/requirements/REQ-030_adr_writer.md",
+        "result": "match",
+        "scope": "docs/specs/adr-writer/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "#修正して記載-dlid-2wpx8qqypk32",
+      "source_section_id": null,
+      "target_doc_id": "DLID-7gyjj06rtab7",
+      "target_section_id": "DLID-2wpx8qqypk32"
+    },
+    {
+      "check": {
         "found_path": "docs/specs/forge/requirements/REQ-028_document_system.md",
         "result": "match",
         "scope": "docs/specs/forge/requirements"
@@ -39,7 +52,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 2,
+      "position": 3,
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",

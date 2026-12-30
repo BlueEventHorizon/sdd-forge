@@ -1,11 +1,24 @@
 {
   "doc_link_id": "DLID-cbr02jpbxfcs",
-  "indexed_hash": "90f6028cb9b47ebcfa044cc6415e55e78be7193d03dc21e5c62f846505e3860f",
+  "indexed_hash": "f829098d892a9819d8f0d41c8ebbcdfbbce5f894655763bc73c6b3463eb0b2e2",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/doc_structure_format.md",
   "references": [
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/doc_structure_format.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "#plan-の除外-dlid-aa07qc727c6f",
+      "source_section_id": null,
+      "target_doc_id": "DLID-cbr02jpbxfcs",
+      "target_section_id": "DLID-aa07qc727c6f"
+    },
     {
       "check": {
         "found_path": "plugins/forge/docs/glossary_format.md",
@@ -28,16 +41,16 @@
       "section_id": "DLID-4m0ppgxq8c5m"
     },
     {
+      "content_hash": "24f9d6c8fa263a16a0a17d6fbc91d5da7f3ede67fe926413950b0fe718114580",
+      "heading": "推奨 doc_type 名",
+      "position": 7,
+      "section_id": "DLID-xc43eza03rkn"
+    },
+    {
       "content_hash": "2d0ee4e55595ea2d7e2052b6c520a88aae1cbab89d0db08eb8ec141b8331a108",
       "heading": "サンプル",
       "position": 14,
       "section_id": "DLID-nc92gm4esv2r"
-    },
-    {
-      "content_hash": "2f0fc1334128ca3fccc0cef735fa587604d03d241b4f6f4193beaccb4ce22f34",
-      "heading": "doc_types_map",
-      "position": 6,
-      "section_id": "DLID-t5ty8qa46p6f"
     },
     {
       "content_hash": "34e2cc9be8d2ac971e69d469d7a7797a847e191f1a7fdc5a7fc30d1882cbd6ff",
@@ -64,6 +77,12 @@
       "section_id": "DLID-1gakr343fzwt"
     },
     {
+      "content_hash": "4979f3fb0f798280ed50dbabb71819eda0d0a4a341448e0c8f9fe13a71fe3170",
+      "heading": "doc_types_map",
+      "position": 6,
+      "section_id": "DLID-t5ty8qa46p6f"
+    },
+    {
       "content_hash": "59855204ca9c0a916b42e9c65182fd06dbc688c5cb3b1d1dd0a408194010a8eb",
       "heading": "forge スキルから（推奨）",
       "position": 20,
@@ -80,6 +99,12 @@
       "heading": "Flat Structure（単一プロジェクト）",
       "position": 15,
       "section_id": "DLID-hxhzhn8gvhkq"
+    },
+    {
+      "content_hash": "7c442b41f9e8065a849e7e2b2153eb4da24f4aa4d519fbd12d389de69004097c",
+      "heading": ".doc_structure.yaml フォーマット仕様",
+      "position": 0,
+      "section_id": "DLID-y0y5cv8m4p0g"
     },
     {
       "content_hash": "81290009cff9d06f4a4b1d8db1e605a28a44a108faf0fc62dc15ff3031bad727",
@@ -100,22 +125,10 @@
       "section_id": "DLID-q9wb655581st"
     },
     {
-      "content_hash": "a6b395d44490749ae3c090b0d879a20f77bcad484914a5c5349c441d8410003b",
-      "heading": "specs カテゴリ",
-      "position": 8,
-      "section_id": "DLID-ma7jpmd3d3xd"
-    },
-    {
       "content_hash": "a7371968bd263d4ec994c021576f09b31fc698dae28343a4ca642305d0b88b48",
       "heading": "Nested Feature-Based Structure（サブ Feature あり）",
       "position": 17,
       "section_id": "DLID-74md712p1wwt"
-    },
-    {
-      "content_hash": "b1f7939dd9f016fb96dd9afb4e14ee776a371620265d6414a45de68f531bd871",
-      "heading": ".doc_structure.yaml フォーマット仕様",
-      "position": 0,
-      "section_id": "DLID-y0y5cv8m4p0g"
     },
     {
       "content_hash": "b5f9eb9bc88fe2a99dda4f19775a713ab3bb7e89c32d8275560557897c215ebe",
@@ -128,6 +141,12 @@
       "heading": "バージョン管理",
       "position": 13,
       "section_id": "DLID-36d6ya7swz9w"
+    },
+    {
+      "content_hash": "e914b0ce586a0aacd4c34f72979770f7bd48d10bafde00b623f58ad6b285a22a",
+      "heading": "specs カテゴリ",
+      "position": 8,
+      "section_id": "DLID-ma7jpmd3d3xd"
     },
     {
       "content_hash": "f0cc17ab41d058b5d70c9abb7746a7ddb4957e8fa047ba2d1c4e1593675ec9e4",
@@ -146,12 +165,6 @@
       "heading": "Consumer Guide",
       "position": 19,
       "section_id": "DLID-b5t2hmm6gsgs"
-    },
-    {
-      "content_hash": "f426756f01a1d3d8706efd59842607d4bc41ae9b3d6d414849cbcd33a36d7af2",
-      "heading": "推奨 doc_type 名",
-      "position": 7,
-      "section_id": "DLID-xc43eza03rkn"
     },
     {
       "content_hash": "f699c9b6370a7fccc261a9036b07883386d0fac7a57163ab2b5cb879fafdacea",

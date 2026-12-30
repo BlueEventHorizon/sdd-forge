@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-061pwjejh6yc",
-  "indexed_hash": "b60afa14a08e61e43684518c3c40539e4373395b97e5f28f6eef04c0788db8ba",
+  "indexed_hash": "b882944182e7490d96b07f6800242e01531f3e0ccc34e4f7e5b80e9ac057310d",
   "last_check": {
     "result": "success"
   },
@@ -177,6 +177,12 @@
       "section_id": "DLID-w01ytcecskaa"
     },
     {
+      "content_hash": "2ac980657ab007cdabcd01a91c3640a1ae6a51ccb3a6c201e31252bbc98add37",
+      "heading": "成果物",
+      "position": 23,
+      "section_id": "DLID-agb0ykss1erj"
+    },
+    {
       "content_hash": "360ce4ef3a85eac52867cc5005197f26c54e37b7ef24c502542e4f588c9a5073",
       "heading": "規範",
       "position": 13,
@@ -213,12 +219,6 @@
       "section_id": "DLID-qgewqb6xv0ag"
     },
     {
-      "content_hash": "65d9cc6230850c41d56664447f512f522064621b97fc0695562ef8307950c396",
-      "heading": "設計書 作成原則",
-      "position": 0,
-      "section_id": "DLID-mvjghckvewxj"
-    },
-    {
       "content_hash": "7eebd5daeb9f67ae2b10e2982f95ca768702ec77c99fd5ceb5796ab58c499bcd",
       "heading": "アーキテクチャ依存方向規範 (Appendix A.7 由来)",
       "position": 12,
@@ -237,7 +237,7 @@
       "section_id": "DLID-237zvff56fhd"
     },
     {
-      "content_hash": "9e76562780f6d71750508f6d34f8747f3ba3698432993f574790e665c1bb31d7",
+      "content_hash": "a02cdf5afde205640a4e620a647439e644211c6e5d54bf64216028d6dcd2d26a",
       "heading": "重大度カタログ",
       "position": 21,
       "section_id": "DLID-9khqhrkz2vrt"
@@ -261,16 +261,16 @@
       "section_id": "DLID-zvkde77pz34a"
     },
     {
+      "content_hash": "aea1dfcf59c6f29e043cfc6c428eaec9643b4e9a6a7b3d84a38e605942d5518f",
+      "heading": "設計書 作成原則",
+      "position": 0,
+      "section_id": "DLID-mvjghckvewxj"
+    },
+    {
       "content_hash": "bb5b2a735d46d1acb2ab8f0d1500fa2a62b6b6cfda17ef40549459c6a0eceabd",
       "heading": "グレーゾーン許容範囲",
       "position": 17,
       "section_id": "DLID-0am1zdzjxhtf"
-    },
-    {
-      "content_hash": "bc6c4493befd57d26ffcf98b2cd6c3f7347632870af19d06782f0e6fb0e149c2",
-      "heading": "成果物",
-      "position": 23,
-      "section_id": "DLID-agb0ykss1erj"
     },
     {
       "content_hash": "c7d0e0446df604e8361f3a87d4bea078564778e34ad2216428ee055ec76b9204",

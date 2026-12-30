@@ -13,7 +13,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 2,
+      "position": 3,
       "recorded_path": "additive_development_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -26,7 +26,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 0,
+      "position": 1,
       "recorded_path": "additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -39,7 +39,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 3,
+      "position": 4,
       "recorded_path": "additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -52,7 +52,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 4,
+      "position": 5,
       "recorded_path": "additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j",
       "source_section_id": null,
       "target_doc_id": "DLID-cyrk9xr8vcap",
@@ -65,11 +65,24 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 1,
+      "position": 2,
       "recorded_path": "strategy_method.md",
       "source_section_id": null,
       "target_doc_id": "dl-2fe99w",
       "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "#計画と実装は現行の実装を起点にする",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "dl-1g1pfy"
     }
   ],
   "sections": [

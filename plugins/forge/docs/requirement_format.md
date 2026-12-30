@@ -53,17 +53,16 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 基本と詳細の文書 dl-2y5e5p
 
-要件定義書には、基本と詳細がある。性質が違うので、分けて書く。種別は frontmatter の `spec_type` で示す（[frontmatter_format.md §4][dl-rr8076]）。
+要件定義書は、1 つの文書に書くのが基本である。基本要件・基本設計（全体の概要・全体のアーキテクチャのように、どの設計も知っているべきもの）を切り出したいときは、別の文書に分けてもよい。内容の性質の違い・文書の長さ・作業の段階は、それだけでは分ける理由にならない。分けたときは、frontmatter の `spec_type` で種別を示す（[frontmatter_format.md §4][dl-rr8076]）。
 
 | 文書 | `spec_type`          | 書くもの                                                                   | 読まれ方                                |
 | ---- | -------------------- | -------------------------------------------------------------------------- | --------------------------------------- |
 | 基本 | `requirement_basic`  | 概要・スコープ・前提条件・用語・未確定事項など、個々の要件を読むための前提 | 組になる文書を読むタスクが全部読む      |
-| 詳細 | `requirement_detail` | 個々の要件（機能要件・業務ルール・非機能要件・エラーケースなど）           | 設計書が DLIDリンクを書いた節が読まれる |
+| 詳細 | `requirement_detail` | 個々の要件                                                                 | 設計書が DLIDリンクを書いた節が読まれる |
 
 - 基本の単位は場合によって決める。プロジェクト全体の基本要件のこともあれば、モジュール・機能の要件の全体像のこともある
 - 要件定義書と組になる基本の要件定義書は、同じ feature 内にある（[frontmatter_format.md §4.3][dl-vdnfsc]）
-- 既存の文書で、基本の内容と詳細の内容を一緒に書いているものは許容する
-- 要件定義書の、子を持たない見出しの節は、すべて要件漏れの検査で数えられる。どの設計書にも DLIDリンクが書かれていない節は、要件漏れの候補になる。概要・用語など要件でない節も候補に出るが、要件でないと確かめて片づける（エラーではない）
+- 要件定義書の、子を持たない見出しの節は、すべて要件漏れの検査で数えられる。どの設計書にも DLIDリンクが書かれていない節は、要件漏れの候補になる。概要・用語など要件でない節も候補に出るが、要件でないと確かめて片づける（エラーではない）。基本要件は片づけず、設計全体が満たすことを確かめる（[設計手法 §2.5][dl-5xqw0w]）
 
 ---
 
@@ -80,17 +79,14 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 ## 本体フォーマット DLID-6qbgqbk1xcw9
 
-基本の文書:
-
 ```markdown
 ---
 doc_link_id: { DLID }
-spec_type: requirement_basic
 ---
 
 <!-- 追加 feature の場合、上の frontmatter に追加 feature 用のキーを加える -->
 
-# {文書 ID} {機能名} 要件定義書（全体） {DLID}
+# {文書 ID} {機能名} 要件定義書 {DLID}
 
 用語集: [{用語集の ID}][{ラベル}]{用語集がある場合のみ。複数あるときは `、` で区切る。リンクの定義は文書末尾に置く}
 
@@ -101,23 +97,6 @@ spec_type: requirement_basic
 ## 前提条件 {DLID}
 
 - {この機能が利用可能になる条件}
-
-## 未確定事項 {DLID}
-
-| ID      | 内容 | 期限 |
-| ------- | ---- | ---- |
-| TBD-001 |      |      |
-```
-
-詳細の文書:
-
-```markdown
----
-doc_link_id: { DLID }
-spec_type: requirement_detail
----
-
-# {文書 ID} {機能名} 要件定義書（要件） {DLID}
 
 ## {要件のまとまりの名前} {DLID}
 
@@ -134,6 +113,12 @@ spec_type: requirement_detail
 
 | 条件 | 分類（回復可能 / 回復不能） | 回復の手段 / 利用者への報告 |
 | ---- | --------------------------- | --------------------------- |
+
+## 未確定事項 {DLID}
+
+| ID      | 内容 | 期限 |
+| ------- | ---- | ---- |
+| TBD-001 |      |      |
 ```
 
 ### エラーケースの書き方 DLID-pzsvndgxcyfb
@@ -154,22 +139,17 @@ spec_type: requirement_detail
 | ---------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 要件定義書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の仕様であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-### 文書の種別 dl-4s29tq
-
-| 違反パターン                                                        | 違反時の重大度 | 理由                                         |
-| ------------------------------------------------------------------- | -------------- | -------------------------------------------- |
-| 新しく作る要件定義書で、基本の内容と個々の要件を 1 つの文書に混ぜた | 🟢 minor       | 性質の違う内容が混ざり、読む単位が曖昧になる |
-
 [spec-priorities-spec]: spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
-[frontmatter-format]: frontmatter_format.md "d1bdf7bc908c DLID-jtc4qnjwbdxf"
+[frontmatter-format]: frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"
 [DLID-k0zm5s43evq4]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [DLID-6xpqvaspw0tv]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
+[dl-5xqw0w]: design_method.md#25-基本要件と基本設計 "28bd779f91c1 dl-5xqw0w"
 [dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "b5788bfadb48 dl-81erxw"
 
 [dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "8b9d5b61bcd1 dl-xbxsg4"
-[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "5d6fb640974e dl-rr8076"
+[dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "7a55c68329c2 dl-rr8076"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"
 [dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2c6f48ad8b9a dl-yrgrx8"
 [DLID-1evp4g4x9qr1]: error_classification_spec.md#21-エラーではないもの-判定できるもの-dlid-1evp4g4x9qr1 "c5e8f59f025d DLID-1evp4g4x9qr1"

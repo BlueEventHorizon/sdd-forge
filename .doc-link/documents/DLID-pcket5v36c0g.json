@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-pcket5v36c0g",
-  "indexed_hash": "4dc38f22ce223cb4f57c4f7bfc9fec5dec60740e7155729a4d4c4164f4eb792c",
+  "indexed_hash": "882b5d3ad624d60f19891e93adfea0cf7590a641e80565487a58e96ca4f359db",
   "last_check": {
     "result": "success"
   },
@@ -31,6 +31,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-d384sm5xwctj",
       "target_section_id": "DLID-xze5hwxba0p2"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/adr-writer/design/DES-085_adr_writer_design.md",
+        "result": "match",
+        "scope": "docs/specs/adr-writer/design"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "#依頼のフィールド-dlid-afdnjpjctb81",
+      "source_section_id": null,
+      "target_doc_id": "DLID-pcket5v36c0g",
+      "target_section_id": "DLID-afdnjpjctb81"
     },
     {
       "check": {
@@ -155,6 +168,12 @@
       "section_id": "DLID-7gr81gb15tz4"
     },
     {
+      "content_hash": "32231bcfad5a775cde09ee575715fb46b6363b4277dd3529b5b62303fdd64f08",
+      "heading": "DES-085 ADR ライター 設計書",
+      "position": 0,
+      "section_id": "DLID-6v2tm05rfrxk"
+    },
+    {
       "content_hash": "32c18a33eaba1634902b49a124048132b70ba2d5cd90ae63c15b52f7a9baa3e3",
       "heading": "記載先の決定",
       "position": 14,
@@ -173,7 +192,7 @@
       "section_id": "DLID-t44kffx8ndn2"
     },
     {
-      "content_hash": "4751fe17a031c334d13fb8da1e5f10882d18dbf0e9e45a5e6df7d91e4f33df79",
+      "content_hash": "4dbcd76ca07239395dc1019856d9e07e9522ab763e2b452221e62adbc2456d6f",
       "heading": "3.3 `adr-writer` Agent",
       "position": 20,
       "section_id": "DLID-20trhab84r93"
@@ -183,6 +202,12 @@
       "heading": "依頼のフィールド",
       "position": 16,
       "section_id": "DLID-afdnjpjctb81"
+    },
+    {
+      "content_hash": "6ae6cd4615f66ec2d0cd1d900c961b5bf1e2e07b60e1188bbdaff490235f211f",
+      "heading": "3. モジュール設計",
+      "position": 10,
+      "section_id": "DLID-gmfmpyeh6gcc"
     },
     {
       "content_hash": "78f56f7f27d7d4a4e9fb8be4d16af61d8ea542c0db7d789b6c8b43d7712185be",
@@ -257,12 +282,6 @@
       "section_id": "DLID-0c5xt8c0hd3v"
     },
     {
-      "content_hash": "e4801c9f28ec5b2befa6ee5a764a5946c7b70f08620cb90727c44a58584b0f0a",
-      "heading": "DES-085 ADR ライター 設計書",
-      "position": 0,
-      "section_id": "DLID-6v2tm05rfrxk"
-    },
-    {
       "content_hash": "e5dc41385f7f1441dd33aa4b09b3fd67f23634e09bf45046f7d22ceab2f3e399",
       "heading": "3.5 規範文書",
       "position": 22,
@@ -273,12 +292,6 @@
       "heading": "5. 使用する既存コンポーネント",
       "position": 26,
       "section_id": "DLID-c38fbs9k94gk"
-    },
-    {
-      "content_hash": "f3afdae11f82199bdf34b743c1416e41f15b38d77fd061a26a3d4fd538b439c1",
-      "heading": "3. モジュール設計",
-      "position": 10,
-      "section_id": "DLID-gmfmpyeh6gcc"
     },
     {
       "content_hash": "f5bea44bdb53def1923b433c442f0482735e1bd49cb1da443d450e41690f7f3c",

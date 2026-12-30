@@ -137,7 +137,9 @@ python3 "$SCRIPT" check --adr-dir "{adr_dir}" --request-id "{request_id}"
 
 ### レビュー
 
-Skill ツールで `/forge:review --files {ADR ファイル} --auto` を起動する。対象は、このワークフローで作成・変更した ADR ファイルだけである。
+ADR は ADR ライター（別のコンテキスト）が書いたものなので、本スキルを実行している主体が自分でレビューする（`${CLAUDE_PLUGIN_ROOT}/docs/delegation_principles_spec.md`）。`/forge:review` を起動しない。対象は、このワークフローで作成・変更した ADR の節だけである。
+
+ADR の本文を、依頼した内容と会話の事実に照らす。決定・理由・代替案が依頼した内容と食い違わないか、利用者の発言の引用が変わっていないか、会話にも関連文書にも無いことが書かれていないかを確かめる。確信のある誤りは直し、確信の無いものは利用者に示す。ADR の規範と書式の文書は読まない（規範に照らした吟味は ADR ライターが担う）。
 
 ### specs ToC 更新
 

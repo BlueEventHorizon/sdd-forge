@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5c0nw4er6es2",
-  "indexed_hash": "f4f4ffdff64fe15d726955f189fd6c62f7d89e5ee7c27fabdf35ea21f80fbedc",
+  "indexed_hash": "077aa8efefe87987585545d4f1f2f1a315c51359a74f5bc9fe2b23068855443d",
   "last_check": {
     "result": "success"
   },
@@ -18,12 +18,6 @@
       "heading": "質問テンプレート集",
       "position": 50,
       "section_id": "DLID-0s5fvd743jx4"
-    },
-    {
-      "content_hash": "08afd2df21c17e367cf802b668de17a58d11e33fbec2b009aed4a1f6e2d09199",
-      "heading": "Phase 1: ルール・既存資産の取得",
-      "position": 7,
-      "section_id": "DLID-b77n03b8e93v"
     },
     {
       "content_hash": "0ed78150ec0ba7f85e406112578b040416cbb121e2441d23daa86dbeef6bf6ec",
@@ -98,12 +92,6 @@
       "section_id": "DLID-ack1n1njbert"
     },
     {
-      "content_hash": "39f2b5b9ac654f20cbb34e61afc746a22a5aaf94a8ef8d614f25f4ea47173ee6",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
-    },
-    {
       "content_hash": "3ab8baa50ac12db05f5fc646870b5d60c6090b531b295eebdf5c9ad07b318a93",
       "heading": "目的",
       "position": 2,
@@ -122,6 +110,12 @@
       "section_id": "DLID-y63zy0q8qw6v"
     },
     {
+      "content_hash": "4b3636fc9a4a1f78951201b147e1f7e0da6f30b1a743917f1fea8864828ce81a",
+      "heading": "1.2 既存資産の確認（完全新規でない場合のみ）",
+      "position": 9,
+      "section_id": "DLID-bb83ht7ta7zy"
+    },
+    {
       "content_hash": "517a0d1c762257670456a15063414652cf98532cd8ff3fd84fb7953c5956a10d",
       "heading": "5.4 specs ToC 更新",
       "position": 34,
@@ -132,6 +126,12 @@
       "heading": "システム的 feature の場合: 探索順を厳守",
       "position": 24,
       "section_id": "DLID-pcsskvz2vnr9"
+    },
+    {
+      "content_hash": "537ee4b4cb683e79aa47427b350fbfc4de1c36c15bed6dab447cdd17e30e418e",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "635b22ffd867b351fe0c32653e82676137290a9f343742fda3075593bb8f6263",
@@ -174,12 +174,6 @@
       "heading": "5.3 AI レビュー実施",
       "position": 33,
       "section_id": "DLID-gh2xhsyzw9w7"
-    },
-    {
-      "content_hash": "7f33f1589221726dd9a3c9363e5334ac2f4aec9baa8c7da260d6b7e7d4aa231c",
-      "heading": "1.1 ルール文書の特定（共通）",
-      "position": 8,
-      "section_id": "DLID-xb7et5drwwam"
     },
     {
       "content_hash": "84d24f009879d433337c3f5ba762cb60a2aed01c6f1384cfefae4904be4f87ff",
@@ -272,6 +266,12 @@
       "section_id": "DLID-y3r3w0p2x4xr"
     },
     {
+      "content_hash": "ca41faef20d6cf3687dfecf701735067c93c08d646aa74a873f2988f4f550fe5",
+      "heading": "Phase 1: ルール・既存資産の取得",
+      "position": 7,
+      "section_id": "DLID-b77n03b8e93v"
+    },
+    {
       "content_hash": "cd546653178d5fcfbf266dd6d7926273e2389cb19450024596e5d2d3e8ae9cc6",
       "heading": "一時マーカーの付与",
       "position": 29,
@@ -294,6 +294,12 @@
       "heading": "8. 探索の積み上げ順 [MANDATORY for システム系 feature]",
       "position": 45,
       "section_id": "DLID-6rjb3148m7yh"
+    },
+    {
+      "content_hash": "e01740115359f651275b98ac069bf286c180f843110a53a2de5e620297637286",
+      "heading": "1.1 ルール文書の特定（共通）",
+      "position": 8,
+      "section_id": "DLID-xb7et5drwwam"
     },
     {
       "content_hash": "e408f145882046a56dff15c9799f7a45a14e9fecd880d76cad7f776451e2cf58",
@@ -330,12 +336,6 @@
       "heading": "Phase 4: ドラフトを前提とした議論と仕上げ",
       "position": 17,
       "section_id": "DLID-3m8yprq31gww"
-    },
-    {
-      "content_hash": "f5f4fbe098a8275aaa8cdb7b148c0196d1e16667cee19234ce4f01b79f621085",
-      "heading": "1.2 既存資産の確認（完全新規でない場合のみ）",
-      "position": 9,
-      "section_id": "DLID-bb83ht7ta7zy"
     }
   ]
 }

@@ -15,6 +15,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 | priority | path                                                                                     | doc_type   | 役割                                                                                                                                                                                       |
 | -------- | ---------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | P1       | [plan_principles_spec.md][plan-principles-spec]                                          | principles | タスク粒度 / 受け入れ基準 / 「やるべき内容」記載原則 / 必読のフィールド / 設計の節の指し方 / タスクグループ / 並列実行可能タスク / 暗黙依存 / トレーサビリティ (規範本体 + 重大度カタログ) |
+| P1       | [strategy_principles_spec.md][strategy-principles-spec]                                  | principles | 現行の実装を起点にしているか。新しく作るものに、同じ役割を探した記録があるか (規範本体 + [重大度カタログ][dl-33xp9c])                                                                      |
 | P1       | [additive_development_spec.md][additive-development-spec]                                | principles | 追加開発ワークフロー（旧仕様の置き換え [§2][DLID-rx6fnkscmxnf]、P2 矛盾除外規定の前提）                                                                                                    |
 | P1       | `(query-db-rules: "計画書レビューに関するプロジェクト固有の依存関係・ワークフロー規約")` | rules      | プロジェクト固有の依存関係・ワークフロー規約 (規範本体 + 重大度カタログ、query-db-rules で動的解決)                                                                                        |
 | P1       | 関連設計書・要件定義書 (`.doc_structure.yaml` の doc_type `design` / `requirement`)      | specs      | 計画書が参照する関連設計書・要件定義書 (依存関係ルール、規範本体 + 重大度カタログ)                                                                                                         |
@@ -28,10 +29,11 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 種別ごとに「どの委譲先文書から先に読むか」の順序。規範本体は再掲しない:
 
 1. **P1 ルール合致**: [plan_principles_spec.md][plan-principles-spec] → 関連設計書・要件定義書 → `(query-db-rules: "計画書レビューに関するプロジェクト固有の依存関係・ワークフロー規約")` (プロジェクト固有の依存関係・ワークフロー規約) の順で対象 plan.json と照合する (タスク内容の原則 → 要件・設計との対応 → プロジェクト固有 rules。JSON 構造・必須フィールドは計画書生成 script が保証するため対象外)
+   - **現行の実装との突き合わせ**: タスクが新しく作るものについて、実装戦略書（タスクの `required_files` にある）の記録と現行のコードを読み、同じ役割の実装が無いかを確かめて、[strategy_principles_spec.md][strategy-principles-spec] と照合する
    - **追加 feature 判定**: [計画書の種別判定][DLID-ec9yzsk5466p]に従う。計画書には frontmatter を付与しないため、その欠如を指摘しない
 2. **P2 矛盾・齟齬**: P1 で参照した設計書・要件定義書と target plan.json 内部の間で、同一対象への相反記述 (タスク内容と要件・設計の矛盾、タスク間の依存順序矛盾、タスク内部の自己矛盾等) を突き合わせる (不足・欠落は P2 対象外で P1 ルール照合に委ねる)
    - **追加 feature 除外規定**: target が追加 feature の計画書の場合、旧仕様 (既存の計画書・設計書・要件定義書・コード) との相反記述は **差分宣言として意図的なもの** であり P2 矛盾扱いしない ([additive_development_spec.md §2][DLID-rx6fnkscmxnf]「差分開発の要件定義書・設計書はその対象範囲における現在の仕様であり、旧仕様の記述は置き換わっている」)。P2 対象は target 内部のタスク矛盾・依存順序矛盾、または対応する追加 feature の要件定義書・設計書との矛盾に限定する
-3. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、より少ない要素 (タスク・依存・フェーズ) で同じ目的を達成できる代替案の有無、および倒錯パターン (タスク粒度の過剰分割等) の有無を Yes/No で判定する
+3. **P3 不要な複雑化**: [spec_priorities_spec.md §3][DLID-2sm20c4wkebx] (主目的にしてはいけないもの) / [spec_priorities_spec.md §4][DLID-5qwy79z8q3p1] (倒錯パターン) を参照し、より少ない要素 (タスク・依存・フェーズ) で同じ目的を達成できる代替案の有無、および倒錯パターンの有無を Yes/No で判定する。タスクの過剰分割は、P1 の [plan_principles_spec.md「タスクの粒度」][DLID-r8sd382mhd5n] で照合する
 
 ## 3. 判定ルール DLID-8yw9833k97tn
 
@@ -45,8 +47,11 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [review-priorities-spec]: ../review_priorities_spec.md "ec5d191dc8ed DLID-dcec6pr177c9"
 [DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
 [DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
-[plan-principles-spec]: ../plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
+[DLID-r8sd382mhd5n]: ../plan_principles_spec.md#タスクの粒度-dlid-r8sd382mhd5n "44e5e535b110 DLID-r8sd382mhd5n"
 [DLID-ec9yzsk5466p]: ../plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"
+[strategy-principles-spec]: ../strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
+[dl-33xp9c]: ../strategy_principles_spec.md#重大度カタログ "1f65a0480c69 dl-33xp9c"
 [additive-development-spec]: ../additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
 [DLID-rx6fnkscmxnf]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: ../spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"

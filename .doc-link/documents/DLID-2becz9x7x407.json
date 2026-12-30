@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-2becz9x7x407",
-  "indexed_hash": "fef1c00a9c098e19b86ef9de7ad0cba0278d692c69dc6b4c77f5fbcd1bcea4ed",
+  "indexed_hash": "628860d955304f388be283e262a2bdf944e59ec06350208c43805a3d46dc2235",
   "last_check": {
     "result": "success"
   },
@@ -490,12 +490,6 @@
   ],
   "sections": [
     {
-      "content_hash": "05cb2cb1d2bd71d10e3423902c3bfe33e7441583cbf9eb8c204929bfbe189539",
-      "heading": "4.1 単位を編成して公開し、起動する（UC-01・UC-11・UC-12）",
-      "position": 37,
-      "section_id": "dl-8knp54"
-    },
-    {
       "content_hash": "08ec5a243e1ca8a83b11328442d74eec6d10fc3e47a963f8936cf4d542c59151",
       "heading": "3.4 対象の列挙と持ち分 [CRITICAL]",
       "position": 13,
@@ -508,40 +502,16 @@
       "section_id": "DLID-rzf87y840crn"
     },
     {
-      "content_hash": "11376491bdf6a59059f0c6a615ad979477039ee9eefb7fd02b58bb684bd19602",
-      "heading": "3.15 新設 script の契約",
-      "position": 28,
-      "section_id": "dl-gk2qpt"
-    },
-    {
-      "content_hash": "143ce8384c79693be8898970adb0a42b52374a5b9a66fadeab4354a27da82874",
-      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
-      "position": 11,
-      "section_id": "DLID-jg72kdyjkt0w"
-    },
-    {
-      "content_hash": "18977bdd587eed01b473bfc444534c7bfa635cd4b16ab63e09adbf636a2cc9e0",
-      "heading": "7. 未確定事項",
-      "position": 42,
-      "section_id": "DLID-yp2ztckzznyz"
-    },
-    {
-      "content_hash": "1d765f9d298755cf0454d61d8e1396683f8d42f9d0ca3f8cf7cb199b1d997ce5",
-      "heading": "4. ユースケース設計",
-      "position": 36,
-      "section_id": "DLID-a03tm0nee535"
-    },
-    {
       "content_hash": "20f3c8fe7881ae6987b7fa1ed14cfae6b08dc726c0b0bdb280c396be4c2e4aa2",
       "heading": "3.1 モジュール一覧",
       "position": 9,
       "section_id": "DLID-54tvd1k8rpcv"
     },
     {
-      "content_hash": "2b05bb5e1aa2772332c1ab2ba0edf05076153e6ea66d93681f7c27713c89feaa",
-      "heading": "3.13 単位の編成の規則",
-      "position": 24,
-      "section_id": "dl-cg0n0a"
+      "content_hash": "2b5cf0b974ddda83a70bce5fb0da229501c24a5683e70657161cd21f798084c9",
+      "heading": "3. モジュール設計",
+      "position": 8,
+      "section_id": "DLID-bfqf7jvptv5x"
     },
     {
       "content_hash": "32abf262b4a38df6031d924e36051cfc9b652fb4c0540ce982d233529c3f1b50",
@@ -568,6 +538,12 @@
       "section_id": "DLID-jx92t6xpe44h"
     },
     {
+      "content_hash": "459c7bf701306d7b7178bc0f16f00bb40fd512c570344ebbb9cacf89cd1222a1",
+      "heading": "網羅の検証と公開（M-12）",
+      "position": 29,
+      "section_id": "dl-17tc7p"
+    },
+    {
       "content_hash": "45f817144946b30d7aa2a9927ff05b94671bf39030ee921288b8670679a68eea",
       "heading": "3.3 reviewer と evaluator の結果の扱い",
       "position": 12,
@@ -578,12 +554,6 @@
       "heading": "結果の読み出し（M-20）",
       "position": 30,
       "section_id": "dl-shwqg0"
-    },
-    {
-      "content_hash": "51a63a742e12ce13af98f5d3e3ece1972b2c9edd389eebafdc1eb876e01729fa",
-      "heading": "3.17 設計上の判断",
-      "position": 35,
-      "section_id": "dl-dr3scs"
     },
     {
       "content_hash": "55ec0c82edc105860521829ca5117cfb3612e5eea4573282ba07a8cb599ebe89",
@@ -598,16 +568,16 @@
       "section_id": "DLID-4315gh92dj84"
     },
     {
-      "content_hash": "685b4e4d61438aeaef7755509dcfa6090b654d1713793ca4f2286ffd886f3dcf",
-      "heading": "6. テスト設計",
-      "position": 41,
-      "section_id": "DLID-6cwf3ek56baa"
+      "content_hash": "756a25a2be2ddad613dccd4a0efd54b153c040c9fbca0bcbf87aa53a01fb3898",
+      "heading": "3.2 終端処理の単一出口 [MANDATORY]",
+      "position": 11,
+      "section_id": "DLID-jg72kdyjkt0w"
     },
     {
-      "content_hash": "69e7a36046f8e090988d27218de71de37abea1e0923c47535424d45e84b9d6d4",
-      "heading": "3.6 参照用の文書と規範の持ち込み",
-      "position": 15,
-      "section_id": "DLID-qfxtd2h1zdd5"
+      "content_hash": "7b17088810db13eb32d75d1db43b014c4a3285585d6a3af853c1d763299d3fd2",
+      "heading": "4.1 単位を編成して公開し、起動する（UC-01・UC-11・UC-12）",
+      "position": 37,
+      "section_id": "dl-8knp54"
     },
     {
       "content_hash": "853bc982798f66cdf99d76a42052ea78d153ffaeb07380b04aac3515c17c1c02",
@@ -616,7 +586,7 @@
       "section_id": "DLID-h3q1r0yjyyj6"
     },
     {
-      "content_hash": "8c9fc055848d8c4259ef47b0a0bb36d9f89dfe664e9af63672215d79902db0c3",
+      "content_hash": "89eace29e056a76f3a9be48fafdc40c4f9a23bc3427ace7497cc73ba602b90a4",
       "heading": "文章量の計測（M-02）と基準",
       "position": 33,
       "section_id": "dl-bz1afb"
@@ -634,10 +604,10 @@
       "section_id": "DLID-3xy9rwpkdrkp"
     },
     {
-      "content_hash": "93351f9540a8f9f4ed50297430ca38a82caed7dafafa3f30a400e563fe52e95e",
-      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
+      "content_hash": "9aaadae2730ce1ea718383d21ba1fc52272a06fe44af060b2f1bf4bc9c32447c",
+      "heading": "6. テスト設計",
+      "position": 41,
+      "section_id": "DLID-6cwf3ek56baa"
     },
     {
       "content_hash": "a942c970d3b347c076d28681948ead788c5dd8b80298f5b8badb19bc0d1ad872",
@@ -646,22 +616,34 @@
       "section_id": "DLID-1b971y195s0m"
     },
     {
+      "content_hash": "a9b8bd1b9aff29620ecb553c11c52d6588830f4163907771603dae430134ab59",
+      "heading": "7. 未確定事項",
+      "position": 42,
+      "section_id": "DLID-yp2ztckzznyz"
+    },
+    {
+      "content_hash": "abd8a2b2ba30374d1bdd06a23c24084cb7cc8a6651f7b0ad07ba4585b0c34623",
+      "heading": "4. ユースケース設計",
+      "position": 36,
+      "section_id": "DLID-a03tm0nee535"
+    },
+    {
+      "content_hash": "ade41380f873dbe34a9311fbb11f3d1849e7ae27bd60489985b460830d2e98fc",
+      "heading": "共有データ",
+      "position": 27,
+      "section_id": "dl-adj1d2"
+    },
+    {
+      "content_hash": "ae84257698f8a036d9628dfdb7339edde4926fe0b7e76508a86fee2bfb545a37",
+      "heading": "3.6 参照用の文書と規範の持ち込み",
+      "position": 15,
+      "section_id": "DLID-qfxtd2h1zdd5"
+    },
+    {
       "content_hash": "b0a9a520e11f15d06971dc1febda536d35fc1131f4626d17ab12f470c918628c",
       "heading": "3.1.1 base ブランチの受け渡し [CRITICAL]",
       "position": 10,
       "section_id": "DLID-scgn267vyecg"
-    },
-    {
-      "content_hash": "b22eadc8ca61faeb52385ef1ea6e135494259493128f47670af67f6f8efb756c",
-      "heading": "3.14 単位の一覧と共有データ",
-      "position": 25,
-      "section_id": "dl-xsvf1x"
-    },
-    {
-      "content_hash": "b4c63b0e3bd382f39d52fd70d2d7dde17feefeb2964bd8c8768d12192b4ce08a",
-      "heading": "共有データ",
-      "position": 27,
-      "section_id": "dl-adj1d2"
     },
     {
       "content_hash": "b7440f0e8c242ec78687fe1e655ed9b5ef39984dbb8c09d81fef9579c31c783d",
@@ -680,6 +662,12 @@
       "heading": "共通の約束",
       "position": 26,
       "section_id": "dl-hjf9m0"
+    },
+    {
+      "content_hash": "c88cf67be5077b7d74c17e16ac75e09e68e7090790a73e650bac6da6037416c2",
+      "heading": "3.14 単位の一覧と共有データ",
+      "position": 25,
+      "section_id": "dl-xsvf1x"
     },
     {
       "content_hash": "c8d2bbb49dbb3c9b6c101bc9a8ade71a9a4bec67e6eb7e692db9f371ee24558e",
@@ -706,10 +694,10 @@
       "section_id": "dl-ayw79p"
     },
     {
-      "content_hash": "cbf42c33bc5f772eda75fcbea151c1e37f0e6ba2b24374e0e605743bbd5e833d",
-      "heading": "3. モジュール設計",
-      "position": 8,
-      "section_id": "DLID-bfqf7jvptv5x"
+      "content_hash": "d7e6231c0d6bb95e1be3e816504f257904afd8350de0b5f866b94d6bfbb0f2f1",
+      "heading": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
     },
     {
       "content_hash": "ea806628fa9de8247e1557928cdc0e8cc468dec3aa1f1ca2bbc938118cab90ca",
@@ -718,10 +706,22 @@
       "section_id": "DLID-9pjrcgdmq9az"
     },
     {
-      "content_hash": "f2e2535b8097e285ff6d8bdc13f4fa06b53efdc94ed761abc4f4b0b7ac1bbb27",
-      "heading": "網羅の検証と公開（M-12）",
-      "position": 29,
-      "section_id": "dl-17tc7p"
+      "content_hash": "eb8723cf80a110d4541135d32bd95f6d02bdea191b004a1f73191d99750a1a74",
+      "heading": "3.15 新設 script の契約",
+      "position": 28,
+      "section_id": "dl-gk2qpt"
+    },
+    {
+      "content_hash": "f17e07550cc9624f16c191b241b88134eb479664ee19a5926eed10ce68f9ab55",
+      "heading": "3.13 単位の編成の規則",
+      "position": 24,
+      "section_id": "dl-cg0n0a"
+    },
+    {
+      "content_hash": "f552de454913428dc4c87dc14bfcce89c00b88d6ff320c21561f64072fac76b7",
+      "heading": "3.17 設計上の判断",
+      "position": 35,
+      "section_id": "dl-dr3scs"
     },
     {
       "content_hash": "fa28a57f1e50642a8c7a277011736df7dc8f369fb765cdb6be1ee57bd6ee0de4",

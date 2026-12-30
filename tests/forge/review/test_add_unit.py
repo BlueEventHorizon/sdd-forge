@@ -2,7 +2,8 @@
 """add_unit.py の契約テスト（DES-066 §3.15・§6）。
 
 - unit_index を 1 から連番で振り、下書きの末尾へ足す。既存の単位は変えない
-- 公開済み・下書きが無い・相対パス・実在しないファイル・owned が空・owned と references の重なり・
+- 参照は DLID（--reference-ids）で持ち、重複を除いて順を保つ。パスで指す参照は受け付けない
+- 公開済み・下書きが無い・相対パス・実在しないファイル・owned が空・DLID 1 つでない値・
   不正な roster_id を exit 1 で拒み、拒んだとき下書きが変わらない
 """
 
@@ -45,10 +46,10 @@ class AddUnitTest(unittest.TestCase):
     def tearDown(self):
         self._tmp.cleanup()
 
-    def add(self, owned, references=None, rid=None):
+    def add(self, owned, reference_ids=None, rid=None):
         args = [str(self.root), rid if rid is not None else self.rid, "--owned", *owned]
-        if references is not None:
-            args += ["--references", *references]
+        if reference_ids is not None:
+            args += ["--reference-ids", *reference_ids]
         return run(ADD, *args)
 
     def draft_text(self):
@@ -63,24 +64,55 @@ class AddUnitTest(unittest.TestCase):
     def test_assigns_sequential_unit_index_and_appends(self):
         self.assertEqual(self.add([self.files[0]]), (0, {"unit_index": 1}))
         self.assertEqual(
-            self.add([self.files[1]], [self.files[2]]), (0, {"unit_index": 2})
+            self.add([self.files[1]], ["dl-sec001"]), (0, {"unit_index": 2})
         )
         self.assertEqual(
             json.loads(self.draft_text()),
             {
                 "units": [
-                    {"unit_index": 1, "owned": [self.files[0]], "references": []},
+                    {
+                        "unit_index": 1,
+                        "owned": [self.files[0]],
+                        "reference_ids": [],
+                    },
                     {
                         "unit_index": 2,
                         "owned": [self.files[1]],
-                        "references": [self.files[2]],
+                        "reference_ids": ["dl-sec001"],
                     },
                 ]
             },
         )
 
+    def test_reference_ids_are_kept_in_order_without_duplicates(self):
+        self.assertEqual(
+            self.add([self.files[0]], ["dl-sec002", "DLID-doc0001", "dl-sec002"]),
+            (0, {"unit_index": 1}),
+        )
+        unit = json.loads(self.draft_text())["units"][0]
+        self.assertNotIn("references", unit)
+        self.assertEqual(unit["reference_ids"], ["dl-sec002", "DLID-doc0001"])
+
+    def test_path_references_option_is_not_accepted(self):
+        code, _ = run(
+            ADD,
+            str(self.root),
+            self.rid,
+            "--owned",
+            self.files[0],
+            "--references",
+            self.files[2],
+        )
+        self.assertEqual(code, 2)
+
+    def test_rejects_reference_id_that_is_not_one_token(self):
+        for value in ("", " dl-sec001", "dl-sec001 dl-sec002"):
+            with self.subTest(value=value):
+                before = self.draft_text()
+                self.assert_rejected(self.add([self.files[0]], [value]), before)
+
     def test_existing_units_are_unchanged(self):
-        self.add([self.files[0]], [self.files[2]])
+        self.add([self.files[0]], ["dl-sec001"])
         first = json.loads(self.draft_text())["units"][0]
         self.add([self.files[1]])
         self.assertEqual(json.loads(self.draft_text())["units"][0], first)
@@ -118,19 +150,9 @@ class AddUnitTest(unittest.TestCase):
         before = self.draft_text()
         self.assert_rejected(self.add(["a.md"]), before)
 
-    def test_rejects_relative_reference(self):
-        before = self.draft_text()
-        self.assert_rejected(self.add([self.files[0]], ["b.md"]), before)
-
     def test_rejects_nonexistent_owned(self):
         before = self.draft_text()
         self.assert_rejected(self.add([str(self.root / "none.md")]), before)
-
-    def test_rejects_nonexistent_reference(self):
-        before = self.draft_text()
-        self.assert_rejected(
-            self.add([self.files[0]], [str(self.root / "none.md")]), before
-        )
 
     def test_rejects_directory_as_owned(self):
         before = self.draft_text()
@@ -139,18 +161,6 @@ class AddUnitTest(unittest.TestCase):
     def test_rejects_empty_owned(self):
         before = self.draft_text()
         self.assert_rejected(self.add([]), before)
-
-    def test_rejects_owned_references_overlap(self):
-        before = self.draft_text()
-        self.assert_rejected(
-            self.add([self.files[0], self.files[1]], [self.files[1]]), before
-        )
-
-    def test_rejects_overlap_after_normalization(self):
-        before = self.draft_text()
-        messy = str(self.root / "sub" / ".." / "b.md")
-        (self.root / "sub").mkdir()
-        self.assert_rejected(self.add([self.files[1]], [messy]), before)
 
     def test_rejects_roster_id_with_separator_dot_or_empty(self):
         for bad in ("a/b", "a\\b", ".", "..", "", "../x"):

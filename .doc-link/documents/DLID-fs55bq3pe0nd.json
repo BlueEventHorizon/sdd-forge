@@ -1,18 +1,91 @@
 {
   "doc_link_id": "DLID-fs55bq3pe0nd",
-  "indexed_hash": "7536a7e3b826d041b1d8f9d6d040463feb79ad8b8d82becc4bc9c46a25ea8167",
+  "indexed_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/common/adr/ADR-089_common.md",
-  "references": [],
-  "sections": [
+  "references": [
     {
-      "content_hash": "12d2ca5fdf755b419d7a891cfb7241b309a3a3cd84f646b72f8c58f9caf052c2",
-      "heading": "ADR-089 common の決定記録",
-      "position": 0,
-      "section_id": "DLID-nv2zmf60frbp"
+      "check": {
+        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
+        "result": "match",
+        "scope": "docs/specs/agent-review/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md#22-agent-定義-dlid-82ad5ghtp1b3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-rzp2zxe38068",
+      "target_section_id": "DLID-82ad5ghtp1b3"
     },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#query-の実行-dlid-0s750xdjzg2m",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-0s750xdjzg2m"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "result": "match",
+        "scope": "docs/specs/forge/design"
+      },
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "../../forge/design/DES-066_review_body_design.md#文章量の計測m-02と基準-dl-bz1afb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-2becz9x7x407",
+      "target_section_id": "dl-bz1afb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-mtw257"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#分割検索統合は本体の責務である-dl-qavcdy",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-qavcdy"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "result": "match",
+        "scope": "docs/specs/review/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5vrs9fnet7de",
+      "target_section_id": "dl-1stdzw"
+    }
+  ],
+  "sections": [
     {
       "content_hash": "14c019efe5ea01e967b6ff5a43e963fe9914deef8c82a496f04401ea0168f463",
       "heading": "1.2 決定",
@@ -24,6 +97,18 @@
       "heading": "1.4 影響",
       "position": 5,
       "section_id": "DLID-pd72g3f1feaf"
+    },
+    {
+      "content_hash": "3d544db07953cc0261454ccaea1e3b66ed9414eaa37ca49b6105f5e4a60e8eee",
+      "heading": "3.4 影響",
+      "position": 15,
+      "section_id": "dl-fbbx8h"
+    },
+    {
+      "content_hash": "407738702ac0ef1f899ffb46f0d7ae852d57d927bc4bf360cfade1f0fd4f8b45",
+      "heading": "ADR-089 common の決定記録",
+      "position": 0,
+      "section_id": "DLID-nv2zmf60frbp"
     },
     {
       "content_hash": "4913eb20d2bec8f6be492985358c75679f08c9e596bad6f130bc2d9112123b6b",
@@ -38,6 +123,18 @@
       "section_id": "DLID-04rr1fx6gpxy"
     },
     {
+      "content_hash": "6acc3a34a91c1c4f039aca72d9b1a17f4a575702ef550469ff825dab547b6f66",
+      "heading": "2. 公開直後の版を取り込まない設定を、コマンドのオプションではなくメタデータに宣言する",
+      "position": 6,
+      "section_id": "DLID-75yc09hr0yy9"
+    },
+    {
+      "content_hash": "6debb389f2d434214068a4af6e070b6ac5473991a0290bd2a42ee75536839e04",
+      "heading": "3.2 決定",
+      "position": 13,
+      "section_id": "dl-pej3hg"
+    },
+    {
       "content_hash": "7a2f87269a0e2598204075b6c5e1ca28ae85fd57ab98c67edd3a9e89791343b9",
       "heading": "2.3 検討した代替案",
       "position": 9,
@@ -50,10 +147,22 @@
       "section_id": "DLID-ma8b6egrge4f"
     },
     {
-      "content_hash": "7f9813a87804d7997df23afaab9e5ddc78848f9c107e24e7d27d67da5e156727",
-      "heading": "2. 公開直後の版を取り込まない設定を、コマンドのオプションではなくメタデータに宣言する",
-      "position": 6,
-      "section_id": "DLID-75yc09hr0yy9"
+      "content_hash": "7c1c6d6dfaa7e4d8da74cbbefeba92099685f0965e85873f93d03bf4cbf5ada5",
+      "heading": "3. 検索結果とレビューの参照用の文書を、パスではなく DLID（セクション単位）で運ぶ",
+      "position": 11,
+      "section_id": "dl-sp7eca"
+    },
+    {
+      "content_hash": "8b5c617ac3005d9a28a912f52b368407b77124917c6bd0215850ebb1938dd0ad",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "DLID-1rkmq4twnf1g"
+    },
+    {
+      "content_hash": "91c8499b464dfa16081eadb24c59cc8bf6151241e82e112f1bc3514ec5a4a534",
+      "heading": "3.3 検討した代替案",
+      "position": 14,
+      "section_id": "dl-4mw2z7"
     },
     {
       "content_hash": "96f60e5c98d24c922df20e3dc40c9092ffe5a4127a818a42fa10eecf3f28b3ec",
@@ -68,10 +177,10 @@
       "section_id": "DLID-fd0g69jwt6m5"
     },
     {
-      "content_hash": "c8df267b88648676c85c2f60831490b590a327740482b506d90baf45ea2d5a4a",
-      "heading": "2.4 影響",
-      "position": 10,
-      "section_id": "DLID-1rkmq4twnf1g"
+      "content_hash": "f7cc352dfe54d993fe1ecebf4990d79edcf4a21936ace89fd1b7195722bb018c",
+      "heading": "3.1 コンテキスト",
+      "position": 12,
+      "section_id": "dl-henc0w"
     }
   ]
 }

@@ -1,40 +1,36 @@
 {
-  "applied_hash": "f2bdbf8748880d33280261cf17179015d772d16ddf8d90b2e62b1f7e2adeb32a",
-  "content_hash": "f2bdbf8748880d33280261cf17179015d772d16ddf8d90b2e62b1f7e2adeb32a",
+  "applied_hash": "c8f9cf112bb19674efb5d0b24e59f1a93aea6acdb98761c70342dfb9ca996096",
+  "content_hash": "c8f9cf112bb19674efb5d0b24e59f1a93aea6acdb98761c70342dfb9ca996096",
   "doc_link_id": "DLID-mzeyx39mfryw",
   "keywords": [
     "evaluator",
-    "評価",
+    "独立評価",
     "メタ観点",
     "disposition",
+    "evaluate_result.json",
     "finding_id",
     "evaluator_add_evaluation",
-    "seal_result.py",
-    "本体の吟味",
-    "consult",
-    "ラウンド"
+    "count_actionable.py",
+    "advance_round.py",
+    "consult"
   ],
-  "purpose": "evaluator が所見を独立に評価して評価を書くまでと、本体が所見・評価を吟味してラウンドを進め終えるまで（S10〜S20）の設計を定め、実装とテストの基準にする。",
+  "purpose": "evaluator が評価を書くまでと、本体が所見・評価を吟味し、ラウンドを進めて終えるまで（S10〜S20）の設計を定める。",
   "summary": [
-    "reviewer と共通の仕組みと、evaluator が異なる入力・作業・出力の 3 点",
-    "S10〜S20 のシーケンスとエラーフロー、本体・evaluator・JSON・script のクラス図",
-    "evaluator の定義が持つもの、依頼と所見の入力、対象のすべてを読み所見を判定する作業",
-    "5 つのメタ観点が評価に現れる形と、新規指摘（--new）の扱い",
-    "reason の書き方、severity・basis・confidence・fix_confident の付け方",
-    "本体の仕事（読み出し・吟味・提示・終端判断・次のラウンド・削除）の判断内容",
-    "consult の暫定措置（agenda を使わず状態を会話コンテキストに持つ）",
-    "評価の結果 evaluate_result.json の構造と、所見と評価の関係の保証、finding_id の採番",
-    "evaluator のラッパー、append_result.py・seal_result.py・count_actionable.py など script の契約",
-    "テスト設計と未確定事項 TBD-001"
+    "evaluator は reviewer と同じ仕組みで動き、入力に所見が加わり、所見の当否判定と見落としの新規指摘を行い、所見と 1 対 1 に対応しない評価を出力する",
+    "evaluator の区間、本体の吟味・終端判断、ラウンド進行、保持物削除のシーケンスとクラス図",
+    "evaluator の定義が持つ項目、5 つのメタ観点の評価への写り方、disposition・severity・basis・confidence・fix_confident の付け方",
+    "本体の仕事。resolve_units.py・advance_units.py・delete_units.py の呼び出し、失敗時の扱い、評価単位の提示、終端判断",
+    "consult の暫定措置。agenda への記録を行わず、提示に必要な状態を会話コンテキストに保持する",
+    "評価の結果 evaluate_result.json の構造と、evaluator の新規指摘を含む finding_id の採番",
+    "evaluator_resolve_inputs.py・evaluator_add_evaluation.py・evaluator_finish.py や count_actionable.py などの script の引数・動作・エラー",
+    "評価に関わる単体・契約・lint・統合のテスト設計と、メタ観点の実効性が未検証である未確定事項"
   ],
   "tasks": [
-    "evaluator.md の作成・改訂",
-    "review SKILL の本体の吟味・終端判断・ラウンド進行の実装",
-    "evaluator_* ラッパーと評価に関わる script の実装・修正",
-    "評価の JSON（evaluate_result.json）の構造変更",
-    "evaluator と本体の定義の契約テスト・lint の作成",
-    "レビュー機構の設計レビュー",
-    "finding_id の採番の変更"
+    "evaluator の定義 evaluator.md の作成・改修",
+    "review SKILL の本体による所見・評価の吟味、提示、終端判断の手順の実装・変更",
+    "評価の書き出し・封緘・件数集計・ラウンド進行・削除の script の実装・改修",
+    "評価に関わる script と定義のテストの作成・変更",
+    "consult の暫定措置の確認・見直し"
   ],
   "title": "DES-083 evaluator の独立評価とメタ観点 設計書"
 }

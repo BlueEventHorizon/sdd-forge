@@ -11,6 +11,11 @@
 - ``review_request.json`` — 依頼。単位（``review_id``）に 1 つ
 - ``1/`` — ラウンド 1 の置き場。所見の結果はここへ置かれる（本 script は空の置き場だけを作る）
 
+参照は、DLID（``--reference-ids`` → ``reference_ids``。文書 ID かセクション ID）で載せる。パスで
+指す参照は受け付けない。DLID が指す先は、読む主体が読む時点で ``/forge:resolve-db-ids`` で解決する
+（依頼にはパスも行の範囲も載せない。依頼を変えずに、ラウンドの間に文書が変わっても範囲がずれない
+ためである）。
+
 ``focus`` / ``scope`` は、本体が Write ツールで書いたファイル（``--focus-file`` /
 ``--scope-file``）から、内容を加工せずに取り込む。この 2 つのファイルは、成功時にも失敗時にも
 削除しない。
@@ -27,14 +32,13 @@
 
 Usage:
     python3 publish_request.py PROJECT_ROOT \\
-        --paths P [P ...] [--references R [R ...]] [--focus-file F] [--scope-file S]
+        --paths P [P ...] [--reference-ids ID [ID ...]] [--focus-file F] [--scope-file S]
 
     ``--paths`` は 1 つ以上を、渡した順に ``targets`` へ並べる。対象は本体が列挙したファイルであり、
     差分やブランチの指定は依頼に載せない。
 """
 
 import argparse
-import os
 import shutil
 import sys
 import uuid
@@ -60,14 +64,6 @@ def _read_text_as_is(path):
     return Path(path).read_bytes().decode("utf-8")
 
 
-def _dedup_references(references):
-    """正規化して重複を除く。最初に現れた順序を保つ。"""
-    seen = {}
-    for ref in references:
-        seen.setdefault(os.path.normpath(ref), None)
-    return list(seen)
-
-
 def _validate(args):
     """入力の誤りを理由の一覧で返す。無ければ空配列。"""
     errors = []
@@ -77,9 +73,9 @@ def _validate(args):
         bad = review_common.non_absolute(target["paths"])
         if bad:
             errors.append(f"--paths は絶対パスで渡してください: {', '.join(bad)}")
-    bad_refs = review_common.non_absolute(args.references or [])
-    if bad_refs:
-        errors.append(f"--references は絶対パスで渡してください: {', '.join(bad_refs)}")
+    for value in args.reference_ids or []:
+        if not value or value != value.strip() or len(value.split()) != 1:
+            errors.append(f"--reference-ids の値が DLID 1 つではありません: {value!r}")
     return errors
 
 
@@ -114,8 +110,8 @@ def cmd_publish(args):
             request[key] = _read_text_as_is(file_path)
         except (OSError, ValueError) as exc:
             return review_common.error(f"入力ファイルを読めません: {file_path}: {exc}")
-    if args.references:
-        request["references"] = _dedup_references(args.references)
+    if args.reference_ids:
+        request["reference_ids"] = list(dict.fromkeys(args.reference_ids))
 
     review_dir = None
     try:
@@ -138,7 +134,7 @@ def build_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("project_root")
     parser.add_argument("--paths", nargs="+", action=_TargetAction, dest="targets")
-    parser.add_argument("--references", nargs="+", action="extend")
+    parser.add_argument("--reference-ids", nargs="+", action="extend")
     parser.add_argument("--focus-file")
     parser.add_argument("--scope-file")
     return parser

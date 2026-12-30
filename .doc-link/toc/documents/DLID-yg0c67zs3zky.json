@@ -1,40 +1,38 @@
 {
-  "applied_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
-  "content_hash": "f9681c78a5c593b049a48a16be57cd9503a9feae5e038fd7e269a71dc3a3fb9d",
+  "applied_hash": "21e279650d88080cb9c2e614cc686c79ac13b191d2bb2d80bdc447fd9388a420",
+  "content_hash": "21e279650d88080cb9c2e614cc686c79ac13b191d2bb2d80bdc447fd9388a420",
   "doc_link_id": "DLID-yg0c67zs3zky",
   "keywords": [
     "レビューポリシー",
     "/forge:review",
     "優先度体系",
-    "criteria",
-    "対象軸",
+    "review_criteria",
     "介入軸",
-    "--auto",
-    "確信",
-    "backend",
-    "reviewer / evaluator"
+    "対象軸",
+    "レビューバックエンド",
+    "evaluator",
+    "重大度カタログ",
+    "重点観点"
   ],
-  "purpose": "forge の /forge:review が従うレビューポリシーの要件を定める。観点の優先度体系、対象軸・介入軸・バックエンド軸、確信による自動修正の可否、規定が無くても実在する問題を指摘する扱いを示す。",
+  "purpose": "forge の /forge:review が従うレビューポリシーの要件を定め、判断基準の置き場所、観点の優先度、対象指定・介入・バックエンドなどの軸、所見評価の扱いを規定する",
   "summary": [
-    "背景と思想転換: 過剰提案・二重検出を避け、明確になった基準は文書で共有し、残りは reviewer と evaluator の判断に任せる",
-    "レビュー結果は気づきであり指示ではない。採否は本体が決め、品質は入力の適正さで担保する",
-    "観点の優先度体系 P1 ルール合致・P2 矛盾齟齬・P3 不要な複雑化と、criteria の固定 3 セクション構造",
-    "対象軸（--diff / --branch / --files / --dirs）と、本体が script で列挙して持ち分として渡す仕組み",
-    "介入軸（--interactive / --auto）と、確信（✅ / ☑️ / 無印）が自動修正の可否を決める規則",
-    "重点観点（--focus）・到達目標（--scope）・規範の持ち込み（--project-rules / --project-specs）",
-    "レビューバックエンド軸（--backend）、解決順、可用性検査、入出力契約、失敗の扱い",
-    "全所見の自己検証と、evaluator による独立評価・全所見が評価に紐づく機械的保証",
-    "文書参照の恒久観点化、forge 内蔵ルールのフォールバック、規定が無くても実在する問題を指摘として扱う規定",
-    "適用対象の一覧と未確定事項（TBD-1302〜TBD-1304）"
+    "レビュー観点は P1 ルール合致・P2 矛盾・齟齬・P3 不要な複雑化の 3 つで、規定が無くても対象に実在する問題は指摘として扱う",
+    "判断基準は principles 側に置き、review_criteria_*.md は固有 perspective と判断を持たず SSOT参照・チェック順・判定ルールの 3 セクション固定とする",
+    "レビュー結果は気づきであり指示ではなく、採否は本体が吟味して決め、重大度は提示順の材料にとどまる",
+    "対象軸 --diff / --branch / --files / --dirs は相互排他で、本体が script で対象を列挙し持ち分に分けて reviewer に渡す",
+    "介入軸は --interactive (デフォルト) と --auto で、--auto は確信のある所見だけを確認なしに修正する",
+    "重点観点 --focus、到達目標 --scope、規範の持ち込み --project-rules / --project-specs の任意の軸を定める",
+    "--backend による実行主体の切り替え、解決順と fail closed、可用性検査、retains_context の宣言を定め、現在の候補は agent-review のみとする",
+    "所見は reviewer の自己検証と別主体の evaluator による独立評価を経て、全所見が評価に紐づくことを機械的に保証する",
+    "文書参照の記法を恒久観点とし、プロジェクトルールが不足する場合は forge_anti_patterns.md などの内蔵ルールをフォールバックにする"
   ],
   "tasks": [
-    "/forge:review の SKILL.md・script の設計や改修",
-    "reviewer・evaluator の定義の作成・修正",
-    "review_criteria_*.md の作成・修正・レビュー",
-    "レビュー観点・重大度の判断基準の確認",
-    "レビューバックエンドの追加・解決順の変更",
-    "review_priorities_spec.md や principles 文書の拡充",
-    "レビュー関連の要件・設計書の作成とレビュー"
+    "/forge:review の SKILL.md やフラグ・引数の設計と改修",
+    "reviewer・evaluator の定義の変更",
+    "review_criteria_*.md や principles の重大度カタログ・グレーゾーン許容範囲の整備",
+    "レビューバックエンドの追加・解決順・可用性検査の設計",
+    "レビュー対象の列挙、持ち分への分割、依頼の公開 script の実装",
+    "所見の採否、重大度、確信、自動修正の扱いの判断"
   ],
   "title": "REQ-013 レビューポリシー要件"
 }

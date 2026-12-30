@@ -54,7 +54,7 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 - カスタム Agent `reviewer` の定義を解決できる
 - `reviewer` が read-only のツール制約と役割指示を持つ
-- `reviewer` が呼ぶ script と読む文書が、プラグイン内に存在する
+- `reviewer` が呼ぶ script・Skill と読む文書が、プラグイン内に存在する
 
 全条件を満たす場合だけ利用可能と返し、あわせて `retains_context` が `false` であることを申告する。不足がある場合は、条件ごとに利用者が読める説明を返し、Agent を起動しない。
 
@@ -79,8 +79,8 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 ## 5. 受け入れ基準 DLID-7h61zq90ga5t
 
 1. 連続する 2 ラウンドで異なる `reviewer` Agent が起動され、Agent セッションが再利用されない
-2. `reviewer` の役割定義が、成果物の変更・他の実行主体の起動・外部への書き込みを禁じており、`reviewer` が利用できるツールに編集専用の手段と他の実行主体を起動する手段が含まれていない
-3. 可用性検査が `reviewer` の定義、read-only の役割指示、`reviewer` が呼ぶ script と読む文書が**意図どおり書かれ、揃っていること**を副作用なく確認し、不足を条件ごとに返す
+2. `reviewer` の役割定義が、成果物の変更・他の実行主体の起動・外部への書き込みを禁じており、`reviewer` が利用できるツールに編集専用の手段と他の実行主体を起動する手段が含まれていない。依頼が DLID で指す参照用の文書の位置を得るための Skill（識別子の解決と、その手順が呼ぶ Skill）の起動は、他の実行主体の起動に当たらず、許可する。それ以外の Skill の起動は、役割定義が禁じる
+3. 可用性検査が `reviewer` の定義、read-only の役割指示、`reviewer` が呼ぶ script・Skill と読む文書が**意図どおり書かれ、揃っていること**を副作用なく確認し、不足を条件ごとに返す
 4. `retains_context` が `false` と申告される
 5. 可用性検査の後に DB、履歴ファイル、常駐セッションが作成されていない
 
@@ -88,6 +88,6 @@ reviewer の起動と所見の受け渡しは、レビュー本体が直接行�
 
 なし。
 
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
 [DLID-rg6pyvdzt9z1]: ../../forge/requirements/REQ-013_review_policy.md#レビューバックエンド軸backend-dlid-rg6pyvdzt9z1 "46a1816aec77 DLID-rg6pyvdzt9z1"
 [DLID-tgyfygv11b5m]: ../../review/requirements/REQ-029_review_exchange.md#入力は-review_id-と-round_number-で受け渡す-mandatory-dlid-tgyfygv11b5m "cb355e84630c DLID-tgyfygv11b5m"

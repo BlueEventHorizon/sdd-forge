@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-rx0jy7wbtg59",
-  "indexed_hash": "9ddaddbe3c653174d2645d5e0ebef5f127aa669a317f39bde1b804488d4fa768",
+  "indexed_hash": "b38ea94c4ee98b8d7311b19597810fdd6ed91e781408c927e4cad7fe3e2f96e1",
   "last_check": {
     "result": "success"
   },
@@ -92,12 +92,6 @@
       "section_id": "DLID-5dyepk3gj9zh"
     },
     {
-      "content_hash": "334d700519bbd1335404bac123f409f89f5e3fe331ad04d38aa7a54895447b8b",
-      "heading": "Phase 1: 要件の読み込み",
-      "position": 7,
-      "section_id": "DLID-r41ek9c27snr"
-    },
-    {
       "content_hash": "3b6b003f66ce27e344107900a3c348fb51ec6b9ca55f365191edffdf0955edf3",
       "heading": "4.2 コンポーネントの命名",
       "position": 39,
@@ -108,12 +102,6 @@
       "heading": "対話の基本原則",
       "position": 60,
       "section_id": "DLID-1p0vnbmtygdj"
-    },
-    {
-      "content_hash": "42f973c9dbd16dd12b3e29dfd0546fcd4d505d609e6f0e5a556b478848658f73",
-      "heading": "1.4 ルール文書の取得",
-      "position": 11,
-      "section_id": "DLID-3xpk52fkcphn"
     },
     {
       "content_hash": "44da935555fb6be1d48cbf361110ae93b0bb90d2ae774a6714e80a2dfeafc90a",
@@ -168,6 +156,12 @@
       "heading": "5.2 Dieter Rams チェック",
       "position": 48,
       "section_id": "DLID-z0n35rm2mv86"
+    },
+    {
+      "content_hash": "644b6587a517593620f44357c1314431464ed931f75bb056bcd4991e30dd48c1",
+      "heading": "UX/UI デザイン創造ワークフロー",
+      "position": 0,
+      "section_id": "DLID-am88frpvnh5j"
     },
     {
       "content_hash": "646f582fbfa20024a073bd43d860055d5628df50f80dd06cc1eb9f7f5e5fb0ca",
@@ -266,6 +260,12 @@
       "section_id": "DLID-57sqyjndqcn5"
     },
     {
+      "content_hash": "a57a493fc32e7191012b431de20e4ddfce95028e109c98a6b9e22b3aca1d084a",
+      "heading": "1.4 ルール文書の取得",
+      "position": 11,
+      "section_id": "DLID-3xpk52fkcphn"
+    },
+    {
       "content_hash": "a980de23a0de6b7baacdf11fdf080880810daa6a89b165aeeea7f466c22f2b96",
       "heading": "2.0.5 参照画像ディレクトリの扱い（任意）",
       "position": 17,
@@ -326,6 +326,12 @@
       "section_id": "DLID-eggc7g6db33h"
     },
     {
+      "content_hash": "c9a369bfb3d90ee49a1b1770ce4369111767367815e943e28d24772dbf2d38b6",
+      "heading": "Phase 1: 要件の読み込み",
+      "position": 7,
+      "section_id": "DLID-r41ek9c27snr"
+    },
+    {
       "content_hash": "ca723178cfba2a63506df1edeb44e5205c35af8c5b9ac6d7aab6ce153b2ed3d5",
       "heading": "Semantic Colors",
       "position": 28,
@@ -372,12 +378,6 @@
       "heading": "iOS 固有の状態",
       "position": 41,
       "section_id": "DLID-5vd18j1r81c8"
-    },
-    {
-      "content_hash": "e44730ba41c4ac08aa5cc190fa6342e5b0c5d0c3eee29ca8cf7b4847792828ca",
-      "heading": "UX/UI デザイン創造ワークフロー",
-      "position": 0,
-      "section_id": "DLID-am88frpvnh5j"
     },
     {
       "content_hash": "e742c96eb57b65e62ada76b2be7a65f7b92ad72457c39cefdc3ed829399284ba",

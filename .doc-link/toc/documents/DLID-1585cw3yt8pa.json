@@ -1,36 +1,35 @@
 {
-  "applied_hash": "fbe6842a4ed699bbebf3ff0c965d1088938e96ad6d707bf929a9ec41fdb6b9f5",
-  "content_hash": "fbe6842a4ed699bbebf3ff0c965d1088938e96ad6d707bf929a9ec41fdb6b9f5",
+  "applied_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
+  "content_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
   "doc_link_id": "DLID-1585cw3yt8pa",
   "keywords": [
     "start-plan",
-    "計画書",
+    "計画書作成",
     "実装戦略",
-    "plan-strategist",
-    "strategy_exchange",
-    "タスク抽出",
-    "完全性チェック",
-    "トレーサビリティ"
+    "タスク分割",
+    "タスク粒度",
+    "check_strategy_survey",
+    "write_plan.py",
+    "trace_links.py",
+    "design_section_ids",
+    "オーケストレータ"
   ],
-  "purpose": "`/forge:start-plan` が設計書から実装戦略を策定し、タスクを抽出して計画書を作成するまでのワークフロー、Agent への委譲と受け渡し、各フェーズの手順と設計原則を定める設計書。",
+  "purpose": "設計書から実装戦略を策定し、タスクを抽出して計画書を作成するオーケストレータスキル /forge:start-plan のワークフローと設計原則を定める。",
   "summary": [
-    "`/forge:start-plan` の概要と、`forge:plan-strategist` および `/forge:review` への委譲",
-    "`plugins/forge/scripts/plan/strategy_exchange.py` の `open`・`request-path`・`finish`・`check` による Agent との受け渡し",
-    "依頼 `{feature}_strategy_request.json` と戦略書 `{feature}_strategy.md` の識別値・置き場・片付け",
-    "全体のフローチャート（前提確認から commit まで）",
-    "Phase 1 のコンテキスト収集と Phase 2 の文書読み込み（追加開発の判定、関連する既存の仕様書の検索）",
-    "Phase 3 の実装戦略の策定と、ユーザー承認の取得",
-    "Phase 4 の計画書作成（`required_files`・`required_documents`、タスク粒度、完全性チェック）",
-    "Phase 5 の AI レビューと完了処理（`/forge:update-db-specs`、`/anvil:commit`）",
-    "設計原則（Agent 実行単位のタスク分割、トレーサビリティ、更新モードの既存資産確認）"
+    "/forge:start-plan は文書取得、実装戦略策定、タスク抽出・分割、計画書作成、AIレビュー、人間承認の順で動作し、AIレビューは /forge:review に委譲する",
+    "実装戦略の策定は委譲せずオーケストレータが自分で行い、設計の誤りや矛盾に気づいたら策定を止めて利用者へ報告する",
+    "前提確認と Phase 1・2 で、/forge:query-db-specs と /forge:query-db-rules で仕様書・ルールを収集し、/forge:resolve-db-ids で解決して読み込む",
+    "戦略書の「調査した範囲」の記録の欠けを check_strategy_survey.py で機械的に検査し、戦略書はユーザー承認を得る",
+    "戦略書は実現することごとの既存実装の扱いを持ち、差分開発型では既存実装と新仕様の不一致と処置も含む",
+    "計画書は目的が共通するまとまりでタスクを抽出し、write_plan.py で書き出し、required_files に戦略書を必ず含める",
+    "タスク粒度は 1 Agent が完結できる単位を上限とし、ビルド成功はタスクグループまたは単独タスクの完了時点で確認する",
+    "design_section_ids と trace_links.py による漏れ検出でトレーサビリティを確保し、AIレビュー後に /forge:update-db-specs と /anvil:commit を実行する"
   ],
   "tasks": [
-    "`/forge:start-plan` スキルの実装・改修",
-    "計画書作成ワークフローの設計変更",
-    "`forge:plan-strategist` の定義の作成・修正",
-    "`strategy_exchange.py` の変更",
-    "計画書のタスク抽出・分割の方針確認",
-    "計画書作成のレビュー"
+    "/forge:start-plan の SKILL.md やワークフローの実装・変更",
+    "実装戦略書の策定・承認フローや調査記録の検査の確認",
+    "計画書のタスク抽出・分割の粒度やビルド確認の規則の検討",
+    "計画書の更新モードと要件・設計とのトレーサビリティ確認の設計"
   ],
   "title": "DES-019 forge 計画書作成ワークフロー 設計書"
 }

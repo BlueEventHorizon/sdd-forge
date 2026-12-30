@@ -1,32 +1,35 @@
 {
-  "applied_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
-  "content_hash": "4699cfd1a37df04b66d1a0c5351a387ff266740b6ef7dc19983253f5d4405164",
+  "applied_hash": "dcd73598e45309638e62c147c5d1e99f8db00de92aac729cdec32150f86534bd",
+  "content_hash": "dcd73598e45309638e62c147c5d1e99f8db00de92aac729cdec32150f86534bd",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
     "plan レビュー基準",
-    "計画書",
+    "計画書レビュー",
     "plan.json",
-    "SSOT参照",
-    "チェック順",
-    "判定ルール",
+    "plan_principles_spec.md",
+    "タスクの粒度",
+    "依存関係",
     "追加 feature",
-    "fix_confident"
+    "実装戦略書",
+    "倒錯パターン",
+    "重大度カタログ"
   ],
-  "purpose": "plan.json 形式の計画書をレビューする際の基準の委譲先文書一覧、チェック順、判定ルールを示し、判断自体は委譲先の規範に委ねる。",
+  "purpose": "計画書（plan.json）のレビューで照合する委譲先文書の一覧と優先順位、チェック順、所見の判定ルールを定める plan レビュー基準",
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たない",
-    "P1 の委譲先文書一覧（plan_principles_spec.md、additive_development_spec.md、プロジェクト固有 rules、関連設計書・要件定義書）",
-    "P2 矛盾検出の対象と、追加 feature の旧仕様との相反を矛盾扱いしない除外規定",
-    "P3 不要な複雑化の判定は spec_priorities_spec.md の §3・§4 を参照して Yes/No で行う",
-    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化の順",
-    "判定ルール表は、規範違反、当たる規定が無いが実在する問題、許容範囲内、人間の判断が要る所見の評価を定める",
-    "当たる規定が無い実在の問題も valid とし、severity は §2.5 から選ぶ"
+    "重大度判定とグレーゾーン許容範囲は委譲先 principles が持ち、本ファイルは判断を持たない",
+    "P1 の照合先は plan_principles_spec.md、strategy_principles_spec.md、additive_development_spec.md、query-db-rules で解決するプロジェクト固有規約、関連設計書・要件定義書",
+    "タスクが新しく作るものは、実装戦略書の記録と現行のコードを読み、同じ役割の実装が無いかを確かめる",
+    "追加 feature の計画書では、旧仕様との相反記述は差分宣言として P2 矛盾扱いしない",
+    "P2 はタスク内容と要件・設計の矛盾、依存順序の矛盾、タスク内部の自己矛盾の突合で、不足・欠落は P1 に委ねる",
+    "P3 は spec_priorities_spec.md を参照し、タスク・依存・フェーズをより少なくできる代替案と倒錯パターンの有無を Yes/No で判定する",
+    "所見は valid か invalid で評価し、人間の判断が要る場合は valid として confidence と fix_confident を低い側で述べる"
   ],
   "tasks": [
     "計画書（plan.json）のレビュー",
-    "plan レビュー基準の委譲先やチェック順の確認",
-    "レビュー所見の valid / invalid 評価の判定",
-    "追加 feature の計画書に対する矛盾判定"
+    "計画書の所見の妥当性と severity の判定",
+    "計画書のタスクと要件定義書・設計書の矛盾の検出",
+    "追加 feature の計画書のレビュー",
+    "タスクの過剰分割や不要な複雑化の確認"
   ],
   "title": "plan レビュー基準"
 }

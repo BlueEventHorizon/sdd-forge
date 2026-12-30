@@ -46,7 +46,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ## 3. 種別ごとに上乗せする文書 DLID-y7ny461sst3j
 
-「プロジェクト固有」の欄は、依頼の `references` が運ぶ文書のうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
+「プロジェクト固有」の欄は、依頼の `reference_ids` が DLID で運ぶ文書・セクションのうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
 
 ### 3.1 code（ソースコード） DLID-8vpdyxy3p22b
 
@@ -97,7 +97,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 [review-priorities-spec]: ../review_priorities_spec.md "ec5d191dc8ed DLID-dcec6pr177c9"
 [scope-proportionality-spec]: ../scope_proportionality_spec.md "ccd49091a498 DLID-s1dhhaprgf1r"
 [error-classification-spec]: ../error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[review-criteria-code]: review_criteria_code.md "58bee40bd521 DLID-spgw9f5y6thy"
+[review-criteria-code]: review_criteria_code.md "eb4e2d5fcd69 DLID-spgw9f5y6thy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [forge-anti-patterns]: ../forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
 [review-criteria-requirement]: review_criteria_requirement.md "d90fe29507da DLID-4zxqtf2m3x6t"
@@ -113,6 +113,6 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 [design-method]: ../design_method.md "561109951ebe DLID-pdvdjb49qpr4"
 [adr-format]: ../adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
-[review-criteria-plan]: review_criteria_plan.md "4699cfd1a37d DLID-31c3mp46a5p2"
-[plan-principles-spec]: ../plan_principles_spec.md "8b2ec0f90404 DLID-t8jcg5jkb5mj"
+[review-criteria-plan]: review_criteria_plan.md "dcd73598e453 DLID-31c3mp46a5p2"
+[plan-principles-spec]: ../plan_principles_spec.md "579a805ca6ef DLID-t8jcg5jkb5mj"
 [review-criteria-uxui]: review_criteria_uxui.md "2c2844e1e1ca DLID-e9tn4760zpw5"

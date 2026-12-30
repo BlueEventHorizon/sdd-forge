@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-spgw9f5y6thy",
-  "indexed_hash": "58bee40bd5215142b4bf1dbbddfd5320c8cc7c58531a4c2d3415f0694b3be49f",
+  "indexed_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
   "last_check": {
     "result": "success"
   },
@@ -26,7 +26,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 5,
+      "position": 7,
       "recorded_path": "../deterministic_generation_spec.md#8-重大度カタログ-dlid-axndvsqatjb8",
       "source_section_id": null,
       "target_doc_id": "DLID-tm2m7nv23dqd",
@@ -39,7 +39,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "document",
-      "position": 4,
+      "position": 6,
       "recorded_path": "../forge_anti_patterns.md",
       "source_section_id": null,
       "target_doc_id": "DLID-wkh7nt1wrds7",
@@ -78,6 +78,19 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
+      "position": 10,
+      "recorded_path": "../review_priorities_spec.md#13-p3--不要な複雑化-dlid-qr4s774n83st",
+      "source_section_id": null,
+      "target_doc_id": "DLID-dcec6pr177c9",
+      "target_section_id": "DLID-qr4s774n83st"
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "section",
       "position": 2,
       "recorded_path": "../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy",
       "source_section_id": null,
@@ -91,7 +104,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 6,
+      "position": 8,
       "recorded_path": "../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -104,7 +117,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 7,
+      "position": 9,
       "recorded_path": "../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq",
       "source_section_id": null,
       "target_doc_id": "DLID-dcec6pr177c9",
@@ -112,21 +125,34 @@
     },
     {
       "check": {
-        "found_path": "plugins/forge/docs/review_priorities_spec.md",
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
+        "result": "match",
+        "scope": "plugins/forge/docs"
+      },
+      "kind": "document",
+      "position": 4,
+      "recorded_path": "../strategy_principles_spec.md",
+      "source_section_id": null,
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "plugins/forge/docs/strategy_principles_spec.md",
         "result": "match",
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 8,
-      "recorded_path": "../review_priorities_spec.md#13-p3--不要な複雑化-dlid-qr4s774n83st",
+      "position": 5,
+      "recorded_path": "../strategy_principles_spec.md#重大度カタログ",
       "source_section_id": null,
-      "target_doc_id": "DLID-dcec6pr177c9",
-      "target_section_id": "DLID-qr4s774n83st"
+      "target_doc_id": "DLID-540ak6kxrsxp",
+      "target_section_id": "dl-33xp9c"
     }
   ],
   "sections": [
     {
-      "content_hash": "205ca4263e821f1e5454e445a7a5c0b00d60564490756c41dd46465496fea615",
+      "content_hash": "09211015239c26895b8c440622cfd2219ebc07e0b8cfb0c0a78fae7032c3bc3a",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-4deh3fzhm9x1"
@@ -138,13 +164,13 @@
       "section_id": "DLID-xye42s3bmpb8"
     },
     {
-      "content_hash": "3c5a2940cb70f06a8672d4f37dd803552e621d63bb8387c826d41100ebb47f2f",
+      "content_hash": "49d55bc72261c627e488aece3f47bb69138870c2358dbee1bea885b0fecc13c4",
       "heading": "code レビュー基準",
       "position": 0,
       "section_id": "DLID-txgrjrgwkxrs"
     },
     {
-      "content_hash": "d9f367838fd312bf2470bf13b18d6f5723663f5503d2630cfe2596535bbfbbf9",
+      "content_hash": "5d6eb2f714aeddf1e6f1fa0d32e36d0ed3f175c0809001f1bca956155d5ef728",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-5jxvea20ckbt"

@@ -9,6 +9,9 @@
 
 標準ライブラリのみで実装する（PyYAML 禁止）。
 
+出力の `marker_paths` は並行状態にある文書のパス、`marker_doc_link_ids` はその文書 ID
+（frontmatter の `doc_link_id`）、`marker_without_doc_link_id` は文書 ID の無い並行状態の文書のパスである。
+
 使用例:
     python3 feature_marker.py --paths docs/specs/forge/requirements/REQ-001_x.md
     python3 feature_marker.py --dirs docs/specs/forge/
@@ -32,6 +35,7 @@ _FRONTMATTER_DELIMITER = "---"
 # インデントの無いトップレベルキーだけを拾う（`feature_note` 配下の行は拾わない）。
 # キーの順序で結果が変わらないよう、frontmatter ブロック全体を走査してから判定する。
 _FEATURE_TYPE_RE = re.compile(r"^feature_type:(.*)$")
+_DOC_LINK_ID_RE = re.compile(r"^doc_link_id:(.*)$")
 PARALLEL_FEATURE_TYPE = "temporary-feature"
 
 
@@ -80,6 +84,29 @@ def classify_feature_marker(path):
             f"定義されている値は {PARALLEL_FEATURE_TYPE!r} のみ）"
         )
     return True, None
+
+
+def read_doc_link_id(path):
+    """frontmatter の `doc_link_id`（文書 ID）を返す。無ければ None。
+
+    並行状態にある文書を、パスではなく文書 ID で渡せるようにするために読む。読めない文書・
+    frontmatter の無い文書・`doc_link_id` の無い文書は None を返す（判定の失敗にはしない。
+    判定の失敗は `classify_feature_marker` が返す）。
+    """
+    try:
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return None
+    if not lines or lines[0].strip() != _FRONTMATTER_DELIMITER:
+        return None
+    for line in lines[1:]:
+        if line.strip() == _FRONTMATTER_DELIMITER:
+            return None
+        match = _DOC_LINK_ID_RE.match(line)
+        if match:
+            value = match.group(1).strip().strip("\"'")
+            return value or None
+    return None
 
 
 def classify_paths(paths):
@@ -135,10 +162,17 @@ def main(argv=None):
     results, classify_errors = classify_paths(paths)
     errors.extend(classify_errors)
     marker_paths = [r["path"] for r in results if r["has_marker"]]
+    marker_ids = {path: read_doc_link_id(path) for path in marker_paths}
     output = {
         "status": "error" if errors else "ok",
         "any_marker": bool(marker_paths),
         "marker_paths": marker_paths,
+        "marker_doc_link_ids": [
+            marker_ids[path] for path in marker_paths if marker_ids[path]
+        ],
+        "marker_without_doc_link_id": [
+            path for path in marker_paths if not marker_ids[path]
+        ],
         "checked_count": len(results),
     }
     if args.paths:

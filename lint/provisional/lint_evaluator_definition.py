@@ -148,7 +148,7 @@ class EvaluatorDefinitionTest(unittest.TestCase):
 
     def test_frontmatter_is_kept(self):
         head = self.text.split("---")[1]
-        self.assertRegex(head, r"(?m)^tools: \[Read, Grep, Glob, Bash\]$")
+        self.assertRegex(head, r"(?m)^tools: \[Read, Grep, Glob, Bash, Skill\]$")
         self.assertRegex(head, r"(?m)^model: inherit$")
         self.assertRegex(head, r"(?m)^permissionMode: plan$")
 

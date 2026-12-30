@@ -44,8 +44,9 @@ flowchart LR
 
 `reviewer` はプラグインのカスタム Agent として同梱し、read-only であるための次の制約を Agent 定義の構築点 1 箇所へ置く（DLID-mgtyz9cxn57a）。
 
-- `Write`、`Edit`、Notebook 編集、Agent 起動、Skill 起動の各ツールを許可しない
-- `Read`、`Grep`、`Glob`、`Bash` を許可する。`Bash` で実行してよいのは、reviewer が呼ぶ script（[DES-084 §6.6][DLID-ay2jzjm585n9]・[DES-084 §6.9][dl-bjp7y5]）と、持ち分の変更の経緯を確かめる read-only git 照会だけである
+- `Write`、`Edit`、Notebook 編集、Agent 起動の各ツールを許可しない
+- `Skill` を許可する。起動してよいのは、依頼が DLID で指す参照用の文書の位置を得る `/forge:resolve-db-ids` と、その手順が呼ぶ Skill だけである。それ以外の Skill の起動は、役割定義で禁じる。許可が要るのは、依頼が参照用の文書をパスではなく DLID で運び、reviewer が読む時点で位置を得るためである（[REQ-029 分割・検索・統合は本体の責務である][dl-qavcdy]）
+- `Read`、`Grep`、`Glob`、`Bash` を許可する。`Bash` で実行してよいのは、reviewer が呼ぶ script（[DES-084 §6.6][DLID-ay2jzjm585n9]・[DES-084 §6.9][dl-bjp7y5]）と、`/forge:resolve-db-ids` の手順が指示するコマンドと、持ち分の変更の経緯を確かめる read-only git 照会だけである
 - permission mode を `plan` とし、変更操作の承認要求へ昇格させない
 - 役割を「所見の判断と、script 経由の書き出し」に限定し、修正やコミットを指示しない
 - 環境から注入される `advisor` ツールの呼び出しを役割定義で禁じる（レビュー判断に不要であり、応答待ちがラウンド実行時間を浪費する。ツールは「他 Agent・Skill の起動禁止」に掛からないため個別に禁じる）
@@ -63,10 +64,10 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 可用性検査（DLID-mq7ej90kpf23、DLID-qh457m7rp5gt）は Agent を起動せず、`reviewer.md` を読んで条件 1〜4 を、script と文書の存在を確かめて条件 5 を、個別に確認する。
 
 1. 定義ファイルが存在し、名前が `reviewer` である
-2. `tools` が `Read, Grep, Glob, Bash` と一致し、編集専用ツール・Agent 起動・Skill 起動を含まない
+2. `tools` が `Read, Grep, Glob, Bash, Skill` と一致し、編集専用ツール・Agent 起動を含まない
 3. `model: inherit` と `permissionMode: plan` がある
-4. 役割が read-only の禁止列挙と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
-5. reviewer が呼ぶ script（依頼のパスを得る・所見を渡す・書き出しを終える・異常を伝える `reviewer_*` の 4 本と `resolve_review_docs.py`）と、読む文書（`criteria/review_target_types.md`）が、プラグイン内に存在する
+4. 役割が read-only の禁止列挙（他の Agent・Skill の起動の禁止は、`/forge:resolve-db-ids` とその手順が呼ぶ Skill だけを例外とする）と、許可する git 読み取り操作の列挙を規定し、所見の書き出しを script 経由と規定している。応答本文の宣言行や重大度マーカーを完了の条件にしていない
+5. reviewer が呼ぶ script（依頼のパスを得る・所見を渡す・書き出しを終える・異常を伝える `reviewer_*` の 4 本と `resolve_review_docs.py`）、読む文書（`criteria/review_target_types.md`）、参照用の文書の位置を得る Skill とその script（`skills/resolve-db-ids/SKILL.md`・`scripts/doc_backend/locate_resolved_ids.py`）が、プラグイン内に存在する
 
 汎用コマンド実行を許可していること自体は不足として扱わない（§2.2 のとおり、所見の書き出しと、持ち分の変更の経緯の確認に必要である）。検査は Agent 定義が意図どおりに書かれていることを確認する。
 
@@ -109,13 +110,14 @@ reviewer には汎用コマンド実行を許可する。対象は本体が列�
 
 なし。
 
-[des-084]: ../../review/design/DES-084_reviewer_design.md "8336feb137e7 DLID-j50s0xwkwx00"
-[DLID-9g02qf2eewvf]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "b193513d8523 DLID-9g02qf2eewvf"
-[req-029]: ../../review/requirements/REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
+[des-084]: ../../review/design/DES-084_reviewer_design.md "1d69446b097e DLID-j50s0xwkwx00"
+[DLID-9g02qf2eewvf]: ../../review/design/DES-084_reviewer_design.md#42-reviewer-dlid-9g02qf2eewvf "625b8e0a4f82 DLID-9g02qf2eewvf"
+[req-029]: ../../review/requirements/REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
+[dl-qavcdy]: ../../review/requirements/REQ-029_review_exchange.md#分割検索統合は本体の責務である-dl-qavcdy "571d8b6b3f7c dl-qavcdy"
 [DLID-ay2jzjm585n9]: ../../review/design/DES-084_reviewer_design.md#66-ラッパー-dlid-ay2jzjm585n9 "dc1447f49d85 DLID-ay2jzjm585n9"
 [dl-bjp7y5]: ../../review/design/DES-084_reviewer_design.md#69-resolve_review_docspy-dl-bjp7y5 "d92523c6a2ac dl-bjp7y5"
 [DLID-07a0g1j2wgwg]: ../../review/design/DES-084_reviewer_design.md#67-resolve_review_backendpy改修-dlid-07a0g1j2wgwg "ee2189f7932e DLID-07a0g1j2wgwg"
-[DLID-ek3k12wtpgcr]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "dd6de9c5334f DLID-ek3k12wtpgcr"
+[DLID-ek3k12wtpgcr]: ../../review/design/DES-084_reviewer_design.md#5-json-dlid-ek3k12wtpgcr "d9a4eb18cdf9 DLID-ek3k12wtpgcr"
 [DLID-j96wrjmt5338]: ../../review/design/DES-083_evaluator_perspective_design.md#5-json-dlid-j96wrjmt5338 "0e329a4f35cf DLID-j96wrjmt5338"
 [DLID-gnajrnjxg8a2]: ../../forge/requirements/REQ-013_review_policy.md#対象は本体が列挙して持ち分として渡す-mandatory-dlid-gnajrnjxg8a2 "a4cf6f37e3d4 DLID-gnajrnjxg8a2"
 [DLID-ev812da28dh4]: ../../review/requirements/REQ-029_review_exchange.md#本体は-retains_context-を得て分岐する-dlid-ev812da28dh4 "857aa8834b21 DLID-ev812da28dh4"

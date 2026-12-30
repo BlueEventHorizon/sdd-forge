@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-d9fpywv4txra",
-  "indexed_hash": "d3c304b1b3bd77a39fbc6ad1dbf33b5af1f16d28ef408b615569fc7800bcb8f6",
+  "indexed_hash": "20bc5856705a24c867227f47fe2d2e62657e8cddd037a021a184aced49b4be90",
   "last_check": {
     "result": "success"
   },
@@ -53,19 +53,6 @@
       },
       "kind": "section",
       "position": 10,
-      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5k6jt9qvf60d",
-      "target_section_id": "DLID-nhftacn954zk"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
-        "result": "match",
-        "scope": "docs/specs/doc-db/design"
-      },
-      "kind": "section",
-      "position": 11,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -78,7 +65,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 12,
+      "position": 11,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#44-未整備時の索引整備-dlid-3b5hjten57kb",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -91,7 +78,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 13,
+      "position": 12,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#22-doc-link-の可用性は起動できるかだけで決まる-dlid-yq768xtzc2j6",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -104,7 +91,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 14,
+      "position": 13,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#43-応答の扱い-dlid-x2yyy7vdk5y6",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -117,7 +104,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -130,7 +117,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 7,
+      "position": 6,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -143,7 +130,7 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 8,
+      "position": 7,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
@@ -156,11 +143,24 @@
         "scope": "docs/specs/doc-db/design"
       },
       "kind": "section",
-      "position": 9,
+      "position": 8,
       "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
       "target_section_id": "dl-0sxvn7"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/design/DES-057_doc_link_search_wrapper_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/design"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk",
+      "source_section_id": null,
+      "target_doc_id": "DLID-5k6jt9qvf60d",
+      "target_section_id": "DLID-nhftacn954zk"
     },
     {
       "check": {
@@ -177,25 +177,12 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
-        "result": "match",
-        "scope": "docs/specs/doc-db/requirements"
-      },
-      "kind": "section",
-      "position": 4,
-      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd",
-      "source_section_id": null,
-      "target_doc_id": "DLID-0nfgax46wehg",
-      "target_section_id": "DLID-0yq52qcna3hd"
-    },
-    {
-      "check": {
         "found_path": "docs/specs/forge/design/DES-061_forge_settings_file_design.md",
         "result": "match",
         "scope": "docs/specs/forge/design"
       },
       "kind": "document",
-      "position": 5,
+      "position": 4,
       "recorded_path": "DES-061_forge_settings_file_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-6m16v4qqxjf4",
@@ -204,22 +191,16 @@
   ],
   "sections": [
     {
-      "content_hash": "3bedeca09b69824beb3e2e117b77f8249f2b0b0dbd2cc32d5ca5102dbc210694",
-      "heading": "出力契約",
-      "position": 6,
-      "section_id": "DLID-hd1qxqjh75zb"
+      "content_hash": "34db0fae4ca4856ffad86a7795fbc6d40329f3a2192721350746a8990b3a4b94",
+      "heading": "2. スキル一覧",
+      "position": 2,
+      "section_id": "DLID-pjt0tkpp21dn"
     },
     {
       "content_hash": "419a25a33c53178b51acf6a0ae33e555ab25a2d5b2e84903713504c9c8c86776",
       "heading": "4. update 系（update-db-rules / update-db-specs）",
       "position": 8,
       "section_id": "DLID-rss6sm014v22"
-    },
-    {
-      "content_hash": "427f527e86e04bceb1c167af3627ca249fb1788963fffe6afa486301ffbfcbe9",
-      "heading": "3. query 系（query-db-rules / query-db-specs）",
-      "position": 3,
-      "section_id": "DLID-znnpebr7dff1"
     },
     {
       "content_hash": "46310b45d7e91133ad6adc7479b112bfb9c175cb848411b37433ba645eb8385a",
@@ -246,22 +227,28 @@
       "section_id": "DLID-zz92w9m4ase9"
     },
     {
-      "content_hash": "98245af88216094907a817eecd922797f978ae5dee69b9f4433e6dd959d2ed8c",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
-    },
-    {
       "content_hash": "b284fda0fb71fc121823366a065e869b010cebab4747737d730659e6933116f3",
       "heading": "5. 前提",
       "position": 11,
       "section_id": "DLID-ygc32kzymb13"
     },
     {
-      "content_hash": "d0454e9eb85df7d99972a7bb6676cdc450f01304893dd4453bb9f0fa286dca36",
-      "heading": "2. スキル一覧",
-      "position": 2,
-      "section_id": "DLID-pjt0tkpp21dn"
+      "content_hash": "b681b7c1c2756a7f120df6939c4088c2b35263ff8b3fc0c742c68298cfd2a132",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
+    },
+    {
+      "content_hash": "c3865d0a3c1f4a304dcda0314b4375432f08e4805298d1a2cbca143562f38dae",
+      "heading": "3. query 系（query-db-rules / query-db-specs）",
+      "position": 3,
+      "section_id": "DLID-znnpebr7dff1"
+    },
+    {
+      "content_hash": "da2136de9477563ed4434cb683544f457130e03e9975eef417fba91e340e6dbc",
+      "heading": "出力契約",
+      "position": 6,
+      "section_id": "DLID-hd1qxqjh75zb"
     },
     {
       "content_hash": "dc0a4c5ce70ba4c8bc7152e7ae0cbeb50cb30a010c27ec9704919fe3c56e2280",

@@ -81,7 +81,7 @@ reviewer は対象ごとに target 種別を判定する。依頼は種別を運
 
 #### target 種別ごとに扱う文書 DLID-61hb0xx1e7p1
 
-target 種別ごとに、reviewer が扱うものを次のとおり定める。内蔵文書は固定の位置にある。「全 target 種別に共通」の文書は、reviewer の定義が原本から機械生成した写しを持ち、reviewer は起動時の文脈から得る（読み飛ばせない）。種別ごとの文書は、script が返す一覧のとおりに reviewer が読む。プロジェクト固有の文書は依頼の `references` が運ぶ（[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）。
+target 種別ごとに、reviewer が扱うものを次のとおり定める。内蔵文書は固定の位置にある。「全 target 種別に共通」の文書は、reviewer の定義が原本から機械生成した写しを持ち、reviewer は起動時の文脈から得る（読み飛ばせない）。種別ごとの文書は、script が返す一覧のとおりに reviewer が読む。プロジェクト固有の文書は依頼の `reference_ids` が DLID で運び、reviewer は読む時点で位置を得る（[REQ-029 依頼の構成][DLID-vkhhnwm47d31]）。
 
 **「全 target 種別に共通」の文書はすべての対象に適用する。target 種別が決まった対象には、その種別の文書を上乗せする。**
 
@@ -96,12 +96,12 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 
 **code（ソースコード）**
 
-| 区分             | 内容                                                          |
-| ---------------- | ------------------------------------------------------------- |
-| レビュー観点     | `criteria/review_criteria_code.md`                            |
-| 内蔵規範         | `deterministic_generation_spec.md` / `forge_anti_patterns.md` |
-| プロジェクト固有 | 実装・コーディング・出力フォーマット規約                      |
-| 突き合わせ対象   | 対象に対応する関連設計書                                      |
+| 区分             | 内容                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| レビュー観点     | `criteria/review_criteria_code.md`                                                            |
+| 内蔵規範         | `deterministic_generation_spec.md` / `forge_anti_patterns.md` / `strategy_principles_spec.md` |
+| プロジェクト固有 | 実装・コーディング・出力フォーマット規約                                                      |
+| 突き合わせ対象   | 対象に対応する関連設計書                                                                      |
 
 **requirement（要件定義書）**
 
@@ -123,12 +123,12 @@ target 種別ごとに、reviewer が扱うものを次のとおり定める。�
 
 **plan（計画書）**
 
-| 区分             | 内容                                                                                                             |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| レビュー観点     | `criteria/review_criteria_plan.md`                                                                               |
-| 内蔵規範         | `plan_principles_spec.md` / `additive_development_spec.md` / `frontmatter_format.md` / `spec_priorities_spec.md` |
-| プロジェクト固有 | 依存関係・ワークフロー規約                                                                                       |
-| 突き合わせ対象   | 対象の計画書内部 / 関連設計書・要件定義書                                                                        |
+| 区分             | 内容                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| レビュー観点     | `criteria/review_criteria_plan.md`                                                                                                               |
+| 内蔵規範         | `plan_principles_spec.md` / `additive_development_spec.md` / `frontmatter_format.md` / `spec_priorities_spec.md` / `strategy_principles_spec.md` |
+| プロジェクト固有 | 依存関係・ワークフロー規約                                                                                                                       |
+| 突き合わせ対象   | 対象の計画書内部 / 関連設計書・要件定義書                                                                                                        |
 
 **uxui（UI / UX に関わる文書）**
 
@@ -166,15 +166,15 @@ reviewer は対象を読んで得た所見を渡す。渡し方・書き出す�
 
 **target 種別が判定できないことはエラーに含めない。** その対象は [target 種別ごとに扱う文書][DLID-61hb0xx1e7p1] の「全 target 種別に共通」の文書だけで見る（[対象ごとに target 種別を判定する][DLID-e5f36xyzh6me]）ため、正常終了の範囲である。
 
-[req-029]: REQ-029_review_exchange.md "289a258439b0 DLID-5vrs9fnet7de"
+[req-029]: REQ-029_review_exchange.md "1b2838675bd4 DLID-5vrs9fnet7de"
 [reviewer]: ../../../../plugins/forge/agents/reviewer.md
 [DLID-e5f36xyzh6me]: #対象ごとに-target-種別を判定する-dlid-e5f36xyzh6me
 [DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1
 [DLID-h9m7w3pfay3q]: REQ-029_review_exchange.md#扱いと呼び方はそれぞれの定義が持つ-dlid-h9m7w3pfay3q "7897672ea098 DLID-h9m7w3pfay3q"
 [DLID-v2m03ahq2mbc]: #対象を読む-dlid-v2m03ahq2mbc
-[DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "ad4668563f39 DLID-vkhhnwm47d31"
+[DLID-vkhhnwm47d31]: REQ-029_review_exchange.md#依頼の構成-dlid-vkhhnwm47d31 "c6294e832bca DLID-vkhhnwm47d31"
 [dl-rsrve1]: REQ-029_review_exchange.md#全対象がどこかの単位の持ち分になることをscript-が検証する-dl-rsrve1 "b318a5dbd288 dl-rsrve1"
-[dl-n8abzy]: REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "15ed35ece07e dl-n8abzy"
+[dl-n8abzy]: REQ-029_review_exchange.md#対象のファイルを持ち分にまとめ持ち分と関連文書の単位を作る-dl-n8abzy "165018eb676e dl-n8abzy"
 [DLID-yf6ggq88393d]: REQ-029_review_exchange.md#依頼は対象の種別を載せない-dlid-yf6ggq88393d "314dac6a1094 DLID-yf6ggq88393d"
 [DLID-54wxyg89kwrs]: REQ-029_review_exchange.md#終了の値で結果の成否を表す-mandatory-dlid-54wxyg89kwrs "183ba98a0e54 DLID-54wxyg89kwrs"
 [DLID-x4jjtafe7tcd]: REQ-029_review_exchange.md#書き出しは判断を確定させた後に行う-dlid-x4jjtafe7tcd "f05e9d1939ac DLID-x4jjtafe7tcd"

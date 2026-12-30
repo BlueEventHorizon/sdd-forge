@@ -79,8 +79,8 @@ def _failure_reason(script_name, code, payload):
 def _publish_one(project_root, unit, focus_file, scope_file):
     """単位 1 つの依頼を公開する（M-14）。``(review_id, 失敗の理由 か None)`` を返す。"""
     argv = [str(project_root), "--paths", *unit["owned"]]
-    if unit["references"]:
-        argv += ["--references", *unit["references"]]
+    if unit["reference_ids"]:
+        argv += ["--reference-ids", *unit["reference_ids"]]
     if focus_file is not None:
         argv += ["--focus-file", focus_file]
     if scope_file is not None:

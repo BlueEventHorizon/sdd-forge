@@ -20,7 +20,7 @@ doc_link_id: DLID-m0zzg6nfe1sf
 
 受け渡しは、[agent とのデータ受け渡し規範][agent-data-exchange]に従う。運ぶのは識別値（検索 ID）だけで、依頼と結果は script が JSON として書く。成否は、結果に置かれた終了の値で表す。
 
-出力の先頭の形式（`Required documents:` とパスの一覧）は、[DES-001 の出力契約][DLID-hd1qxqjh75zb] と同じである。
+出力の先頭の形式は、`Required documents:` とパスの一覧である。[DES-001 の出力契約][DLID-hd1qxqjh75zb]（文書とセクションを DLID で返す）とは異なる。内蔵ドキュメントは固定の位置にあり、DLID の解決を要しないためである。
 
 ## 2. シナリオ DLID-v2n6e35mfgqx
 
@@ -324,13 +324,13 @@ M-05 は AI で実現する。
 [DES-001 §6][DLID-4037xyweqrx7] の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、その記述を本書への参照に改める。
 
 [agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "3bedeca09b69 DLID-hd1qxqjh75zb"
+[DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "da2136de9477 DLID-hd1qxqjh75zb"
 [DLID-4037xyweqrx7]: DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7 "7720ab3f4f14 DLID-4037xyweqrx7"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "cdd24c67ecfc DLID-rzp2zxe38068"
+[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "c003a4efbeeb DLID-rzp2zxe38068"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"
-[adr-091]: ../adr/ADR-091_forge.md "b2c59d922d77 DLID-9byg0qbksas5"
-[DLID-m61wn68wf8he]: ../requirements/REQ-035_builtin_docs_search_spec.md#内蔵ドキュメントを検索する-dlid-m61wn68wf8he "a181bfeb45d2 DLID-m61wn68wf8he"
+[adr-091]: ../adr/ADR-091_forge.md "4079e8a43276 DLID-9byg0qbksas5"
+[DLID-m61wn68wf8he]: ../requirements/REQ-035_builtin_docs_search_spec.md#内蔵ドキュメントを検索する-dlid-m61wn68wf8he "be1c7ea031c3 DLID-m61wn68wf8he"
 [DLID-nv968pf281p5]: ../requirements/REQ-035_builtin_docs_search_spec.md#検索以外の作業を行わない-dlid-nv968pf281p5 "1807b97b07db DLID-nv968pf281p5"
 [DLID-pwga59xkvyd6]: ../requirements/REQ-035_builtin_docs_search_spec.md#意味で選び取りこぼさない-dlid-pwga59xkvyd6 "c59ada6eed8e DLID-pwga59xkvyd6"
-[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "6972c9f2a005 DLID-vr7dyvw3y5qz"
+[req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "f1deb3572dee DLID-vr7dyvw3y5qz"
 [DLID-4e35kcws6dgt]: DES-024_skill_script_layout_design.md#31-script-の配置-dlid-4e35kcws6dgt "670d6481af83 DLID-4e35kcws6dgt"

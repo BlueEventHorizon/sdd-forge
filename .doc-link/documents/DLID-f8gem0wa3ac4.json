@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-f8gem0wa3ac4",
-  "indexed_hash": "42ea62a7d5b1b315d66db82e16db1dbcb27e96d8367478eb5000a31677b450db",
+  "indexed_hash": "842e51273ca221bbcdfd3917022f0000a1a88c283316f05fc37904b5c3fd97ed",
   "last_check": {
     "result": "success"
   },
@@ -235,7 +235,7 @@
       },
       "kind": "section",
       "position": 21,
-      "recorded_path": "../requirements/REQ-034_start_implement_spec.md#レビューの依頼と結果の扱い-dlid-bqxhr7x7ef9m",
+      "recorded_path": "../requirements/REQ-034_start_implement_spec.md#レビューと結果の扱い-dlid-bqxhr7x7ef9m",
       "source_section_id": null,
       "target_doc_id": "DLID-ypd7r1j5ga4n",
       "target_section_id": "DLID-bqxhr7x7ef9m"
@@ -360,9 +360,15 @@
   ],
   "sections": [
     {
+      "content_hash": "00ccc1abd65221b22e729a0044e09b12008fff45840f8af8e9784b2471f38a15",
+      "heading": "5. 契約",
+      "position": 14,
+      "section_id": "DLID-qtmtm50gcdkc"
+    },
+    {
       "content_hash": "09b81925867adc06ccd2ba854974dc9a36bdea2cea82bcf5f9e33beb4b33dd22",
       "heading": "6.2 データの具体構造",
-      "position": 32,
+      "position": 31,
       "section_id": "DLID-k4h1tma5w48x"
     },
     {
@@ -378,40 +384,40 @@
       "section_id": "DLID-hra0za8q8gek"
     },
     {
-      "content_hash": "15382d156878b3d0453dbb76216dbb93e12301aa90d9f457908cc0fa3113eef1",
-      "heading": "2. シナリオ表",
-      "position": 2,
-      "section_id": "DLID-37kff0mb98wh"
+      "content_hash": "14ab3ef7b227f91a96d263c487fed8809d9510f3dbdd410eb88e06014a557f4e",
+      "heading": "DES-088 start-implement 設計書",
+      "position": 0,
+      "section_id": "DLID-k8em0s5qymnt"
     },
     {
-      "content_hash": "20cc98d5b6b3a15dbe4a63ff1be199cd798aa1dbcb48af9c898a96fcb55e8dc4",
-      "heading": "6.3 アルゴリズム",
-      "position": 38,
-      "section_id": "DLID-d84vr5bqpr5c"
+      "content_hash": "25e0a151bc9f7555a38f1dcbf939cb64a7acc86b3b3cc77d7da9064152f4a43a",
+      "heading": "並行文書判定（種別: Script）",
+      "position": 27,
+      "section_id": "DLID-9c3ejst78wra"
+    },
+    {
+      "content_hash": "3463d82106b6669a4f3643d8b48e1176d2863e155f46aad2886d5a738ade71f3",
+      "heading": "5.3 AI で実現する処理の約束",
+      "position": 28,
+      "section_id": "DLID-12n3jdgd9s25"
     },
     {
       "content_hash": "3519a87515723d8de248da3375a8b36a278090c2f5f31ae5e8bdfa7e028038bf",
       "heading": "6.5 動作の原理",
-      "position": 49,
+      "position": 48,
       "section_id": "DLID-jp159vc8bqkb"
     },
     {
       "content_hash": "3640865071f34343b1c215c1b69cc020f6349be3d10d55d789bf56972fa6df8d",
       "heading": "並列実行の独立の確認（オーケストレータ）",
-      "position": 47,
+      "position": 46,
       "section_id": "DLID-tr2nstfh0phm"
     },
     {
       "content_hash": "3a79f4c5233aef3f16ac7328ee70c7eeaee4371a274dc019aa96e5e469a98492",
       "heading": "タスク選択",
-      "position": 40,
+      "position": 39,
       "section_id": "DLID-q1msdqnm74tq"
-    },
-    {
-      "content_hash": "40e0d2c56c3c1a911955a7952fd2fbc854b4b94ab3aebb3a6e83a8e32b000904",
-      "heading": "レビュー依頼",
-      "position": 45,
-      "section_id": "DLID-g9wet62w432m"
     },
     {
       "content_hash": "412f29f739f06bb2100876e1a213fd64da024f99eb1027170b55cd7869797ebf",
@@ -426,22 +432,16 @@
       "section_id": "DLID-kvk757yk9gc9"
     },
     {
-      "content_hash": "41b9726f34157909ed08555938e9ef8a63750e4b25e1634ba36e30edb555a9ad",
-      "heading": "6.1 手段と配置",
-      "position": 31,
-      "section_id": "DLID-x9kmdwcnrtk1"
+      "content_hash": "49f855bf18484f3bc50d445ee306d3bbf3d03d47c2f5c5312814248f17439472",
+      "heading": "4. 振る舞い",
+      "position": 6,
+      "section_id": "DLID-mh9z7mc5dfyf"
     },
     {
-      "content_hash": "47d049532ef714fcce57d4a4547e4dd6b6b78c3519093741f507795216054e61",
-      "heading": "3.1 クラス定義",
-      "position": 4,
-      "section_id": "DLID-nkcyzm5c8jmg"
-    },
-    {
-      "content_hash": "527a4263ecef7ff8b7db38b95be8101d811c7bb9ab7ace78feb8ba572aa13fa6",
-      "heading": "6. 詳細設計",
-      "position": 30,
-      "section_id": "DLID-phzkga11f0m6"
+      "content_hash": "4d1ffa2c9b16e264d7eaa47da7a42b211b3512e915cba355c028495e3f7c74e5",
+      "heading": "オーケストレータ（種別: AI。`/forge:start-implement` の SKILL.md が手順を持つ）",
+      "position": 17,
+      "section_id": "DLID-6reeafejf62y"
     },
     {
       "content_hash": "57085f848bb44c53f2436cafe3868a9a9ad28a41c89231b6d160bb5cc8f451ac",
@@ -450,15 +450,21 @@
       "section_id": "DLID-1zcdfh1xkhbh"
     },
     {
+      "content_hash": "5897ab468df56f2114d910f2921d64c7351e57abf119a50e44454dd02a3dbb2d",
+      "heading": "3.2 クラス図",
+      "position": 5,
+      "section_id": "DLID-dfpc9vcxyenj"
+    },
+    {
       "content_hash": "5b3eb018e6005bd1469544360e4f8c7464e4d2204809a124e187acfda434a5f7",
       "heading": "範囲導出",
-      "position": 43,
+      "position": 42,
       "section_id": "DLID-se79wabf6zes"
     },
     {
       "content_hash": "5e55f912a05f48495e132d584870d3e85c5a3592f050afb8f4b13b899f53656a",
       "heading": "タスクコンテキスト",
-      "position": 34,
+      "position": 33,
       "section_id": "DLID-8xh5hbmgewyg"
     },
     {
@@ -468,25 +474,19 @@
       "section_id": "DLID-r5hre426j119"
     },
     {
-      "content_hash": "66bd3cc3fe6f4c213544c1b42d32dd1a2e2c86d5777c76b9daa063c9c8d91ba2",
-      "heading": "オーケストレータ（種別: AI。`/forge:start-implement` の SKILL.md が手順を持つ）",
-      "position": 17,
-      "section_id": "DLID-6reeafejf62y"
-    },
-    {
-      "content_hash": "70062ce72fed527bcef661e8dfa1c4ba9b8ee0fd2f8ae92819c7a2c19e1e5945",
-      "heading": "5.1 共有データ定義",
-      "position": 15,
-      "section_id": "DLID-xc8cx9awebhb"
-    },
-    {
-      "content_hash": "712219adbb0f90a7ba86ab3eafa3cd636ce253fb54224024b7de81ebaa22faac",
+      "content_hash": "5f8eefcb75608195a8ca7f6e3afb7c851acb56601fc3765ddd91b7134a9ccb8d",
       "heading": "4.4 タスクグループの完了（SC-14）",
       "position": 10,
       "section_id": "DLID-ac7dd2cp8jz7"
     },
     {
-      "content_hash": "71b4814fe2ada77d501a419f900472d4643da0af946555afeab730e6d7f68002",
+      "content_hash": "75fae6896b0f740a298fce0975e43a82b2fef7c8a0de9c5b8a3a41c61c30cbb4",
+      "heading": "範囲導出（種別: AI と Script の併用）",
+      "position": 23,
+      "section_id": "DLID-2fjsc14r9qws"
+    },
+    {
+      "content_hash": "77c8ef0bbabbdb0713f80929e9fea8c95f40afcafcc38bf260693b618397ddf8",
       "heading": "3. 責務",
       "position": 3,
       "section_id": "DLID-0ptcrsakz8r0"
@@ -494,20 +494,32 @@
     {
       "content_hash": "79f3a87943cc566b5991c9997596e7ef4de90894d8c4d850c96823730bdf1be9",
       "heading": "状態遷移",
-      "position": 41,
+      "position": 40,
       "section_id": "DLID-7xn6scmact7n"
     },
     {
-      "content_hash": "8ed49862bb199455ab1fda31e6e4ce2f77638ea3d586b88619add253ce4bd627",
-      "heading": "4.3 グループに属さないタスクの完了（SC-12・13・18〜20）",
-      "position": 9,
-      "section_id": "DLID-m11z81yht912"
+      "content_hash": "7abc03fee40cbf6001a7c1237d75606d55e351fe146216c7cb0be8ee3c2aa55f",
+      "heading": "6.4 AI で実現する処理の出力スキーマ",
+      "position": 47,
+      "section_id": "DLID-ksjrty2q94h6"
     },
     {
-      "content_hash": "96ce917b43712e48753c4ff34d2132151fe6a0233cd7f718077f3c02c038cdf0",
-      "heading": "レビュー依頼（種別: SKILL。`/forge:review` を起動する）",
-      "position": 27,
-      "section_id": "DLID-9drd652j7kn3"
+      "content_hash": "7b9ea1820c121e333af088b75329d98ac7b0ceb09960b2b3587512cb9b6b64b1",
+      "heading": "6. 詳細設計",
+      "position": 29,
+      "section_id": "DLID-phzkga11f0m6"
+    },
+    {
+      "content_hash": "873c9ba723b82011c7c15133e2d9dc67005a576878ad9628df0e43c86fe4cb8a",
+      "heading": "6.7 executor agent の編集範囲",
+      "position": 50,
+      "section_id": "DLID-tdx9smapjdqm"
+    },
+    {
+      "content_hash": "9504dacfcbd7eb598a41b79abe7d2ac9ead312ed138be53309c5e349d9fe4bdc",
+      "heading": "2. シナリオ表",
+      "position": 2,
+      "section_id": "DLID-37kff0mb98wh"
     },
     {
       "content_hash": "96e028518d58a97d5a8f2926bca8cd48de2aae4a8c86bd9c760364a3c3984b2d",
@@ -516,16 +528,22 @@
       "section_id": "DLID-x0emvmhj5e6w"
     },
     {
-      "content_hash": "985ef15fe50dcab8c154a6dd9fefd5d6f846b2b923ed67503173fd5a8f111e42",
-      "heading": "5. 契約",
-      "position": 14,
-      "section_id": "DLID-qtmtm50gcdkc"
+      "content_hash": "96e1358799b3ec9534fbe04ce1c98e4651700fb1a2d66c8e1f895789c8e19318",
+      "heading": "6.1 手段と配置",
+      "position": 30,
+      "section_id": "DLID-x9kmdwcnrtk1"
     },
     {
-      "content_hash": "9b2b4692b5f8acaf81a02483374f3987c1f53eb1f86ed5fdf3c1894d2db1028f",
-      "heading": "5.3 AI で実現する処理の約束",
-      "position": 29,
-      "section_id": "DLID-12n3jdgd9s25"
+      "content_hash": "987dfa4c7ffc67a0ea62c816dab43a7abdd98bf265fc57ca1286413153146a47",
+      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
+      "position": 7,
+      "section_id": "DLID-wc1fhxcbc029"
+    },
+    {
+      "content_hash": "9ad4f77e18e2fcc85ac596cdadb81e8f27fa7f85ac7f1b87680d0a96397c988c",
+      "heading": "最終確認（オーケストレータ）",
+      "position": 45,
+      "section_id": "DLID-5qtgc7rv7qxw"
     },
     {
       "content_hash": "9bf078f8cae6245a6e706fa4caeda120f8d79595bf770253b1d1cbba4d408dbc",
@@ -548,20 +566,14 @@
     {
       "content_hash": "a6b3c99f4bbc65e9f13e3ffec33021923b92ba8451d4614349487d09244b65ee",
       "heading": "結果検査",
-      "position": 44,
+      "position": 43,
       "section_id": "DLID-wtspgge2ev8d"
     },
     {
-      "content_hash": "bc0784eb1997963919f451ce83d593b02c72fa61197ff0fcfd0df7fcb6d12364",
-      "heading": "3.2 クラス図",
-      "position": 5,
-      "section_id": "DLID-dfpc9vcxyenj"
-    },
-    {
-      "content_hash": "bce671f8f38226c475bf4cc5f3b8e6a49ad70c93ae8c13b10cead214717e179d",
-      "heading": "6.4 AI で実現する処理の出力スキーマ",
-      "position": 48,
-      "section_id": "DLID-ksjrty2q94h6"
+      "content_hash": "aaa3d94feb23831cb20b64295cc38101084cd0b42e7b46746f2df490d86cef6e",
+      "heading": "4.3 グループに属さないタスクの完了（SC-12・13・18〜20）",
+      "position": 9,
+      "section_id": "DLID-m11z81yht912"
     },
     {
       "content_hash": "becdb8d54814b4900159a83a733f4fed2c5d8c261eefa939394b0c2712f1bcdd",
@@ -570,39 +582,57 @@
       "section_id": "DLID-pshz3rxz9rth"
     },
     {
-      "content_hash": "c0aa26597e6e1987adb1ed30b2e968535ce9b26a170ef64ce29b336cb4c9b894",
-      "heading": "4.1 起動と選択（SC-01〜07・SC-17・SC-21・SC-27）",
-      "position": 7,
-      "section_id": "DLID-wc1fhxcbc029"
-    },
-    {
       "content_hash": "c2f632d7030a7c620a5a2ad299b3d9c873f8fa0ecf236acbf7c588e6bc174aa1",
       "heading": "6.6 利用ライブラリ",
-      "position": 50,
+      "position": 49,
       "section_id": "DLID-64hzhrfc1ryn"
     },
     {
       "content_hash": "c3b724b2104208885ce34cc862de1b41b9ec1bdf203b504fc613c7322e1bc1cb",
       "heading": "6.8 テスト",
-      "position": 52,
+      "position": 51,
       "section_id": "DLID-mvnktxf6qvm0"
+    },
+    {
+      "content_hash": "c8ce675e3a69800e8fafdd577ed0092a20d2d5098947d200d6f12c99be8ec559",
+      "heading": "5.2 モジュール表",
+      "position": 16,
+      "section_id": "DLID-frtgdfbp7q7f"
+    },
+    {
+      "content_hash": "c9ae85eb29d8132673066081b7434632f2e7d91dae78d57545bd0074f5fcbd35",
+      "heading": "3.1 クラス定義",
+      "position": 4,
+      "section_id": "DLID-nkcyzm5c8jmg"
+    },
+    {
+      "content_hash": "dcd5505644130cd0b19e2461090ef8c6027cc8f922b9aa35bbbdaf4438fc326a",
+      "heading": "5.1 共有データ定義",
+      "position": 15,
+      "section_id": "DLID-xc8cx9awebhb"
+    },
+    {
+      "content_hash": "de16888cc2a3bfc49dcbdebc8a38cdc643afe59286905373e718e0ae5ff961f0",
+      "heading": "必読収集の土台",
+      "position": 41,
+      "section_id": "DLID-216c95kf63wz"
     },
     {
       "content_hash": "de5565a7f2381e59a605afc4be8d52e3a00749faa748ca52f1fc82f04d52ce19",
       "heading": "状態の遷移",
-      "position": 39,
+      "position": 38,
       "section_id": "DLID-bppfx3g8070s"
     },
     {
       "content_hash": "df96dfed1cf15c5615ea1399f68c18b785048a191438b4340875e187c5f2c435",
       "heading": "起動の状態",
-      "position": 37,
+      "position": 36,
       "section_id": "DLID-dgz6g7b6g1wd"
     },
     {
       "content_hash": "e3a411820defb1f771546d736fabbc3e224d45a981cc015b61417336e71976f8",
       "heading": "計画書",
-      "position": 33,
+      "position": 32,
       "section_id": "DLID-cta65efx5p4j"
     },
     {
@@ -618,64 +648,28 @@
       "section_id": "DLID-vq1k331dghzn"
     },
     {
-      "content_hash": "eba8604b7f115d7766bd86167be817682205d8a0a257e498a1ccb78b0e19ac41",
-      "heading": "並行文書判定（種別: Script）",
-      "position": 28,
-      "section_id": "DLID-9c3ejst78wra"
-    },
-    {
       "content_hash": "edca07cf1829e6e988c8196e69a0ad803d915c225371c55c8a25344f77de1d7d",
       "heading": "選択結果",
-      "position": 36,
+      "position": 35,
       "section_id": "DLID-ga1nerfvy17e"
     },
     {
-      "content_hash": "ef2e33ddd6f4cd05ca1947e39e999cf9e69decf0c6a3ffb6de7270339b8992c3",
-      "heading": "最終確認（オーケストレータ）",
-      "position": 46,
-      "section_id": "DLID-5qtgc7rv7qxw"
+      "content_hash": "f01642736581cc1306dd050b1e50a536f0b6175784f02ca7b6473bc9a7d278d3",
+      "heading": "レビュー（オーケストレータ）",
+      "position": 44,
+      "section_id": "DLID-g9wet62w432m"
     },
     {
-      "content_hash": "ef703ad490ba36f695bcabe3457cf021477691c04da8ebd4ddd3870d71683dfa",
-      "heading": "範囲導出（種別: AI と Script の併用）",
-      "position": 23,
-      "section_id": "DLID-2fjsc14r9qws"
-    },
-    {
-      "content_hash": "f01c9a2e7ece9f0a50e95f7c021da8479132be65a5316b7d3d26cda894406653",
-      "heading": "DES-088 start-implement 設計書",
-      "position": 0,
-      "section_id": "DLID-k8em0s5qymnt"
-    },
-    {
-      "content_hash": "f5ccf46d1e22c5a1fdabe5e07446ac86d6c596f92a5c9f19e700ebb7eb8af89d",
-      "heading": "必読収集の土台",
-      "position": 42,
-      "section_id": "DLID-216c95kf63wz"
+      "content_hash": "f25820841a4a2f78fca440609c8f10610a5e42bf6fdf9c31d7c14414b915b196",
+      "heading": "6.3 アルゴリズム",
+      "position": 37,
+      "section_id": "DLID-d84vr5bqpr5c"
     },
     {
       "content_hash": "f703b70d6ff3321c9cbb72056f7ff71452ce409dd08f50c48b617f3fb866e066",
       "heading": "executor agent の結果",
-      "position": 35,
+      "position": 34,
       "section_id": "DLID-e5ns8gf34cgb"
-    },
-    {
-      "content_hash": "f8100576d1a04faa960a072d052ca7b7f38c4bbc1651fa991e1f6738b0795931",
-      "heading": "6.7 executor agent の編集範囲",
-      "position": 51,
-      "section_id": "DLID-tdx9smapjdqm"
-    },
-    {
-      "content_hash": "f935e13bbd739b6e38a0e8fcce3b13c71a6d3cc554d0a5e0186e2d7144c33560",
-      "heading": "5.2 モジュール表",
-      "position": 16,
-      "section_id": "DLID-frtgdfbp7q7f"
-    },
-    {
-      "content_hash": "fa789dd9f2b7a89fabe49f32d98ed45d9628da045abe852581e75825ca3b3d02",
-      "heading": "4. 振る舞い",
-      "position": 6,
-      "section_id": "DLID-mh9z7mc5dfyf"
     }
   ]
 }

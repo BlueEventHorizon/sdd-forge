@@ -1,0 +1,36 @@
+{
+  "applied_hash": "a051d96a7797251d6df9e626e77569d26d03cc34aae7efb59171887e4a9b02c5",
+  "content_hash": "a051d96a7797251d6df9e626e77569d26d03cc34aae7efb59171887e4a9b02c5",
+  "doc_link_id": "dl-1m1mgs",
+  "keywords": [
+    "常駐レビュアー",
+    "/forge:review",
+    "CrossTalk",
+    "resident_reviewer.py",
+    "Codex",
+    "所見の照合",
+    "常駐の記録",
+    "合図",
+    "agent-review",
+    "/forge:consult"
+  ],
+  "purpose": "常駐レビュアーによるレビュー（REQ-045）の設計を定め、レビュー本体が Claude Code か Codex の常駐レビュアーに CrossTalk で依頼し、返った所見を照合して直すまでの構造と手順を示す。",
+  "summary": [
+    "シナリオ表（S01〜S19）と、レビュー本体・会話の維持・受け渡しなどの責務を分けたクラス定義、シーケンス図、共有データ定義、モジュール表",
+    "resolve_review_backend.py による使う AI の決定（--backend、.claude/.forge.yaml の review.backend、既定の claude の順）と agent-review の廃止の案内",
+    "resident_reviewer.py による Claude Code と Codex の会話の確保、常駐の記録、宛名の登録、合図を出して待つ手順と終了コード",
+    "依頼と合図の文に書く内容（request_guide.md）、結果の JSON の形と検査、書き直しと頼み直しを 1 回に限る扱い",
+    "git に書き込まずに blob の ID で前回の依頼から変わったファイルを求める方法",
+    "所見を実物と照合して直す判断表（--auto と --interactive）、自分の編集だけを戻す手順、/forge:consult への採否の受け渡しと record_review_brief.py の引数の変更",
+    "/forge:start-plan 完了時の常駐レビュアーの終了、エラーの扱い、変える規則と文書、script の単体テストと手動確認のテスト設計"
+  ],
+  "tasks": [
+    "/forge:review を常駐レビュアー方式で実装・変更するとき",
+    "resident_reviewer.py・resolve_review_backend.py・review_work.py を実装・テストするとき",
+    "レビューの依頼文・合図文・結果の形式を定める request_guide.md を書くとき",
+    "/forge:consult の採否の扱いと record_review_brief.py を変更するとき",
+    "/forge:start-plan の完了時にレビュアーを終わらせる処理を組み込むとき",
+    "常駐レビュアーによるレビューの実装戦略や計画書を作成するとき"
+  ],
+  "title": "DES-101 常駐レビュアーによるレビュー 設計書"
+}

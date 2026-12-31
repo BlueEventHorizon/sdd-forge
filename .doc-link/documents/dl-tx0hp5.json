@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-tx0hp5",
-  "indexed_hash": "980e7f9ce55bc98f32139b101a7df70751a120639ae6588a10c670759dfe326f",
+  "indexed_hash": "6c42d1a10275a1f7759adf60a4b4961fa706fab8745cd20ad6ea3e267ad516c1",
   "last_check": {
     "result": "success"
   },
@@ -126,16 +126,22 @@
   ],
   "sections": [
     {
-      "content_hash": "07c231a20596357a94cb9bf5301447b4067784d4d4d1cecd9db78bf1f4ea3ca7",
-      "heading": "ADR-100 resident-reviewer の決定記録",
-      "position": 0,
-      "section_id": "dl-v9g8q8"
-    },
-    {
-      "content_hash": "1d141881b7d2b43ae89e232acbf5e428a9d17d694d9eb77b4c57aa98c74c4854",
+      "content_hash": "1318d52ebea1297dda269e5fc8fc10920a014115639ead77d7d0b66d2afc2b97",
       "heading": "4.3 検討した代替案",
       "position": 19,
       "section_id": "dl-1t7ngp"
+    },
+    {
+      "content_hash": "1cd4d13a5c9f8c31da26efcc2d6a167f614c2c2639ae495b383ea907062d31e0",
+      "heading": "4.2 決定",
+      "position": 18,
+      "section_id": "dl-2ks41r"
+    },
+    {
+      "content_hash": "223a21fd974a0784e9b69355882b5961e03fdc89c5069f55471a519b1a025e04",
+      "heading": "ADR-100 resident-reviewer の決定記録",
+      "position": 0,
+      "section_id": "dl-v9g8q8"
     },
     {
       "content_hash": "232166b550747de32154d315fc8ebaf85f0a5426e731c679b4ccb1c914232cc5",
@@ -156,22 +162,16 @@
       "section_id": "dl-swfzkz"
     },
     {
-      "content_hash": "6c4d7e0257885094d80293869764e08c7afa189393b0b867e617a148475f4627",
-      "heading": "4. 常駐レビュアーにファイルを書かせず、依頼と結果の本文を CrossTalk で受け渡す",
-      "position": 16,
-      "section_id": "dl-aqfvw2"
-    },
-    {
       "content_hash": "9605e97913a14e550a42d2916059564c15c5cd6171134256d54859fd812a9ca2",
       "heading": "2.1 コンテキスト",
       "position": 7,
       "section_id": "dl-dda5hg"
     },
     {
-      "content_hash": "a818f8ead9d46d404ae4fb0d6982873fb1f60295e3ec35e230d7715d2d5a1db2",
-      "heading": "4.2 決定",
-      "position": 18,
-      "section_id": "dl-2ks41r"
+      "content_hash": "a2cf001fe2fc6cce1681ec4128ba8bffac57ce20ad518a4a07e23f501bf53a33",
+      "heading": "4.1 コンテキスト",
+      "position": 17,
+      "section_id": "dl-k0e1bm"
     },
     {
       "content_hash": "aa792d6e658b79da17cfa255ebdb1f2d0259098f5d881f88ce4f5f9ed6fea426",
@@ -210,12 +210,6 @@
       "section_id": "dl-q9d6nh"
     },
     {
-      "content_hash": "d51d8722fc023a0c3d4e189a2c6dee013cef432359f91930c1f3f438b9ae7c7b",
-      "heading": "4.4 影響",
-      "position": 20,
-      "section_id": "dl-kfqa8v"
-    },
-    {
       "content_hash": "d5887fded789386972a9f8b6173f8e3688b9276fd7400be206edb2f63b2047a5",
       "heading": "1.4 影響",
       "position": 5,
@@ -226,6 +220,18 @@
       "heading": "3.1 コンテキスト",
       "position": 12,
       "section_id": "dl-zja7ct"
+    },
+    {
+      "content_hash": "e7e711d73fa536b45a19e77e5faaaac6f2744d2a6a970d7d3f852b2e6b08b97f",
+      "heading": "4.4 影響",
+      "position": 20,
+      "section_id": "dl-kfqa8v"
+    },
+    {
+      "content_hash": "e9b41f0fd7370badf647746be398e8eaca5b142033855b7921d3f493e3d686cf",
+      "heading": "4. 常駐レビュアーに結果をファイルへ書かせず、依頼と結果の本文を CrossTalk で受け渡す",
+      "position": 16,
+      "section_id": "dl-aqfvw2"
     },
     {
       "content_hash": "f0473effcd701345da5d662dc96e5c0feef55852f733fa22504db7a98ad1113f",
@@ -244,12 +250,6 @@
       "heading": "2. 常駐レビュアーの既定を、別の系統の AI ではなく Claude Code にする",
       "position": 6,
       "section_id": "dl-drdghr"
-    },
-    {
-      "content_hash": "fc181b21a0024f81af7ec810f55e9d5c1cdf2db80b2f207d36f3de698c9c2463",
-      "heading": "4.1 コンテキスト",
-      "position": 17,
-      "section_id": "dl-k0e1bm"
     }
   ]
 }

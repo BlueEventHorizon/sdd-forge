@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ckpw5c",
-  "indexed_hash": "dd26c0408b8b139a8b32f18286d06597d25cfc5b9b7f5f0347b99cb0b44d2d48",
+  "indexed_hash": "0a52cb22d410a9b1a3bd7dd3a88d0029028b8bc79a0ff3d2557513298661a5a5",
   "last_check": {
     "result": "success"
   },
@@ -145,10 +145,22 @@
       "section_id": "dl-4k2289"
     },
     {
+      "content_hash": "0f549f55451d487a675b956268d38632d743a6429e780a33d324f0f7a3496fc2",
+      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
+      "position": 0,
+      "section_id": "dl-3tfgeg"
+    },
+    {
       "content_hash": "16cd881344b7d74cad38e33667ba0395b18bf635509e1efd0b2bbb061c769b46",
       "heading": "9. 受け入れる限界",
       "position": 27,
       "section_id": "dl-gkvj56"
+    },
+    {
+      "content_hash": "1bbcc2bdb3394c0ea34ea482d682a7df7252008942c0249de24767dfc94382ff",
+      "heading": "4. レビュアー",
+      "position": 4,
+      "section_id": "dl-539r2d"
     },
     {
       "content_hash": "2984d68a67d1cd9a144f622d125e81de5eea4cd7dab18c214222278af5009502",
@@ -181,12 +193,6 @@
       "section_id": "dl-42t173"
     },
     {
-      "content_hash": "3fdf9d2245ab302cd597cf978094c4634d27e57fb1af8ebbbf926a3e189e3a01",
-      "heading": "4.3 対象を変更しない",
-      "position": 7,
-      "section_id": "dl-dv8jfz"
-    },
-    {
       "content_hash": "44e3b60d641eb9644c62495e20472d5c66fbd7d6f9f5553f414bf8a9ee6b09b0",
       "heading": "5.1 依頼が伝えること",
       "position": 10,
@@ -217,10 +223,10 @@
       "section_id": "dl-ex5etv"
     },
     {
-      "content_hash": "79d4d3c4b7d320c67428a2e012301d6e0b8ade6f45c17b841be83b14deeaf4d4",
-      "heading": "8.2 Claude Code を使うとき",
-      "position": 25,
-      "section_id": "dl-ajnz2n"
+      "content_hash": "801511daa0f823ad111b3b666eccd292d45bcf168da7726185cf6147cd69910a",
+      "heading": "6. 所見の受け渡し",
+      "position": 13,
+      "section_id": "dl-5y1t91"
     },
     {
       "content_hash": "885bd39a1d0641f173ae2fd7eda4b5a4ece18ba5ed43a4d530fbb9ed81246e32",
@@ -229,16 +235,16 @@
       "section_id": "dl-dwh7nm"
     },
     {
+      "content_hash": "8a75b05a2671ccb18285923b59963b74def80e79c333b5b6830ba4e0f41a5622",
+      "heading": "8. レビュアーの選択",
+      "position": 23,
+      "section_id": "dl-4ybxr0"
+    },
+    {
       "content_hash": "8daec69d2a367c84b828f6aaae68c00d4df12da30885bab8800a5625a4c14611",
       "heading": "10. エラーケース",
       "position": 28,
       "section_id": "dl-ej2cyd"
-    },
-    {
-      "content_hash": "980367fe98d3688647f22c7c35bb495cd115ef0cfba030d8f2975704b8e79fab",
-      "heading": "8. レビュアーの選択",
-      "position": 23,
-      "section_id": "dl-4ybxr0"
     },
     {
       "content_hash": "a212b00a0e34975b4443f84af1349d62a4739f90475a5d6933ab7812e7063be4",
@@ -253,6 +259,12 @@
       "section_id": "dl-psh2fn"
     },
     {
+      "content_hash": "a786d404e67259db8f8040ae48478819297d4a3d2bcf28df2a042eba5c0effef",
+      "heading": "8.2 Claude Code を使うとき",
+      "position": 25,
+      "section_id": "dl-ajnz2n"
+    },
+    {
       "content_hash": "a86151dff975dd9c5667e88aa28df691f5e0e9b8840daf0a1b7417df32ebb869",
       "heading": "4.2 進め方と読む範囲を任せる",
       "position": 6,
@@ -263,12 +275,6 @@
       "heading": "3. 対象システムの性質",
       "position": 3,
       "section_id": "dl-nxq562"
-    },
-    {
-      "content_hash": "bd91b713fdd8a8fe81db4e528d64f645857ba188295cc0431b17cbc670d9587b",
-      "heading": "4. レビュアー",
-      "position": 4,
-      "section_id": "dl-539r2d"
     },
     {
       "content_hash": "cbe1f66b75923a4a96b1194cf48f9432cc628d05b80b8b48faceea301fa5aeec",
@@ -283,10 +289,16 @@
       "section_id": "dl-nsvke0"
     },
     {
-      "content_hash": "da0240ba658de6885189e0830816f6db7540442ea331ecb2fd5536f7638d39e5",
+      "content_hash": "d2c9d5999655c8a69a0665a9551793b4db32d24b73dd04839eea0ddafc518fbd",
       "heading": "6.1 依頼と結果は CrossTalk で渡し、合図だけを各 AI の機能で出す",
       "position": 14,
       "section_id": "dl-bkxb8e"
+    },
+    {
+      "content_hash": "d63dec45a41b6f794fb0fcb29d05a0860a165bcbdad2b86e2ad9c4eb4bd1cb92",
+      "heading": "4.3 対象を変更しない",
+      "position": 7,
+      "section_id": "dl-dv8jfz"
     },
     {
       "content_hash": "e7184fb5a617b36c90d1c8b040c9c6746d37f92b03fe845c4d1f5aac0b25c80b",
@@ -295,22 +307,10 @@
       "section_id": "dl-tt9vj7"
     },
     {
-      "content_hash": "f1cecbe03be5f6e1883b27e17a7dbe9bb453a2642dfde8bd0017362d24e8dce1",
-      "heading": "6. 所見の受け渡し",
-      "position": 13,
-      "section_id": "dl-5y1t91"
-    },
-    {
       "content_hash": "f7191538095f34e0f8f152ce63f29d85d13ba177a924183a1e69950cb998db41",
       "heading": "7.2 採否を利用者に聞くときに渡すもの",
       "position": 19,
       "section_id": "dl-pzgad5"
-    },
-    {
-      "content_hash": "fcf74b4174a35eeeabc71157a15a6f1765a08895f569bbe4851e3bea64b6d5e7",
-      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
-      "position": 0,
-      "section_id": "dl-3tfgeg"
     }
   ]
 }

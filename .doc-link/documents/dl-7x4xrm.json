@@ -1,0 +1,17 @@
+{
+  "doc_link_id": "dl-7x4xrm",
+  "indexed_hash": "2ba4763f28dd4e46bd3bd911a1fea082ab1598b96bce9d23b6fc8c16b7bfa551",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/resident-reviewer/glossary/REQ-046_resident_reviewer_glossary.md",
+  "references": [],
+  "sections": [
+    {
+      "content_hash": "962f760cb43fec1410a2009fac1b8c70be3fca1373cd30b25b32ea76e1df5098",
+      "heading": "REQ-046 resident-reviewer 用語集",
+      "position": 0,
+      "section_id": "dl-ksswxv"
+    }
+  ]
+}

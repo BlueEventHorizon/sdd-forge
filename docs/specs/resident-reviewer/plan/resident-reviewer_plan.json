@@ -4,7 +4,7 @@
       "task_id": "TASK-001",
       "title": "常駐レビュアーの会話を起動・続行・待機・終了する script を作る",
       "priority": 90,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-0w94z3",
         "dl-h9km28",
@@ -48,7 +48,7 @@
       "task_id": "TASK-002",
       "title": "前回の依頼から変わったファイルを求める操作を加え、両方の AI の実機で会話の維持を確かめる",
       "priority": 88,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-x6ktrv",
         "dl-kp4cac",

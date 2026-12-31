@@ -1,0 +1,413 @@
+{
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "常駐レビュアーの会話を起動・続行・待機・終了する script を作る",
+      "priority": 90,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-0w94z3",
+        "dl-h9km28",
+        "dl-e1yzzv",
+        "dl-kp4cac",
+        "dl-8k296n",
+        "dl-dak4sr",
+        "dl-16haqf"
+      ],
+      "depends_on": [],
+      "group_id": "GROUP-001 (1/2)",
+      "build_check": "skip",
+      "description": [
+        "目的: 使う AI ごとの違い（起動・合図・終わり方）を 1 つの script に閉じ込める",
+        "設計書「Claude Code の会話を確保する」「Codex の会話を確保する」「常駐の記録」「合図を出して待つ」の script の部分を、resident_reviewer.py に作る",
+        "設計書「終わらせる」のうち、finish の操作を作る。/forge:start-plan から呼ぶ変更は TASK-005 が行う",
+        "結果とエラーの出力、JSON の置き換えは、review_common.py の emit・error・publish_json を使う。同じものを作らない",
+        "終了コード 3・4 を返すので、終了コードの全表を docstring に書く",
+        "単体テストは、claude と codex を偽のコマンドに差し替えて書く。偽のコマンドの出力は、実際のコマンドの出力の形に合わせる。知らない出力を推測で解釈しない",
+        "範囲の境界: 変わったファイルを求める操作（changes）と、note の --request は TASK-002 が作る"
+      ],
+      "acceptance_criteria": [
+        "tests/forge/review/test_resident_reviewer.py があり、設計書「テスト設計」の resident_reviewer.py の行が挙げる項目を、それぞれ確かめるテストが成功する",
+        "ensure が Claude Code を起動する引数に、渡されたモデル、--permission-mode auto、--disallowedTools \"Write,Edit,NotebookEdit\" があることを、テストが確かめている",
+        "ensure と signal が Codex を起動する引数に、読み取り専用の指定と CrossTalk の承認の指定があることを、テストが確かめている",
+        "名前・作業ツリー・記録の識別値のどれかが違う Claude Code のセッションに対して、finish が claude stop を呼ばないことを、テストが確かめている",
+        "import が、標準ライブラリと forge の共通 script だけである"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-jzs5n6cre1jh",
+        "DLID-fz66nns8q521"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/scripts/review/review_common.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "前回の依頼から変わったファイルを求める操作を加え、両方の AI の実機で会話の維持を確かめる",
+      "priority": 88,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-x6ktrv",
+        "dl-kp4cac",
+        "dl-16haqf"
+      ],
+      "depends_on": [
+        "TASK-001"
+      ],
+      "group_id": "GROUP-001 (2/2)",
+      "build_check": "on_group_complete",
+      "description": [
+        "目的: 続きの依頼で、変わったファイルだけを伝えられるようにする。あわせて、この後の書き直しの前提になる会話の維持を、実機で確かめる",
+        "設計書「変わったファイルを求める」の changes と、note の --request（控えの確定）を、resident_reviewer.py に加える",
+        "collect_modified_files.py は前回との差を求めないので、使わない",
+        "実機の確認は、/forge:start-implement を実行している AI が、最終確認のときに行う。セッション間のメッセージと CrossTalk のツールが要り、executor には無い。executor は行わず、未実施であることを notes に書く",
+        "実機で観測したコマンドの出力が、TASK-001 の偽のコマンドの出力と違えば、偽のコマンドと script を直す",
+        "executor は、受け入れ基準のうち親が最終確認で確かめる項目を行わず、未実施であることを notes に書く。ほかの項目を満たせば SUCCESS を返す"
+      ],
+      "acceptance_criteria": [
+        "設計書「テスト設計」の「同（変わったファイル）」の行が挙げる項目を、それぞれ確かめるテストが成功する",
+        "控えが無いとき、または控えた commit が見つからないとき、出力が known: false だけになり、変更なしとして返らないことを、テストが確かめている",
+        "単体テストと lint がすべて成功する",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）Claude Code の実機で、起動・合図・応答の終わりの検知・続きの会話・終了を 1 回通し、使ったコマンドと結果を報告した",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）Claude Code の実機で、承認待ちを終了コード 4 で返し、wait --after-approval が、承認の後の応答の終わりまで待った",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）Codex の実機で、起動・合図・応答の終わりの検知・続きの会話・終了を 1 回通し、使ったコマンドと結果を報告した",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）プロジェクトの設定が禁止する無害なコマンドが、Claude Code の常駐レビュアーで拒否されるかを確かめ、結果を報告した。拒否されなければ、先へ進まずに利用者へ報告した"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-jzs5n6cre1jh",
+        "DLID-fz66nns8q521"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/scripts/review/review_common.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "使う AI の決定を claude・codex に改め、レビューの作業フォルダを扱う script を作る",
+      "priority": 80,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-3vqpq8",
+        "dl-krhfa5",
+        "dl-16haqf"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "group_id": "GROUP-002 (1/5)",
+      "build_check": "skip",
+      "description": [
+        "目的: 新しい /forge:review の手順が呼ぶ script をそろえる",
+        "設計書「使う AI を決める」に従って、resolve_review_backend.py を直す。候補の順・retains_context・可用性の検査に関わる処理は残さない",
+        "設計書「作業フォルダと対象の一覧」の review_work.py を作る",
+        "設定の読み取りは forge_settings.py、対象の列挙は resolve_targets.py をそのまま使う。どちらも変えない",
+        "注意: 引数で指定したときも、設定ファイルの誤りの扱いは設計書の記述に従う。今の実装の作りを引き継がない"
+      ],
+      "acceptance_criteria": [
+        "tests/forge/review/test_resolve_review_backend.py が、優先の順・既定・agent-review・知らない値・知らないキー・壊れた設定の扱いを確かめ、成功する",
+        "tests/forge/review/test_review_work.py が、対象の一覧の書き込み・列挙の失敗の引き継ぎ・残った作業フォルダを消さずに終了コード 3 で返すこと・終わりに消えることを確かめ、成功する",
+        "resolve_review_backend.py に、retains_context と候補の順を返す処理が無い"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-jzs5n6cre1jh",
+        "DLID-fz66nns8q521"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/skills/review/scripts/resolve_review_backend.py",
+        "plugins/forge/skills/review/scripts/resolve_targets.py",
+        "plugins/forge/scripts/forge_settings.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "/forge:consult が、常駐レビュアーの所見で採否を聞けるようにする",
+      "priority": 78,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-bxh8bp",
+        "dl-16haqf"
+      ],
+      "depends_on": [
+        "TASK-002"
+      ],
+      "group_id": "GROUP-002 (2/5)",
+      "build_check": "skip",
+      "description": [
+        "目的: 重要度と evaluator の値が無くなっても、所見ごとに採否を聞き、記録できるようにする",
+        "設計書「採否を聞くときに渡すもの」に従って、review_handling.md と record_review_brief.py を直す",
+        "consult の SKILL.md は、レビューから渡されるものの説明と、重要度を使った例だけを直す。ほかの用途の手順は変えない",
+        "lint_consult_skill_contract.py のうち、旧い手順に依存する検査を直す"
+      ],
+      "acceptance_criteria": [
+        "tests/forge/consult/test_record_review_brief.py が、新しい引数・文字列の識別子・既存の記録を上書きしないことを確かめ、成功する",
+        "記録に round_number が無い",
+        "review_handling.md に、重要度・disposition・flawed_premise・round_number への言及が無い",
+        "review_handling.md が、位置を特定できない所見も採否を聞く対象に入れている",
+        "review_handling.md に書かれた record_review_brief.py の呼び方が、実際の引数と一致する"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-jzs5n6cre1jh",
+        "DLID-fz66nns8q521",
+        "DLID-pvwk8en5c2rq"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/skills/consult/SKILL.md",
+        "plugins/forge/skills/consult/docs/review_handling.md",
+        "plugins/forge/skills/consult/scripts/record_review_brief.py",
+        "lint/provisional/lint_consult_skill_contract.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "/forge:review の手順を常駐レビュアーに書き直し、/forge:start-plan の完了でレビュアーを終わらせる",
+      "priority": 76,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-0w94z3",
+        "dl-wwsbyw",
+        "dl-c0g9wg",
+        "dl-8k296n",
+        "dl-xgxq7s",
+        "dl-7v02tc",
+        "dl-e9rhvq",
+        "dl-dak4sr",
+        "dl-td0z7k"
+      ],
+      "depends_on": [
+        "TASK-003",
+        "TASK-004"
+      ],
+      "group_id": "GROUP-002 (3/5)",
+      "build_check": "skip",
+      "description": [
+        "目的: 利用者とほかのスキルが、これまでと同じ起動の仕方で、常駐レビュアーのレビューを受けられるようにする",
+        "依頼と合図の書き方を request_guide.md に作り、/forge:review の SKILL.md を書き直す。同じ内容を両方に書かない",
+        "対象軸の二重指定のエラー、--codex・--claude を警告して無視すること、--branch の起点の確認、--focus・--scope の意味は引き継ぐ。--include-minor を加える",
+        "SKILL.md が許可するツールに、CrossTalk の操作とセッション間のメッセージに要るものを加える。ツールの名前の書き方は、プラグインの作成の規則で確かめる",
+        "/forge:start-plan の SKILL.md に、設計書「終わらせる」の手順を加える。ほかの手順は変えない",
+        "旧い単位・ラウンド・評価の手順は、SKILL.md に残さない。旧い script の削除は TASK-007 が行う",
+        "test_review_skill_contract.py と lint_review_skill.py を、新しい手順の検査に替える"
+      ],
+      "acceptance_criteria": [
+        "tests/forge/review/test_review_skill_contract.py が、SKILL.md に書かれた script の呼び方と実際の引数の一致を確かめ、成功する",
+        "lint/provisional/lint_review_skill.py が、レビューを終えるどの経路でも作業フォルダを消すこと、頼み直しと書き直しが 1 回だけであること、修正を戻すのに git checkout・git restore・git stash を使わないことの記述を確かめ、成功する",
+        "SKILL.md に、forge:reviewer・forge:evaluator の起動、単位の編成、重要度の段階が無い",
+        "SKILL.md と request_guide.md に、本リポジトリの内部の文書の ID とパスが無い",
+        "/forge:start-plan の SKILL.md が、完了の案内の前に、claude と codex の両方の finish を呼ぶ"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-33rp07ycsdym",
+        "DLID-pvwk8en5c2rq",
+        "DLID-1t0vpykg6nq6",
+        "DLID-mmxpd4dms815",
+        "DLID-jzs5n6cre1jh"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/skills/review/SKILL.md",
+        "plugins/forge/skills/start-plan/SKILL.md",
+        "plugins/forge/skills/review/scripts/resolve_targets.py",
+        "plugins/forge/skills/review/scripts/analyze_branch_point.py",
+        "plugins/forge/skills/review/scripts/capture_syntax_baseline.py",
+        "plugins/forge/skills/review/scripts/verify_fix_safety.py",
+        "tests/forge/review/test_review_skill_contract.py",
+        "lint/provisional/lint_review_skill.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "/forge:start-implement のレビューが読む観点の文書を、廃止する Agent に頼らない形に直す",
+      "priority": 74,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-aqz28v"
+      ],
+      "depends_on": [
+        "TASK-005"
+      ],
+      "group_id": "GROUP-002 (4/5)",
+      "build_check": "skip",
+      "description": [
+        "目的: reviewer と evaluator を消しても、/forge:start-implement のレビューが、今と同じ観点の文書を読めるようにする",
+        "review_target_types.md の使い手を /forge:start-implement に改め、観点の文書を求める script の呼び方を、/forge:start-implement の SKILL.md に書く",
+        "/forge:start-implement のレビューの仕方、観点と重大度の中身、resolve_review_docs.py の動作は変えない",
+        "derive_scope.py と resolve_doc_structure.py の、廃止するものに触れたコメントを直す",
+        "範囲の境界: review_priorities_spec.md などほかの内蔵文書の言及は TASK-008 が直す"
+      ],
+      "acceptance_criteria": [
+        "/forge:start-implement の SKILL.md に書かれた resolve_review_docs.py の呼び方を実行すると、コードと設計書の対象それぞれについて、観点の文書のパスが返る",
+        "tests/forge/review/test_resolve_review_docs.py と tests/forge/start-implement/ のテストが成功する",
+        "review_target_types.md・derive_scope.py・resolve_doc_structure.py・/forge:start-implement の SKILL.md に、reviewer・evaluator・agent-review・reference_ids への言及が無い"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-pvwk8en5c2rq",
+        "DLID-mmxpd4dms815",
+        "DLID-jzs5n6cre1jh"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/docs/criteria/review_target_types.md",
+        "plugins/forge/scripts/review/resolve_review_docs.py",
+        "plugins/forge/skills/start-implement/SKILL.md",
+        "plugins/forge/skills/start-implement/scripts/derive_scope.py",
+        "plugins/forge/scripts/doc_structure/resolve_doc_structure.py",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "旧いレビューの仕組みを取り除き、新しいレビューを Claude Code で通す",
+      "priority": 72,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-aqz28v",
+        "dl-16haqf"
+      ],
+      "depends_on": [
+        "TASK-005",
+        "TASK-006"
+      ],
+      "group_id": "GROUP-002 (5/5)",
+      "build_check": "on_group_complete",
+      "description": [
+        "目的: 使われない実装を残さず、新しいレビューが最後まで動くことを確かめる",
+        "実装戦略書「既存実装との不一致」が「削除」とするもの（script・Agent・スキル・それらのテストと lint）を消す。消す前に、使い手が残っていないことを検索で確かめる",
+        "review_common.py は、/forge:start-implement と新しい script が使う部品だけにする",
+        "lint_agent_frontmatter.py から、廃止した Agent の検査を除く",
+        "agenda の script とテストは、.temp/forge/review を使うが、変えない",
+        "内蔵文書の索引の作り直し（/update-forge-toc）と、新しい内蔵文書への識別子の付与は、スキルの起動が要るので、親が行う。executor は、索引の鮮度の lint だけが失敗することを notes に書く",
+        "レビューの通しの確認は親が行う。隔離した作業コピーの forge を読み込んだ Claude Code で実行する",
+        "executor は、受け入れ基準のうち親が最終確認で確かめる項目を行わず、未実施であることを notes に書く。ほかの項目を満たせば SUCCESS を返す",
+        "executor が実行するテストから、内蔵文書の索引の鮮度の lint（lint_forge_toc_freshness.py）を除く。索引を作り直した後に、親が実行する"
+      ],
+      "acceptance_criteria": [
+        "実装戦略書「既存実装との不一致」が「削除」とするファイルが、すべて無い",
+        "plugins/・tests/・lint/・.claude/ に、削除した script と Agent を呼ぶ・import する・起動する記述が無い",
+        "review_common.py が公開する関数が、emit・error・publish_json だけで、対応するテストが成功する",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）内蔵文書の索引を作り直した後、単体テストと lint がすべて成功する",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）欠陥を仕込んだ対象（ai_tests/forge/review/target/ の写し）で、最初の依頼・修正・再レビュー・報告までを Claude Code の常駐レビュアーで 1 回通し、終わった後に作業フォルダが無い"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-jzs5n6cre1jh"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "plugins/forge/scripts/review/review_common.py",
+        "tests/forge/scripts/test_review_common.py",
+        "tests/forge/helpers.py",
+        "lint/lint_agent_frontmatter.py",
+        "ai_tests/forge/review/README.md",
+        "DEVELOPMENT.md"
+      ]
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "開発の規則と内蔵文書を、常駐レビュアーに合わせて直す",
+      "priority": 60,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-aqz28v"
+      ],
+      "depends_on": [
+        "TASK-007"
+      ],
+      "group_id": "GROUP-003 (1/2)",
+      "build_check": "skip",
+      "description": [
+        "目的: 規則と内蔵文書が、なくなった仕組みを前提にしないようにする",
+        "設計書「変える規則と文書」のうち、forge_agent_data_exchange_rules.md と docs/specs/CLAUDE.md を直す",
+        "review_priorities_spec.md・forge_anti_patterns.md・spec_priorities_spec.md の、使い手と評価の値への言及を直す。重大度の一覧と判断の中身は変えない",
+        "内蔵文書に、本リポジトリの内部の文書の ID とパスを書かない",
+        "ルールの索引の更新（/forge:update-db-rules）は、スキルの起動が要るので、親が行う",
+        "executor は、受け入れ基準のうち親が最終確認で確かめる項目を行わず、未実施であることを notes に書く。ほかの項目を満たせば SUCCESS を返す"
+      ],
+      "acceptance_criteria": [
+        "forge_agent_data_exchange_rules.md の適用範囲が、決まった script の呼び方を定義に持つカスタム Agent とのやりとりに限られ、CrossTalk でやりとりする常駐レビュアーを対象外と書いている",
+        "docs/specs/CLAUDE.md が、/forge:review の起動を求め、forge:reviewer・forge:evaluator の名前に触れていない",
+        "review_priorities_spec.md・forge_anti_patterns.md・spec_priorities_spec.md に、廃止した Agent への言及が無い",
+        "review_priorities_spec.md の重大度の区分と、その定義が変わっていない",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）ルールの索引が、現物の文書に対して最新である"
+      ],
+      "required_documents": [
+        "dl-7x4xrm",
+        "DLID-7zh3q09p2acs",
+        "DLID-mmxpd4dms815"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "docs/specs/CLAUDE.md",
+        "plugins/forge/docs/review_priorities_spec.md",
+        "plugins/forge/docs/forge_anti_patterns.md",
+        "plugins/forge/docs/spec_priorities_spec.md"
+      ]
+    },
+    {
+      "task_id": "TASK-009",
+      "title": "利用者向けの文書と手動テストの手順を直し、両方の AI で通しの確認をする",
+      "priority": 58,
+      "status": "pending",
+      "design_section_ids": [
+        "dl-aqz28v",
+        "dl-16haqf"
+      ],
+      "depends_on": [
+        "TASK-008"
+      ],
+      "group_id": "GROUP-003 (2/2)",
+      "build_check": "on_group_complete",
+      "description": [
+        "目的: 利用者が、必要な準備と選び方を文書で分かるようにし、両方の AI でレビューが使えることを確かめる",
+        "設計書「変える規則と文書」の利用者向けの文書を、日本語版と英語版の両方で直す。README_en.md、CLAUDE.md の forge の説明、help の説明、guide_uxui_design も合わせる。CLAUDE.md の版数の表記は変えない",
+        "guide_implement の、/forge:start-implement のレビューの説明を、今の動作（実行している AI が自分でレビューする）に合わせる",
+        "ai_tests/forge/review/ と ai_tests/forge/consult/ の手順を、新しいレビューに合わせる。欠陥を仕込んだ対象と、その一覧は変えない",
+        "通しの確認と、内蔵文書の索引の作り直し（/update-forge-toc）は、親が行う",
+        "executor は、受け入れ基準のうち親が最終確認で確かめる項目を行わず、未実施であることを notes に書く。ほかの項目を満たせば SUCCESS を返す",
+        "executor が実行するテストから、内蔵文書の索引の鮮度の lint（lint_forge_toc_freshness.py）を除く。索引を作り直した後に、親が実行する"
+      ],
+      "acceptance_criteria": [
+        "guide_review と review-backend の日本語版と英語版が、CrossTalk の導入が要ること、claude・codex の選び方、--include-minor を案内している",
+        "guide_implement の日本語版と英語版に、/forge:start-implement が /forge:review を実行するという説明が無い",
+        "廃止した名前（agent-review・forge:reviewer・forge:evaluator・update-agent-norms）が残るのは、CHANGELOG、docs/specs/ の旧仕様とこの feature の文書、テストの原本（ai_tests/forge/review/target/）、文書検索の索引（.doc-link/）、廃止を案内する箇所と廃止を確かめる検査だけである",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）単体テスト・lint・dprint check がすべて成功する",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）Claude Code と Codex のそれぞれで、最初の依頼・再レビュー・セッションを変えた後の続き・終了を 1 回ずつ通し、時間・トークン・仕込んだ欠陥のうち挙がった数を報告した",
+        "（親が最終確認で確かめる。executor の終了条件に含めない）自分の編集した箇所を利用者が変え、別の箇所に同じ文字列がある場合に、戻さずに知らせた"
+      ],
+      "required_documents": [
+        "dl-7x4xrm"
+      ],
+      "required_files": [
+        "docs/specs/resident-reviewer/plan/resident-reviewer_strategy.md",
+        "docs/readme/forge/guide_review_ja.md",
+        "docs/readme/forge/guide_review.md",
+        "docs/readme/review-backend_ja.md",
+        "docs/readme/review-backend.md",
+        "docs/readme/forge/guide_implement_ja.md",
+        "docs/readme/forge/guide_implement.md",
+        "docs/readme/forge/guide_uxui_design_ja.md",
+        "docs/readme/forge/guide_uxui_design.md",
+        "README.md",
+        "README_en.md",
+        "CLAUDE.md",
+        "plugins/forge/skills/help/SKILL.md",
+        "ai_tests/forge/review/README.md",
+        "ai_tests/forge/consult/README.md"
+      ]
+    }
+  ]
+}

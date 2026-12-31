@@ -291,7 +291,7 @@
         "lint_agent_frontmatter.py から、廃止した Agent の検査を除く",
         "agenda の script とテストは、.temp/forge/review を使うが、変えない",
         "内蔵文書の索引の作り直し（/update-forge-toc）と、新しい内蔵文書への識別子の付与は、スキルの起動が要るので、親が行う。executor は、索引の鮮度の lint だけが失敗することを notes に書く",
-        "レビューの通しの確認は親が行う。隔離した作業コピーの forge を読み込んだ Claude Code で実行する",
+        "レビューの通しの確認は親が行う。このブランチの forge を読み込んだ Claude Code で実行する",
         "executor は、受け入れ基準のうち親が最終確認で確かめる項目を行わず、未実施であることを notes に書く。ほかの項目を満たせば SUCCESS を返す",
         "executor が実行するテストから、内蔵文書の索引の鮮度の lint（lint_forge_toc_freshness.py）を除く。索引を作り直した後に、親が実行する"
       ],

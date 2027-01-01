@@ -134,8 +134,8 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 ```json
 {
-  "design_section_ids": ["dl-7q2gkh", "dl-n8abzy"],
-  "required_documents": ["DLID-1t0vpykg6nq6"],
+  "design_section_ids": ["dl-aaaaaa", "dl-bbbbbb"],
+  "required_documents": ["dl-cccccc"],
   "required_files": [
     "specs/feature/plan/feature_strategy.md",
     "src/foo/bar.py"

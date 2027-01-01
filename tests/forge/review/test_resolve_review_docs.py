@@ -26,8 +26,13 @@ _spec = importlib.util.spec_from_file_location("resolve_review_docs", SCRIPT)
 resolve_review_docs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(resolve_review_docs)
 
-DESIGN = REPO_ROOT / "docs/specs/review/design/DES-084_reviewer_design.md"
-REQUIREMENT = REPO_ROOT / "docs/specs/review/requirements/REQ-027_reviewer.md"
+DESIGN = (
+    REPO_ROOT / "docs/specs/start-implement/design/DES-088_start_implement_design.md"
+)
+REQUIREMENT = (
+    REPO_ROOT
+    / "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md"
+)
 ADR = (
     REPO_ROOT
     / "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md"
@@ -102,7 +107,7 @@ def names(paths):
 
 
 class ResolveReviewDocsTest(unittest.TestCase):
-    def test_common_documents_are_the_four_of_fnc_308(self):
+    def test_common_documents_are_the_four(self):
         code, payload = run(REPO_ROOT, DESIGN)
         self.assertEqual(code, 0, payload)
         self.assertEqual(names(payload["common"]), COMMON)

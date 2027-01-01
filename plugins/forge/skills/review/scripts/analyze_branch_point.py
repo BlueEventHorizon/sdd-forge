@@ -3,7 +3,7 @@
 
 `--branch` の base ブランチを決めるための材料を返す。**採用は決めない**。
 候補を根拠つきで並べるところまでが本スクリプトの責務であり、どれを base と
-するかは SKILL が利用者に確認して決める（REQ-013 FNC-1312）。
+するかは SKILL が利用者に確認して決める（REQ-013「対象は、script がファイルへ列挙する」）。
 
 既知ブランチ名の優先順位（`develop` → `main` → `master`）だけで黙って採用すると、
 feature から派生したブランチを誤って `develop` 起点と判定する。実際の分岐点を
@@ -73,7 +73,7 @@ def _strip_quotes(value: str) -> str:
 def read_configured_base_branch(project_root: Path) -> str | None:
     """`.git_information.yaml` の `default_base_branch` を読む（標準ライブラリのみ）。
 
-    返す値は **参考情報** であり、採用を決める権限を持たない（REQ-013 FNC-1312）。
+    返す値は **参考情報** であり、採用を決める権限を持たない（REQ-013「対象は、script がファイルへ列挙する」）。
     PyYAML を使わず、対象行を正規表現で直接抽出する最小限のパースに留める。
     """
     config_path = project_root / ".git_information.yaml"

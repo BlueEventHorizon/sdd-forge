@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-resolve_targets.py のテスト（DES-066 §3.1.1 / §6 テスト設計）
+resolve_targets.py のテスト（DES-066 §3 / §4 テスト設計）
 
 一時 git リポジトリを実際に作成し、staged / unstaged / untracked / commit 済みの
 ケースを作り分けて実挙動を検証する（importlib 直接ロード・一時ディレクトリへの
@@ -400,7 +400,7 @@ class BranchModeTargetsTest(unittest.TestCase):
 
 
 class BranchModeExplicitBaseTest(unittest.TestCase):
-    """branch モード: `--base-branch` で渡した base が allowlist の起点になること（DES-066 §3.1.1）。
+    """branch モード: `--base-branch` で渡した base が allowlist の起点になること（DES-066 §3.2）。
 
     base は利用者への確認で確定する（REQ-013）。確定した base を渡せないと、依頼本文の
     差分範囲と allowlist が別々の起点になり、範囲内のファイルへの修正が Step 7 の

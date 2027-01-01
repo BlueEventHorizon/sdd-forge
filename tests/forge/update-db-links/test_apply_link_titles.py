@@ -117,6 +117,16 @@ class ApplyLinkTitlesTest(unittest.TestCase):
         self.assertEqual(len(out["skipped"]), 1)
         self.assertEqual(self.lines()[0], "[b]: a.md#b")
 
+    def test_writes_title_to_link_within_the_same_document(self):
+        self.doc.write_text("[b]: #見出し-dl-b00001\n", encoding="utf-8")
+        resolved = self.doc.relative_to(self.root).as_posix()
+        code, out = self.run_cli(
+            [_finding(1, "#見出し-dl-b00001", resolved_path=resolved)]
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(out["skipped"], [])
+        self.assertEqual(self.lines()[0], '[b]: #見出し-dl-b00001 "abc123 dl-b00001"')
+
     def test_fixes_anchor_together_with_title(self):
         code, out = self.run_cli(
             [_finding(6, "c.md#old-anchor", current_anchor="new-anchor-dl-c00001")]

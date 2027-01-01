@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-zfh5q9h29c8y",
-  "indexed_hash": "57b0e58f120cd32798e1ef2c0b8a15057dc669e031a120cf4d79a761f67223ce",
+  "indexed_hash": "4f04d6b3cb0ee5adc9222fc199389373c18273c23cdba4f3c6f3c8137b2bc373",
   "last_check": {
     "result": "success"
   },
@@ -35,6 +35,12 @@
   ],
   "sections": [
     {
+      "content_hash": "04e8ac73027a8586440f939791035ab63e3386bf564332730f63d37a66a93952",
+      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-p687k8559rm5"
+    },
+    {
       "content_hash": "0c2abc16b759ff09cab656381a82f7d4b5500b1c73245337ab653bf394a591fb",
       "heading": "Phase 2: 基本設計（要件だけで）",
       "position": 6,
@@ -59,6 +65,12 @@
       "section_id": "DLID-ja755kw1rp0x"
     },
     {
+      "content_hash": "54fe606dbcd8454899410e7cf8a968aef9cc87c0ddb660901b3fc7452e516576",
+      "heading": "3. フェーズ詳細",
+      "position": 3,
+      "section_id": "DLID-9gr40fe33k3q"
+    },
+    {
       "content_hash": "5992d23f5e259555e3ec7a87e9eb126dc50d1fa100f2a1f311d3c28c70d115f0",
       "heading": "4. 設計原則",
       "position": 13,
@@ -71,28 +83,10 @@
       "section_id": "DLID-ymwb51h4fgs7"
     },
     {
-      "content_hash": "677a1e6aca37d0e1af415346335e159d075dfe8874f4e51d3720976b3f5d55ed",
-      "heading": "Phase 6: AI レビューとユーザーレビュー",
-      "position": 10,
-      "section_id": "DLID-ne34jaxpqn0q"
-    },
-    {
-      "content_hash": "6d9bd164ead2cfa32a3e255b2896faaab3dad47bc4f241d119ff6dd0496f8659",
-      "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-p687k8559rm5"
-    },
-    {
       "content_hash": "7406cda4c68352e36c02b7e8bea31adba4db05a8174dc21ccc86ccd2eeb63d3f",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-cscqnnsf7aaq"
-    },
-    {
-      "content_hash": "7a68c537d6d40302b4bcc9b3401ff19fbd8896ffb597abe7885de526773b5867",
-      "heading": "3. フェーズ詳細",
-      "position": 3,
-      "section_id": "DLID-9gr40fe33k3q"
     },
     {
       "content_hash": "7edd65310f308ecd223f8bc6ee5143d96f27e4b917406541dc9751329f98973b",
@@ -119,16 +113,16 @@
       "section_id": "DLID-g8vxzay95hab"
     },
     {
-      "content_hash": "c39494ee96556019f1cafa03e7dcea15d2b76e0a19862dc6a8d52986c5d88711",
-      "heading": "2. フローチャート",
-      "position": 2,
-      "section_id": "DLID-kepqj61zsz7e"
-    },
-    {
       "content_hash": "c997d6e436e9d24af2faac5170837b097ed3674b7820ef8a1df935d9743d28ac",
       "heading": "要件から組み立てる [MANDATORY]",
       "position": 14,
       "section_id": "DLID-j81rapws0gk5"
+    },
+    {
+      "content_hash": "cb0f7918506b31d867c9322d4fc7d9c8281aed59df608fc709806de4f3d0ae2c",
+      "heading": "2. フローチャート",
+      "position": 2,
+      "section_id": "DLID-kepqj61zsz7e"
     },
     {
       "content_hash": "d96d67297190b909c84e7aaac59382e73d9b3e3d51e94db97021bb02a39a4aa7",
@@ -153,6 +147,12 @@
       "heading": "Phase 5: 整合性の確認",
       "position": 9,
       "section_id": "DLID-15encjhkfnbk"
+    },
+    {
+      "content_hash": "ff97b392b4d5a15f766587aeed2a1c1d083867374b319ce245f810473ed439b9",
+      "heading": "Phase 6: AI レビューとユーザーレビュー",
+      "position": 10,
+      "section_id": "DLID-ne34jaxpqn0q"
     }
   ]
 }

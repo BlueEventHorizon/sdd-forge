@@ -40,7 +40,7 @@ doc-advisor の toc_utils.py 互換ロジックで実装。
 
     --match-path
         求めるもの: `doc_type` だけ。feature は求めない。
-        使う側: reviewer・evaluator（対象の種別を決め、読む観点文書を選ぶ）。
+        使う側: `/forge:start-implement` のレビュー（対象の種別を決め、読む観点文書を選ぶ）。
         決まらないとき: エラーにせず、`doc_type` を `null` とする。feature を求められない
                 キーに当たったパスも、種別は宣言から決まる。種別が決まらないことは異常
                 ではなく、その対象は共通の観点文書だけで見る。エラーにすると、設定に
@@ -1018,7 +1018,7 @@ def feature_of_path(config, category, path, project_root):
 def match_path(config, category, path_str, project_root):
     """パスを 1 つ受け取り、doc_types_map の宣言から種別だけを返す。
 
-    reviewer と evaluator が、対象の種別を決め、読む観点文書を選ぶために使う。
+    `/forge:start-implement` のレビューが、対象の種別を決め、読む観点文書を選ぶために使う。
     `feature_of_path` と同じ照合（`_find_entry`）で種別を決める。違いは、
     決まらないときの扱いである。`feature_of_path` は feature を求められなければ
     エラーにするが、本関数は種別だけを求めるので、宣言に合わないパス・

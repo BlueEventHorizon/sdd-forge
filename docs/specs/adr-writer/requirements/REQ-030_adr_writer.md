@@ -172,4 +172,4 @@ ADR ライターが最後まで終えられなかった場合に、成功とし�
 [adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [req-028]: ../../forge/requirements/REQ-028_document_system.md "d6aeaea5911b DLID-3c038need73s"
 [DLID-2wpx8qqypk32]: #修正して記載-dlid-2wpx8qqypk32 "f142ba5e894b DLID-2wpx8qqypk32"
-[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

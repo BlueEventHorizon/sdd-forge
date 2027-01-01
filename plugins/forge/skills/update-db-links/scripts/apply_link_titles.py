@@ -108,7 +108,9 @@ def _matches_target(target, finding, source, project_root):
     resolved = finding.get("resolved_path")
     if isinstance(resolved, str):
         # 復号済みの `target` だけでは、パス中の `%23` とフラグメントの区切りを区別できない。
-        return (source.parent / path).resolve() == (project_root / resolved).resolve()
+        # パスの無い宛先（`#…`）は、参照元の文書そのものを指す。
+        destination = source.parent / path if path else source
+        return destination.resolve() == (project_root / resolved).resolve()
     return target == decoded
 
 

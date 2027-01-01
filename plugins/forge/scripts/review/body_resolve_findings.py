@@ -1,39 +1,44 @@
 #!/usr/bin/env python3
-"""本体が所見の絶対パスを得る。
+"""レビュー本体が、結果の絶対パスを得る。結果の本文は返さない。
 
-本体用のラッパーである。呼ぶ主体から決定論的に決まるオプション（``--kind findings``）を
-固定して ``resolve_review_path.py`` を呼ぶだけで、処理を持たない。標準出力と終了コードは基本の
-script のものがそのまま返る。受け取る引数は、基本の script の引数から固定したオプションを除いた
-もの（``<project_root> <review_id> <round_number>``）である。
-
-本 script は REQ-029 の FNC-302・311 に沿う、DES-083 §6.8 の実装である。
+正常に終えた結果があるときだけパスを返す。結果が無い・読めない・エラーで終えたときは失敗するので、
+所見が 0 件であることと取り違えない。
 
 ## 終了コード
 
-基本の script の終了コードをそのまま返す。
-
-| code | 意味                                                         |
-| ---- | ------------------------------------------------------------ |
-| 0    | 読み出せる（標準出力に ``path``）                            |
-| 1    | 区別のないエラー（標準出力の ``errors`` に理由）               |
-| 2    | 引数を受理できない（``argparse``）                           |
+| code | 意味                                                       |
+| ---- | ---------------------------------------------------------- |
+| 0    | 読み出せる（標準出力は ``{"path": "<絶対パス>"}``）        |
+| 1    | 読み出せない（標準出力の ``errors`` に理由）               |
+| 2    | 引数を受理できない（``argparse``）                         |
 
 Usage:
     python3 body_resolve_findings.py PROJECT_ROOT REVIEW_ID ROUND_NUMBER
 """
 
+import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import resolve_review_path  # noqa: E402
 import review_common  # noqa: E402
 
 
 def run_cli(argv=None):
-    return review_common.run_wrapper(
-        resolve_review_path.run_cli, ["--kind", "findings"], argv
+    parser = argparse.ArgumentParser()
+    parser.add_argument("project_root")
+    parser.add_argument("review_id")
+    parser.add_argument("round_number", type=int)
+    args = parser.parse_args(argv)
+    position = (args.project_root, args.review_id, args.round_number)
+    round_path = review_common.round_dir(*position)
+    reason = review_common.missing_round(*position) or review_common.result_problem(
+        round_path
     )
+    if reason:
+        return review_common.error(reason)
+    review_common.emit({"path": str(round_path / review_common.RESULT_FILE)})
+    return 0
 
 
 if __name__ == "__main__":

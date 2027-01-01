@@ -179,7 +179,7 @@ stateDiagram-v2
 
 HTML のエスケープには Python 標準ライブラリの `html.escape()` を使う。
 
-[des-075]: DES-075_agenda_mechanism_design.md "b01e28e71dfb DLID-vyz6fzhdfk3a"
+[des-075]: DES-075_agenda_mechanism_design.md "c62c2d98b603 DLID-vyz6fzhdfk3a"
 [DLID-k0e7merjnkkq]: DES-075_agenda_mechanism_design.md#4-データ設計スキーマ-dlid-k0e7merjnkkq "1a75da43af0d DLID-k0e7merjnkkq"
 [DLID-2zcdhf2gg9tx]: DES-075_agenda_mechanism_design.md#直前の更新の一意性last_changed_fields-dlid-2zcdhf2gg9tx "45c9b0539019 DLID-2zcdhf2gg9tx"
 [DLID-dqgzt9xagwxw]: DES-075_agenda_mechanism_design.md#状態の表現独立した状態語彙を持たない-dlid-dqgzt9xagwxw "43815dc298a2 DLID-dqgzt9xagwxw"
@@ -188,4 +188,4 @@ HTML のエスケープには Python 標準ライブラリの `html.escape()` �
 [design-principles-spec]: ../../../../../plugins/forge/docs/design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [DLID-8tpfwph5wzfj]: ../requirements/REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj "de39c1002054 DLID-8tpfwph5wzfj"
 [DLID-esgfvdc3qqdb]: ../requirements/REQ-021_agenda_display.md#提示は生成物であると読み取れる-dlid-esgfvdc3qqdb "1dbca8a78ec8 DLID-esgfvdc3qqdb"
-[req-019]: ../requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
+[req-019]: ../requirements/REQ-019_agenda_record.md "cbe7d8ae3ed5 DLID-0868m80sm7hy"

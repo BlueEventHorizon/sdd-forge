@@ -123,7 +123,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths 
 出力先に設計書がある場合は、表を示した後に AskUserQuestion を使用して確認する:
 
 - 新たな設計書ファイルを追加作成する → 次の節へ
-- レビューのみ行う → Skill ツールで `/forge:review --files {既存設計書パス}` を起動して終了
+- レビューのみ行う → Skill ツールで `/forge:review --target "{既存設計書パス}"` を起動して終了
 
 ### プラグイン文書の読み込み
 
@@ -283,7 +283,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{f
 
 ```
 # Skill ツールで起動する
-/forge:review --files {作成ファイルパス} --auto
+/forge:review --target "{作成ファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。

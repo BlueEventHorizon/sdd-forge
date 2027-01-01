@@ -1,35 +1,35 @@
 {
-  "applied_hash": "27abc2e6555cdf2e4baf1dc8bebaae308b7dc97c1be302fd4baee5d8f680a85f",
-  "content_hash": "27abc2e6555cdf2e4baf1dc8bebaae308b7dc97c1be302fd4baee5d8f680a85f",
+  "applied_hash": "06257386944dace1ff325c823c789cd0470fb8fe278ef78b709615b1c449847a",
+  "content_hash": "06257386944dace1ff325c823c789cd0470fb8fe278ef78b709615b1c449847a",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
-    "設計レビュー基準",
-    "review_criteria_design",
-    "P1ルール合致",
-    "P2矛盾検出",
-    "P3不要な複雑化",
-    "委譲先文書",
+    "design レビュー基準",
+    "設計レビュー",
+    "重大度カタログ",
+    "What/How 境界",
+    "追加 feature",
     "temporary-feature",
     "doc_status",
-    "ADR運用",
-    "fix_confident"
+    "ADR 運用",
+    "矛盾・齟齬",
+    "不要な複雑化"
   ],
-  "purpose": "設計書レビューで照合すべき委譲先の規範文書、観点(P1/P2/P3)ごとのチェック順、所見の判定ルールを定める。重大度の判定は委譲先に委ね、本ファイルは判断を持たない",
+  "purpose": "設計書レビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるレビュー基準。",
   "summary": [
-    "P1で照合する委譲先文書の一覧(要件と設計の境界、設計原則、設計手順、追加開発、frontmatter、ADR、文書スタイル、決定論的生成、プロジェクト固有規約)と、複数文書間の優先順位は「プロジェクト固有 > 内蔵」とする原則",
-    "P2(矛盾検出)とP3(不要な複雑化判定)の参照先、およびプロジェクト固有ルールが0件の場合に内蔵principlesへフォールバックする扱い",
-    "P1ルール合致のチェック順。基本要件・基本設計の照合、追加featureの設計書のfrontmatter必須、文書参照・用語の表記確認",
-    "ADRを含む対象の確認項目(ファイル構成、否決の扱い、棄却理由の前提、設計判断の転換に伴うADRの新規作成・更新漏れ)",
-    "P2矛盾・齟齬の突合対象と、追加feature除外規定、doc_statusがnot_implementedまたはdraftの場合の扱い",
-    "P3不要な複雑化は、より少ない要素で同じ目的を達成できる代替案の有無をYes/Noで判定する",
-    "所見をvalidかinvalidにする判定ルール。当たる規定が無い問題、false positive、判断が難しい場合のconfidenceとfix_confidentの扱いを含む"
+    "SoT は review_priorities_spec.md で、severity は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
+    "P1 の委譲先に、要件と設計の境界、設計原則、design_method.md、追加開発、frontmatter、ADR、文書スタイル、決定論的な生成物の各文書とプロジェクト固有の設計規約を挙げる",
+    "P1 では基本要件と基本設計を DLIDリンクの有無にかかわらず照合し、追加 feature の設計書は feature_type: temporary-feature の付与を確認する",
+    "ADR が含まれる場合は構成と否決の扱いを確認し、設計判断の転換に対応する ADR の作成・更新が無い場合も指摘する",
+    "P2 は target ファイル内部の相反記述と関連要件定義書との整合性を突き合わせ、不足・欠落は対象外とする",
+    "P2 には追加 feature と doc_status: not_implemented の除外規定があり、doc_status: draft は除外しない",
+    "P3 は spec_priorities_spec.md の主目的にしてはいけないものと倒錯パターンを参照し、より少ない要素で済む代替案の有無を Yes/No で判定する",
+    "判定ルールとして、規範違反、規定の無い実在の問題、false positive やグレーゾーン許容範囲内、判断が難しい指摘それぞれの扱いを定める"
   ],
   "tasks": [
     "設計書をレビューするとき",
-    "設計レビューで照合する委譲先の規範文書と読む順序を確認するとき",
-    "追加featureの設計書のfrontmatterや矛盾除外の扱いを判断するとき",
-    "ADRを含む設計変更をレビューするとき",
-    "設計レビューの所見をvalidかinvalidか判定するとき"
+    "追加 feature の設計書の frontmatter や旧仕様との相反記述の扱いを確認するとき",
+    "ADR を含む対象をレビューするとき",
+    "設計レビューで参照する規範文書とその順序を確認するとき"
   ],
   "title": "design レビュー基準"
 }

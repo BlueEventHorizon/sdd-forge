@@ -1,18 +1,12 @@
 {
   "doc_link_id": "DLID-wkh7nt1wrds7",
-  "indexed_hash": "ef954894853d5dde4275e0bbb7d2e48a77adfd910bc12e468cf126161797ab29",
+  "indexed_hash": "0936cad4044c626551c0b2c297cabbe24bacedbdd8055fae6283d518e309a6cd",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/forge_anti_patterns.md",
   "references": [],
   "sections": [
-    {
-      "content_hash": "07f759d2194655def2a39580e9378576569ba7b20b5b8f955fe22a1e6270ad59",
-      "heading": "forge アンチパターン集",
-      "position": 0,
-      "section_id": "DLID-jwz7ktrdvkky"
-    },
     {
       "content_hash": "19724671686341de2192ee67afd1426a3270d7ec914e1faf60ea86af2b4c213f",
       "heading": "文書",
@@ -30,6 +24,12 @@
       "heading": "カテゴリ別アンチパターン",
       "position": 2,
       "section_id": "DLID-bb7dc2rq8vfh"
+    },
+    {
+      "content_hash": "6bc2a3bf3d326be57a24f523719f54bb1dc15cbe6d0b3e2e0605da82a2902566",
+      "heading": "forge アンチパターン集",
+      "position": 0,
+      "section_id": "DLID-jwz7ktrdvkky"
     },
     {
       "content_hash": "6f437ebdb6772f06e6bb24b7d2b46d954fb5941dbd04088516d5327280a95e83",

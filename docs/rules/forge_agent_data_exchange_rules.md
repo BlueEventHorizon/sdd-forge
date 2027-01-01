@@ -4,11 +4,15 @@ doc_link_id: DLID-7zh3q09p2acs
 
 # agent とのデータ受け渡し DLID-0m31tft91f3c
 
-SKILL（呼び出し側）とカスタム Agent の間で、**1 回の処理の間だけ存在するデータ**をやり取りするときの規範。この規範に従って作れば、データの大きさに関係なく受け渡しが壊れない。
+SKILL（呼び出し側）と、決まった script の呼び方を自分の定義に持つカスタム Agent の間で、**1 回の処理の間だけ存在するデータ**をやり取りするときの規範。この規範に従って作れば、データの大きさに関係なく受け渡しが壊れない。
 
 各機能は自分の script を持ち、この規範に従う。仕組みの実装を 1 つに共有することは求めない。
 
 ## 適用範囲 DLID-t3gxsypygs95
+
+対象は、決まった script の呼び方を自分の定義に持つカスタム Agent とのやり取りに限る。常駐レビュアー（`/forge:review`）は対象外である。定義を持たない別の AI の会話なので、項目の意味と結果の渡し方を、依頼の側で伝えるためである。
+
+やり取りするデータの種類ごとに、扱う文書は次のとおりである。
 
 | 対象                                                    | 扱う文書                                                    |
 | ------------------------------------------------------- | ----------------------------------------------------------- |
@@ -104,6 +108,6 @@ script が組み立てる以上、形が壊れるのはバグである。実行�
 - エラー値の集合
 - 受け渡し以外の振る舞い（採番・終端条件等）
 
-[forge-doc-access-principle]: forge_doc_access_principle.md "bda4099bf7e5 DLID-1t0vpykg6nq6"
+[forge-doc-access-principle]: forge_doc_access_principle.md "defe6156ff89 DLID-1t0vpykg6nq6"
 [deterministic-generation-spec]: ../../plugins/forge/docs/deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
 [error-classification-spec]: ../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"

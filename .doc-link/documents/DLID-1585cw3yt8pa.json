@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1585cw3yt8pa",
-  "indexed_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
+  "indexed_hash": "255b167fd3e9698680cb716cf76bc18dce27772d8ff798d6db41332507b055ff",
   "last_check": {
     "result": "success"
   },
@@ -113,6 +113,12 @@
   ],
   "sections": [
     {
+      "content_hash": "0c18197fa16a5e3987fe62f9248b47f1ebd127f42110f94ad959a05db6d72b52",
+      "heading": "Phase 5: AIレビュー",
+      "position": 10,
+      "section_id": "DLID-fpja9extqv6d"
+    },
+    {
       "content_hash": "12c75904f38ddcc16324789aebc57c0fd15ba9bcb1202511ca5f071dbc774a10",
       "heading": "1. 概要",
       "position": 1,
@@ -125,16 +131,10 @@
       "section_id": "DLID-x1errzwrs1rq"
     },
     {
-      "content_hash": "4ee72b76c56c719329617279695d8e8ef74adad0fc1cb5aaff02fb30bcbd3277",
-      "heading": "Phase 5: AIレビュー",
-      "position": 10,
-      "section_id": "DLID-fpja9extqv6d"
-    },
-    {
-      "content_hash": "582e1ca66acbe350b7978452050d7d312b6a3d73959a36b9180a8db9064cba2f",
-      "heading": "3. フェーズ詳細",
-      "position": 4,
-      "section_id": "DLID-ak08wk3hkraz"
+      "content_hash": "5347449dea55ab3d434c79236ea4c5918f6d41131a202efd36d62b03e353f926",
+      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-5jfwvf0xktz2"
     },
     {
       "content_hash": "59353443c68d5a6e8ea3fb59aeea2cd48c6016ed72e86c9a6944d93df7b0e5ee",
@@ -149,19 +149,7 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
-      "content_hash": "5ebcf03f25e298c103be8c604e03890c051173e50e7939ac48e96b34e88c65bc",
-      "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-5jfwvf0xktz2"
-    },
-    {
-      "content_hash": "5ee047326b3ef46b4d8c5e11a46c865ce062d3c6cb136af9ade069b3077e9229",
-      "heading": "2. フローチャート",
-      "position": 3,
-      "section_id": "DLID-yk1afykxtqtw"
-    },
-    {
-      "content_hash": "80b13f0c4957b902c36aa89df0d195b2256ce975f780dd299e3ac8563a47ccfd",
+      "content_hash": "a4b1a746bf2e44862718676da76cd95fcee71b6dea7330a20b705caaabdd085f",
       "heading": "Phase 4: 計画書の作成・更新",
       "position": 9,
       "section_id": "DLID-9gebcqqx39a4"
@@ -197,6 +185,12 @@
       "section_id": "DLID-dnrsdv26yzjb"
     },
     {
+      "content_hash": "ccf61ff853f17f7074b418e4f8064e28cf49d14c99c775eac7601f9aa7631a9f",
+      "heading": "3. フェーズ詳細",
+      "position": 4,
+      "section_id": "DLID-ak08wk3hkraz"
+    },
+    {
       "content_hash": "d855f9db1b081d295e1f6d47fe60a432b91de6d1e6714db89348b6e039345b19",
       "heading": "Phase 1: コンテキスト収集 [MANDATORY]",
       "position": 6,
@@ -213,6 +207,12 @@
       "heading": "5. 次ステップの案内",
       "position": 16,
       "section_id": "DLID-5w7dw564h4ar"
+    },
+    {
+      "content_hash": "fcefb7e03139a04675f94391aeb3e3d42446b36174786ebfd7dab8e10cd92e75",
+      "heading": "2. フローチャート",
+      "position": 3,
+      "section_id": "DLID-yk1afykxtqtw"
     }
   ]
 }

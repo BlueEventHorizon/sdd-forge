@@ -1,40 +1,38 @@
 {
-  "applied_hash": "23373847050d126b5559f7323d0774d1f6d9e0985f5e9e7a9fa9e259da58bd44",
-  "content_hash": "23373847050d126b5559f7323d0774d1f6d9e0985f5e9e7a9fa9e259da58bd44",
+  "applied_hash": "ea157d98c6bd27206e7553f25f9ba2a3f3ef79271b4006f89f42881f2f69d2ea",
+  "content_hash": "ea157d98c6bd27206e7553f25f9ba2a3f3ef79271b4006f89f42881f2f69d2ea",
   "doc_link_id": "DLID-s3cjh3q3c0vc",
   "keywords": [
     "consult",
     "consult brief",
     "consult topic",
-    "進捗表",
     "対話進行",
-    "記録書込",
-    "review_handling.md",
-    "record_review_brief.py",
+    "一覧（進捗表）",
     "要旨と推奨案",
-    "確信度"
+    "record_review_brief.py",
+    "review_handling.md",
+    "確信度",
+    "通し番号"
   ],
-  "purpose": "review から委譲された consult の対話進行フローを設計する。一覧（進捗表）による進行、consult brief の作成・提示・記録、review 固有処理の分離、記録 script の契約と手順を定める。",
+  "purpose": "consult の対話進行フロー（一覧による進行、consult brief の作成・提示の順序・記録、review 固有の処理の分離）を、review から委譲された場合について設計する",
   "summary": [
-    "概要: 全体の提示（一覧の再掲）と個別の提示（consult brief）の 2 つを担う設計範囲",
-    "シナリオ S-01〜S-17 の一覧と、常時型・異常型の扱い先",
-    "責務: 対話進行・brief作成・記録書込のクラス定義とクラス図",
-    "一覧による進行: 列定義、状態の語彙、決着・終了意思・0 件の扱い",
-    "consult topic の提示と記録: 調査後に作り終えてから話しかける順序、記録失敗時の扱い",
-    "契約: 共有データ定義とモジュール表 M-01〜M-07、AI 出力の検証方法",
-    "詳細設計: 記録 script の呼び出し・終了コード・consult_brief記録の構造・採番と公開のアルゴリズム",
-    "review から委譲されたときの手順文書の内容と表示形式",
-    "テストの観点と、brief作成の出力の構造の約束（要旨・推奨案・確信度・10 行程度）",
-    "追跡表と未確定事項 TBD-001（対話の用途の設計）"
+    "進むたびに再掲する一覧（進捗表）による全体の提示と、consult topic ごとの consult brief（要旨と推奨案）による個別の提示",
+    "シナリオ S-01〜S-17 と、対話進行・brief作成・記録書込の 3 責務の分担",
+    "一覧の列（#・論点・状態・結果・課題）、決着は利用者が決めること、終える意思への対応",
+    "consult brief は調査して作り終え、記録を試みてから述べる。記録に失敗しても提示は続け、失敗は隠さない",
+    "共有データ定義とモジュール表（M-01〜M-07）による事前条件・事後条件・失敗時の契約",
+    "記録書込 script record_review_brief.py の引数、終了コード、consult_brief記録の構造、受け渡し本文の扱い",
+    "通し番号の採番と、一時ファイルをハードリンクで公開して上書きを防ぐアルゴリズム",
+    "review から委譲されたときの手順文書 review_handling.md が持つ表示形式、まとめて直す申し出、結果の返し方",
+    "テストの観点、brief作成の出力の構成要件（10 行程度、確信度、機密値の不在）と、対話の用途の設計が未確定であること（TBD-001）"
   ],
   "tasks": [
-    "consult の SKILL.md の設計・実装・改訂",
-    "record_review_brief.py の実装・修正",
-    "record_review_brief.py のテスト作成",
-    "review から consult への委譲手順（review_handling.md）の作成・改訂",
-    "consult brief の表示形式・一覧の形式の変更",
-    "REQ-017 に対する設計レビュー",
-    "consult の対話の用途の設計（TBD-001）"
+    "consult の SKILL の実装・改訂",
+    "record_review_brief.py とそのテストの実装・改修",
+    "review_handling.md（review から委譲されたときの手順）の作成・改訂",
+    "review と consult の間の受け渡し・結果の返し方の設計や確認",
+    "consult の一覧や consult brief の表示形式・提示順序の変更",
+    "consult の対話の用途の設計（TBD-001）の検討"
   ],
   "title": "DES-078 consult 対話進行フロー設計書"
 }

@@ -1,37 +1,36 @@
 {
-  "applied_hash": "d359747d755f0339ed0d67bf833762283ea173ef306a23901ad54ac5ec87cb3f",
-  "content_hash": "d359747d755f0339ed0d67bf833762283ea173ef306a23901ad54ac5ec87cb3f",
+  "applied_hash": "3e3b7811b89c0186c6c9e91fdcd4263112d9fea85d6c4ffba79019394ffbf38c",
+  "content_hash": "3e3b7811b89c0186c6c9e91fdcd4263112d9fea85d6c4ffba79019394ffbf38c",
   "doc_link_id": "DLID-7zh3q09p2acs",
   "keywords": [
-    "agent data exchange",
-    "identifier",
-    "exit value",
-    "request and result",
-    "script-written JSON",
-    "transient data",
-    "custom agent",
-    "absolute path",
-    "cleanup"
+    "データ受け渡し",
+    "カスタム Agent",
+    "識別値",
+    "終了の値",
+    "script",
+    "絶対パス",
+    "一過性データ",
+    "prompt と return value",
+    "SKILL.md",
+    "JSON"
   ],
-  "purpose": "Defines the norms for exchanging transient, per-process data (requests and results) between a calling SKILL and a custom Agent using identifiers, script-written files, and exit values.",
+  "purpose": "SKILL と、script の呼び方を自分の定義に持つカスタム Agent との間で、処理の間だけ存在するデータを、大きさに関係なく壊れずに受け渡すための規範を定める。",
   "summary": [
-    "Scope: transient data vs permanent documents, which are covered by the doc access principle",
-    "Why prompt and return value are not used: size breakdown, AI relay corruption, unfixed shape",
-    "Only identifiers are carried; scripts generate them and decide storage paths",
-    "Scripts write the data; AI never assembles JSON; publish once complete",
-    "Readers get an absolute path from a script and read the file directly",
-    "Values arrive unchanged, including newlines, quotes and non-ASCII",
-    "Field meaning is owned by SKILL.md or agent definitions, not carried with values",
-    "Decide before writing, no overwrite; exit value \"0\" signals success, closed error set",
-    "No runtime format validation; absolute paths allowed; delete everything after processing",
-    "Items each feature decides: identifier makeup, location, fields, error values"
+    "適用範囲は script の呼び方を定義に持つカスタム Agent との一過性データの受け渡しで、常駐レビュアー（/forge:review）と恒久的な文書は対象外",
+    "prompt と return value に全文を載せない理由（コンテキスト肥大、AI 中継による欠落・書き換え、形が定まらないこと）",
+    "呼び出し側が agent に渡すのは script が生成した識別値だけで、置き場は識別値から script が決める",
+    "データは script が書いて完成後に 1 回の操作で公開し、読む側は script が返す絶対パスのファイルを直接読む。値は変形せずに届ける",
+    "フィールドの意味と script の呼び方は、読み書きする主体自身の定義（SKILL.md / agent 定義）が持つ",
+    "判断を確定させてから書き出して上書き・修正の操作を持たず、成否は終了の値（正常は \"0\"）を script が判定する",
+    "script が組み立てる形式は実行時に検査せず、パスは絶対パスでよく、処理が終われば保持したものをすべて削除する",
+    "識別値の構成、置き場、依頼と結果のフィールド、エラー値の集合などは各機能の要件定義書・設計書が決める"
   ],
   "tasks": [
-    "Designing a SKILL to custom Agent data handoff",
-    "Writing a script that writes request or result files for an agent",
-    "Writing or reviewing agent definitions that receive identifiers",
-    "Defining exit values and error value sets for a handoff",
-    "Reviewing requirements or designs of features that pass data to agents"
+    "SKILL とカスタム Agent の間の依頼・結果の受け渡しの設計",
+    "受け渡し用の script の実装・改修",
+    "受け渡しに参加するカスタム Agent 定義や SKILL.md の執筆・改修",
+    "agent の終了の値とエラー値の集合の設計",
+    "受け渡しの仕組みを含む設計書・実装のレビュー"
   ],
   "title": "agent とのデータ受け渡し"
 }

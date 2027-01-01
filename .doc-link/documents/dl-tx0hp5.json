@@ -1,0 +1,255 @@
+{
+  "doc_link_id": "dl-tx0hp5",
+  "indexed_hash": "75284bb5862b283701c96b304b25323286726c5e243e275384375fc0ccbb9f47",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/resident-reviewer/adr/ADR-100_resident_reviewer.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-xwzmpw"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#52-どの程度の問題を見つけてほしいかを依頼で指定する",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-tt9vj7"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#71-レビュー本体が実物と照合して採否を決める",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-373faf"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#81-設定で切り替える",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-gp2kfn"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#44-計画書ができるまで使い続ける",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-4rtn4g"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#74-直した後は同じレビュアーに見せる",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-4k2289"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 7,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果はファイルで渡し合図だけを各-ai-の機能で出す",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-bkxb8e"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 8,
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#43-対象を変更しない",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-dv8jfz"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/review-split-execution/adr/ADR-095_review_split_execution.md",
+        "result": "match",
+        "scope": "docs/specs/review-split-execution/adr"
+      },
+      "kind": "section",
+      "position": 0,
+      "recorded_path": "../../review-split-execution/adr/ADR-095_review_split_execution.md#1-大きな対象の-review-も対象を分けず1-つの常駐レビュアーに全体を任せる-dl-eptaeh",
+      "source_section_id": null,
+      "target_doc_id": "dl-qfe6xx",
+      "target_section_id": "dl-eptaeh"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "03d20c91a674861f61d98f7430f56cf174ff7ebc63f7d140de4c8bb02c590c54",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-q9d6nh"
+    },
+    {
+      "content_hash": "0efa5e121d827fdb9aae91729becc4f8a6391534b8733aaac5b29b3fafa74ba3",
+      "heading": "3. 常駐レビュアーを計画書の完成まで使い続け、終了した後は再開せず新しく起動する",
+      "position": 11,
+      "section_id": "dl-swfzkz"
+    },
+    {
+      "content_hash": "1c736fcb105c108099614d6f5410ef74aa61fdd8675f841af6e57961a9114319",
+      "heading": "4.2 決定",
+      "position": 18,
+      "section_id": "dl-2ks41r"
+    },
+    {
+      "content_hash": "232166b550747de32154d315fc8ebaf85f0a5426e731c679b4ccb1c914232cc5",
+      "heading": "3.3 検討した代替案",
+      "position": 14,
+      "section_id": "dl-ek64s9"
+    },
+    {
+      "content_hash": "2663b2833bda8302139739383b7b6bd6420d124d0de1b6ba55fbdb17f15f4b7c",
+      "heading": "4. 依頼と結果をファイルで受け渡し、依頼の作成と結果の検査を script に任せる",
+      "position": 16,
+      "section_id": "dl-aqfvw2"
+    },
+    {
+      "content_hash": "3153c4c6eca55577425e1735ec685dc75de8f2ab1ecbe3e48debcba2cffe8334",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-dda5hg"
+    },
+    {
+      "content_hash": "41436f4632c669fe4ed7a62bcb59318040f03e55e4ff7a3a155813edb327d601",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-5dmkb9"
+    },
+    {
+      "content_hash": "5760b6c21461e8f928a0f7499994bba505f7faceb8ce4353e80c038adb478577",
+      "heading": "4.4 影響",
+      "position": 20,
+      "section_id": "dl-kfqa8v"
+    },
+    {
+      "content_hash": "579450ac4930a345d8f68ef8a8d71ba4ae030bdb0e89433548e1f4f9f3ba9029",
+      "heading": "4.1 コンテキスト",
+      "position": 17,
+      "section_id": "dl-k0e1bm"
+    },
+    {
+      "content_hash": "59960a48c4ce407442afe18918b226f47b6375393c42f50e3a5a682141ba3a53",
+      "heading": "2.3 検討した代替案",
+      "position": 9,
+      "section_id": "dl-q48r5q"
+    },
+    {
+      "content_hash": "6f081bfe51fb28dc37dd9c5c69b6878efab5e5b198b0817cb0ecff3bb9a3db3a",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-1sqpks"
+    },
+    {
+      "content_hash": "73afdd1504b8df5ec66a35189c5bd76fe93ecf6d0815979ab3721bb68acc9e99",
+      "heading": "2. 常駐レビュアーの既定を、別の系統の AI ではなく Claude Code にする",
+      "position": 6,
+      "section_id": "dl-drdghr"
+    },
+    {
+      "content_hash": "7eb3c980e609d3d89043acae6e58480df2d967c062a2a8ad4e2fd9af98335aa6",
+      "heading": "ADR-100 resident-reviewer の決定記録",
+      "position": 0,
+      "section_id": "dl-v9g8q8"
+    },
+    {
+      "content_hash": "85164f4284ea6edcd15db6d540b93c3a2615074fea857f2b2ffc62dad7320321",
+      "heading": "4.3 検討した代替案",
+      "position": 19,
+      "section_id": "dl-1t7ngp"
+    },
+    {
+      "content_hash": "901d831f42bcf4955311e186b012cc085510ef56a54a3571db9b3dc208e2f3ea",
+      "heading": "1.3 検討した代替案",
+      "position": 4,
+      "section_id": "dl-xtf31r"
+    },
+    {
+      "content_hash": "b3960dcac20cb77341594ec5690f470783893611cbb96e8b674e9bc19744dc6f",
+      "heading": "1. レビューを、対象の分割と evaluator をやめて、文脈を保つ単独のレビュアーに任せる",
+      "position": 1,
+      "section_id": "dl-x4p9v8"
+    },
+    {
+      "content_hash": "d5dee80ee2162c460855501ceed5abf9ecac426d17df820aba7b562a148270ec",
+      "heading": "3.1 コンテキスト",
+      "position": 12,
+      "section_id": "dl-zja7ct"
+    },
+    {
+      "content_hash": "f0473effcd701345da5d662dc96e5c0feef55852f733fa22504db7a98ad1113f",
+      "heading": "3.4 影響",
+      "position": 15,
+      "section_id": "dl-pcy91h"
+    },
+    {
+      "content_hash": "f0a77779efc24325f0b60821c5721f2214d3153926c17cf107d4be513a9d9b11",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "dl-qse5tk"
+    },
+    {
+      "content_hash": "f129f8f27e8a2caff3b627fff7293ed7e2c2835dd49ecc7dea642d36fd00e24a",
+      "heading": "3.2 決定",
+      "position": 13,
+      "section_id": "dl-5tkdwg"
+    },
+    {
+      "content_hash": "f744ba3f8b290c34ca0123b9662acfab11c5d3826a501e56ead22a8ee6393ec2",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-1kppm3"
+    }
+  ]
+}

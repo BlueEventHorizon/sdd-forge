@@ -52,6 +52,24 @@ class ExecutorDefinitionTest(unittest.TestCase):
     def test_does_not_impose_an_edit_allowlist(self):
         self.assertIn("編集してよいファイルの一覧は、あらかじめ与えられない", self.text)
 
+    def test_allows_deleting_files_only_when_the_task_requires_it(self):
+        """タスクが求めるファイルは消せる。戻せないファイルと、使い手の残るファイルは消さない。"""
+        allowed = next(
+            line
+            for line in self.text.splitlines()
+            if line.startswith("- **Bash で実行してよいのは")
+        )
+        self.assertIn("「ファイルの削除」", allowed)
+        section = self.text.split("### ファイルの削除\n")[1].split("\n#", 1)[0]
+        for phrase in (
+            "使う箇所が残っていないか",
+            "未コミットの変更があるファイルと、追跡されていないファイル",
+            "ワイルドカード・`-r`・`-f` を使わない",
+            "`git rm` は index を変更するため使わない",
+        ):
+            self.assertIn(phrase, section)
+        self.assertIn("作成・変更・削除したファイル", self.text)
+
     def test_design_or_requirement_error_returns_failure_with_proposal(self):
         self.assertIn("誤りの内容と修正案", self.text)
 

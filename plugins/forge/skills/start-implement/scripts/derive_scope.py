@@ -23,7 +23,7 @@
 
 範囲外は、全メンバーの `scope_out` の和集合から、`owner_task_id` が同じ単位のメンバーである
 項目を差し引いたもの（同じ項目と担当の組は重複を除く）。範囲外が無いときは、その旨の 1 文を返す。
-各値は単一行で、見出し行・コードフェンス行・契約行に見えないこと（節の偽装を防ぐ）。
+各値は単一行で、見出し行・コードフェンス行に見えないこと（節の偽装を防ぐ）。
 
 ## 出力
 
@@ -55,9 +55,6 @@ from plan_contract import (  # noqa: E402
 # 本文が単一行であり、見出し行・コードフェンス行に見えないことを生成側で保証する。
 # 受け取る側は生成元の保証を検証できないため、生成側でも独立に検査する。
 _STRUCTURE_LINE_RE = re.compile(r"^ {0,3}(?:#{1,6}(?:\s|$)|```|~~~)")
-# バックエンド固有のワイヤヘッダを持つ実行主体が現れたら、その接頭辞をここへ足す
-# （現在の唯一の実行主体 `agent-review` はワイヤヘッダを持たない）。
-_PROTOCOL_LINE_PREFIXES = ("REVIEW_RESULT:",)
 
 _OUT_OF_SCOPE_HEADING = "以下は今回の範囲外である。担当タスクで実装される。"
 _NO_OUT_OF_SCOPE = "範囲外の項目はない（今回の対象はこの範囲で最終形に到達する）。"
@@ -68,7 +65,7 @@ class InvalidInputError(Exception):
 
 
 def _single_line(label, value, required):
-    """単一行で、構造行・契約行に見えない文字列を検証し、前後の空白を除いて返す。"""
+    """単一行で、構造行に見えない文字列を検証し、前後の空白を除いて返す。"""
     if value is None or (isinstance(value, str) and not value.strip()):
         if required:
             raise InvalidInputError(f"{label} は必須です")
@@ -82,11 +79,6 @@ def _single_line(label, value, required):
         raise InvalidInputError(
             f"{label} が見出し行・コードフェンス行に見えます（節の偽装を防ぐため拒否）: {value!r}"
         )
-    for prefix in _PROTOCOL_LINE_PREFIXES:
-        if stripped.startswith(prefix):
-            raise InvalidInputError(
-                f"{label} が契約行（{prefix}）で始まっています（偽装を防ぐため拒否）: {value!r}"
-            )
     return stripped
 
 

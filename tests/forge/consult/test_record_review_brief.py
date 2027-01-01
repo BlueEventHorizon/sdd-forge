@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """record_review_brief.py の契約テスト。
 
-DES-078 §5.2 M-07 の事前条件・事後条件と §6.7 の観点を確かめる。
+DES-101「採否を聞くときに渡すもの」と「テスト設計」の観点を確かめる。
 
-- 記録が §6.2 の構造で、本文がそのまま入り、成功したときに受け渡し本文が削除される
-- ``finding_ids`` は昇順・重複なしになる
+- 記録が定めた構造で、本文がそのまま入り、成功したときに受け渡し本文が削除される
+- ``finding_ids`` は文字列のまま、重複を除いて渡された順で入る
 - 通し番号は既存の記録の最大の番号に 1 を足した値で、同じ名前が先に作られたときは進めて公開する
 - 不正な引数・置き場の欠如・公開の失敗では、記録も一時ファイルも作られず、受け渡し本文が残る
+- 手順文書（review_handling.md）に書かれた呼び方が、そのまま実行できる
 """
 
 import importlib.util
 import io
 import json
 import os
+import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -24,15 +27,9 @@ from unittest import mock
 
 from tests import REPO_ROOT
 
-SCRIPT = (
-    REPO_ROOT
-    / "plugins"
-    / "forge"
-    / "skills"
-    / "consult"
-    / "scripts"
-    / "record_review_brief.py"
-)
+CONSULT_DIR = REPO_ROOT / "plugins" / "forge" / "skills" / "consult"
+SCRIPT = CONSULT_DIR / "scripts" / "record_review_brief.py"
+HANDLING = CONSULT_DIR / "docs" / "review_handling.md"
 
 # 改行・引用符・バッククォート・非 ASCII・JSON/シェルの構文に見える文字を含む本文
 TRICKY_SUMMARY = 'line1\nline2 "quoted" \'single\' `tick` $(echo x) \\n {"a": 1}\n日本語と絵文字 🎉\n'
@@ -62,10 +59,10 @@ class _Fixture(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         root = Path(self._tmp.name).resolve()
-        self.round_dir = root / "round"
-        self.round_dir.mkdir()
-        self.evaluation = self.round_dir / "evaluate_result.json"
-        self.evaluation.write_text('{"evaluations": []}\n', encoding="utf-8")
+        self.work_dir = root / "work"
+        self.work_dir.mkdir()
+        # 置き場には、記録のほかに依頼と結果がある
+        (self.work_dir / "targets.json").write_text('{"files": []}\n', encoding="utf-8")
         handoff = root / "handoff"
         handoff.mkdir()
         self.summary = handoff / "summary.md"
@@ -77,13 +74,11 @@ class _Fixture(unittest.TestCase):
         self.summary.write_bytes(summary.encode("utf-8"))
         self.recommendation.write_bytes(recommendation.encode("utf-8"))
 
-    def args(
-        self, finding_ids=("1",), review_id="r-1", round_number="1", evaluation=None
-    ):
+    def args(self, finding_ids=("F16-1",), review_id="5-16", record_dir=None):
         return [
-            str(evaluation or self.evaluation),
+            str(record_dir or self.work_dir),
+            "--review-id",
             review_id,
-            round_number,
             "--finding-ids",
             *finding_ids,
             "--summary-file",
@@ -97,7 +92,7 @@ class _Fixture(unittest.TestCase):
 
     def snapshot(self):
         """置き場の全ファイルの内容（名前 -> bytes）。一時ファイルの残存も含めて見る。"""
-        return {p.name: p.read_bytes() for p in self.round_dir.iterdir()}
+        return {p.name: p.read_bytes() for p in self.work_dir.iterdir()}
 
     def load(self, path):
         return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -117,21 +112,20 @@ class _Fixture(unittest.TestCase):
 
 class SuccessTest(_Fixture):
     def test_record_structure_and_stdout(self):
-        code, payload, _ = self.record(
-            finding_ids=("3", "1"), review_id="abc", round_number="2"
-        )
+        code, payload, _ = self.record(finding_ids=("F16-3", "F16-1"), review_id="5-16")
         self.assertEqual(code, 0, payload)
         self.assertEqual(set(payload), {"path"})
         path = Path(payload["path"])
         self.assertTrue(path.is_absolute())
-        self.assertEqual(path, self.round_dir / "consult_brief_1.json")
+        # 渡されたディレクトリそのものが置き場である（親ディレクトリではない）
+        self.assertEqual(path, self.work_dir / "consult_brief_1.json")
+        # 完全一致で比べる。round_number などの余分な項目があれば失敗する
         self.assertEqual(
             self.load(path),
             {
-                "review_id": "abc",
-                "round_number": 2,
+                "review_id": "5-16",
+                "finding_ids": ["F16-3", "F16-1"],
                 "sequence": 1,
-                "finding_ids": [1, 3],
                 "summary": TRICKY_SUMMARY,
                 "recommendation": TRICKY_RECOMMENDATION,
             },
@@ -160,18 +154,12 @@ class SuccessTest(_Fixture):
         self.assertFalse(self.recommendation.exists())
 
     def test_only_the_record_is_added_to_the_directory(self):
-        before = set(self.snapshot())
+        before = self.snapshot()
         code, payload, _ = self.record()
         self.assertEqual(code, 0, payload)
-        self.assertEqual(set(self.snapshot()) - before, {"consult_brief_1.json"})
-
-    def test_evaluation_json_is_not_modified_or_read(self):
-        # 中身が JSON でなくても、置き場の基準としてパスだけを使う
-        self.evaluation.write_bytes(b"\xff not json at all")
-        before = self.evaluation.read_bytes()
-        code, payload, _ = self.record()
-        self.assertEqual(code, 0, payload)
-        self.assertEqual(self.evaluation.read_bytes(), before)
+        after = self.snapshot()
+        self.assertEqual(set(after) - set(before), {"consult_brief_1.json"})
+        self.assertEqual(after["targets.json"], before["targets.json"])
 
     def test_empty_bodies_are_not_rejected(self):
         # 値の内容を理由に受け渡しを拒まない
@@ -183,23 +171,23 @@ class SuccessTest(_Fixture):
 
 
 class FindingIdsTest(_Fixture):
-    def test_sorted_and_deduplicated_regardless_of_input_order(self):
-        for given in (("5", "2", "9"), ("9", "5", "2"), ("2", "2", "5", "9", "9", "5")):
-            with self.subTest(given=given):
-                self.write_bodies("s", "r")
-                code, payload, _ = self.record(finding_ids=given)
-                self.assertEqual(code, 0, payload)
-                self.assertEqual(self.load(payload["path"])["finding_ids"], [2, 5, 9])
-
-    def test_numeric_not_lexicographic_order(self):
-        code, payload, _ = self.record(finding_ids=("10", "9", "100"))
+    def check(self, given, expected):
+        code, payload, _ = self.record(finding_ids=given)
         self.assertEqual(code, 0, payload)
-        self.assertEqual(self.load(payload["path"])["finding_ids"], [9, 10, 100])
+        self.assertEqual(self.load(payload["path"])["finding_ids"], expected)
 
-    def test_leading_zero_is_normalized(self):
-        code, payload, _ = self.record(finding_ids=("07", "7"))
-        self.assertEqual(code, 0, payload)
-        self.assertEqual(self.load(payload["path"])["finding_ids"], [7])
+    def test_strings_are_kept_as_given(self):
+        # 数字だけの識別子も、整数にも正規化もしない
+        self.check(("F16-1", "07", "7"), ["F16-1", "07", "7"])
+
+    def test_given_order_is_kept(self):
+        self.check(("F16-2", "F16-10", "F16-1"), ["F16-2", "F16-10", "F16-1"])
+
+    def test_duplicates_are_removed_keeping_the_first(self):
+        self.check(
+            ("F16-2", "F16-10", "F16-2", "F16-1", "F16-10"),
+            ["F16-2", "F16-10", "F16-1"],
+        )
 
 
 class SequenceTest(_Fixture):
@@ -210,7 +198,7 @@ class SequenceTest(_Fixture):
 
     def test_sequence_is_max_existing_plus_one(self):
         for n in (1, 2, 7):
-            (self.round_dir / f"consult_brief_{n}.json").write_text(
+            (self.work_dir / f"consult_brief_{n}.json").write_text(
                 "{}", encoding="utf-8"
             )
         code, payload, _ = self.record()
@@ -227,18 +215,18 @@ class SequenceTest(_Fixture):
             "consult_brief_50.txt",
             ".consult_brief.abc.tmp",
         ):
-            (self.round_dir / name).write_text("{}", encoding="utf-8")
+            (self.work_dir / name).write_text("{}", encoding="utf-8")
         code, payload, _ = self.record()
         self.assertEqual(code, 0, payload)
         self.assertEqual(Path(payload["path"]).name, "consult_brief_1.json")
 
     def test_same_finding_ids_twice_make_two_distinct_records(self):
-        code1, first, _ = self.record(finding_ids=("1", "2"))
+        code1, first, _ = self.record(finding_ids=("F16-1", "F16-2"))
         self.assertEqual(code1, 0, first)
         first_bytes = Path(first["path"]).read_bytes()
 
         self.write_bodies("別の要旨", "別の推奨案")
-        code2, second, _ = self.record(finding_ids=("1", "2"))
+        code2, second, _ = self.record(finding_ids=("F16-1", "F16-2"))
         self.assertEqual(code2, 0, second)
 
         self.assertNotEqual(first["path"], second["path"])
@@ -279,19 +267,19 @@ class RaceTest(_Fixture):
         self.assertEqual(Path(payload["path"]).name, "consult_brief_2.json")
         self.assertEqual(self.load(payload["path"])["sequence"], 2)
         self.assertEqual(
-            (self.round_dir / "consult_brief_1.json").read_bytes(),
+            (self.work_dir / "consult_brief_1.json").read_bytes(),
             competitor,
             "先に作られた記録が上書きされた",
         )
         self.assertEqual(
-            sorted(p.name for p in self.round_dir.iterdir()),
-            ["consult_brief_1.json", "consult_brief_2.json", "evaluate_result.json"],
+            sorted(p.name for p in self.work_dir.iterdir()),
+            ["consult_brief_1.json", "consult_brief_2.json", "targets.json"],
         )
 
     def test_several_names_taken_keeps_advancing(self):
         module = _load_module()
         for n in (1, 2, 3):
-            (self.round_dir / f"consult_brief_{n}.json").write_text(
+            (self.work_dir / f"consult_brief_{n}.json").write_text(
                 f"old{n}", encoding="utf-8"
             )
         # 採番が古い値（1）を返し続ける状況。1, 2, 3 は塞がっているので 4 まで進む
@@ -302,13 +290,11 @@ class RaceTest(_Fixture):
         self.assertEqual(self.load(payload["path"])["sequence"], 4)
         for n in (1, 2, 3):
             self.assertEqual(
-                (self.round_dir / f"consult_brief_{n}.json").read_text(
-                    encoding="utf-8"
-                ),
+                (self.work_dir / f"consult_brief_{n}.json").read_text(encoding="utf-8"),
                 f"old{n}",
             )
         self.assertFalse(
-            [p for p in self.round_dir.iterdir() if p.name.endswith(".tmp")]
+            [p for p in self.work_dir.iterdir() if p.name.endswith(".tmp")]
         )
 
 
@@ -318,15 +304,18 @@ class InvalidArgumentsTest(_Fixture):
         code, payload, _ = _run(*args)
         self.assert_failed_cleanly(code, payload, before)
 
-    def test_relative_evaluation_path(self):
-        args = self.args()
-        args[0] = "evaluate_result.json"
-        self.check_failure(args)
+    def test_relative_record_dir(self):
+        # 実在しても、絶対パスでなければ受け取らない
+        self.check_failure(self.args(record_dir=os.path.relpath(self.work_dir)))
 
-    def test_nonexistent_evaluation_path(self):
-        args = self.args()
-        args[0] = str(self.round_dir / "missing.json")
-        self.check_failure(args)
+    def test_nonexistent_record_dir(self):
+        missing = self.work_dir / "missing"
+        self.check_failure(self.args(record_dir=missing))
+        self.assertFalse(missing.exists())
+
+    def test_record_dir_that_is_a_file(self):
+        # 親ディレクトリを置き場として使わない
+        self.check_failure(self.args(record_dir=self.work_dir / "targets.json"))
 
     def test_relative_summary_file(self):
         args = self.args()
@@ -350,47 +339,46 @@ class InvalidArgumentsTest(_Fixture):
         )
         self.check_failure(args)
 
-    def test_invalid_round_number(self):
-        for bad in ("0", "-1", "abc", "1.5", ""):
-            with self.subTest(round_number=bad):
-                self.check_failure(self.args(round_number=bad))
+    def test_empty_review_id(self):
+        for bad in ("", "  "):
+            with self.subTest(review_id=bad):
+                self.check_failure(self.args(review_id=bad))
 
-    def test_invalid_finding_ids(self):
-        for bad in (("0",), ("-3",), ("abc",), ("1", "0"), ("1", "x"), ("1.5",), ("",)):
+    def test_empty_finding_id(self):
+        for bad in (("",), ("F16-1", ""), ("F16-1", " ")):
             with self.subTest(finding_ids=bad):
                 self.check_failure(self.args(finding_ids=bad))
 
     def test_collects_every_error(self):
-        args = self.args(round_number="0", finding_ids=("0",))
-        args[0] = "relative.json"
         before = self.snapshot()
-        code, payload, _ = _run(*args)
+        code, payload, _ = _run(
+            *self.args(record_dir="relative", review_id="", finding_ids=("",))
+        )
         self.assert_failed_cleanly(code, payload, before)
-        self.assertGreaterEqual(len(payload["errors"]), 3)
+        self.assertEqual(len(payload["errors"]), 3)
 
     def test_body_that_is_not_utf8_fails_without_writing(self):
         self.summary.write_bytes(b"\xff\xfe invalid")
         self.check_failure(self.args())
 
-    def test_missing_required_option_is_an_argparse_error(self):
-        code, payload, stderr = _run(str(self.evaluation), "r-1", "1")
+    def check_argparse_error(self, args):
+        before = self.snapshot()
+        code, payload, stderr = _run(*args)
         self.assertEqual(code, 2)
         self.assertIsNone(payload)
         self.assertTrue(stderr)
-        self.assertEqual(
-            [p.name for p in self.round_dir.iterdir()], ["evaluate_result.json"]
-        )
+        self.assertEqual(self.snapshot(), before)
 
-    def test_empty_finding_ids_is_an_argparse_error(self):
-        args = self.args()
-        index = args.index("--finding-ids")
-        del args[index + 1]
-        code, payload, _ = _run(*args)
-        self.assertEqual(code, 2)
-        self.assertIsNone(payload)
-        self.assertEqual(
-            [p.name for p in self.round_dir.iterdir()], ["evaluate_result.json"]
-        )
+    def test_missing_required_option_is_an_argparse_error(self):
+        for option in ("--review-id", "--summary-file", "--recommendation-file"):
+            with self.subTest(option=option):
+                args = self.args()
+                index = args.index(option)
+                del args[index : index + 2]
+                self.check_argparse_error(args)
+
+    def test_no_finding_ids_is_an_argparse_error(self):
+        self.check_argparse_error(self.args(finding_ids=()))
 
 
 class PublishFailureTest(_Fixture):
@@ -398,10 +386,10 @@ class PublishFailureTest(_Fixture):
         if os.geteuid() == 0:
             self.skipTest("root は書き込み権限の検査を受けない")
         before = self.snapshot()
-        self.round_dir.chmod(0o500)
-        self.addCleanup(self.round_dir.chmod, 0o700)
+        self.work_dir.chmod(0o500)
+        self.addCleanup(self.work_dir.chmod, 0o700)
         code, payload, _ = self.record()
-        self.round_dir.chmod(0o700)
+        self.work_dir.chmod(0o700)
         self.assert_failed_cleanly(code, payload, before)
 
     def test_link_failure_other_than_name_taken_fails_cleanly(self):
@@ -415,16 +403,37 @@ class PublishFailureTest(_Fixture):
                 code = module.run_cli(self.args())
         self.assert_failed_cleanly(code, json.loads(buffer.getvalue()), before)
 
-    def test_failure_leaves_no_temp_file_and_no_partial_record(self):
-        module = _load_module()
-        buffer = io.StringIO()
-        with mock.patch.object(module.os, "link", side_effect=OSError("公開できない")):
-            with redirect_stdout(buffer):
-                code = module.run_cli(self.args())
-        self.assertEqual(code, 1)
-        self.assertEqual(
-            [p.name for p in self.round_dir.iterdir()], ["evaluate_result.json"]
+
+class DocumentedCommandTest(_Fixture):
+    """手順文書のコードブロックに書かれた呼び方を取り出し、値を埋めて実行する。"""
+
+    def test_command_in_the_handling_document_runs(self):
+        blocks = re.findall(
+            r"^```bash\n(.*?)^```", HANDLING.read_text(encoding="utf-8"), re.S | re.M
         )
+        self.assertEqual(len(blocks), 1, "記録の呼び方のコードブロックが 1 つではない")
+        command = blocks[0]
+        for placeholder, value in (
+            ("{所見の識別子}...", "2 10"),
+            ("{記録 script のパス}", shlex.quote(str(SCRIPT))),
+            ("{レビューの置き場のパス}", shlex.quote(str(self.work_dir))),
+            ("{review_id}", "r1"),
+            ("{要旨のパス}", shlex.quote(str(self.summary))),
+            ("{推奨案のパス}", shlex.quote(str(self.recommendation))),
+        ):
+            self.assertIn(placeholder, command)
+            command = command.replace(placeholder, value)
+        self.assertNotRegex(command, r"[{}]", "値を埋めていないプレースホルダがある")
+
+        argv = shlex.split(command.replace("\\\n", " "))
+        self.assertEqual(argv[0], "python3")
+        completed = subprocess.run([sys.executable, *argv[1:]], capture_output=True)
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        record = self.load(json.loads(completed.stdout)["path"])
+        self.assertEqual(record["review_id"], "r1")
+        self.assertEqual(record["finding_ids"], ["2", "10"])
+        self.assertEqual(record["summary"], TRICKY_SUMMARY)
+        self.assertEqual(record["recommendation"], TRICKY_RECOMMENDATION)
 
 
 if __name__ == "__main__":

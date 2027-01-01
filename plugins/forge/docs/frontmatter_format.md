@@ -116,8 +116,8 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 要件と設計の対応を数える処理は、`spec_type` によらない。要件定義書と設計書の、子を持たない見出しの節をすべて数える。
 
-[additive-development-spec]: additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
-[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
-[requirement-format]: requirement_format.md "011343110145 DLID-c13gr4qbk4vm"
+[additive-development-spec]: additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
+[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"
+[requirement-format]: requirement_format.md "d30784564967 DLID-c13gr4qbk4vm"
 [design-method]: design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
 [DLID-ec9yzsk5466p]: plan_principles_spec.md#追加-feature-の計画書-dlid-ec9yzsk5466p "058c86b07656 DLID-ec9yzsk5466p"

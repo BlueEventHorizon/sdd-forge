@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-rx0jy7wbtg59",
-  "indexed_hash": "b38ea94c4ee98b8d7311b19597810fdd6ed91e781408c927e4cad7fe3e2f96e1",
+  "indexed_hash": "2ba7035f4108a6538267c30ca58e8c5bfbfc70d631f634474be969c9b04952cc",
   "last_check": {
     "result": "success"
   },
@@ -128,10 +128,16 @@
       "section_id": "DLID-6kjadrnext23"
     },
     {
-      "content_hash": "4f4f3d1e51ba625e4af5027366d743c6c3c661ac5bcd42d51e4738768dcba406",
+      "content_hash": "51d3f8abe3eada23f34250eeff2c1bdd0dbe2fb4ca07900ec594bf60d9f78d9c",
       "heading": "6.4 commit/push 確認",
       "position": 58,
       "section_id": "DLID-2qs967p4jnxr"
+    },
+    {
+      "content_hash": "58c65eb03ad0f47bd7f0735b983698992d2d99d049cd9d193ce18eb30346a9cc",
+      "heading": "UX/UI デザイン創造ワークフロー",
+      "position": 0,
+      "section_id": "DLID-am88frpvnh5j"
     },
     {
       "content_hash": "59c6359acadcc1f95b0c40cb9e6cb76135f3799e37a3025e9acb8a965067edfe",
@@ -158,12 +164,6 @@
       "section_id": "DLID-z0n35rm2mv86"
     },
     {
-      "content_hash": "644b6587a517593620f44357c1314431464ed931f75bb056bcd4991e30dd48c1",
-      "heading": "UX/UI デザイン創造ワークフロー",
-      "position": 0,
-      "section_id": "DLID-am88frpvnh5j"
-    },
-    {
       "content_hash": "646f582fbfa20024a073bd43d860055d5628df50f80dd06cc1eb9f7f5e5fb0ca",
       "heading": "1.1 要件定義書の取得",
       "position": 8,
@@ -174,12 +174,6 @@
       "heading": "3. 段階的な提示",
       "position": 63,
       "section_id": "DLID-vjy8yh8rahn3"
-    },
-    {
-      "content_hash": "6746a8105363538b842b1283532254377ccf71e70ad64bafb87096bfa840b152",
-      "heading": "Phase 6: 文書生成・品質確認",
-      "position": 54,
-      "section_id": "DLID-rxkkx2rtxyxs"
     },
     {
       "content_hash": "7268ff5d2af86a1c854be1761bfa30c16037df47bf1a193fc3cdafff5a0239f8",
@@ -266,10 +260,22 @@
       "section_id": "DLID-3xpk52fkcphn"
     },
     {
+      "content_hash": "a8e29836ea93a2141c8d43d342438228b3c0e0f574bc9217518afed0848cef23",
+      "heading": "Phase 6: 文書生成・品質確認",
+      "position": 54,
+      "section_id": "DLID-rxkkx2rtxyxs"
+    },
+    {
       "content_hash": "a980de23a0de6b7baacdf11fdf080880810daa6a89b165aeeea7f466c22f2b96",
       "heading": "2.0.5 参照画像ディレクトリの扱い（任意）",
       "position": 17,
       "section_id": "DLID-nqpfb5n785v3"
+    },
+    {
+      "content_hash": "aeeff45bb2d10fd5bafcc577cbb4932ce5cb15f9d768aafb3bf43361c18241d4",
+      "heading": "6.2 AI レビュー実施",
+      "position": 56,
+      "section_id": "DLID-ndckerr4v995"
     },
     {
       "content_hash": "b341a0ab1a7d846eb22287a13d3769c96ecda59ee6d8058d4215fab536349dce",
@@ -302,10 +308,10 @@
       "section_id": "DLID-3h4rd9h8p2j6"
     },
     {
-      "content_hash": "c4564c3844d230ffce3a7778783ca3ca070fffd7ef6548a4bbd97bc86beff173",
-      "heading": "6.2 AI レビュー実施",
-      "position": 56,
-      "section_id": "DLID-ndckerr4v995"
+      "content_hash": "c2dfa74ba5eb8d28dc0a49bf128e316f80beb0abdfe6c038601da188fec6cbfa",
+      "heading": "本スキルの位置づけ",
+      "position": 1,
+      "section_id": "DLID-wrfa3wqcmz0n"
     },
     {
       "content_hash": "c52cd343aac056e8e712aa8990dd4426f7bc367a69658a12f1376ce7910d6ba0",
@@ -384,12 +390,6 @@
       "heading": "2.4 デザイン provocation の生成",
       "position": 22,
       "section_id": "DLID-mg9c7gt44q1v"
-    },
-    {
-      "content_hash": "ebf103393c1efd275fb8b57707b678283718c35c4de84e54dead86759eacabab",
-      "heading": "本スキルの位置づけ",
-      "position": 1,
-      "section_id": "DLID-wrfa3wqcmz0n"
     },
     {
       "content_hash": "fa3dc89c695be7474a00c603e39badf119889928625a36d89a4fca0a642b2151",

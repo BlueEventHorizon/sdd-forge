@@ -134,8 +134,8 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 ```json
 {
-  "design_section_ids": ["dl-7q2gkh", "dl-n8abzy"],
-  "required_documents": ["DLID-1t0vpykg6nq6"],
+  "design_section_ids": ["dl-aaaaaa", "dl-bbbbbb"],
+  "required_documents": ["dl-cccccc"],
   "required_files": [
     "specs/feature/plan/feature_strategy.md",
     "src/foo/bar.py"
@@ -227,7 +227,7 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 - `depends_on` は、先に完了している必要がある他のタスクを指す。タスクが、別のタスクの成果（コード・型・契約・データ）を前提とするとき、または、同じ対象を変更するために先後が要るとき、前者は後者に依存する
 - 依存される側を先に実装する
-- 循環依存がないか確認すること
+- 循環依存がないか確認すること。タスクグループは全メンバーを続けて実装するため、1 つのまとまりとして見る。グループの途中のタスクが外のタスクを待ち、その外のタスクが同じグループのタスクを待つ形も循環である
 - 依存関係マップは**作業メモ**として使ってよいが、計画書本体には含めない（依存関係は各タスクの `depends_on` フィールドに落とし込む）
 
 ---
@@ -408,7 +408,7 @@ feature の外にある基本の文書（プロジェクト全体の基本設計
 
 計画書には frontmatter を付与しない。追加 feature の計画書かどうかは、`tasks[].design_section_ids` が指す節を持つ設計書、またはその**設計の節**に識別子が直書きされた要件の節を持つ要件定義書の、**いずれか**が `feature_type: temporary-feature` を持つかで判定する。必読の収集に使う依拠リンクは、計画種別の判定には使わない。
 
-[document-style-guide]: document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "de48ae911e3b DLID-c59znr7b8f56"
 [DLID-0gzkyaxt9ppf]: document_style_guide.md#93-本文での表記-dlid-0gzkyaxt9ppf "547a5b5e728b DLID-0gzkyaxt9ppf"
 [DLID-hqaw0262vj18]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"

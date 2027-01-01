@@ -3,7 +3,7 @@
 
 `--branch` の base ブランチを決めるための材料を返す。**採用は決めない**。
 候補を根拠つきで並べるところまでが本スクリプトの責務であり、どれを base と
-するかは SKILL が利用者に確認して決める（REQ-013 FNC-1312）。
+するかは ``resolve_target.py`` が決める（REQ-013「対象は、日本語の文で伝える」）。
 
 既知ブランチ名の優先順位（`develop` → `main` → `master`）だけで黙って採用すると、
 feature から派生したブランチを誤って `develop` 起点と判定する。実際の分岐点を
@@ -73,7 +73,7 @@ def _strip_quotes(value: str) -> str:
 def read_configured_base_branch(project_root: Path) -> str | None:
     """`.git_information.yaml` の `default_base_branch` を読む（標準ライブラリのみ）。
 
-    返す値は **参考情報** であり、採用を決める権限を持たない（REQ-013 FNC-1312）。
+    返す値は **参考情報** であり、採用を決める権限を持たない（REQ-013「対象は、日本語の文で伝える」）。
     PyYAML を使わず、対象行を正規表現で直接抽出する最小限のパースに留める。
     """
     config_path = project_root / ".git_information.yaml"
@@ -105,7 +105,7 @@ def _current_branch(project_root: Path) -> str | None:
     return name if name and name != "HEAD" else None
 
 
-def _resolve_ref(branch: str, project_root: Path) -> str | None:
+def resolve_ref(branch: str, project_root: Path) -> str | None:
     """branch をローカル → リモート追跡の順で解決し、git に渡せる ref を返す。"""
     code, _, _ = _run_git(
         ["rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"], project_root
@@ -168,7 +168,7 @@ def analyze(project_root: Path) -> dict:
     candidates = []
     seen_refs: set[str] = set()
     for name in _candidate_names(project_root, target_branch):
-        ref = _resolve_ref(name, project_root)
+        ref = resolve_ref(name, project_root)
         if ref is None or ref in seen_refs:
             continue
 

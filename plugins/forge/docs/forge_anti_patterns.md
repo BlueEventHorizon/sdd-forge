@@ -4,7 +4,7 @@ doc_link_id: DLID-wkh7nt1wrds7
 
 # forge アンチパターン集 DLID-jwz7ktrdvkky
 
-本文書は forge が配布する `/forge:review` が **P1 (ルール合致) 照合の fallback として参照する基底アンチパターン集** である。
+本文書は `/forge:start-implement` のレビューが **P1 (ルール合致) 照合の fallback として参照する基底アンチパターン集** である。
 プロジェクト固有ルール (`.doc_structure.yaml` の rules) が未整備または不十分な場合にレビュー実行側が参照し、業界標準のアンチパターン (God Object・循環依存・ハードコード密結合・SQL インジェクション等) との照合に利用する。
 本ファイルのスコープは「配布物としての雛形を配置すること」に限定し、初期内容は見出しのみとする。
 

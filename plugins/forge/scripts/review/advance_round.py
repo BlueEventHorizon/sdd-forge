@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-"""次のラウンドの置き場を作る。依頼も、採番のための状態も作らない。
+"""次のラウンドの置き場を作る。依頼は作らない。
 
-当該ラウンドの所見の結果と評価の結果が、どちらも正常に封緘されていることを確かめ、
-``<round_number + 1>/`` を作る。どちらかが正常でなければ、理由をすべて ``errors`` に入れて失敗する
-（``resolve_review_path.py --kind inputs`` と同じ方針）。次のラウンドの置き場が既に存在すれば、
+その回の結果が正常に終えていることを確かめ、``<round_number + 1>/`` を作る。次のラウンドの置き場が既に存在すれば、
 上書きせず失敗する（``mkdir`` の ``FileExistsError`` で判定する）。
-
-本 script は REQ-029 の FNC-302・313 の実装（DES-083 §6.6）である。
 
 ## 終了コード
 
@@ -37,23 +33,8 @@ def cmd_advance(args):
     round_path = review_common.round_dir(
         args.project_root, args.review_id, args.round_number
     )
-    reasons = [
-        r
-        for r in (
-            review_common.result_problem(
-                round_path, review_common.RESULT_FILE, "所見の結果", args.round_number
-            ),
-            review_common.result_problem(
-                round_path,
-                review_common.EVALUATION_FILE,
-                "評価の結果",
-                args.round_number,
-            ),
-        )
-        if r
-    ]
-    if reasons:
-        return review_common.error(*reasons)
+    if reason := review_common.result_problem(round_path):
+        return review_common.error(reason)
 
     next_number = args.round_number + 1
     next_path = review_common.round_dir(args.project_root, args.review_id, next_number)

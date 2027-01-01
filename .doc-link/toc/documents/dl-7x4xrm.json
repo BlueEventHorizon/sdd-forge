@@ -1,0 +1,29 @@
+{
+  "applied_hash": "f67fcbf1cd5c27473579811d8bacfe8d232959d7c53fb0f72c748e776fe2c961",
+  "content_hash": "f67fcbf1cd5c27473579811d8bacfe8d232959d7c53fb0f72c748e776fe2c961",
+  "doc_link_id": "dl-7x4xrm",
+  "keywords": [
+    "常駐レビュアー",
+    "レビュー本体",
+    "resident-reviewer",
+    "用語集",
+    "/forge:review",
+    "再レビュー",
+    "所見",
+    "Claude Code",
+    "Codex"
+  ],
+  "purpose": "resident-reviewer で使う用語の定義と、前提の用語、使わない言い換えを定め、呼び方を揃える",
+  "summary": [
+    "常駐レビュアーは、文脈を保ったまま複数のレビューと再レビューを続けて受け持つ、単独の AI の会話",
+    "常駐レビュアーは Claude Code と Codex のどちらでもよく、レビューごとに起動して終わる Agent を含まない",
+    "レビュー本体は /forge:review を実行している AI で、常駐レビュアーを含まない",
+    "レビュー本体は常駐レビュアーに依頼し、返った所見を評価して修正する",
+    "使わない言い換えとして、常駐レビュアーには reviewer・永続レビュアー・半永続レビュアー、レビュー本体には親・オーケストレータ・evaluator を挙げる"
+  ],
+  "tasks": [
+    "resident-reviewer の要件定義書・設計書などの文書を書く、読む",
+    "/forge:review と常駐レビュアーに関する記述で用語を選ぶ"
+  ],
+  "title": "REQ-046 resident-reviewer 用語集"
+}

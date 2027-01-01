@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-vjef3sn14bg0",
-  "indexed_hash": "a262b363f53bfcc80d4ee9b32fb15335b05a9ab64c644968e1c716387b66079d",
+  "indexed_hash": "4780cbb7a9cba30a4739985b632badfe38b4732e4db3c822c470e2ad28ff8e50",
   "last_check": {
     "result": "success"
   },
@@ -32,7 +32,7 @@
       "section_id": "DLID-29pn25275wxf"
     },
     {
-      "content_hash": "1b5f8c278afd8d21a5a511b7eb6b0ef8929a5e8e9aa18a1e088af3f71223de25",
+      "content_hash": "11828efb7d4aa33aa5230bdf49a136d0c87e23f962f4244bef66008333bf7e84",
       "heading": "5.4 commit/push 確認",
       "position": 30,
       "section_id": "DLID-1fghx1f2h9qg"
@@ -50,7 +50,7 @@
       "section_id": "DLID-676f289jefvv"
     },
     {
-      "content_hash": "3f0040eb354d9417385757da5a45decb2f2c362df39b76e97ec6a6d4b81ef706",
+      "content_hash": "315d0ece18b8a4a39668b49f908bf2d6fd39116227100c70bf13ef15e09fa2ad",
       "heading": "要件定義書作成ワークフロー（既存アプリ解析版）",
       "position": 0,
       "section_id": "DLID-9ht6x2qngyt3"
@@ -68,16 +68,22 @@
       "section_id": "DLID-v8jypevg155y"
     },
     {
-      "content_hash": "4e90621c7bddb130593ec01aff533d310a9f8a3de43c9c1af5225809667505cf",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 26,
-      "section_id": "DLID-9jr0061khqwk"
+      "content_hash": "4ede85ea1405492a9a0f6e56234376f0a7aa6595b535f205178da0782d645191",
+      "heading": "5.2 AI レビュー実施",
+      "position": 28,
+      "section_id": "DLID-xy762qjf53wn"
     },
     {
       "content_hash": "599b4f8a247c75c94e6cfaa97f0f663744298237ef97a626d5398982897f831a",
       "heading": "3.1 要件抽出の優先順位",
       "position": 14,
       "section_id": "DLID-dz5wqqyqgwxr"
+    },
+    {
+      "content_hash": "63bf1f8bbeb893d5c8c36d666c0d53b6e81fbd6ca721f511a3ab9d0def697326",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 26,
+      "section_id": "DLID-9jr0061khqwk"
     },
     {
       "content_hash": "750e2b0b42dede7d2348895c13ba1072a5aed0aa92a2edf37edf33118f817673",
@@ -138,12 +144,6 @@
       "heading": "5.1 品質チェック",
       "position": 27,
       "section_id": "DLID-yxn3bs8zhg58"
-    },
-    {
-      "content_hash": "a944d3f5f1865738f6fa25bf5a365d3385b4e444347ff3ca71891d34e7fd5a96",
-      "heading": "5.2 AI レビュー実施",
-      "position": 28,
-      "section_id": "DLID-xy762qjf53wn"
     },
     {
       "content_hash": "aee1020e466d4399e9fa4c67b4877dfc882f468fec6f55aa5aecd9e75fcd2fdd",

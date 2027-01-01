@@ -371,7 +371,7 @@ class TestReferencedFilesExist(unittest.TestCase):
             / "skills"
             / "review"
             / "scripts"
-            / "resolve_targets.py"
+            / "resolve_target.py"
         )
         self.assertTrue(path.is_file(), f"{path} が存在しない")
 

@@ -149,7 +149,7 @@ ADR は追記型ではない。**節の中身は更新してよい**。書き損
 | ID だけを書いた参照、変更対象ファイルの具体パスの列挙                      | 🟢 minor       | 参照先へ到達できない。後のファイル移動・分割で陳腐化する                 |
 | 他の決定の節を前提にしないと理解できない書き方をしている                   | 🟢 minor       | 1 つの節だけを引いた読み手が、決定を理解できない                         |
 
-[adr-format]: adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
+[adr-format]: adr_format.md "ea122514e390 DLID-ns59za8fens1"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
 [design-principles-spec]: design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [DLID-erf6ew4vws5y]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "127a885a729f DLID-erf6ew4vws5y"

@@ -46,6 +46,6 @@ Run without an argument, it only shows the current setting and whether the setti
 
 Earlier forge versions had a `doc_backend` section in `.claude/.forge.yaml` that ordered doc-link and doc-db, and an argument that forced the backend for an index update. They no longer exist. A leftover `doc_backend` section is ignored and has no effect.
 
-The review executor is a separate matter; see [Switching the Review Executor][review-backend].
+Which AI does the reviews is a separate matter; see [Choosing the AI for Reviews][review-backend].
 
 [review-backend]: review-backend.md

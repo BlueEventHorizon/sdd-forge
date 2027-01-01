@@ -1,36 +1,35 @@
 {
-  "applied_hash": "c84efeb1c2c4316c976d8c52a29f23b4a49c0206e1b33b4c2b726b4bd736e837",
-  "content_hash": "c84efeb1c2c4316c976d8c52a29f23b4a49c0206e1b33b4c2b726b4bd736e837",
+  "applied_hash": "ffd06b17123a4675a1dcbd99714e110b31f3bf937a88687dfcbd9278b8fc55ec",
+  "content_hash": "ffd06b17123a4675a1dcbd99714e110b31f3bf937a88687dfcbd9278b8fc55ec",
   "doc_link_id": "DLID-v5e2zg521ymv",
   "keywords": [
     "consult",
-    "review delegation",
-    "findings",
+    "review",
+    "consult topic",
     "consult brief",
-    "severity",
-    "report-only",
-    "recording script",
-    "bulk fix",
-    "adoption decision"
+    "所見の採否",
+    "推奨案",
+    "確信度の記号",
+    "一覧の表示形式",
+    "--finding-ids",
+    "review_dir"
   ],
-  "purpose": "Defines how the consult skill behaves when delegated from the review skill, covering received findings, display format, bulk-fix offer, brief recording via script, and the result returned to review.",
+  "purpose": "consult スキルが review スキルの本体から Skill ツールで委譲されたときの、所見の扱い・提示形式・記録・結果の返し方を定める。",
   "summary": [
-    "Handling of received findings: topics needing user decision versus report-only items",
-    "Order by evaluator severity: critical, major, minor",
-    "Presentation state kept only in conversation context and not persisted",
-    "Consult does not execute decisions; review core executes them",
-    "Display format with two-line overview, horizontal table, and bulleted current topic",
-    "Bulk-fix offer for correct and safely fixable findings, excluding flawed premises",
-    "Recording of consult brief via Write and a recording script with exit-code handling",
-    "Secret values must not appear in the brief",
-    "Result returned to review: adoption decisions and settlement status"
+    "SKILL が置換済みの絶対パスで示す記録 script と受け渡し本文のパスを使い、パスを組み立てない",
+    "採否を聞く所見を consult topic として consult brief（要旨と推奨案）を作り、退けた所見は報告のみとし、確信度の記号を付ける",
+    "提示状態は会話コンテキストにだけ持ち永続化せず、決着した内容の実行はレビュー本体が担う",
+    "一覧は全体の状況 2 行・全項目の横の表・いまの consult topic の箇条書き詳細で表示し、番号は振り直さない",
+    "問題が実在し直し方に確信がある所見は、まとめて直す申し出を出す（規範の文書の誤りと位置不明の所見は除く）",
+    "consult brief ごとに要旨と推奨案を Write で書いて記録 script を実行し、終了コードに応じて失敗を利用者へ伝える",
+    "所見ごとの採否と理由、決着状況（未判断の件数）をレビュー本体へ返す"
   ],
   "tasks": [
-    "Running consult when delegated from review",
-    "Presenting review findings to the user for adoption decisions",
-    "Recording consult briefs with the recording script",
-    "Returning decisions to the review core",
-    "Modifying review-consult handoff rules"
+    "review から委譲された consult で所見の採否を利用者に聞く",
+    "consult topic の一覧や consult brief を提示する",
+    "consult brief を記録 script で記録する",
+    "consult の判断結果をレビュー本体へ返す",
+    "consult スキルの review 連携の手順や表示形式を変更・レビューする"
   ],
   "title": "review から委譲されたときの手順"
 }

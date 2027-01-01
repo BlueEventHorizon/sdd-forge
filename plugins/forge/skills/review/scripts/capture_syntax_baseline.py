@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """review: 修正前 dprint check ベースライン取得 CLI。
 
-`/forge:review` パイプラインの `check_baseline_violations.py` の dprint 判定ロジック
-（exit code 0/14/20 の解釈、dprint 未インストール時の fail-safe）をそのまま踏襲するが、
-`session_dir`/`refs.yaml` への結合を持たない。プレーンなファイルパスのリストを直接受け取り、
-結果を標準出力の JSON として返す（ファイルへの書き込みは行わない）。
+所見を直し始める前に 1 回呼ぶ。修正の前からあった整形の違反を、`verify_fix_safety.py` が
+修正によるものと区別するための、比べる元になる。ファイルパスのリストを受け取り、結果を標準出力の
+JSON として返す（ファイルへの書き込みは行わない）。
 
 Usage:
     python3 capture_syntax_baseline.py --files-json '["a.md", "b.py"]' [--project-root <path>]
@@ -38,7 +37,7 @@ def _dprint_version():
 def _check_file(file_path, cwd):
     """単一ファイルに対する dprint check の結果を取得する。
 
-    dprint の exit code 解釈（check_baseline_violations.py と同一）:
+    dprint の exit code 解釈:
       0  → 違反なし
       14 → dprint.jsonc の includes 対象外（検査対象外であり違反ではない）
       20 → format 違反あり (has_violations=true)

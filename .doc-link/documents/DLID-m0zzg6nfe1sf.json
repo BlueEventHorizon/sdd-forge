@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-m0zzg6nfe1sf",
-  "indexed_hash": "553cec7f1bba63cefb41d4a80e2591e27b1d41b100ed4984cceb2c066fd61370",
+  "indexed_hash": "42078ad3dfb8dcf979e247acb0e38f18b018ca07c270d224550efd2c108de901",
   "last_check": {
     "result": "success"
   },
@@ -26,23 +26,10 @@
         "scope": "docs/rules"
       },
       "kind": "document",
-      "position": 4,
+      "position": 3,
       "recorded_path": "../../../rules/plugin_implementation_guidelines.md",
       "source_section_id": null,
       "target_doc_id": "DLID-jzs5n6cre1jh",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
-        "result": "match",
-        "scope": "docs/specs/agent-review/design"
-      },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-rzp2zxe38068",
       "target_section_id": null
     },
     {
@@ -52,7 +39,7 @@
         "scope": "docs/specs/forge/adr"
       },
       "kind": "document",
-      "position": 5,
+      "position": 4,
       "recorded_path": "../adr/ADR-091_forge.md",
       "source_section_id": null,
       "target_doc_id": "DLID-9byg0qbksas5",
@@ -91,7 +78,7 @@
         "scope": "docs/specs/forge/design"
       },
       "kind": "section",
-      "position": 10,
+      "position": 9,
       "recorded_path": "DES-024_skill_script_layout_design.md#31-script-の配置-dlid-4e35kcws6dgt",
       "source_section_id": null,
       "target_doc_id": "DLID-ckbysbfdrsv5",
@@ -104,7 +91,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "document",
-      "position": 9,
+      "position": 8,
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -117,7 +104,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md#内蔵ドキュメントを検索する-dlid-m61wn68wf8he",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -130,7 +117,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 7,
+      "position": 6,
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md#検索以外の作業を行わない-dlid-nv968pf281p5",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -143,7 +130,7 @@
         "scope": "docs/specs/forge/requirements"
       },
       "kind": "section",
-      "position": 8,
+      "position": 7,
       "recorded_path": "../requirements/REQ-035_builtin_docs_search_spec.md#意味で選び取りこぼさない-dlid-pwga59xkvyd6",
       "source_section_id": null,
       "target_doc_id": "DLID-vr7dyvw3y5qz",
@@ -170,12 +157,6 @@
       "section_id": "DLID-8gnk5hp8cq5c"
     },
     {
-      "content_hash": "08a696bd549de57bfe083824945d07936c356b7232818622a90c592dee4b460c",
-      "heading": "8.1 手段の決定",
-      "position": 15,
-      "section_id": "DLID-9g690w12yxgb"
-    },
-    {
       "content_hash": "13b7c322e3630620f2ec265d099779078dc8f0e916fb68697d7504a90b9656e2",
       "heading": "3.2 クラス図",
       "position": 5,
@@ -188,22 +169,28 @@
       "section_id": "DLID-v2n6e35mfgqx"
     },
     {
+      "content_hash": "1df16835aa2dccbb5849dedbd9001dba0e7eb4cdff9706c9887736028f7d1480",
+      "heading": "8.1 手段の決定",
+      "position": 15,
+      "section_id": "DLID-9g690w12yxgb"
+    },
+    {
       "content_hash": "4f53f5016a7c23742c268cbca4c34e439dc35aaeee240b175b1e0330f0606e43",
       "heading": "検索窓口",
       "position": 10,
       "section_id": "DLID-zhfymfernpfq"
     },
     {
-      "content_hash": "5c53a45e6b2dadc25ceecb1a3e952ff060a75ed685f6af07b01adb197027adc1",
+      "content_hash": "53514e2c55220e7dfa53b6a0e4aeecceee1a95b98a3258965d88661c0d9f9787",
       "heading": "8.3 関連選定係（カスタム Agent の定義）",
       "position": 22,
       "section_id": "DLID-pnx71va38ndg"
     },
     {
-      "content_hash": "66ef0a80c0e9fe92738aed16e358097afeba451c122240ec64a0c058d51eca94",
-      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
-      "position": 0,
-      "section_id": "DLID-dt21sybwphhc"
+      "content_hash": "57c1d6cb86db5b13ca3b3b426fb3abc8451238879a47384881c66ac4e12110d2",
+      "heading": "8. 詳細設計",
+      "position": 14,
+      "section_id": "DLID-204bp15rrbrr"
     },
     {
       "content_hash": "6e5162f289f9e6dd4902204990ccc19c683676f444f0e7c586a144151897ba1e",
@@ -218,16 +205,10 @@
       "section_id": "DLID-da434ewwtgj6"
     },
     {
-      "content_hash": "752ccba28a85a35b530b6ffda71874704a352f49d5972c04d5ec5bed92519d71",
+      "content_hash": "7b2d8eb425a43cb4afb83e215066745b99bcaf9949f7a0d6e12051e7c41dbb4e",
       "heading": "script の呼び方",
       "position": 25,
       "section_id": "DLID-0wzj5sy8tvyj"
-    },
-    {
-      "content_hash": "801d0ec51cffbcd768bd9a7ee377b29fcc6267e16680a5e8b0c1bd243b5645a9",
-      "heading": "6. 防御の層",
-      "position": 13,
-      "section_id": "DLID-34vb5yrh9bj8"
     },
     {
       "content_hash": "83ea45a9a607f0f6ab49fdab5f072c0cf45ba2911e542d1ae0fc9a129b49bd8e",
@@ -260,6 +241,12 @@
       "section_id": "DLID-8727rfzdbzz5"
     },
     {
+      "content_hash": "94d527ebe5613ac0b16d0b2c59dfde7753022069383b462e24c55ab229d34d64",
+      "heading": "DES-090 forge 内蔵ドキュメント検索 設計書",
+      "position": 0,
+      "section_id": "DLID-dt21sybwphhc"
+    },
+    {
       "content_hash": "9f1fb95e512330a6e04c908863add4b1d01643878d3e6dfe33d23a990328e254",
       "heading": "終了コード",
       "position": 18,
@@ -272,10 +259,10 @@
       "section_id": "DLID-6757j2rebv41"
     },
     {
-      "content_hash": "b7e2ac6d612e5a1a8d03a67ea7cd0e0a489f34dfcc046a84d0371e7841b0d4ab",
-      "heading": "8. 詳細設計",
-      "position": 14,
-      "section_id": "DLID-204bp15rrbrr"
+      "content_hash": "bd3c929cd6a48eb0f29034b0025016e587ade83bdab4fe4720b0de6021f680fe",
+      "heading": "8.7 テストと検査",
+      "position": 32,
+      "section_id": "DLID-2w6mb9cknyp2"
     },
     {
       "content_hash": "c1927f47ab1bd2220e938c5fe87a2fa7ba5d070418072bd1a96d7be9925f2ebb",
@@ -290,10 +277,10 @@
       "section_id": "DLID-kj32txneww2a"
     },
     {
-      "content_hash": "cbe9830fc358ded237b3789a2cc9607a1b291c88bf02086d8c78da8cb6c8ecf7",
-      "heading": "8.7 テストと検査",
-      "position": 32,
-      "section_id": "DLID-2w6mb9cknyp2"
+      "content_hash": "caa347ed54f92c6955473a638fc98bab0d743b651dfe921ddce966f097d057e8",
+      "heading": "6. 防御の層",
+      "position": 13,
+      "section_id": "DLID-34vb5yrh9bj8"
     },
     {
       "content_hash": "ce9ac123886623d6a87fabc7e66b0a96d9ef9276de799aee7078ca34ed634f2c",

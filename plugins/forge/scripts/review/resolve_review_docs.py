@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """レビュー対象の全件について、読む文書の一覧を返す。
 
-reviewer と evaluator が、対象の種別を判定し、種別ごとに読む文書を決めるために 1 回だけ呼ぶ。
+`/forge:start-implement` のレビューが、対象の種別を判定し、種別ごとに読む文書を決めるために、
+対象の全件を 1 回で渡して呼ぶ。
 種別の宣言は `.doc_structure.yaml`（`resolve_doc_structure.py` の照合）から、種別ごとの文書の
 対応は `docs/criteria/review_target_types.md`（共通の文書と §3 の各表）から読む。対応を
 この script に持たない（置き場を 1 つに保つため）。

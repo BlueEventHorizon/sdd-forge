@@ -1,4 +1,4 @@
-"""consult/SKILL.md の契約テスト（暫定措置 DES-083 §4.3、consult brief の記録 DES-078）。
+"""consult/SKILL.md の契約テスト（提示状態の置き場 REQ-017 §6、consult brief の記録 DES-078）。
 
 実装期間中の consult は、記録・表示機構（agenda）へ記録せず、提示に必要な状態を会話コンテキストに持つ。
 agenda を呼ぶ記述が戻ると、書き換えの途上にある agenda に依存して提示が成立しなくなる。
@@ -112,7 +112,6 @@ class ConsultInterimContractTest(unittest.TestCase):
         self.assertNotIn("記録から生成された", self.review)
         self.assertNotIn("固定の主題名", self.review)
         self.assertNotRegex(self.review, r"アジェンダの構造|記録の保存と表示")
-        self.assertRegex(self.review, r"提示の状態は永続化されない")
 
 
 if __name__ == "__main__":

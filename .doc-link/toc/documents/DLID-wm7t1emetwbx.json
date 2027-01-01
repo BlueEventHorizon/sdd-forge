@@ -1,36 +1,33 @@
 {
-  "applied_hash": "2e3ab0dd1998bf8291fc110419b884db7a2bbca652a825adc88154a7e9f38e1d",
-  "content_hash": "2e3ab0dd1998bf8291fc110419b884db7a2bbca652a825adc88154a7e9f38e1d",
+  "applied_hash": "be4b6c77343aa55c996617e890dfefaa1377649c09751975e70ca3a8bd50e066",
+  "content_hash": "be4b6c77343aa55c996617e890dfefaa1377649c09751975e70ca3a8bd50e066",
   "doc_link_id": "DLID-wm7t1emetwbx",
   "keywords": [
     "generic レビュー基準",
-    "SSOT参照",
-    "document_style_guide.md",
-    "error_classification_spec.md",
-    "P1 P2 P3",
-    "判定ルール",
+    "文書レビュー",
+    "文書スタイル",
     "重大度カタログ",
-    "valid invalid",
-    "query-db-rules",
-    "review_priorities_spec.md"
+    "severity",
+    "表記揺れ",
+    "エラー分類",
+    "矛盾・齟齬",
+    "不要な複雑化",
+    "query-db-rules"
   ],
-  "purpose": "generic(文書全般)レビューで照合する委譲先文書の一覧、チェック順、所見ごとの評価の判定ルールを定める基準。判断は持たず委譲先を参照させる。",
+  "purpose": "文書全般（generic）のレビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるレビュー基準。",
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たない",
-    "P1 の委譲先: document_style_guide.md、プロジェクト固有の文書記述規約、error_classification_spec.md",
-    "プロジェクト固有の規約が 0 件でも、内蔵の document_style_guide.md だけで P1 の照合が成立する",
-    "P2 は target 内部と関連文書間の用語不一致・重複記述など相反の突合",
-    "P3 は spec_priorities_spec.md による不要な複雑化の Yes/No 判定",
-    "チェック順: スタイル合致、プロジェクト固有 rules、エラーの扱い、P2、P3",
-    "severity は委譲先 principles の重大度カタログから取得する",
-    "判定ルール: 規範違反と、規定が無くても実在する問題は valid、許容範囲内は invalid"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たず、severity は委譲先 principles の重大度カタログから取得する",
+    "P1 の委譲先は document_style_guide.md、query-db-rules で解決するプロジェクト固有の文書記述規約、error_classification_spec.md である",
+    "プロジェクト固有の規約が 0 件の場合も、内蔵の document_style_guide.md だけで P1 の照合が成立する",
+    "P1 ではタグ用法・見出し階層・表記揺れ等を照合し、対象がエラーの扱いを定める場合は握りつぶしなどを規範と照合する",
+    "P2 は target ファイル内部と関連文書間の用語不一致や重複記述などの相反を突き合わせ、不足・欠落は対象外とする",
+    "P3 は主目的にしてはいけないものと倒錯パターンを参照し、より少ない要素で済む代替案の有無を Yes/No で判定する",
+    "判定ルールとして、規範違反、規定の無い実在の問題、false positive やグレーゾーン許容範囲内、判断が難しい指摘それぞれの扱いを定める"
   ],
   "tasks": [
-    "文書全般のレビュー(forge:review の generic 種別)",
-    "文書スタイルの照合",
-    "エラーの扱いを定める文書のレビュー",
-    "generic レビュー基準の改訂・保守",
-    "レビュー指摘の valid / invalid 評価と重大度の決定"
+    "汎用の文書レビューを実施するとき",
+    "文書の表記・見出し・タグ用法や文書参照記法をレビューするとき",
+    "エラーの扱いを定める文書をレビューするとき"
   ],
   "title": "generic レビュー基準"
 }

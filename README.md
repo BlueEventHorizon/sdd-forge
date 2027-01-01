@@ -4,7 +4,7 @@
 
 **仕様駆動開発（Spec-Driven Development）** のための Claude Code プラグイン — 仕様を先に書き、AI がフルコンテキストで実装・レビューする。
 
-**マーケットプレイスバージョン: 0.2.2**
+**マーケットプレイスバージョン: 0.3.0**
 
 マーケットプレイスは **forge** プラグインを配布する。forge の検索系スキルは、外部の文書検索プラグインを使う。導入と設定は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
@@ -21,11 +21,11 @@
 プロジェクトが大きくなると、ルール・規約・設計文書が蓄積される。AI がそれらを見つけられなければ活用できない。文書検索はこれらの文書をインデックス化し、forge の重要な場面で自動的に提供する:
 
 - **実装時** — コードを書く前にプロジェクト固有の実装ルールと関連仕様を収集する。
-- **レビュー時** — 適用すべきルールをレビュー観点として追加し、汎用的なベストプラクティスではなくプロジェクトの実際の基準で検査する。
+- **レビュー時** — レビュアーがプロジェクトのルールと仕様を自分で探して読み、汎用的なベストプラクティスではなくプロジェクトの実際の基準で見る。
 
 forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）を検査し、title の無いリンクに参照先の記録を書く（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
 
-文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。別軸であるレビュー実行主体（`agent-review`）の指定は [review-backend_ja.md][review-backend-ja] を参照。
+文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。レビューに使う AI（Claude Code か Codex）の指定は [レビューに使う AI の選び方][review-backend-ja] を参照。
 
 ## ワークフロー
 
@@ -42,7 +42,7 @@ flowchart LR
 
 | プラグイン | バージョン | 説明                                                                                                                    |
 | ---------- | ---------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **forge**  | 0.2.2      | AI によるドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正、品質確定に対応 |
+| **forge**  | 0.3.0      | AI によるドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正、品質確定に対応 |
 
 > **文書検索は外部依存**: forge には含まれない。導入と設定は [文書検索の導入と設定][setup-doc-link-ja] を参照。
 
@@ -92,31 +92,31 @@ forge 0.2.0 より前の計画書に `design_section_ids` がない場合は、`
 /forge:start-implement my-feature
 
 # 3. レビュー（随時）
-/forge:review --files src/foo.py,src/bar.py --auto
-/forge:review --dirs docs/specs/my-feature/design/
+/forge:review --auto
+/forge:review --target "docs/specs/my-feature/ の設計書"
 ```
 
 #### スキル一覧
 
-| スキル                                              | 説明                                                                                                                                                                                                                                                                                          | トリガー                            |
-| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [**review**][guide-review-ja]                       | レビュー依頼の組み立てと所見の評価・修正・再依頼・完了判定をスキルの実行側が駆動し、レビュアーとの往復はレビューバックエンド SKILL へ委譲。`--backend` で指定、未指定なら候補を順に可用性検査（現在の候補は外部依存を持たない agent-review のみ）。`--scope` で到達目標と意図的な未実装を明示 | `"レビューして"`                    |
-| **consult**                                         | 利用者と対話するすべての場面で使う。内容を分かりやすく伝え、正しい判断を得ることが主眼で、表示はその手段として用途ごとに組み立てる。論点ごとに調べて要旨と推奨案を述べ、複数あれば一覧で全体を示しながら 1 件ずつ進む。レビュー所見の採否の進行も review から委譲される                       | `"相談したい"`                      |
-| [**start-requirements**][guide-create-docs-ja-s]    | 対話・ソース解析・Figma の 3 モードで要件定義書を作成                                                                                                                                                                                                                                         | `"要件定義"`                        |
-| [**start-design**][guide-create-docs-ja-2]          | 要件定義書から設計書を作成。要件から組み立て、既存の実装は設計の後に照合して再利用                                                                                                                                                                                                            | `"設計書作成"`                      |
-| [**start-plan**][guide-create-docs-ja-3]            | 設計書からタスクを抽出し JSON 計画書を作成                                                                                                                                                                                                                                                    | `"計画書作成"`                      |
-| **write-adr**                                       | 設計の context から切り離した ADR ライター（`adr-writer` Agent）に ADR の作成・更新を依頼する。棄却・不足の判定を返し、feature ごとの 1 つの ADR ファイルへ記載する                                                                                                                           | `"ADR を書いて"`                    |
-| [**start-implement**][guide-implement-ja]           | 計画書のタスクを選択し、実装・レビュー・計画書更新を一連で実行                                                                                                                                                                                                                                | `"実装開始"`                        |
-| [**start-uxui-design**][guide-uxui-design-ja]       | 要件定義書からデザイントークン・UI 仕様を UX 評価付きで創造                                                                                                                                                                                                                                   | `"UXUIデザイン"`                    |
-| **create-requirements-from-plan-mode**              | Claude plan mode の Markdown plan から要件定義書を作成。plan の内容は詳細設計も含めて取り込む（設計書は作らない。forge 実装計画書 `{feature}_plan.json` は対象外）                                                                                                                            | `"plan mode から要件作成"`          |
-| **merge-specs**                                     | 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消。追加側を正として基本側を更新し、同一スコープの新規分のみ移す（別スコープは分離維持）                                                                                                                                                     | `"spec をマージ"`                   |
-| [**setup-doc-structure**][guide-doc-structure-ja-s] | `.doc_structure.yaml` 生成 + ディレクトリ scaffold                                                                                                                                                                                                                                            | `"初期設定"`                        |
-| [**setup-version-config**][guide-setup-ja-s]        | `.version-config.yaml` 生成・更新                                                                                                                                                                                                                                                             | `"バージョン設定"`                  |
-| [**update-version**][guide-setup-ja-2]              | バージョン一括更新。patch/minor/major/直接指定                                                                                                                                                                                                                                                | `/forge:update-version`（手動のみ） |
-| [**help**][guide-setup-ja-3]                        | インタラクティブヘルプ                                                                                                                                                                                                                                                                        | `"ヘルプ"`                          |
-| **onboarding**                                      | セッション起動直後に 1 回実行。スキルを経由しない直接作業でも守るべき基盤文書を全件 Read し、規範をプロジェクトの CLAUDE.md へ承認のうえ転記する                                                                                                                                              | `"作業をやって"`                    |
-| [_doc-structure_][guide-doc-structure-ja]           | `.doc_structure.yaml` のパース・パス解決                                                                                                                                                                                                                                                      | ※ 各オーケストレーターが呼び出し    |
-| [_next-spec-id_][guide-create-docs-ja]              | 全ブランチをスキャンして仕様書 ID の次番を取得                                                                                                                                                                                                                                                | ※ start-requirements が呼び出し     |
+| スキル                                              | 説明                                                                                                                                                                                                                                                                    | トリガー                            |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| [**review**][guide-review-ja]                       | 別の AI（常駐レビュアー）にレビューを頼み、返った所見を実物と照合して直し、再レビューまで進める。使う AI は Claude Code（既定）か Codex で、`--backend` で選ぶ。`--level` でどの程度の問題まで見つけてほしいかを選び、`--scope` で到達目標と意図的な未実装を伝える      | `"レビューして"`                    |
+| **consult**                                         | 利用者と対話するすべての場面で使う。内容を分かりやすく伝え、正しい判断を得ることが主眼で、表示はその手段として用途ごとに組み立てる。論点ごとに調べて要旨と推奨案を述べ、複数あれば一覧で全体を示しながら 1 件ずつ進む。レビュー所見の採否の進行も review から委譲される | `"相談したい"`                      |
+| [**start-requirements**][guide-create-docs-ja-s]    | 対話・ソース解析・Figma の 3 モードで要件定義書を作成                                                                                                                                                                                                                   | `"要件定義"`                        |
+| [**start-design**][guide-create-docs-ja-2]          | 要件定義書から設計書を作成。要件から組み立て、既存の実装は設計の後に照合して再利用                                                                                                                                                                                      | `"設計書作成"`                      |
+| [**start-plan**][guide-create-docs-ja-3]            | 設計書からタスクを抽出し JSON 計画書を作成                                                                                                                                                                                                                              | `"計画書作成"`                      |
+| **write-adr**                                       | 設計の context から切り離した ADR ライター（`adr-writer` Agent）に ADR の作成・更新を依頼する。棄却・不足の判定を返し、feature ごとの 1 つの ADR ファイルへ記載する                                                                                                     | `"ADR を書いて"`                    |
+| [**start-implement**][guide-implement-ja]           | 計画書のタスクを選択し、実装・レビュー・計画書更新を一連で実行                                                                                                                                                                                                          | `"実装開始"`                        |
+| [**start-uxui-design**][guide-uxui-design-ja]       | 要件定義書からデザイントークン・UI 仕様を UX 評価付きで創造                                                                                                                                                                                                             | `"UXUIデザイン"`                    |
+| **create-requirements-from-plan-mode**              | Claude plan mode の Markdown plan から要件定義書を作成。plan の内容は詳細設計も含めて取り込む（設計書は作らない。forge 実装計画書 `{feature}_plan.json` は対象外）                                                                                                      | `"plan mode から要件作成"`          |
+| **merge-specs**                                     | 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消。追加側を正として基本側を更新し、同一スコープの新規分のみ移す（別スコープは分離維持）                                                                                                                               | `"spec をマージ"`                   |
+| [**setup-doc-structure**][guide-doc-structure-ja-s] | `.doc_structure.yaml` 生成 + ディレクトリ scaffold                                                                                                                                                                                                                      | `"初期設定"`                        |
+| [**setup-version-config**][guide-setup-ja-s]        | `.version-config.yaml` 生成・更新                                                                                                                                                                                                                                       | `"バージョン設定"`                  |
+| [**update-version**][guide-setup-ja-2]              | バージョン一括更新。patch/minor/major/直接指定                                                                                                                                                                                                                          | `/forge:update-version`（手動のみ） |
+| [**help**][guide-setup-ja-3]                        | インタラクティブヘルプ                                                                                                                                                                                                                                                  | `"ヘルプ"`                          |
+| **onboarding**                                      | セッション起動直後に 1 回実行。スキルを経由しない直接作業でも守るべき基盤文書を全件 Read し、規範をプロジェクトの CLAUDE.md へ承認のうえ転記する                                                                                                                        | `"作業をやって"`                    |
+| [_doc-structure_][guide-doc-structure-ja]           | `.doc_structure.yaml` のパース・パス解決                                                                                                                                                                                                                                | ※ 各オーケストレーターが呼び出し    |
+| [_next-spec-id_][guide-create-docs-ja]              | 全ブランチをスキャンして仕様書 ID の次番を取得                                                                                                                                                                                                                          | ※ start-requirements が呼び出し     |
 
 > **太字** = ユーザー起動可能、_斜体_ = AI 専用（他スキルから内部的に呼び出される）
 
@@ -200,6 +200,7 @@ GitHub リポジトリの情報（既定のベースブランチ等）をキャ�
 - [Claude Code](https://claude.ai/code) CLI
 - Python 3.14 以上（Python スクリプト実行用。Python 3.13 以下はサポート対象外）
 - 文書検索を使う場合は、文書検索のプラグイン（[文書検索の導入と設定][setup-doc-link-ja]）
+- レビュー（`/forge:review`）のレビュアーに Codex を使う場合は、Codex CLI（[レビューに使う AI の選び方][review-backend-ja]）
 
 ## ライセンス
 

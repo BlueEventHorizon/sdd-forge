@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5c0nw4er6es2",
-  "indexed_hash": "d932ccae004cb1cc5b62e0d2c6e9c283b659ba01eedaf9b197bb726eae221cbf",
+  "indexed_hash": "940c37e45fb65eaf2160813eb2e710a4669e7672d413fd8597982f71b03d9bc2",
   "last_check": {
     "result": "success"
   },
@@ -24,12 +24,6 @@
       "heading": "画面/インターフェース一覧の作成",
       "position": 20,
       "section_id": "DLID-apftqnr1gmh3"
-    },
-    {
-      "content_hash": "12e8a9b50480da700933d339d463b1ed9119e22ad5b92cfd43d88be9d76e6479",
-      "heading": "4.2 詳細仕様の掘り下げ",
-      "position": 22,
-      "section_id": "DLID-t41eha5hvhpp"
     },
     {
       "content_hash": "18f62f25ceea94509db757380d17c89e636581a7aee87d1d682b2b5bfece1120",
@@ -86,12 +80,6 @@
       "section_id": "DLID-wp0et4w96q5a"
     },
     {
-      "content_hash": "32eadfb0782a51c26fc58b1e86534964695bee564a1bc551f69abbf29ecd0b74",
-      "heading": "用語の定義と共有（グロッサリー）",
-      "position": 23,
-      "section_id": "DLID-ack1n1njbert"
-    },
-    {
       "content_hash": "3309d8053af0c65375e0843a61cf0623d51829150beb915643e9025caa3a6676",
       "heading": "特例ルール [対話型要件定義固有]",
       "position": 47,
@@ -110,10 +98,22 @@
       "section_id": "DLID-y63zy0q8qw6v"
     },
     {
+      "content_hash": "4a9f50b498f3178a6d2a5d2e42624d4ba055fb2c66e3d4470e2b8a34f2afb9f2",
+      "heading": "Phase 4: ドラフトを前提とした議論と仕上げ",
+      "position": 17,
+      "section_id": "DLID-3m8yprq31gww"
+    },
+    {
       "content_hash": "4b3636fc9a4a1f78951201b147e1f7e0da6f30b1a743917f1fea8864828ce81a",
       "heading": "1.2 既存資産の確認（完全新規でない場合のみ）",
       "position": 9,
       "section_id": "DLID-bb83ht7ta7zy"
+    },
+    {
+      "content_hash": "4f22cfff9da0c2ac2bc282f6f5a9f3c35ad9dbbb4f53f9ecb58517268eecb498",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "517a0d1c762257670456a15063414652cf98532cd8ff3fd84fb7953c5956a10d",
@@ -144,12 +144,6 @@
       "heading": "3. 「What」に集中",
       "position": 40,
       "section_id": "DLID-0t9vj1em3p20"
-    },
-    {
-      "content_hash": "74971f24de289897221e4a1498ef7f81f39467023f955f73ec6e43f19bee872b",
-      "heading": "Phase 5: 統合・品質確認・完了処理",
-      "position": 30,
-      "section_id": "DLID-aywafe8zghjm"
     },
     {
       "content_hash": "756bd0e98e4e3b2f4ec71bf09e6f30658fbaa9bb6ba9adddfdaa185b090fba33",
@@ -188,10 +182,10 @@
       "section_id": "DLID-w7epj6n99cke"
     },
     {
-      "content_hash": "96a1c0682db2482f541638f6eaeae72852d747f5bf5cd879e2d8e787230b47d5",
-      "heading": "5.5 commit/push 確認",
-      "position": 35,
-      "section_id": "DLID-qp0w6qgesjrx"
+      "content_hash": "970698fa3b47f004f406d9e4903906fb5acaf8b972bc176cb3fa68a7f0d6555d",
+      "heading": "用語の定義と共有（グロッサリー）",
+      "position": 23,
+      "section_id": "DLID-ack1n1njbert"
     },
     {
       "content_hash": "981005e6b24897bfd2da22b5b8fc5cd9474ec2feb95435f575d5587cf49eb201",
@@ -236,6 +230,12 @@
       "section_id": "DLID-xb6aeskf2gd4"
     },
     {
+      "content_hash": "ab784c44d5989202a4fdf8925ce5b021e8df0613de5a4f1ac257c7881885320c",
+      "heading": "5.5 commit/push 確認",
+      "position": 35,
+      "section_id": "DLID-qp0w6qgesjrx"
+    },
+    {
       "content_hash": "b2dc97535266a791686223505a2642eb9b176b0ed596c8cedf0f8d64c4f12ed1",
       "heading": "Phase 2: ビジョン・価値・スコープ",
       "position": 52,
@@ -258,12 +258,6 @@
       "heading": "アンチパターン",
       "position": 46,
       "section_id": "DLID-y3r3w0p2x4xr"
-    },
-    {
-      "content_hash": "c5dc350f02fc312c670aa4575872a4bad9b6d7a3a8b71107a5b949032adc54a2",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
     },
     {
       "content_hash": "ca41faef20d6cf3687dfecf701735067c93c08d646aa74a873f2988f4f550fe5",
@@ -296,6 +290,12 @@
       "section_id": "DLID-6rjb3148m7yh"
     },
     {
+      "content_hash": "d962869a256f4c437c36269d1f3d079cc1025cd2ab95cba942b9764dda356976",
+      "heading": "Phase 5: 統合・品質確認・完了処理",
+      "position": 30,
+      "section_id": "DLID-aywafe8zghjm"
+    },
+    {
       "content_hash": "e01740115359f651275b98ac069bf286c180f843110a53a2de5e620297637286",
       "heading": "1.1 ルール文書の特定（共通）",
       "position": 8,
@@ -314,6 +314,12 @@
       "section_id": "DLID-748ey4exkgyp"
     },
     {
+      "content_hash": "eca2d6dced503ae8b84919064149c9a944a19057ea4a6326e65976f7738b5f73",
+      "heading": "4.2 詳細仕様の掘り下げ",
+      "position": 22,
+      "section_id": "DLID-t41eha5hvhpp"
+    },
+    {
       "content_hash": "eda0e4d50704269e7a0661e1cbc206a073404f668846a9228037c773e60fe580",
       "heading": "Phase 3: 型の判定と承認・置き場の決定・ドラフトの作成",
       "position": 12,
@@ -330,12 +336,6 @@
       "heading": "ID 採番",
       "position": 15,
       "section_id": "DLID-m3cf6hs7k9aw"
-    },
-    {
-      "content_hash": "f3079830a358699772d4679f5bb072966beffce68f2c99327b1029c83ff7b5e9",
-      "heading": "Phase 4: ドラフトを前提とした議論と仕上げ",
-      "position": 17,
-      "section_id": "DLID-3m8yprq31gww"
     }
   ]
 }

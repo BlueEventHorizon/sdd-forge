@@ -696,7 +696,7 @@ Skill ツールで `/forge:review` を起動する:
 
 ### 6.4 commit/push 確認 DLID-2qs967p4jnxr
 
-`/anvil:commit` を実行して commit/push を確認する。
+commit/push の確認フローを担うスキル（例: `anvil:commit`）が available-skills にあれば呼び出す。無ければ `git add` → `git commit` の手順を案内する。
 
 ### 6.5 完了案内 DLID-3h4rd9h8p2j6
 

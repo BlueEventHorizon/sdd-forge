@@ -50,8 +50,8 @@ forge が扱う文書を、どう識別し、どう参照し、どうつなぎ�
 - **ルール文書は、`/forge:query-db-rules` で探す。** 守らせる固定のものは、§3 のとおりリファレンスリンクで参照する
 - **forge 内蔵の文書は、`/forge:query-forge-rules` で探す**
 
-[document-style-guide]: document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
-[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "8b9d5b61bcd1 dl-xbxsg4"
+[document-style-guide]: document_style_guide.md "de48ae911e3b DLID-c59znr7b8f56"
+[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "f0e04ab74def dl-xbxsg4"
 [DLID-66d72jzybx1j]: document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
 [DLID-x6kmfz365pv2]: document_style_guide.md#6-抽象例の命名-dlid-x6kmfz365pv2 "80ebf8e5f7f1 DLID-x6kmfz365pv2"
 [dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2c6f48ad8b9a dl-yrgrx8"

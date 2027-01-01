@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-y2bsrqc7agea",
-  "indexed_hash": "d4b8fffc4e725140c928f2000931aa6ee6eb2877fa60b8400862037eb0a7072a",
+  "indexed_hash": "cf60488d774817dd728eda13a50fce19c190c131b6de3fe4fd11b8792be12188",
   "last_check": {
     "result": "success"
   },
@@ -146,12 +146,6 @@
       "section_id": "DLID-tcjwycnz40b8"
     },
     {
-      "content_hash": "bcbdb031e5ea1522fa4074f082ab97f89159f93b7bf1db4c8a0277f3654fa0cd",
-      "heading": "Figma 要件定義書作成ワークフロー",
-      "position": 0,
-      "section_id": "DLID-78kh6rsk7vwc"
-    },
-    {
       "content_hash": "bffa716bd4eaceefc1822042764b084bd2e37d0d7dc6fcf80bda4f8c8fe8b3b2",
       "heading": "3.4 デザインにない要件の補完",
       "position": 19,
@@ -164,19 +158,25 @@
       "section_id": "DLID-dv56gkm2w771"
     },
     {
-      "content_hash": "cb377a8e86a5a355906c8af5050bf6fe4309778373016ffaa2fba4eec43c4cf0",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 24,
-      "section_id": "DLID-73wdem49bsnv"
-    },
-    {
       "content_hash": "cbce836b47a1972b7d65949c21525eba9de3b90c67e1a92bab1da45fbab3c27b",
       "heading": "3.0 置き場の決定と ID 採番",
       "position": 15,
       "section_id": "DLID-stsseyt9d18c"
     },
     {
-      "content_hash": "d537b4964279cc02e715f8fdc2292f6be9c6571aa7a462b84779f960fb98cea5",
+      "content_hash": "d164bc0902e85186f5f4dc2f6c27e8ceaadecf6f544cde0b252c6c424fc8212f",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 24,
+      "section_id": "DLID-73wdem49bsnv"
+    },
+    {
+      "content_hash": "d7cb77bdfafd23fa495597539ee9c51af209d9a69c39d539fb3aecb620fb38de",
+      "heading": "Figma 要件定義書作成ワークフロー",
+      "position": 0,
+      "section_id": "DLID-78kh6rsk7vwc"
+    },
+    {
+      "content_hash": "dd0c6c69f5b75ca2840950e551b80da70647cdc0991bc755a8f38785f4f5b949",
       "heading": "5.5 commit/push 確認",
       "position": 29,
       "section_id": "DLID-apk7wqb0zy6g"

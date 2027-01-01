@@ -96,6 +96,6 @@ doc_link_id: DLID-540ak6kxrsxp
 [dl-1g1pfy]: #計画と実装は現行の実装を起点にする "21303e7658f3 dl-1g1pfy"
 [DLID-hqaw0262vj18]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"
 [strategy-method]: strategy_method.md "a58fdd91b1dc dl-2fe99w"
-[additive-development-spec]: additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
+[additive-development-spec]: additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
 [DLID-hx0y9yd753zt]: additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
-[DLID-p13gsmchs01j]: additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j "08b33a8f9bf9 DLID-p13gsmchs01j"
+[DLID-p13gsmchs01j]: additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j "077add791e88 DLID-p13gsmchs01j"

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-c59znr7b8f56",
-  "indexed_hash": "394f9b3256e1d6a75ae7ec660697f40e452b1fc77f0ba3c5157c353f913977fd",
+  "indexed_hash": "de48ae911e3b21e9c584e416d107fa1ab4faea9cc9b5ce119adbf512f81b9f57",
   "last_check": {
     "result": "success"
   },
@@ -61,22 +61,10 @@
   ],
   "sections": [
     {
-      "content_hash": "0feefaec43a994223ba22dce6729f6ef3d2a0280477ae5d3df15b8f17cb7cd18",
-      "heading": "1. タグの使い方",
-      "position": 1,
-      "section_id": "DLID-3men7fms3r7s"
-    },
-    {
       "content_hash": "10fd0ceebe25fb568f390683f33b07924fbce337523e39c831af6fe0e08e85b1",
       "heading": "5.2 例",
       "position": 17,
       "section_id": "DLID-xtzwrbeh39b2"
-    },
-    {
-      "content_hash": "189e05f8909e86cdb669e3bcccaaa86a98fcded509055dda1fdfd3d7095b97f7",
-      "heading": "2. 見出しレベル",
-      "position": 4,
-      "section_id": "DLID-91nvkw8ns148"
     },
     {
       "content_hash": "280cac5b3104219c7aae37bf1a281dc66c14ee5fc8b1024bfd0bb2bfbc14adb8",
@@ -109,10 +97,10 @@
       "section_id": "DLID-0gzkyaxt9ppf"
     },
     {
-      "content_hash": "5b9bd036c92f09b7910df189de8b5d6305ef2bb6f1d3108d8f6cdb88f4532917",
-      "heading": "1.1 種類と配置",
-      "position": 2,
-      "section_id": "DLID-qd4e64cxrzqy"
+      "content_hash": "6514f77c9cfd32da925b37b9814a4e285bec83414d80cdaba937b082a849265a",
+      "heading": "2. 見出しレベル",
+      "position": 4,
+      "section_id": "DLID-91nvkw8ns148"
     },
     {
       "content_hash": "68622fb774150bc5324371f7674069c31070e73c860a49c93df9f32a8ef1cbc9",
@@ -139,16 +127,10 @@
       "section_id": "DLID-106jvm1tbc61"
     },
     {
-      "content_hash": "84dbbabd1b2cde7136a25e7f063f73f3ffc293691080ea095aa362f4f48aa19d",
-      "heading": "文書スタイル指針",
-      "position": 0,
-      "section_id": "DLID-k579tbm0ny8c"
-    },
-    {
-      "content_hash": "8b9d5b61bcd10d248a06cb53d0a1a45c56c038405f59bd8a614c5a069615c30d",
-      "heading": "見出しの書き方",
-      "position": 5,
-      "section_id": "dl-xbxsg4"
+      "content_hash": "838256a1a3fa12ea03d13d7ecaad5103114f820459bfcd6d61aae7ceded9e228",
+      "heading": "1. タグの使い方",
+      "position": 1,
+      "section_id": "DLID-3men7fms3r7s"
     },
     {
       "content_hash": "9aa9a4092f87f313a94dc3c9008a118127378a55c3eb31ae138cb3f65b523ea8",
@@ -211,6 +193,12 @@
       "section_id": "DLID-k2qwddmw27yy"
     },
     {
+      "content_hash": "e9a74346bd34b5af9b16184eacda4fcbce7e726832da1cb4bbd3ea7bc8770f8f",
+      "heading": "文書スタイル指針",
+      "position": 0,
+      "section_id": "DLID-k579tbm0ny8c"
+    },
+    {
       "content_hash": "ec1885bab7ac33239402392c53906e2b373a5c28e35ed00ea0988e5d78e44773",
       "heading": "4. 構造化要素",
       "position": 11,
@@ -221,6 +209,18 @@
       "heading": "3. 強調・表記",
       "position": 6,
       "section_id": "DLID-nae23ygjj1ae"
+    },
+    {
+      "content_hash": "f0e04ab74def12f4e01eaf2e5a7c76189ff7e659413234ecb2c5181ca2d69294",
+      "heading": "見出しの書き方",
+      "position": 5,
+      "section_id": "dl-xbxsg4"
+    },
+    {
+      "content_hash": "f32a735be0871e7cda9d01a3c2ec94c8ccd79142e545cf64937510f0c400fd80",
+      "heading": "1.1 種類と配置",
+      "position": 2,
+      "section_id": "DLID-qd4e64cxrzqy"
     },
     {
       "content_hash": "ff87dff52c222737c8844357e2f4b786a606bb97104e0909c2f6258d1faf8137",

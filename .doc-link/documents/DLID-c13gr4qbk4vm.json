@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-c13gr4qbk4vm",
-  "indexed_hash": "01134311014569d9975d0ad4b285f489c1485782fd8e941ae530a7860aeac974",
+  "indexed_hash": "d307845649672c05b0547ac04e81a566541811be7616999399d4c5a93ff9a8ca",
   "last_check": {
     "result": "success"
   },
@@ -178,12 +178,6 @@
   ],
   "sections": [
     {
-      "content_hash": "299e93341919a6e63c8418fb51689013a3e0297771fe37371f7e402620299200",
-      "heading": "要件の単位",
-      "position": 4,
-      "section_id": "dl-te8hw0"
-    },
-    {
       "content_hash": "326b6ab3d3551cafdc442b0b52dd6e5fcd54186c15d079a5f0ea6aeb2db2a19e",
       "heading": "本体フォーマット",
       "position": 5,
@@ -194,6 +188,12 @@
       "heading": "追加 feature 用 frontmatter",
       "position": 1,
       "section_id": "DLID-zxhcbgbna01e"
+    },
+    {
+      "content_hash": "68e2a9a2ce9c343a5314d59b55e9c6f77fcf12fb8beba2a579651c35c792cbda",
+      "heading": "要件の単位",
+      "position": 4,
+      "section_id": "dl-te8hw0"
     },
     {
       "content_hash": "759d7c9dd2363ed7a95ce89221e2a7222c6828f8c6af7ede108decd718a49321",
@@ -220,16 +220,16 @@
       "section_id": "DLID-6ygh93jm4py6"
     },
     {
-      "content_hash": "a085dd27088c40936e04946ffa279dfc15a693f8b463abd390c0807779dfcb09",
-      "heading": "要件定義書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-xce107ay8m4n"
-    },
-    {
       "content_hash": "d3fe83c87926297dc6c2d63cd3b08b051edfb7fbb5acfea8f9f5a02db0e16316",
       "heading": "エラーケースの書き方",
       "position": 6,
       "section_id": "DLID-pzsvndgxcyfb"
+    },
+    {
+      "content_hash": "ec1e2aed0f7fde4e4aa822a95d053ef1e102957a7a520f9dee69590bd27fd8d9",
+      "heading": "要件定義書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-xce107ay8m4n"
     }
   ]
 }

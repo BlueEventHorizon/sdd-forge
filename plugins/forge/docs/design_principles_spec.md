@@ -278,13 +278,13 @@ Mermaid 構文リファレンス:
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 設計書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の設計であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[document-style-guide]: document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
+[document-style-guide]: document_style_guide.md "de48ae911e3b DLID-c59znr7b8f56"
 [design-method]: design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [DLID-w0t9mqnn3e2z]: spec_design_boundary_spec.md#31-定量目標関連-dlid-w0t9mqnn3e2z "8a656833478b DLID-w0t9mqnn3e2z"
 [DLID-erf6ew4vws5y]: spec_design_boundary_spec.md#6-トレーサビリティ規範-軽量版-dlid-erf6ew4vws5y "127a885a729f DLID-erf6ew4vws5y"
-[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
-[DLID-rx6fnkscmxnf]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
+[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"
+[DLID-rx6fnkscmxnf]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "8898b4c2a479 DLID-rx6fnkscmxnf"
 [spec-priorities-spec]: spec_priorities_spec.md "09368fa450b8 DLID-f9ny9e932trv"
 [adr-format]: adr_format.md "ea122514e390 DLID-ns59za8fens1"
 [adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"

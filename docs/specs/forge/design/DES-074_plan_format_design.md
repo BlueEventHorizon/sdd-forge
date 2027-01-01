@@ -165,7 +165,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 [plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "0b5aae5b57ed DLID-t8jcg5jkb5mj"
 [des-088]: ../../start-implement/design/DES-088_start_implement_design.md "60a65099bd3e DLID-f8gem0wa3ac4"
-[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
+[additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
 [DLID-150tzdrybmq1]: ../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
 [DLID-d84vr5bqpr5c]: ../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c "0fc0e10a9d0e DLID-d84vr5bqpr5c"
 [DLID-64qm6d9a3mg5]: ../../../../plugins/forge/docs/frontmatter_format.md#1-feature_type差分-feature-の一時マーカー-dlid-64qm6d9a3mg5 "9c559e823e39 DLID-64qm6d9a3mg5"

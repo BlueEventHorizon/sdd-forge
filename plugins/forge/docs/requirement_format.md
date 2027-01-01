@@ -70,7 +70,7 @@ doc_link_id: DLID-c13gr4qbk4vm
 
 設計書は、要件を見出しの節の文書検索の識別子で指す（DLIDリンク。[設計手法 §2.4][dl-yrgrx8]）。要件の中身に依拠する参照は、見出しの節へのリファレンスリンクで指す（[文書スタイル指針 §5.3][dl-81erxw]）。どの単位で参照されるかを考えて、見出しを切る。
 
-- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書から 1 件として指される要件は、子を持たない 1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る {見出しの識別子}`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
+- 見出しの節が、文書検索の識別子で指せる最小の単位である。設計書から 1 件として指される要件は、子を持たない 1 つの見出しにする。見出しは要件の名前にし、項目の ID の前置きを付けない。節番号は付けてよい（例: `### 3.1 計画書を作る<!-- {見出しの識別子} -->`。[文書スタイル指針「見出しの書き方」][dl-xbxsg4]）
 - 1 つの節に複数の要件を並べてよい（箇条書き・表のどちらでもよい）。個別に参照される見込みのある項目は、自分の見出しの節にする。節の外から指せない項目に、項目の ID を付けて指そうとしない
 - 表の行や箇条書きの項目に、その節の中で一意な行のラベル（`R-1`・`TBD-001` など）を付けてよい。ラベルは、その節の中の読みやすさのためのもので、節の外から指すためのものではない。別の節・別の文書は、ラベルで引用せず、その節への DLIDリンクまたはリファレンスリンクで指す
 - 未確定事項は、未確定事項の節（見出し。DLID が付く）にまとめる。未確定の項目を指す側は、`TBD-001` と番号で引用せず、未確定事項の節へのリンクと、その事項が未決定であることを述べる文で示す。決まったら、決まった内容を書くべき節に書き、未確定事項の節から外す
@@ -141,14 +141,14 @@ doc_link_id: { DLID }
 
 [spec-priorities-spec]: spec_priorities_spec.md "09368fa450b8 DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
-[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
+[DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"
 [DLID-k0zm5s43evq4]: frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"
 [DLID-6xpqvaspw0tv]: error_classification_spec.md#3-分類-dlid-6xpqvaspw0tv "0b68837a2270 DLID-6xpqvaspw0tv"
 [dl-5xqw0w]: design_method.md#25-基本要件と基本設計 "28bd779f91c1 dl-5xqw0w"
 [dl-81erxw]: document_style_guide.md#53-文書の中の節項目を指す参照-dl-81erxw "b5788bfadb48 dl-81erxw"
 
-[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "8b9d5b61bcd1 dl-xbxsg4"
+[dl-xbxsg4]: document_style_guide.md#見出しの書き方-dl-xbxsg4 "f0e04ab74def dl-xbxsg4"
 [dl-rr8076]: frontmatter_format.md#4-spec_type文書の種別-dl-rr8076 "7a55c68329c2 dl-rr8076"
 [dl-vdnfsc]: frontmatter_format.md#43-組の対応-dl-vdnfsc "e6aed1440897 dl-vdnfsc"
 [dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2c6f48ad8b9a dl-yrgrx8"

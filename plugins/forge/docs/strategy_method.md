@@ -228,6 +228,6 @@ Step 1 で読んだ既存コードと、新しい要件・設計とを突き合�
 [DLID-xqv8kaw9twzn]: strategy_principles_spec.md#手順で縛らない-dlid-xqv8kaw9twzn "5bf16765e3cc DLID-xqv8kaw9twzn"
 [DLID-0g84f9zw6dkw]: strategy_principles_spec.md#対象は実装であって旧仕様の文書ではない-dlid-0g84f9zw6dkw "eab1fc08386b DLID-0g84f9zw6dkw"
 [DLID-x4sk8dy3bxgq]: strategy_principles_spec.md#追加開発ワークフローとの関係-dlid-x4sk8dy3bxgq "1bad6db5169c DLID-x4sk8dy3bxgq"
-[DLID-p13gsmchs01j]: additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j "08b33a8f9bf9 DLID-p13gsmchs01j"
+[DLID-p13gsmchs01j]: additive_development_spec.md#0-フィーチャーの概念定義-dlid-p13gsmchs01j "077add791e88 DLID-p13gsmchs01j"
 [DLID-hx0y9yd753zt]: additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
 [DLID-hqaw0262vj18]: additive_development_spec.md#31-この制約は実装を縛らない-dlid-hqaw0262vj18 "40a08286844c DLID-hqaw0262vj18"

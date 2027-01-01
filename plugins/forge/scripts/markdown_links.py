@@ -4,23 +4,23 @@
 複数の script が同じ読み方を使うため、ここに置く（start-implement の必読の収集と、要件・設計・計画の
 対応を求める処理）。
 
-- リンクの定義（`[ラベル]: 参照先 "title"`）の title は、doc-link の参照の記録
-  `"<内容ハッシュ> <識別子>"` である。この形の title を持つ定義だけを、識別子を持つ参照として扱う
+- リンクの定義（`[ラベル]: 参照先 "title"`）のうち、title の最後の語が識別子であるものだけを、識別子を持つ
+  参照として扱う（doc-link と同じ決まり）。title は `"<内容ハッシュ> <識別子>"` のほか、内容ハッシュの記録の
+  無い `"<識別子>"` のことがある
 - 範囲の中で使われたリンク（`[表示名][ラベル]` と `[ラベル][]`）のラベルを、文書全体の定義で引く
 - コードブロックの中と、リンクの定義の行は、使われたリンクとして数えない
-- 識別子の形式は検査しない（形式は文書検索の側が決める）
+- 識別子かどうかは、`markdown_sections.IDENTIFIER` の形式で判定する
 
 CLI を持たない。import して使う。
 """
 
 import re
 
-from markdown_sections import FENCE
+from markdown_sections import FENCE, IDENTIFIER
 
 _DEFINITION = re.compile(r'^ {0,3}\[([^\]]+)\]:\s*\S+(?:\s+"([^"]*)")?\s*$')
 # `[表示名][ラベル]` のラベル、または `[ラベル][]` のラベル。行の中で現れた順に拾う
 _REFERENCE = re.compile(r"\]\[([^\]]+)\]|\[([^\]]+)\]\[\]")
-_HASH = re.compile(r"^[0-9a-f]+$")
 
 
 def _normalize(label):
@@ -29,12 +29,10 @@ def _normalize(label):
 
 
 def _identifier_of(title):
-    """title が `"<内容ハッシュ> <識別子>"` の形なら識別子を、そうでなければ None を返す。"""
-    if title is None:
-        return None
-    parts = title.split()
-    if len(parts) == 2 and _HASH.match(parts[0]):
-        return parts[1]
+    """title の最後の語が識別子ならその識別子を、そうでなければ None を返す。"""
+    words = (title or "").split()
+    if words and IDENTIFIER.fullmatch(words[-1]):
+        return words[-1]
     return None
 
 

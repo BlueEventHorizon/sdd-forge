@@ -33,20 +33,36 @@ DOC = """# 設計 dl-top
 
 
 class DefinitionsTest(unittest.TestCase):
-    def test_only_definitions_with_hash_and_identifier_titles(self):
+    def test_only_definitions_whose_title_ends_with_an_identifier(self):
         table = ml.definitions(DOC)
         self.assertEqual(table["rule"], "DLID-rule00000001")
         self.assertNotIn("plain", table)
 
+    def test_titles_without_a_content_hash(self):
+        """内容ハッシュの無い title も、識別子を持つ参照である（短い形式と長い形式）。"""
+        lines = [
+            '[short]: x.md#a "dl-7k3m2x"',
+            '[long]: y.md "DLID-7k3m2x9p4q1r"',
+            '[text]: z.md "設計の方針 dl-9p2r5v"',
+        ]
+        self.assertEqual(
+            ml.definitions(lines),
+            {"short": "dl-7k3m2x", "long": "DLID-7k3m2x9p4q1r", "text": "dl-9p2r5v"},
+        )
+
+    def test_ordinary_one_word_titles_are_not_identifiers(self):
+        lines = ['[a]: x.md "概要"', '[b]: y.md "overview"', '[c]: z.md "dl-short"']
+        self.assertEqual(ml.definitions(lines), {})
+
     def test_first_definition_wins(self):
         lines = [
-            '[a]: x.md "0123 dl-first"',
+            '[a]: x.md "0123 dl-first1"',
             '[A]: y.md "0123 dl-second"',
         ]
-        self.assertEqual(ml.definitions(lines), {"a": "dl-first"})
+        self.assertEqual(ml.definitions(lines), {"a": "dl-first1"})
 
     def test_definitions_in_code_blocks_are_ignored(self):
-        lines = ["```", '[a]: x.md "0123 dl-first"', "```"]
+        lines = ["```", '[a]: x.md "0123 dl-first1"', "```"]
         self.assertEqual(ml.definitions(lines), {})
 
 

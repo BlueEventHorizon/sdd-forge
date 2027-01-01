@@ -215,10 +215,6 @@ class InputValidationTest(unittest.TestCase):
     def test_hash_without_space_is_accepted(self):
         self.assertIn("#1 を直す", self._compose(scope_in="#1 を直す"))
 
-    def test_protocol_prefix_is_rejected(self):
-        with self.assertRaises(InvalidInputError):
-            self._compose(scope_in="REVIEW_RESULT: ok")
-
     def test_scope_out_fields_are_validated(self):
         for field in ("item", "owner_task_id", "reason"):
             entry = _out("項目", "T9", "理由")

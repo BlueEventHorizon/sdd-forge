@@ -7,6 +7,7 @@
   計画書を知らない純関数であり、タスク ID から先行タスク ID の配列への対応だけを受け取る
 - ``inspect_plan`` — 計画書全体。上記に加え、実現する設計の節の識別子（``design_section_ids``）を
   持たないタスクと、必読のフィールド（``required_documents``・``required_files``）の型と、
+  タスクグループをまたぐ依存の循環（グループを 1 つのまとまりと見たときの循環）と、
   タスクグループ内のビルド確認の配置（``build_check: on_group_complete`` は最終メンバーだけ）を見る
 
 要件漏れ・設計漏れ・計画漏れは、計画書だけでは求められない（要件と設計の対応は設計の節に
@@ -128,9 +129,42 @@ def inspect_plan(plan):
                     f"{label} の {field} は文字列の配列である必要があります"
                 )
 
-    violations.extend(find_dependency_violations(dependencies))
+    dependency_violations = find_dependency_violations(dependencies)
+    violations.extend(dependency_violations)
+    if (
+        not dependency_violations
+    ):  # タスクどうしの循環を、グループの循環として重ねて報告しない
+        violations.extend(_find_group_cycles(tasks, dependencies))
     violations.extend(_find_group_build_violations(tasks))
     return violations
+
+
+def _find_group_cycles(tasks, dependencies):
+    """タスクグループを 1 つのまとまりと見たときの、依存の循環を返す。
+
+    グループは、全メンバーを続けて実装できるときに始まる。グループの途中のメンバーが外のタスクを待ち、
+    その外のタスクが同じグループのメンバーを待つと、どちらも始められない。
+    """
+    unit_of = {}
+    for task in tasks:
+        if isinstance(task, dict) and isinstance(task.get("task_id"), str):
+            group_id = task.get("group_id")
+            key = normalize_group_key(group_id) if isinstance(group_id, str) else None
+            unit_of[task["task_id"]] = key or task["task_id"]
+
+    graph = {unit: [] for unit in unit_of.values()}
+    for task_id, predecessors in dependencies.items():
+        unit = unit_of[task_id]
+        for predecessor in predecessors:
+            before = unit_of[predecessor]
+            if before != unit and before not in graph[unit]:
+                graph[unit].append(before)
+    return [
+        f"タスクグループをまたぐ{message}"
+        "（グループは全メンバーを続けて実装するため、どちらも始められません。"
+        "間に挟まるタスクを同じグループに入れるか、グループを分けてください）"
+        for message in _find_cycles(graph)
+    ]
 
 
 def _find_group_build_violations(tasks):

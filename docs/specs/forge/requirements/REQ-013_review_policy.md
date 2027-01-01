@@ -431,7 +431,7 @@ criteria から判断を除去するための前提として、principles 側を
 [spec-design-boundary-spec]: ../../../../plugins/forge/docs/spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [design-principles-spec]: ../../../../plugins/forge/docs/design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [adr-principles-spec]: ../../../../plugins/forge/docs/adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "bb0fbf72cd1d DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "119077cea8cf DLID-t8jcg5jkb5mj"
 [document-style-guide]: ../../../../plugins/forge/docs/document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
 [adr-usage-spec]: ../../../../plugins/forge/docs/adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"

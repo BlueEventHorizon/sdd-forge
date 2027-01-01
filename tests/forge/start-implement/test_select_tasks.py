@@ -54,7 +54,7 @@ class SelectTasksFunctionTest(unittest.TestCase):
         plan = {"tasks": [_task("TASK-001")]}
         result, errors = select_tasks_module.select_tasks(plan)
         self.assertEqual(errors, [])
-        self.assertEqual(set(result), {"units"})
+        self.assertEqual(set(result), {"units", "stalled_groups"})
         self.assertEqual(
             result["units"],
             [
@@ -144,14 +144,16 @@ class SelectTasksFunctionTest(unittest.TestCase):
                 _task("TASK-002", depends_on=["TASK-001"]),
             ]
         }
-        result, _ = select_tasks_module.select_tasks(plan)
-        self.assertEqual(result["units"], [])
+        # 途中のグループだけが返り、外のタスクは先行の完了を待つ
+        result, _ = select_tasks_module.select_tasks(plan, count=5)
+        self.assertEqual(_task_ids(result), [[]])
+        self.assertEqual(result["units"][0]["done_task_ids"], ["TASK-001"])
 
     def test_no_executable_tasks_returns_empty_units(self):
         plan = {"tasks": [_task("TASK-001", status="completed")]}
         result, errors = select_tasks_module.select_tasks(plan)
         self.assertEqual(errors, [])
-        self.assertEqual(result, {"units": []})
+        self.assertEqual(result, {"units": [], "stalled_groups": []})
 
     def test_incomplete_external_dependency_is_not_an_error(self):
         plan = {
@@ -212,7 +214,8 @@ class SelectTasksFunctionTest(unittest.TestCase):
             result["units"][0]["task_ids"], ["TASK-003", "TASK-001", "TASK-002"]
         )
 
-    def test_group_member_with_unmet_predecessor_stays_out_of_unit(self):
+    def test_group_is_not_started_until_every_member_can_follow(self):
+        """途中までのグループを始めると、外のタスクのコミットに先の実装が混ざり、レビューから漏れる。"""
         plan = {
             "tasks": [
                 _task("TASK-001", priority=90, group_id="GROUP-001 (1/2)"),
@@ -225,8 +228,91 @@ class SelectTasksFunctionTest(unittest.TestCase):
                 _task("TASK-009", priority=5),
             ]
         }
+        result, _ = select_tasks_module.select_tasks(plan, count=5)
+        self.assertEqual(_task_ids(result), [["TASK-009"]])
+        self.assertEqual(result["stalled_groups"], [])
+
+        plan["tasks"][2]["status"] = "completed"
         result, _ = select_tasks_module.select_tasks(plan)
-        self.assertEqual(result["units"][0]["task_ids"], ["TASK-001"])
+        self.assertEqual(_task_ids(result), [["TASK-001", "TASK-002"]])
+
+    def test_group_with_every_member_implemented_is_returned_for_review(self):
+        """実装の後、レビューの前に中断しても、続きから再開できる。"""
+        plan = {
+            "tasks": [
+                _task("TASK-001", status="implemented", group_id="GROUP-001 (1/2)"),
+                _task(
+                    "TASK-002",
+                    status="implemented",
+                    group_id="GROUP-001 (2/2)",
+                    depends_on=["TASK-001"],
+                ),
+                _task("TASK-003", priority=99),
+            ]
+        }
+        review_only = {
+            "kind": "group",
+            "group_key": "GROUP-001",
+            "task_ids": [],
+            "done_task_ids": ["TASK-001", "TASK-002"],
+        }
+        result, _ = select_tasks_module.select_tasks(plan)
+        self.assertEqual(result["units"], [review_only])
+        result, _ = select_tasks_module.select_tasks(plan, count=2)
+        self.assertEqual(result["units"][0], review_only)
+        self.assertEqual(_task_ids(result), [[], ["TASK-003"]])
+
+    def test_started_group_comes_before_higher_priority_tasks(self):
+        plan = {
+            "tasks": [
+                _task("TASK-001", status="implemented", group_id="GROUP-001 (1/2)"),
+                _task("TASK-002", priority=1, group_id="GROUP-001 (2/2)"),
+                _task("TASK-003", priority=99),
+            ]
+        }
+        result, _ = select_tasks_module.select_tasks(plan)
+        self.assertEqual(_task_ids(result), [["TASK-002"]])
+
+    def test_started_group_that_cannot_continue_is_reported_as_stalled(self):
+        for status, depends_on in (("failed", []), ("pending", ["TASK-009"])):
+            with self.subTest(status=status):
+                plan = {
+                    "tasks": [
+                        _task(
+                            "TASK-001", status="implemented", group_id="GROUP-001 (1/3)"
+                        ),
+                        _task(
+                            "TASK-002",
+                            status=status,
+                            group_id="GROUP-001 (2/3)",
+                            depends_on=depends_on,
+                        ),
+                        _task("TASK-003", group_id="GROUP-001 (3/3)"),
+                        _task("TASK-009", priority=5),
+                    ]
+                }
+                result, _ = select_tasks_module.select_tasks(plan, count=5)
+                self.assertEqual(_task_ids(result), [["TASK-009"]])
+                self.assertEqual(
+                    result["stalled_groups"],
+                    [
+                        {
+                            "group_key": "GROUP-001",
+                            "done_task_ids": ["TASK-001"],
+                            "blocked_task_ids": ["TASK-002"],
+                        }
+                    ],
+                )
+
+    def test_completed_group_is_not_returned(self):
+        plan = {
+            "tasks": [
+                _task("TASK-001", status="completed", group_id="GROUP-001 (1/2)"),
+                _task("TASK-002", status="completed", group_id="GROUP-001 (2/2)"),
+            ]
+        }
+        result, _ = select_tasks_module.select_tasks(plan)
+        self.assertEqual(result, {"units": [], "stalled_groups": []})
 
     def test_implemented_members_go_to_done_task_ids(self):
         plan = {
@@ -305,7 +391,9 @@ class RunCliTest(unittest.TestCase):
             plan_path.write_text(json.dumps({"tasks": []}), encoding="utf-8")
             result = self._run(plan_path)
             self.assertEqual(result.returncode, 0)
-            self.assertEqual(json.loads(result.stdout), {"units": []})
+            self.assertEqual(
+                json.loads(result.stdout), {"units": [], "stalled_groups": []}
+            )
 
     def test_missing_plan_file_is_exit_one_with_errors(self):
         result = self._run(Path("/nonexistent/plan.json"))

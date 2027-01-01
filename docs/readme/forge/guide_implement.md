@@ -78,7 +78,7 @@ flowchart TD
 
 - Confirm the feature (interactive if omitted) and resolve the plan path `specs/{feature}/plan/{feature}_plan.json`
 - `check_startup.py` reports whether the plan exists and whether `in_progress` tasks are left over. When some are left, you are asked whether they are leftovers of a previous run or another run in progress. Another run in progress stops the startup. Leftovers are marked `failed` first (implemented tasks stay). When `failed` tasks exist, they are listed and only those you choose to "clear and resume" go back to `pending` and become selectable again (reverting the implementation is up to you). If the working tree has uncommitted changes, they are listed and you are asked whether to continue (review and the final check look at uncommitted changes)
-- `select_tasks.py` picks runnable tasks by priority and returns the units. A task is runnable when it is `pending` and every `depends_on` task is `completed` (or `implemented` within the same task group). Waiting tasks do not take a slot, and tasks that are `in_progress`, `implemented`, `failed` or `completed` are not selected
+- `select_tasks.py` picks runnable tasks by priority and returns the units. A task is runnable when it is `pending` and every `depends_on` task is `completed` (or `implemented` within the same task group). Waiting tasks do not take a slot, and tasks that are `in_progress`, `implemented`, `failed` or `completed` are not selected for implementation. A task group is selected only when all of its remaining members can be implemented in one go. A group with already-implemented members comes first, and resumes from the review when every member is implemented. When such a group cannot continue, you are asked whether to go on with other tasks
 
 | Method  | Behavior                                                                                                                              |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,7 +130,7 @@ When several independent units were confirmed to be parallel, each unit is prepa
 Only a successfully implemented unit is reviewed.
 
 - A task outside a group is reviewed as soon as it is implemented
-- A task group is reviewed **once, after every member is implemented**. A member not selected because its predecessor is unfinished stays pending, and the group is not reviewed yet
+- A task group is reviewed **once, after every member is implemented**. A group with a member that is not implemented yet is not reviewed
 
 `/forge:review --diff --auto` runs on the uncommitted changes (for a unit that ran in parallel, on its `files_modified`). Findings that are certain are fixed without asking; uncertain ones are shown to you.
 

@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [forge 0.3.0] - 2027-01-02
+
+### forge
+
+- **変更**: `/forge:review` を作り直した。対象を分割して毎回レビュアーを起動する方式をやめ、文脈を保って続けて使う 1 つのレビュアー（Claude Code か Codex の別の会話）に頼む。再レビューと次のレビューで、同じ会話を続けて使う。
+- **変更**: `/forge:review` の対象の `--files`・`--dirs` を廃止した。`--target "言葉"` で指定する。対象を省略すると、未 commit の変更、無ければブランチの変更すべてになり、確認を待たずに始まる。
+- **変更**: `/forge:review --branch` は、ベースのブランチを `--branch develop` のように指定できる。省略すると、`develop`・`main` などのうち、いちばん近くで分かれたものになる。
+- **変更**: `/forge:review --auto` は、途中で一度も聞かない。直し方に確信のある所見だけを直し、残りは最後に報告する。
+- **変更**: `/forge:review` のレビュアーの指定から `agent-review` を廃止した。`.claude/.forge.yaml` に指定が残っていると、直し方を示して止まる。`claude` か `codex` に書き換える。
+- **feat**: `/forge:review --level` で、どの程度の問題まで見つけてほしいか（致命的・重要・軽微）を選べる。
+- **feat**: `/forge:start-plan` は、計画書を書く前に、タスクの分け方と、起動する executor の数の見込みを示して承認を得る（#51）。
+- **fix**: `/forge:start-implement` が、レビューの前に中断すると再開できない不具合と、途中のタスクグループがレビューから漏れる不具合を直した。
+- **fix**: `/forge:start-implement` の executor が、タスクの求めるファイルを削除できるようにした。
+- **fix**: `/forge:update-db-links` が、同じ文書の中を指すリンクにも title を書けるようにした。
+- **fix**: `/forge:merge-specs` の手順どおりに進めると、消した文書へのリンクが残る不具合を直した。
+- **fix**: 規範の文書と手順書の食い違いを直した。
+
+## [marketplace 0.3.0] - 2027-01-02
+
+### marketplace
+
+- **chore**: forge 0.3.0 のリリースに伴い marketplace バージョンをバンプ
+
 ## [forge 0.2.2] - 2026-12-30
 
 ### forge

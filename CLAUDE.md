@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Claude Code プラグインのマーケットプレイスリポジトリ。forge を格納・配布する。
 
-- **forge** (v0.2.2) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビュー（`review`）は、常駐レビュアー（文脈を保って続けて使う、別の AI の会話）に依頼する。使う AI は Claude Code か Codex
+- **forge** (v0.3.0) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビュー（`review`）は、常駐レビュアー（文脈を保って続けて使う、別の AI の会話）に依頼する。使う AI は Claude Code か Codex
 
 > 上記の版数は `.version-config.yaml` が CLAUDE.md を同期対象として宣言している箇所であり、`/forge:update-version` が機械的に書き換える。手で消したり書式を変えたりしない（`lint/lint_version_sync_drift.py` が検査する）。
 

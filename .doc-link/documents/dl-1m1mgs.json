@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-1m1mgs",
-  "indexed_hash": "a051d96a7797251d6df9e626e77569d26d03cc34aae7efb59171887e4a9b02c5",
+  "indexed_hash": "81c54012929adcabc652ce5e48d7b7656b7c22298a069864a3b9b51085646075",
   "last_check": {
     "result": "success"
   },
@@ -47,16 +47,16 @@
       "section_id": "dl-e2mvpb"
     },
     {
-      "content_hash": "0b3e8615178cc72d7f6b41c06955eaad0bce3be5a7017e08ef1bb674cbff951d",
-      "heading": "S01 レビューを始めて、報告するまで",
-      "position": 7,
-      "section_id": "dl-dzsn3y"
-    },
-    {
       "content_hash": "17167b72c15cae1709d95851f6909d175f503e7572f90aa64453fc6708da8151",
       "heading": "S05 採否を利用者に聞く",
       "position": 11,
       "section_id": "dl-5npwwp"
+    },
+    {
+      "content_hash": "177932152c758bfbb0994ba04cf359f37cb574a45cb8da1e12c744fd17aca5eb",
+      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
+      "position": 0,
+      "section_id": "dl-t5fyrm"
     },
     {
       "content_hash": "2436f950183289a169fdb2b854d3a6c06c24d4b669150d950759e2bd0681a932",
@@ -65,13 +65,19 @@
       "section_id": "dl-pgps28"
     },
     {
-      "content_hash": "253ad0f8a14451de50394c06cf562d5ccca265e880486a60c0cd5f1b377f56e0",
-      "heading": "2. 基本設計",
-      "position": 2,
-      "section_id": "dl-vaxnfa"
+      "content_hash": "30f96a23f0df2b8e1733d40a8aa614ad68c9cdfb568aee7947e927ef866e0987",
+      "heading": "S01 レビューを始めて、報告するまで",
+      "position": 7,
+      "section_id": "dl-dzsn3y"
     },
     {
-      "content_hash": "2a7a65badb9f02751c487206f12791072c7af684adafc1dd6ffb594605b0ae36",
+      "content_hash": "346841b7fc671df820b483d8eee12ce7462562744d8bb118867ed2fe8cfd5061",
+      "heading": "3.7 宛名と登録",
+      "position": 22,
+      "section_id": "dl-wwsbyw"
+    },
+    {
+      "content_hash": "34c3a4412bdcc66282186bb9fcba22d534a1e5b2855695b08aef65ec69c1095e",
       "heading": "3. 詳細設計",
       "position": 15,
       "section_id": "dl-pd9gf1"
@@ -81,12 +87,6 @@
       "heading": "3.9 合図を出して待つ",
       "position": 24,
       "section_id": "dl-8k296n"
-    },
-    {
-      "content_hash": "3ad6a285e543d97269158916026439d98505b6f6040fda2deb989d0e95dcf977",
-      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
-      "position": 0,
-      "section_id": "dl-t5fyrm"
     },
     {
       "content_hash": "4382e89fb54e0f437ff3c2cd945e7f9078ceddb198a4bb4f0e4c777b7d891d44",
@@ -131,6 +131,12 @@
       "section_id": "dl-bxh8bp"
     },
     {
+      "content_hash": "5d26ea88b69d4e83185594a96bdf7101e4d47f07ca9a465630d6f4fb61bd0cbd",
+      "heading": "2.1 シナリオ表",
+      "position": 3,
+      "section_id": "dl-ej711d"
+    },
+    {
       "content_hash": "67ba9d953cda7102445129ea90daac284ccc3377f006b7d153c92a800f1a1d1d",
       "heading": "1. 概要",
       "position": 1,
@@ -149,16 +155,10 @@
       "section_id": "dl-16haqf"
     },
     {
-      "content_hash": "751b6f208e4b24f46244c5270934efba505a3845e7d0725120008138cf6b2a54",
-      "heading": "3.7 宛名と登録",
-      "position": 22,
-      "section_id": "dl-wwsbyw"
-    },
-    {
-      "content_hash": "7829da1d4a7682747bda506b7cf009c04380bd180611e2b44e236436ca2807da",
-      "heading": "3.16 エラーの扱い",
-      "position": 31,
-      "section_id": "dl-td0z7k"
+      "content_hash": "7a39fa4ac6cca8038998a132a2a9cd1d1f4ce038299405b9da7e64b94e65f482",
+      "heading": "3.4 Claude Code の会話を確保する",
+      "position": 19,
+      "section_id": "dl-h9km28"
     },
     {
       "content_hash": "7e9adb640b4f5b22c35606974425d867b8bd1be77caa24b05fb0d219021f8f12",
@@ -185,22 +185,16 @@
       "section_id": "dl-kp4cac"
     },
     {
-      "content_hash": "a74d6dc8bf284621c2331c42528731a4e60b680593f1fe8aa584ad3fae904b29",
-      "heading": "S02 動いているレビュアーを続けて使う",
-      "position": 8,
-      "section_id": "dl-h0r2kj"
-    },
-    {
-      "content_hash": "aa671aef135a86ddf6313354c21de02993dca8e35780170677310eae6ffe2429",
-      "heading": "2.1 シナリオ表",
-      "position": 3,
-      "section_id": "dl-ej711d"
-    },
-    {
       "content_hash": "ab4b1ae2cb51e13e2b560c8abfe643c8040de4664b81cc17c34407de3d4e4666",
       "heading": "S06 計画書ができたら終わらせる",
       "position": 12,
       "section_id": "dl-0da51v"
+    },
+    {
+      "content_hash": "ae397512aaa60e934fb5865dca8a49fa74746cde14802d3091c74a068927f4a8",
+      "heading": "2. 基本設計",
+      "position": 2,
+      "section_id": "dl-vaxnfa"
     },
     {
       "content_hash": "b4b504f581b8f9c62b946e3a469936231f1e03b57768b58f8a526283aef2c77e",
@@ -209,13 +203,19 @@
       "section_id": "dl-dak4sr"
     },
     {
+      "content_hash": "b5cab012ea5e8cacb84c198ec1f4f735ce2a811dfc5fd60033f5cc9fba37876c",
+      "heading": "3.16 エラーの扱い",
+      "position": 31,
+      "section_id": "dl-td0z7k"
+    },
+    {
       "content_hash": "d70ff58195bdc03f356299753b3945a8c66f370ebeef86521a815e51aa9cd0f8",
       "heading": "3.10 結果の形と検査",
       "position": 25,
       "section_id": "dl-xgxq7s"
     },
     {
-      "content_hash": "dbde04f5851653de164c1cb2b0b5b3af57fc2fc742cca329914e5159ca675f6d",
+      "content_hash": "e6448c0770577bb655b66b7750e7643a56bbaadb627273d4cc683365c669dc39",
       "heading": "2.4 シーケンス図",
       "position": 6,
       "section_id": "dl-1ech60"
@@ -227,10 +227,10 @@
       "section_id": "dl-aqz28v"
     },
     {
-      "content_hash": "ed057bffdb704ba39282d56d7286b5b6ff9e2f9b3122610355611a1f982f3964",
-      "heading": "3.4 Claude Code の会話を確保する",
-      "position": 19,
-      "section_id": "dl-h9km28"
+      "content_hash": "ea3e387f39b4790ce1e5212bf665893124fab704a43d4ec6be928da61781e7f9",
+      "heading": "S02 動いているレビュアーを続けて使う",
+      "position": 8,
+      "section_id": "dl-h0r2kj"
     },
     {
       "content_hash": "f7015cb34e9e1aa61c4740e8991dda92f9aff340eca4fef97c647b311262eb12",

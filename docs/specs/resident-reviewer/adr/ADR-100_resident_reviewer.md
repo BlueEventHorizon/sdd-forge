@@ -143,7 +143,7 @@ doc_link_id: dl-tx0hp5
 
 - Claude Code の常駐レビュアーが、シェルから誤ってファイルを書き換えることは、仕組みでは防げない
 - 既定の Claude Code を使うときも、forge が CrossTalk に依存する。forge の利用者全員に、CrossTalk の導入が要る
-- 利用者の確認は、依頼する側の宛名ごとに、最初にスレッドを作る 1 回だけ要る
+- 利用者の確認は、宛名の組ごとに、最初の送信と、最後の送信から 24 時間で失効した後の送信で要る
 - 依頼と結果は、レビューが終わった後も CrossTalk の履歴に残る。新しい常駐レビュアーも、前のやりとりを読める
 - CrossTalk に接続し直すと、登録が外れる。実験では、元の宛名に復帰すると、履歴を失わずに続けられた
 
@@ -154,5 +154,5 @@ doc_link_id: dl-tx0hp5
 [dl-gp2kfn]: ../requirements/REQ-045_resident_reviewer_spec.md#81-設定で切り替える "a212b00a0e34 dl-gp2kfn"
 [dl-4rtn4g]: ../requirements/REQ-045_resident_reviewer_spec.md#44-計画書ができるまで使い続ける "2f303941e81f dl-4rtn4g"
 [dl-4k2289]: ../requirements/REQ-045_resident_reviewer_spec.md#75-直した後は同じレビュアーに見せる "0476fae9f786 dl-4k2289"
-[dl-bkxb8e]: ../requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す "d2c9d5999655 dl-bkxb8e"
+[dl-bkxb8e]: ../requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す "04dec64f097b dl-bkxb8e"
 [dl-dv8jfz]: ../requirements/REQ-045_resident_reviewer_spec.md#43-対象を変更しない "d63dec45a41b dl-dv8jfz"

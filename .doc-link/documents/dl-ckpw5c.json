@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ckpw5c",
-  "indexed_hash": "0a52cb22d410a9b1a3bd7dd3a88d0029028b8bc79a0ff3d2557513298661a5a5",
+  "indexed_hash": "f4fb1dee63f3e227e041979d90fcece8b21f2d2c034f81cc38dc465a8ffd76a1",
   "last_check": {
     "result": "success"
   },
@@ -145,10 +145,10 @@
       "section_id": "dl-4k2289"
     },
     {
-      "content_hash": "0f549f55451d487a675b956268d38632d743a6429e780a33d324f0f7a3496fc2",
-      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
-      "position": 0,
-      "section_id": "dl-3tfgeg"
+      "content_hash": "04dec64f097b80ff8cd020faf0efafa6c1f167886e73f1b00b127c845062f677",
+      "heading": "6.1 依頼と結果は CrossTalk で渡し、合図だけを各 AI の機能で出す",
+      "position": 14,
+      "section_id": "dl-bkxb8e"
     },
     {
       "content_hash": "16cd881344b7d74cad38e33667ba0395b18bf635509e1efd0b2bbb061c769b46",
@@ -173,6 +173,12 @@
       "heading": "8.3 Codex を使うとき",
       "position": 26,
       "section_id": "dl-rfgza7"
+    },
+    {
+      "content_hash": "2cf6e3567aa8f0325fc018e54245eeb2a7701679be48b5ed1979d30010ba2044",
+      "heading": "6. 所見の受け渡し",
+      "position": 13,
+      "section_id": "dl-5y1t91"
     },
     {
       "content_hash": "2f303941e81f2e85342c9c929cddc3eb14e9756486b92c17c01d3d4f9fc9faaa",
@@ -223,12 +229,6 @@
       "section_id": "dl-ex5etv"
     },
     {
-      "content_hash": "801511daa0f823ad111b3b666eccd292d45bcf168da7726185cf6147cd69910a",
-      "heading": "6. 所見の受け渡し",
-      "position": 13,
-      "section_id": "dl-5y1t91"
-    },
-    {
       "content_hash": "885bd39a1d0641f173ae2fd7eda4b5a4ece18ba5ed43a4d530fbb9ed81246e32",
       "heading": "7.3 利用者の変更を戻さない",
       "position": 20,
@@ -239,12 +239,6 @@
       "heading": "8. レビュアーの選択",
       "position": 23,
       "section_id": "dl-4ybxr0"
-    },
-    {
-      "content_hash": "8daec69d2a367c84b828f6aaae68c00d4df12da30885bab8800a5625a4c14611",
-      "heading": "10. エラーケース",
-      "position": 28,
-      "section_id": "dl-ej2cyd"
     },
     {
       "content_hash": "a212b00a0e34975b4443f84af1349d62a4739f90475a5d6933ab7812e7063be4",
@@ -289,12 +283,6 @@
       "section_id": "dl-nsvke0"
     },
     {
-      "content_hash": "d2c9d5999655c8a69a0665a9551793b4db32d24b73dd04839eea0ddafc518fbd",
-      "heading": "6.1 依頼と結果は CrossTalk で渡し、合図だけを各 AI の機能で出す",
-      "position": 14,
-      "section_id": "dl-bkxb8e"
-    },
-    {
       "content_hash": "d63dec45a41b6f794fb0fcb29d05a0860a165bcbdad2b86e2ad9c4eb4bd1cb92",
       "heading": "4.3 対象を変更しない",
       "position": 7,
@@ -307,10 +295,22 @@
       "section_id": "dl-tt9vj7"
     },
     {
+      "content_hash": "f41e775513e506c84728ab551e001ffb9515688b95deb8096b7eca37ee881642",
+      "heading": "10. エラーケース",
+      "position": 28,
+      "section_id": "dl-ej2cyd"
+    },
+    {
       "content_hash": "f7191538095f34e0f8f152ce63f29d85d13ba177a924183a1e69950cb998db41",
       "heading": "7.2 採否を利用者に聞くときに渡すもの",
       "position": 19,
       "section_id": "dl-pzgad5"
+    },
+    {
+      "content_hash": "fec1eef37de3d1192af2d7d23c1f8317d9e26e3b4d01180afa9cab30eb047d98",
+      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
+      "position": 0,
+      "section_id": "dl-3tfgeg"
     }
   ]
 }

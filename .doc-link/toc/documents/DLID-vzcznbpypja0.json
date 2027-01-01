@@ -1,39 +1,35 @@
 {
-  "applied_hash": "5cef29279fbf79dfcb8ab16d16b2605bd07345b5cfa249a9ebc6dcc9436ce653",
-  "content_hash": "5cef29279fbf79dfcb8ab16d16b2605bd07345b5cfa249a9ebc6dcc9436ce653",
+  "applied_hash": "3b1c8b13699adb30f3b4e16883990d79c498cdf52ed397ad61f6604be6717d65",
+  "content_hash": "3b1c8b13699adb30f3b4e16883990d79c498cdf52ed397ad61f6604be6717d65",
   "doc_link_id": "DLID-vzcznbpypja0",
   "keywords": [
     "start-requirements",
     "要件定義書",
+    "ディスパッチャー",
     "interactive",
     "reverse-engineering",
     "from-figma",
-    "ディスパッチャー",
-    "ワークフロー",
-    "差分開発",
-    "ドラフト駆動",
-    "グロッサリー"
+    "Figma MCP",
+    "差分開発型",
+    "一時マーカー",
+    "用語集"
   ],
-  "purpose": "/forge:start-requirements が interactive / reverse-engineering / from-figma の 3 モードで要件定義書を作成するワークフローの設計（ディスパッチャーと自己完結ワークフローの責務分担、各 Phase、設計原則）を定める。",
+  "purpose": "/forge:start-requirements が interactive / reverse-engineering / from-figma の 3 モードで要件定義書を作成するワークフローの構成と設計原則を定める設計書",
   "summary": [
-    "概要と設計方針: SKILL.md はディスパッチャー、各ワークフローは完了処理まで自己完結、interactive はドラフト駆動",
-    "ファイル構成: start-requirements の SKILL.md と docs/ 配下の 3 つのワークフローファイル",
-    "フローチャート: モード選択から各モードの Phase 群、完了までの流れ（mermaid）",
-    "SKILL.md の責務: モード選択、Phase 0（フィーチャー概念の把握）、ワークフローへの委譲",
-    "全モード共通の規則: 要件定義書を書く直前の決定（完全新規の判定、純粋追加型か差分開発型かの判定と承認、feature・出力先・ファイル名の決定）",
-    "interactive モード: ドラフトを先に書いて議論で仕上げる Phase 0〜5、型の再判定、一時マーカー、グロッサリー",
-    "reverse-engineering モード: 既存コードから要件を逆算する Phase 1〜5、事前一括のコンテキスト収集",
-    "from-figma モード: Figma MCP 経由でのデザインシステム構築、SCR/CMP/FNC の作成、静的アセット管理",
-    "設計原則: What に集中する、コンテキスト収集のモード別最適化、ワークフローの自己完結性、要件の識別の一貫性",
-    "関連ファイル: SKILL.md、3 つのワークフローファイル、requirement_format.md、spec_design_boundary_spec.md"
+    "SKILL.md はモード選択とワークフローファイルへの委譲を担うディスパッチャーで、各ワークフローは完了処理まで自己完結する",
+    "ファイル構成と、モード選択から各ワークフローの Phase を経て完了に至るフローチャート",
+    "要件定義書を書く直前に、完全新規の判定、純粋追加型か差分開発型かの判定、feature、出力先、ファイル名を順に決める全モード共通の規則",
+    "interactive モードはドラフトを先に書いて対話で仕上げ、事前一括コンテキスト収集を行わない。型の判定の承認、一時マーカー、用語集の扱いを含む",
+    "reverse-engineering モードは、ルール・既存仕様の検索と既存コード収集 agent で事前に一括収集し、ソースコードから要件を逆算する",
+    "from-figma モードは Figma MCP 経由でデザイントークンと SCR / CMP / FNC の要件定義書を作成する",
+    "設計原則として、What への集中、モード別のコンテキスト収集の最適化、ワークフローの自己完結性、DLID による要件の識別を定める"
   ],
   "tasks": [
-    "start-requirements スキルの設計・改修",
-    "要件定義書作成ワークフロー（各モード）の変更・追加",
-    "要件定義書の作成モードの選択と、委譲先ワークフローの判断",
-    "差分開発型か純粋追加型かの判定手順の確認",
-    "要件定義書の出力先・ファイル名決定規則の確認",
-    "要件定義書作成の設計レビュー"
+    "start-requirements の SKILL.md やワークフローファイルを設計・改修する",
+    "要件定義書作成のモードや Phase 構成を追加・変更する",
+    "要件定義書の置き場・feature・ファイル名を決める規則を確認する",
+    "モードごとのコンテキスト収集方式を検討する",
+    "ソースコードや Figma から要件定義書を起こす流れを確認する"
   ],
   "title": "DES-017 forge 要件定義書作成ワークフロー 設計書"
 }

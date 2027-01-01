@@ -72,7 +72,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。不明点�
 既存計画書がある場合、AskUserQuestion を使用して確認する:
 
 - 既存計画書を更新する → 既存計画書を Read して現状を把握し、次の節へ
-- レビューのみ行う → Skill ツールで `/forge:review --files {既存計画書パス}` を起動して終了
+- レビューのみ行う → Skill ツールで `/forge:review --target "{既存計画書パス}"` を起動して終了
 
 ### プラグイン文書の読み込み
 
@@ -226,6 +226,17 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 
 **タスクの粒度・グループ化**: 目的が共通するタスクは、タスクグループにまとめる。「1つの Agent 実行で完結する」ことは、タスクの大きさの上限である。判定基準は `plan_principles_spec.md`「タスクの粒度」「タスクグループ」節に従う（事前準備で読み込み済み）。
 
+**タスクの分け方の承認 [MANDATORY]**: タスクを抽出したら、候補 JSON を組み立てる前に、次を利用者に示し、AskUserQuestion で承認を得る。承認を得るまで 4.3 へ進まない。
+
+| フェーズ | タスク（グループ）   | 分けた理由                 |
+| -------- | -------------------- | -------------------------- |
+| {名前}   | {題名}（{グループ}） | {1 つにまとめなかった理由} |
+
+- 表の下に、タスクの数と、実装で起動する executor の数の見込みを書く。`/forge:start-implement` は、完了していないタスク 1 件につき executor を 1 回起動するので、見込みは完了していないタスクの数と同じである。再実行の分は含まないことを添える
+- 「分けた理由」は、同じフェーズにタスクが 2 つ以上あるときに書く。書けるのは、1 Agent 実行で完結しないことと、利用者から見える動作が 1 つ完成することだけである。どちらも書けないタスクは、示す前にまとめる
+- 更新モードでは、完了したタスクを表に入れず、その数だけを添える
+- 修正の要望があれば、分け方を直し、もう一度示して承認を得る
+
 ### 4.3 計画書の作成・更新
 
 **出力方式**: AI はタスクの意味内容（`title` / `description` / `acceptance_criteria` 等）を決定するが、計画書ファイルへの書き込みと構造検証は script が行う（AI は計画書ファイルの形式・キー配置を意識する必要はない）。ファイル名は script が `{feature}_plan.json` として決定する（拡張子は `.json`）。
@@ -260,7 +271,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
    - `requirement_omissions`（どの設計書にも直書きされていない、要件定義書の節。要件漏れの候補）と `unknown_identifiers`（設計書に直書きされた、要件定義書の節ではない識別子）があれば、要件定義書と設計書を読んで確かめる。概要・用語など要件でない節は、そう確かめて片づける。基本要件（`design_method.md` §2.5）は片づけず、直書きが無くても、設計全体が満たしていることを確かめる。設計に落ちていない要件や、誤った識別子があれば、計画書では直せないので、利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
    - `unsupported_design_sections`（要件の識別子を直書きしていない設計の節。要件の無い設計の候補）は、設計の工程で確かめられているはずのものである。要件の無い設計だと判断したものがあれば、利用者へ報告して止まる
    - `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する
-5. **生成 script を 1 回実行する**。script が構造検証（`tasks` だけを持つこと・`tasks[]` 必須フィールド・enum 値等）と計画書の検査（依存の自己参照・存在しない先行・循環、`design_section_ids` の欠落）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
+5. **分け方が承認のとおりかを確かめる**: 候補 JSON のタスクの数・分け方・グループを、4.2 で承認を得た内容と比べる。手順 4 でタスクを足したなど、変わった点があれば、変わった点と新しい見込みを示し、もう一度承認を得てから次へ進む
+6. **生成 script を 1 回実行する**。script が構造検証（`tasks` だけを持つこと・`tasks[]` 必須フィールド・enum 値等）と計画書の検査（依存の自己参照・存在しない先行・循環、`design_section_ids` の欠落）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/write_plan.py" \
@@ -296,7 +308,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 
 ```
 # Skill ツールで起動する
-/forge:review --files {作成した計画書のファイルパス} --auto
+/forge:review --target "{作成した計画書のファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。
@@ -313,6 +325,20 @@ Skill が失敗した場合は Phase 4.4 のチェック項目を手動で確認
 ### commit/push 確認
 
 commit/push の確認フローを担うスキル（例: `anvil:commit`）が available-skills にあれば呼び出す。無ければ `git add` → `git commit` の手順を案内する。
+
+### レビュアーを終わらせる
+
+`/forge:review` が使った常駐レビュアーは、計画書が最後の対象なので、ここで終わらせる。使った AI によらず、次の両方を実行する（会話が無ければ何もしない）。
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resident_reviewer.py" finish --backend claude --project-root "${CLAUDE_PROJECT_DIR}"
+```
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resident_reviewer.py" finish --backend codex --project-root "${CLAUDE_PROJECT_DIR}"
+```
+
+終了コードが 1 でも止めない。計画書は完成している。`errors` と、残っている会話を `claude stop <id>` で止められることを利用者に知らせて、完了案内へ進む。
 
 ### 完了案内
 

@@ -1,6 +1,6 @@
 {
-  "applied_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
-  "content_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
+  "applied_hash": "b728f0a18de4d24d69edbb8c50337a7bdc8acd79b0f1b4e17a51f2f9bf13095d",
+  "content_hash": "b728f0a18de4d24d69edbb8c50337a7bdc8acd79b0f1b4e17a51f2f9bf13095d",
   "doc_link_id": "DLID-fs55bq3pe0nd",
   "keywords": [
     "継承型 SKILL",
@@ -10,26 +10,27 @@
     "PEP 723",
     "uv run --locked",
     "DLID",
-    "参照用の文書",
-    "reviewer",
-    "evaluator"
+    "doc-link",
+    "常駐レビュアー",
+    "/forge:review"
   ],
-  "purpose": "common の決定記録として、継承型 SKILL の責務宣言の存続、uv の exclude-newer の宣言場所、検索結果と参照用の文書を DLID で運ぶ方式について、決定の理由と棄却した代替案を残す",
+  "purpose": "common に関する決定記録（ADR-089）として、継承型 SKILL の責務宣言、uv の exclude-newer の宣言場所、検索結果の返し方とレビュー時の関連文書の探し方について、決定の内容・理由・棄却した代替案を残す。",
   "summary": [
-    "fork 型 SKILL を採らずすべて継承型であるため、SKILL 冒頭の責務宣言の規範は、問題が起きていなくても残し、すべての継承型 SKILL に適用する",
-    "公開直後の版を外す exclude-newer は、コマンドのオプションではなく script の PEP 723 メタデータか pyproject.toml の [tool.uv] に宣言する",
-    "コマンドに --exclude-newer を付ける運用は、後の uv run --locked がロック更新要求で失敗するため棄却した（uv 0.13.5 での実験）",
-    "検索の窓口は、パスの一覧ではなく DLID で、関連の強さ・関連理由・関連するセクションを落とさずに返す",
-    "レビューの依頼は参照用の文書を DLID の一覧で運び、持ち分だけはパスのままとする。reviewer と evaluator には DLID の解決に限り Skill ツールを許可する",
-    "関連するかもしれない文書はレビュー本体が読んで絞り、関連する仕様は返ったセクションだけ、ルール文書は全体を参照用の文書にする",
-    "参照用の文書の量は DLID が指す行の範囲の文字数で測る。検索や判断で外れたものが単位に入らないことは既知の限界として残る"
+    "継承型 SKILL の冒頭に責務宣言を書く規範は、問題が起きていなくても残す。fork 境界による隔離が無い代わりの防御であり、適用範囲はすべての継承型 SKILL とする",
+    "fork 型 SKILL を採用しない理由（公式の未修正の不具合）と、責務宣言の規範の削除や対象の限定という代替案の棄却理由",
+    "公開直後の版を取り込まない設定 exclude-newer は、コマンドのオプションではなく、script の PEP 723 メタデータの [tool.uv] か pyproject.toml の [tool.uv] に宣言する",
+    "uv 0.13.5（macOS）の実験では、コマンドに --exclude-newer を付ける運用は、指定なしの uv run --locked が「lockfile needs to be updated」で失敗する",
+    "検索の窓口は、検索結果をパスではなく DLID（文書 ID・セクション ID）で返し、関連の強さ・関連理由・関連するセクションを落とさない。読む側は識別子の解決でパスと行の範囲を得る",
+    "レビュー本体は関連文書を検索して渡さず、常駐レビュアーが自分で探す。呼び出し元が集めた規範は DLID で受け取り、情報源として伝える",
+    "パスの一覧の併記、関連の強さによる機械的な絞り込み、レビュー本体が参照用の文書を選んで渡す方式という代替案の棄却理由と、決定の影響"
   ],
   "tasks": [
-    "継承型 SKILL の責務宣言を追加・削除・見直しする",
-    "uv の依存の追加やロックで exclude-newer の指定方法を決める",
-    "文書検索の窓口が返す形式を設計・変更する",
-    "レビューの依頼が参照用の文書を運ぶ方式や分量の基準を見直す",
-    "reviewer と evaluator に許可するツールを検討する"
+    "継承型 SKILL の作成・修正や、責務宣言の削除・適用範囲の変更を検討するとき",
+    "fork 型 SKILL を採らない前提と、その影響を確認するとき",
+    "uv の依存の追加・ロック・更新で、exclude-newer や exclude-newer-package の設定場所を決めるとき",
+    "script の PEP 723 メタデータや pyproject.toml の [tool.uv] を編集するとき",
+    "文書検索の窓口の返り値（DLID かパスか）を設計・変更するとき",
+    "/forge:review で、レビュアーに渡す関連文書や規範の扱いを決めるとき"
   ],
   "title": "ADR-089 common の決定記録"
 }

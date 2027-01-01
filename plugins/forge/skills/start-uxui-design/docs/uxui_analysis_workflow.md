@@ -22,7 +22,7 @@ start-requirements → start-uxui-design → start-design → start-plan → sta
 
 > **Figma デザインがある場合**: UX/UI デザインはデザイナーにより完了済みと見なす。
 > `/forge:start-requirements {feature} --mode from-figma` で要件抽出に進む。
-> Figma デザインの UX 品質を検証したい場合は `/forge:review --files {デザイントークン・コンポーネント一覧の文書のパス}` を使用する。
+> Figma デザインの UX 品質を検証したい場合は `/forge:review --target "{デザイントークン・コンポーネント一覧の文書のパス}"` を使用する。
 
 ## コンテキスト管理 DLID-bzjch8rw131d
 
@@ -685,7 +685,7 @@ AskUserQuestion で確認: 「評価結果を踏まえて、デザインの調�
 Skill ツールで `/forge:review` を起動する:
 
 ```
-/forge:review --files {作成ファイルパス} --auto
+/forge:review --target "{作成ファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。
@@ -696,7 +696,7 @@ Skill ツールで `/forge:review` を起動する:
 
 ### 6.4 commit/push 確認 DLID-2qs967p4jnxr
 
-`/anvil:commit` を実行して commit/push を確認する。
+commit/push の確認フローを担うスキル（例: `anvil:commit`）が available-skills にあれば呼び出す。無ければ `git add` → `git commit` の手順を案内する。
 
 ### 6.5 完了案内 DLID-3h4rd9h8p2j6
 

@@ -65,9 +65,14 @@ flowchart TD
 
     UPDATE_CHECK["既存計画書の確認"] --> CREATE
 
-    CREATE["Phase 4: 計画書作成<br>戦略に基づくタスク抽出"] --> QA["完全性チェック"]
+    CREATE["Phase 4: 計画書作成<br>戦略に基づくタスク抽出"] --> SPLIT_APPROVAL{"タスクの分け方を<br>ユーザー承認?"}
+    SPLIT_APPROVAL -->|"修正要望"| CREATE
+    SPLIT_APPROVAL -->|"承認"| WRITE["候補 JSON の組み立て<br>漏れの確認"]
+    WRITE -->|"分け方が変わった"| SPLIT_APPROVAL
+    WRITE -->|"変わらない"| PLAN["write_plan が計画書を書く"]
+    PLAN --> QA["完全性チェック"]
 
-    QA --> AI_REVIEW["Phase 5: AIレビュー<br>review --files {作成ファイル} --auto"]
+    QA --> AI_REVIEW["Phase 5: AIレビュー<br>review --target {作成ファイル} --auto"]
 
     AI_REVIEW --> TOC["forge:update-db-specs"]
 
@@ -135,13 +140,18 @@ flowchart TD
 | Step | 内容                                                                                                                                                                                                          |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 4.1  | 更新モード時: 既存計画書の確認（要件・設計反映状況、未着手タスク把握）                                                                                                                                        |
-| 4.2  | 実装戦略のフェーズ分割に基づき、目的が共通するまとまりでタスクを抽出                                                                                                                                          |
+| 4.2  | 実装戦略のフェーズ分割に基づき、目的が共通するまとまりでタスクを抽出し、タスクの分け方の承認を得る                                                                                                            |
 | 4.3  | 候補 JSON を組み立て、識別子を解決し、漏れを確かめてから、`write_plan.py` へ渡して計画書へ書き出す（DLID-47mx8a943xcd、DLID-8qjc3qxbgw1e）。構造とタスク ID の一意性は script が検査する（DLID-nm82ax96h21w） |
 | 4.4  | 完全性チェック [MANDATORY]                                                                                                                                                                                    |
 
 各タスクの `required_files` には `{feature}_strategy.md` を必ず含める（戦略書は索引の対象外で、文書の識別子を持たない）。executor が単一タスクだけを実装する場合でも、全体戦略・フェーズ意図・リスク対策を理解したうえで実装判断できるようにする。
 
 入力の設計書・要件定義書の冒頭に用語集の ID があれば、その用語集の文書の識別子も、すべてのタスクの `required_documents` に含める。executor が、`[用語]` と書かれた語を日常の意味で読まないようにするためである。索引されない戦略書はパス、索引される用語集は識別子で指す（DLID-kzaq593wnrbw）。
+
+**タスクの分け方の承認**（dl-z1nadh）: 4.2 の終わりに、フェーズごとのタスク・タスクグループ・分けた理由と、タスクの数、executor の起動数の見込みを示し、AskUserQuestion で承認を得る。候補 JSON を組み立てる前に置くのは、説明や受け入れ基準を書いた後に分け方が変わると、書き直しになるためである。
+
+- executor の起動数の見込みは、完了していないタスクの数と同じである。`/forge:start-implement` は 1 タスクにつき executor を 1 回起動し、レビューのための Agent を起動しない。再実行の分は予測できないので、含めないことを添える
+- 4.3 の漏れの確認でタスクが足されるなど、承認の後に分け方が変わったときは、`write_plan.py` を呼ぶ前に、変わった点を示して承認を得直す
 
 **タスク粒度 [MANDATORY]:**
 
@@ -158,9 +168,9 @@ flowchart TD
 
 ### Phase 5: AIレビュー DLID-fpja9extqv6d
 
-| Step | 内容                                                               | 実行者              |
-| ---- | ------------------------------------------------------------------ | ------------------- |
-| 5.1  | `/forge:review --files {作成ファイル} --auto` 実行（差分のみ対象） | review ワークフロー |
+| Step | 内容                                                                | 実行者              |
+| ---- | ------------------------------------------------------------------- | ------------------- |
+| 5.1  | `/forge:review --target {作成ファイル} --auto` 実行（差分のみ対象） | review ワークフロー |
 
 ### 完了処理 DLID-xmhexjqw18ha
 
@@ -207,7 +217,7 @@ AI レビューの後、次の順で進める（DLID-cebcwgcfajye）。
 
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "a58fdd91b1dc dl-2fe99w"
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "bb0fbf72cd1d DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "0b5aae5b57ed DLID-t8jcg5jkb5mj"
 [strategy-principles-spec]: ../../../../plugins/forge/docs/strategy_principles_spec.md "59c627bfbc25 DLID-540ak6kxrsxp"
 [des-074]: DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"

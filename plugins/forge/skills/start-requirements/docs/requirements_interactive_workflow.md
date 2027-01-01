@@ -252,7 +252,7 @@ graph LR
 - **新しい概念**: 名前を付けて以後一貫して使う
 - **概念 overload の警戒**: 同じ言葉が 2 つの意味を持ちそうなら、早期に分離する (例: 「キー」が tree path 識別子と field 名の両方を指していないか)
 
-確定した用語は**グロッサリー（用語集）**として蓄積する。グロッサリーは対話の進行とともに育てていく「生きた文書」であり、設計フェーズにも引き継がれる。蓄積した用語は、要件定義書を書く直前に、SKILL.md の「用語集を書く」節に従って、用語集のファイルにする。
+確定した用語は**グロッサリー（用語集）**として蓄積する。グロッサリーは対話の進行とともに育てていく「生きた文書」であり、設計フェーズにも引き継がれる。用語が固まるのは、ドラフトの要件定義書を書いた後のこの議論である。確定した用語は、その都度、SKILL.md の「用語集を書く」節に従って用語集のファイルに書き、ドラフトの冒頭と本文の用語をそれに合わせる。
 
 #### システム的 feature の場合: 探索順を厳守 DLID-pcsskvz2vnr9
 
@@ -380,7 +380,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {要
 作成した要件定義書に対して Skill ツールで `/forge:review` を `--auto` モードで実行する:
 
 ```
-/forge:review --files {作成ファイルパス} --auto
+/forge:review --target "{作成ファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。
@@ -393,7 +393,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {要
 
 ### 5.5 commit/push 確認 DLID-qp0w6qgesjrx
 
-`/anvil:commit` を実行して commit/push を確認する。
+commit/push の確認フローを担うスキル（例: `anvil:commit`）が available-skills にあれば呼び出す。無ければ `git add` → `git commit` の手順を案内する。
 
 ### 5.6 完了案内 DLID-y63zy0q8qw6v
 
@@ -508,16 +508,14 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/add_feature_marker.py" {要
 
 ### 2. レビュー時の適用 DLID-fh147cxck7f6
 
-| 問題タイプ | 条件                                                       | 重要度                                           |
-| ---------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| 曖昧表現   | TBD-xxx として完全明示済み（ID・内容・期限すべて記載）     | 検出対象外（誤検出時のみ skip / false_positive） |
-| 曖昧表現   | 未確定事項表に部分明示（散文の委譲記述のみ・期限欠落など） | 🟡 品質                                          |
-| 曖昧表現   | 未確定事項に未登録                                         | 🟡 品質                                          |
-| 曖昧表現   | ユーザー視点の要件（What レイヤ）が曖昧                    | 🔴 致命的                                        |
-| How 混入   | 全て                                                       | 🟡 品質                                          |
-| How 混入   | What が完全に欠落                                          | 🔴 致命的                                        |
+| 問題タイプ | 条件                                                       | 重要度     |
+| ---------- | ---------------------------------------------------------- | ---------- |
+| 曖昧表現   | TBD-xxx として完全明示済み（ID・内容・期限すべて記載）     | 検出対象外 |
+| 曖昧表現   | 未確定事項表に部分明示（散文の委譲記述のみ・期限欠落など） | 🟡 品質    |
+| 曖昧表現   | 未確定事項に未登録                                         | 🟡 品質    |
+| 曖昧表現   | ユーザー視点の要件（What レイヤ）が曖昧                    | 🔴 致命的  |
 
-> **注**: 「曖昧表現」行の判定はレビュー時に `${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_criteria_requirement.md` の verifiability perspective「判定原則: 設計書委譲の判定」の判定マトリクスで機械化されている。本表は書き手向けの簡易版であり、reviewer / evaluator は criteria 側を一次情報源として使用する。
+> **注**: 本表は、曖昧表現の扱いだけを示す。How 混入など、What と How の境界の判断基準と重大度は `${CLAUDE_PLUGIN_ROOT}/docs/spec_design_boundary_spec.md` が持つ。
 
 ---
 

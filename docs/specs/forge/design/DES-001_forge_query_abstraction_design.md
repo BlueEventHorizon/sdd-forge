@@ -135,7 +135,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 [authoring-policy]: ../../../rules/forge_claude_code_authoring_policy.md "70c36432428c DLID-33rp07ycsdym"
 [des-057]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md "3dbce923f899 DLID-5k6jt9qvf60d"
 [req-014]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md "4744fcbbc979 DLID-0nfgax46wehg"
-[des-061]: DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
+[des-061]: DES-061_forge_settings_file_design.md "f5bb0efd64a1 DLID-6m16v4qqxjf4"
 [DLID-50yw6mv11h2t]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t "1158318d54f4 DLID-50yw6mv11h2t"
 [DLID-k5s5ny1z97qm]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm "6d510d6c514a DLID-k5s5ny1z97qm"
 [dl-tetrc9]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9 "0dcff76e881c dl-tetrc9"

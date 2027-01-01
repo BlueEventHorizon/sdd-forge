@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""review の受け渡し script が共通で使う部品。
+"""`/forge:review` と `/forge:start-implement` の script が共通で使う部品。
 
-JSON の出力、失敗の返し方、一時ファイルを経由した公開、絶対パスの検査、結果の置き場の解決と
-読み込み・封緘判定、ラッパーの共通の動作を持つ。各 script が同じディレクトリから import する（直接実行はしない）。
+JSON の出力、失敗の返し方、一時ファイルを経由した公開と、レビューの置き場・結果の判定を持つ。
+各 script が import して使う（直接実行はしない）。
 
-置くのは、使い手が確定した部品だけである。後続の script が必要とする部品は、必要になった
-ときにここへ足す。
+レビューの置き場は ``<project_root>/.temp/forge/review/<review_id>/`` である。その中に、依頼 1 回ごとの
+置き場 ``<round_number>/`` を作り、依頼（``review_request.json``）と結果（``review_result.json``）を置く。
 """
 
-import argparse
 import json
 import os
 import sys
@@ -61,9 +60,9 @@ def invalid_dir_name(label, value):
 
 REQUEST_FILE = "review_request.json"
 RESULT_FILE = "review_result.json"
-EVALUATION_FILE = "evaluate_result.json"
+SIGNAL_FILE = "signal.txt"
 
-# 結果が正常に終えたことを表す終了の値（REQ-029 FNC-311）
+# 結果が正常に終えたことを表す終了の値
 NORMAL_EXIT = "0"
 
 
@@ -77,102 +76,31 @@ def round_dir(project_root, review_id, round_number):
     return review_dir(project_root, review_id) / str(round_number)
 
 
-# 結果ファイルごとの、要素を収める配列の名前
-RESULT_ARRAYS = {RESULT_FILE: "findings", EVALUATION_FILE: "evaluations"}
-
-
-def load_result(round_path, file_name=RESULT_FILE):
-    """ラウンドの結果を読む（既定は所見の結果。評価の結果は ``EVALUATION_FILE``）。まだ無ければ ``None``。
-
-    JSON として読めない、または JSON object でない、要素の配列（``findings`` / ``evaluations``）を
-    持たない結果は ``ValueError`` にする（呼び出し側が、読めない結果として ``errors`` で返せるようにする）。
-    """
-    path = round_path / file_name
+def load_result(round_path):
+    """結果を読む。まだ無ければ ``None``。結果の形でなければ ``ValueError``。"""
+    path = round_path / RESULT_FILE
     if not path.is_file():
         return None
     result = json.loads(path.read_text(encoding="utf-8"))
-    array = RESULT_ARRAYS[file_name]
-    if not isinstance(result, dict) or not isinstance(result.get(array), list):
-        raise ValueError(
-            f"{file_name} は配列 {array} を持つ JSON object ではありません"
-        )
+    if not isinstance(result, dict) or not isinstance(result.get("findings"), list):
+        raise ValueError(f"{RESULT_FILE} は findings を持つ JSON object ではありません")
     return result
 
 
-def is_sealed(result):
-    """結果が封緘済み（``exit`` を持つ）か。"""
-    return "exit" in result
+def result_problem(round_path):
+    """結果が正常に終えた状態でなければ、その理由を返す。正常なら ``None``。
 
-
-def result_problem(round_path, file_name, label, round_number):
-    """結果が正常に終えた状態かを DES-084 §5.4 の表で判定し、正常でなければ理由を返す。正常なら ``None``。
-
-    結果の有無と ``exit`` の組（正常 / エラー値 / ``exit`` が無い / 結果が無い）を判定する。
-    結果の状態だけを返し、agent の実行状態は判定しない。
-    ``label`` は理由に載せる結果の呼び名（例: ``所見の結果``）である。
+    所見が 0 件であることと、結果を受け取れていないことを、ここで区別する。
     """
     try:
-        result = load_result(round_path, file_name)
+        result = load_result(round_path)
     except (OSError, ValueError) as exc:
-        return f"{label}を読めません: {exc}"
+        return f"結果を読めません: {exc}"
     if result is None:
-        return f"{label}がありません: round_number={round_number}"
-    if not is_sealed(result):
-        return f"{label}が封緘されていません: round_number={round_number}"
-    if result["exit"] != NORMAL_EXIT:
-        return f"{label}がエラーで終えています: {json.dumps(result['exit'], ensure_ascii=False)}"
+        return f"結果がありません: round_number={round_path.name}"
+    if result.get("exit") != NORMAL_EXIT:
+        return f"結果がエラーで終えています: {json.dumps(result.get('exit'), ensure_ascii=False)}"
     return None
-
-
-def _passed_argv(args, passed_options):
-    """ラッパーが受け取った ``passed_options`` を、基本の script へ渡す引数の列に戻す。"""
-    argv = []
-    for flag, spec in passed_options:
-        value = getattr(args, flag.lstrip("-").replace("-", "_"))
-        if spec.get("action") == "store_true":
-            if value:
-                argv.append(flag)
-        elif spec.get("nargs"):
-            if value:
-                argv += [flag, *[str(v) for v in value]]
-        elif value is not None:
-            argv += [flag, str(value)]
-    return argv
-
-
-def run_wrapper(
-    base_run_cli, fixed_options, argv=None, takes_location=False, passed_options=()
-):
-    """基本の script を、固定したオプションつきで呼ぶ（ラッパーの共通の動作）。
-
-    ラッパーが受け取るのは ``<project_root> <review_id> <round_number>``（と、``takes_location``
-    のとき ``--location``、``passed_options`` に挙げたオプション）だけである。固定するオプションは
-    受け取らず、呼び出し側が ``--kind`` などを上書きする口を作らない。基本の script の標準出力と
-    終了コードをそのまま返す。標準入力は基本の script がそのまま読む。
-
-    ``passed_options`` は ``(フラグ, add_argument の引数)`` の組の列で、基本の script がそのまま
-    受け取るオプションを、ラッパーも同じ形で受け取って渡す（値の検査は基本の script が行う）。
-    """
-    parser = argparse.ArgumentParser()
-    parser.add_argument("project_root")
-    parser.add_argument("review_id")
-    parser.add_argument("round_number", type=int)
-    if takes_location:
-        parser.add_argument("--location", nargs="+", action="extend", required=True)
-    for flag, spec in passed_options:
-        parser.add_argument(flag, **spec)
-    args = parser.parse_args(argv)
-
-    base_argv = [
-        args.project_root,
-        args.review_id,
-        str(args.round_number),
-        *fixed_options,
-    ]
-    if takes_location:
-        base_argv += ["--location", *args.location]
-    base_argv += _passed_argv(args, passed_options)
-    return base_run_cli(base_argv)
 
 
 def missing_round(project_root, review_id, round_number):

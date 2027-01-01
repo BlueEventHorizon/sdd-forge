@@ -45,10 +45,12 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 - 実行可能なタスクが無いときは、その事実を知らせて終了すること。ただし、全タスクが完了しているときは、終了の前に、[完了後の流れ][DLID-gvpe8h2qq3mj] の merge の案内を行うこと
 - 実行可能になるのを待つタスクが、選択の枠を占めないこと
 - タスク数を指定しないときは、優先度が最も高いタスク 1 件を選ぶこと
-- 同じタスクグループの未着手のメンバーは、一緒に選ぶこと。ただし、先行タスクが完了・実装済みでも、同じ選択の先行メンバーでもないメンバーは、選ばず、未着手のまま残すこと
-- 実行中・実装済み・失敗・完了のタスクは、選ばないこと
+- 同じタスクグループの未着手のメンバーは、一緒に選ぶこと。タスクグループは、残りの全メンバーを続けて実装できるときだけ選ぶこと
+- 実行中・実装済み・失敗・完了のタスクは、実装するタスクとして選ばないこと
+- 実装済みのメンバーが残るタスクグループは、ほかのタスクより先に選ぶこと。全メンバーが実装済みなら、実装を行わず、レビューから再開すること
+- 実装済みのメンバーが残るのに続けられないタスクグループがあるときは、そのことを利用者に示し、ほかのタスクを進めるかを確認すること
 
-理由: 選択が解釈に依存すると、同じ計画書から異なる実行順序が生まれる。待つタスクが枠を占めると、実行できるタスクがあるのに実行されない。
+理由: 選択が解釈に依存すると、同じ計画書から異なる実行順序が生まれる。待つタスクが枠を占めると、実行できるタスクがあるのに実行されない。途中までしか実装できないタスクグループを始めると、残りを待つ間に別のタスクがコミットされ、先に実装したメンバーの変更が、未コミットの変更を対象とするレビューから漏れる。
 
 ### 進行状態の保持と再開 DLID-mp22ejtsg74g
 
@@ -115,13 +117,48 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 タスク実行単位の実装の成果は、オーケストレータがレビューすること。レビューのために Agent を起動しないこと。
 
-レビューは、今回の[到達目標][DLID-ae2bp46ra1hh]、[規範][DLID-brb6j4xfwzr3]、[並行状態にある文書][DLID-d6svge2n3372]に照らし、対象の種別のレビュー観点で行うこと。実装の指示には照らさないこと。
+レビューは、今回の[到達目標][DLID-ae2bp46ra1hh]、[規範][DLID-brb6j4xfwzr3]、[並行状態にある文書][DLID-d6svge2n3372]に照らし、[対象の種別ごとに扱う文書][DLID-61hb0xx1e7p1]のレビュー観点で行うこと。実装の指示には照らさないこと。
 
 - 確信のある指摘は確認なしに直し、確信の無い指摘は利用者へ示して採否を得ること
 - レビューの修正でファイルが変わったとき、検証（ビルド・テスト）を再実行し、成功してから完了にすること
 - 対応を要する指摘が残るとき、自動では完了にせず、終わり方と残った指摘を報告し、次の対処を利用者が決めること
 
 理由: executor agent の成果は別のコンテキストで作られる。オーケストレータは実装を書いていないので別の目になり、任せた意図と集めた文書を持つ。別の Agent にレビューさせると、同じ文書を読み直すことになり、起動の量が変更の量に応じて増える。並行状態の文書に照らさないと、旧仕様を規範にした指摘になる。修正で壊れた状態を完了にしてはならない。
+
+### 対象ごとに target 種別を判定する DLID-e5f36xyzh6me
+
+レビューでは、対象のファイルごとに target 種別を判定すること。種別は **code / requirement / design / plan / uxui** の 5 つとし、ADR は design として扱うこと。
+
+先に設定を引いて種別を決め、決まらないものと細分が要るものだけファイルを読むこと。
+
+| 材料                         | 何が決まるか                                                                                                                                                                                 | 調べる主体       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `.doc_structure.yaml` の宣言 | 文書が requirement / design / plan のどれか                                                                                                                                                  | 決定論的な処理   |
+| ファイルそのもの             | 設定で決まらないものは、ソースコードか否か。requirement / design と分かった文書は、UI を扱う文書（デザイントークン・UI コンポーネント・画面・UX 評価、設計書の UI 設計）であれば uxui とする | オーケストレータ |
+
+- 名前だけで種別を当てないこと。設定が宣言している対応を使うことは、これに当たらない
+- どちらの材料でも決まらない対象は、全種別に共通の文書だけで見ること。推測で 1 つに寄せない。種別が決まらないことは、指摘にもエラーにもしない
+- `.doc_structure.yaml` を AI が読まないこと。設定の解釈は決定論的な処理の仕事である（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）
+
+理由: 種別は、共通の文書に上乗せする文書を選ぶためのものである。名前から当てると、置き場の宣言が違うプロジェクトで、誤った観点で見ることになる。
+
+### target 種別ごとに扱う文書 DLID-61hb0xx1e7p1
+
+全種別に共通の文書を、すべての対象に適用すること。種別が決まった対象には、その種別の文書を上乗せすること。
+
+全種別に共通の文書は、すべての対象に適用するレビュー観点、重大度の判断基準、比例性の原則（過剰設計の抑止）、エラーの分類である。種別ごとに上乗せするのは、その種別のレビュー観点と内蔵の規範、および次のものである。
+
+| 種別        | プロジェクト固有の規範                   | 突き合わせる対象                          |
+| ----------- | ---------------------------------------- | ----------------------------------------- |
+| code        | 実装・コーディング・出力フォーマット規約 | 対象に対応する関連設計書                  |
+| requirement | 文書記述・仕様記述規約                   | 対象ファイル内部 / 関連設計書             |
+| design      | アーキテクチャ・設計規約                 | 対象ファイル内部 / 関連要件定義書         |
+| plan        | 依存関係・ワークフロー規約               | 対象の計画書内部 / 関連設計書・要件定義書 |
+| uxui        | デザインシステム・HIG 準拠規約           | 対象ファイル内部 / 関連要件定義書・設計書 |
+
+種別と内蔵の文書の対応は、[review_target_types.md][review-target-types] だけが持つこと。観点文書から規範への委譲は、観点文書の側が持つこと。
+
+理由: 対応はレビューの実行時に読まれる。別の場所に写しを置くと、片方だけが直され、読む文書が食い違う。
 
 ### 計画書の形式と更新 DLID-8qjc3qxbgw1e
 
@@ -130,7 +167,7 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 - ファイル名は `{feature}_plan.json` とし、置き場は `.doc_structure.yaml` が文書種別 `plan` として宣言するディレクトリとすること
 - 形式は JSON とし、構造は [DES-074][des-074] のとおりとすること（5.1）。そこに無いキーとフィールドを持たないこと
 - 次を持たないこと。これらは、計画書を作る時点で検出されること
-  - 自己依存、存在しないタスクへの依存、依存の循環
+  - 自己依存、存在しないタスクへの依存、依存の循環（タスクグループを 1 つのまとまりと見たときの循環を含む）
   - 実現する設計の節の識別子を持たないタスク
   - タスクグループの最終メンバー以外に置かれた、ビルド確認（`build_check: on_group_complete`）。ビルドの確認はグループの最後のタスクで行う
   - 要件漏れ・設計漏れ・計画漏れ（[REQ-024 トレーサビリティの保持][DLID-psw6bs9prnas]）。実装しない要件は、利用者が要件定義書の側で決める。計画書の作成者は、計画書の中で要件を外さない
@@ -295,15 +332,18 @@ executor agent は、次を守ること。
 
 理由: 成功として扱われた結果は、完了の根拠になる。契約に反する結果が通ると、検査が無いのと同じになる。
 
-[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "e0a537a5e767 DLID-zehb6ge71vgb"
+[req-024]: ../../forge/requirements/REQ-024_implementation_plan_spec.md "ed1d796df65e DLID-zehb6ge71vgb"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
 [des-074]: ../../forge/design/DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
 [DLID-scen8h18by0s]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#タスクの粒度-dlid-scen8h18by0s "45bda9117f24 DLID-scen8h18by0s"
 [DLID-150tzdrybmq1]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
-[DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "a0b5a0353a5f DLID-ae2bp46ra1hh"
-[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "565f25334c9a DLID-brb6j4xfwzr3"
+[DLID-ae2bp46ra1hh]: ../../forge/requirements/REQ-013_review_policy.md#到達目標scope-dlid-ae2bp46ra1hh "436a540219bb DLID-ae2bp46ra1hh"
+[DLID-brb6j4xfwzr3]: ../../forge/requirements/REQ-013_review_policy.md#規範の持ち込み-dlid-brb6j4xfwzr3 "a778e98ac685 DLID-brb6j4xfwzr3"
 [DLID-d6svge2n3372]: ../../forge/requirements/REQ-025_additive_development_spec.md#仕様の適用者への伝達-dlid-d6svge2n3372 "fb78de7ce893 DLID-d6svge2n3372"
-[DLID-nmdgxxj3d192]: #タスクの選択と提示-dlid-nmdgxxj3d192 "676a51b4aae9 DLID-nmdgxxj3d192"
+[review-target-types]: ../../../../plugins/forge/docs/criteria/review_target_types.md "35c1c352457b DLID-4wshmhbcgynm"
+[DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
+[DLID-61hb0xx1e7p1]: #target-種別ごとに扱う文書-dlid-61hb0xx1e7p1 "889c9612cddb DLID-61hb0xx1e7p1"
+[DLID-nmdgxxj3d192]: #タスクの選択と提示-dlid-nmdgxxj3d192 "69430338aafb DLID-nmdgxxj3d192"
 [DLID-1t4eyat3jpvp]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
 [DLID-0k4wtqqzmj04]: #タスクグループ-dlid-0k4wtqqzmj04 "f146874c445c DLID-0k4wtqqzmj04"
 [DLID-gvpe8h2qq3mj]: #完了後の流れ-dlid-gvpe8h2qq3mj "785c3aa10971 DLID-gvpe8h2qq3mj"
@@ -313,7 +353,7 @@ executor agent は、次を守ること。
 [DLID-psw6bs9prnas]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#トレーサビリティの保持-dlid-psw6bs9prnas "c41b2a98bfbe DLID-psw6bs9prnas"
 [DLID-mp22ejtsg74g]: #進行状態の保持と再開-dlid-mp22ejtsg74g "c35e3775fb35 DLID-mp22ejtsg74g"
 [DLID-47mx8a943xcd]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#文書フォーマットの選定基準-dlid-47mx8a943xcd "decc9da1735e DLID-47mx8a943xcd"
-[DLID-cebcwgcfajye]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#共通完了処理フロー-dlid-cebcwgcfajye "9d375b7ac465 DLID-cebcwgcfajye"
+[DLID-cebcwgcfajye]: ../../forge/requirements/REQ-001_orchestrator_pattern.md#共通完了処理フロー-dlid-cebcwgcfajye "c931e2e7b748 DLID-cebcwgcfajye"
 [DLID-jkqvwxc9njpw]: ../../forge/requirements/REQ-024_implementation_plan_spec.md#計画書の一時性-dlid-jkqvwxc9njpw "7ce8dff088b7 DLID-jkqvwxc9njpw"
-[DLID-k7qh170y65d3]: ../../forge/requirements/REQ-013_review_policy.md#14-レビューの位置づけ-critical-dlid-k7qh170y65d3 "3ea5667ecc44 DLID-k7qh170y65d3"
-[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-k7qh170y65d3]: ../../forge/requirements/REQ-013_review_policy.md#14-レビューの位置づけ-critical-dlid-k7qh170y65d3 "22abdd509bf1 DLID-k7qh170y65d3"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

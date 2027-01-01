@@ -119,7 +119,7 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 - 破棄する場合、利用者が失う内容を事前に把握できること
 - 破棄されないまま放置される記録が残らないこと
 
-> 外部から与えられた指摘（レビュー所見等）の真偽を検証する主体は `forge:evaluator`（独立した Agent 起動として対象を実際に読み、判定する）であり、この検証は agenda 機構の外で既に成立している。**agenda 機構自身が検証結果を別途構造化データとして保持する要件は持たない**——機構には検証が本物かを判定する手段が原理的になく、形式検査（欄の存在有無）だけでは `forge:evaluator` による実質的な検証と機能が重複するだけで、何も追加の保証を生まない。
+> 外部から与えられた指摘（レビュー所見等）の真偽を検証するのは、指摘を渡す側（レビューでは、対象を実際に読んで確かめるレビュー本体）であり、この検証は agenda 機構の外で既に成立している。**agenda 機構自身が検証結果を別途構造化データとして保持する要件は持たない**——機構には検証が本物かを判定する手段が原理的になく、形式検査（欄の存在有無）だけでは、渡す側の実質的な検証と重複するだけで、何も追加の保証を生まない。
 
 ### 個別処理の前に構造の妥当性を判定する [MANDATORY] DLID-5x3m6k1g1tct
 
@@ -206,4 +206,4 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 [DLID-anc8xcrd30b5]: #保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5 "01c72b09c1ea DLID-anc8xcrd30b5"
 [DLID-w1fwjdysx0yb]: #呼び出し側からの受け取り方-dlid-w1fwjdysx0yb "907b8129c27a DLID-w1fwjdysx0yb"
 [DLID-5x3m6k1g1tct]: #個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct "5d0873bf84f7 DLID-5x3m6k1g1tct"
-[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

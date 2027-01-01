@@ -1,10 +1,10 @@
-"""lint（暫定）: review 本体（SKILL.md）の文面。
+"""lint（暫定）: review の SKILL.md と request_guide.md の文面。
 
-本体の定義が、`disposition` などの値にそのまま従わず内容を吟味してから修正・ドロップ・終端を決める
-指示を持つこと、Agent の起動と許可するツール、終端のすべての経路が 1 つの出口を通ることを、
-文字列の有無と出現回数で確かめる。
+レビューを終えるどの経路でも依頼と結果を消すこと、頼み直しが 1 回だけであること、
+修正を戻すのに git checkout・git restore・git stash を使わないことの記述と、旧い仕組みの語・
+本リポジトリの内部の文書への参照が無いことを、文字列の有無で確かめる。
 
-定義に書かれた script の呼び方を実際に実行する検査は、
+SKILL.md に書かれた script の呼び方を実際に実行する検査は、
 `tests/forge/review/test_review_skill_contract.py`（契約テスト）にある。
 
 実行:
@@ -16,100 +16,115 @@ import unittest
 
 from lint import REPO_ROOT
 
-PLUGIN_ROOT = REPO_ROOT / "plugins" / "forge"
-SKILL_PATH = PLUGIN_ROOT / "skills" / "review" / "SKILL.md"
+SKILL_DIR = REPO_ROOT / "plugins" / "forge" / "skills" / "review"
+SKILL_PATH = SKILL_DIR / "SKILL.md"
+GUIDE_PATH = SKILL_DIR / "docs" / "request_guide.md"
+
+OLD_WORDS = (
+    "forge:reviewer",
+    "forge:evaluator",
+    "evaluator",
+    "agent-review",
+    "retains_context",
+    "disposition",
+    "severity",
+    "roster",
+    "CrossTalk",
+    "crosstalk",
+    "持ち分",
+    "単位",
+    "重要度",
+    "重大度",
+    "🔴",
+    "🟡",
+    "🟢",
+)
+
+INTERNAL_REFERENCE = re.compile(
+    r"\b(?:REQ|DES|ADR|FNC|TASK)-\d+|docs/(?:specs|rules)/|\bdl-[0-9a-z]{6}\b"
+)
+
+# 文書自身の識別子（frontmatter と見出しの行末）。ほかの文書への参照ではない
+OWN_ID = re.compile(r"(?m)^doc_link_id: \S+$|(?<=\S)<!-- dl-[0-9a-z]{6} -->$")
 
 
-def _between(text, start, end=None):
-    """``start`` を含む行から、``end`` を含む行の手前までを返す。"""
-    begin = text.index(start)
-    if end is None:
-        return text[begin:]
-    return text[begin : text.index(end, begin)]
+def _section(text, heading):
+    """``heading`` の節を、次の同じ段以上の見出しの手前まで返す。"""
+    begin = text.index(heading)
+    level = len(heading) - len(heading.lstrip("#"))
+    following = re.search(rf"(?m)^#{{1,{level}}} ", text[begin + len(heading) :])
+    end = begin + len(heading) + following.start() if following else len(text)
+    return text[begin:end]
 
 
 class ReviewSkillTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.text = SKILL_PATH.read_text(encoding="utf-8")
-        cls.step7 = _between(cls.text, "### Step 7: ", "### Step 7.5:")
-        cls.step8 = _between(cls.text, "### Step 8: ", "## エラーフロー一覧")
+        cls.guide = GUIDE_PATH.read_text(encoding="utf-8")
 
-    # --- 吟味（DES-083 §7 の契約テスト） ---
+    # --- 終わり方 ---
 
-    def test_does_not_follow_values_as_is_but_examines_the_content(self):
-        for phrase in (
-            "`disposition`・`confidence`・`fix_confident` などの値にそのまま従って、修正・ドロップ・終端を決めない",
-            "自分で理解し、調査し、考える",
-            "吟味",
-            "script は行き先を決めない",
-        ):
-            self.assertIn(phrase, self.step7)
-
-    def test_flawed_premise_is_always_presented(self):
+    def test_every_route_goes_through_the_ending_that_deletes_the_review(self):
+        ending = _section(self.text, "## 終わり方")
+        self.assertIn("どの経路で終わるときも、この節を通る", ending)
+        self.assertIn("報告した後に、このレビューの依頼と結果を消す", ending)
+        # 消すコマンドは、この節だけが持つ
+        self.assertEqual(self.text.count("delete_review.py"), 1)
+        self.assertIn("delete_review.py", ending)
+        # 途中で止まる経路も、この節に従う
         self.assertRegex(
-            self.step7,
-            r"`flawed_premise` は、`confidence` / `fix_confident` の値に関わらず自動修正の対象にしない。常に提示する",
+            _section(self.text, "## 手順"),
+            r"「止まる」と書いた所では、.*「終わり方」の節に従って終える",
         )
 
-    def test_terminal_judgement_uses_count_as_material_not_as_the_decision(self):
-        self.assertIn("材料であって、判断そのものではない", self.step7)
-        self.assertIn("本体が単独で打ち切らない", self.step7)
+    def test_failure_is_not_reported_as_no_findings(self):
+        ending = _section(self.text, "## 終わり方")
+        self.assertIn("レビューが成立しなかったことを先頭に書く", ending)
+        self.assertIn("所見なしや承認とは書かない", ending)
 
-    def test_unfixable_open_findings_are_confirmed_with_the_user_before_ending(self):
-        """対応できるものが無い（ドロップ・位置未確定のみ）ときも、本体が単独で終えない（REQ-029「レビューは対応を要するものが尽きるか、利用者が終えると決めたときに終わる」）。"""
-        start = self.step7.index("**対応できるものが無い**")
-        bullet = self.step7[start : self.step7.index("- **残りが軽微**", start)]
-        self.assertIn("AskUserQuestion", bullet)
-        self.assertIn("本体が単独で打ち切らない", bullet)
-        self.assertIn("終えると決まれば Step 8", bullet)
+    # --- 頼み直し ---
 
-    # --- Agent の起動 ---
+    def test_asking_again_happens_only_once(self):
+        step = _section(self.text, "### 6. ")
+        self.assertIn("1 回だけ頼み直す", step)
 
-    def test_launches_reviewer_and_evaluator_with_the_two_values_only(self):
-        self.assertIn("`forge:reviewer`", self.text)
-        self.assertIn("`forge:evaluator`", self.text)
-        self.assertEqual(
-            self.text.count("**prompt に渡すのは `review_id` と `round_number` だけ**"),
-            2,
+    # --- 編集を戻す ---
+
+    def test_does_not_revert_with_git(self):
+        section = _section(self.text, "## 自分の編集を戻す")
+        self.assertIn(
+            "修正を戻すために、`git checkout`・`git restore`・`git stash` を使わない",
+            section,
         )
+        for command in ("git checkout", "git restore", "git stash"):
+            self.assertEqual(self.text.count(command), 1, command)
 
-    def test_allowed_tools_keep_agent_and_skill(self):
+    # --- 許可するツール ---
+
+    def test_allowed_tools(self):
         head = self.text.split("---", 2)[1]
-        tools = re.search(r"(?m)^allowed-tools: (.*)$", head).group(1)
-        names = {t.strip() for t in tools.split(",")}
-        self.assertLessEqual(
-            {"Agent", "Skill", "Read", "Write", "Bash", "AskUserQuestion"}, names
-        )
+        line = re.search(r"(?m)^allowed-tools: (.*)$", head).group(1)
+        tools = {tool.strip() for tool in line.split(",")}
+        self.assertNotIn("Agent", tools)
+        self.assertIn("SendMessage", tools)
+        self.assertEqual([t for t in tools if "__" in t], [])
 
-    def test_retains_context_comes_from_the_backend_resolution_script(self):
-        step15 = _between(self.text, "### Step 1.5:", "### Step 2:")
-        self.assertIn("`retains_context`（候補名から真偽値への対応）", step15)
-        self.assertIn("`true` が得られたら、依頼を公開せず", step15)
+    # --- 残さないもの ---
 
-    # --- 終端 ---
+    def test_old_mechanism_is_gone(self):
+        text = self.text.replace("バックグラウンド", "")
+        found = [word for word in OLD_WORDS if word in text]
+        self.assertEqual(found, [])
 
-    def test_all_terminal_routes_go_through_one_exit_that_deletes(self):
-        for route in (
-            "approved",
-            "halted_with_open_findings",
-            "failure",
-            "interrupted",
-        ):
-            self.assertIn(f"`{route}`", self.step8)
-        self.assertIn("レビューを終える経路はすべてこの Step を通す", self.step8)
-        # 止まる経路（Step 4）と終端（Step 8）の 2 箇所だけが全保持物を削除する
-        self.assertEqual(self.text.count("scripts/delete_units.py"), 2)
-        self.assertEqual(self.step8.count("scripts/delete_units.py"), 1)
-        self.assertIn("報告を出力してから、保持物を削除する", self.step8)
+    def test_does_not_refer_to_internal_documents(self):
+        for path, text in ((SKILL_PATH, self.text), (GUIDE_PATH, self.guide)):
+            found = INTERNAL_REFERENCE.findall(OWN_ID.sub("", text))
+            self.assertEqual(found, [], path.name)
 
-    def test_next_round_is_only_reached_from_step_7_and_does_not_rebuild_the_request(
-        self,
-    ):
-        self.assertEqual(self.text.count("scripts/advance_units.py"), 1)
-        self.assertIn("scripts/advance_units.py", self.step7)
-        self.assertIn("**依頼は変えない**", self.step7)
-        self.assertIn("次のラウンド番号が 5 以上になる場合", self.step7)
+    def test_guide_has_no_placeholder_that_is_never_replaced(self):
+        """Read される文書の中では、プレースホルダが置換されない。"""
+        self.assertNotIn("${CLAUDE_", self.guide)
 
 
 if __name__ == "__main__":

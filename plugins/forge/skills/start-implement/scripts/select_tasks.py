@@ -11,10 +11,14 @@ start-implement スキルのタスク選択の決定論的な実体。実行可�
   実行中・実装済み・失敗・完了のタスクは選ばない。
 - 優先度の降順。同じ優先度は `task_id` の昇順。
 - 先頭から `--count` 個（省略時は 1）選ぶ。すでに選んだ単位に含まれるタスクは、数えずに飛ばす。
-- 選んだタスクがタスクグループに属するとき、同じグループの `pending` のメンバーのうち、先行が
-  `completed`・`implemented`、または同じ単位の先行メンバーであるものを、同じ単位へ加える
-  （件数に数えない）。条件を満たさないメンバーは単位に含めず、未着手のまま残す。同じグループの
-  `implemented` のメンバーは `done_task_ids` に載せる。
+- 選んだタスクがタスクグループに属するとき、同じグループの `pending` のメンバーを、同じ単位へ加える
+  （件数に数えない）。同じグループの `implemented` のメンバーは `done_task_ids` に載せる。
+- タスクグループは、残りの全メンバーを続けて実装できるとき（先行が `completed`・同じグループの
+  `implemented`、または同じ単位の先行メンバーであるとき）だけ選ぶ。途中までしか実装できないグループを
+  始めると、残りを待つ間に別のタスクがコミットされ、先に実装した分がレビューから漏れるため。
+- `implemented` のメンバーを持つグループ（前回の途中のグループ）は、優先度によらず、ほかのタスクより先に
+  選ぶ。全メンバーが `implemented` なら、`task_ids` を空にして返す（残りはレビューと完了だけである）。
+- 途中のグループのうち、失敗のメンバーがあるなどで続けられないものは、単位にせず `stalled_groups` に載せる。
 - 単位の `task_ids` は `depends_on` の順に並べる。同順位は `group_id` の通し番号の順。
 - 実行可能なタスクが無いときは、`units` を空にする（エラーではない）。
 
@@ -26,7 +30,11 @@ start-implement スキルのタスク選択の決定論的な実体。実行可�
       {"kind": "task", "group_key": null, "task_ids": ["TASK-010"], "done_task_ids": []},
       {"kind": "group", "group_key": "GROUP-001",
        "task_ids": ["TASK-002", "TASK-003"], "done_task_ids": ["TASK-001"]}
+    ], "stalled_groups": [
+      {"group_key": "GROUP-002", "done_task_ids": ["TASK-004"], "blocked_task_ids": ["TASK-005"]}
     ]}
+
+`blocked_task_ids` は、今は実装できないメンバーである（失敗・実行中・先行が未完了）。
 
 失敗時は `{"errors": ["自然文", ...]}`。
 
@@ -101,10 +109,10 @@ def _order_by_dependency(members, by_id):
     return [t["task_id"] for t in ordered]
 
 
-def _build_group_unit(seed, tasks, by_id):
-    key = _group_key(seed)
+def _inspect_group(key, tasks, by_id):
+    """グループの単位と、今は実装できないメンバーの ID（通し番号の順）を返す。"""
     members = [t for t in tasks if _group_key(t) == key]
-    unit = {seed["task_id"]}
+    unit = set()
     changed = True
     while changed:
         changed = False
@@ -115,20 +123,40 @@ def _build_group_unit(seed, tasks, by_id):
                 unit.add(task["task_id"])
                 changed = True
     unit_tasks = [by_id[i] for i in unit]
-    done = sorted(
-        (t for t in members if t.get("status") == "implemented"),
-        key=lambda t: (_serial(t), t["task_id"]),
-    )
+    members.sort(key=lambda t: (_serial(t), t["task_id"]))
+    blocked = [
+        t["task_id"]
+        for t in members
+        if t["task_id"] not in unit
+        and t.get("status") not in ("implemented", "completed")
+    ]
     return {
         "kind": "group",
         "group_key": key,
         "task_ids": _order_by_dependency(unit_tasks, by_id),
-        "done_task_ids": [t["task_id"] for t in done],
-    }
+        "done_task_ids": [
+            t["task_id"] for t in members if t.get("status") == "implemented"
+        ],
+    }, blocked
+
+
+def _started_group_keys(tasks):
+    """実装済みのメンバーを持つグループのキーを、メンバーの最高の優先度の降順、キーの昇順で返す。"""
+    priorities = {}
+    started = set()
+    for task in tasks:
+        key = _group_key(task)
+        if key is None:
+            continue
+        priority = task.get("priority", 0)
+        priorities[key] = max(priorities.get(key, priority), priority)
+        if task.get("status") == "implemented":
+            started.add(key)
+    return sorted(started, key=lambda key: (-priorities[key], key))
 
 
 def select_tasks(plan_data, count=None):
-    """(result | None, errors) を返す。result は {"units": [...]}。"""
+    """(result | None, errors) を返す。result は {"units": [...], "stalled_groups": [...]}。"""
     tasks = plan_data.get("tasks") if isinstance(plan_data, dict) else None
     if not isinstance(tasks, list):
         return None, ["計画書に tasks 配列がありません"]
@@ -146,13 +174,31 @@ def select_tasks(plan_data, count=None):
     executable.sort(key=lambda t: (-t.get("priority", 0), t["task_id"]))
 
     units = []
+    stalled = []
+    started = _started_group_keys(tasks)
+    for key in started:
+        unit, blocked = _inspect_group(key, tasks, by_id)
+        if blocked:
+            stalled.append(
+                {
+                    "group_key": key,
+                    "done_task_ids": unit["done_task_ids"],
+                    "blocked_task_ids": blocked,
+                }
+            )
+        elif len(units) < count:
+            units.append(unit)
+
     placed = set()
     for task in executable:
         if len(units) >= count:
             break
         if task["task_id"] in placed:
             continue
-        if _group_key(task) is None:
+        key = _group_key(task)
+        if key in started:
+            continue
+        if key is None:
             unit = {
                 "kind": "task",
                 "group_key": None,
@@ -160,10 +206,12 @@ def select_tasks(plan_data, count=None):
                 "done_task_ids": [],
             }
         else:
-            unit = _build_group_unit(task, tasks, by_id)
+            unit, blocked = _inspect_group(key, tasks, by_id)
+            if blocked:
+                continue
         placed.update(unit["task_ids"])
         units.append(unit)
-    return {"units": units}, []
+    return {"units": units, "stalled_groups": stalled}, []
 
 
 def _emit(payload):

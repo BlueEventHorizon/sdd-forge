@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-qfe6xx",
-  "indexed_hash": "aaef93a57fd6a4f24f6e7f728532c2dbd79c81f135310567c5d4534883794aae",
+  "indexed_hash": "2774df94d74a482410daa8f2b382cd72e9926476d5c8e3955423614ec0a13cde",
   "last_check": {
     "result": "success"
   },
@@ -8,123 +8,110 @@
   "references": [
     {
       "check": {
-        "found_path": "docs/rules/forge_doc_access_principle.md",
+        "found_path": "docs/specs/resident-reviewer/adr/ADR-100_resident_reviewer.md",
         "result": "match",
-        "scope": "docs/rules"
-      },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "../../../rules/forge_doc_access_principle.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-1t0vpykg6nq6",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
-        "result": "match",
-        "scope": "docs/specs/forge/design"
+        "scope": "docs/specs/resident-reviewer/adr"
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../../forge/design/DES-066_review_body_design.md#312-単位の編成と実行-dl-j5avhh",
+      "recorded_path": "../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる",
       "source_section_id": null,
-      "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": "dl-j5avhh"
+      "target_doc_id": "dl-tx0hp5",
+      "target_section_id": "dl-x4p9v8"
     },
     {
       "check": {
-        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
         "result": "match",
-        "scope": "docs/specs/forge/design"
+        "scope": "docs/specs/resident-reviewer/requirements"
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../../forge/design/DES-066_review_body_design.md#313-単位の編成の規則-dl-cg0n0a",
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる",
       "source_section_id": null,
-      "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": "dl-cg0n0a"
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-xwzmpw"
     },
     {
       "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
         "result": "match",
-        "scope": "docs/specs/review/requirements"
+        "scope": "docs/specs/resident-reviewer/requirements"
       },
       "kind": "section",
-      "position": 3,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#5-分割実行-dl-fd7bv2",
+      "position": 2,
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#71-レビュー本体が実物と照合して採否を決める",
       "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-fd7bv2"
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-373faf"
     }
   ],
   "sections": [
     {
-      "content_hash": "06e500a7b272ff4aae72c5d0028363a2e4219fcb514775beb3b6d2feafd2b647",
-      "heading": "2.3 検討した代替案",
-      "position": 9,
-      "section_id": "dl-yt8n5s"
-    },
-    {
-      "content_hash": "4f183c4fcae4bd873b0760a6aa0cc9ad1c4f9173f14aeb54f17aabbc53a4a2f5",
-      "heading": "2.2 決定",
-      "position": 8,
-      "section_id": "dl-6cctqv"
-    },
-    {
-      "content_hash": "70cf00a36bdc146ce91748cbfd8135ec19ed5183df8244da9f97fff4de32a03f",
-      "heading": "1. 大きな対象の review を、パスとディレクトリで割った持ち分に分けて実行する",
-      "position": 1,
-      "section_id": "dl-eptaeh"
-    },
-    {
-      "content_hash": "7484033fce71fd0494af8d4a6b296e24c8f9cf643407b734d9861d651bb9ef6b",
-      "heading": "2.4 影響",
-      "position": 10,
-      "section_id": "dl-9rkazc"
-    },
-    {
-      "content_hash": "9d392eaf194f4e421188c09a8dc85f1af90efef15975198bf19166469b9085e3",
-      "heading": "ADR-095 review-split-execution の決定記録",
-      "position": 0,
-      "section_id": "dl-k80f54"
-    },
-    {
-      "content_hash": "b2986441cbd333583e2ce625945fc388cef3a6e213a59f997fb842b877369be7",
-      "heading": "2.1 コンテキスト",
-      "position": 7,
-      "section_id": "dl-z9vjvh"
-    },
-    {
-      "content_hash": "b4711eb824a84015f5c792f79cf73c8d7081557c54ca8439b979df4adb97bbe1",
-      "heading": "1.4 影響",
-      "position": 5,
-      "section_id": "dl-x51eg7"
-    },
-    {
-      "content_hash": "c64e3488a1531b1aa62097696d140c2dc302690ef871f37aa4bced3f721a2c33",
-      "heading": "2. reviewer と evaluator が読む規範を、読み込みの指示ではなく埋め込んだ写しで確実に届ける",
-      "position": 6,
-      "section_id": "dl-eg09a6"
-    },
-    {
-      "content_hash": "ed6afb3ff2840de0c989541e8afea107f6ef2eb16a6e4d4f60691de3d5f64b75",
+      "content_hash": "06d84da25c6e450cde7a6130a92c2ea15bf60fcae466ffa095d17ab6609c58fd",
       "heading": "1.1 コンテキスト",
       "position": 2,
       "section_id": "dl-qqnjew"
     },
     {
-      "content_hash": "f9bdc36254336e0fcef7d5d270c5e7f76aa66340a2f3b86b5494fb18aa0bea60",
+      "content_hash": "13ff14377820c548fdcbdf3a3433f1c7a554a90faeb4fcc9b0558bf92ab06cef",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-x51eg7"
+    },
+    {
+      "content_hash": "3863f5b373017ea2335386efd7f58381ec6c7015f04cf32db44ed0564e0d3370",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-9rkazc"
+    },
+    {
+      "content_hash": "38f15817d68c9ed03ef473716f19df78ae931c4109a09ac02145f635039b06de",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-z9vjvh"
+    },
+    {
+      "content_hash": "540202f83784c86610bffb230d4bb457a3006c1714f670988427d68e8195d7d8",
+      "heading": "ADR-095 review-split-execution の決定記録",
+      "position": 0,
+      "section_id": "dl-k80f54"
+    },
+    {
+      "content_hash": "772ac8c6f32b220bc4c0374a62678afaaf35d96ffde4b724d490eb0b18efea7f",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-796wh7"
+    },
+    {
+      "content_hash": "8ad5da0f094811d02445d5af3f6887998a61fd82726d2ab05533ccc7bc478b58",
       "heading": "1.3 検討した代替案",
       "position": 4,
       "section_id": "dl-axfgpx"
     },
     {
-      "content_hash": "fc5b59057a921942b84c480fdb82142389cafd311fa0d876dda43020a022e5c1",
-      "heading": "1.2 決定",
-      "position": 3,
-      "section_id": "dl-796wh7"
+      "content_hash": "9a1abdd5941fa76762e61907330274c590d93aee8b3bca8dcd02bd80dbff70a0",
+      "heading": "1. 大きな対象の review も、対象を分けず、1 つの常駐レビュアーに全体を任せる",
+      "position": 1,
+      "section_id": "dl-eptaeh"
+    },
+    {
+      "content_hash": "ae5e4ba3c1dbee73435d453a36a81fd80be725b1da6914123c9e4045ed21f0b3",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-6cctqv"
+    },
+    {
+      "content_hash": "b22416807ed4f7f641da73506527f1484dce524482d01bb58a7075efe7ad2888",
+      "heading": "2. レビュアーに規範を必ず読ませる仕組みを持たず、何を読むかを任せる",
+      "position": 6,
+      "section_id": "dl-eg09a6"
+    },
+    {
+      "content_hash": "ee1dd101cc0d4dfc3037513ca2985defd94c863b34e80eebb876aef607dd39ed",
+      "heading": "2.3 検討した代替案",
+      "position": 9,
+      "section_id": "dl-yt8n5s"
     }
   ]
 }

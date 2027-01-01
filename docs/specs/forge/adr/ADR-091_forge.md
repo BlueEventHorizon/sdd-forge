@@ -24,20 +24,19 @@ doc_link_id: DLID-9byg0qbksas5
 
 - 受け渡しは、検索 ID だけを運び、依頼と結果は script が JSON として書き、成否は結果に置かれた終了の値で表す（agent データ受け渡し規範に従う）
 - 書き込みの禁止は、物理的な許可ではなく、Role 制約と、受け渡し係の照合（渡せる文書を内蔵索引のパスに限る）が支える
-- 構成は、[DES-072][des-072] の reviewer（`Bash` を持つ read-only のカスタム Agent）と同じである
 
 設計は [DES-090 §6][DLID-34vb5yrh9bj8]・[§8.3][DLID-pnx71va38ndg]・[§8.9][DLID-enxqx6yrwa65] にある。
 
 ### 1.3 検討した代替案 DLID-kt22z81n4t27
 
-| 代替案                                                                                                                   | 棄却理由                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（実装戦略・ADR・レビュー）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、[DES-072][des-072] の reviewer と同じ層（Role 制約と受け渡し係の照合）で支える |
+| 代替案                                                                                                                   | 棄却理由                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 関連選定係を read-only のまま（`tools` は `Read, Grep, Glob`）にし、結果を return value で返す。受け渡し規範の例外とする | 規範の例外になり、他の agent（ADR）との受け渡しの型が 2 種類になる。同じ役割のものを並べないため、規範に合わせる。得られる利点は read-only の物理的な担保を保てることだが、`Bash` を持つことの代償は、Role 制約と受け渡し係の照合で支える |
 
 ### 1.4 影響 DLID-4rm0pqtv0j81
 
 - 関連選定係は `Bash` を持つため、書き込みの禁止は、物理的な許可ではなく、Role 制約と、受け渡し係の照合（渡せる文書を内蔵索引のパスに限る）が支える
-- 関連選定係の受け渡しの型は、他の agent（実装戦略・ADR・レビュー）と同じになる
+- 関連選定係の受け渡しの型は、他の agent（ADR）と同じになる
 - 上記以外に、渡された内容から導ける影響は示されていない
 
 ## 2. start-plan の実装戦略の策定と、委譲した成果物のレビューは、別の Agent に任せず、親が行う<!-- dl-5eg79r -->
@@ -77,7 +76,7 @@ doc_link_id: DLID-9byg0qbksas5
 - `write-adr` は、ADR を記載する Agent（adr-writer）が書いた ADR を `/forge:review` に依頼せず、呼び出した主体がレビューする
 - 親が自分で作った成果物は、この原則の対象外である。親のレビューでは別の目にならない
 
-実装（executor agent）と ADR の記載（adr-writer）の委譲は残す。利用者が起動する `/forge:review` の reviewer・evaluator と、親が書いた文書（要件定義書・設計書・計画書）のレビューは変えない。
+実装（executor agent）と ADR の記載（adr-writer）の委譲は残す。親が書いた文書（要件定義書・設計書・計画書）は、`/forge:review` でレビューする。
 
 ### 2.3 検討した代替案<!-- dl-j0x2v9 -->
 
@@ -97,16 +96,15 @@ doc_link_id: DLID-9byg0qbksas5
 - オーケストレータが、入力の文書と既存コードをすべて自分で読むため、オーケストレータの文脈を消費する。上記の事例のセッションでは、自動圧縮が 33 回起き、オーケストレータが読む方式に切り替えた後も、テスト 8 件は全文を読めなかった
 - 上記以外に、渡された内容から導ける影響は示されていない
 
-[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
-[des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[des-072]: ../../agent-review/design/DES-072_agent_review_backend_design.md "c003a4efbeeb DLID-rzp2zxe38068"
+[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
+[des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "0aa46b42f1fd DLID-5h7wqxcknyha"
 [req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "f1deb3572dee DLID-vr7dyvw3y5qz"
 [des-001]: ../design/DES-001_forge_query_abstraction_design.md "20bc5856705a DLID-d9fpywv4txra"
-[DLID-34vb5yrh9bj8]: ../design/DES-090_builtin_docs_search_design.md#6-防御の層-dlid-34vb5yrh9bj8 "801d0ec51cff DLID-34vb5yrh9bj8"
-[DLID-pnx71va38ndg]: ../design/DES-090_builtin_docs_search_design.md#83-関連選定係カスタム-agent-の定義-dlid-pnx71va38ndg "5c53a45e6b2d DLID-pnx71va38ndg"
+[DLID-34vb5yrh9bj8]: ../design/DES-090_builtin_docs_search_design.md#6-防御の層-dlid-34vb5yrh9bj8 "caa347ed54f9 DLID-34vb5yrh9bj8"
+[DLID-pnx71va38ndg]: ../design/DES-090_builtin_docs_search_design.md#83-関連選定係カスタム-agent-の定義-dlid-pnx71va38ndg "53514e2c5522 DLID-pnx71va38ndg"
 [DLID-enxqx6yrwa65]: ../design/DES-090_builtin_docs_search_design.md#89-旧設計書との関係-dlid-enxqx6yrwa65 "6e5162f289f9 DLID-enxqx6yrwa65"
-[DLID-cf9v4hahqs5p]: ../requirements/REQ-001_orchestrator_pattern.md#適用対象-dlid-cf9v4hahqs5p "e86fabdc395a DLID-cf9v4hahqs5p"
+[DLID-cf9v4hahqs5p]: ../requirements/REQ-001_orchestrator_pattern.md#適用対象-dlid-cf9v4hahqs5p "79593bed7491 DLID-cf9v4hahqs5p"
 [DLID-97wpyk7t2vmk]: ../design/DES-019_create_plan_workflow_design.md#委譲-dlid-97wpyk7t2vmk "aa6b1b81650f DLID-97wpyk7t2vmk"
 [strategy-method]: ../../../../plugins/forge/docs/strategy_method.md "a58fdd91b1dc dl-2fe99w"
 [delegation-principles]: ../../../../plugins/forge/docs/delegation_principles_spec.md "d85605c52242 dl-x9dqfe"
-[DLID-bqxhr7x7ef9m]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#レビューと結果の扱い-dlid-bqxhr7x7ef9m "cfc907e9d9ca DLID-bqxhr7x7ef9m"
+[DLID-bqxhr7x7ef9m]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#レビューと結果の扱い-dlid-bqxhr7x7ef9m "eaee1958a3fb DLID-bqxhr7x7ef9m"

@@ -1,0 +1,35 @@
+{
+  "applied_hash": "5face8132d9e3e8ead724206845bc0c23b3ae42b1c7ceda63783abcf4d7937a9",
+  "content_hash": "5face8132d9e3e8ead724206845bc0c23b3ae42b1c7ceda63783abcf4d7937a9",
+  "doc_link_id": "dl-07e743",
+  "keywords": [
+    "常駐レビュアー",
+    "レビュー依頼",
+    "look_for",
+    "findings",
+    "unverified",
+    "level",
+    "再レビュー",
+    "find_identifier",
+    "submission",
+    "target_unreadable"
+  ],
+  "purpose": "レビューを頼まれた常駐レビュアーが読み、レビューの目的・見方・所見の重大度の基準・守ること・結果の返し方に従ってレビューできるようにする。",
+  "summary": [
+    "頼むたびに変わる内容は、合図の「今回の依頼」の JSON にあり、作った本人が気づけない誤りを別の目で見つけることがレビューを頼む理由である",
+    "批判的に深く慎重に見て、推測で書かず実物を読んで確かめ、対象が大きいときは問題がありそうな所を見立てて進める",
+    "所見の level は critical・major・minor で分け、稀な問題や後の処理でリカバリーされる問題の扱いを定め、好みの問題は返さず 0 件も正しい答えとする",
+    "今回の依頼の target・project_root・scope・focus と、instruction_files・rules・specs・find_identifier・reference_ids などの情報源を示す",
+    "previous がある再レビューでは fixed・left・rejected を踏まえ、questions には所見の取り下げか根拠の追加で答える",
+    "対象・ほかのファイル・git の状態を変えず、検索の索引を更新せず、別のレビュアーを起動せず、秘密の値は写さず場所だけを書く",
+    "結果は findings と unverified を持つ JSON で返し、submission の by が command なら finish や abort のコマンドで、reply なら最後の返答で渡す"
+  ],
+  "tasks": [
+    "常駐レビュアーとして依頼されたレビューを行う",
+    "所見の重大度 level を判定する",
+    "前の所見を受けて再レビューし、questions に答える",
+    "レビュー結果の JSON を組み立てて提出する",
+    "常駐レビュアーへの依頼の内容や結果の形式を確認・変更する"
+  ],
+  "title": "常駐レビュアーへの頼み方"
+}

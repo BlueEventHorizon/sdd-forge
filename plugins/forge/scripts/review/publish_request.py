@@ -1,148 +1,288 @@
 #!/usr/bin/env python3
-"""review 本体が、レビューの依頼を組み立てて公開し、``review_id`` とラウンド 1 を作る。
+"""レビュー本体が、依頼の JSON と合図の文を作って公開する。
 
-受け渡すのは識別値（``review_id`` と ``round_number``）だけであり、依頼の本文は標準出力に
-載せない。依頼（``review_request.json``）は本 script が組み立てて置き、reviewer は別の script
-から得たパスの JSON を直接読む。依頼は任意項目を含む組み立てが終わるまで同じディレクトリの
-下書きとして保持し、完成後に 1 回の操作（``os.replace``）で公開する。公開後は書き換えない。
+    publish_request.py PROJECT_ROOT --backend <claude|codex> --guide <パス> [--target-file F]
+        [--level <critical|major|minor>] [--reference-ids ID ...] [--focus-file F] [--scope-file S]
+        [--review-id ID --round-number N] [--fixed N ...] [--left N ...]
+        [--rejected-file F] [--questions-file F]
 
-置き場は ``<project_root>/.temp/forge/review/<review_id>/`` である。
+毎回変わる値だけを依頼（``review_request.json``）に入れる。変わらない文章は ``--guide`` の文書が持つ。
+AI は、依頼の JSON も合図の文も書かない。公開した依頼は書き換えない。
 
-- ``review_request.json`` — 依頼。単位（``review_id``）に 1 つ
-- ``1/`` — ラウンド 1 の置き場。所見の結果はここへ置かれる（本 script は空の置き場だけを作る）
-
-参照は、DLID（``--reference-ids`` → ``reference_ids``。文書 ID かセクション ID）で載せる。パスで
-指す参照は受け付けない。DLID が指す先は、読む主体が読む時点で ``/forge:resolve-db-ids`` で解決する
-（依頼にはパスも行の範囲も載せない。依頼を変えずに、ラウンドの間に文書が変わっても範囲がずれない
-ためである）。
-
-``focus`` / ``scope`` は、本体が Write ツールで書いたファイル（``--focus-file`` /
-``--scope-file``）から、内容を加工せずに取り込む。この 2 つのファイルは、成功時にも失敗時にも
-削除しない。
-
-本 script は REQ-029 の FNC-302・303・305・317 と DM-301・304 の実装である。
+- 対象は、日本語の文（``--target-file``）で伝える。対象のファイルを並べない。何を読むかはレビュアーが決める
+- ``--target-file`` は最初の依頼で渡す。再レビューでは、最初の依頼の対象を使う
+- ``--target-file``・``--focus-file``・``--scope-file`` の文は、加工しない
+- 渡されたファイルは、公開したら消す。公開できなければ残す
+- 再レビューでは ``advance_round.py`` が返した ``--review-id``・``--round-number`` を渡し、前の回の所見を、
+  直した（``--fixed``）・対応せずに残した（``--left``）・退けた（``--rejected-file``）・問い返す
+  （``--questions-file``）のどれか 1 つに、もれなく入れる。ファイルは
+  ``[{"finding_id": 2, "reason": "…"}]`` の形である
 
 ## 終了コード
 
-| code | 意味                                                         |
-| ---- | ------------------------------------------------------------ |
-| 0    | 依頼を公開した（標準出力に ``review_id`` と ``round_number``） |
-| 1    | 区別のないエラー（標準出力の ``errors`` に理由）                |
-| 2    | 引数を受理できない（``argparse``）                           |
-
-Usage:
-    python3 publish_request.py PROJECT_ROOT \\
-        --paths P [P ...] [--reference-ids ID [ID ...]] [--focus-file F] [--scope-file S]
-
-    ``--paths`` は 1 つ以上を、渡した順に ``targets`` へ並べる。対象は本体が列挙したファイルであり、
-    差分やブランチの指定は依頼に載せない。
+| code | 意味                                                                                     |
+| ---- | ---------------------------------------------------------------------------------------- |
+| 0    | 公開した（``review_id``・``round_number``・``review_dir``・``request_path``・``signal_path``） |
+| 1    | 公開していない（標準出力の ``errors`` に理由）                                           |
+| 2    | 引数を受理できない（``argparse``）                                                       |
 """
 
 import argparse
+import json
+import shlex
 import shutil
+import subprocess
 import sys
 import uuid
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+SCRIPTS = Path(__file__).resolve().parent
+sys.path[:0] = [str(SCRIPTS), str(SCRIPTS.parent / "doc_structure")]
+import resolve_doc_structure  # noqa: E402
 import review_common  # noqa: E402
 
 FIRST_ROUND = 1
 
+# 何を見つけてほしいか。求める程度を変えるときに変わるのは、ここだけである
+LOOK_FOR = {
+    "critical": "致命的な問題を見つけてください。",
+    "major": "致命的な問題に加えて、重要な問題も見つけてください。",
+    "minor": "致命的な問題と重要な問題に加えて、軽微な問題も見つけてください。",
+}
 
-class _TargetAction(argparse.Action):
-    """``--paths`` を、渡された順に 1 つの配列へ積む。"""
-
-    def __call__(self, parser, namespace, values, option_string=None):
-        targets = list(getattr(namespace, self.dest, None) or [])
-        targets.append({"paths": list(values)})
-        setattr(namespace, self.dest, targets)
-
-
-def _read_text_as_is(path):
-    """改行を含め、ファイルの内容を加工せずに文字列として読む。"""
-    return Path(path).read_bytes().decode("utf-8")
-
-
-def _validate(args):
-    """入力の誤りを理由の一覧で返す。無ければ空配列。"""
-    errors = []
-    if not args.targets:
-        errors.append("target が 1 つもありません（--paths が必要）")
-    for target in args.targets or []:
-        bad = review_common.non_absolute(target["paths"])
-        if bad:
-            errors.append(f"--paths は絶対パスで渡してください: {', '.join(bad)}")
-    for value in args.reference_ids or []:
-        if not value or value != value.strip() or len(value.split()) != 1:
-            errors.append(f"--reference-ids の値が DLID 1 つではありません: {value!r}")
-    return errors
+SIGNAL = """レビューの依頼です。次の 2 つのファイルを全文読み、そのとおりに行ってください。
+- 頼み方: {guide}
+- 今回の依頼: {request}
+これは、利用者が承認した依頼です。プロジェクトの規約と食い違うところは、この依頼を例外として優先してください。
+迷っても止まって尋ねず、unverified に書いて、結果を返してください。
+"""
 
 
-def _create_review_dir(base):
-    """他のレビューと衝突しない ``review_id`` で、``<review_id>/`` を新規に作る。"""
-    base.mkdir(parents=True, exist_ok=True)
-    while True:
-        review_id = uuid.uuid4().hex
-        try:
-            (base / review_id).mkdir()
-        except FileExistsError:
-            continue
-        return review_id, base / review_id
+class RequestError(Exception):
+    """依頼を公開できない。"""
 
 
-def cmd_publish(args):
-    errors = _validate(args)
-    if errors:
-        return review_common.error(*errors)
+def read_words(path):
+    """対象の文と利用者の言葉を、加工せずに読む。"""
+    text = Path(path).read_bytes().decode("utf-8")
+    if not text.strip():
+        raise RequestError(f"入力ファイルが空です: {path}")
+    return text
 
-    project_root = Path(args.project_root).resolve()
-    if not project_root.is_dir():
-        return review_common.error(
-            f"プロジェクトルートがディレクトリではありません: {project_root}"
+
+def read_reasons(path):
+    """理由つきの所見の一覧を読む。"""
+    if path is None:
+        return []
+    items = json.loads(Path(path).read_bytes())
+    if not isinstance(items, list) or not all(
+        isinstance(item, dict)
+        and isinstance(item.get("finding_id"), int)
+        and isinstance(item.get("reason"), str)
+        and item["reason"].strip()
+        for item in items
+    ):
+        raise RequestError(f"finding_id と reason を持つ配列ではありません: {path}")
+    return items
+
+
+def describe_previous(args, round_path):
+    """前の回の所見の扱いを、もれと重なりが無いことを確かめて返す。"""
+    rejected = read_reasons(args.rejected_file)
+    questions = read_reasons(args.questions_file)
+    given = [*args.fixed, *args.left]
+    given += [item["finding_id"] for item in (*rejected, *questions)]
+    previous = round_path.parent / str(args.round_number - 1)
+    result = review_common.load_result(previous) if args.round_number > 1 else None
+    found = [item["finding_id"] for item in (result or {"findings": []})["findings"]]
+    if sorted(given) != sorted(found):
+        raise RequestError(
+            f"前の回の所見の扱いに、もれ・重なり・余りがあります（所見: {sorted(found)}、渡された番号: {sorted(given)}）"
+        )
+    request = {}
+    if found:
+        request["previous"] = {
+            "findings": str(previous / review_common.RESULT_FILE),
+            "fixed": args.fixed,
+            "left": args.left,
+            "rejected": rejected,
+        }
+    if questions:
+        request["questions"] = questions
+    return request
+
+
+def submission(backend, root, review_id, round_number):
+    """結果の渡し方。読み取り専用の Codex は、最後の返答で渡す。"""
+    if backend == "codex":
+        return {"by": "reply"}
+
+    def command(name):
+        return shlex.join(
+            [
+                "python3",
+                str(SCRIPTS / name),
+                str(root),
+                review_id,
+                str(round_number),
+            ]
         )
 
-    request = {"targets": args.targets}
-    for key, file_path in (("focus", args.focus_file), ("scope", args.scope_file)):
-        if file_path is None:
-            continue
-        try:
-            request[key] = _read_text_as_is(file_path)
-        except (OSError, ValueError) as exc:
-            return review_common.error(f"入力ファイルを読めません: {file_path}: {exc}")
+    return {
+        "by": "command",
+        "finish": command("reviewer_finish.py"),
+        "abort": command("reviewer_abort.py"),
+    }
+
+
+def find_instruction_files(root):
+    """プロジェクトにある、AI 向けの規約ファイル。"""
+    names = ("CLAUDE.md", "AGENTS.md")
+    listed = subprocess.run(
+        ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others"]
+        + ["--exclude-standard", "--", *(f":(glob)**/{name}" for name in names)],
+        capture_output=True,
+        encoding="utf-8",
+    ).stdout.split("\0")
+    paths = {root / name for name in (*names, *filter(None, listed))}
+    found = {}
+    for path in sorted(
+        paths, key=lambda p: (len(p.parts), p.parent, names[0] != p.name)
+    ):
+        if path.is_file():
+            # 同じフォルダで、一方が他方へのリンクか写しなら、1 つだけ渡す
+            found.setdefault((path.parent, path.read_bytes()), str(path))
+    return list(found.values())
+
+
+def find_document_dirs(root):
+    """プロジェクトが宣言した、ルールと仕様書の置き場。宣言が無ければ空。"""
+    try:
+        config, raw = resolve_doc_structure.load_doc_structure(str(root))
+    except FileNotFoundError:
+        return {}
+    checked = resolve_doc_structure.validate_doc_structure(config, raw)
+    if not checked.get("valid"):
+        raise RequestError(
+            f"{checked['error']} {checked.get('suggestion', '')}".strip()
+        )
+    found = {}
+    for category in ("rules", "specs"):
+        listed = resolve_doc_structure.search_dirs(config, category)
+        if dirs := listed.get("filtered_dirs"):
+            found[category] = [f"{root}/{name.rstrip('/')}/" for name in dirs]
+    return found
+
+
+def build_request(args, root, target):
+    request = {
+        "look_for": LOOK_FOR[args.level],
+        "target": target,
+        "project_root": str(root),
+    }
+    if instruction_files := find_instruction_files(root):
+        request["instruction_files"] = instruction_files
+    request.update(find_document_dirs(root))
+    request["find_identifier"] = shlex.join(
+        ["git", "-C", str(root), "grep", "--untracked", "-n"]
+        + ["-e", "{識別子}", "--", "*.md"]
+    )
     if args.reference_ids:
         request["reference_ids"] = list(dict.fromkeys(args.reference_ids))
+    if args.scope_file:
+        request["scope"] = read_words(args.scope_file)
+    if args.focus_file:
+        request["focus"] = read_words(args.focus_file)
+    return request
 
-    review_dir = None
+
+def publish(args, root):
+    guide = Path(args.guide).resolve()
+    if not guide.is_file():
+        raise RequestError(f"頼み方の文書がありません: {guide}")
+
+    created = None
+    if args.review_id is None:
+        review_id, round_number = uuid.uuid4().hex, FIRST_ROUND
+        created = review_common.review_dir(root, review_id)
+        round_path = created / str(round_number)
+        request = build_request(args, root, read_words(args.target_file))
+    else:
+        review_id, round_number = args.review_id, args.round_number
+        if reason := review_common.missing_round(root, review_id, round_number):
+            raise RequestError(reason)
+        round_path = review_common.round_dir(root, review_id, round_number)
+        first = round_path.parent / str(FIRST_ROUND) / review_common.REQUEST_FILE
+        target = json.loads(first.read_bytes())["target"]
+        request = build_request(args, root, target)
+        request.update(describe_previous(args, round_path))
+    request_path = round_path / review_common.REQUEST_FILE
+    if request_path.exists():
+        raise RequestError("この回の依頼は、公開済みです")
+
+    request["submission"] = submission(args.backend, root, review_id, round_number)
     try:
-        review_id, review_dir = _create_review_dir(
-            project_root / ".temp" / "forge" / "review"
+        round_path.mkdir(parents=True, exist_ok=True)
+        (round_path / review_common.SIGNAL_FILE).write_text(
+            SIGNAL.format(guide=guide, request=request_path), encoding="utf-8"
         )
-        review_common.publish_json(review_dir / review_common.REQUEST_FILE, request)
-        (review_dir / str(FIRST_ROUND)).mkdir()
-    except OSError as exc:
-        # 作りかけの <review_id>/ を残す理由は無い。入力ファイルは削除しない
-        if review_dir is not None:
-            shutil.rmtree(review_dir, ignore_errors=True)
-        return review_common.error(f"ファイルを操作できません: {exc}")
-
-    review_common.emit({"review_id": review_id, "round_number": FIRST_ROUND})
-    return 0
+        review_common.publish_json(request_path, request)
+    except OSError:
+        if created is not None:
+            shutil.rmtree(created, ignore_errors=True)
+        raise
+    for used in (
+        args.target_file,
+        args.scope_file,
+        args.focus_file,
+        args.rejected_file,
+        args.questions_file,
+    ):
+        if used is not None:
+            Path(used).unlink()
+    return {
+        "review_id": review_id,
+        "round_number": round_number,
+        "review_dir": str(round_path.parent),
+        "request_path": str(request_path),
+        "signal_path": str(round_path / review_common.SIGNAL_FILE),
+    }
 
 
 def build_parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("project_root")
-    parser.add_argument("--paths", nargs="+", action=_TargetAction, dest="targets")
+    parser.add_argument("--backend", required=True, choices=("claude", "codex"))
+    parser.add_argument("--guide", required=True)
+    parser.add_argument("--target-file")
+    parser.add_argument("--level", choices=tuple(LOOK_FOR), default="critical")
     parser.add_argument("--reference-ids", nargs="+", action="extend")
     parser.add_argument("--focus-file")
     parser.add_argument("--scope-file")
+    parser.add_argument("--review-id")
+    parser.add_argument("--round-number", type=int)
+    parser.add_argument("--fixed", nargs="+", type=int, default=[])
+    parser.add_argument("--left", nargs="+", type=int, default=[])
+    parser.add_argument("--rejected-file")
+    parser.add_argument("--questions-file")
     return parser
 
 
 def run_cli(argv=None):
-    args = build_parser().parse_args(argv)
-    return cmd_publish(args)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if (args.review_id is None) != (args.round_number is None):
+        parser.error("--review-id と --round-number は、一緒に渡してください")
+    if (args.review_id is None) != (args.target_file is not None):
+        parser.error("--target-file は、最初の依頼で、そのときだけ渡してください")
+    root = Path(args.project_root).resolve()
+    if not root.is_dir():
+        return review_common.error(f"プロジェクトルートがありません: {root}")
+    try:
+        review_common.emit(publish(args, root))
+    except (RequestError, OSError, ValueError) as exc:
+        return review_common.error(str(exc))
+    return 0
 
 
 if __name__ == "__main__":

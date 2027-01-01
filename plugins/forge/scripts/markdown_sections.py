@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Markdown 文書の見出しと節の範囲を求める共通部品。
 
-複数の script が同じ見出しの判定を使うため、ここに置く（`review/append_result.py` の
-重大度カタログの節の照合と、`doc_backend/locate_resolved_ids.py` の識別子の節の位置の特定）。
+複数の script が同じ見出しの判定を使うため、ここに置く（`doc_backend/locate_resolved_ids.py` の
+識別子の節の位置の特定と、要件・設計・計画の対応を求める `plan/trace_links.py` など）。
 見出しの行末の文書検索の識別子の判定も、ここに 1 つだけ置く（参照の title の記入と、要件・設計・計画の
 対応を求める処理も使う）。本文に直接書かれた識別子（直書き）の判定も、ここに 1 つだけ置く（要件・設計・計画の
 対応を求める処理と、実装の必読の収集が使う）。
@@ -123,18 +123,6 @@ def leaves(found):
             section.start < other.start < section.end for other in found[position + 1 :]
         )
     ]
-
-
-def outermost(found):
-    """節の並びから、先に現れた節の内側にある節を除いて返す。"""
-    result = []
-    covered_until = -1
-    for section in found:
-        if section.start < covered_until:
-            continue
-        result.append(section)
-        covered_until = section.end
-    return result
 
 
 def frontmatter_end(lines):

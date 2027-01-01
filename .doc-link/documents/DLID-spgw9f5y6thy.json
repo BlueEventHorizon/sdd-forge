@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-spgw9f5y6thy",
-  "indexed_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
+  "indexed_hash": "6829d11eb89bb594dc97d228668165d14d094eed694de3efe245d65bab46f9ac",
   "last_check": {
     "result": "success"
   },
@@ -158,22 +158,22 @@
       "section_id": "DLID-4deh3fzhm9x1"
     },
     {
-      "content_hash": "33172e158ec9a924791d41c585dda0c4dd16ec9a62d7cf23e436d584cc840f04",
+      "content_hash": "5af56a65c5094e9863ea0366fd191b5fb9cef222f06eb81b71b0291a2e5b415d",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-xye42s3bmpb8"
-    },
-    {
-      "content_hash": "49d55bc72261c627e488aece3f47bb69138870c2358dbee1bea885b0fecc13c4",
-      "heading": "code レビュー基準",
-      "position": 0,
-      "section_id": "DLID-txgrjrgwkxrs"
     },
     {
       "content_hash": "5d6eb2f714aeddf1e6f1fa0d32e36d0ed3f175c0809001f1bca956155d5ef728",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-5jxvea20ckbt"
+    },
+    {
+      "content_hash": "6f33aa51dd7eec0fefba5001374d05dfb5f649db02fcbd9a2748a88800225642",
+      "heading": "code レビュー基準",
+      "position": 0,
+      "section_id": "DLID-txgrjrgwkxrs"
     }
   ]
 }

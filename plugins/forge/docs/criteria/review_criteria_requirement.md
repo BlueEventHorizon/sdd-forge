@@ -41,37 +41,37 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 
 ## 3. 判定ルール DLID-rq073b3srn5w
 
-| 所見                                                                  | 評価                                                                                                                                                                                            |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 規範に違反している                                                    | `valid` とする。修正を責任を持って実行できるか (副作用が限定的か) は `fix_confident` で述べる                                                                                                   |
-| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | `valid` とする。`reason` に、当たる規定が無いことと、何がなぜ問題かを書く ([review_priorities_spec.md §4][DLID-87csh9eqpyq5])。severity は [review_priorities_spec.md §2.5][dl-wkj9ww] から選ぶ |
-| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | `invalid` とする                                                                                                                                                                                |
-| 対象を読んでも判断が難しく、人間の判断が要る                          | `valid` とし、`confidence` と `fix_confident` を低い側で述べる。本体が提示して採否を得る                                                                                                        |
+| 指摘                                                                  | 扱い                                                                                                                                                                                       |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 規範に違反している                                                    | 指摘として扱う。直し方に確信がある (副作用が限定的) なら直し、無ければ利用者に示して採否を得る                                                                                             |
+| 当たる規定がどの規範文書にも無いが、指す問題が対象に実在する          | 指摘として扱う。根拠に、当たる規定が無いことと、何がなぜ問題かを書く ([review_priorities_spec.md §4][DLID-87csh9eqpyq5])。severity は [review_priorities_spec.md §2.5][dl-wkj9ww] から選ぶ |
+| false positive / グレーゾーン許容範囲内 (principles の許容範囲に該当) | 退ける                                                                                                                                                                                     |
+| 対象を読んでも判断が難しく、人間の判断が要る                          | 直さず、利用者に示して採否を得る                                                                                                                                                           |
 
-[review-priorities-spec]: ../review_priorities_spec.md "ec5d191dc8ed DLID-dcec6pr177c9"
-[DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "a1b2fcb88eb4 DLID-87csh9eqpyq5"
-[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "a073fbb7b403 DLID-dg3kght5a0w7"
-[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "db9312ab8c76 DLID-f90s4ys839cy"
+[review-priorities-spec]: ../review_priorities_spec.md "41b7cf0ba5d1 DLID-dcec6pr177c9"
+[DLID-87csh9eqpyq5]: ../review_priorities_spec.md#4-当たる規定が無い問題の扱い-dlid-87csh9eqpyq5 "1d29dfa7f5b1 DLID-87csh9eqpyq5"
+[DLID-dg3kght5a0w7]: ../review_priorities_spec.md#23-重大度カタログ文書参照-dlid-dg3kght5a0w7 "1a8dd3458677 DLID-dg3kght5a0w7"
+[DLID-f90s4ys839cy]: ../review_priorities_spec.md#22-severity-の-sot-は委譲先-principles-mandatory-dlid-f90s4ys839cy "a88344f04b20 DLID-f90s4ys839cy"
 [requirement-principles-spec]: ../requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
-[requirement-format]: ../requirement_format.md "011343110145 DLID-c13gr4qbk4vm"
-[spec-priorities-spec]: ../spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
+[requirement-format]: ../requirement_format.md "d30784564967 DLID-c13gr4qbk4vm"
+[spec-priorities-spec]: ../spec_priorities_spec.md "09368fa450b8 DLID-f9ny9e932trv"
 [DLID-2sm20c4wkebx]: ../spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
 [DLID-5qwy79z8q3p1]: ../spec_priorities_spec.md#4-典型的な倒錯パターン-dlid-5qwy79z8q3p1 "b7d3a8ea6fcd DLID-5qwy79z8q3p1"
-[additive-development-spec]: ../additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
-[DLID-rx6fnkscmxnf]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
-[DLID-7mman45bq4r2]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
+[additive-development-spec]: ../additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
+[DLID-rx6fnkscmxnf]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "8898b4c2a479 DLID-rx6fnkscmxnf"
+[DLID-7mman45bq4r2]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"
 [frontmatter-format]: ../frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"
 [DLID-t8x7fvx8m2b7]: ../frontmatter_format.md#2-doc_status文書のライフサイクル状態マーカー-dlid-t8x7fvx8m2b7 "57491e78478a DLID-t8x7fvx8m2b7"
-[document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
+[document-style-guide]: ../document_style_guide.md "de48ae911e3b DLID-c59znr7b8f56"
 [DLID-66d72jzybx1j]: ../document_style_guide.md#5-文書参照記法-mandatory-dlid-66d72jzybx1j "9aa9a4092f87 DLID-66d72jzybx1j"
 [DLID-a6s8swg9v5g4]: ../spec_design_boundary_spec.md#2-判断基準-dlid-a6s8swg9v5g4 "a6fd9b590f2f DLID-a6s8swg9v5g4"
 [DLID-hfsjyr16jnhr]: ../spec_design_boundary_spec.md#3-カテゴリ別ガイド-dlid-hfsjyr16jnhr "b57e8d1d6ebc DLID-hfsjyr16jnhr"
 [DLID-vnhcmf5afb17]: ../spec_design_boundary_spec.md#5-グレーゾーン許容範囲-dlid-vnhcmf5afb17 "b22ddb5599a1 DLID-vnhcmf5afb17"
 [DLID-01xd440jn190]: ../document_style_guide.md#8-関連文書セクションを置かない-dlid-01xd440jn190 "4234acf7962e DLID-01xd440jn190"
 [DLID-dgkks0jxv46c]: ../document_style_guide.md#9-用語-dlid-dgkks0jxv46c "280cac5b3104 DLID-dgkks0jxv46c"
-[DLID-bqrt4frqaxj4]: ../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4 "b5cc0fa7972a DLID-bqrt4frqaxj4"
-[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "2fea502a0ee2 dl-wkj9ww"
+[DLID-bqrt4frqaxj4]: ../review_priorities_spec.md#24-重大度カタログ用語-dlid-bqrt4frqaxj4 "de2fb18fca2f DLID-bqrt4frqaxj4"
+[dl-wkj9ww]: ../review_priorities_spec.md#25-重大度カタログ該当なし-mandatory-dl-wkj9ww "b44bbd30b145 dl-wkj9ww"
 [DLID-zxhcbgbna01e]: ../requirement_format.md#追加-feature-用-frontmatter-dlid-zxhcbgbna01e "56b65c33ea91 DLID-zxhcbgbna01e"
 [DLID-29nvbbd9e3rm]: ../requirement_format.md#追加-feature-用-frontmatter-dlid-29nvbbd9e3rm "7915c2706546 DLID-29nvbbd9e3rm"
-[DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "7f0f24702cd5 DLID-g8682pfvd8mq"
+[DLID-g8682pfvd8mq]: ../review_priorities_spec.md#53-複数-sot-間の優先順位-dlid-g8682pfvd8mq "77af97064f69 DLID-g8682pfvd8mq"

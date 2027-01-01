@@ -108,4 +108,4 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 
 該当なし。
 
-[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

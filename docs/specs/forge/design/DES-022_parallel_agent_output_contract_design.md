@@ -40,7 +40,7 @@ Agent A と Agent B が同時に同一ファイルを更新すると、最後に
 
 書き込み系 agent（start-implement の executor agent 等）が**担当範囲の成果物を編集すること自体は本契約の対象ではない**。その安全性は、担当範囲の分離・対象を絞った起動・指摘と無関係なリファクタリングの禁止・構文検証が担う（[Claude Code 作成ガイド][authoring-guide]「カスタム Agent」）。分離の方法は、当該スキルの要件が定める（[REQ-001 並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）。並列起動する場合も、担当範囲が分離されていれば複数 agent が同一リソースを触らないため、§2.1 の競合は成立しない。
 
-1 回の処理の間だけ存在するデータ（review の依頼・所見・評価、agent へ渡す入力）も、本契約の対象ではない。識別値だけを渡し、script が書いた JSON のパスを読む型は [forge_agent_data_exchange_rules.md][forge-agent-data-exchange-rules] が定める。書き手は script であり agent は共有リソースへ直接書かない。並列に起動する agent へ渡す入力も、識別値ごとに別の置き場が与えられ、agent は読むだけなので、§2.1 の競合は成立しない。
+1 回の処理の間だけ存在するデータ（agent へ渡す入力など）も、本契約の対象ではない。識別値だけを渡し、script が書いた JSON のパスを読む型は [forge_agent_data_exchange_rules.md][forge-agent-data-exchange-rules] が定める。書き手は script であり agent は共有リソースへ直接書かない。並列に起動する agent へ渡す入力も、識別値ごとに別の置き場が与えられ、agent は読むだけなので、§2.1 の競合は成立しない。
 
 ### 3.1 基本原則 DLID-vqfns5n02w3z
 
@@ -144,7 +144,7 @@ Claude Code の Agent 環境ではファイルロック（`flock` 等）の信�
 | 5 | 結果の受け渡しに中間ファイル・セッションディレクトリを使っていないか                 |
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [DLID-jh3wrycz00ap]: DES-013_context_gathering_design.md#2-タスク一覧-dlid-jh3wrycz00ap "3546796c9735 DLID-jh3wrycz00ap"
 [DLID-1t4eyat3jpvp]: ../requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"

@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Claude Code プラグインのマーケットプレイスリポジトリ。forge を格納・配布する。
 
-- **forge** (v0.2.2) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビューは交換可能なバックエンドで実行し、現在の唯一の候補は外部依存を持たない `agent-review`（`review` / `agent-review`）
+- **forge** (v0.2.2) — ドキュメントライフサイクルツール。要件定義・設計・計画書の作成、コード・文書レビュー、自動修正に対応。レビュー（`review`）は、常駐レビュアー（文脈を保って続けて使う、別の AI の会話）に依頼する。使う AI は Claude Code か Codex
 
 > 上記の版数は `.version-config.yaml` が CLAUDE.md を同期対象として宣言している箇所であり、`/forge:update-version` が機械的に書き換える。手で消したり書式を変えたりしない（`lint/lint_version_sync_drift.py` が検査する）。
 
@@ -173,7 +173,7 @@ git -C <実体パス> show main:<契約を定める SKILL.md やスクリプト>
 - 解釈と作業状態が矛盾したら勝手に判断せず確認
 - 事実報告（reopen した / PR 出した 等）を新規依頼と取り違えない
 
-<!-- FORGE_ONBOARDING_START hash=d134ac021b26 -->
+<!-- FORGE_ONBOARDING_START hash=ea3b8d4c22ea -->
 
 > このブロックは forge の onboarding スキルが生成する。手で編集しない（次回実行で上書きされる）。
 > `${CLAUDE_PLUGIN_ROOT}` は forge プラグインの配置先を指すプレースホルダであり、この文脈では実パスに解決されない。実体を読むには onboarding スキルを起動する。
@@ -232,7 +232,7 @@ git -C <実体パス> show main:<契約を定める SKILL.md やスクリプト>
 - **実装・文書改編に着手する前に `/forge:query-forge-rules`・`/forge:query-db-rules` で関連する原則・ルールを特定して読む**（スキル経由の作業は各スキルの調査 Phase がこれを担う。会話直の作業でも省略しない）
 - **ルールはルール文書管理**: コンテキスト肥大化防止のため、CLAUDE.md にルールを詰め込まないことを推奨する
 - **一般の作業で CHANGELOG.md・version 関連ファイルを編集しない**。リリースコミットでまとめて更新（`/forge:update-version` を使う）
-- **作業ディレクトリ等の消えるべき一時物は `.gitignore` に入れない**。残存が `git status` に untracked として出ることで異常を検知できる
+- **`.temp/` の外に作る、消えるべき一時物（作業ディレクトリ等）は `.gitignore` に入れない**。`.temp/` は一時ファイルの置き場であり、`.gitignore` に入れる。その外の一時物は、残存が `git status` に untracked として出ることで異常を検知できる
 - セマンティック検索とは、字句の一致ではなく意味に基づいて文書を選ぶ検索であり、実現手段（ベクトル類似度か LLM による読解か）は問わない
 - query-db-xxx SKILL はセマンティック検索であり、ワード一致検索（grep）ではない。**取りこぼしを出さないこと（false negative 厳禁）を規約として検索する**ため、意味的に近い文書を広く拾って返す。最終的に何を読むかは、何を求めて検索したかを知っている検索の実行主体が判断する
 - **forge plugin の script は、対応する SKILL.md が明示的に「直接呼び出す」と指示しているもの以外は直接実行しない**

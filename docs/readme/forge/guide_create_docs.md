@@ -25,7 +25,7 @@ What is collected differs by skill. start-design identifies the requirements doc
 
 After document creation, the following steps execute sequentially:
 
-1. `/forge:review --files {created document} --auto` — AI review + auto-fix
+1. `/forge:review --target "{created document}" --auto` — AI review + auto-fix
 2. `/forge:update-db-specs` — search-index update
 3. `/anvil:commit` — commit/push confirmation
 
@@ -165,7 +165,7 @@ Extract tasks from design documents and create a JSON plan.
 3. Read the documents and search for related existing specs
 4. Devise the implementation strategy (strategy approval)
 5. Check for existing plan (update mode)
-6. Create/update plan (task extraction → granularity check → ID assignment)
+6. Create/update plan (task extraction → your approval of the task breakdown and the estimated number of agents → ID assignment → write)
 7. Completion flow (review → search-index update → commit)
 
 ### Task Granularity Criteria

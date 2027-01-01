@@ -71,8 +71,8 @@ claude --plugin-dir ./plugins/forge
 SKILL.md から呼び出されるスクリプトは、Claude セッションを介さずに直接実行して動作確認できる。
 
 ```bash
-# レビュー対象の自動検出
-python3 plugins/forge/skills/review/scripts/resolve_targets.py --mode diff
+# レビューの対象を伝える文
+python3 plugins/forge/skills/review/scripts/resolve_target.py --project-root . --output .temp/target.txt
 
 # ディレクトリスキャン（メタデータ JSON 出力）
 python3 plugins/forge/scripts/doc_structure/classify_dirs.py [プロジェクトルート]

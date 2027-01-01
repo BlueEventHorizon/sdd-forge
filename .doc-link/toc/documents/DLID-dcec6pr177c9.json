@@ -1,40 +1,38 @@
 {
-  "applied_hash": "ec5d191dc8eda557ec8107962e8a6187781e0910c00579b5e37ce9d1a568b228",
-  "content_hash": "ec5d191dc8eda557ec8107962e8a6187781e0910c00579b5e37ce9d1a568b228",
+  "applied_hash": "41b7cf0ba5d1a919baa8e99656a13746466ddd00cfc5578c2ae9e0ef4d98bf41",
+  "content_hash": "41b7cf0ba5d1a919baa8e99656a13746466ddd00cfc5578c2ae9e0ef4d98bf41",
   "doc_link_id": "DLID-dcec6pr177c9",
   "keywords": [
     "レビュー優先度",
-    "P1",
-    "P2",
-    "P3",
+    "priority",
     "severity",
     "重大度カタログ",
+    "P1 P2 P3",
     "review_criteria",
-    "priority",
+    "除外規定",
+    "principles",
     "グレーゾーン",
-    "SSOT参照"
+    "SoT"
   ],
-  "purpose": "レビューが検出する観点の優先度体系（P1/P2/P3）と、severity の SoT・重大度カタログ・当たる規定が無い問題の扱い・review_criteria_*.md の固定 3 セクション構造を定義する基底ポリシー。",
+  "purpose": "レビュー観点の優先度体系（P1/P2/P3）と、severity・グレーゾーンの判断の所在を定義し、start-implement のレビューと各 review_criteria_*.md が必ず参照する基底ポリシーとする。",
   "summary": [
-    "優先度の定義: P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化",
-    "priority（観点の出所）と severity（修正緊急度）は独立した二軸であること",
-    "severity の SoT は委譲先 principles の重大度カタログで、evaluator が basis とともに評価へ転記する",
-    "重大度カタログ（文書参照）と重大度カタログ（用語）の違反区分と severity",
-    "重大度カタログ（該当なし）: カタログに当たる区分が無い場合の severity の割り当て",
-    "除外規定: P2・P3 の対象外、固有 perspective の追加禁止、妥当とする前の比例性確認",
-    "criteria は severity とグレーゾーン判定を持たず、principles に全委譲する",
-    "失効した棄却理由に基づく所見の除外（ADR を根拠にするときの確認と DLID の記録）",
-    "当たる規定が無い問題も、対象に実在すれば所見にして valid とする",
-    "review_criteria_*.md の固定 3 セクション構造（SSOT参照・チェック順・判定ルール）と雛形"
+    "観点は P1（ルール合致）・P2（矛盾・齟齬）・P3（不要な複雑化）の 3 つで、criteria は固有 perspective を持たない",
+    "priority（観点の出所）と severity（修正の緊急度）は独立した二軸",
+    "severity の SoT は委譲先 principles の重大度カタログで、criteria は severity もグレーゾーン判定も持たない",
+    "文書参照と用語の重大度カタログを本文書が保持し、カタログに当たる区分が無い場合の severity も定める",
+    "P2 は不足・欠落の検出を対象外とし、P3 は主観評価を対象外とする",
+    "scope_proportionality_spec.md の 2 類型に該当する指摘は、採る前に 3 点チェックを確認する",
+    "ADR を根拠にする場合は棄却理由の前提が今も成立するかを確かめ、退けたときは決定の節の識別子を記録する",
+    "当たる規定が無くても、対象に実在する問題は指摘として扱う",
+    "review_criteria_*.md は SSOT参照・チェック順・判定ルールの固定 3 セクション構造を持つ"
   ],
   "tasks": [
-    "review_criteria_*.md の新規作成・改訂",
-    "/forge:review の reviewer・evaluator の判定手順の設計・変更",
-    "所見の severity の決定と評価への転記",
-    "重大度カタログの追加・改訂",
-    "当たる規定が無い問題の所見・評価の判断",
-    "ADR を根拠にした所見の取捨の判断",
-    "レビュー観点の追加可否の検討"
+    "レビューで指摘の priority と severity を決める",
+    "review_criteria_*.md を作成・改訂する",
+    "文書参照や用語の違反に重大度を割り当てる",
+    "当たる規定が無い問題の指摘を扱う",
+    "指摘を採るか退けるかを判断する",
+    "ADR を根拠に指摘する、または指摘を退ける"
   ],
   "title": "レビュー優先度仕様"
 }

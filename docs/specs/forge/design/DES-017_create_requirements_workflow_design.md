@@ -188,7 +188,7 @@ Figma MCP 経由でデザインファイルから要件とデザイントーク�
 - コンテキスト収集（モードに適した方式）
 - 要件作成の全手順（「要件定義書を書く直前の決定」を行う位置を含む）
 - 品質確認
-- AI レビュー（`/forge:review --files {作成ファイルパス} --auto`）
+- AI レビュー（`/forge:review --target {作成ファイルパス} --auto`）
 - ToC 更新（`/forge:update-db-specs`）
 - commit 確認（`/anvil:commit`。ここまでの完了処理は DLID-cebcwgcfajye）
 
@@ -211,4 +211,4 @@ SKILL.md への参照・戻りは不要。
 | `plugins/forge/docs/requirement_format.md`                                                  | 要件定義書テンプレート         |
 | `plugins/forge/docs/spec_design_boundary_spec.md`                                           | 要件/設計の境界ガイド          |
 
-[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "011343110145 DLID-c13gr4qbk4vm"
+[requirement-format]: ../../../../plugins/forge/docs/requirement_format.md "d30784564967 DLID-c13gr4qbk4vm"

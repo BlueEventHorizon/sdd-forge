@@ -2,20 +2,22 @@
 """consult brief の要旨と推奨案を、consult topic ごとの独立した記録として書く。
 
 review から委譲された consult が、1 つの consult topic の consult brief を作り終えたときに呼ぶ。
-置き場は評価 JSON のパスの親ディレクトリである。評価 JSON の中身は読まず、パスは置き場の基準に
-だけ使う。記録のファイル名は ``consult_brief_{通し番号}.json`` で、通し番号は置き場にある既存の
+置き場は、渡されたディレクトリそのもの（レビューの置き場）であり、レビューの終わりに
+一緒に消える。記録のファイル名は ``consult_brief_{通し番号}.json`` で、通し番号は置き場にある既存の
 記録の最大の番号に 1 を足した値（無ければ ``1``）を、本 script が採る。
 
-記録は ``review_id``・``round_number``・``sequence``（通し番号）・``finding_ids``（昇順・重複なし）・
-``summary``・``recommendation`` を持つ。``summary`` と ``recommendation`` は、渡された本文のファイルを
-UTF-8 で読んだ内容を、生成・要約・改変せずに入れる。
+記録は ``review_id``・``finding_ids``・``sequence``（通し番号）・``summary``・``recommendation`` を持つ。
+``finding_ids`` は所見の識別子の文字列で、重複を除き、渡された順を保つ。文字列として並べ替えると
+``F16-10`` が ``F16-2`` の前に来るため、並べ替えない。``summary`` と ``recommendation`` は、渡された本文の
+ファイルを UTF-8 で読んだ内容を、生成・要約・改変せずに入れる。
 
 一時ファイルへ書いてから、記録のファイル名へハードリンクして公開する。ハードリンクは同じ名前が
 既にあると失敗するので、先に作られた記録を上書きしない。採番から公開までの間に同じ名前が作られた
 ときは、通し番号を 1 進めて公開をやり直す。成功したときだけ、受け渡し本文の 2 つのファイルを削除する。
 失敗したときは、記録も一時ファイルも残さず、受け渡し本文も変えない。
 
-本 script は REQ-017 の FNC-014・NFR-002・NFR-005 の実装（DES-078 §5.2 M-07、§6.2〜§6.5）である。
+本 script は REQ-045「採否を利用者に聞くときに渡すもの」の記録の実装
+（DES-101「採否を聞くときに渡すもの」）である。
 
 ## 終了コード
 
@@ -26,7 +28,7 @@ UTF-8 で読んだ内容を、生成・要約・改変せずに入れる。
 | 2    | 引数を受理できない（``argparse``）                                            |
 
 Usage:
-    python3 record_review_brief.py EVALUATION_JSON_PATH REVIEW_ID ROUND_NUMBER \\
+    python3 record_review_brief.py RECORD_DIR --review-id ID \\
         --finding-ids ID [ID ...] --summary-file PATH --recommendation-file PATH
 """
 
@@ -53,19 +55,11 @@ def fail(*messages):
     return 1
 
 
-def parse_positive_int(text):
-    """``1`` 以上の整数を表す文字列なら整数を返す。そうでなければ ``None``。"""
-    if not re.fullmatch(r"[0-9]+", text):
-        return None
-    value = int(text)
-    return value if value >= 1 else None
-
-
 def argument_errors(args):
-    """引数だけから分かる誤りを、理由の一覧で返す。無ければ空配列。"""
+    """引数の誤りを、理由の一覧で返す。無ければ空配列。"""
     errors = []
     for label, value in (
-        ("評価JSON のパス", args.evaluation_path),
+        ("記録の置き場", args.record_dir),
         ("--summary-file", args.summary_file),
         ("--recommendation-file", args.recommendation_file),
     ):
@@ -73,13 +67,12 @@ def argument_errors(args):
             errors.append(f"{label} は絶対パスで渡してください: {value}")
         elif not Path(value).exists():
             errors.append(f"{label} が実在しません: {value}")
-    if parse_positive_int(args.round_number) is None:
-        errors.append(
-            f"round_number は 1 以上の整数で渡してください: {args.round_number}"
-        )
-    bad = [v for v in args.finding_ids if parse_positive_int(v) is None]
-    if bad:
-        errors.append(f"--finding-ids は正の整数で渡してください: {', '.join(bad)}")
+    if Path(args.record_dir).is_file():
+        errors.append(f"記録の置き場がディレクトリではありません: {args.record_dir}")
+    if not args.review_id.strip():
+        errors.append("--review-id が空です")
+    if not all(v.strip() for v in args.finding_ids):
+        errors.append("--finding-ids に空の識別子があります")
     return errors
 
 
@@ -130,9 +123,8 @@ def publish(directory, sequence, build_record):
 
 def build_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("evaluation_path")
-    parser.add_argument("review_id")
-    parser.add_argument("round_number")
+    parser.add_argument("record_dir")
+    parser.add_argument("--review-id", dest="review_id", required=True)
     parser.add_argument("--finding-ids", dest="finding_ids", nargs="+", required=True)
     parser.add_argument("--summary-file", dest="summary_file", required=True)
     parser.add_argument(
@@ -148,13 +140,8 @@ def run_cli(argv=None):
     if errors:
         return fail(*errors)
 
-    directory = Path(args.evaluation_path).parent
-    if not directory.is_dir():
-        return fail(
-            f"置き場（評価JSON のパスの親ディレクトリ）がありません: {directory}"
-        )
-
-    finding_ids = sorted({int(v) for v in args.finding_ids})
+    directory = Path(args.record_dir)
+    finding_ids = list(dict.fromkeys(args.finding_ids))
     summary, problem = read_text(args.summary_file, "--summary-file")
     if problem:
         return fail(problem)
@@ -167,9 +154,8 @@ def run_cli(argv=None):
     def build_record(sequence):
         return {
             "review_id": args.review_id,
-            "round_number": int(args.round_number),
-            "sequence": sequence,
             "finding_ids": finding_ids,
+            "sequence": sequence,
             "summary": summary,
             "recommendation": recommendation,
         }
@@ -179,7 +165,7 @@ def run_cli(argv=None):
     except OSError as exc:
         return fail(f"記録を公開できません: {exc}")
 
-    # 公開済みの記録は取り消さない。残った本文は、次の consult topic が上書きしてよい（DES-078 §6.2）
+    # 公開済みの記録は取り消さない。残った本文は、次の consult topic が上書きしてよい
     for path in (args.summary_file, args.recommendation_file):
         try:
             Path(path).unlink(missing_ok=True)

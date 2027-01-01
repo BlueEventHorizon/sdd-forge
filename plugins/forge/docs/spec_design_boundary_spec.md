@@ -193,5 +193,5 @@ ADR には**設計そのものを転記しない**。決定を理解するのに
 [adr-principles-spec]: adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [adr-usage-spec]: adr_usage_spec.md "d52646ffb9f8 DLID-m77gjek2tw2b"
 [DLID-2sm20c4wkebx]: spec_priorities_spec.md#3-主目的にしてはいけないもの-critical-dlid-2sm20c4wkebx "0b30c2a0cfcb DLID-2sm20c4wkebx"
-[DLID-rx6fnkscmxnf]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "7e02540cad74 DLID-rx6fnkscmxnf"
+[DLID-rx6fnkscmxnf]: additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "8898b4c2a479 DLID-rx6fnkscmxnf"
 [dl-yrgrx8]: design_method.md#24-要件の参照-dl-yrgrx8 "2c6f48ad8b9a dl-yrgrx8"

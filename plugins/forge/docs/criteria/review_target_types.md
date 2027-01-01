@@ -4,7 +4,7 @@ doc_link_id: DLID-4wshmhbcgynm
 
 # レビュー対象の種別と読む文書 DLID-a3nc5ac2jq91
 
-reviewer と evaluator が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
+`/forge:start-implement` のレビューが、対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
 
 target 種別は **code / requirement / design / plan / uxui** の 5 つである。ADR は design として扱う。
 
@@ -14,7 +14,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ### 1.1 設定を引く DLID-fd8jqdv4tr8y
 
-対象の全件のパスを、`resolve_review_docs.py` に 1 回で渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は reviewer・evaluator の定義が持つ）。script は対象ごとに、設定が宣言する doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）を引き、下記 1.2 の表のとおりに種別と読む文書を返す。標準出力の JSON の `errors` があるときは設定を引けていないので、種別を決めずに、レビューを続けず止まる（値で区別しないエラーとして終える）。
+対象の全件のパスを、`resolve_review_docs.py` に 1 回で渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は `/forge:start-implement` の SKILL.md が持つ）。script は対象ごとに、設定が宣言する doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）を引き、下記 1.2 の表のとおりに種別と読む文書を返す。標準出力の JSON の `errors` があるときは設定を引けていないので、種別を決めずに、レビューを続けず止まる。
 
 ### 1.2 返った値から種別を決める DLID-ntdb48nbbkf3
 
@@ -46,7 +46,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ## 3. 種別ごとに上乗せする文書 DLID-y7ny461sst3j
 
-「プロジェクト固有」の欄は、依頼の `reference_ids` が DLID で運ぶ文書・セクションのうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
+「プロジェクト固有」の欄は、レビューする側が集めたプロジェクトの規範・仕様のうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
 
 ### 3.1 code（ソースコード） DLID-8vpdyxy3p22b
 
@@ -93,26 +93,26 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 | プロジェクト固有 | デザインシステム・HIG 準拠規約                                                                    |
 | 突き合わせ対象   | 対象ファイル内部 / 関連要件定義書・設計書                                                         |
 
-[review-criteria-generic]: review_criteria_generic.md "2e3ab0dd1998 DLID-wm7t1emetwbx"
-[review-priorities-spec]: ../review_priorities_spec.md "ec5d191dc8ed DLID-dcec6pr177c9"
+[review-criteria-generic]: review_criteria_generic.md "be4b6c77343a DLID-wm7t1emetwbx"
+[review-priorities-spec]: ../review_priorities_spec.md "41b7cf0ba5d1 DLID-dcec6pr177c9"
 [scope-proportionality-spec]: ../scope_proportionality_spec.md "ccd49091a498 DLID-s1dhhaprgf1r"
 [error-classification-spec]: ../error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
-[review-criteria-code]: review_criteria_code.md "eb4e2d5fcd69 DLID-spgw9f5y6thy"
+[review-criteria-code]: review_criteria_code.md "6829d11eb89b DLID-spgw9f5y6thy"
 [deterministic-generation-spec]: ../deterministic_generation_spec.md "75383cc8c6d8 DLID-tm2m7nv23dqd"
-[forge-anti-patterns]: ../forge_anti_patterns.md "ef954894853d DLID-wkh7nt1wrds7"
-[review-criteria-requirement]: review_criteria_requirement.md "d90fe29507da DLID-4zxqtf2m3x6t"
+[forge-anti-patterns]: ../forge_anti_patterns.md "0936cad4044c DLID-wkh7nt1wrds7"
+[review-criteria-requirement]: review_criteria_requirement.md "ecfb895640f0 DLID-4zxqtf2m3x6t"
 [requirement-principles-spec]: ../requirement_principles_spec.md "aabb7dbf5c73 DLID-8y2jh2y06761"
-[requirement-format]: ../requirement_format.md "011343110145 DLID-c13gr4qbk4vm"
+[requirement-format]: ../requirement_format.md "d30784564967 DLID-c13gr4qbk4vm"
 [spec-design-boundary-spec]: ../spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
-[spec-priorities-spec]: ../spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
-[additive-development-spec]: ../additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
+[spec-priorities-spec]: ../spec_priorities_spec.md "09368fa450b8 DLID-f9ny9e932trv"
+[additive-development-spec]: ../additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
 [frontmatter-format]: ../frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"
-[document-style-guide]: ../document_style_guide.md "394f9b3256e1 DLID-c59znr7b8f56"
-[review-criteria-design]: review_criteria_design.md "27abc2e6555c DLID-0zyw4hj937y9"
+[document-style-guide]: ../document_style_guide.md "de48ae911e3b DLID-c59znr7b8f56"
+[review-criteria-design]: review_criteria_design.md "06257386944d DLID-0zyw4hj937y9"
 [design-principles-spec]: ../design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [design-method]: ../design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
-[adr-format]: ../adr_format.md "f0d84a75ea43 DLID-ns59za8fens1"
+[adr-format]: ../adr_format.md "ea122514e390 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
-[review-criteria-plan]: review_criteria_plan.md "dcd73598e453 DLID-31c3mp46a5p2"
-[plan-principles-spec]: ../plan_principles_spec.md "bb0fbf72cd1d DLID-t8jcg5jkb5mj"
-[review-criteria-uxui]: review_criteria_uxui.md "2c2844e1e1ca DLID-e9tn4760zpw5"
+[review-criteria-plan]: review_criteria_plan.md "2cf7bcafc97f DLID-31c3mp46a5p2"
+[plan-principles-spec]: ../plan_principles_spec.md "0b5aae5b57ed DLID-t8jcg5jkb5mj"
+[review-criteria-uxui]: review_criteria_uxui.md "00a7ab49d192 DLID-e9tn4760zpw5"

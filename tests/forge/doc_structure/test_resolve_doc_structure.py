@@ -1737,7 +1737,7 @@ specs:
 
 
 class TestMatchPathCli(unittest.TestCase):
-    """--match-path（DES-084 §6.8）。"""
+    """--match-path（DES-088 §6.3「宣言の種別の照合」）。"""
 
     SCRIPT = os.path.join(
         REPO_ROOT,

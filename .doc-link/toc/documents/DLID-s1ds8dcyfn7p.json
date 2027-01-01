@@ -1,9 +1,9 @@
 {
-  "applied_hash": "fa9a36d7e0c6d3580809ed2ef43bdb15cb72035e2b440a9e64cae554a0a8dff5",
-  "content_hash": "fa9a36d7e0c6d3580809ed2ef43bdb15cb72035e2b440a9e64cae554a0a8dff5",
+  "applied_hash": "f6286d4e4a71e26db6014b32c90bb1083e1daa5eb720ca1d8496a150fb060ad5",
+  "content_hash": "f6286d4e4a71e26db6014b32c90bb1083e1daa5eb720ca1d8496a150fb060ad5",
   "doc_link_id": "DLID-s1ds8dcyfn7p",
   "keywords": [
-    "オーケストレータ",
+    "オーケストレータパターン",
     "コンテキスト収集",
     "start-design",
     "start-plan",
@@ -11,24 +11,25 @@
     "query-db-specs",
     "query-db-rules",
     "既存コード収集 agent",
-    "return value",
-    "セッションディレクトリ"
+    "セッションディレクトリ",
+    "return value"
   ],
-  "purpose": "start-design / start-plan / start-requirements の 3 スキルをオーケストレータパターンで構成し、共通のコンテキスト収集フレームワークを定める設計書。",
+  "purpose": "start-design / start-plan / start-requirements の 3 スキルを review スキルと同じオーケストレータパターンで構成し、共通のコンテキスト収集フレームワークを定める設計書",
   "summary": [
-    "オーケストレータ構造と、文書検索・既存コード収集・文書作成・AIレビュー・後処理の責務分担",
-    "文書作成はメインコンテキストで行い、文書検索は Agent を挟まず query-db-specs / query-db-rules を直接呼ぶ",
-    "既存コードの探索は汎用 Agent にインライン prompt で指示し、return value で受け取る",
-    "収集の失敗や検索未実施では後続へ進まず利用者に報告し、結果 0 件は正しい結果として扱う",
-    "start-design、start-plan、start-requirements の各フェーズ構成とコンテキスト収集の適用マトリクス",
-    "start-requirements の interactive モードでは既存コード収集 agent を使わず、reverse-engineering で使う",
-    "create-* スキルはセッションディレクトリを使用しないという設計判断とその理由"
+    "3 スキルの SKILL.md をオーケストレータとし、前提確認・進行管理・ユーザー対話・文書作成をメインコンテキストで実行する責務分担",
+    "文書検索は /forge:query-db-specs / /forge:query-db-rules を直接呼び、既存コードの探索は汎用 Agent が Grep / Glob で行う",
+    "収集結果はセッションディレクトリを使わず main AI コンテキストに保持し、読む範囲は /forge:resolve-db-ids で得る",
+    "既存コード収集 agent はインライン prompt で自己完結させ、return value を markdown の bullet list で返す",
+    "検索・agent の失敗や検索未実施では後続へ進まず利用者に報告し、0 件は正しい結果として進む。収集結果は Progress Reporting 規約で表示する",
+    "start-design・start-plan・start-requirements それぞれの入力の収集、フェーズ構成、コンテキスト収集の適用マトリクス",
+    "start-requirements のモード別（interactive / reverse-engineering / from-figma）の検索の方針と、interactive で既存コード収集 agent を使わない設計判断"
   ],
   "tasks": [
-    "start-design / start-plan / start-requirements の SKILL.md を作成・変更する",
-    "create-* スキルのコンテキスト収集の手順を設計・変更する",
-    "既存コード収集 agent の prompt テンプレートを作成する",
-    "文書検索や収集 agent の失敗時の扱いを確認する"
+    "start-design / start-plan / start-requirements の SKILL.md を設計・改修する",
+    "create 系スキルのコンテキスト収集の手順や適用マトリクスを変更する",
+    "文書検索や既存コード収集が失敗した場合の扱いを確認・変更する",
+    "オーケストレータと Agent の責務分担を検討する",
+    "create 系スキルでセッションディレクトリを使うかどうかを判断する"
   ],
   "title": "DES-010 create-* スキル オーケストレータ化設計書"
 }

@@ -112,16 +112,28 @@ No arguments.
 
 ### Wizard Flow
 
-1. **Skill selection**: Choose by number
+1. **Skill selection**: Choose from the list
 2. **Argument builder**: Interactive prompts for the selected skill
 3. **Command confirmation**: Show the built command and confirm execution
 
 ```
-1. review              : Review code & documents
-2. start-uxui-design   : Generate design tokens & UI component specs
-3. start-requirements  : Create requirements documents
-4. start-design        : Create design documents
-5. start-plan          : Create implementation plans
-6. start-implement     : Execute tasks from a plan
-7. setup               : Initial setup
+Available forge skills:
+
+  review                            : Show code & documents to another AI, then check and fix its findings
+  consult                           : Talk things through with you: a summary and a recommendation per point
+  start-requirements                : Create requirements documents (3 modes)
+  start-design                      : Create design documents, review and fix, then commit
+  start-plan                        : Create implementation plans, review and fix, then commit
+  start-implement                   : Implement tasks from a plan, review, and update the plan
+  start-uxui-design                 : Create design tokens & UI visual specs
+  create-requirements-from-plan-mode: Turn a plan-mode Markdown plan into a requirements document
+  merge-specs                       : Resolve discrepancies between two spec directories (base / additional)
+  onboarding                        : Read forge's foundation documents and copy the norm block into CLAUDE.md (with your approval)
+  query-db-rules                    : Search the project's rule documents
+  query-db-specs                    : Search the project's specification documents
+  update-db-rules                   : Update the index of rule documents
+  update-db-specs                   : Update the index of specification documents
+  setup-doc-structure               : Generate .doc_structure.yaml interactively
+  setup-version-config              : Generate .version-config.yaml interactively
+  update-version                    : Bump versions in bulk and update the CHANGELOG
 ```

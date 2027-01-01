@@ -186,6 +186,31 @@ class InspectPlanTest(unittest.TestCase):
         )
         self.assertEqual(len(plan_inspection.inspect_plan(plan)), 3)
 
+    def test_cycle_through_a_group_is_reported(self):
+        """グループの途中のメンバーが、そのグループを待つ外のタスクを待つと、どちらも始められない。"""
+        tasks = [
+            make_task("TASK-001"),
+            make_task("TASK-002", depends_on=["TASK-001"]),
+            make_task("TASK-003", depends_on=["TASK-002"]),
+        ]
+        tasks[0]["group_id"] = "GROUP-001 (1/2)"
+        tasks[2]["group_id"] = "GROUP-001 (2/2)"
+        result = plan_inspection.inspect_plan(make_plan(tasks))
+        self.assertEqual(len(result), 1)
+        for word in ("循環", "GROUP-001", "TASK-002"):
+            self.assertIn(word, result[0])
+
+    def test_one_way_dependency_between_groups_is_accepted(self):
+        tasks = [
+            make_task("TASK-001"),
+            make_task("TASK-002", depends_on=["TASK-001"]),
+            make_task("TASK-003", depends_on=["TASK-001", "TASK-002"]),
+            make_task("TASK-004", depends_on=["TASK-003"]),
+        ]
+        for index, task in enumerate(tasks):
+            task["group_id"] = f"GROUP-00{index // 2 + 1} ({index % 2 + 1}/2)"
+        self.assertEqual(plan_inspection.inspect_plan(make_plan(tasks)), [])
+
     def test_on_group_complete_on_non_final_member_is_reported(self):
         """ビルドの確認はグループの最後のタスクに置く。途中のメンバーへの指定は拒否する。"""
         tasks = [

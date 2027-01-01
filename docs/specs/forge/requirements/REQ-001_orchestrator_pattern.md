@@ -22,7 +22,7 @@ forge スキルは多くの作業工程を持つ（文書収集・分析・実�
 - `start-plan` — 文書検索を query スキルへ、レビューを `review` へ、Skill ツールで委譲する。実装戦略の策定は委譲せず、オーケストレータが行う。策定した主体が、戦略の根拠（読んだ文書とコード、気づいた食い違い）を持ったまま、利用者の承認とタスクの抽出を行うためである
 - `start-implement` — Agent ツールでカスタム / 汎用 Agent へ委譲し、結果を return value で収集する
 - `start-requirements` — ワークフロー文書側から query スキル・Agent へ委譲する
-- `review` — 依頼を組み立てて reviewer・evaluator（カスタム Agent）を起動し、返った所見と評価を吟味して、修正・終端判断まで進める
+- `review` — 常駐レビュアー（文脈を保って続けて使う、別の AI の会話）に依頼し、返った所見を自分で確かめて、修正・再レビュー・終わりの判断まで進める
 
 ---
 
@@ -81,7 +81,7 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 
 文書生成系オーケストレーター（start-requirements, start-design, start-plan）は成果物作成後に以下の完了処理を実行する。
 
-1. `/forge:review --files {差分ファイル} --auto` — AIレビュー+自動修正（対象はオーケストレーターが作成・変更したファイルのみ）
+1. `/forge:review --target {差分ファイル} --auto` — AIレビュー+自動修正（対象はオーケストレーターが作成・変更したファイルのみ）
 2. `/forge:update-db-specs` — ToC 更新
 3. `/anvil:commit` — commit/push 確認
 
@@ -105,13 +105,14 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 
 | スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                       |
 | ---------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| review                                         | 済み               | reviewer・evaluator が script 経由で書いた所見と評価のパスを得て、本体が直接読み、吟味・修正する                                        |
+| review                                         | 済み               | 依頼と結果を、script が書く JSON のファイルで渡す（[REQ-045 §6.1][dl-bkxb8e]）                                                          |
 | start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（関連する文書とセクションの DLID の一覧）。agent を起動する工程は agent の return value               |
 | start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す |
 
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [DLID-z95x19p40s6p]: #オーケストレータ設計-dlid-z95x19p40s6p "054c07f8bfa3 DLID-z95x19p40s6p"
 [DLID-67va750s8sbq]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#executor-agent-の制約-dlid-67va750s8sbq "5989c255b369 DLID-67va750s8sbq"
 [DLID-a2mpk1n5sdge]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#並列実行-dlid-a2mpk1n5sdge "b6025a2bba31 DLID-a2mpk1n5sdge"
 [DLID-gvpe8h2qq3mj]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#完了後の流れ-dlid-gvpe8h2qq3mj "785c3aa10971 DLID-gvpe8h2qq3mj"
 [DLID-1t4eyat3jpvp]: #並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
+[dl-bkxb8e]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果はファイルで渡し合図だけを各-ai-の機能で出す "adf88d28f1ca dl-bkxb8e"

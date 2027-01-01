@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-ns59za8fens1",
-  "indexed_hash": "f0d84a75ea435bcdb53cb38620c0d159a87aa91bc98751d5855e5b3bfea06e68",
+  "indexed_hash": "ea122514e3903d4054f02f175d51cd9a612cf887aac62f485a19c54d17514f09",
   "last_check": {
     "result": "success"
   },
@@ -41,6 +41,18 @@
       "section_id": "DLID-px9pr1zc6138"
     },
     {
+      "content_hash": "3a33a0b7f5c900d067fa9bdec304feeeab87d7a85a73919bbd33901d28a1c912",
+      "heading": "ADR（アーキテクチャ決定記録）デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-gym9brgcd7hg"
+    },
+    {
+      "content_hash": "8bc9a4f51e8fb59289877977722a00246fe196e0809f924fe82b8f540f6d88f9",
+      "heading": "テンプレート",
+      "position": 5,
+      "section_id": "DLID-xc0qvbhjn1xv"
+    },
+    {
       "content_hash": "8d2135bc688ee68288a3c6eb5b3b2ff7c4406f26516b3ee1fe771ab3bee2ea0a",
       "heading": "ファイル命名規則",
       "position": 1,
@@ -57,18 +69,6 @@
       "heading": "スコープ欄",
       "position": 3,
       "section_id": "DLID-yjg0y180gm6b"
-    },
-    {
-      "content_hash": "eea40ec736b2503e88c6d458d607937fd2737c93d60d2fd96b24acd9468cfe29",
-      "heading": "テンプレート",
-      "position": 5,
-      "section_id": "DLID-xc0qvbhjn1xv"
-    },
-    {
-      "content_hash": "eecef7f54436184c6eb080932ee4617cac3581b45b2a12dfdeefdfb98804c6eb",
-      "heading": "ADR（アーキテクチャ決定記録）デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-gym9brgcd7hg"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-4wshmhbcgynm",
-  "indexed_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
+  "indexed_hash": "35c1c352457badba472d924a3e01230330f1ed9fed114be40d0f218fa14a1307",
   "last_check": {
     "result": "success"
   },
@@ -308,22 +308,10 @@
   ],
   "sections": [
     {
-      "content_hash": "0548c680928acf5da375576d25feb1b72fd34977fa6c090eb99c94f12507ecef",
-      "heading": "3. 種別ごとに上乗せする文書",
-      "position": 6,
-      "section_id": "DLID-y7ny461sst3j"
-    },
-    {
-      "content_hash": "3c778098b736253097ee5147068fa466aae36d1039b8a1bc5eadaad8917e2e40",
+      "content_hash": "0b8d345f8e35dcacdf47c90e1640c8b4466bc13ad4142eca43cc8ff73061b577",
       "heading": "1.1 設定を引く",
       "position": 2,
       "section_id": "DLID-fd8jqdv4tr8y"
-    },
-    {
-      "content_hash": "4314caa0f81d182c9567d7eaacc3c001ffe8782b1cb2acda25039860f60f60de",
-      "heading": "1. 種別の判定",
-      "position": 1,
-      "section_id": "DLID-btd757hrjq12"
     },
     {
       "content_hash": "4c9745b8b9f9e1db645b581265b271d6636ca77e82e7aa0bd2f29d6432a12e48",
@@ -336,12 +324,6 @@
       "heading": "3.4 plan（計画書）",
       "position": 10,
       "section_id": "DLID-0vayzdt2agj4"
-    },
-    {
-      "content_hash": "72f3f73520c1e3aca44a96cc16d3097b79bf64a7eefc4294cc77816a75ab427f",
-      "heading": "レビュー対象の種別と読む文書",
-      "position": 0,
-      "section_id": "DLID-a3nc5ac2jq91"
     },
     {
       "content_hash": "7b40ea08afb5e9954f5f6a4630f8387d4ada6b456d17dcbfacdb8deaece3b46a",
@@ -372,6 +354,24 @@
       "heading": "3.3 design（設計書・ADR）",
       "position": 9,
       "section_id": "DLID-7c120qp5qtwx"
+    },
+    {
+      "content_hash": "b6612c62c34c059662d773eaa89fab611bb24070240c05d7f245efc0570b9c16",
+      "heading": "1. 種別の判定",
+      "position": 1,
+      "section_id": "DLID-btd757hrjq12"
+    },
+    {
+      "content_hash": "cd35e246bc7a29983731d3e5297470ac958a3f7933c0bdaeb9f3e862b494c8a8",
+      "heading": "レビュー対象の種別と読む文書",
+      "position": 0,
+      "section_id": "DLID-a3nc5ac2jq91"
+    },
+    {
+      "content_hash": "ee5fb697bd667f79a77ff77657e7fada966c05766afe999ed5e288e0df0dad9d",
+      "heading": "3. 種別ごとに上乗せする文書",
+      "position": 6,
+      "section_id": "DLID-y7ny461sst3j"
     },
     {
       "content_hash": "f73cd23b161055a10ea8ab4b0beeefec21765b97ba854cb1bb1842f39e9b2e4f",

@@ -1,38 +1,38 @@
 {
-  "applied_hash": "5566292b74abd245b41ca0e8cbe4663956fb9662b272cd6cb3829b04dcb52f34",
-  "content_hash": "5566292b74abd245b41ca0e8cbe4663956fb9662b272cd6cb3829b04dcb52f34",
+  "applied_hash": "e2156b2c3431ec0d5cab1557deae6b9a06ba3b0697fb6c70c68fbcb7babed0da",
+  "content_hash": "e2156b2c3431ec0d5cab1557deae6b9a06ba3b0697fb6c70c68fbcb7babed0da",
   "doc_link_id": "DLID-ct64b13ee182",
   "keywords": [
-    "オーケストレータパターン",
-    "God-Skill",
+    "オーケストレータ",
+    "God-Skill 問題",
     "委譲",
     "並列実行",
     "return value",
-    "自己完結型",
+    "自己完結性",
+    "共通完了処理フロー",
     "query スキル",
-    "完了処理フロー",
     "start-implement",
-    "AskUserQuestion"
+    "引数解釈"
   ],
-  "purpose": "forge の user-invocable スキルをオーケストレータとして設計し、作業の委譲・データの受け渡し・完了処理の要件を定め、単一コンテキスト実行による God-Skill 問題を防ぐ",
+  "purpose": "forge の user-invocable スキルをオーケストレータとして設計するための要件を定め、単一コンテキストで全工程を実行する God-Skill 問題を避ける",
   "summary": [
-    "背景の God-Skill 問題（コンテキスト消費・追従精度の低下・並列処理の不可・圧縮による消失）と、start-design・start-plan・start-implement・start-requirements・review の委譲構造",
-    "オーケストレータは進行管理・判断分岐・ユーザー対話を担い、詳細な作業は別のスキルや Agent に委譲する。文書検索は query スキルを Skill ツールで直接呼ぶ",
-    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に配置する",
-    "独立した調査・実行工程は並列実行できる構造にし、agent の結果は return value で受け渡して中間ファイルの競合書き込みを防ぐ",
-    "1 回の処理の間だけ存在するデータは識別値を渡して script が書いた JSON を読む。プロンプトには本文を貼らず構造化引数だけを渡す",
-    "文書フォーマットは性質で選定し、計画書は JSON、要件定義書と設計書は Markdown とする",
-    "文書生成系オーケストレータの共通完了処理は /forge:review --files {差分ファイル} --auto、/forge:update-db-specs、/anvil:commit の順に実行する",
-    "ユーザー入力の解釈は AI が直接行い、引数解析用スクリプトは作らず、不足や曖昧さは AskUserQuestion で補完する"
+    "God-Skill 問題（コンテキスト消費、追従精度の低下、並列処理の不可、コンテキスト圧縮による消失）という背景と、委譲の構造を採る適用対象スキル",
+    "オーケストレータは進行管理・判断分岐・ユーザー対話を担い、詳細な作業は別のスキルや Agent に委譲し、文書検索は Agent を挟まず query スキルへ委譲する",
+    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に配置する。特定スキル専用の観点定義は例外",
+    "独立した工程を並列実行できる構造にし、結果は agent の return value で受け渡して共有リソースや中間ファイルを使わない（例外あり）",
+    "文書フォーマットは性質に応じ、機械処理する計画書は JSON、要件定義書や設計書は Markdown を選ぶ",
+    "文書生成系オーケストレーターの共通完了処理フロー（/forge:review --files の --auto 実行、/forge:update-db-specs、/anvil:commit）",
+    "ユーザー入力の解釈は AI が直接行い、引数解析用スクリプトは作らず、スクリプトは YAML/JSON の処理に限定する",
+    "review や start-* 系スキルごとのオーケストレータ化の状況とデータの受け渡し方法の一覧"
   ],
   "tasks": [
-    "forge の user-invocable スキルの新規設計・改修",
-    "スキルから query スキル・汎用 Agent・カスタム Agent への委譲の設計",
-    "agent との結果・データの受け渡し方法や並列実行の設計",
-    "agent に渡す参照文書（ガイド・フォーマット定義）の作成と配置",
-    "forge が生成・管理する文書のフォーマット選定",
-    "文書生成系オーケストレータの完了処理の実装",
-    "スキルのコマンド引数などユーザー入力の解釈の設計"
+    "forge の user-invocable スキルをオーケストレータとして新規設計・改修する",
+    "スキルの作業を別のスキルや Agent へ委譲する構成を決める",
+    "agent 間のデータ受け渡し方法や並列実行の構造を設計する",
+    "agent に渡す参照文書を作成・配置する",
+    "forge が生成する文書のフォーマットを JSON か Markdown か選定する",
+    "文書生成系オーケストレーターの完了処理を実装する",
+    "ユーザー入力や引数の解釈方法を決める"
   ],
   "title": "REQ-001 オーケストレータパターン要件"
 }

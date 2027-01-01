@@ -432,7 +432,7 @@ forge のテストは doc-link の内部判断に依存させない。**索引�
 - 外部依存: doc-link の `query-docs` と `resolve-dlid` は、結果を標準出力にだけ返し、ファイルへ書く手段を持たない。そのため SKILL が、返った値を `format_link_result.py`・`locate_resolved_ids.py` の標準入力へ書き写す（§3.3・§4.5）。doc-link が結果をファイルで返すようになったら、パスを受け渡す形へ改める。
 
 [adr-093]: ../../remove-doc-backend-switching/adr/ADR-093_remove_doc_backend_switching.md "7f377b4e5238 DLID-n5fcf1vc0fks"
-[des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "98b8dc077eaf DLID-6m16v4qqxjf4"
+[des-061]: ../../forge/design/DES-061_forge_settings_file_design.md "f5bb0efd64a1 DLID-6m16v4qqxjf4"
 [error-classification-spec]: ../../../../plugins/forge/docs/error_classification_spec.md "1682df41eccc DLID-5ykqs19cdbks"
 [DLID-0yq52qcna3hd]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#後方互換性-dlid-0yq52qcna3hd "68c955dce814 DLID-0yq52qcna3hd"
 [DLID-0ahk58mz1602]: ../requirements/REQ-014_doc_link_search_wrapper_spec.md#update-の実行-dlid-0ahk58mz1602 "d44dce0f626b DLID-0ahk58mz1602"

@@ -147,7 +147,7 @@ doc_link_id: dl-tx0hp5
 - 依頼と結果は、レビューが終わった後も CrossTalk の履歴に残る。新しい常駐レビュアーも、前のやりとりを読める
 - CrossTalk に接続し直すと、登録が外れる。実験では、元の宛名に復帰すると、履歴を失わずに続けられた
 
-[dl-eptaeh]: ../../review-split-execution/adr/ADR-095_review_split_execution.md#1-大きな対象の-review-をパスとディレクトリで割った持ち分に分けて実行する-dl-eptaeh "70cf00a36bdc dl-eptaeh"
+[dl-eptaeh]: ../../review-split-execution/adr/ADR-095_review_split_execution.md#1-大きな対象の-review-も対象を分けず1-つの常駐レビュアーに全体を任せる-dl-eptaeh "17f141a0922b dl-eptaeh"
 [dl-xwzmpw]: ../requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる "a86151dff975 dl-xwzmpw"
 [dl-tt9vj7]: ../requirements/REQ-045_resident_reviewer_spec.md#52-返す所見を致命的なものに絞る "e7184fb5a617 dl-tt9vj7"
 [dl-373faf]: ../requirements/REQ-045_resident_reviewer_spec.md#71-レビュー本体が実物と照合して採否を決める "cbe1f66b7592 dl-373faf"

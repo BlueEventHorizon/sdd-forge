@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-vyz6fzhdfk3a",
-  "indexed_hash": "b01e28e71dfbb4a824e45e3cacc26f39ba1e7c94f6ab4162d6349bf353b76a5d",
+  "indexed_hash": "c883f58f06c04a82b34519cb6649bdaca84f341fa351c282a1ed18e78e6b2816",
   "last_check": {
     "result": "success"
   },
@@ -13,7 +13,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "document",
-      "position": 1,
+      "position": 0,
       "recorded_path": "DES-077_agenda_display_design.md",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -26,7 +26,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 3,
+      "position": 2,
       "recorded_path": "DES-077_agenda_display_design.md#31a-重大度は絵文字ではなくパステル配色--テキストラベルで表す-dlid-h3hyw6q2h0k3",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -39,7 +39,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 4,
+      "position": 3,
       "recorded_path": "DES-077_agenda_display_design.md#3-テンプレートの構造-dlid-gmcgrtf5m2js",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -52,7 +52,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 5,
+      "position": 4,
       "recorded_path": "DES-077_agenda_display_design.md#33-状態欄の導出独立フィールドを持たない-dlid-s0h8dynx7kf8",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -65,7 +65,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 6,
+      "position": 5,
       "recorded_path": "DES-077_agenda_display_design.md#42-採用方式-世代番号の比較による全体再読み込み-dlid-s8t7ab2se581",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -78,7 +78,7 @@
         "scope": "docs/specs/consult/agenda/design"
       },
       "kind": "section",
-      "position": 7,
+      "position": 6,
       "recorded_path": "DES-077_agenda_display_design.md#5-テスト設計-dlid-ps0be4pzpnf0",
       "source_section_id": null,
       "target_doc_id": "DLID-8s8p9ah1hyry",
@@ -91,7 +91,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "document",
-      "position": 16,
+      "position": 15,
       "recorded_path": "../requirements/REQ-019_agenda_record.md",
       "source_section_id": null,
       "target_doc_id": "DLID-0868m80sm7hy",
@@ -104,59 +104,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 10,
-      "recorded_path": "../requirements/REQ-019_agenda_record.md#個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct",
-      "source_section_id": null,
-      "target_doc_id": "DLID-0868m80sm7hy",
-      "target_section_id": "DLID-5x3m6k1g1tct"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-        "result": "match",
-        "scope": "docs/specs/consult/agenda/requirements"
-      },
-      "kind": "section",
-      "position": 11,
-      "recorded_path": "../requirements/REQ-019_agenda_record.md#呼び出し側からの受け取り方-dlid-w1fwjdysx0yb",
-      "source_section_id": null,
-      "target_doc_id": "DLID-0868m80sm7hy",
-      "target_section_id": "DLID-w1fwjdysx0yb"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-        "result": "match",
-        "scope": "docs/specs/consult/agenda/requirements"
-      },
-      "kind": "section",
-      "position": 14,
-      "recorded_path": "../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2",
-      "source_section_id": null,
-      "target_doc_id": "DLID-0868m80sm7hy",
-      "target_section_id": "DLID-stbrje0y3bn2"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-        "result": "match",
-        "scope": "docs/specs/consult/agenda/requirements"
-      },
-      "kind": "section",
-      "position": 15,
-      "recorded_path": "../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn",
-      "source_section_id": null,
-      "target_doc_id": "DLID-0868m80sm7hy",
-      "target_section_id": "DLID-y6qky6vadxwn"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
-        "result": "match",
-        "scope": "docs/specs/consult/agenda/requirements"
-      },
-      "kind": "section",
-      "position": 2,
+      "position": 1,
       "recorded_path": "../requirements/REQ-019_agenda_record.md#ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g",
       "source_section_id": null,
       "target_doc_id": "DLID-0868m80sm7hy",
@@ -169,11 +117,63 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 9,
+      "position": 10,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md#呼び出し側からの受け取り方-dlid-w1fwjdysx0yb",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-w1fwjdysx0yb"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 13,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-stbrje0y3bn2"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 14,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-y6qky6vadxwn"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 8,
       "recorded_path": "../requirements/REQ-019_agenda_record.md#変更情報の保持-dlid-xztk84b3dz1y",
       "source_section_id": null,
       "target_doc_id": "DLID-0868m80sm7hy",
       "target_section_id": "DLID-xztk84b3dz1y"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/agenda/requirements/REQ-019_agenda_record.md",
+        "result": "match",
+        "scope": "docs/specs/consult/agenda/requirements"
+      },
+      "kind": "section",
+      "position": 9,
+      "recorded_path": "../requirements/REQ-019_agenda_record.md#個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0868m80sm7hy",
+      "target_section_id": "DLID-5x3m6k1g1tct"
     },
     {
       "check": {
@@ -182,7 +182,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 12,
+      "position": 11,
       "recorded_path": "../requirements/REQ-021_agenda_display.md#変更箇所の可視化-dlid-8tpfwph5wzfj",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
@@ -195,7 +195,7 @@
         "scope": "docs/specs/consult/agenda/requirements"
       },
       "kind": "section",
-      "position": 13,
+      "position": 12,
       "recorded_path": "../requirements/REQ-021_agenda_display.md#提示と記録の一致-dlid-kr6q98nabe64",
       "source_section_id": null,
       "target_doc_id": "DLID-hsj370z603x4",
@@ -208,7 +208,7 @@
         "scope": "docs/specs/consult/design"
       },
       "kind": "section",
-      "position": 8,
+      "position": 7,
       "recorded_path": "../../design/DES-078_consult_dialogue_flow_design.md#8-未確定事項-dlid-3px7cfx6a0ne",
       "source_section_id": null,
       "target_doc_id": "DLID-s3cjh3q3c0vc",
@@ -216,16 +216,16 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "found_path": "docs/specs/resident-reviewer/design/DES-101_resident_reviewer_design.md",
         "result": "match",
-        "scope": "docs/specs/forge/design"
+        "scope": "docs/specs/resident-reviewer/design"
       },
       "kind": "section",
-      "position": 0,
-      "recorded_path": "../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my",
+      "position": 16,
+      "recorded_path": "../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの",
       "source_section_id": null,
-      "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": "DLID-p668xr30n7my"
+      "target_doc_id": "dl-1m1mgs",
+      "target_section_id": "dl-bxh8bp"
     }
   ],
   "sections": [
@@ -254,12 +254,6 @@
       "section_id": "DLID-f8rj3w7wjrzr"
     },
     {
-      "content_hash": "2bcf4b3c82c492ac1e61de3cea834546557cbe5490243d118a5becb92279faab",
-      "heading": "DES-075 agenda 機構 設計書",
-      "position": 0,
-      "section_id": "DLID-3zd2m1y0wq5m"
-    },
-    {
       "content_hash": "2dcfb36900baa7afe3961fa211ef165eb274ba913a03ce58cb557f8905bd5a86",
       "heading": "6.2 正常系のコマンド・関数呼び出し順序",
       "position": 16,
@@ -276,6 +270,12 @@
       "heading": "直前の更新の一意性（`last_changed_fields`）",
       "position": 7,
       "section_id": "DLID-2zcdhf2gg9tx"
+    },
+    {
+      "content_hash": "5fa7db4a22dd1fb9816fdb4bf4bef38bd999e4354ef796caf419be452ac90150",
+      "heading": "3. モジュール設計",
+      "position": 3,
+      "section_id": "DLID-ce5w7w9xbz9p"
     },
     {
       "content_hash": "6755fd9de51e8b3e10bf3c1f81d55b1af6ade57dd34a67d60773e4a2eda4eb06",
@@ -314,6 +314,12 @@
       "section_id": "DLID-t0rx0x4p1spy"
     },
     {
+      "content_hash": "8b85cdd49111cc8863d3ab98372850d2198daa746206c99e45d0e97814d089d3",
+      "heading": "3.2 クラス図",
+      "position": 5,
+      "section_id": "DLID-c9ves6s5g96q"
+    },
+    {
       "content_hash": "aba6439690af7704f5606a1bf7ce2f46ed3e8a35edd6fc95fac2ae666c8960bc",
       "heading": "10. AI 生成量の要件の充足の測定方法",
       "position": 22,
@@ -332,10 +338,10 @@
       "section_id": "DLID-58fjknx8x76s"
     },
     {
-      "content_hash": "ba6ab7c7e9811cab5a4c51295bd08706742a085d7e787078b2030131bbbe1466",
-      "heading": "3. モジュール設計",
-      "position": 3,
-      "section_id": "DLID-ce5w7w9xbz9p"
+      "content_hash": "b7cef8d0c5ac147ebf040083b42ee1cc7089b27a9091f6d16667230eb6d03235",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-asm2r76v348f"
     },
     {
       "content_hash": "bfe41ecf483e467930b0ebb4670c814581c89fa7c6259a2159779f5753831847",
@@ -356,16 +362,10 @@
       "section_id": "DLID-x5ctrr7x5rx0"
     },
     {
-      "content_hash": "e570d362d4dd203a5af39ba5b07d2837e8ea36e40e8cb795e734b1da351cb51e",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-asm2r76v348f"
-    },
-    {
-      "content_hash": "fbf34dbebdc1a59b0bfd8f242d74fa61b64e4ff04cbae3b26734051c58aaf845",
-      "heading": "3.2 クラス図",
-      "position": 5,
-      "section_id": "DLID-c9ves6s5g96q"
+      "content_hash": "e88759c7dd2a8b933f7562493aad32a446f167918294200a74643843a3db9f57",
+      "heading": "DES-075 agenda 機構 設計書",
+      "position": 0,
+      "section_id": "DLID-3zd2m1y0wq5m"
     },
     {
       "content_hash": "ffbd5e1272786be8f695b8f9549a4adcbc5edafb2841867635525e270a656b50",

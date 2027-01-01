@@ -368,5 +368,5 @@ sequenceDiagram
 [DLID-kr6q98nabe64]: ../requirements/REQ-021_agenda_display.md#提示と記録の一致-dlid-kr6q98nabe64 "597bd81b281f DLID-kr6q98nabe64"
 [DLID-stbrje0y3bn2]: ../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2 "b5f6193cb974 DLID-stbrje0y3bn2"
 [DLID-y6qky6vadxwn]: ../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn "fcba995ba6fd DLID-y6qky6vadxwn"
-[req-019]: ../requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
-[dl-bxh8bp]: ../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの
+[req-019]: ../requirements/REQ-019_agenda_record.md "cbe7d8ae3ed5 DLID-0868m80sm7hy"
+[dl-bxh8bp]: ../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの "3349af658482 dl-bxh8bp"

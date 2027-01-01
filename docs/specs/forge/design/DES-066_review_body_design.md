@@ -59,4 +59,4 @@ flowchart LR
 | 同上                      | `--base-branch` で渡した起点で列挙されること。不在・空の起点では自分で解決せず `error` になること。`--branch` 以外で渡されたら `error` になること                                                   |
 | `analyze_branch_point.py` | 候補が分岐点の新しい順に並ぶこと。feature から派生したブランチで、派生元が先頭に来ること。対象のブランチ自身を候補に含めないこと                                                                    |
 
-[des-101]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md
+[des-101]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md "23319fd298a3 dl-1m1mgs"

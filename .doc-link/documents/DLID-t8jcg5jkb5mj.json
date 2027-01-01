@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-t8jcg5jkb5mj",
-  "indexed_hash": "119077cea8cf0b9ad1d266a6324fd3881dc69c216e843c1d459af0fbb0da9322",
+  "indexed_hash": "0b5aae5b57edd7072ba2c6ba7d08f7b5d4d0c4ec4abfe8a4e61692b3f514af57",
   "last_check": {
     "result": "success"
   },
@@ -85,12 +85,6 @@
       "section_id": "DLID-cw91n937zpya"
     },
     {
-      "content_hash": "0bc49dd8be9dafdc576eeb5f36d11b6833662a68b4e80573cbf363842b0e1514",
-      "heading": "必読のフィールドの仕様",
-      "position": 8,
-      "section_id": "DLID-j3d40t180zkp"
-    },
-    {
       "content_hash": "0fb384af058f22db8c06c2324fec14dfef057560af42cfe1a089723e3cb85f31",
       "heading": "受け入れ基準・テスト",
       "position": 36,
@@ -113,6 +107,12 @@
       "heading": "タスクID と優先度",
       "position": 2,
       "section_id": "DLID-mdkq79c4qd6p"
+    },
+    {
+      "content_hash": "37d8b2ecc40ad2a4dc639bb9309d50ff4b520e8960797a4be5a6f54122997571",
+      "heading": "必読のフィールドの仕様",
+      "position": 8,
+      "section_id": "DLID-j3d40t180zkp"
     },
     {
       "content_hash": "44e5e535b1107761fa728f20edf043fe2786e7b99e5b14ba0c85dec9261391af",
@@ -173,12 +173,6 @@
       "heading": "グループ化の判定基準",
       "position": 10,
       "section_id": "DLID-rj1h8g63x5wv"
-    },
-    {
-      "content_hash": "85361d934e0130fd2df9a9f9b3920be8d544224e3da50d9619afd814b242bcae",
-      "heading": "計画書 作成原則",
-      "position": 0,
-      "section_id": "DLID-5fpx9rxg6208"
     },
     {
       "content_hash": "92dc328274cdf26d19a62bd0a39410b7a76136eea56c33b4ae0353744ae1b679",
@@ -263,6 +257,12 @@
       "heading": "例外 (許容範囲)",
       "position": 22,
       "section_id": "DLID-q6j7b0z7126s"
+    },
+    {
+      "content_hash": "eba4290f136da83d376539390889b4303ab30a6e0f120a2ec4754011f668397f",
+      "heading": "計画書 作成原則",
+      "position": 0,
+      "section_id": "DLID-5fpx9rxg6208"
     },
     {
       "content_hash": "ed90f47b841cc80727ac7121e64b530753cc67802ee2761673a20aa73548619c",

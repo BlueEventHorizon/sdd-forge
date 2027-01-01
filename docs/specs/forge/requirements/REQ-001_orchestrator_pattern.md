@@ -109,10 +109,10 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 | start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（関連する文書とセクションの DLID の一覧）。agent を起動する工程は agent の return value               |
 | start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す |
 
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
 [DLID-z95x19p40s6p]: #オーケストレータ設計-dlid-z95x19p40s6p "054c07f8bfa3 DLID-z95x19p40s6p"
 [DLID-67va750s8sbq]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#executor-agent-の制約-dlid-67va750s8sbq "5989c255b369 DLID-67va750s8sbq"
 [DLID-a2mpk1n5sdge]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#並列実行-dlid-a2mpk1n5sdge "b6025a2bba31 DLID-a2mpk1n5sdge"
 [DLID-gvpe8h2qq3mj]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#完了後の流れ-dlid-gvpe8h2qq3mj "785c3aa10971 DLID-gvpe8h2qq3mj"
 [DLID-1t4eyat3jpvp]: #並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
-[dl-bkxb8e]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す
+[dl-bkxb8e]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す "04dec64f097b dl-bkxb8e"

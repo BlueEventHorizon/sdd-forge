@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-ckpw5c",
-  "indexed_hash": "f4fb1dee63f3e227e041979d90fcece8b21f2d2c034f81cc38dc465a8ffd76a1",
+  "indexed_hash": "7f5b2ed224e42ce8628d832a7403192cba596c28540a136544c192d32f2ef85a",
   "last_check": {
     "result": "success"
   },
@@ -13,23 +13,10 @@
         "scope": "docs/rules"
       },
       "kind": "document",
-      "position": 9,
+      "position": 3,
       "recorded_path": "../../../rules/forge_agent_data_exchange_rules.md",
       "source_section_id": null,
       "target_doc_id": "DLID-7zh3q09p2acs",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/agent-review/requirements/REQ-016_agent_review_backend.md",
-        "result": "match",
-        "scope": "docs/specs/agent-review/requirements"
-      },
-      "kind": "document",
-      "position": 2,
-      "recorded_path": "../../agent-review/requirements/REQ-016_agent_review_backend.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-3bmft1apetsm",
       "target_section_id": null
     },
     {
@@ -39,23 +26,10 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "document",
-      "position": 7,
+      "position": 2,
       "recorded_path": "../../consult/requirements/REQ-017_consult_skill.md",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/forge/requirements/REQ-001_orchestrator_pattern.md",
-        "result": "match",
-        "scope": "docs/specs/forge/requirements"
-      },
-      "kind": "document",
-      "position": 8,
-      "recorded_path": "../../forge/requirements/REQ-001_orchestrator_pattern.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-ct64b13ee182",
       "target_section_id": null
     },
     {
@@ -82,58 +56,6 @@
       "recorded_path": "../glossary/REQ-046_resident_reviewer_glossary.md",
       "source_section_id": null,
       "target_doc_id": "dl-7x4xrm",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review-result-publication/requirements/REQ-040_review_result_publication.md",
-        "result": "match",
-        "scope": "docs/specs/review-result-publication/requirements"
-      },
-      "kind": "document",
-      "position": 6,
-      "recorded_path": "../../review-result-publication/requirements/REQ-040_review_result_publication.md",
-      "source_section_id": null,
-      "target_doc_id": "dl-tmj7zb",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-026_evaluator_perspective.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "document",
-      "position": 3,
-      "recorded_path": "../../review/requirements/REQ-026_evaluator_perspective.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-p1v5z5mme4tw",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-027_reviewer.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "document",
-      "position": 4,
-      "recorded_path": "../../review/requirements/REQ-027_reviewer.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-y42g1frxwkf5",
-      "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "document",
-      "position": 5,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
       "target_section_id": null
     }
   ],
@@ -175,28 +97,10 @@
       "section_id": "dl-rfgza7"
     },
     {
-      "content_hash": "2cf6e3567aa8f0325fc018e54245eeb2a7701679be48b5ed1979d30010ba2044",
-      "heading": "6. 所見の受け渡し",
-      "position": 13,
-      "section_id": "dl-5y1t91"
-    },
-    {
       "content_hash": "2f303941e81f2e85342c9c929cddc3eb14e9756486b92c17c01d3d4f9fc9faaa",
       "heading": "4.4 計画書ができるまで使い続ける",
       "position": 8,
       "section_id": "dl-4rtn4g"
-    },
-    {
-      "content_hash": "36d5b34d9cef3261a1040b7edf9138e10066dab420bbffbf1b8caf5377a45077",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "dl-dndqbv"
-    },
-    {
-      "content_hash": "3e12a7fce3725a7b39db115ff0d31d5feae1bac893e4248e9fcf31cd8c9ec169",
-      "heading": "2. 適用範囲",
-      "position": 2,
-      "section_id": "dl-42t173"
     },
     {
       "content_hash": "44e3b60d641eb9644c62495e20472d5c66fbd7d6f9f5553f414bf8a9ee6b09b0",
@@ -217,10 +121,10 @@
       "section_id": "dl-tttfpz"
     },
     {
-      "content_hash": "5f58958111790045208c84ce870ec82c68f062b58783fd8d54e767a496c60262",
-      "heading": "6.2 所見と、読んだ範囲を報告する",
-      "position": 15,
-      "section_id": "dl-av42pk"
+      "content_hash": "65c1a1ae66e5e66d35b1116d35b00443e6405d970fba364ee501e9db038877ed",
+      "heading": "2. 適用範囲",
+      "position": 2,
+      "section_id": "dl-42t173"
     },
     {
       "content_hash": "747cc489e5a3199e231d96b1119209dfe99e4d00dafae3970842d74cd3acb260",
@@ -259,6 +163,12 @@
       "section_id": "dl-ajnz2n"
     },
     {
+      "content_hash": "a7abcbff73eea217646d1b27a7a46b1433238c3f311fb549ddce8b7309bad98d",
+      "heading": "6. 所見の受け渡し",
+      "position": 13,
+      "section_id": "dl-5y1t91"
+    },
+    {
       "content_hash": "a86151dff975dd9c5667e88aa28df691f5e0e9b8840daf0a1b7417df32ebb869",
       "heading": "4.2 進め方と読む範囲を任せる",
       "position": 6,
@@ -269,6 +179,18 @@
       "heading": "3. 対象システムの性質",
       "position": 3,
       "section_id": "dl-nxq562"
+    },
+    {
+      "content_hash": "c52f81629238aaf6bd37fc80fa80ba30d7cca428ae6e40fc9628d167a5dbe230",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "dl-dndqbv"
+    },
+    {
+      "content_hash": "c9af6e0ba2a025eabb3ca5cac94bc9571e6d11d8f67bbb8d3f08c6095f79096c",
+      "heading": "6.2 所見と、読んだ範囲を報告する",
+      "position": 15,
+      "section_id": "dl-av42pk"
     },
     {
       "content_hash": "cbe1f66b75923a4a96b1194cf48f9432cc628d05b80b8b48faceea301fa5aeec",
@@ -301,16 +223,16 @@
       "section_id": "dl-ej2cyd"
     },
     {
+      "content_hash": "f6f03c140ad762b94a00c49aa7e906b0aa01aeb397df8f5b93b528c80174c99a",
+      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
+      "position": 0,
+      "section_id": "dl-3tfgeg"
+    },
+    {
       "content_hash": "f7191538095f34e0f8f152ce63f29d85d13ba177a924183a1e69950cb998db41",
       "heading": "7.2 採否を利用者に聞くときに渡すもの",
       "position": 19,
       "section_id": "dl-pzgad5"
-    },
-    {
-      "content_hash": "fec1eef37de3d1192af2d7d23c1f8317d9e26e3b4d01180afa9cab30eb047d98",
-      "heading": "REQ-045 常駐レビュアーによるレビュー 要件定義書",
-      "position": 0,
-      "section_id": "dl-3tfgeg"
     }
   ]
 }

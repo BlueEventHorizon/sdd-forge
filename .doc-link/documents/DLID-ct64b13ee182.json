@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-ct64b13ee182",
-  "indexed_hash": "5566292b74abd245b41ca0e8cbe4663956fb9662b272cd6cb3829b04dcb52f34",
+  "indexed_hash": "e2156b2c3431ec0d5cab1557deae6b9a06ba3b0697fb6c70c68fbcb7babed0da",
   "last_check": {
     "result": "success"
   },
@@ -44,6 +44,19 @@
       "source_section_id": null,
       "target_doc_id": "DLID-ct64b13ee182",
       "target_section_id": "DLID-1t4eyat3jpvp"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-bkxb8e"
     },
     {
       "check": {
@@ -93,16 +106,10 @@
       "section_id": "DLID-z95x19p40s6p"
     },
     {
-      "content_hash": "284b3040f039e17625cbd51235b3532263e2b012cce6fbe337be1c78d591e17e",
+      "content_hash": "26e59a20e9615ad365fd0eef1b98ada1f20b4aa9c69e4a9317bdaf874ee170bb",
       "heading": "1. 背景",
       "position": 1,
       "section_id": "DLID-6wbsjebtgzdz"
-    },
-    {
-      "content_hash": "450b03ffe79d8f741dcbdcac188884f4962473b9b074470b13f4e9377a041f66",
-      "heading": "REQ-001 オーケストレータパターン要件",
-      "position": 0,
-      "section_id": "DLID-199njmm1vmsn"
     },
     {
       "content_hash": "5026d793247bc8468200521aa603d968874fd63bb51b9a021375b60aab37c90e",
@@ -117,6 +124,18 @@
       "section_id": "DLID-ytz307nbp2t6"
     },
     {
+      "content_hash": "6c14ca4a042221e34fd014df5c285c95e5a27c4ed7206f524b9a6771e3cad60d",
+      "heading": "3. 適用対象",
+      "position": 10,
+      "section_id": "DLID-0wz5a4q3pg07"
+    },
+    {
+      "content_hash": "79593bed74915b15ff3aa0c00e0c363d3e2a3682448f71201e047e0da3c7cede",
+      "heading": "適用対象",
+      "position": 2,
+      "section_id": "DLID-cf9v4hahqs5p"
+    },
+    {
       "content_hash": "8d0e5f6eedb71d74f1b7a42ead0c1cf4d992beac4e33b1e1333fb4d941aef32c",
       "heading": "参照文書の自己完結性",
       "position": 5,
@@ -129,6 +148,12 @@
       "section_id": "DLID-cebcwgcfajye"
     },
     {
+      "content_hash": "b2b95058caa738be4825639c52d9df2120e9d4c298510fede6ab1c67cd721984",
+      "heading": "REQ-001 オーケストレータパターン要件",
+      "position": 0,
+      "section_id": "DLID-199njmm1vmsn"
+    },
+    {
       "content_hash": "c7e9b3f78e07fa0f6678cdd291d15050af84fcca4a7d9e84e271f87d7647b629",
       "heading": "ユーザー入力の解釈は AI が行う",
       "position": 9,
@@ -139,18 +164,6 @@
       "heading": "文書フォーマットの選定基準",
       "position": 7,
       "section_id": "DLID-47mx8a943xcd"
-    },
-    {
-      "content_hash": "e86fabdc395ac58e40d905b43ea4ef735e209ee58088465d963c861e7d64117e",
-      "heading": "適用対象",
-      "position": 2,
-      "section_id": "DLID-cf9v4hahqs5p"
-    },
-    {
-      "content_hash": "f23654b4dc6f1b91daccd0160d6639c511b790991f442d5a786dbbe487574d0c",
-      "heading": "3. 適用対象",
-      "position": 10,
-      "section_id": "DLID-0wz5a4q3pg07"
     }
   ]
 }

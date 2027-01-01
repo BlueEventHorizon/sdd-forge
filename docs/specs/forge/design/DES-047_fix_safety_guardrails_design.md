@@ -109,5 +109,5 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
   - 検証がファイルを書き換えない
   - Python 検証が `__pycache__` を生成しない
 
-[dl-7v02tc]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-照合して直す
-[dl-e9rhvq]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-自分の編集を戻す
+[dl-7v02tc]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-照合して直す "a35009b58202 dl-7v02tc"
+[dl-e9rhvq]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-自分の編集を戻す "47cb2d7262da dl-e9rhvq"

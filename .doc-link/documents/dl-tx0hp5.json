@@ -118,7 +118,7 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../../review-split-execution/adr/ADR-095_review_split_execution.md#1-大きな対象の-review-をパスとディレクトリで割った持ち分に分けて実行する-dl-eptaeh",
+      "recorded_path": "../../review-split-execution/adr/ADR-095_review_split_execution.md#1-大きな対象の-review-も対象を分けず1-つの常駐レビュアーに全体を任せる-dl-eptaeh",
       "source_section_id": null,
       "target_doc_id": "dl-qfe6xx",
       "target_section_id": "dl-eptaeh"

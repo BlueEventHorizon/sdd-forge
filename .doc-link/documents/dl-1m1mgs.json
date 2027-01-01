@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-1m1mgs",
-  "indexed_hash": "81c54012929adcabc652ce5e48d7b7656b7c22298a069864a3b9b51085646075",
+  "indexed_hash": "23319fd298a3d06a16d876dc0372594f79108894a634e416f7a5b068307f7368",
   "last_check": {
     "result": "success"
   },
@@ -35,12 +35,6 @@
   ],
   "sections": [
     {
-      "content_hash": "00558b3e0d9de7c7f21641b09b2d60e153f6600b4b8b1b13a43408f777e2af2a",
-      "heading": "3.12 照合して直す",
-      "position": 27,
-      "section_id": "dl-7v02tc"
-    },
-    {
       "content_hash": "0618609ad3c09f6d77274aa7364205b5bff1e8ed18cc2ee81cf227083bb3c9fd",
       "heading": "S03 新しいレビュアーが、宛名を引き継ぐ",
       "position": 9,
@@ -51,12 +45,6 @@
       "heading": "S05 採否を利用者に聞く",
       "position": 11,
       "section_id": "dl-5npwwp"
-    },
-    {
-      "content_hash": "177932152c758bfbb0994ba04cf359f37cb574a45cb8da1e12c744fd17aca5eb",
-      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
-      "position": 0,
-      "section_id": "dl-t5fyrm"
     },
     {
       "content_hash": "2436f950183289a169fdb2b854d3a6c06c24d4b669150d950759e2bd0681a932",
@@ -71,22 +59,28 @@
       "section_id": "dl-dzsn3y"
     },
     {
+      "content_hash": "3349af6584829f63cd97576c2d71ccb6bcb17d93e32a0f294c7e5f7cc88ec7e9",
+      "heading": "3.14 採否を聞くときに渡すもの",
+      "position": 29,
+      "section_id": "dl-bxh8bp"
+    },
+    {
       "content_hash": "346841b7fc671df820b483d8eee12ce7462562744d8bb118867ed2fe8cfd5061",
       "heading": "3.7 宛名と登録",
       "position": 22,
       "section_id": "dl-wwsbyw"
     },
     {
-      "content_hash": "34c3a4412bdcc66282186bb9fcba22d534a1e5b2855695b08aef65ec69c1095e",
-      "heading": "3. 詳細設計",
-      "position": 15,
-      "section_id": "dl-pd9gf1"
-    },
-    {
       "content_hash": "363076430b5af5b5b5907379a4d19d48c2f23aeeca30e914a152d6855564ab42",
       "heading": "3.9 合図を出して待つ",
       "position": 24,
       "section_id": "dl-8k296n"
+    },
+    {
+      "content_hash": "406262ed5357c393162556e1bdf5d5d6483441a2c98f60748cf1a13243e056ff",
+      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
+      "position": 0,
+      "section_id": "dl-t5fyrm"
     },
     {
       "content_hash": "4382e89fb54e0f437ff3c2cd945e7f9078ceddb198a4bb4f0e4c777b7d891d44",
@@ -107,6 +101,24 @@
       "section_id": "dl-e9rhvq"
     },
     {
+      "content_hash": "487e79b9865085b1a9b24834b02f4a28017ba884e8de46be5e01edbed018d9b0",
+      "heading": "3. 詳細設計",
+      "position": 15,
+      "section_id": "dl-pd9gf1"
+    },
+    {
+      "content_hash": "4bed9f3a68df191ca3b62991c581e6b374019f7f131e749bc66ae4a0bf804d20",
+      "heading": "3.17 ほかの規則・スキルとの境界",
+      "position": 32,
+      "section_id": "dl-aqz28v"
+    },
+    {
+      "content_hash": "4cd54303438f3127a047fc3f3af5e547d2838d73acbd6930d4edeea664121738",
+      "heading": "3.1 手段の割り当て",
+      "position": 16,
+      "section_id": "dl-0w94z3"
+    },
+    {
       "content_hash": "5037749de706590582a0c0eb0c5ff9b8c0bcb7b41124f156e6f65155f6602632",
       "heading": "S04 所見を直して、もう一度見せる",
       "position": 10,
@@ -125,12 +137,6 @@
       "section_id": "dl-m374pc"
     },
     {
-      "content_hash": "5a81602d69f6213525e8f39822255bf1c73500f719d11b1aea37806fb70d6970",
-      "heading": "3.14 採否を聞くときに渡すもの",
-      "position": 29,
-      "section_id": "dl-bxh8bp"
-    },
-    {
       "content_hash": "5d26ea88b69d4e83185594a96bdf7101e4d47f07ca9a465630d6f4fb61bd0cbd",
       "heading": "2.1 シナリオ表",
       "position": 3,
@@ -147,12 +153,6 @@
       "heading": "2.3 クラス図",
       "position": 5,
       "section_id": "dl-wrynyw"
-    },
-    {
-      "content_hash": "74ff3a286d634237575a7974ddc94d317983f5f2490473676dd2c5d408f6fc40",
-      "heading": "4. テスト設計",
-      "position": 33,
-      "section_id": "dl-16haqf"
     },
     {
       "content_hash": "7a39fa4ac6cca8038998a132a2a9cd1d1f4ce038299405b9da7e64b94e65f482",
@@ -177,6 +177,12 @@
       "heading": "3.5 Codex の会話を確保する",
       "position": 20,
       "section_id": "dl-e1yzzv"
+    },
+    {
+      "content_hash": "a35009b582020375417813ccaf3562327bb4bc4c1f7c2ecd86ec311afb4c8e57",
+      "heading": "3.12 照合して直す",
+      "position": 27,
+      "section_id": "dl-7v02tc"
     },
     {
       "content_hash": "a5d8b74a7bee1486d209c9df750126f18235100341e90f874d0d2677276ca652",
@@ -221,22 +227,16 @@
       "section_id": "dl-1ech60"
     },
     {
-      "content_hash": "e8f3aa70bc1f2eb52f9b4f88e38e5edc07163f21cba4aa6ff9e5dcf0192ebe9a",
-      "heading": "3.17 変える規則と文書",
-      "position": 32,
-      "section_id": "dl-aqz28v"
-    },
-    {
       "content_hash": "ea3e387f39b4790ce1e5212bf665893124fab704a43d4ec6be928da61781e7f9",
       "heading": "S02 動いているレビュアーを続けて使う",
       "position": 8,
       "section_id": "dl-h0r2kj"
     },
     {
-      "content_hash": "f7015cb34e9e1aa61c4740e8991dda92f9aff340eca4fef97c647b311262eb12",
-      "heading": "3.1 手段の割り当て",
-      "position": 16,
-      "section_id": "dl-0w94z3"
+      "content_hash": "f9d8f42f758b12c5adb3fcba80f655a933866eaf3e352415bf9f65b865e3ef1b",
+      "heading": "4. テスト設計",
+      "position": 33,
+      "section_id": "dl-16haqf"
     }
   ]
 }

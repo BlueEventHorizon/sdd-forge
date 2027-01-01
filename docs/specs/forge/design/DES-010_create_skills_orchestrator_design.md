@@ -259,5 +259,5 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 [des-018]: DES-018_create_design_workflow_design.md "57b0e58f120c DLID-zfh5q9h29c8y"
 [des-019]: DES-019_create_plan_workflow_design.md "4f6b365fcf4b DLID-1585cw3yt8pa"
 [des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
-[des-022]: DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
-[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "5566292b74ab DLID-ct64b13ee182"
+[des-022]: DES-022_parallel_agent_output_contract_design.md "0aa46b42f1fd DLID-5h7wqxcknyha"
+[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "e2156b2c3431 DLID-ct64b13ee182"

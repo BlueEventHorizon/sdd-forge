@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-433459yse70c",
-  "indexed_hash": "23f35c7f940204ddae524e36662f27f46b7655d373eb4880fe1572efb0195b7f",
+  "indexed_hash": "3b7657c2af0fe7461a5c96aabd5add9cd51d1334c35896e86faf08cf0caf1e6d",
   "last_check": {
     "result": "success"
   },
@@ -13,33 +13,33 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
+      "position": 0,
+      "recorded_path": "#複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-re14qnpddq46"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
+      "position": 1,
+      "recorded_path": "#consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv",
+      "source_section_id": null,
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-1k6rwj364nkv"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
+        "result": "match",
+        "scope": "docs/specs/consult/requirements"
+      },
+      "kind": "section",
       "position": 10,
-      "recorded_path": "#決着の主体は利用者-mandatory-dlid-z9yax57g2wdd",
-      "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": "DLID-z9yax57g2wdd"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-        "result": "match",
-        "scope": "docs/specs/consult/requirements"
-      },
-      "kind": "section",
-      "position": 11,
-      "recorded_path": "#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52",
-      "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": "DLID-rdzfsgbfkw52"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-        "result": "match",
-        "scope": "docs/specs/consult/requirements"
-      },
-      "kind": "section",
-      "position": 12,
       "recorded_path": "#consult-brief-は簡潔にする-mandatory-dlid-md1rgx15594v",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -52,7 +52,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 13,
+      "position": 11,
       "recorded_path": "#中断保留対象外-mandatory-dlid-np97d3xgtxjp",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -65,7 +65,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 14,
+      "position": 12,
       "recorded_path": "#質疑応答-mandatory-dlid-wc6j9x6q1zhs",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -78,7 +78,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 15,
+      "position": 13,
       "recorded_path": "#確信度の明示-mandatory-dlid-qfn8m7scj7jw",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -91,7 +91,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 16,
+      "position": 14,
       "recorded_path": "#文脈の再掲-mandatory-dlid-92hnb6qb0wme",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -104,7 +104,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 17,
+      "position": 15,
       "recorded_path": "#consult-brief-はメインの-claude-が作る-mandatory-dlid-jepbam5b5rpm",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -117,7 +117,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 18,
+      "position": 16,
       "recorded_path": "#各-consult-topic-の直前に-consult-brief-を作り終えてから話しかける-mandatory-dlid-bb5zgbwt1518",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -131,32 +131,6 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_path": "#複数-consult-topic-の進行管理-mandatory-dlid-re14qnpddq46",
-      "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": "DLID-re14qnpddq46"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-        "result": "match",
-        "scope": "docs/specs/consult/requirements"
-      },
-      "kind": "section",
-      "position": 3,
-      "recorded_path": "#consult-topic-の受領と検証-mandatory-dlid-1k6rwj364nkv",
-      "source_section_id": null,
-      "target_doc_id": "DLID-433459yse70c",
-      "target_section_id": "DLID-1k6rwj364nkv"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
-        "result": "match",
-        "scope": "docs/specs/consult/requirements"
-      },
-      "kind": "section",
-      "position": 4,
       "recorded_path": "#判断の取得-mandatory-dlid-yjhztv8cbfgk",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -169,7 +143,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 5,
+      "position": 3,
       "recorded_path": "#consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -182,7 +156,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 6,
+      "position": 4,
       "recorded_path": "#利用者が決めていないことを実行しない-mandatory-dlid-3yrjjddg89ps",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -195,7 +169,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 7,
+      "position": 5,
       "recorded_path": "#機密情報の非提示-mandatory-dlid-mcg2thayy8d5",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -208,7 +182,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 8,
+      "position": 6,
       "recorded_path": "#consult-brief-は要旨と推奨案の-2-欄とする-mandatory-dlid-je896wq267ex",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -221,7 +195,7 @@
         "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 9,
+      "position": 7,
       "recorded_path": "#提示状態の置き場は用途ごとに-1-つとする-mandatory-dlid-3h0cxhatz7w5",
       "source_section_id": null,
       "target_doc_id": "DLID-433459yse70c",
@@ -229,29 +203,42 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
         "result": "match",
-        "scope": "docs/specs/review/requirements"
+        "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 0,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#finding-の構成-dlid-ef3qz6ph0ewg",
+      "position": 8,
+      "recorded_path": "#決着の主体は利用者-mandatory-dlid-z9yax57g2wdd",
       "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-ef3qz6ph0ewg"
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-z9yax57g2wdd"
     },
     {
       "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "found_path": "docs/specs/consult/requirements/REQ-017_consult_skill.md",
         "result": "match",
-        "scope": "docs/specs/review/requirements"
+        "scope": "docs/specs/consult/requirements"
       },
       "kind": "section",
-      "position": 1,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#evaluation-の構成-dlid-a2ppgaywcmds",
+      "position": 9,
+      "recorded_path": "#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52",
       "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "DLID-a2ppgaywcmds"
+      "target_doc_id": "DLID-433459yse70c",
+      "target_section_id": "DLID-rdzfsgbfkw52"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
+        "result": "match",
+        "scope": "docs/specs/resident-reviewer/requirements"
+      },
+      "kind": "section",
+      "position": 18,
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#72-採否を利用者に聞くときに渡すもの",
+      "source_section_id": null,
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-pzgad5"
     },
     {
       "check": {
@@ -260,7 +247,7 @@
         "scope": "plugins/forge/docs"
       },
       "kind": "section",
-      "position": 19,
+      "position": 17,
       "recorded_path": "../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1",
       "source_section_id": null,
       "target_doc_id": "DLID-f9ny9e932trv",
@@ -269,16 +256,16 @@
   ],
   "sections": [
     {
+      "content_hash": "14b75b3305779db7a764bb0f0c6f7acf669938e623f66fc191213a3b64fb5a72",
+      "heading": "6. 非機能要件",
+      "position": 24,
+      "section_id": "DLID-y7h1e1jmbans"
+    },
+    {
       "content_hash": "1ef110a9fa8aedd9d2a13e2e56f48cb3f2e03159ec01cdc4a55a27d5c5b10906",
       "heading": "1.1 対象システムの性質",
       "position": 2,
       "section_id": "DLID-80pbxdczgwkm"
-    },
-    {
-      "content_hash": "264c660fb7b836130b32910c4d4e4bd11eb321e950790348b0b55b3072756b2c",
-      "heading": "用途非依存、および review に固有の処理の分離 [MANDATORY]",
-      "position": 26,
-      "section_id": "DLID-rdzfsgbfkw52"
     },
     {
       "content_hash": "266464579c7f2a564b385f27e0eb56b8a61cb55eeacfbdf351765776fd8c008d",
@@ -287,34 +274,22 @@
       "section_id": "DLID-md1rgx15594v"
     },
     {
-      "content_hash": "273628371a7cb8b589ae0d6c12f322c2a8fbc61d634a3cd5f2c7cfc547616320",
-      "heading": "複数 consult topic の進行管理 [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-re14qnpddq46"
-    },
-    {
-      "content_hash": "299eaffd5a1fcea9cc7b071fe08ac70d1c73de522152acb305d2adbd1b0be94d",
-      "heading": "確信度の明示 [MANDATORY]",
-      "position": 12,
-      "section_id": "DLID-qfn8m7scj7jw"
-    },
-    {
-      "content_hash": "2a7a7b3bba7b2a6e3fc45c3e121c5ff24310adfb3ca841977db463e394dc0058",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-pq7a5hmw6n7r"
-    },
-    {
-      "content_hash": "2ac4d2a371d9025fb1d2eab995d751b493b5f1490779bcd2744c3a6435b3d69d",
-      "heading": "4. 前提条件",
-      "position": 7,
-      "section_id": "DLID-hk45708dm0w8"
+      "content_hash": "32c432abb0e5314ac6accb37fd4b9cddaeb77250cc5ac2e92d0d635da80ff03b",
+      "heading": "用途非依存、および review に固有の処理の分離 [MANDATORY]",
+      "position": 26,
+      "section_id": "DLID-rdzfsgbfkw52"
     },
     {
       "content_hash": "3df610fda5235f5c416f08a261bc9add181cc9a586b8c16989a5b452b0e4220e",
       "heading": "機密情報の非提示 [MANDATORY]",
       "position": 27,
       "section_id": "DLID-mcg2thayy8d5"
+    },
+    {
+      "content_hash": "44d4a36f7255496cce876de56ab34724a55519adde056d84018888d3a0964bc5",
+      "heading": "3.2 対象外",
+      "position": 6,
+      "section_id": "DLID-ek8844c3jjc6"
     },
     {
       "content_hash": "4922643a649b8d8ee751d7b7e55202787c88360143c005b143a617913f347179",
@@ -329,16 +304,16 @@
       "section_id": "DLID-xks5x9pa6mgc"
     },
     {
-      "content_hash": "4d5a637c2442bedfce7f2cb21291a1d837c195af4c1c645ce3586326e757cd9f",
-      "heading": "3. スコープ",
-      "position": 4,
-      "section_id": "DLID-sfvy0b0qs8w6"
-    },
-    {
       "content_hash": "63e971b8453aa661e931eba1cbd29cd7cee9dfb6f045fbb821242ed9e2675568",
       "heading": "質疑応答 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-wc6j9x6q1zhs"
+    },
+    {
+      "content_hash": "642f4deb694d54fde8d3a77104641e6a7e03ebada7796620a762283be2b137e8",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-pq7a5hmw6n7r"
     },
     {
       "content_hash": "6b2268932ce9834bb66a5e1ae7d119c020bbbc24318b82cb4b7c6c2060f1880a",
@@ -353,10 +328,28 @@
       "section_id": "DLID-3h0cxhatz7w5"
     },
     {
-      "content_hash": "7217473839c51bd5bfeef43bc09cbcff377f57cba31e29c95bb32dd36cdaddc0",
-      "heading": "REQ-017 consult 対話進行スキル要件定義書",
-      "position": 0,
-      "section_id": "DLID-znfqrspp37d6"
+      "content_hash": "70fb5996b6262f29a924c41777bc59644d706a23edf0d4f752522a81fff03b7a",
+      "heading": "3. スコープ",
+      "position": 4,
+      "section_id": "DLID-sfvy0b0qs8w6"
+    },
+    {
+      "content_hash": "738ca6351b784dc4488fd393de22e572defd2248aa7aa3ede5a641d8c410712c",
+      "heading": "4. 前提条件",
+      "position": 7,
+      "section_id": "DLID-hk45708dm0w8"
+    },
+    {
+      "content_hash": "839b9f61790129bcd143a91b472b38c0b6eedb1832e42fbb1d6d0b2f5f88d6e7",
+      "heading": "5. 機能要件",
+      "position": 8,
+      "section_id": "DLID-jzx5j8847av4"
+    },
+    {
+      "content_hash": "8646eabc42a15750fc099d542ded797d45e9b517cfd1a3d7976290445e285e23",
+      "heading": "2. 用語",
+      "position": 3,
+      "section_id": "DLID-xs89h7sy9e8e"
     },
     {
       "content_hash": "892d7bf10e3821ef334fd71b021b557130f93ce82bea9c86eb85e95f87e17024",
@@ -365,10 +358,10 @@
       "section_id": "DLID-z9yax57g2wdd"
     },
     {
-      "content_hash": "8eabcd57fe79814f3e13e797d633c65c45f10c727994dfd64f4a7412e4192cc3",
-      "heading": "3.2 対象外",
-      "position": 6,
-      "section_id": "DLID-ek8844c3jjc6"
+      "content_hash": "9245b7f898f02fea33264ebeae625e2960552e491144890e33bcddc7d5cbb905",
+      "heading": "consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する",
+      "position": 21,
+      "section_id": "DLID-kypk9cbr71yt"
     },
     {
       "content_hash": "9acd6e6d1f9090323b221a57b563fc4e23d45d2108ee3c4112fc4cb4195a4f67",
@@ -377,16 +370,10 @@
       "section_id": "DLID-78hfdwnrctem"
     },
     {
-      "content_hash": "9e8ec7aafc2e393c42a8e0349ad499d1f5380f2f9943cc67989c14f25337d620",
-      "heading": "6. 非機能要件",
-      "position": 24,
-      "section_id": "DLID-y7h1e1jmbans"
-    },
-    {
-      "content_hash": "a27b5e5ab260194ed32815d7ae8a1ed2b6d4f172c15343fcaecc64a4cfed5030",
-      "heading": "consult brief の要旨と推奨案を、consult topic ごとの独立した値として記録する",
-      "position": 21,
-      "section_id": "DLID-kypk9cbr71yt"
+      "content_hash": "a5c926a93b07ca6c1eec3a7ab6d72e6048c43ee4b551c94b4c024db69cafed84",
+      "heading": "REQ-017 consult 対話進行スキル要件定義書",
+      "position": 0,
+      "section_id": "DLID-znfqrspp37d6"
     },
     {
       "content_hash": "a9f84f6994dafc478e2c9c9a0fc6db468ac56ffc94f9261ebc2c95e46c85b519",
@@ -413,6 +400,12 @@
       "section_id": "DLID-jepbam5b5rpm"
     },
     {
+      "content_hash": "bab5f44538dff72bdb2b99dee72cdecfb3817c4ca961334b760373dbc7a82247",
+      "heading": "確信度の明示 [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-qfn8m7scj7jw"
+    },
+    {
       "content_hash": "c52c5b84ab723cd0866e21678f476d9efc23bf21ec56ec6b0edffe7f18463231",
       "heading": "consult topic の受領と検証 [MANDATORY]",
       "position": 9,
@@ -431,22 +424,16 @@
       "section_id": "DLID-yynrjazhvb1x"
     },
     {
+      "content_hash": "e1d4974dac6e51e02fd4d1354fbae042e6c8e1120968329c8b81d3d87361f8ce",
+      "heading": "複数 consult topic の進行管理 [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-re14qnpddq46"
+    },
+    {
       "content_hash": "e73ce4fa90c306e8a500e70df509ee46aed6c012795cbe5c5cee94df3b5aedc7",
       "heading": "判断の取得 [MANDATORY]",
       "position": 16,
       "section_id": "DLID-yjhztv8cbfgk"
-    },
-    {
-      "content_hash": "f3fe3964e5569fb0b4acf7c2a2ab3cef2a5f0ec700d30839da639200cb400d71",
-      "heading": "2. 用語",
-      "position": 3,
-      "section_id": "DLID-xs89h7sy9e8e"
-    },
-    {
-      "content_hash": "fcea601326b3f76d7de4be7d696c8a638ed1b17477141785a801089700dac1f7",
-      "heading": "5. 機能要件",
-      "position": 8,
-      "section_id": "DLID-jzx5j8847av4"
     }
   ]
 }

@@ -853,7 +853,7 @@ Python の標準ライブラリだけを使う（`json`・`argparse`・`pathlib`
 - `resolve_doc_structure.py --match-path`: 宣言に合うパスへ種別を返すこと、`exclude` に挙げた置き場とディスクに無いパスにも種別を返すこと、`--feature-of` が成功するパスでは同じ種別を返すこと、feature を求められないキーでも種別は宣言から決まること
 - `review_common.py`: JSON が非 ASCII のまま 1 行に出力されること、失敗が終了コード 1 と `errors` の配列で返ること、公開が 1 回の操作であり、失敗したときに一時ファイルを残さないこと
 
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "d359747d755f DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
 [plugin-claude-code-authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [des-074]: ../../forge/design/DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"
@@ -874,9 +874,9 @@ Python の標準ライブラリだけを使う（`json`・`argparse`・`pathlib`
 [DLID-76nggm5bpkce]: ../requirements/REQ-034_start_implement_spec.md#完了の条件と最終確認-dlid-76nggm5bpkce "0ba002131be6 DLID-76nggm5bpkce"
 [DLID-0k4wtqqzmj04]: ../requirements/REQ-034_start_implement_spec.md#タスクグループ-dlid-0k4wtqqzmj04 "f146874c445c DLID-0k4wtqqzmj04"
 [DLID-a6nwrzqgqeyn]: ../requirements/REQ-034_start_implement_spec.md#エラーの扱いと再実行-dlid-a6nwrzqgqeyn "db31d2e26141 DLID-a6nwrzqgqeyn"
-[DLID-bqxhr7x7ef9m]: ../requirements/REQ-034_start_implement_spec.md#レビューと結果の扱い-dlid-bqxhr7x7ef9m "cfc907e9d9ca DLID-bqxhr7x7ef9m"
+[DLID-bqxhr7x7ef9m]: ../requirements/REQ-034_start_implement_spec.md#レビューと結果の扱い-dlid-bqxhr7x7ef9m "eaee1958a3fb DLID-bqxhr7x7ef9m"
 [DLID-a2mpk1n5sdge]: ../requirements/REQ-034_start_implement_spec.md#並列実行-dlid-a2mpk1n5sdge "b6025a2bba31 DLID-a2mpk1n5sdge"
 [DLID-yhywn5et79q7]: ../requirements/REQ-034_start_implement_spec.md#実装中の設計書要件定義書-dlid-yhywn5et79q7 "64ac6877af83 DLID-yhywn5et79q7"
 [DLID-8qjc3qxbgw1e]: ../requirements/REQ-034_start_implement_spec.md#計画書の形式と更新-dlid-8qjc3qxbgw1e "2296918d02f5 DLID-8qjc3qxbgw1e"
 [DLID-vdta46fm8atq]: ../requirements/REQ-034_start_implement_spec.md#契約に反する結果を成功として扱わない-dlid-vdta46fm8atq "61c44876cc3d DLID-vdta46fm8atq"
-[DLID-z2xm2exxq50j]: ../requirements/REQ-034_start_implement_spec.md#4-機能要件-dlid-z2xm2exxq50j "b5e7435fdb6c DLID-z2xm2exxq50j"
+[DLID-z2xm2exxq50j]: ../requirements/REQ-034_start_implement_spec.md#4-機能要件-dlid-z2xm2exxq50j "9a8107ece8d8 DLID-z2xm2exxq50j"

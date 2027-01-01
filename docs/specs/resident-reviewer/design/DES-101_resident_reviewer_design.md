@@ -1,10 +1,4 @@
 ---
-feature_type: temporary-feature
-feature_note:
-  - この文書が、この文書の対象範囲における現在の内容である。旧仕様（ソースコード・要件定義書・設計書・計画書）の記述は現在の内容ではなく、矛盾の有無に関わらずこの文書へ置き換わっている。
-  - 旧仕様ファイルは本 feature 実装完了まで書き換えない。新規ファイル / 新規ディレクトリとして切り出すこと。
-  - 本 feature 実装完了後、旧仕様との齟齬を解消する（merge）。merge は意味の統合であり、文書の物理的な結合ではない。
-  - 旧仕様と同一スコープの内容は旧仕様側へ移す。スコープが異なる内容は分離したまま維持し、この文書を残す。
 doc_link_id: dl-1m1mgs
 ---
 
@@ -394,16 +388,16 @@ AI が担う処理の、揺れへの備えは次のとおりとする。
 
 モジュール表の処理を、次の手段で実現する。CrossTalk の操作は、MCP のツールなので AI が行う。script は CrossTalk を呼ばない。
 
-| 責務       | 処理               | 手段                 | 置き場                                                                                                                    |
-| ---------- | ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 対象列挙   | M04                | Script（既存のまま） | `plugins/forge/skills/review/scripts/resolve_targets.py`。`--branch` の起点の候補は、同じ場所の `analyze_branch_point.py` |
-| AI の選択  | M05                | Script               | `plugins/forge/skills/review/scripts/resolve_review_backend.py`                                                           |
-| 会話の維持 | M06・M08・M24・M25 | Script               | `plugins/forge/scripts/review/resident_reviewer.py`                                                                       |
-| 会話の維持 | M07                | AI と Script         | Claude Code への合図は AI が出し、待つのは同じ script。Codex への合図は同じ script が出して待つ                           |
-| 依頼の組立 | M09・M10・M11      | AI                   | `plugins/forge/skills/review/docs/request_guide.md` の型に従って書く                                                      |
-| 受け渡し   | M12・M13・M14      | AI                   | CrossTalk の MCP のツール                                                                                                 |
-| 結果の検査 | M15                | AI                   | `/forge:review` の SKILL.md の手順                                                                                        |
-| 変更の把握 | M16・M17           | Script               | `resident_reviewer.py`（控えを常駐の記録に持つため）                                                                      |
+| 責務       | 処理               | 手段         | 置き場                                                                                                                    |
+| ---------- | ------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| 対象列挙   | M04                | Script       | `plugins/forge/skills/review/scripts/resolve_targets.py`。`--branch` の起点の候補は、同じ場所の `analyze_branch_point.py` |
+| AI の選択  | M05                | Script       | `plugins/forge/skills/review/scripts/resolve_review_backend.py`                                                           |
+| 会話の維持 | M06・M08・M24・M25 | Script       | `plugins/forge/scripts/review/resident_reviewer.py`                                                                       |
+| 会話の維持 | M07                | AI と Script | Claude Code への合図は AI が出し、待つのは同じ script。Codex への合図は同じ script が出して待つ                           |
+| 依頼の組立 | M09・M10・M11      | AI           | `plugins/forge/skills/review/docs/request_guide.md` の型に従って書く                                                      |
+| 受け渡し   | M12・M13・M14      | AI           | CrossTalk の MCP のツール                                                                                                 |
+| 結果の検査 | M15                | AI           | `/forge:review` の SKILL.md の手順                                                                                        |
+| 変更の把握 | M16・M17           | Script       | `resident_reviewer.py`（控えを常駐の記録に持つため）                                                                      |
 
 - **依頼文を AI が書く理由**: 依頼を CrossTalk に書き込めるのは AI だけである。script が文章を組み立てても、AI が全文を書き写すことになる。長くなりうる対象の一覧だけを script がファイルに書き、依頼にはその場所を書く
 - **結果を AI が検査する理由**: 結果を CrossTalk から読めるのは AI だけである。script に渡すには、AI が結果を書き写すことになり、欠けや書き換えのおそれがある
@@ -679,7 +673,7 @@ dl-373faf・dl-4k2289
 直すときは、所見 1 件ごとに次を行う。
 
 1. `Edit` で、その所見が指す箇所だけを直す
-2. `verify_fix_safety.py` で、構文と、対象のファイルの外を変えていないかを確かめる。比べる元は、直し始める前に `capture_syntax_baseline.py` で得る（どちらも既存のまま使う。`plugins/forge/skills/review/scripts/`）
+2. `verify_fix_safety.py` で、構文と、対象のファイルの外を変えていないかを確かめる。比べる元は、直し始める前に `capture_syntax_baseline.py` で得る（どちらも `plugins/forge/skills/review/scripts/` に置く）
 3. 問題があれば、直すか、「自分の編集を戻す」に従って戻す。対象の外の変更が正しい波及なら、残して理由を報告する
 
 直したら再レビューを頼む。対応の要る所見が無くなるか、利用者が終えると決めたら終える。前の往復で直した所見と同じ問題がまた返ったら、続けるかを利用者に確かめる。
@@ -706,20 +700,20 @@ dl-pzgad5
 
 `/forge:consult` は、レビュー本体と同じ会話の中で動く。採否を聞く所見の、識別子と内容、採否の見立てと理由、直し方に確信があるかを、会話に示してから起動する。確認なしに直す所見と退けた所見も、報告だけの項目として渡す。
 
-`plugins/forge/skills/consult/docs/review_handling.md` を、次のように変える。
+受け取った所見の扱いは、`plugins/forge/skills/consult/docs/review_handling.md` が持つ。
 
-- 重要度の列と、重要度の順に進める定めをやめる。進める順は、ほかの所見の前提になるものを先にし、それ以外はレビュアーが返した順とする
+- 重要度は示さない。進める順は、ほかの所見の前提になるものを先にし、それ以外はレビュアーが返した順とする
 - 位置を特定できない所見も、採否を聞く対象に入れる
-- evaluator の値（`disposition` など）を使った定めを、上の見立てと確信の有無に置き換える
+- 確信度の記号は、上の見立てと確信の有無から付ける
 
-記録の script（`plugins/forge/skills/consult/scripts/record_review_brief.py`）の引数を、次に変える。
+記録は、`plugins/forge/skills/consult/scripts/record_review_brief.py` を次の形で呼んで残す。
 
 ```text
 record_review_brief.py <記録の置き場の絶対パス> --review-id <スレッド>-<最初の依頼の番号>
   --finding-ids <所見の識別子>… --summary-file <パス> --recommendation-file <パス>
 ```
 
-- 記録は `review_id`・`finding_ids`・`sequence`・`summary`・`recommendation` を持つ。`round_number` は無くす
+- 記録は `review_id`・`finding_ids`・`sequence`・`summary`・`recommendation` を持つ
 - 置き場は作業フォルダとし、レビューの終わりに一緒に消える
 
 ### 3.15 終わらせる<!-- dl-dak4sr -->
@@ -750,16 +744,13 @@ dl-ej2cyd
 
 止まるときは、レビューが成立しなかったことを先頭に書く。所見なしや承認とは書かない。
 
-### 3.17 変える規則と文書<!-- dl-aqz28v -->
+### 3.17 ほかの規則・スキルとの境界<!-- dl-aqz28v -->
 
 dl-42t173
 
-| 対象                                                                                                                             | 変えること                                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs/rules/forge_agent_data_exchange_rules.md`                                                                                  | 適用範囲を、決まった script の呼び方を定義に持つカスタム Agent とのやりとりに限る。CrossTalk でやりとりする常駐レビュアーは対象外とする |
-| `docs/specs/CLAUDE.md`                                                                                                           | `forge:reviewer`・`forge:evaluator` を直接起動しない、という定めを、なくなった名前に触れない形に直す                                    |
-| `/forge:start-implement` のレビューが読む観点文書                                                                                | 残す。`/forge:review` からは読ませない                                                                                                  |
-| 利用者向けの文書（`docs/readme/forge/guide_review_ja.md`・`docs/readme/review-backend_ja.md` と、それぞれの英語版、`README.md`） | CrossTalk の導入が要ること、`claude`・`codex` の選び方、`--include-minor` を案内する                                                    |
+- **agent とのデータ受け渡しのルール**（`docs/rules/forge_agent_data_exchange_rules.md`）: 決まった script の呼び方を定義に持つカスタム Agent とのやりとりに限る。CrossTalk でやりとりする常駐レビュアーは対象外である
+- **観点文書**: `/forge:start-implement` のレビューが読む。`/forge:review` からは読ませない
+- **利用者向けの文書**: CrossTalk の導入が要ること、`claude`・`codex` の選び方、`--include-minor` を案内する（`docs/readme/forge/guide_review_ja.md`・`docs/readme/review-backend_ja.md` と、それぞれの英語版、`README.md`）
 
 ## 4. テスト設計<!-- dl-16haqf -->
 
@@ -771,9 +762,9 @@ script は、`claude`・`codex` を偽のコマンドに差し替えて単体テ
 | `resident_reviewer.py`      | 続きを見つける、記録が消えても二重に起動しない、別の作業ツリーのセッションを使わない・止めない、起動の引数（渡されたモデルを含む）、待つときの 4 つの終わり方、承認待ちの後に待ち直しても空回りせず、承認に 30 秒より長くかかっても終わらないこと、`signal` を止めると Codex のプロセスも終わること、終わらせた後も宛名とスレッドが残ること |
 | 同（変わったファイル）      | commit をはさんだ変更、未追跡、削除、元に戻した変更（変わっていないと判定）、控えた commit が無い場合（分からないと判定）、差を求めてから依頼を送るまでの変更が次の差に載ること、依頼を送れなかったときに控えが変わらないこと。git に何も書き込まないこと                                                                                   |
 | `review_work.py`            | 対象の一覧の書き込み、残った作業フォルダを消さないこと、終わりに消えること                                                                                                                                                                                                                                                                  |
-| `record_review_brief.py`    | 新しい引数、文字列の識別子、上書きしないこと                                                                                                                                                                                                                                                                                                |
+| `record_review_brief.py`    | 引数の検査、文字列の識別子、上書きしないこと                                                                                                                                                                                                                                                                                                |
 
 AI が担う処理は、CI に入れず、手動で確かめる。Claude Code と Codex のそれぞれで、最初の依頼、再レビュー、セッションを変えた後の続き、終わらせることまでを 1 回ずつ通す。自分の編集を戻すところは、編集した箇所を利用者が変え、別の箇所に同じ文字列がある場合に、戻さず知らせることを確かめる。
 
-[req-045]: ../requirements/REQ-045_resident_reviewer_spec.md "f4fb1dee63f3 dl-ckpw5c"
-[req-046]: ../glossary/REQ-046_resident_reviewer_glossary.md "559f0f606e8a dl-7x4xrm"
+[req-045]: ../requirements/REQ-045_resident_reviewer_spec.md "7f5b2ed224e4 dl-ckpw5c"
+[req-046]: ../glossary/REQ-046_resident_reviewer_glossary.md "8e9c3bc63f96 dl-7x4xrm"

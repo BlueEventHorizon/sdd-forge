@@ -114,5 +114,5 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 [adr-format]: ../adr_format.md "ea122514e390 DLID-ns59za8fens1"
 [adr-principles-spec]: ../adr_principles_spec.md "c980fa6e61cf DLID-45wzpggz1set"
 [review-criteria-plan]: review_criteria_plan.md "2cf7bcafc97f DLID-31c3mp46a5p2"
-[plan-principles-spec]: ../plan_principles_spec.md "119077cea8cf DLID-t8jcg5jkb5mj"
+[plan-principles-spec]: ../plan_principles_spec.md "0b5aae5b57ed DLID-t8jcg5jkb5mj"
 [review-criteria-uxui]: review_criteria_uxui.md "00a7ab49d192 DLID-e9tn4760zpw5"

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1t0vpykg6nq6",
-  "indexed_hash": "bda4099bf7e5487265ce74619877a3c6d0f700e6326fa7c01db2a036716240e3",
+  "indexed_hash": "defe6156ff8900ccd3b0cdf456f594cfca559fabccc36b564d3b4b7384bf038e",
   "last_check": {
     "result": "success"
   },
@@ -18,19 +18,6 @@
       "source_section_id": null,
       "target_doc_id": "DLID-jzs5n6cre1jh",
       "target_section_id": null
-    },
-    {
-      "check": {
-        "found_path": "plugins/forge/docs/deterministic_generation_spec.md",
-        "result": "match",
-        "scope": "plugins/forge/docs"
-      },
-      "kind": "document",
-      "position": 1,
-      "recorded_path": "../../plugins/forge/docs/deterministic_generation_spec.md",
-      "source_section_id": null,
-      "target_doc_id": "DLID-tm2m7nv23dqd",
-      "target_section_id": null
     }
   ],
   "sections": [
@@ -47,7 +34,13 @@
       "section_id": "DLID-mxfwahv3vq7d"
     },
     {
-      "content_hash": "755bbd5d339b14c6242aaa3c7853c2c642fb5248cdd284ae7fe397d4fb53cf26",
+      "content_hash": "902d515d014aa81e077d206376fc908d024e97e74126caa62eb7cce576a17bc4",
+      "heading": "2 つの経路のみ",
+      "position": 1,
+      "section_id": "DLID-929mb459h5rq"
+    },
+    {
+      "content_hash": "bfd1c1baf585dff82d8d676807c6a4bd54e4fc8e751b930ed3aebc5832ad3ef7",
       "heading": "forge ドキュメントアクセス原則",
       "position": 0,
       "section_id": "DLID-8he86zf07kes"
@@ -63,12 +56,6 @@
       "heading": "なぜこの 2 経路だけか",
       "position": 2,
       "section_id": "DLID-pr0xgvwqs1d2"
-    },
-    {
-      "content_hash": "faaa13b176b566ae1c568d12ab1123657083605a8f4d30f9dfba6a6abd1898c3",
-      "heading": "3 つの経路のみ",
-      "position": 1,
-      "section_id": "DLID-929mb459h5rq"
     }
   ]
 }

@@ -357,11 +357,11 @@ sequenceDiagram
 該当なし。
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "4c152d612ebb DLID-5h7wqxcknyha"
+[des-022]: ../../forge/design/DES-022_parallel_agent_output_contract_design.md "0aa46b42f1fd DLID-5h7wqxcknyha"
 [req-042]: ../../common/requirements/REQ-042_error_handling_policy.md "3be8b8898c01 DLID-4wn8sb8y1f80"
 [DLID-hs0258njy1sb]: ../../forge/requirements/REQ-003_skill_script_separation.md#skill-ローカル操作境界-dlid-hs0258njy1sb "e71784cf91de DLID-hs0258njy1sb"
 [DLID-xze5hwxba0p2]: ../../../rules/plugin_claude_code_reference.md#1-起動経路-5-種と短縮名称-dlid-xze5hwxba0p2 "5c9feea2b77f DLID-xze5hwxba0p2"
 [DLID-pehqhke91kkt]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#6-適用しない場面-dlid-pehqhke91kkt "b5cb161bc051 DLID-pehqhke91kkt"
 [DLID-dcw6gexmdcpv]: ../../../../plugins/forge/docs/deterministic_generation_spec.md#7-検査を置く場所-dlid-dcw6gexmdcpv "c9ce7d48fd61 DLID-dcw6gexmdcpv"
-[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "27abc2e6555c DLID-0zyw4hj937y9"
+[review-criteria-design]: ../../../../plugins/forge/docs/criteria/review_criteria_design.md "06257386944d DLID-0zyw4hj937y9"
 [DLID-afdnjpjctb81]: #依頼のフィールド-dlid-afdnjpjctb81 "5cfe248f4f77 DLID-afdnjpjctb81"

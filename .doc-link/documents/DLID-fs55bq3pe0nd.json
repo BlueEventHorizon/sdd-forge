@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-fs55bq3pe0nd",
-  "indexed_hash": "0b68fc073b4300fadddabec052e5031958d9558ee0bac5f919169aa1d61921b1",
+  "indexed_hash": "b728f0a18de4d24d69edbb8c50337a7bdc8acd79b0f1b4e17a51f2f9bf13095d",
   "last_check": {
     "result": "success"
   },
@@ -8,25 +8,12 @@
   "references": [
     {
       "check": {
-        "found_path": "docs/specs/agent-review/design/DES-072_agent_review_backend_design.md",
-        "result": "match",
-        "scope": "docs/specs/agent-review/design"
-      },
-      "kind": "section",
-      "position": 2,
-      "recorded_path": "../../agent-review/design/DES-072_agent_review_backend_design.md#22-agent-定義-dlid-82ad5ghtp1b3",
-      "source_section_id": null,
-      "target_doc_id": "DLID-rzp2zxe38068",
-      "target_section_id": "DLID-82ad5ghtp1b3"
-    },
-    {
-      "check": {
         "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
         "result": "match",
         "scope": "docs/specs/doc-db/requirements"
       },
       "kind": "section",
-      "position": 1,
+      "position": 0,
       "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#query-の実行-dlid-0s750xdjzg2m",
       "source_section_id": null,
       "target_doc_id": "DLID-0nfgax46wehg",
@@ -34,58 +21,38 @@
     },
     {
       "check": {
-        "found_path": "docs/specs/forge/design/DES-066_review_body_design.md",
+        "found_path": "docs/specs/resident-reviewer/adr/ADR-100_resident_reviewer.md",
         "result": "match",
-        "scope": "docs/specs/forge/design"
+        "scope": "docs/specs/resident-reviewer/adr"
       },
       "kind": "section",
-      "position": 0,
-      "recorded_path": "../../forge/design/DES-066_review_body_design.md#文章量の計測m-02と基準-dl-bz1afb",
+      "position": 1,
+      "recorded_path": "../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる",
       "source_section_id": null,
-      "target_doc_id": "DLID-2becz9x7x407",
-      "target_section_id": "dl-bz1afb"
+      "target_doc_id": "dl-tx0hp5",
+      "target_section_id": "dl-x4p9v8"
     },
     {
       "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
+        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
         "result": "match",
-        "scope": "docs/specs/review/requirements"
+        "scope": "docs/specs/resident-reviewer/requirements"
       },
       "kind": "section",
-      "position": 3,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#関連は文書は意味の検索でコードは構造で求める-dl-mtw257",
+      "position": 2,
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる",
       "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-mtw257"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 4,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#分割検索統合は本体の責務である-dl-qavcdy",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-qavcdy"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/review/requirements/REQ-029_review_exchange.md",
-        "result": "match",
-        "scope": "docs/specs/review/requirements"
-      },
-      "kind": "section",
-      "position": 5,
-      "recorded_path": "../../review/requirements/REQ-029_review_exchange.md#残る見落としを既知の限界として記録する-dl-1stdzw",
-      "source_section_id": null,
-      "target_doc_id": "DLID-5vrs9fnet7de",
-      "target_section_id": "dl-1stdzw"
+      "target_doc_id": "dl-ckpw5c",
+      "target_section_id": "dl-xwzmpw"
     }
   ],
   "sections": [
+    {
+      "content_hash": "114201a6a77118a2d8b80adbfb84514bba86ad8ededac297de3aa5a3b304ffc9",
+      "heading": "3.1 コンテキスト",
+      "position": 12,
+      "section_id": "dl-henc0w"
+    },
     {
       "content_hash": "14c019efe5ea01e967b6ff5a43e963fe9914deef8c82a496f04401ea0168f463",
       "heading": "1.2 決定",
@@ -99,22 +66,16 @@
       "section_id": "DLID-pd72g3f1feaf"
     },
     {
-      "content_hash": "3d544db07953cc0261454ccaea1e3b66ed9414eaa37ca49b6105f5e4a60e8eee",
-      "heading": "3.4 影響",
-      "position": 15,
-      "section_id": "dl-fbbx8h"
-    },
-    {
-      "content_hash": "407738702ac0ef1f899ffb46f0d7ae852d57d927bc4bf360cfade1f0fd4f8b45",
-      "heading": "ADR-089 common の決定記録",
-      "position": 0,
-      "section_id": "DLID-nv2zmf60frbp"
-    },
-    {
       "content_hash": "4913eb20d2bec8f6be492985358c75679f08c9e596bad6f130bc2d9112123b6b",
       "heading": "1. 継承型 SKILL の責務宣言の規範を、現在問題が起きていなくても残す",
       "position": 1,
       "section_id": "DLID-4n8je0rkr4ks"
+    },
+    {
+      "content_hash": "517ead8d83350a6cc92fa55971c906cd5bca20d2e14c79284dfd0b8774f098db",
+      "heading": "3.4 影響",
+      "position": 15,
+      "section_id": "dl-fbbx8h"
     },
     {
       "content_hash": "624310adaa1d36d3d3ede1ce40bb6358e97bbfe31084eb446c147ebd1c8ae789",
@@ -129,12 +90,6 @@
       "section_id": "DLID-75yc09hr0yy9"
     },
     {
-      "content_hash": "6debb389f2d434214068a4af6e070b6ac5473991a0290bd2a42ee75536839e04",
-      "heading": "3.2 決定",
-      "position": 13,
-      "section_id": "dl-pej3hg"
-    },
-    {
       "content_hash": "7a2f87269a0e2598204075b6c5e1ca28ae85fd57ab98c67edd3a9e89791343b9",
       "heading": "2.3 検討した代替案",
       "position": 9,
@@ -147,22 +102,16 @@
       "section_id": "DLID-ma8b6egrge4f"
     },
     {
-      "content_hash": "7c1c6d6dfaa7e4d8da74cbbefeba92099685f0965e85873f93d03bf4cbf5ada5",
-      "heading": "3. 検索結果とレビューの参照用の文書を、パスではなく DLID（セクション単位）で運ぶ",
-      "position": 11,
-      "section_id": "dl-sp7eca"
-    },
-    {
       "content_hash": "8b5c617ac3005d9a28a912f52b368407b77124917c6bd0215850ebb1938dd0ad",
       "heading": "2.4 影響",
       "position": 10,
       "section_id": "DLID-1rkmq4twnf1g"
     },
     {
-      "content_hash": "91c8499b464dfa16081eadb24c59cc8bf6151241e82e112f1bc3514ec5a4a534",
-      "heading": "3.3 検討した代替案",
-      "position": 14,
-      "section_id": "dl-4mw2z7"
+      "content_hash": "9514d1f0e41ab913883a99ba91d13da5614cecc45200aba444c49d0f762ee4cc",
+      "heading": "3.2 決定",
+      "position": 13,
+      "section_id": "dl-pej3hg"
     },
     {
       "content_hash": "96f60e5c98d24c922df20e3dc40c9092ffe5a4127a818a42fa10eecf3f28b3ec",
@@ -177,10 +126,22 @@
       "section_id": "DLID-fd0g69jwt6m5"
     },
     {
-      "content_hash": "f7cc352dfe54d993fe1ecebf4990d79edcf4a21936ace89fd1b7195722bb018c",
-      "heading": "3.1 コンテキスト",
-      "position": 12,
-      "section_id": "dl-henc0w"
+      "content_hash": "e4d7c3a8d025989a9ec25365e036dcb291cd9787fcfa4794dc2f0e371fdbaa1b",
+      "heading": "3.3 検討した代替案",
+      "position": 14,
+      "section_id": "dl-4mw2z7"
+    },
+    {
+      "content_hash": "e96d056c12a71dd0ed3b637057f049c0584878a3556e08de9bba4aa4b3c219d4",
+      "heading": "ADR-089 common の決定記録",
+      "position": 0,
+      "section_id": "DLID-nv2zmf60frbp"
+    },
+    {
+      "content_hash": "e977d8dd3aeca28f3e404e1dade063fa42b6a9d79a12a60c003ddcaaeb91dac9",
+      "heading": "3. 検索結果を、パスではなく DLID（セクション単位）で返し、レビューに関連する文書はレビュアーに探させる",
+      "position": 11,
+      "section_id": "dl-sp7eca"
     }
   ]
 }

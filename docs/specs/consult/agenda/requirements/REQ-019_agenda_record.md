@@ -206,4 +206,4 @@ AI が「次に何をすべきか」を、**自分で数えたり探したりせ
 [DLID-anc8xcrd30b5]: #保存形式は値の境界を形式自身が持つ-mandatory-dlid-anc8xcrd30b5 "01c72b09c1ea DLID-anc8xcrd30b5"
 [DLID-w1fwjdysx0yb]: #呼び出し側からの受け取り方-dlid-w1fwjdysx0yb "907b8129c27a DLID-w1fwjdysx0yb"
 [DLID-5x3m6k1g1tct]: #個別処理の前に構造の妥当性を判定する-mandatory-dlid-5x3m6k1g1tct "5d0873bf84f7 DLID-5x3m6k1g1tct"
-[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-r645syjzxag1]: ../../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

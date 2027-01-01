@@ -163,10 +163,10 @@ doc_link_id: DLID-42wh7646hjhq
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする
 
-[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "119077cea8cf DLID-t8jcg5jkb5mj"
-[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "955a54824333 DLID-f8gem0wa3ac4"
+[plan-principles-spec]: ../../../../plugins/forge/docs/plan_principles_spec.md "0b5aae5b57ed DLID-t8jcg5jkb5mj"
+[des-088]: ../../start-implement/design/DES-088_start_implement_design.md "60a65099bd3e DLID-f8gem0wa3ac4"
 [additive-development-spec]: ../../../../plugins/forge/docs/additive_development_spec.md "211a407eb9d9 DLID-cyrk9xr8vcap"
 [DLID-150tzdrybmq1]: ../requirements/REQ-024_implementation_plan_spec.md#実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
-[DLID-d84vr5bqpr5c]: ../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c "e4d38c647775 DLID-d84vr5bqpr5c"
+[DLID-d84vr5bqpr5c]: ../../start-implement/design/DES-088_start_implement_design.md#63-アルゴリズム-dlid-d84vr5bqpr5c "0fc0e10a9d0e DLID-d84vr5bqpr5c"
 [DLID-64qm6d9a3mg5]: ../../../../plugins/forge/docs/frontmatter_format.md#1-feature_type差分-feature-の一時マーカー-dlid-64qm6d9a3mg5 "9c559e823e39 DLID-64qm6d9a3mg5"
 [DLID-k0zm5s43evq4]: ../../../../plugins/forge/docs/frontmatter_format.md#11-要件定義書設計書markdown-dlid-k0zm5s43evq4 "a250b8bc4909 DLID-k0zm5s43evq4"

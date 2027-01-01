@@ -1,37 +1,34 @@
 {
-  "applied_hash": "628860d955304f388be283e262a2bdf944e59ec06350208c43805a3d46dc2235",
-  "content_hash": "628860d955304f388be283e262a2bdf944e59ec06350208c43805a3d46dc2235",
+  "applied_hash": "d8ab83e1b14446505235bdc99fd0aaf4ffe214facccaeb4208ae33e4e48142f2",
+  "content_hash": "d8ab83e1b14446505235bdc99fd0aaf4ffe214facccaeb4208ae33e4e48142f2",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
     "/forge:review",
-    "バックエンド解決",
-    "agent-review",
-    "単位の編成",
-    "roster",
-    "publish_units.py",
-    "終端処理",
-    "評価の統合",
-    "段階的提示",
-    "verify_fix_safety.py"
+    "resolve_targets.py",
+    "analyze_branch_point.py",
+    "対象の列挙",
+    "対象軸",
+    "--base-branch",
+    "起点のブランチ",
+    "merge-base",
+    "許可範囲",
+    ".git_information.yaml"
   ],
-  "purpose": "/forge:review 本体のバックエンドに依存しない部分(対象の列挙、単位の編成と実行、結果の統合、修正、終端処理)の設計を定める",
+  "purpose": "`/forge:review` で利用者が指定した対象を、script がファイルへ列挙する部分の設計を定める。",
   "summary": [
-    "バックエンドの解決順、fail closed、retains_context の扱いと .forge.yaml の review セクション",
-    "対象を列挙して持ち分に分け、持ち分ごとに関連文書を検索して単位を編成し、reviewer と evaluator を並行に起動する",
-    "単位の一覧(roster)と、measure_files.py・publish_units.py・resolve_units.py・advance_units.py・delete_units.py などの script の契約",
-    "全単位の評価の統合と、所見を (review_id, finding_id) の組で識別する規則",
-    "修正の安全検証、位置による所見の振り分け(split_by_location.py)、指摘と修正の 2 つの確信",
-    "4 つの終端経路(approved、halted_with_open_findings、failure、interrupted)を単一出口に集めて保持物を削除する",
-    "consult への段階的提示の委譲と中断の扱い",
-    "文章量の基準による単位の分割、設計上の判断、ユースケース、テスト設計、未確定事項"
+    "`analyze_branch_point.py` と `resolve_targets.py` の責務分担と、review SKILL からの呼び出し構成",
+    "対象軸 `--diff`・`--branch`・`--files`・`--dirs` ごとの列挙の元。列挙は script が行い、AI は列挙しない",
+    "削除されたファイルと `.temp/` 配下の除外（`--files` で明示したパスは `.temp/` でも除かない）",
+    "出力の JSON の内容、`status` が `error` になる条件、修正の安全検証の許可範囲がこの一覧と同じであること",
+    "`--branch` の起点は候補を利用者に確認して確定し、`resolve_targets.py --base-branch` へ必ず渡すこと",
+    "`resolve_targets.py` と `analyze_branch_point.py` のテスト設計"
   ],
   "tasks": [
-    "/forge:review の SKILL.md や配下 script の実装・修正",
-    "レビューバックエンドの追加や解決順の変更",
-    "レビュー対象の単位の編成・分割の規則の確認",
-    "レビューの終端処理と保持物の削除の確認",
-    "修正の安全検証と段階的提示の挙動の確認",
-    "単位の一覧を扱う script のテスト作成"
+    "`/forge:review` の対象の列挙を実装・修正する作業",
+    "`resolve_targets.py` を変更する作業",
+    "`analyze_branch_point.py` を変更する作業",
+    "`--branch` の起点の確定と受け渡しを検討する作業",
+    "対象の列挙に関するテストを追加・変更する作業"
   ],
-  "title": "DES-066 `/forge:review` 本体（バックエンド非依存部）設計書"
+  "title": "DES-066 `/forge:review` の対象の列挙 設計書"
 }

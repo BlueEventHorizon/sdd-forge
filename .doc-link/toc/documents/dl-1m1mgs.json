@@ -1,41 +1,38 @@
 {
-  "applied_hash": "81c54012929adcabc652ce5e48d7b7656b7c22298a069864a3b9b51085646075",
-  "content_hash": "81c54012929adcabc652ce5e48d7b7656b7c22298a069864a3b9b51085646075",
+  "applied_hash": "23319fd298a3d06a16d876dc0372594f79108894a634e416f7a5b068307f7368",
+  "content_hash": "23319fd298a3d06a16d876dc0372594f79108894a634e416f7a5b068307f7368",
   "doc_link_id": "dl-1m1mgs",
   "keywords": [
     "常駐レビュアー",
-    "/forge:review",
+    "レビュー本体",
     "CrossTalk",
+    "/forge:review",
     "resident_reviewer.py",
-    "resolve_review_backend.py",
     "Codex",
+    "常駐の記録",
     "再レビュー",
     "合図",
-    "所見の照合",
-    "常駐の記録"
+    "resolve_review_backend.py"
   ],
-  "purpose": "常駐レビュアーによる /forge:review の設計を定め、レビュー本体が CrossTalk で依頼と結果を受け渡し、所見を照合して直すまでの構成・手順・エラーの扱いを示す。",
+  "purpose": "REQ-045 が定める常駐レビュアーによるレビューを、/forge:review のレビュー本体、CrossTalk での受け渡し、Claude Code か Codex の常駐会話で実現する方法を定める設計書",
   "summary": [
-    "シナリオ表、クラス定義、クラス図、シーケンス図、共有データ、モジュール表による常駐レビュアーのレビューの基本設計",
-    "--backend、.claude/.forge.yaml の review.backend、既定の claude の順で使う AI を決め、agent-review は終了コード 1 で拒む",
-    "resident_reviewer.py による Claude Code と Codex の会話の確保・続行・終了と、常駐の記録の管理",
-    "CrossTalk の宛名の登録と復帰、スレッドでの送信、送信が取りやめられたときの停止",
-    "依頼と合図の文の構成、依頼の種類（再レビュー・残り・所見への問い返し・書き直し）ごとの違い",
-    "合図を出して応答を待つ方法と、wait の終了コードによる応答終了・承認待ち・会話終了の判別",
-    "結果の JSON の形と検査の判定、書き直し・頼み直しを 1 回だけ行う扱い",
-    "commit と blob の ID を使う、前回の依頼から変わったファイルの求め方",
-    "所見の照合と修正、Edit で自分の編集だけを戻す手順、/forge:consult への採否の確認",
-    "エラーの扱い、変える規則と文書、script の単体テストと AI の処理の手動確認"
+    "シナリオ表(S01〜S19)と、クラス定義・クラス図・シーケンス図・共有データ定義・モジュール表(M01〜M25)による基本設計",
+    "使う AI を --backend、.claude/.forge.yaml の review.backend、既定の claude の順で決め、agent-review は廃止を案内して止める",
+    "resident_reviewer.py による Claude Code と Codex の会話の確保、編集の道具の除外や読み取り専用での起動、常駐の記録の管理",
+    "常駐レビュアーとレビュー本体の固定の宛名と CrossTalk への登録の手順、送信の承認の扱い",
+    "依頼と合図の文の見出し・依頼の種類、合図を出して待つ方法と終了コード",
+    "結果の JSON の形と検査の順、書き直し・頼み直しを 1 回だけ行う扱い",
+    "前回の依頼から変わったファイルを、commit と blob の ID の控えから求める方法",
+    "所見を実物と照合して直す判断(--auto と --interactive)、自分の編集の戻し方、/forge:consult への採否の受け渡し",
+    "/forge:start-plan 完了時の会話の終了、エラーの扱い、単体テストと手動確認のテスト設計"
   ],
   "tasks": [
-    "/forge:review の常駐レビュアー方式を実装・改修する",
-    "resident_reviewer.py による会話の確保・合図・待機・終了を実装する",
-    "resolve_review_backend.py の使う AI の決め方を実装する",
-    "レビューの依頼文・合図文と request_guide.md を書く",
-    "結果の JSON の検査や再レビューの手順を定める",
-    "/forge:consult の review_handling.md と record_review_brief.py を変更する",
-    "/forge:start-plan の完了時にレビュアーを終わらせる処理を実装する",
-    "常駐レビュアー関連の script のテストを作成する"
+    "/forge:review の SKILL.md や request_guide.md を実装・変更する",
+    "resident_reviewer.py・resolve_review_backend.py・review_work.py などレビュー関連の script とそのテストを実装・修正する",
+    "常駐レビュアーとの CrossTalk の受け渡し、宛名の登録、合図の不具合を調査する",
+    "レビューの結果の形や検査、所見の照合と修正の流れを変更する",
+    "/forge:consult や /forge:start-plan とレビューの連携を変更する",
+    "Claude Code か Codex の常駐会話の起動・継続・終了の挙動を確認する"
   ],
   "title": "DES-101 常駐レビュアーによるレビュー 設計書"
 }

@@ -358,8 +358,8 @@ consult の SKILL の文面の検査（lint）は、構造だけを確かめる�
 
 簡潔さの基準（REQ-017 TBD-006）は、要件定義書が持つ。
 
-[DLID-xs89h7sy9e8e]: ../requirements/REQ-017_consult_skill.md#2-用語-dlid-xs89h7sy9e8e "f3fe3964e556 DLID-xs89h7sy9e8e"
-[DLID-rdzfsgbfkw52]: ../requirements/REQ-017_consult_skill.md#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52 "264c660fb7b8 DLID-rdzfsgbfkw52"
-[DLID-kypk9cbr71yt]: ../requirements/REQ-017_consult_skill.md#consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt "a27b5e5ab260 DLID-kypk9cbr71yt"
-[req-019]: ../agenda/requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
-[dl-bxh8bp]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの
+[DLID-xs89h7sy9e8e]: ../requirements/REQ-017_consult_skill.md#2-用語-dlid-xs89h7sy9e8e "8646eabc42a1 DLID-xs89h7sy9e8e"
+[DLID-rdzfsgbfkw52]: ../requirements/REQ-017_consult_skill.md#用途非依存および-review-に固有の処理の分離-mandatory-dlid-rdzfsgbfkw52 "32c432abb0e5 DLID-rdzfsgbfkw52"
+[DLID-kypk9cbr71yt]: ../requirements/REQ-017_consult_skill.md#consult-brief-の要旨と推奨案をconsult-topic-ごとの独立した値として記録する-dlid-kypk9cbr71yt "9245b7f898f0 DLID-kypk9cbr71yt"
+[req-019]: ../agenda/requirements/REQ-019_agenda_record.md "cbe7d8ae3ed5 DLID-0868m80sm7hy"
+[dl-bxh8bp]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの "3349af658482 dl-bxh8bp"

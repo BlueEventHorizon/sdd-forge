@@ -99,4 +99,4 @@ forge プラグイン内部の文書運用であり、外部公開・本番運�
 [DLID-xbe5cg11v3b0]: #タスクグループ-dlid-xbe5cg11v3b0 "2246da823a34 DLID-xbe5cg11v3b0"
 [DLID-150tzdrybmq1]: #実行可能タスクの一意な決定-dlid-150tzdrybmq1 "e465f7907539 DLID-150tzdrybmq1"
 [DLID-p6k9tmr74b91]: REQ-025_additive_development_spec.md#並行状態の機械的な識別-dlid-p6k9tmr74b91 "97e73891d9fa DLID-p6k9tmr74b91"
-[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "abd7aa1e581b DLID-r645syjzxag1"
+[DLID-r645syjzxag1]: ../../../../plugins/forge/docs/spec_priorities_spec.md#101-重大度スコープ-dlid-r645syjzxag1 "9df4b2f60759 DLID-r645syjzxag1"

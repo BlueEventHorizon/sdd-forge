@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-s1ds8dcyfn7p",
-  "indexed_hash": "fa9a36d7e0c6d3580809ed2ef43bdb15cb72035e2b440a9e64cae554a0a8dff5",
+  "indexed_hash": "f6286d4e4a71e26db6014b32c90bb1083e1daa5eb720ca1d8496a150fb060ad5",
   "last_check": {
     "result": "success"
   },
@@ -110,6 +110,12 @@
       "section_id": "DLID-8hqa0500qbvd"
     },
     {
+      "content_hash": "40db91297f008645d8a62f09eb86d3aad5de319d2e0f84820e295a9d082e07cd",
+      "heading": "2.2 責務分担",
+      "position": 4,
+      "section_id": "DLID-vw9r909jdsj7"
+    },
+    {
       "content_hash": "45ae81ff21441e792cac1a3e3641151dc72f54eee8a3586df169050c3826e35a",
       "heading": "既存コード収集 agent の適用マトリクス",
       "position": 19,
@@ -134,16 +140,10 @@
       "section_id": "DLID-ecx9m53ymvs3"
     },
     {
-      "content_hash": "593317aac2b0ddd11dadf80b8ae19bbe18f00961e1cc01de4255cadc791bef10",
-      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
-      "position": 0,
-      "section_id": "DLID-dr1pscmyyp6b"
-    },
-    {
-      "content_hash": "65063d81d84f08838e84d5efbee45935cb02790e0babd3993f92a8c62c4091da",
-      "heading": "4.2 start-plan",
-      "position": 15,
-      "section_id": "DLID-7r2d232cbg8r"
+      "content_hash": "5a770add0ced638bb4f40edd3ca5193555c94afbdd77acb0a803fdea0e4a1356",
+      "heading": "4. スキル別設計",
+      "position": 12,
+      "section_id": "DLID-jsc1res7bbed"
     },
     {
       "content_hash": "6d3325a08582ff03e5742a72f1fa8960bc07a93e93a77b46c11a9a9a03321d99",
@@ -156,6 +156,12 @@
       "heading": "3.4 収集の順序と統合",
       "position": 10,
       "section_id": "DLID-qttrvs40e53e"
+    },
+    {
+      "content_hash": "7518339f7445a3bdf27473e4a5bc4f84ac69b65a0b7aa17f448923d3963f9224",
+      "heading": "フェーズ構成",
+      "position": 16,
+      "section_id": "DLID-0n5y4yb2nym8"
     },
     {
       "content_hash": "797c64f23e71ca2fd378a5c822b9a01fc440c3ed9ca6b64b598c81ff23ad25d2",
@@ -176,22 +182,16 @@
       "section_id": "DLID-nrgfa8zy309t"
     },
     {
+      "content_hash": "aed62df4d68f73409da4db98033d55b06fe100d814ab612edabdb3341f46bef5",
+      "heading": "2. アーキテクチャ概要",
+      "position": 2,
+      "section_id": "DLID-bt8tcf4e4pbr"
+    },
+    {
       "content_hash": "b4ba334a706bc94f5a450696e8eead67fdab5cf2a913fdeb724a0d15504219cf",
       "heading": "入力の収集",
       "position": 14,
       "section_id": "DLID-8q9m48m16szv"
-    },
-    {
-      "content_hash": "c56a9e9250f135fa465f590c38e561055cd8131744e9e0bcec442aedd0feb61f",
-      "heading": "2.2 責務分担",
-      "position": 4,
-      "section_id": "DLID-vw9r909jdsj7"
-    },
-    {
-      "content_hash": "ce3e4a314eeeb5a28865fc3209db6b5530a3b2307f092c2550a4e0eb02ab8f9b",
-      "heading": "2. アーキテクチャ概要",
-      "position": 2,
-      "section_id": "DLID-bt8tcf4e4pbr"
     },
     {
       "content_hash": "d4daf9fe233f65b097043aaf204213fd445ebc3b8be02c16ca5891e1e5e5c97a",
@@ -200,16 +200,16 @@
       "section_id": "DLID-594p7wtejzgg"
     },
     {
-      "content_hash": "f84a5d6cf092120377c1c52e2fa0c642e67f9c05b3996c351288a0f09b30cfb9",
-      "heading": "フェーズ構成",
-      "position": 16,
-      "section_id": "DLID-0n5y4yb2nym8"
+      "content_hash": "d9f43f2b8625b50121c0bfddaa8c42022c015112a8eb834fb4c0e0f2a01804aa",
+      "heading": "DES-010 create-* スキル オーケストレータ化設計書",
+      "position": 0,
+      "section_id": "DLID-dr1pscmyyp6b"
     },
     {
-      "content_hash": "faaabd7949f81b703258c3beb9afb15f95dd588cccbf85c1089093acf9cd47a3",
-      "heading": "4. スキル別設計",
-      "position": 12,
-      "section_id": "DLID-jsc1res7bbed"
+      "content_hash": "e9b723bc628266f35a6deff2e6718f56fe9bdb84b5800a3ec9fabb934573d70b",
+      "heading": "4.2 start-plan",
+      "position": 15,
+      "section_id": "DLID-7r2d232cbg8r"
     }
   ]
 }

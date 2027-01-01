@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-fpfqhpad552k",
-  "indexed_hash": "cd0b856eb476edd3b6afbffbbe1b558eaa7114f5470cf5e0452f3a199a768211",
+  "indexed_hash": "e9c9638bef22dbcdf52e256f9d556bbca540228be7fe6034e9e6636f3f41c64d",
   "last_check": {
     "result": "success"
   },
@@ -14,7 +14,7 @@
       },
       "kind": "section",
       "position": 0,
-      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-照合して直す",
+      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#311-照合して直す",
       "source_section_id": null,
       "target_doc_id": "dl-1m1mgs",
       "target_section_id": "dl-7v02tc"
@@ -27,7 +27,7 @@
       },
       "kind": "section",
       "position": 1,
-      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-自分の編集を戻す",
+      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-自分の編集を戻す",
       "source_section_id": null,
       "target_doc_id": "dl-1m1mgs",
       "target_section_id": "dl-e9rhvq"
@@ -35,16 +35,22 @@
   ],
   "sections": [
     {
-      "content_hash": "0d65e61f5fa26620b786308c71fcc739442666c66946d9117ab2346f6c5811c7",
-      "heading": "2. 修正フロー",
-      "position": 2,
-      "section_id": "DLID-4frcfzcyfqs5"
-    },
-    {
       "content_hash": "27e45354f8547a23d2a0c7f0b906d2c66334f7ecf983d2fec8d302c1f396d35c",
       "heading": "5. テスト設計",
       "position": 8,
       "section_id": "DLID-m5damxpsgbmg"
+    },
+    {
+      "content_hash": "345f7ca5a8368acb05e4c5b32ebb724ddf10bb3042faf3b9221bfc0781d4ced3",
+      "heading": "2.1 baseline",
+      "position": 3,
+      "section_id": "DLID-0my9q6ezh23z"
+    },
+    {
+      "content_hash": "4824077365655231b6df4d7b06f4bb00e4dda05bcf53a5bcc2006e90c6f51ea6",
+      "heading": "DES-047 review 本体の修正安全ガードレール設計書",
+      "position": 0,
+      "section_id": "DLID-2p88hjdnrqmc"
     },
     {
       "content_hash": "51c5127494aa961fb5b19feacaae10923b43506334f7d9d161153ddce6e4078b",
@@ -53,22 +59,16 @@
       "section_id": "DLID-awr5bswac1ry"
     },
     {
-      "content_hash": "709ab7ab8ace3205af20fa2bbc519f8ee8836f8f35b4db86bcf91870748030fb",
-      "heading": "2.3 安全検証 CLI",
-      "position": 5,
-      "section_id": "DLID-czw3qeb4y368"
-    },
-    {
-      "content_hash": "7b46b17c99b65d18f6b939daee2f35e903ae2e696e6326938a3696f517a62579",
+      "content_hash": "c34a37e978ae25efdac729b6663037db01c770e5365a417656fc67b9ec17b4f5",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-2r1t18257dv0"
     },
     {
-      "content_hash": "9a5faab0403604606a3374e368657a80af682bd51ad547608739a9f1a04f97eb",
-      "heading": "2.1 baseline",
-      "position": 3,
-      "section_id": "DLID-0my9q6ezh23z"
+      "content_hash": "c7be9258ca6a57be63bd95bbf9e18c83b3d57a6dfe91a0aa0c94abf1ee8482df",
+      "heading": "2.3 安全検証 CLI",
+      "position": 5,
+      "section_id": "DLID-czw3qeb4y368"
     },
     {
       "content_hash": "e1688c37e3926b2fe5d3c08206f1c1ff4f1bfeba0c5ffddf5fdf4438e8e6c8f6",
@@ -83,10 +83,10 @@
       "section_id": "DLID-w11w017gh44e"
     },
     {
-      "content_hash": "fa8426c34af4ec278d8bf9b7b9379a71c29bfb65345ca5d811247dd2c5388cb8",
-      "heading": "DES-047 review 本体の修正安全ガードレール設計書",
-      "position": 0,
-      "section_id": "DLID-2p88hjdnrqmc"
+      "content_hash": "f8dfadbe23c0675fea5eb991b1df404cdf544fa3957d105fe4ff1b33657796ba",
+      "heading": "2. 修正フロー",
+      "position": 2,
+      "section_id": "DLID-4frcfzcyfqs5"
     }
   ]
 }

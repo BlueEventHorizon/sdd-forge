@@ -29,14 +29,14 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 2.2 責務分担 DLID-vw9r909jdsj7
 
-| 役割                 | 実行場所                                             | 責務                                                                                                                         |
-| -------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| オーケストレータ     | メインコンテキスト                                   | 前提確認、進行管理、ユーザー対話、判断分岐（DLID-z95x19p40s6p）                                                              |
-| 文書検索             | メインコンテキスト（Skill ツール）                   | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する                                       |
-| 既存コード収集 Agent | 汎用 Agent (general-purpose)                         | 既存コードの探索 → return value（markdown リスト）で返却                                                                     |
-| 文書作成             | メインコンテキスト                                   | 収集結果を参照し、ユーザーと対話しながら文書を作成                                                                           |
-| AIレビュー           | `/forge:review --files {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                                                            |
-| 後処理               | メインコンテキスト                                   | レビュー後、`/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内（DLID-cebcwgcfajye） |
+| 役割                 | 実行場所                                              | 責務                                                                                                                         |
+| -------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| オーケストレータ     | メインコンテキスト                                    | 前提確認、進行管理、ユーザー対話、判断分岐（DLID-z95x19p40s6p）                                                              |
+| 文書検索             | メインコンテキスト（Skill ツール）                    | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する                                       |
+| 既存コード収集 Agent | 汎用 Agent (general-purpose)                          | 既存コードの探索 → return value（markdown リスト）で返却                                                                     |
+| 文書作成             | メインコンテキスト                                    | 収集結果を参照し、ユーザーと対話しながら文書を作成                                                                           |
+| AIレビュー           | `/forge:review --target {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                                                            |
+| 後処理               | メインコンテキスト                                    | レビュー後、`/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内（DLID-cebcwgcfajye） |
 
 > **設計判断**: 文書作成はメインコンテキストで実行する。理由: ユーザーとの対話（AskUserQuestion）が頻繁に発生し、Agent ツールで起動した隔離 context（汎用 Agent・カスタム Agent のいずれも）では対話ができないため。
 
@@ -183,7 +183,7 @@ Phase 4: 計画書の作成・更新 [MANDATORY]
 └── 完全性チェック [MANDATORY]
 
 Phase 5: AIレビュー [MANDATORY]（--auto モード）
-└── /forge:review --files {差分ファイル} --auto
+└── /forge:review --target {差分ファイル} --auto
 
 完了処理
 ├── /forge:update-db-specs
@@ -256,8 +256,8 @@ create-* スキルは**セッションディレクトリを使用しない**。�
 - フェーズ間の中間成果物を複数 worker で共有する必要がない（収集結果は main AI コンテキストに保持し、成果物は出力先ディレクトリへ直接書き出す）
 - 直線的ワークフローであり、中断時は最初からやり直す方が効率的（再開すべき中間状態を持たない）
 
-[des-018]: DES-018_create_design_workflow_design.md "57b0e58f120c DLID-zfh5q9h29c8y"
-[des-019]: DES-019_create_plan_workflow_design.md "9db26e7f379b DLID-1585cw3yt8pa"
-[des-017]: DES-017_create_requirements_workflow_design.md "5cef29279fbf DLID-vzcznbpypja0"
+[des-018]: DES-018_create_design_workflow_design.md "4f04d6b3cb0e DLID-zfh5q9h29c8y"
+[des-019]: DES-019_create_plan_workflow_design.md "255b167fd3e9 DLID-1585cw3yt8pa"
+[des-017]: DES-017_create_requirements_workflow_design.md "3b1c8b13699a DLID-vzcznbpypja0"
 [des-022]: DES-022_parallel_agent_output_contract_design.md "0aa46b42f1fd DLID-5h7wqxcknyha"
-[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "e2156b2c3431 DLID-ct64b13ee182"
+[req-001]: ../requirements/REQ-001_orchestrator_pattern.md "fcdb7d38fdd2 DLID-ct64b13ee182"

@@ -36,7 +36,7 @@ doc_link_id: dl-qfe6xx
 
 ### 1.4 影響 dl-x51eg7
 
-- 対象のすべてが読まれる保証は無い。1 体が読む量に限りがあることは、分けない代償として残る。読んだファイルと、確かめきれなかったことを報告させて補う
+- 対象のすべてが読まれる保証は無い。1 体が読む量に限りがあることは、分けない代償として残る。確かめきれなかったことを報告させて補う
 - 大きな差分やディレクトリを頼んだときに、常駐レビュアーが読む範囲は、確かめていない
 
 ## 2. レビュアーに規範を必ず読ませる仕組みを持たず、何を読むかを任せる dl-eg09a6
@@ -76,6 +76,6 @@ doc_link_id: dl-qfe6xx
 - レビュアーが規範を読むかどうかは、レビュアーの判断に残る。規範の読み飛ばしが起きることは、代償として残る
 - 所見の採否は、`/forge:review` を実行している AI が、実物と照合して決める（[REQ-045 §7.1][dl-373faf]）
 
-[dl-x4p9v8]: ../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる "c37971650bc8 dl-x4p9v8"
-[dl-xwzmpw]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる "a86151dff975 dl-xwzmpw"
-[dl-373faf]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#71-レビュー本体が実物と照合して採否を決める "cbe1f66b7592 dl-373faf"
+[dl-x4p9v8]: ../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる "b3960dcac20c dl-x4p9v8"
+[dl-xwzmpw]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる "3dd9e9052d32 dl-xwzmpw"
+[dl-373faf]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#71-レビュー本体が実物と照合して採否を決める "e7c80ef35f42 dl-373faf"

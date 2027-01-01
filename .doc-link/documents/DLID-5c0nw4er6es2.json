@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5c0nw4er6es2",
-  "indexed_hash": "940c37e45fb65eaf2160813eb2e710a4669e7672d413fd8597982f71b03d9bc2",
+  "indexed_hash": "a3c260ad832c70c49020300d18600d67783b9ec68e0ec91518467157d5024a52",
   "last_check": {
     "result": "success"
   },
@@ -110,12 +110,6 @@
       "section_id": "DLID-bb83ht7ta7zy"
     },
     {
-      "content_hash": "4f22cfff9da0c2ac2bc282f6f5a9f3c35ad9dbbb4f53f9ecb58517268eecb498",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
-    },
-    {
       "content_hash": "517a0d1c762257670456a15063414652cf98532cd8ff3fd84fb7953c5956a10d",
       "heading": "5.4 specs ToC 更新",
       "position": 34,
@@ -156,12 +150,6 @@
       "heading": "Phase 0: 事前確認",
       "position": 51,
       "section_id": "DLID-hw1fw5zh4kv7"
-    },
-    {
-      "content_hash": "7882d5dd33ca5e81dba85b3e2fefecc096ac78aa145903848c2774a11aa5e7ae",
-      "heading": "5.3 AI レビュー実施",
-      "position": 33,
-      "section_id": "DLID-gh2xhsyzw9w7"
     },
     {
       "content_hash": "84d24f009879d433337c3f5ba762cb60a2aed01c6f1384cfefae4904be4f87ff",
@@ -260,6 +248,18 @@
       "section_id": "DLID-y3r3w0p2x4xr"
     },
     {
+      "content_hash": "c4b38d7a9c5067c5409e206fbf308bf07d512695798f1595b5bc8f0a44c5ecc3",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
+    },
+    {
+      "content_hash": "c8ad2f4a400ec7e1c9ebad80e2efbf8a725035e1243cf45160e8c1b7acf7f736",
+      "heading": "Phase 5: 統合・品質確認・完了処理",
+      "position": 30,
+      "section_id": "DLID-aywafe8zghjm"
+    },
+    {
       "content_hash": "ca41faef20d6cf3687dfecf701735067c93c08d646aa74a873f2988f4f550fe5",
       "heading": "Phase 1: ルール・既存資産の取得",
       "position": 7,
@@ -290,10 +290,10 @@
       "section_id": "DLID-6rjb3148m7yh"
     },
     {
-      "content_hash": "d962869a256f4c437c36269d1f3d079cc1025cd2ab95cba942b9764dda356976",
-      "heading": "Phase 5: 統合・品質確認・完了処理",
-      "position": 30,
-      "section_id": "DLID-aywafe8zghjm"
+      "content_hash": "dc5e722e42cacf74a424a628e0aa4b7e9c5e110320f1b6a7a1d9b4a1389e5a28",
+      "heading": "5.3 AI レビュー実施",
+      "position": 33,
+      "section_id": "DLID-gh2xhsyzw9w7"
     },
     {
       "content_hash": "e01740115359f651275b98ac069bf286c180f843110a53a2de5e620297637286",

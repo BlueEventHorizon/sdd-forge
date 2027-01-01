@@ -25,7 +25,7 @@ What is collected differs by skill. start-design identifies the requirements doc
 
 After document creation, the following steps execute sequentially:
 
-1. `/forge:review --files {created document} --auto` — AI review + auto-fix
+1. `/forge:review --target "{created document}" --auto` — AI review + auto-fix
 2. `/forge:update-db-specs` — search-index update
 3. `/anvil:commit` — commit/push confirmation
 

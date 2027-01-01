@@ -88,14 +88,14 @@ If a plan from before forge 0.2.0 lacks `design_section_ids`, update it with `/f
 /forge:start-implement my-feature
 
 # 3. Review (anytime)
-/forge:review --files src/foo.py,src/bar.py --auto
+/forge:review --auto
 ```
 
 #### Skills
 
 | Skill                                            | Description                                                                                                                                                                                                                                                                                                                                                                                                        | Trigger                                 |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| [**review**][guide-review]                       | Ask another AI (the resident reviewer) for a review over CrossTalk, check its findings against the actual files, fix them, and have the result reviewed again. The AI is Claude Code (default) or Codex; choose with `--backend`. `--include-minor` also returns minor problems, and `--scope` states the goal and deliberate omissions                                                                            | `"review"`                              |
+| [**review**][guide-review]                       | Ask another AI (the resident reviewer) for a review, check its findings against the actual files, fix them, and have the result reviewed again. The AI is Claude Code (default) or Codex; choose with `--backend`. `--level` sets how serious the problems to look for should be, and `--scope` states the goal and deliberate omissions                                                                           | `"review"`                              |
 | **consult**                                      | Used in every dialogue with the user. Its aim is to convey content clearly and obtain the right judgment; the display is a means to that end, built per use. Investigates each point and states a summary and a recommendation; with several points, shows the whole picture in a list and walks through them one at a time. Also drives the accept/reject dialogue on review findings when review delegates to it | `"I want to consult"`                   |
 | [**start-requirements**][guide-create-docs-s]    | Create requirements via dialog, reverse-engineering, or Figma                                                                                                                                                                                                                                                                                                                                                      | `"requirements"`                        |
 | [**start-design**][guide-create-docs-2]          | Create design docs from requirements. Builds from the requirements first, then matches and reuses existing implementations                                                                                                                                                                                                                                                                                         | `"start design"`                        |
@@ -171,7 +171,7 @@ Caches GitHub repository information (such as the default base branch). forge's 
 - [Claude Code](https://claude.ai/code) CLI
 - Python 3.14 or later (for running the Python scripts; Python 3.13 and earlier are not supported)
 - For document search, the document-search plugin ([Document Search Setup][setup-doc-link])
-- For reviews (`/forge:review`), [CrossTalk](https://github.com/BlueEventHorizon/crosstalk-mcp), an MCP server; also the Codex CLI if you use Codex as the reviewer ([Choosing the AI for Reviews][review-backend])
+- To use Codex as the reviewer in `/forge:review`, the Codex CLI ([Choosing the AI for Reviews][review-backend])
 
 ## License
 

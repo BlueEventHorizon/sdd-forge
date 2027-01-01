@@ -1,6 +1,6 @@
 """lint（暫定）: review の SKILL.md と request_guide.md の文面。
 
-レビューを終えるどの経路でも作業フォルダを消すこと、頼み直しと書き直しが 1 回だけであること、
+レビューを終えるどの経路でも依頼と結果を消すこと、頼み直しが 1 回だけであること、
 修正を戻すのに git checkout・git restore・git stash を使わないことの記述と、旧い仕組みの語・
 本リポジトリの内部の文書への参照が無いことを、文字列の有無で確かめる。
 
@@ -29,9 +29,8 @@ OLD_WORDS = (
     "disposition",
     "severity",
     "roster",
-    "review_id",
-    "round_number",
-    "ラウンド",
+    "CrossTalk",
+    "crosstalk",
     "持ち分",
     "単位",
     "重要度",
@@ -66,13 +65,13 @@ class ReviewSkillTest(unittest.TestCase):
 
     # --- 終わり方 ---
 
-    def test_every_route_goes_through_the_ending_that_deletes_the_work_folder(self):
+    def test_every_route_goes_through_the_ending_that_deletes_the_review(self):
         ending = _section(self.text, "## 終わり方")
         self.assertIn("どの経路で終わるときも、この節を通る", ending)
-        self.assertIn("報告した後に、作業フォルダを消す", ending)
+        self.assertIn("報告した後に、このレビューの依頼と結果を消す", ending)
         # 消すコマンドは、この節だけが持つ
-        self.assertEqual(self.text.count('review_work.py" end'), 1)
-        self.assertIn('review_work.py" end', ending)
+        self.assertEqual(self.text.count("delete_review.py"), 1)
+        self.assertIn("delete_review.py", ending)
         # 途中で止まる経路も、この節に従う
         self.assertRegex(
             _section(self.text, "## 手順"),
@@ -84,13 +83,11 @@ class ReviewSkillTest(unittest.TestCase):
         self.assertIn("レビューが成立しなかったことを先頭に書く", ending)
         self.assertIn("所見なしや承認とは書かない", ending)
 
-    # --- 頼み直しと書き直し ---
+    # --- 頼み直し ---
 
-    def test_asking_again_and_rewriting_happen_only_once(self):
-        step = _section(self.text, "### 9. ")
+    def test_asking_again_happens_only_once(self):
+        step = _section(self.text, "### 6. ")
         self.assertIn("1 回だけ頼み直す", step)
-        self.assertIn("書き直しを 1 回だけ頼む", step)
-        self.assertIn("それぞれ 1 回の依頼につき 1 回だけである", step)
 
     # --- 編集を戻す ---
 
@@ -111,9 +108,7 @@ class ReviewSkillTest(unittest.TestCase):
         tools = {tool.strip() for tool in line.split(",")}
         self.assertNotIn("Agent", tools)
         self.assertIn("SendMessage", tools)
-        body = self.text.split("---", 2)[2]
-        for name in (t.removeprefix("mcp__crosstalk__") for t in tools if "__" in t):
-            self.assertIn(f"`{name}`", body, "許可したツールを手順が使っていない")
+        self.assertEqual([t for t in tools if "__" in t], [])
 
     # --- 残さないもの ---
 

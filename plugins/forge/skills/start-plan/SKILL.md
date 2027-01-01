@@ -72,7 +72,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。不明点�
 既存計画書がある場合、AskUserQuestion を使用して確認する:
 
 - 既存計画書を更新する → 既存計画書を Read して現状を把握し、次の節へ
-- レビューのみ行う → Skill ツールで `/forge:review --files {既存計画書パス}` を起動して終了
+- レビューのみ行う → Skill ツールで `/forge:review --target "{既存計画書パス}"` を起動して終了
 
 ### プラグイン文書の読み込み
 
@@ -308,7 +308,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 
 ```
 # Skill ツールで起動する
-/forge:review --files {作成した計画書のファイルパス} --auto
+/forge:review --target "{作成した計画書のファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。

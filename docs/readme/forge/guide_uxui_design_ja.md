@@ -97,10 +97,10 @@ UX の自己評価（Norman・Rams・HIG・Nielsen・Gestalt と、差別化・�
 
 ```bash
 # デザイントークンとコンポーネント仕様をレビュー
-/forge:review --dirs specs/user-auth/design/
+/forge:review --target "specs/user-auth/design/"
 
 # UX の観点を重点的に見てもらい、直し方に確信のある所見は確認なしに直す
-/forge:review --dirs specs/user-auth/design/ --focus "Apple HIG への適合とアクセシビリティ" --auto
+/forge:review --target "specs/user-auth/design/" --focus "Apple HIG への適合とアクセシビリティ" --auto
 ```
 
 ---

@@ -61,7 +61,7 @@ class _Fixture(unittest.TestCase):
         root = Path(self._tmp.name).resolve()
         self.work_dir = root / "work"
         self.work_dir.mkdir()
-        # 作業フォルダには、記録のほかに対象の一覧がある
+        # 置き場には、記録のほかに依頼と結果がある
         (self.work_dir / "targets.json").write_text('{"files": []}\n', encoding="utf-8")
         handoff = root / "handoff"
         handoff.mkdir()
@@ -414,11 +414,10 @@ class DocumentedCommandTest(_Fixture):
         self.assertEqual(len(blocks), 1, "記録の呼び方のコードブロックが 1 つではない")
         command = blocks[0]
         for placeholder, value in (
-            ("{所見の識別子}...", "F16-2 F16-10"),
+            ("{所見の識別子}...", "2 10"),
             ("{記録 script のパス}", shlex.quote(str(SCRIPT))),
-            ("{作業フォルダのパス}", shlex.quote(str(self.work_dir))),
-            ("{スレッドの番号}", "5"),
-            ("{最初の依頼の番号}", "16"),
+            ("{レビューの置き場のパス}", shlex.quote(str(self.work_dir))),
+            ("{review_id}", "r1"),
             ("{要旨のパス}", shlex.quote(str(self.summary))),
             ("{推奨案のパス}", shlex.quote(str(self.recommendation))),
         ):
@@ -431,8 +430,8 @@ class DocumentedCommandTest(_Fixture):
         completed = subprocess.run([sys.executable, *argv[1:]], capture_output=True)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         record = self.load(json.loads(completed.stdout)["path"])
-        self.assertEqual(record["review_id"], "5-16")
-        self.assertEqual(record["finding_ids"], ["F16-2", "F16-10"])
+        self.assertEqual(record["review_id"], "r1")
+        self.assertEqual(record["finding_ids"], ["2", "10"])
         self.assertEqual(record["summary"], TRICKY_SUMMARY)
         self.assertEqual(record["recommendation"], TRICKY_RECOMMENDATION)
 

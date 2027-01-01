@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-tx0hp5",
-  "indexed_hash": "9bf384a8499be8273fb754780170c92160cce22733a2471a26ab487bd5c8b4bd",
+  "indexed_hash": "75284bb5862b283701c96b304b25323286726c5e243e275384375fc0ccbb9f47",
   "last_check": {
     "result": "success"
   },
@@ -27,7 +27,7 @@
       },
       "kind": "section",
       "position": 2,
-      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#52-返す所見を致命的なものに絞る",
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#52-どの程度の問題を見つけてほしいかを依頼で指定する",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
       "target_section_id": "dl-tt9vj7"
@@ -79,7 +79,7 @@
       },
       "kind": "section",
       "position": 6,
-      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#75-直した後は同じレビュアーに見せる",
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#74-直した後は同じレビュアーに見せる",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
       "target_section_id": "dl-4k2289"
@@ -92,7 +92,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果は-crosstalk-で渡し合図だけを各-ai-の機能で出す",
+      "recorded_path": "../requirements/REQ-045_resident_reviewer_spec.md#61-依頼と結果はファイルで渡し合図だけを各-ai-の機能で出す",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
       "target_section_id": "dl-bkxb8e"
@@ -126,19 +126,19 @@
   ],
   "sections": [
     {
-      "content_hash": "1318d52ebea1297dda269e5fc8fc10920a014115639ead77d7d0b66d2afc2b97",
-      "heading": "4.3 検討した代替案",
-      "position": 19,
-      "section_id": "dl-1t7ngp"
+      "content_hash": "03d20c91a674861f61d98f7430f56cf174ff7ebc63f7d140de4c8bb02c590c54",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-q9d6nh"
     },
     {
-      "content_hash": "161e8ba95bccd338c9e60c4bb5b4f8d1e538d2a34488088e2d1ead7888813ddc",
-      "heading": "4. 常駐レビュアーに結果をファイルへ書かせず、依頼と結果の本文を CrossTalk で受け渡す",
-      "position": 16,
-      "section_id": "dl-aqfvw2"
+      "content_hash": "0efa5e121d827fdb9aae91729becc4f8a6391534b8733aaac5b29b3fafa74ba3",
+      "heading": "3. 常駐レビュアーを計画書の完成まで使い続け、終了した後は再開せず新しく起動する",
+      "position": 11,
+      "section_id": "dl-swfzkz"
     },
     {
-      "content_hash": "1cd4d13a5c9f8c31da26efcc2d6a167f614c2c2639ae495b383ea907062d31e0",
+      "content_hash": "1c736fcb105c108099614d6f5410ef74aa61fdd8675f841af6e57961a9114319",
       "heading": "4.2 決定",
       "position": 18,
       "section_id": "dl-2ks41r"
@@ -150,82 +150,76 @@
       "section_id": "dl-ek64s9"
     },
     {
+      "content_hash": "2663b2833bda8302139739383b7b6bd6420d124d0de1b6ba55fbdb17f15f4b7c",
+      "heading": "4. 依頼と結果をファイルで受け渡し、依頼の作成と結果の検査を script に任せる",
+      "position": 16,
+      "section_id": "dl-aqfvw2"
+    },
+    {
+      "content_hash": "3153c4c6eca55577425e1735ec685dc75de8f2ab1ecbe3e48debcba2cffe8334",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-dda5hg"
+    },
+    {
+      "content_hash": "41436f4632c669fe4ed7a62bcb59318040f03e55e4ff7a3a155813edb327d601",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-5dmkb9"
+    },
+    {
+      "content_hash": "5760b6c21461e8f928a0f7499994bba505f7faceb8ce4353e80c038adb478577",
+      "heading": "4.4 影響",
+      "position": 20,
+      "section_id": "dl-kfqa8v"
+    },
+    {
+      "content_hash": "579450ac4930a345d8f68ef8a8d71ba4ae030bdb0e89433548e1f4f9f3ba9029",
+      "heading": "4.1 コンテキスト",
+      "position": 17,
+      "section_id": "dl-k0e1bm"
+    },
+    {
       "content_hash": "59960a48c4ce407442afe18918b226f47b6375393c42f50e3a5a682141ba3a53",
       "heading": "2.3 検討した代替案",
       "position": 9,
       "section_id": "dl-q48r5q"
     },
     {
-      "content_hash": "65608486253b2202f633eeedb3be0c595ad7cfd8a8a07a6ab4a6c9e122e0c123",
-      "heading": "3. 常駐レビュアーを計画書の完成まで使い続け、終了した後は再開せず新しく起動する",
-      "position": 11,
-      "section_id": "dl-swfzkz"
-    },
-    {
-      "content_hash": "9605e97913a14e550a42d2916059564c15c5cd6171134256d54859fd812a9ca2",
-      "heading": "2.1 コンテキスト",
-      "position": 7,
-      "section_id": "dl-dda5hg"
-    },
-    {
-      "content_hash": "a2cf001fe2fc6cce1681ec4128ba8bffac57ce20ad518a4a07e23f501bf53a33",
-      "heading": "4.1 コンテキスト",
-      "position": 17,
-      "section_id": "dl-k0e1bm"
-    },
-    {
-      "content_hash": "a940f28b911c47c44006aff543a542c2bd54f4b90e5b51b79c0e234507951950",
-      "heading": "ADR-100 resident-reviewer の決定記録",
-      "position": 0,
-      "section_id": "dl-v9g8q8"
-    },
-    {
-      "content_hash": "aa792d6e658b79da17cfa255ebdb1f2d0259098f5d881f88ce4f5f9ed6fea426",
-      "heading": "3.2 決定",
-      "position": 13,
-      "section_id": "dl-5tkdwg"
-    },
-    {
-      "content_hash": "ad32b3ec33ce88fb2fcfc0275d155bcdc7d6949182a6542245bdf9e5ddc6a54e",
+      "content_hash": "6f081bfe51fb28dc37dd9c5c69b6878efab5e5b198b0817cb0ecff3bb9a3db3a",
       "heading": "1.2 決定",
       "position": 3,
       "section_id": "dl-1sqpks"
     },
     {
-      "content_hash": "b4b409d66982aaadb0c822388cc4ed1a4138316a0c2725db5954662f6cb8a2a7",
-      "heading": "2.2 決定",
-      "position": 8,
-      "section_id": "dl-1kppm3"
+      "content_hash": "73afdd1504b8df5ec66a35189c5bd76fe93ecf6d0815979ab3721bb68acc9e99",
+      "heading": "2. 常駐レビュアーの既定を、別の系統の AI ではなく Claude Code にする",
+      "position": 6,
+      "section_id": "dl-drdghr"
     },
     {
-      "content_hash": "b71afce625e7558658674b79e36afacc1f13ea02b05101bc3aab1407b24e85a3",
+      "content_hash": "7eb3c980e609d3d89043acae6e58480df2d967c062a2a8ad4e2fd9af98335aa6",
+      "heading": "ADR-100 resident-reviewer の決定記録",
+      "position": 0,
+      "section_id": "dl-v9g8q8"
+    },
+    {
+      "content_hash": "85164f4284ea6edcd15db6d540b93c3a2615074fea857f2b2ffc62dad7320321",
+      "heading": "4.3 検討した代替案",
+      "position": 19,
+      "section_id": "dl-1t7ngp"
+    },
+    {
+      "content_hash": "901d831f42bcf4955311e186b012cc085510ef56a54a3571db9b3dc208e2f3ea",
       "heading": "1.3 検討した代替案",
       "position": 4,
       "section_id": "dl-xtf31r"
     },
     {
-      "content_hash": "c37971650bc89b319b09910e9a992d668d05a24ecd0029d23d29045f21378eb9",
+      "content_hash": "b3960dcac20cb77341594ec5690f470783893611cbb96e8b674e9bc19744dc6f",
       "heading": "1. レビューを、対象の分割と evaluator をやめて、文脈を保つ単独のレビュアーに任せる",
       "position": 1,
       "section_id": "dl-x4p9v8"
-    },
-    {
-      "content_hash": "d3079273d618e304585e344b9044bf7786826b7101a2d8f7f78a846a763adac2",
-      "heading": "4.4 影響",
-      "position": 20,
-      "section_id": "dl-kfqa8v"
-    },
-    {
-      "content_hash": "d45bd486844c77532c9a1b1ee2dc3171b6a2273a7bbf2b55f4149d1841f7423b",
-      "heading": "2.4 影響",
-      "position": 10,
-      "section_id": "dl-q9d6nh"
-    },
-    {
-      "content_hash": "d5887fded789386972a9f8b6173f8e3688b9276fd7400be206edb2f63b2047a5",
-      "heading": "1.4 影響",
-      "position": 5,
-      "section_id": "dl-5dmkb9"
     },
     {
       "content_hash": "d5dee80ee2162c460855501ceed5abf9ecac426d17df820aba7b562a148270ec",
@@ -246,10 +240,16 @@
       "section_id": "dl-qse5tk"
     },
     {
-      "content_hash": "fb082ef5bc27ad969ee5ab30eb9bd3ff8ba22dd0ad8ad6c821b35734159a7bf6",
-      "heading": "2. 常駐レビュアーの既定を、別の系統の AI ではなく Claude Code にする",
-      "position": 6,
-      "section_id": "dl-drdghr"
+      "content_hash": "f129f8f27e8a2caff3b627fff7293ed7e2c2835dd49ecc7dea642d36fd00e24a",
+      "heading": "3.2 決定",
+      "position": 13,
+      "section_id": "dl-5tkdwg"
+    },
+    {
+      "content_hash": "f744ba3f8b290c34ca0123b9662acfab11c5d3826a501e56ead22a8ee6393ec2",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-1kppm3"
     }
   ]
 }

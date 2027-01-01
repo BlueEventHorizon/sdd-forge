@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-yg0c67zs3zky",
-  "indexed_hash": "114c9362f30ba9147c8220b52cf3f111a0f346796f0afcf3cbe6d9dbc1bc41a4",
+  "indexed_hash": "9cae1eb56d11e150202f46f67c3f75118dc3951ab3e136598c7e27789264f5a1",
   "last_check": {
     "result": "success"
   },
@@ -40,7 +40,7 @@
       },
       "kind": "section",
       "position": 10,
-      "recorded_path": "#対象はscript-がファイルへ列挙する-mandatory-dlid-gnajrnjxg8a2",
+      "recorded_path": "#対象は日本語の文で伝える-mandatory-dlid-gnajrnjxg8a2",
       "source_section_id": null,
       "target_doc_id": "DLID-yg0c67zs3zky",
       "target_section_id": "DLID-gnajrnjxg8a2"
@@ -183,20 +183,7 @@
       },
       "kind": "section",
       "position": 30,
-      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#74-読まれなかった対象を黙って通さない",
-      "source_section_id": null,
-      "target_doc_id": "dl-ckpw5c",
-      "target_section_id": "dl-nsvke0"
-    },
-    {
-      "check": {
-        "found_path": "docs/specs/resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md",
-        "result": "match",
-        "scope": "docs/specs/resident-reviewer/requirements"
-      },
-      "kind": "section",
-      "position": 31,
-      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#52-返す所見を致命的なものに絞る",
+      "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#52-どの程度の問題を見つけてほしいかを依頼で指定する",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
       "target_section_id": "dl-tt9vj7"
@@ -208,7 +195,7 @@
         "scope": "docs/specs/resident-reviewer/requirements"
       },
       "kind": "section",
-      "position": 32,
+      "position": 31,
       "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#51-依頼が伝えること",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
@@ -221,7 +208,7 @@
         "scope": "docs/specs/resident-reviewer/requirements"
       },
       "kind": "section",
-      "position": 33,
+      "position": 32,
       "recorded_path": "../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#81-設定で切り替える",
       "source_section_id": null,
       "target_doc_id": "dl-ckpw5c",
@@ -234,7 +221,7 @@
         "scope": "docs/specs/start-implement/requirements"
       },
       "kind": "section",
-      "position": 34,
+      "position": 33,
       "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md#target-種別ごとに扱う文書-dlid-61hb0xx1e7p1",
       "source_section_id": null,
       "target_doc_id": "DLID-ypd7r1j5ga4n",
@@ -470,34 +457,10 @@
       "section_id": "DLID-m5czk07a4bs5"
     },
     {
-      "content_hash": "04ae173161fcd96031bbee37d6bc42a16cfb41cf741d194fdca44e94adc60f64",
-      "heading": "介入軸（interaction）",
-      "position": 11,
-      "section_id": "DLID-kxa86gd4s3hd"
-    },
-    {
-      "content_hash": "11abafe521e954ae04ea26565fead4e4636e9822badae49c6e723e818ceaf5b1",
-      "heading": "対象指定（対象軸）",
-      "position": 9,
-      "section_id": "DLID-vqtmmp15h1py"
-    },
-    {
-      "content_hash": "174c5ffbe0a92e5fe778a288e9640650fc82e77dde5c67b7f23b9179c885dea6",
+      "content_hash": "10fb5006e3cdc6161118e2ce4bbfb3daff12d71af69bc63a4ec472ca62a8abe7",
       "heading": "AI が誤判定しにくい CLI 構造",
       "position": 21,
       "section_id": "DLID-j9rnhfn8fnkz"
-    },
-    {
-      "content_hash": "1fbf1c13d5f76b2c0fe54860cb2b6946613ffbea091d2868064227f2f799f1af",
-      "heading": "重点観点（focus）",
-      "position": 13,
-      "section_id": "DLID-xfyh1r4gprc1"
-    },
-    {
-      "content_hash": "223453656502090570e4a2402f2c4fea0e1ee80b1271a50e8e808e2748140354",
-      "heading": "1. 背景",
-      "position": 1,
-      "section_id": "DLID-9f72b9c2xprr"
     },
     {
       "content_hash": "22abdd509bf1e3d728fa66adb2dbcbaaf26a0f77820d16cf77f261e6a3329f61",
@@ -506,10 +469,34 @@
       "section_id": "DLID-k7qh170y65d3"
     },
     {
+      "content_hash": "26f7d1324481fb369b744be7078e1293e1e176d0a45466e4c948edfd1c228706",
+      "heading": "規定が無くても実在する問題は指摘として扱う",
+      "position": 18,
+      "section_id": "DLID-yt8pafsnntw9"
+    },
+    {
+      "content_hash": "30a62ffb570737fbe8cd259b6b16dc87f563204fab56bbc92c35dfb5a1420f19",
+      "heading": "1. 背景",
+      "position": 1,
+      "section_id": "DLID-9f72b9c2xprr"
+    },
+    {
+      "content_hash": "32108d6995e4c669b5d4837dc3b6f5c2bca243671fd81f18b19a350a202711ed",
+      "heading": "対象は、日本語の文で伝える [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-gnajrnjxg8a2"
+    },
+    {
       "content_hash": "3b216399629b6b4c4d82577a70a803ddaf155838b18e43210f9738e354676bf7",
       "heading": "forge 内蔵ルールのフォールバック",
       "position": 17,
       "section_id": "DLID-bdafadn70vtb"
+    },
+    {
+      "content_hash": "406959be9278107d6ca871bddb8537b54e41014581b937ca68e658a33fcb5b40",
+      "heading": "介入軸（interaction）",
+      "position": 11,
+      "section_id": "DLID-kxa86gd4s3hd"
     },
     {
       "content_hash": "436a540219bb3b8260e82619d72959812397c8295af40f51dc70e8ff3afcea11",
@@ -518,25 +505,25 @@
       "section_id": "DLID-ae2bp46ra1hh"
     },
     {
-      "content_hash": "443e476f6bff9c283fa695510753ece6a9f711b8ff40d5d3efff9f366d142e1f",
-      "heading": "デフォルト挙動の明示",
-      "position": 19,
-      "section_id": "DLID-fktvvgbgsrcx"
-    },
-    {
       "content_hash": "457dc70663addf9ecb2e4d08b60af7aa3a60138f966b2f2648d39c841e933f8f",
       "heading": "principles 拡充（重大度カタログ化 + グレーゾーン許容範囲明示化）",
       "position": 22,
       "section_id": "DLID-rzhfmwn43h2m"
     },
     {
-      "content_hash": "53dbd679e31bea35858d46cd073d32fbcd2eee44e20c12f36f5270ca5396d504",
-      "heading": "2. 要件",
-      "position": 6,
-      "section_id": "DLID-6watdvxznggt"
+      "content_hash": "4ad0594ada9005c3ea0bc01fc2a8df2726ba668656f5c2e39a9f2efcc70c770d",
+      "heading": "1.3 前提 — レビュー入力は呼び出し元が整える",
+      "position": 4,
+      "section_id": "DLID-5npderh0vzee"
     },
     {
-      "content_hash": "5c35f15427446bc0ef3a1cc2671ec66b7eadf4690e152dc7e55d4efdfd61de72",
+      "content_hash": "4fb7896287cbf60327bd4fd521002e7a5bf86b9e36b73a8db3ffd48bab007e07",
+      "heading": "重点観点（focus）",
+      "position": 13,
+      "section_id": "DLID-xfyh1r4gprc1"
+    },
+    {
+      "content_hash": "758d5675a38332fa96204bb6d18f99be269b1118a42944273adadad00e532cb5",
       "heading": "3. 適用対象",
       "position": 23,
       "section_id": "DLID-wg15jjn9pgcq"
@@ -548,10 +535,10 @@
       "section_id": "DLID-gr748jvn5yc7"
     },
     {
-      "content_hash": "9731974fabc8cf6a0b68aee05093c3612012db2109a73da88727e8e559a42fe5",
-      "heading": "対象は、script がファイルへ列挙する [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-gnajrnjxg8a2"
+      "content_hash": "9aeffa901d613aef01ea38ef70f5dd28783822690654a7bceb2b215eb0b126ba",
+      "heading": "デフォルト挙動の明示",
+      "position": 19,
+      "section_id": "DLID-fktvvgbgsrcx"
     },
     {
       "content_hash": "9c4c9b14036280d66209214e3f982b275c4c110ad582f42573d2128194394fac",
@@ -566,28 +553,10 @@
       "section_id": "DLID-zqzjjznzrcm6"
     },
     {
-      "content_hash": "a67cd0150318b4baa90b279f124be6480348f067ed32a04831805ccca9fa3db4",
-      "heading": "1.3 前提 — レビュー入力は呼び出し元が整える",
-      "position": 4,
-      "section_id": "DLID-5npderh0vzee"
-    },
-    {
       "content_hash": "a778e98ac685d028862bba610cd528da8bdd6450383d9f34ce8eadb2b5cd6f9f",
       "heading": "規範の持ち込み",
       "position": 15,
       "section_id": "DLID-brb6j4xfwzr3"
-    },
-    {
-      "content_hash": "a7a45a54d83478cd1fa5f7e6ba03ac3b6a51d584e45e054fc1dbe920577bf401",
-      "heading": "確信が自動修正の可否を決める [MANDATORY]",
-      "position": 12,
-      "section_id": "DLID-xetkzas7c28z"
-    },
-    {
-      "content_hash": "a9680e6f57c426b05ded23b6a422f0a0746e3a4b36c8bbbb005f43aa562a498b",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
     },
     {
       "content_hash": "af461e5c30bf14d619389f1bfca33a1c1311ccca927e2a58e8b05526d674aa65",
@@ -596,10 +565,10 @@
       "section_id": "DLID-ah9s3fxqrs21"
     },
     {
-      "content_hash": "bbc79e3b3d204c7f2f9c2179ed8290c38ac872685f214e37d57422e4c5b9541b",
-      "heading": "規定が無くても実在する問題は指摘として扱う",
-      "position": 18,
-      "section_id": "DLID-yt8pafsnntw9"
+      "content_hash": "d2b72d7d55f369abefffd67ce6bf93ea4b50a4999b692d3877834af931de0dda",
+      "heading": "2. 要件",
+      "position": 6,
+      "section_id": "DLID-6watdvxznggt"
     },
     {
       "content_hash": "d86dc9ba35fa9dbe88e2a1d88b37acf3dfce9d845107bc637615aba840768192",
@@ -608,10 +577,28 @@
       "section_id": "DLID-m83167k8pae9"
     },
     {
+      "content_hash": "da8676043ef36966650827db94ca0f30a976c8796e53ae4a384d747e2b292e68",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
+    },
+    {
       "content_hash": "f0c2ce7478dc3de81bec2e97bee09649446a5bc4b323cbfb9b844427b0d8daaf",
       "heading": "1.1 思想転換 — 明確になった基準は文書で共有する",
       "position": 2,
       "section_id": "DLID-xzacd9rakfpz"
+    },
+    {
+      "content_hash": "fbb915407089a4fee46dc0896e88c3f757018f6933b425b86322f2d41d9f7a0d",
+      "heading": "対象指定（対象軸）",
+      "position": 9,
+      "section_id": "DLID-vqtmmp15h1py"
+    },
+    {
+      "content_hash": "fcdfb8ec2e625e83bf9f6a57de131d000615283fa59ed55e64afb3dc1182a0ac",
+      "heading": "確信が自動修正の可否を決める [MANDATORY]",
+      "position": 12,
+      "section_id": "DLID-xetkzas7c28z"
     }
   ]
 }

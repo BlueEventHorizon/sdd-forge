@@ -96,7 +96,7 @@ doc_link_id: DLID-9byg0qbksas5
 - オーケストレータが、入力の文書と既存コードをすべて自分で読むため、オーケストレータの文脈を消費する。上記の事例のセッションでは、自動圧縮が 33 回起き、オーケストレータが読む方式に切り替えた後も、テスト 8 件は全文を読めなかった
 - 上記以外に、渡された内容から導ける影響は示されていない
 
-[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
+[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [des-022]: ../design/DES-022_parallel_agent_output_contract_design.md "0aa46b42f1fd DLID-5h7wqxcknyha"
 [req-035]: ../requirements/REQ-035_builtin_docs_search_spec.md "f1deb3572dee DLID-vr7dyvw3y5qz"
 [des-001]: ../design/DES-001_forge_query_abstraction_design.md "20bc5856705a DLID-d9fpywv4txra"

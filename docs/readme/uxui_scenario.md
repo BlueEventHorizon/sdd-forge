@@ -2,7 +2,7 @@
 
 要件定義書（ASCII アート付きの画面仕様）を入力に、**デザイントークン（THEME-xxx）** と **UI コンポーネント視覚仕様（CMP-xxx）** を創造するスキルの活用例。Apple HIG・Don Norman・Dieter Rams・Nielsen・Gestalt の知識ベースに基づき、理論的根拠のある「かっこいい」デザインを設計する。
 
-> **Figma デザインがある場合**: UX/UI デザインはデザイナーにより完了済みと見なす。`/forge:start-requirements {feature} --mode from-figma` で要件抽出に進む。Figma デザインの UX 品質を検証したい場合は `/forge:review --files {THEME/CMP 文書のパス}` を使用する。
+> **Figma デザインがある場合**: UX/UI デザインはデザイナーにより完了済みと見なす。`/forge:start-requirements {feature} --mode from-figma` で要件抽出に進む。Figma デザインの UX 品質を検証したい場合は `/forge:review --target "{THEME/CMP 文書のパス}"` を使用する。
 
 ---
 
@@ -54,14 +54,14 @@ Figma がない場合、要件定義書の ASCII アートで表現された画�
 - 既存のデザイン文書を修正後に再レビューしたい
 
 ```
-/forge:review --files specs/cafe-order/requirements/THEME-001_cafe_order_design_tokens.md --focus "Apple HIG への適合、アクセシビリティ、トークンの一貫性"
+/forge:review --target "specs/cafe-order/requirements/THEME-001_cafe_order_design_tokens.md" --focus "Apple HIG への適合、アクセシビリティ、トークンの一貫性"
 ```
 
 別の AI が文書を見て、所見を返す。UX について重点的に見てほしいことは、`--focus` で伝える。
 
 `--auto` を付ければ、直し方に確信のある所見は確認なしに直す。
 
-**Figma デザインのレビューにも使える**: `start-requirements --mode from-figma` で生成された THEME/CMP 文書に対して `/forge:review --files` で対象を指定して実行すれば、Figma デザインの UX 品質を間接的に検証できる。
+**Figma デザインのレビューにも使える**: `start-requirements --mode from-figma` で生成された THEME/CMP 文書に対して `/forge:review --target` で対象を指定して実行すれば、Figma デザインの UX 品質を間接的に検証できる。
 
 ---
 

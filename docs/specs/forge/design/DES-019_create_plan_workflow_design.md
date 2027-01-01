@@ -72,7 +72,7 @@ flowchart TD
     WRITE -->|"変わらない"| PLAN["write_plan が計画書を書く"]
     PLAN --> QA["完全性チェック"]
 
-    QA --> AI_REVIEW["Phase 5: AIレビュー<br>review --files {作成ファイル} --auto"]
+    QA --> AI_REVIEW["Phase 5: AIレビュー<br>review --target {作成ファイル} --auto"]
 
     AI_REVIEW --> TOC["forge:update-db-specs"]
 
@@ -168,9 +168,9 @@ flowchart TD
 
 ### Phase 5: AIレビュー DLID-fpja9extqv6d
 
-| Step | 内容                                                               | 実行者              |
-| ---- | ------------------------------------------------------------------ | ------------------- |
-| 5.1  | `/forge:review --files {作成ファイル} --auto` 実行（差分のみ対象） | review ワークフロー |
+| Step | 内容                                                                | 実行者              |
+| ---- | ------------------------------------------------------------------- | ------------------- |
+| 5.1  | `/forge:review --target {作成ファイル} --auto` 実行（差分のみ対象） | review ワークフロー |
 
 ### 完了処理 DLID-xmhexjqw18ha
 

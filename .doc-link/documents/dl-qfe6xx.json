@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-qfe6xx",
-  "indexed_hash": "33d2c0f3e847bbf4a31040330cfb952bf7db136f10c50391d5072bc22e2cb66e",
+  "indexed_hash": "2774df94d74a482410daa8f2b382cd72e9926476d5c8e3955423614ec0a13cde",
   "last_check": {
     "result": "success"
   },
@@ -54,10 +54,10 @@
       "section_id": "dl-qqnjew"
     },
     {
-      "content_hash": "17f141a0922bf9dd482ae368f28867b0cf48374bee946b359903a93e76adc528",
-      "heading": "1. 大きな対象の review も、対象を分けず、1 つの常駐レビュアーに全体を任せる",
-      "position": 1,
-      "section_id": "dl-eptaeh"
+      "content_hash": "13ff14377820c548fdcbdf3a3433f1c7a554a90faeb4fcc9b0558bf92ab06cef",
+      "heading": "1.4 影響",
+      "position": 5,
+      "section_id": "dl-x51eg7"
     },
     {
       "content_hash": "3863f5b373017ea2335386efd7f58381ec6c7015f04cf32db44ed0564e0d3370",
@@ -72,6 +72,12 @@
       "section_id": "dl-z9vjvh"
     },
     {
+      "content_hash": "540202f83784c86610bffb230d4bb457a3006c1714f670988427d68e8195d7d8",
+      "heading": "ADR-095 review-split-execution の決定記録",
+      "position": 0,
+      "section_id": "dl-k80f54"
+    },
+    {
       "content_hash": "772ac8c6f32b220bc4c0374a62678afaaf35d96ffde4b724d490eb0b18efea7f",
       "heading": "1.2 決定",
       "position": 3,
@@ -84,10 +90,10 @@
       "section_id": "dl-axfgpx"
     },
     {
-      "content_hash": "a112f4e1794cf332cb1536e160e9d163a1248b087d2433226645cfae77957e0a",
-      "heading": "1.4 影響",
-      "position": 5,
-      "section_id": "dl-x51eg7"
+      "content_hash": "9a1abdd5941fa76762e61907330274c590d93aee8b3bca8dcd02bd80dbff70a0",
+      "heading": "1. 大きな対象の review も、対象を分けず、1 つの常駐レビュアーに全体を任せる",
+      "position": 1,
+      "section_id": "dl-eptaeh"
     },
     {
       "content_hash": "ae5e4ba3c1dbee73435d453a36a81fd80be725b1da6914123c9e4045ed21f0b3",
@@ -100,12 +106,6 @@
       "heading": "2. レビュアーに規範を必ず読ませる仕組みを持たず、何を読むかを任せる",
       "position": 6,
       "section_id": "dl-eg09a6"
-    },
-    {
-      "content_hash": "d71eb10bff5286cde91903b0559af53528951ac409832b55cfae2565fe392a72",
-      "heading": "ADR-095 review-split-execution の決定記録",
-      "position": 0,
-      "section_id": "dl-k80f54"
     },
     {
       "content_hash": "ee1dd101cc0d4dfc3037513ca2985defd94c863b34e80eebb876aef607dd39ed",

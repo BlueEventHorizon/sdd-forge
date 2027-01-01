@@ -89,5 +89,5 @@ DLID で返す決め手は、検索が返したセクションの範囲が文書
 - どの関連文書を読むかは常駐レビュアーが決め、レビュー本体は、読む文書を強制しない
 
 [DLID-0s750xdjzg2m]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#query-の実行-dlid-0s750xdjzg2m "ba426dc270f7 DLID-0s750xdjzg2m"
-[dl-x4p9v8]: ../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる "c37971650bc8 dl-x4p9v8"
-[dl-xwzmpw]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる "a86151dff975 dl-xwzmpw"
+[dl-x4p9v8]: ../../resident-reviewer/adr/ADR-100_resident_reviewer.md#1-レビューを対象の分割と-evaluator-をやめて文脈を保つ単独のレビュアーに任せる "b3960dcac20c dl-x4p9v8"
+[dl-xwzmpw]: ../../resident-reviewer/requirements/REQ-045_resident_reviewer_spec.md#42-進め方と読む範囲を任せる "3dd9e9052d32 dl-xwzmpw"

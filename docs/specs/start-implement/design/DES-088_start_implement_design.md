@@ -853,7 +853,7 @@ Python の標準ライブラリだけを使う（`json`・`argparse`・`pathlib`
 - `resolve_doc_structure.py --match-path`: 宣言に合うパスへ種別を返すこと、`exclude` に挙げた置き場とディスクに無いパスにも種別を返すこと、`--feature-of` が成功するパスでは同じ種別を返すこと、feature を求められないキーでも種別は宣言から決まること
 - `review_common.py`: JSON が非 ASCII のまま 1 行に出力されること、失敗が終了コード 1 と `errors` の配列で返ること、公開が 1 回の操作であり、失敗したときに一時ファイルを残さないこと
 
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [plugin-claude-code-authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
 [plugin-script-error-output-rules]: ../../../rules/plugin_script_error_output_rules.md "f1c5b6752ce7 DLID-fz66nns8q521"
 [des-074]: ../../forge/design/DES-074_plan_format_design.md "dbdc7d0b6c0d DLID-42wh7646hjhq"

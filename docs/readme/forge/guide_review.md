@@ -6,7 +6,6 @@ Findings are **observations, not instructions**. The AI running `/forge:review` 
 
 ## Prerequisites
 
-- **CrossTalk**: an MCP server that lets AIs exchange messages. It carries the requests and the findings. For installation, see the [CrossTalk README](https://github.com/BlueEventHorizon/crosstalk-mcp). Register it with the Claude Code that runs `/forge:review` and with the AI you use as the reviewer
 - **The reviewer AI's command**: `claude` for Claude Code, `codex` for Codex
 
 Skills that run `/forge:review` when they finish, such as `/forge:start-design`, need the same setup.
@@ -18,50 +17,59 @@ If something is missing, the skill tells you what and stops. It never carries on
 ## review
 
 ```text
-/forge:review [--diff | --branch | --files a.md,b.py,... | --dirs d1/,d2/,...] [--interactive | --auto] [--focus "<emphasis>"] [--scope "<goal and deliberate omissions>"] [--include-minor] [--project-rules <identifier>,...] [--project-specs <identifier>,...] [--backend claude|codex]
+/forge:review [--diff | --branch [<base>] | --target "<target>"] [--interactive | --auto] [--focus "<emphasis>"] [--scope "<goal and deliberate omissions>"] [--level critical|major|minor] [--project-rules <identifier>,...] [--project-specs <identifier>,...] [--backend claude|codex]
 ```
 
-| Argument          | Description                                                                                         |
-| ----------------- | --------------------------------------------------------------------------------------------------- |
-| `--diff`          | Uncommitted changes, including new untracked files (default)                                        |
-| `--branch`        | Every change since the branch split from its base. You confirm the base before the review starts    |
-| `--files`         | The files you name (comma-separated)                                                                |
-| `--dirs`          | Everything under the directories you name (comma-separated)                                         |
-| `--interactive`   | Asks you about every finding that can be fixed (default)                                            |
-| `--auto`          | Fixes findings without asking when it is sure of the fix, and asks you about the rest               |
-| `--focus`         | What to pay extra attention to (free text)                                                          |
-| `--scope`         | How far this change is meant to go, and what was left out on purpose (free text, multiple lines OK) |
-| `--include-minor` | Returns minor problems in addition to critical findings                                             |
-| `--project-rules` | Document-search identifiers of rules to point the reviewer to (comma-separated)                     |
-| `--project-specs` | Document-search identifiers of specifications to point the reviewer to (comma-separated)            |
-| `--backend`       | The AI to use as the reviewer: `claude` or `codex`                                                  |
+| Argument          | Description                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--diff`          | Uncommitted changes, including newly created files                                                                                                                   |
+| `--branch`        | Every change since the branch split from its base, including uncommitted ones. Without a base, the nearest integration branch (`develop`, `main`, and so on) is used |
+| `--target`        | A target described in words (documents, folders, a feature, and so on)                                                                                               |
+| `--interactive`   | Asks you about every finding that can be fixed before fixing it (default)                                                                                            |
+| `--auto`          | Never stops to ask. Fixes only the findings it is sure how to fix, and reports the rest at the end                                                                   |
+| `--focus`         | What to pay extra attention to (free text)                                                                                                                           |
+| `--scope`         | How far this change is meant to go, and what was left out on purpose (free text, multiple lines OK)                                                                  |
+| `--level`         | How serious the problems to look for should be: `critical` (default), `major` (major and above), or `minor` (everything)                                             |
+| `--project-rules` | Document-search identifiers of rules to point the reviewer to (comma-separated)                                                                                      |
+| `--project-specs` | Document-search identifiers of specifications to point the reviewer to (comma-separated)                                                                             |
+| `--backend`       | The AI to use as the reviewer: `claude` or `codex`                                                                                                                   |
 
-Choose only one target (`--diff`, `--branch`, `--files`, or `--dirs`). Naming two or more is an error.
+Choose only one target (`--diff`, `--branch`, or `--target`). Naming two or more is an error.
+
+If you name none, the target is your uncommitted changes when there are any, and otherwise every change on the current branch. The skill tells you which one it chose and starts without waiting for an answer. If it is wrong, say so and the review starts over.
+
+You can also ask in plain words, for example "review my uncommitted changes" or "review everything since develop".
 
 `--codex` and `--claude` are not arguments; they are ignored with a warning. Use `--backend` to choose the AI.
 
 ### Examples
 
 ```bash
-/forge:review                                                # Uncommitted changes
-/forge:review --branch --auto                                # The whole branch; fix without asking when sure
-/forge:review --files src/foo.py,src/bar.py --auto           # Specific files
-/forge:review --dirs docs/specs/foo/design/                  # Everything under a directory
-/forge:review --files docs/specs/foo/design/foo_design.md --include-minor  # Minor problems too
-/forge:review --branch --backend codex                       # Use Codex just this once
+/forge:review                                          # The target is chosen for you
+/forge:review --diff                                   # Uncommitted changes
+/forge:review --branch --auto                          # The whole branch, without stopping to ask
+/forge:review --branch develop                         # Everything since develop
+/forge:review --target "the design docs in docs/specs/foo/"  # Described in words
+/forge:review --diff --level minor                     # Minor problems too
+/forge:review --branch --backend codex                 # Use Codex just this once
 ```
 
 ### What Comes Back
 
-By default, **only critical findings** come back. A finding is critical if leaving it alone causes one of these kinds of harm:
+`--level` tells the reviewer how serious the problems to look for should be. Whatever you choose, problems at the levels above it are always included.
 
-- It leads to a wrong implementation or decision
-- Something breaks in normal use
-- Data is lost
-- Information leaks
-- A requirement is not met
+| Value      | Level              | Meaning                                                             |
+| ---------- | ------------------ | ------------------------------------------------------------------- |
+| `critical` | Critical (default) | Causes real harm if left alone                                      |
+| `major`    | Major              | Not critical, but leads to rework or misunderstanding if left alone |
+| `minor`    | Minor              | Rarely causes trouble, but is worth fixing                          |
 
-Zero findings is a valid result. Problems that testing or running the code would naturally expose and fix, and problems that are both unlikely and reversible, are not returned. With `--include-minor`, these come back as minor problems, marked separately from the critical ones. Matters of taste are never returned.
+Real harm means a wrong implementation or decision, something breaking in normal use, lost data, leaked information, or an unmet requirement.
+
+- The reviewer may also return problems at other levels. Every finding is checked against the files
+- Problems that almost never happen and matters of taste are not asked for. Problems that testing or running the code recovers from are not treated as critical
+- Zero findings is a valid result
+- When no problems remain at the level you asked for, you are asked whether to go on to the next one. With `--auto` you are not asked; the report says that you can
 
 ### `--interactive` and `--auto`
 
@@ -70,23 +78,21 @@ Whether a finding is fixed without asking depends on how sure the skill is of th
 | Result of checking the finding against the files               | `--interactive`          | `--auto`                 |
 | -------------------------------------------------------------- | ------------------------ | ------------------------ |
 | Real, and the fix is certain                                   | Asks you                 | Fixes without asking     |
-| Real, but the fix is uncertain                                 | Asks you                 | Asks you                 |
-| The rule or spec itself is wrong, or the location is not known | Asks you                 | Asks you                 |
+| Real, but the fix is uncertain                                 | Asks you                 | Leaves it and reports it |
+| The rule or spec itself is wrong, or the location is not known | Asks you                 | Leaves it and reports it |
 | Not real                                                       | Rejects it with a reason | Rejects it with a reason |
 
-- If the skill cannot tell whether a finding is real, it goes back to the reviewer. If that does not settle it, it asks you
-- `--auto` may still ask you questions, so it does not guarantee an unattended run
-- You are asked about one finding at a time and can stop partway. The skill then fixes what you accepted, reports the rest, and ends
+- If the skill cannot tell whether a finding is real, it goes back to the reviewer. If that does not settle it, `--interactive` asks you and `--auto` leaves the finding and reports it
+- `--auto` never stops to ask. Findings it leaves are reported together at the end, each with the reason and a suggested fix
+- With `--interactive`, you are asked before any fixing starts, one finding at a time, and can stop partway. The skill then fixes what you accepted, reports the rest, and ends
 
-### Reviewing Directories (`--dirs`)
+### Describing the Target (`--target`)
 
 ```bash
-/forge:review --dirs docs/specs/foo/design/,docs/specs/foo/requirements/
+/forge:review --target "the requirements and design docs in docs/specs/foo/, only the parts about authentication"
 ```
 
-- forge lists the files under the directories and hands that list to the reviewer. If the reviewer leaves files unread, the skill asks it to read the rest or tells you in the final report
-- Files excluded by `.gitignore` are left out. New untracked files are included
-- If a directory does not exist or contains no files to review, the skill stops without sending a request
+forge gives the reviewer a description of the target, not a list of files. The reviewer decides what to read and how, so even a large target is examined where it matters most.
 
 ### Emphasis (`--focus`)
 
@@ -101,7 +107,7 @@ You can also just say it in the conversation, for example "look closely at the r
 Tells the reviewer how far this change is meant to go and what you left out on purpose.
 
 ```bash
-/forge:review --files src/foo.py --scope "Create foo.py and its tests.
+/forge:review --diff --scope "Create foo.py and its tests.
 
 Not part of this change:
 
@@ -117,7 +123,7 @@ Use it when you build something in stages. Without it, the reviewer may report t
 The reviewer finds and reads the relevant rules and specifications on its own. Use these only when there is a document you want to be sure it knows about.
 
 ```bash
-/forge:review --files src/foo.py --project-rules <identifier>
+/forge:review --target "src/foo.py" --project-rules <identifier>
 ```
 
 Pass document-search identifiers, not paths. A document's identifier is in `doc_link_id` in its frontmatter; a section's is at the end of its heading line. If you pass a path, the skill leaves it out of the request, tells you so, and carries on.
@@ -130,7 +136,7 @@ The AI is decided by `--backend`, then the settings file, then the default (`cla
 
 ```mermaid
 flowchart TD
-    START(["User / other skill"]) --> READY{"Are the AI and CrossTalk ready?"}
+    START(["User / other skill"]) --> READY{"Is the AI ready?"}
     READY -->|"No"| STOP["Say what is missing and stop"]
     READY -->|"Yes"| ASK["Send a request to the resident reviewer<br/>and wait for the response"]
 
@@ -138,20 +144,19 @@ flowchart TD
     RESULT -->|"No"| RETRY["Ask again, once<br/>If that fails, stop and report"]
     RESULT -->|"Yes"| MATCH["Check the findings against the files"]
 
-    MATCH --> DECIDE{"Any findings to ask you about?"}
+    MATCH --> DECIDE{"Any findings to ask you about?<br/>(never with --auto)"}
     DECIDE -->|"Yes"| CONSULT["Ask you about them one at a time"]
     DECIDE -->|"No"| FIXABLE
     CONSULT --> FIXABLE{"Any findings to fix?"}
 
     FIXABLE -->|"No"| REPORT["Report and finish"]
     FIXABLE -->|"Yes"| FIX["Fix and verify one at a time"]
-    FIX --> AGAIN["Request another review<br/>and say which files changed"]
+    FIX --> AGAIN["Request another review"]
     AGAIN --> ASK
 ```
 
 ### During a Review
 
-- **Send confirmation**: CrossTalk may ask you to confirm sending the request. Approve it within 5 minutes. After that, the request is not sent even if the screen is still showing, and you are asked again. If you decline, the request is not sent and the review stops
 - **Waiting for approval**: you are told when a Claude Code reviewer is waiting for approval. Open its approval screen with `claude attach <id>`
 - **Stop waiting**: while the reviewer is working, you can say that you want to stop waiting or stop the review
 
@@ -159,20 +164,20 @@ Do not run two reviews at the same time in the same working tree.
 
 ### Fix Safety
 
-- Findings are fixed one at a time. After each fix, the skill checks that the syntax is intact and that no file outside the target changed
+- Findings are fixed one at a time. After each fix, the skill checks that the syntax is intact and that no file other than those the findings point to changed
 - When a fix has to be undone, only the edits made by the review are undone. Your uncommitted changes are never discarded. If the skill cannot confirm that an edit is its own, it leaves it in place and tells you
 
 ### How It Ends
 
-The cycle of fixing and reviewing again continues until nothing is left that needs action, or until you decide to end it. There is no limit on the number of times. If a problem that was already fixed comes back, you are asked whether to continue.
+The cycle of fixing and reviewing again continues until nothing is left that needs action, or until you decide to end it. There is no limit on the number of times. If a problem that was already fixed comes back, you are asked whether to continue. With `--auto` you are not asked; the review ends and reports it as left unaddressed.
 
-The final report lists the findings that were fixed, those that were rejected and why, those left unaddressed, files that were not read, and anything the reviewer could not confirm. If findings were left unaddressed or the review could not be completed, the report says so first.
+The final report lists what was reviewed, the findings that were fixed, those that were rejected and why, those left unaddressed, and anything the reviewer could not confirm. If findings were left unaddressed or the review could not be completed, the report says so first.
 
 ## The Resident Reviewer's Conversation
 
 The reviewer's conversation stays open after a review and is used again for the next one. It carries over to a new Claude Code session as long as you are in the same working tree.
 
-- From the second review on, the reviewer remembers what it has read and only needs to reread the files that changed, so it is faster. forge tells it which files changed
+- From the second review on, the reviewer remembers what it has read, so it is faster. It is asked to reread the current content of anything it bases a finding on
 - It ends when `/forge:start-plan` completes
 - A Claude Code conversation ends on its own after about 60 minutes without use
 - To end it yourself, find its id with `claude agents` and run `claude stop <id>`. Its name is `forge-reviewer-<working tree directory name>`. Codex exits after each response, so there is nothing to stop

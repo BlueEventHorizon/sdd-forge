@@ -242,7 +242,7 @@ graph LR
 Skill ツールで `/forge:review` を起動する:
 
 ```
-/forge:review --files {作成ファイルパス} --auto
+/forge:review --target "{作成ファイルパス}" --auto
 ```
 
 対象はこのワークフローで作成・変更したファイル（差分）のみ。

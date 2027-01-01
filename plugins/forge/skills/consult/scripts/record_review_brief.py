@@ -2,7 +2,7 @@
 """consult brief の要旨と推奨案を、consult topic ごとの独立した記録として書く。
 
 review から委譲された consult が、1 つの consult topic の consult brief を作り終えたときに呼ぶ。
-置き場は、渡されたディレクトリそのもの（レビューの作業フォルダ）であり、レビューの終わりに
+置き場は、渡されたディレクトリそのもの（レビューの置き場）であり、レビューの終わりに
 一緒に消える。記録のファイル名は ``consult_brief_{通し番号}.json`` で、通し番号は置き場にある既存の
 記録の最大の番号に 1 を足した値（無ければ ``1``）を、本 script が採る。
 
@@ -28,7 +28,7 @@ review から委譲された consult が、1 つの consult topic の consult br
 | 2    | 引数を受理できない（``argparse``）                                            |
 
 Usage:
-    python3 record_review_brief.py RECORD_DIR --review-id THREAD-REQUEST \\
+    python3 record_review_brief.py RECORD_DIR --review-id ID \\
         --finding-ids ID [ID ...] --summary-file PATH --recommendation-file PATH
 """
 

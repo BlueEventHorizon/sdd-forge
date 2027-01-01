@@ -323,7 +323,7 @@ M-05 は AI で実現する。
 
 [DES-001 §6][DLID-4037xyweqrx7] の、内蔵検索の worker の `tools` が read-only であることを検査するという記述は、本書（§8.3・§8.7）で置き換わる。実装の完了後に、その記述を本書への参照に改める。
 
-[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
+[agent-data-exchange]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [DLID-hd1qxqjh75zb]: DES-001_forge_query_abstraction_design.md#出力契約-dlid-hd1qxqjh75zb "da2136de9477 DLID-hd1qxqjh75zb"
 [DLID-4037xyweqrx7]: DES-001_forge_query_abstraction_design.md#6-テスト-dlid-4037xyweqrx7 "7720ab3f4f14 DLID-4037xyweqrx7"
 [impl-guidelines]: ../../../rules/plugin_implementation_guidelines.md "231d1a822305 DLID-jzs5n6cre1jh"

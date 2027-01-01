@@ -1,6 +1,6 @@
 {
-  "applied_hash": "c883f58f06c04a82b34519cb6649bdaca84f341fa351c282a1ed18e78e6b2816",
-  "content_hash": "c883f58f06c04a82b34519cb6649bdaca84f341fa351c282a1ed18e78e6b2816",
+  "applied_hash": "c62c2d98b603e16185b3afd4fa7e15aea698b06d10ad347677a1ac764bdd7aef",
+  "content_hash": "c62c2d98b603e16185b3afd4fa7e15aea698b06d10ad347677a1ac764bdd7aef",
   "doc_link_id": "DLID-vyz6fzhdfk3a",
   "keywords": [
     "agenda",
@@ -8,29 +8,29 @@
     "agenda_wrapper.py",
     "agenda.json",
     "状態遷移",
-    "decision",
     "structural_judgment",
+    "decision",
     "last_changed_fields",
-    "record コマンド",
-    "再描画"
+    "content_version",
+    "--origin review"
   ],
-  "purpose": "CLI で渡された議題項目の記録・状態遷移判定・表示生成を担う agenda 機構のうち、データ保存層の設計(構成・スキーマ・状態遷移・入力インターフェース・置き場と寿命)を定める。",
+  "purpose": "agenda 機構のデータ保存層の設計を定める。CLI で渡された議題項目の記録・状態遷移判定・表示生成の呼び出しについて、モジュール構成、スキーマ、入力インターフェース、記録の寿命を示す。",
   "summary": [
-    "agenda_wrapper.py(入力境界)・agenda_store.py(データ保存層)・agenda_render.py(表示層)・agenda_schema.py(状態遷移契約)の責務と一方向の依存関係",
-    "agenda.json のスキーマ: content_version、config、structural_judgment、items と、直前の書き込み分だけを示す last_changed_fields",
-    "独立した状態語彙を持たず、decision の by・outcome・reason の 3 値がすべて非空かで決着を判定し、残件数を導出する",
-    "状態遷移の必要条件: 項目への値追加には構造判断の記録が、decision.* には background と essence が必要で、新規項目の追加時は構造判断の再記述を求める",
-    "AI にファイルや JSON を組み立てさせない CLI(start / record / pending / next / finish)と、1 回 1 値で標準入力から受ける record の 3 形",
-    "記録は .temp/forge/review/agenda.json の固定パスに 1 つ置き、全項目が決着していれば finish で削除する",
-    "書き込み成功後に agenda_store.py が agenda_render.py を自動で呼んで再描画し、再描画の失敗は status: partial で返す",
-    "単体・統合テストの対象、AI 生成量の要件の充足の測定方法、渡された値の機密情報は呼び出し側が扱う分担"
+    "agenda_wrapper.py・agenda_store.py・agenda_render.py・agenda_schema.py の責務と一方向の依存関係",
+    "agenda.json のスキーマ（config・structural_judgment・items・content_version）と直前の更新を示す last_changed_fields の扱い",
+    "独立した状態語彙を持たず、decision の by・outcome・reason の 3 値がすべて非空かで決着を判定する",
+    "状態遷移の必要条件（構造判定の記録、background と essence の記入）と新規項目追加時の構造判定の再要求",
+    "AI がファイルや JSON を組み立てず、record は 1 回に 1 値を標準入力で渡す start / record / pending / next / finish の CLI",
+    "記録は .temp/forge/review/agenda.json の固定パス 1 つに置き、全項目が決着していれば finish で削除する",
+    "書き込み成功後に agenda_store.py が表示を自動で再生成し、失敗時は status: partial を返す",
+    "単体テストと統合テストの対象、AI 生成量の要件の充足の測定方法"
   ],
   "tasks": [
-    "agenda 機構のデータ保存層(agenda_store.py・agenda_wrapper.py・agenda_schema.py)の実装・修正",
-    "agenda.json のスキーマや状態遷移の受理条件の変更",
-    "agenda の CLI(start / record / pending / next / finish)を呼び出す側の設計・実装",
-    "agenda_store.py と表示層の再描画の連携や失敗時の扱いの確認",
-    "agenda 機構の単体テスト・統合テストの作成とレビュー"
+    "agenda_store.py・agenda_wrapper.py・agenda_schema.py の実装や改修",
+    "agenda.json のスキーマや状態遷移の受理条件の確認・変更",
+    "agenda の CLI の呼び出し方と呼び出し順序の確認",
+    "agenda 機構の単体テスト・統合テストの作成",
+    "agenda の記録の置き場・削除条件と再描画トリガーの確認"
   ],
   "title": "DES-075 agenda 機構 設計書"
 }

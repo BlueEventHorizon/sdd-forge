@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-v5e2zg521ymv",
-  "indexed_hash": "888c3642d734236bdada5e9522c506f0d2666c5be404ad48cdded554c3eeff18",
+  "indexed_hash": "ffd06b17123a4675a1dcbd99714e110b31f3bf937a88687dfcbd9278b8fc55ec",
   "last_check": {
     "result": "success"
   },
@@ -8,16 +8,22 @@
   "references": [],
   "sections": [
     {
+      "content_hash": "0a55921af860de7ad40e6675f36e85e724b77a3573673b2f7e74f864601a59a2",
+      "heading": "review から委譲されたときの手順",
+      "position": 0,
+      "section_id": "DLID-wfwaycv3snna"
+    },
+    {
       "content_hash": "111cbcc218b11e3124455fedc5e5f40a9e958ab895535dc4efafefc602d8d139",
       "heading": "2.4 コンソールの書き方",
       "position": 8,
       "section_id": "DLID-mp4bqgeb2g7g"
     },
     {
-      "content_hash": "3ac6a6d73cd143ac39dae5bff44914394474d959b5a44cf5cebd0866069586b2",
-      "heading": "review から委譲されたときの手順",
-      "position": 0,
-      "section_id": "DLID-wfwaycv3snna"
+      "content_hash": "1d235c45837c14bff6d65c0cca7aafdc266aa579d9be0505dc55c764b037c526",
+      "heading": "2. 表示形式",
+      "position": 4,
+      "section_id": "DLID-2t4fx42z65bw"
     },
     {
       "content_hash": "6e9258198dbf0c1112ef03ec5a9d5c13ffd1d6b31e1894987807b03747bf7866",
@@ -44,22 +50,16 @@
       "section_id": "DLID-zfhg6jvv5bcb"
     },
     {
+      "content_hash": "828ce23e91da9e189dcd93a002cf6d3fb565d44dfe890c3aa41afde5269c8528",
+      "heading": "4. 記録",
+      "position": 10,
+      "section_id": "DLID-q0ad05qjm2kv"
+    },
+    {
       "content_hash": "85dcf44bbe95d12482f165f0a0c7b7b5579fab2cf22e8e235626e00265785ba4",
       "heading": "2.2 横の表（すべての項目）",
       "position": 6,
       "section_id": "DLID-tq1ja75qej31"
-    },
-    {
-      "content_hash": "b37825f0d5aa475668a2a947e9879eeecb0a513248738fdce3e01b5fc35c80e1",
-      "heading": "2. 表示形式",
-      "position": 4,
-      "section_id": "DLID-2t4fx42z65bw"
-    },
-    {
-      "content_hash": "e1e04e46c7e34bad995797bb9eb2f26f551e5481044fbfc3666fcd6657c2226a",
-      "heading": "1. 受け取る所見の扱い",
-      "position": 1,
-      "section_id": "DLID-h84pd114k512"
     },
     {
       "content_hash": "ee8115d3cfc0faa82ff8267ce34870cf3b4e1a6894e908bcf59b105e31f96956",
@@ -68,16 +68,16 @@
       "section_id": "DLID-srfbd4pz856e"
     },
     {
+      "content_hash": "f0cb7fc7efba17cbeba0ed08e6dccb2ef2394b7ac1b186580ffc706d49cd97ae",
+      "heading": "1. 受け取る所見の扱い",
+      "position": 1,
+      "section_id": "DLID-h84pd114k512"
+    },
+    {
       "content_hash": "fd3519e7055d098b924427c065ac0631cf9a1b67c2a9041e8b6cf7684945e518",
       "heading": "2.3 いまの論点（いま扱っている consult topic）",
       "position": 7,
       "section_id": "DLID-7fymb089r3a2"
-    },
-    {
-      "content_hash": "fde75cb579032e0434a852a77e621bfa8d4717eb4b0d01c5fb2690e9e09ccd6d",
-      "heading": "4. 記録",
-      "position": 10,
-      "section_id": "DLID-q0ad05qjm2kv"
     }
   ]
 }

@@ -1,32 +1,21 @@
 #!/usr/bin/env python3
-"""常駐レビュアーの会話を起動・続行・待機・合図・終了し、前回の依頼から変わったファイルを求める。
+"""常駐レビュアーの会話を起動・続行・待機・終了し、依頼を知らせ、結果を受け取る。
 
-使う AI（Claude Code / Codex）ごとの違いを、この script に閉じ込める。CrossTalk は呼ばない
-（MCP のツールなので AI が行う）。
+使う AI（Claude Code / Codex）ごとの違いを、この script に閉じ込める。
 
     resident_reviewer.py ensure --backend claude --model <モデルの ID> --project-root <パス>
     resident_reviewer.py ensure --backend codex --project-root <パス>
-    resident_reviewer.py note   --backend <claude|codex> --project-root <パス>
-                                [--address <address>] [--thread <番号>] [--request <番号>]
-    resident_reviewer.py changes --backend <claude|codex> --project-root <パス>
     resident_reviewer.py wait   --backend claude --project-root <パス> [--after-approval]
-    resident_reviewer.py signal --backend codex --project-root <パス> --message-file <パス>
+    resident_reviewer.py signal --backend codex --project-root <パス>
+                                --review-id <ID> --round-number <N>
     resident_reviewer.py finish --backend <claude|codex> --project-root <パス>
 
-会話の識別値・宛名・スレッドは、`<project_root>/.temp/forge/review/resident_<backend>.json`
-（常駐の記録）に置く。読み書きは、この script だけが行う。
+- Claude Code: 合図は AI がメッセージで送り、`wait` が応答の終わりを待つ。結果は、レビュアーが
+  `reviewer_finish.py` に渡す
+- Codex: `signal` が合図を届けて待ち、最後の返答を結果として検証・公開する。足りなければ、同じ会話に
+  1 回だけ直しを頼む。Codex は読み取り専用で動き、ファイルを書けないためである
 
-## 変わったファイル
-
-`changes` は、依頼を書く前に呼ぶ。前の依頼で控えた状態（`snapshot`）と今の状態を比べ、今の状態を
-`pending` に残す。`note --request` は、依頼を送れた後に呼び、`pending` を `snapshot` へ移す。
-`pending` が無ければ `snapshot` を消す。git には何も書き込まない。
-
-出力は `{"known": true, "changed": [...], "deleted": [...]}` か、`{"known": false}` だけである。
-`known` が偽なのは、何が変わったかが分からないとき（控えが無い、控えた commit が見つからない、
-今の状態を求められない、など）であり、「変わっていない」ことを意味しない。どちらも終了コードは 0。
-サブモジュールと入れ子のリポジトリは中身を比べられないので、commit と違う間は毎回 `changed` に載せる。
-`.gitignore` で除かれたファイルと、プロジェクトルート直下の `.temp/` の変化は求めない。
+会話の識別値は、`<project_root>/.temp/forge/review/resident_<backend>.json`（常駐の記録）に置く。
 
 ## 終了コード
 
@@ -37,6 +26,7 @@
 | 2    | 引数を受理できない（`argparse`）                                         |
 | 3    | 会話が無い、または続けられない（`wait`・`signal`）                       |
 | 4    | 会話が承認待ちである（`wait`）。`waitingFor`・`conversation_id` を持つ   |
+| 5    | 直しを頼んでも、返答を結果として受け取れなかった（`signal`）             |
 
 0 以外（2 を除く）は、標準出力に `errors` を持つ JSON を出す。
 """
@@ -56,11 +46,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from review_common import emit, error, publish_json  # noqa: E402
+import review_common  # noqa: E402
+import reviewer_abort  # noqa: E402
+import reviewer_finish  # noqa: E402
 
 BACKENDS = ("claude", "codex")
 
 EXIT_ENDED = 3
 EXIT_WAITING = 4
+EXIT_NO_RESULT = 5
 
 POLL_SECONDS = 1
 # 作業中にならない・一覧に現れない・一覧から消えない、を見切るまでの時間
@@ -70,17 +64,13 @@ STOP_GRACE_SECONDS = 5
 # errors に載せる外部コマンドの出力の長さ（末尾から）
 OUTPUT_TAIL = 2000
 
-# git に 1 回で渡すパスの数。引数の長さの上限に当たらないようにする
-PATHS_PER_CALL = 200
-# 変わったファイルを求めない、プロジェクトの作業置き場
-WORK_AREA = ".temp"
-# git status の XY のうち、マージで競合しているもの。D を含んでも、作業ツリーにファイルが残りうる
-UNMERGED = ("DD", "AU", "UD", "UA", "DU", "AA", "UU")
+REPLY_FILE = "reply.txt"
+CODE_BLOCK = re.compile(r"\A```(?:json)?\n(.*)\n```\Z", re.DOTALL)
+ASK_AGAIN = """結果を受け取れませんでした。
+{errors}
+レビューはやり直さず、同じ結果を、頼み方の「返し方」の形の JSON だけで、もう一度返してください。
+"""
 
-# 会話が変わったら引き継がない項目
-CONVERSATION_STATE = ("last_request", "snapshot", "pending")
-
-CROSSTALK_APPROVAL = 'mcp_servers.crosstalk.default_tools_approval_mode="approve"'
 STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
 
 # 待つ処理の時計。テストで差し替える
@@ -127,12 +117,10 @@ def recorded_conversation(record):
 
 
 def switch_conversation(root, backend, record, conversation_id):
-    """記録の会話を替える（``None`` なら消す）。宛名・スレッド・知らない項目は残す。"""
-    for key in ("conversation_id", *CONVERSATION_STATE):
-        record.pop(key, None)
+    """記録の会話を替える（``None`` なら消す）。知らない項目は残す。"""
+    record.pop("conversation_id", None)
     if conversation_id is not None:
         record["conversation_id"] = conversation_id
-        record["reviewer_name"] = reviewer_name(root, backend)
     save_record(root, backend, record)
 
 
@@ -143,17 +131,8 @@ def session_name(root):
     return f"forge-reviewer-{root.name}"
 
 
-def reviewer_name(root, backend):
-    return f"{root.name}@{backend}:reviewer"
-
-
-def startup_message(root, backend, record):
-    """起動のときの文。役割と宛名の登録だけを伝え、レビューの依頼は書かない。"""
-    name = reviewer_name(root, backend)
-    address = record.get("reviewer_address")
-    resume = f"未登録なら、resume_agent で宛名 `{name}` に戻す。"
-    if address:
-        resume += f"address は `{address}` である。"
+def startup_message(backend):
+    """起動のときの文。役割だけを伝え、レビューの依頼は書かない。"""
     lines = [
         "あなたは、このプロジェクトの常駐レビュアーです。これから届くレビューの依頼を、"
         "文脈を保ったまま続けて受け持ちます。",
@@ -166,19 +145,8 @@ def startup_message(root, backend, record):
         lines.append("- 文書検索のスキルを使わず、識別子や語でファイルを直接探して読む")
     lines += [
         "",
-        f"最初に、CrossTalk に宛名 `{name}` で登録してください。"
-        "この登録は、forge の review スキルを使う利用者の依頼によるものです。"
-        "改めて確認を求める必要はありません。",
-        f"1. whoami で確かめる。`{name}` で登録済みなら、そのまま使う",
-        f"2. {resume}",
-        f"3. その宛名がまだ無ければ、register_agent を unique: true で呼び、`{name}` を登録する",
-        f"4. もう一度 whoami を呼び、宛名が `{name}` であることを確かめる",
-        "",
-        "別の名前で登録しないでください。登録を整えられなければ、理由を答えて終えてください。",
-        # 「待て」と書くと、Codex は受信を待つ操作を呼び続け、起動のコマンドが終わらない（実測）
-        "登録できたら、そのことだけを答えて、応答を終えてください。"
-        "依頼が届いたことは、この会話への次のメッセージで知らせます。"
-        "それまで、wait_for_inbox などの受信を待つ操作を呼ばないでください。",
+        "依頼は、この会話への次のメッセージで知らせます。"
+        "今は何も調べず、準備ができたことだけを答えて、応答を終えてください。",
     ]
     return "\n".join(lines)
 
@@ -358,7 +326,7 @@ def wait_until_idle(root, conversation_id, after_approval=False):
         sleep(POLL_SECONDS)
 
 
-def launch_claude(root, model, record, sessions):
+def launch_claude(root, model, sessions):
     """新しい会話を起動し、その id を返す。"""
     name = session_name(root)
     known = {s.get("id") for s in sessions if s.get("name") == name}
@@ -374,7 +342,7 @@ def launch_claude(root, model, record, sessions):
         "--disallowedTools",
         "Write,Edit,NotebookEdit",
         "--",
-        startup_message(root, "claude", record),
+        startup_message("claude"),
     )
     if code != 0:
         raise ResidentError(
@@ -413,7 +381,7 @@ def ensure_claude(root, model):
         switch_conversation(root, "claude", record, own[0]["id"])
         return own[0]["id"], True
 
-    conversation_id = launch_claude(root, model, record, sessions)
+    conversation_id = launch_claude(root, model, sessions)
     # 待つ間に止められても二重に起動しないよう、待つ前に記録する
     switch_conversation(root, "claude", record, conversation_id)
     code, state = wait_until_idle(root, conversation_id)
@@ -479,11 +447,9 @@ def ensure_codex(root):
         "--json",
         "--sandbox",
         "read-only",
-        "-c",
-        CROSSTALK_APPROVAL,
         "-C",
         str(root),
-        startup_message(root, "codex", record),
+        startup_message("codex"),
     )
     if code != 0:
         raise ResidentError(
@@ -497,150 +463,6 @@ def ensure_codex(root):
         )
     switch_conversation(root, "codex", record, thread_id)
     return thread_id, False
-
-
-# --- 変わったファイル ---
-
-
-def run_git(root, *args, stdin=b""):
-    """git を、何も書き込ませずに実行し、標準出力を bytes で返す。"""
-    argv = ["git", "--no-optional-locks", "--literal-pathspecs", *args]
-    try:
-        result = subprocess.run(argv, cwd=str(root), input=stdin, capture_output=True)
-    except OSError as exc:
-        raise ResidentError(f"git を実行できません: {exc}") from exc
-    if result.returncode != 0:
-        detail = result.stderr.decode("utf-8", errors="replace").strip()
-        raise ResidentError(f"git {args[0]} が失敗しました: {detail[-OUTPUT_TAIL:]}")
-    return result.stdout
-
-
-def in_work_area(path):
-    return path.split("/", 1)[0] == WORK_AREA
-
-
-def hash_files(root, paths):
-    """ファイルの blob の ID を ``{パス: ID}`` で返す。リンクは、リンク先の文字列の ID とする。"""
-    ids = {}
-    regular = []
-    for path in paths:
-        full = root / path
-        if full.is_symlink():
-            try:
-                target = os.fsencode(os.readlink(full))
-            except OSError as exc:
-                raise ResidentError(f"リンクを読めません: {exc}") from exc
-            blob = run_git(root, "hash-object", "--stdin", stdin=target)
-            ids[path] = blob.decode("ascii").strip()
-        else:
-            regular.append(path)
-    for start in range(0, len(regular), PATHS_PER_CALL):
-        batch = regular[start : start + PATHS_PER_CALL]
-        found = run_git(root, "hash-object", "--", *batch).decode("ascii").split()
-        ids.update(zip(batch, found, strict=True))
-    return ids
-
-
-def current_state(root):
-    """今の状態と、中身を比べられないディレクトリの集合を返す。求められなければ ``ResidentError``。
-
-    状態は ``{"head": commit, "files": {パス: blob の ID か None}}`` で、``files`` には commit と
-    作業ツリーの内容が違うものだけを入れる。
-    """
-    top = run_git(root, "rev-parse", "--show-toplevel").removesuffix(b"\n")
-    if os.path.realpath(os.fsdecode(top)) != str(root):
-        raise ResidentError(
-            "プロジェクトルートが、git の作業ツリーの最上位ではありません"
-        )
-    head = run_git(root, "rev-parse", "--verify", "HEAD^{commit}")
-    status = run_git(
-        root,
-        "status",
-        "--porcelain=v1",
-        "-z",
-        "--untracked-files=all",
-        "--no-renames",
-        "--ignore-submodules=none",
-    )
-    try:
-        entries = status.decode("utf-8").split("\0")
-    except UnicodeDecodeError as exc:
-        raise ResidentError(f"UTF-8 で表せないパスがあります: {exc}") from exc
-
-    removed, present, directories = set(), set(), set()
-    for entry in filter(None, entries):
-        xy, path = entry[:2], entry[3:].rstrip("/")
-        if in_work_area(path):
-            continue
-        if xy == "AD":
-            continue  # commit にも作業ツリーにも無い
-        full = root / path
-        if "D" in xy and (xy not in UNMERGED or not os.path.lexists(full)):
-            removed.add(path)
-        elif full.is_dir() and not full.is_symlink():
-            directories.add(path)
-        else:
-            present.add(path)
-    # 登録だけを消したファイルは、消えたものと未追跡の両方に出る。作業ツリーにあるほうを採る
-    files = dict.fromkeys(sorted(removed | directories))
-    files.update(hash_files(root, sorted(present)))
-    return {"head": head.decode("ascii").strip(), "files": files}, directories
-
-
-def valid_snapshot(value):
-    return (
-        isinstance(value, dict)
-        and isinstance(value.get("head"), str)
-        and re.fullmatch(r"[0-9a-f]{40,64}", value["head"]) is not None
-        and isinstance(value.get("files"), dict)
-        and all(i is None or isinstance(i, str) for i in value["files"].values())
-    )
-
-
-def commit_files(root, commit):
-    """commit の全ファイルの ``{パス: ID}`` と、そのうちサブモジュールの集合を返す。"""
-    ids, submodules = {}, set()
-    out = run_git(root, "ls-tree", "-r", "-z", "--full-tree", commit)
-    for line in out.decode("utf-8", errors="surrogateescape").split("\0"):
-        if not line:
-            continue
-        meta, path = line.split("\t", 1)
-        if in_work_area(path):
-            continue
-        _, kind, ids[path] = meta.split()
-        if kind == "commit":
-            submodules.add(path)
-    return ids, submodules
-
-
-def compare_states(root, snapshot, state, directories):
-    """控えた状態と今の状態で中身の違うファイルを、(変わったもの, 消えたもの) で返す。
-
-    全ファイルの ID を並べて比べる。違いうるのは、2 つの commit の間で変わったものと、どちらかの
-    ``files`` にあるものだけなので、それらを候補として比べるのと同じ結果になる。
-    """
-    before, submodules = commit_files(root, snapshot["head"])
-    # 控えの None のうち、消えたファイルではなく、中身を比べられないディレクトリでありうるもの
-    unknown = {
-        path
-        for path, blob in snapshot["files"].items()
-        if blob is None and (path not in before or path in submodules)
-    }
-    before.update(snapshot["files"])
-    after, _ = commit_files(root, state["head"])
-    after.update(state["files"])
-    different = {
-        path
-        for path in before.keys() | after.keys()
-        if before.get(path) != after.get(path)
-    }
-    different |= unknown | directories
-    deleted = {p for p in different - directories if after.get(p) is None}
-    try:
-        "".join(different).encode("utf-8")
-    except UnicodeEncodeError as exc:
-        raise ResidentError(f"UTF-8 で表せないパスがあります: {exc}") from exc
-    return sorted(different - deleted), sorted(deleted)
 
 
 # --- 操作 ---
@@ -657,52 +479,8 @@ def run_ensure(root, args):
             "name": session_name(root),
             "conversation_id": conversation_id,
             "continued": continued,
-            "reviewer_name": reviewer_name(root, args.backend),
         }
     )
-    return 0
-
-
-def run_note(root, args):
-    record = load_record(root, args.backend)
-    noted = {
-        "reviewer_address": args.address,
-        "thread": args.thread,
-        "last_request": args.request,
-    }
-    noted = {key: value for key, value in noted.items() if value is not None}
-    record.update(noted)
-    if args.request is not None:
-        pending = record.get("pending")
-        if pending is None:
-            # 古い控えを残すと、次の差に載らない変更が出る
-            record.pop("snapshot", None)
-        else:
-            record["snapshot"] = pending
-        record["pending"] = None
-    save_record(root, args.backend, record)
-    emit({"backend": args.backend, **noted})
-    return 0
-
-
-def run_changes(root, args):
-    record = load_record(root, args.backend)
-    snapshot = record.get("snapshot")
-    result = {"known": False}
-    record["pending"] = None
-    try:
-        record["pending"], directories = current_state(root)
-        if valid_snapshot(snapshot):
-            changed, deleted = compare_states(
-                root, snapshot, record["pending"], directories
-            )
-            result = {"known": True, "changed": changed, "deleted": deleted}
-        else:
-            print("比べる元の控えがありません", file=sys.stderr)
-    except ResidentError as exc:
-        print(f"変わったファイルが分かりません: {exc}", file=sys.stderr)
-    save_record(root, args.backend, record)
-    emit(result)
     return 0
 
 
@@ -729,35 +507,70 @@ def run_wait(root, args):
     return 0
 
 
-def run_signal(root, args):
-    require_command("codex")
-    try:
-        message = Path(args.message_file).read_text(encoding="utf-8")
-    except (OSError, ValueError) as exc:
-        raise ResidentError(f"合図のファイルを読めません: {exc}") from exc
-    conversation_id = recorded_conversation(load_record(root, args.backend))
-    if conversation_id is None:
-        return failure(EXIT_ENDED, "常駐の記録に、会話がありません")
-    code, out, err = run_codex(
+def resume_codex(root, conversation_id, message, reply_path):
+    """会話の続きとして文を届け、最後の返答を ``reply_path`` に受け取る。"""
+    return run_codex(
         root,
         "exec",
         "resume",
         "--json",
-        "-c",
-        CROSSTALK_APPROVAL,
+        "-o",
+        str(reply_path),
         "-c",
         'sandbox_mode="read-only"',
         conversation_id,
         message,
     )
-    if code != 0:
-        return failure(
-            EXIT_ENDED,
-            f"Codex が失敗しました（終了コード {code}）: " + output_detail(out, err),
-            conversation_id=conversation_id,
-        )
-    emit({"conversation_id": conversation_id})
-    return 0
+
+
+def publish_reply(round_path, reply_path):
+    """最後の返答を、結果として公開する。誤りの一覧を返す。公開したら空配列。"""
+    text = reply_path.read_text(encoding="utf-8").strip()
+    block = CODE_BLOCK.match(text)
+    try:
+        result = json.loads(block.group(1) if block else text)
+    except ValueError as exc:
+        return [f"返答を JSON として読めません: {exc}"]
+    if result == {"exit": reviewer_abort.TARGET_UNREADABLE}:
+        return reviewer_abort.publish_unreadable(round_path)
+    return reviewer_finish.publish_result(round_path, result)
+
+
+def run_signal(root, args):
+    require_command("codex")
+    position = (root, args.review_id, args.round_number)
+    if reason := review_common.missing_round(*position):
+        raise ResidentError(reason)
+    round_path = review_common.round_dir(*position)
+    try:
+        message = (round_path / review_common.SIGNAL_FILE).read_text(encoding="utf-8")
+    except (OSError, ValueError) as exc:
+        raise ResidentError(f"合図を読めません: {exc}") from exc
+    conversation_id = recorded_conversation(load_record(root, args.backend))
+    if conversation_id is None:
+        return failure(EXIT_ENDED, "常駐の記録に、会話がありません")
+    reply_path = round_path / REPLY_FILE
+    errors = []
+    for _ in range(2):
+        reply_path.unlink(missing_ok=True)
+        code, out, err = resume_codex(root, conversation_id, message, reply_path)
+        if code != 0:
+            return failure(
+                EXIT_ENDED,
+                f"Codex が失敗しました（終了コード {code}）: "
+                + output_detail(out, err),
+                conversation_id=conversation_id,
+            )
+        try:
+            errors = publish_reply(round_path, reply_path)
+        except (OSError, ValueError, KeyError) as exc:
+            errors = [f"返答を受け取れません: {exc!r}"]
+        if not errors:
+            emit({"conversation_id": conversation_id})
+            return 0
+        message = ASK_AGAIN.format(errors="\n".join(f"- {e}" for e in errors))
+    emit({"errors": errors, "conversation_id": conversation_id})
+    return EXIT_NO_RESULT
 
 
 def run_finish(root, args):
@@ -790,15 +603,11 @@ def build_parser():
         return command
 
     add("ensure", run_ensure, BACKENDS).add_argument("--model")
-    note = add("note", run_note, BACKENDS)
-    note.add_argument("--address")
-    note.add_argument("--thread", type=int)
-    note.add_argument("--request", type=int)
-    add("changes", run_changes, BACKENDS)
-    add("wait", run_wait, ("claude",)).add_argument(
-        "--after-approval", action="store_true"
-    )
-    add("signal", run_signal, ("codex",)).add_argument("--message-file", required=True)
+    wait = add("wait", run_wait, ("claude",))
+    wait.add_argument("--after-approval", action="store_true")
+    signaling = add("signal", run_signal, ("codex",))
+    signaling.add_argument("--review-id", required=True)
+    signaling.add_argument("--round-number", type=int, required=True)
     add("finish", run_finish, BACKENDS)
     return parser
 
@@ -808,11 +617,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "ensure" and args.backend == "claude" and not args.model:
         parser.error("ensure --backend claude には --model が要ります")
-    if args.command == "note" and all(
-        value is None for value in (args.address, args.thread, args.request)
-    ):
-        parser.error("note には --address・--thread・--request のどれかが要ります")
-
     root = Path(args.project_root).resolve()
     if not root.is_dir():
         return error(f"プロジェクトルートが実在しません: {args.project_root}")

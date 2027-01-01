@@ -97,10 +97,10 @@ You can also have another AI look at the design documents with `/forge:review`. 
 
 ```bash
 # Review design tokens and component specs
-/forge:review --dirs specs/user-auth/design/
+/forge:review --target "specs/user-auth/design/"
 
 # Emphasize UX aspects, and fix findings without asking when the fix is certain
-/forge:review --dirs specs/user-auth/design/ --focus "Apple HIG compliance and accessibility" --auto
+/forge:review --target "specs/user-auth/design/" --focus "Apple HIG compliance and accessibility" --auto
 ```
 
 ---

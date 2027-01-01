@@ -144,7 +144,7 @@ Claude Code の Agent 環境ではファイルロック（`flock` 等）の信�
 | 5 | 結果の受け渡しに中間ファイル・セッションディレクトリを使っていないか                 |
 
 [authoring-guide]: ../../../rules/plugin_claude_code_authoring_guide.md "65302c63b0e1 DLID-pvwk8en5c2rq"
-[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "e5a36c4dfd58 DLID-7zh3q09p2acs"
+[forge-agent-data-exchange-rules]: ../../../rules/forge_agent_data_exchange_rules.md "3e3b7811b89c DLID-7zh3q09p2acs"
 [DLID-jh3wrycz00ap]: DES-013_context_gathering_design.md#2-タスク一覧-dlid-jh3wrycz00ap "3546796c9735 DLID-jh3wrycz00ap"
 [DLID-1t4eyat3jpvp]: ../requirements/REQ-001_orchestrator_pattern.md#並列実行可能な構造とデータの受け渡し-dlid-1t4eyat3jpvp "5026d793247b DLID-1t4eyat3jpvp"
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"

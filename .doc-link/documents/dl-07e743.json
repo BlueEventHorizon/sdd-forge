@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-07e743",
-  "indexed_hash": "0d9906967754b5e65d5253e31f77407c4fbd225a42ac76457da4bcc4e59bdd67",
+  "indexed_hash": "5face8132d9e3e8ead724206845bc0c23b3ae42b1c7ceda63783abcf4d7937a9",
   "last_check": {
     "result": "success"
   },
@@ -8,40 +8,58 @@
   "references": [],
   "sections": [
     {
-      "content_hash": "1e17b895c0ce2147338e96138d79de308d5fad6aa68a55cefd1875e82ec57e9b",
-      "heading": "1. 依頼",
+      "content_hash": "692118d8ba784b9cca5e4757ec8627e6e6cb9d8803f70813a091b5ca51fd294f",
+      "heading": "なぜ頼むか",
       "position": 1,
-      "section_id": "dl-b54zx6"
+      "section_id": "dl-rm03bh"
     },
     {
-      "content_hash": "8b2d61d99d5e84d36a40f9121824b4d75ff3cbb37bea5107785bb713b8954d2c",
-      "heading": "1.3 依頼の種類ごとの違い",
-      "position": 4,
-      "section_id": "dl-a7be65"
-    },
-    {
-      "content_hash": "9ba80e0ad26412178ffbb896bf1afe7d00b8dfe638c5e22fdc7f4772e59d3675",
-      "heading": "1.1 軽微な問題も求めるとき",
-      "position": 2,
-      "section_id": "dl-pbadaj"
-    },
-    {
-      "content_hash": "9d6b8dfdc6b76f8fc704103856890e2ea057c8227fb40ec9d13e46f59bb09d31",
-      "heading": "2. 合図",
-      "position": 5,
-      "section_id": "dl-yqvs0e"
-    },
-    {
-      "content_hash": "c4354df77e9d0102341dfa29076e63ed3a6e0debab07e9c8ef456a7ce7a2a448",
-      "heading": "依頼と合図の書き方",
+      "content_hash": "8682232bb64ce209954f587cde6987fecb4122018033a184690dcf29af774576",
+      "heading": "常駐レビュアーへの頼み方",
       "position": 0,
       "section_id": "dl-4mh3dj"
     },
     {
-      "content_hash": "fa584a54e2ee06803b88eb878f68faee36217030671122b873951289c1ed9351",
-      "heading": "1.2 変わったもの",
+      "content_hash": "89fa7a2364ec7b79b5703ae0a3c82646f18fc3fdbd84bd985232018d7e652f05",
+      "heading": "情報源",
+      "position": 5,
+      "section_id": "dl-ym6x0w"
+    },
+    {
+      "content_hash": "a05be1c3e41170915bd2d66a3333c33d39f0f3473094b4d815fdf6f62dbacfea",
+      "heading": "返し方",
+      "position": 8,
+      "section_id": "dl-n35qc4"
+    },
+    {
+      "content_hash": "ac12d95918f12181f56ef49c9d8839ae6dc4bd37c5339b4560accb145f03560f",
+      "heading": "見方",
+      "position": 2,
+      "section_id": "dl-3mfvf3"
+    },
+    {
+      "content_hash": "c8c14ea72e46cd2c62ff842a9688758b36a4d4ceaea38463cbdc830134d41f0b",
+      "heading": "守ること",
+      "position": 7,
+      "section_id": "dl-3w83wp"
+    },
+    {
+      "content_hash": "cd8f464b3cc996367c61d822dbf75cb510227cc5f908762793dc4a9f9a3d7654",
+      "heading": "対象",
+      "position": 4,
+      "section_id": "dl-ac57hj"
+    },
+    {
+      "content_hash": "f24ab16e9e621a518e36b15974b45b2b4af44d3e6aa2dbb5f12e37dd9b484d8e",
+      "heading": "前の所見の扱い",
+      "position": 6,
+      "section_id": "dl-rw19bz"
+    },
+    {
+      "content_hash": "ff89914134c487a80b6c7a5bac787f02b7ec67e12c60c5f3160b359cf32a558e",
+      "heading": "返すもの",
       "position": 3,
-      "section_id": "dl-mbq935"
+      "section_id": "dl-y5scb0"
     }
   ]
 }

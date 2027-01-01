@@ -92,15 +92,15 @@ forge 0.2.0 より前の計画書に `design_section_ids` がない場合は、`
 /forge:start-implement my-feature
 
 # 3. レビュー（随時）
-/forge:review --files src/foo.py,src/bar.py --auto
-/forge:review --dirs docs/specs/my-feature/design/
+/forge:review --auto
+/forge:review --target "docs/specs/my-feature/ の設計書"
 ```
 
 #### スキル一覧
 
 | スキル                                              | 説明                                                                                                                                                                                                                                                                    | トリガー                            |
 | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [**review**][guide-review-ja]                       | 別の AI（常駐レビュアー）に CrossTalk でレビューを頼み、返った所見を実物と照合して直し、再レビューまで進める。使う AI は Claude Code（既定）か Codex で、`--backend` で選ぶ。`--include-minor` で軽微な問題も返し、`--scope` で到達目標と意図的な未実装を伝える         | `"レビューして"`                    |
+| [**review**][guide-review-ja]                       | 別の AI（常駐レビュアー）にレビューを頼み、返った所見を実物と照合して直し、再レビューまで進める。使う AI は Claude Code（既定）か Codex で、`--backend` で選ぶ。`--level` でどの程度の問題まで見つけてほしいかを選び、`--scope` で到達目標と意図的な未実装を伝える      | `"レビューして"`                    |
 | **consult**                                         | 利用者と対話するすべての場面で使う。内容を分かりやすく伝え、正しい判断を得ることが主眼で、表示はその手段として用途ごとに組み立てる。論点ごとに調べて要旨と推奨案を述べ、複数あれば一覧で全体を示しながら 1 件ずつ進む。レビュー所見の採否の進行も review から委譲される | `"相談したい"`                      |
 | [**start-requirements**][guide-create-docs-ja-s]    | 対話・ソース解析・Figma の 3 モードで要件定義書を作成                                                                                                                                                                                                                   | `"要件定義"`                        |
 | [**start-design**][guide-create-docs-ja-2]          | 要件定義書から設計書を作成。要件から組み立て、既存の実装は設計の後に照合して再利用                                                                                                                                                                                      | `"設計書作成"`                      |
@@ -200,7 +200,7 @@ GitHub リポジトリの情報（既定のベースブランチ等）をキャ�
 - [Claude Code](https://claude.ai/code) CLI
 - Python 3.14 以上（Python スクリプト実行用。Python 3.13 以下はサポート対象外）
 - 文書検索を使う場合は、文書検索のプラグイン（[文書検索の導入と設定][setup-doc-link-ja]）
-- レビュー（`/forge:review`）を使う場合は、[CrossTalk](https://github.com/BlueEventHorizon/crosstalk-mcp)（MCP サーバー）。レビュアーに Codex を使うなら Codex CLI も（[レビューに使う AI の選び方][review-backend-ja]）
+- レビュー（`/forge:review`）のレビュアーに Codex を使う場合は、Codex CLI（[レビューに使う AI の選び方][review-backend-ja]）
 
 ## ライセンス
 

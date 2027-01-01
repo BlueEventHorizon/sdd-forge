@@ -8,7 +8,7 @@ doc_link_id: DLID-vyz6fzhdfk3a
 
 agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱う。表示層との境界は §8 を参照。
 
-現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-101 §3.14][dl-bxh8bp]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
+現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-101 §3.13][dl-bxh8bp]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
 
 保存形式は、構文自体が値の境界を持つ JSON（標準ライブラリ `json` のみ）を採用する（DLID-anc8xcrd30b5）。PyYAML は外部依存のため採らず、TOML は標準ライブラリで書き込みができないため採らない。
 
@@ -369,4 +369,4 @@ sequenceDiagram
 [DLID-stbrje0y3bn2]: ../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2 "b5f6193cb974 DLID-stbrje0y3bn2"
 [DLID-y6qky6vadxwn]: ../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn "fcba995ba6fd DLID-y6qky6vadxwn"
 [req-019]: ../requirements/REQ-019_agenda_record.md "cbe7d8ae3ed5 DLID-0868m80sm7hy"
-[dl-bxh8bp]: ../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの "3349af658482 dl-bxh8bp"
+[dl-bxh8bp]: ../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-採否を聞くときに渡すもの "55841dcf333f dl-bxh8bp"

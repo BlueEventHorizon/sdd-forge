@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-y2bsrqc7agea",
-  "indexed_hash": "cf60488d774817dd728eda13a50fce19c190c131b6de3fe4fd11b8792be12188",
+  "indexed_hash": "ed81fd5b4ef41e4ef08b3cccca6146ab05ac29e2205e4e2d82068fee4c5e67a5",
   "last_check": {
     "result": "success"
   },
@@ -30,12 +30,6 @@
       "heading": "2.2 再利用可能コンポーネントの特定",
       "position": 12,
       "section_id": "DLID-sg422vfhpt74"
-    },
-    {
-      "content_hash": "199dc683747a8f5ed28a6e4ea051be2cefb94c7f8cffe65fd3e724ef50894bb9",
-      "heading": "5.3 AI レビュー実施",
-      "position": 27,
-      "section_id": "DLID-ekjvz175mqep"
     },
     {
       "content_hash": "233d366c56b9d1fee74def0daccda1e60bb4cd38b72b45d33020903bc3bf4d22",
@@ -116,10 +110,22 @@
       "section_id": "DLID-s8gdrzx4xqwg"
     },
     {
+      "content_hash": "7cc08b1c38fb529473711aea1acab86a58d26f8af61b874bacb254f3a3e309e3",
+      "heading": "5.3 AI レビュー実施",
+      "position": 27,
+      "section_id": "DLID-ekjvz175mqep"
+    },
+    {
       "content_hash": "80a91828c50af040eff1b6b32475517fe206775c8e4d56ec56b373252e82dce5",
       "heading": "実行フロー概要",
       "position": 3,
       "section_id": "DLID-rpnvxqerw5j9"
+    },
+    {
+      "content_hash": "83bc7c467b1fba13f93e5b38fba23302c826c5459d703634d9cdb707dc52477b",
+      "heading": "Phase 5: 品質確認・完了処理",
+      "position": 24,
+      "section_id": "DLID-73wdem49bsnv"
     },
     {
       "content_hash": "8e0de1c64e9b4900829fc03ff9d3a72c984f5fca99d9b264b298cc27dc43eae1",
@@ -164,22 +170,16 @@
       "section_id": "DLID-stsseyt9d18c"
     },
     {
-      "content_hash": "d164bc0902e85186f5f4dc2f6c27e8ceaadecf6f544cde0b252c6c424fc8212f",
-      "heading": "Phase 5: 品質確認・完了処理",
-      "position": 24,
-      "section_id": "DLID-73wdem49bsnv"
-    },
-    {
-      "content_hash": "d7cb77bdfafd23fa495597539ee9c51af209d9a69c39d539fb3aecb620fb38de",
-      "heading": "Figma 要件定義書作成ワークフロー",
-      "position": 0,
-      "section_id": "DLID-78kh6rsk7vwc"
-    },
-    {
       "content_hash": "dd0c6c69f5b75ca2840950e551b80da70647cdc0991bc755a8f38785f4f5b949",
       "heading": "5.5 commit/push 確認",
       "position": 29,
       "section_id": "DLID-apk7wqb0zy6g"
+    },
+    {
+      "content_hash": "e63b79c9673c1efed76909a6a28640d3215390a280f6ee330262a3a829a33d33",
+      "heading": "Figma 要件定義書作成ワークフロー",
+      "position": 0,
+      "section_id": "DLID-78kh6rsk7vwc"
     },
     {
       "content_hash": "e644187fe20244725b6f734940c7ba5617c49cf8872dafd5f7bf2f5091f7740d",

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-s3cjh3q3c0vc",
-  "indexed_hash": "740b9d0cca844ea33d9419aca70c2d02f5172a1317d09f8b145f85b6d98647a6",
+  "indexed_hash": "ea157d98c6bd27206e7553f25f9ba2a3f3ef79271b4006f89f42881f2f69d2ea",
   "last_check": {
     "result": "success"
   },
@@ -66,7 +66,7 @@
       },
       "kind": "section",
       "position": 4,
-      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの",
+      "recorded_path": "../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-採否を聞くときに渡すもの",
       "source_section_id": null,
       "target_doc_id": "dl-1m1mgs",
       "target_section_id": "dl-bxh8bp"
@@ -92,43 +92,19 @@
       "section_id": "DLID-3px7cfx6a0ne"
     },
     {
-      "content_hash": "244b2c90fc52e2c40f4935f36c90388716e6e07668ced66094c305c7202887a8",
-      "heading": "5.1 共有データ定義",
-      "position": 10,
-      "section_id": "DLID-kcgqer3adsq2"
-    },
-    {
-      "content_hash": "27152578ee110e6de423e6ee179a3fbd41b41462342bcc738364d0c160095835",
-      "heading": "6.6 review から委譲されたときの手順（文書）",
-      "position": 18,
-      "section_id": "DLID-gn06g4ee39nk"
-    },
-    {
       "content_hash": "31a55d03009a38a7b37d402e77a75184b96848141f1694b2c9c1a290e3a9a2bd",
       "heading": "2. シナリオ",
       "position": 2,
       "section_id": "DLID-wtxvhyszaf87"
     },
     {
-      "content_hash": "3a1f8f1223af18539b151d9f4b26f93c09ff2a79c0cdd5d78aae20910281dfb8",
-      "heading": "4.2 consult topic の提示と記録（S-02・S-05・S-06・S-07・S-08・S-13）",
-      "position": 8,
-      "section_id": "DLID-byg88wrxvf2c"
+      "content_hash": "44f4be09b54d73e4b4ac340908265e5b630944ad68b723f6cd4d1863f486a538",
+      "heading": "6. 詳細設計",
+      "position": 12,
+      "section_id": "DLID-ejr8kg6wgm8f"
     },
     {
-      "content_hash": "3fddd2d384709ae8008ce8342fbee73dd68c735e1c2e424b3cc11c1f273fafa2",
-      "heading": "3. 責務（構造）",
-      "position": 3,
-      "section_id": "DLID-dtrdgzsst5cm"
-    },
-    {
-      "content_hash": "463e0688253a4d72066f4f0d3a52dea8c9a2d1b1d36aadc87fd7bbac90816f55",
-      "heading": "4. 振る舞い",
-      "position": 6,
-      "section_id": "DLID-n54bstm19myb"
-    },
-    {
-      "content_hash": "687c4d54b69230d976e99148a1407ae1bf1e927a9d95768a62bba2c8fe90fe07",
+      "content_hash": "58b1926f7e87d7f258bedf54e25e42f190a13a04cf9fd81dd5785eb558096fff",
       "heading": "5. 契約",
       "position": 9,
       "section_id": "DLID-kv4rvx8m1ngp"
@@ -140,19 +116,25 @@
       "section_id": "DLID-2p3r3qz8p2jh"
     },
     {
+      "content_hash": "85d111a576f0e30da42a0dce9cf5064c9f822b25129bf5ec477a9430f2fc4e76",
+      "heading": "5.2 モジュール表",
+      "position": 11,
+      "section_id": "DLID-jk2tf42etwtg"
+    },
+    {
       "content_hash": "8aa3abfede7102020b198609f9f6917374da6b749b1f154f578082e4ac55d94d",
       "heading": "6.1 手段",
       "position": 13,
       "section_id": "DLID-c8y8tv3k6evc"
     },
     {
-      "content_hash": "918e9d3280a61e69568dbf3dbf5e93bb11228faa2752b540e43596486fae0e4a",
-      "heading": "6.2 構造",
-      "position": 14,
-      "section_id": "DLID-1zx8h56t1meb"
+      "content_hash": "c580510ba40a0d7331d94672f7eaaaa071a5db071cf30ae80cdaf1a885dcdb11",
+      "heading": "3. 責務（構造）",
+      "position": 3,
+      "section_id": "DLID-dtrdgzsst5cm"
     },
     {
-      "content_hash": "a70447996b8a65768836f3e8027e3903dd50f543c5e3a35f083f655ba33e9f62",
+      "content_hash": "c606c56f2af372de9cb268ecc77ade5fee20bbfb9905bbb09067c35543508e30",
       "heading": "4.1 一覧による進行（S-01・S-11・S-12・S-14）",
       "position": 7,
       "section_id": "DLID-5r23ffe4wbyw"
@@ -170,7 +152,19 @@
       "section_id": "DLID-1qzf16xnkvds"
     },
     {
-      "content_hash": "d935d8399740558bcc16b41ac8bbe6516c3269b0b59cf4fdd55743f4a37ea987",
+      "content_hash": "d3f951eb3964a46ee85d2fc4143a3ebc18afe5239992652365235d20a57cc1a0",
+      "heading": "6.6 review から委譲されたときの手順（文書）",
+      "position": 18,
+      "section_id": "DLID-gn06g4ee39nk"
+    },
+    {
+      "content_hash": "da39e4f3da86694476d7a9a17417af319e6f1b9361e5aa3014f8e1bbde267aba",
+      "heading": "5.1 共有データ定義",
+      "position": 10,
+      "section_id": "DLID-kcgqer3adsq2"
+    },
+    {
+      "content_hash": "e2c91a87c1fa28bdbd9b0882665f75f9d6bd64d32fbfcbaaa48d568654dedf5a",
       "heading": "DES-078 consult 対話進行フロー設計書",
       "position": 0,
       "section_id": "DLID-pmmymvrc1vrq"
@@ -182,22 +176,22 @@
       "section_id": "DLID-6w7p8axdp8s4"
     },
     {
-      "content_hash": "e4be9b8bc14e9899c0d286ca6f62469135a41ce37c67b4fa28f8ee90193bc08b",
+      "content_hash": "e8c5f7bf2486923eb2e9c3d8d29f3259be4105e6eebbd41e5a3116fd6f644d09",
+      "heading": "6.2 構造",
+      "position": 14,
+      "section_id": "DLID-1zx8h56t1meb"
+    },
+    {
+      "content_hash": "e9da5d3cd0931433be3b954868c88c5092a23345e4001dc5ae65551f546808c1",
       "heading": "3.1 クラス定義",
       "position": 4,
       "section_id": "DLID-gaksjsvs0k82"
     },
     {
-      "content_hash": "e58916b3f3dc5290a3860ee9be5f06ef56aa76fbc8d9f63e845e3a227ab8bdef",
-      "heading": "6. 詳細設計",
-      "position": 12,
-      "section_id": "DLID-ejr8kg6wgm8f"
-    },
-    {
-      "content_hash": "ec5774384c6a2989b37265ee84659d9c1e7f6dbe7ab941f2e2e6fa7f2d938455",
-      "heading": "5.2 モジュール表",
-      "position": 11,
-      "section_id": "DLID-jk2tf42etwtg"
+      "content_hash": "e9fd447767db847f371e34f1a6e8f22dd0f570930dcd936eaad178038990ac34",
+      "heading": "4.2 consult topic の提示と記録（S-02・S-05・S-06・S-07・S-08・S-13）",
+      "position": 8,
+      "section_id": "DLID-byg88wrxvf2c"
     },
     {
       "content_hash": "f930a28db3ac9b8380d2369a2029899b6fad81753d54f61a00a4187be638e90d",
@@ -210,6 +204,12 @@
       "heading": "6.8 brief作成（AI）の出力",
       "position": 20,
       "section_id": "DLID-3c23d1zcpgfv"
+    },
+    {
+      "content_hash": "fd16da372bcab1c276874a3cef6b4cbb0323f09abd24d602ae15cd225ef7cfea",
+      "heading": "4. 振る舞い",
+      "position": 6,
+      "section_id": "DLID-n54bstm19myb"
     }
   ]
 }

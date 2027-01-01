@@ -9,14 +9,14 @@ doc_link_id: DLID-fpfqhpad552k
 `/forge:review` のレビュー本体が、採ると決めた所見を直すときの安全境界を定める。修正と安全検証はレビュー本体の責務であり、
 レビュアーは所見を返すだけで、対象を変更しない。
 
-安全境界は、所見単位の逐次適用、対象ファイル allowlist、無関係な変更の禁止、構文検証で構成する。
-所見の採否の決め方と、編集の戻し方は、[DES-101 §3.12][dl-7v02tc]・[§3.13][dl-e9rhvq] が定める。
+安全境界は、所見単位の逐次適用、所見が指すファイルの allowlist、無関係な変更の禁止、構文検証で構成する。
+所見の採否の決め方と、編集の戻し方は、[DES-101 §3.11][dl-7v02tc]・[§3.12][dl-e9rhvq] が定める。
 
 ## 2. 修正フロー DLID-4frcfzcyfqs5
 
 ### 2.1 baseline DLID-0my9q6ezh23z
 
-修正を始める前に 1 回、対象ファイルのフォーマット違反を取得する。
+修正を始める前に 1 回、直すと決めた所見が指すファイルのフォーマット違反を取得する。
 
 ```bash
 python3 "${CLAUDE_SKILL_DIR}/scripts/capture_syntax_baseline.py" \
@@ -51,7 +51,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
 
 検証内容:
 
-- `modified_files - allowed_files` を `allowlist_violations` として返す
+- `modified_files - allowed_files` を `allowlist_violations` として返す。`allowed_files` は、直すと決めた所見が指すファイルである。レビューの対象は文で伝え、ファイルの一覧を持たないためである
 - Markdown、JSON、YAML、TOML は dprint で検証する
   - 整形違反（終了コード 20）は baseline と比較し、修正前からあった違反は省略として記録する
   - 構文を検査できなかったものは、`syntax_unverified`（パス → 理由）に記録する。対象は、dprint がインストールされていない場合（dprint は必須の依存ではない。baseline の取得と同じ判定）と、修正前から同じ終了コードで検査に失敗していた場合（設定の不在・不正など。修正が原因ではない）である
@@ -109,5 +109,5 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
   - 検証がファイルを書き換えない
   - Python 検証が `__pycache__` を生成しない
 
-[dl-7v02tc]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-照合して直す "a35009b58202 dl-7v02tc"
-[dl-e9rhvq]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#313-自分の編集を戻す "47cb2d7262da dl-e9rhvq"
+[dl-7v02tc]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#311-照合して直す "8049d3724a88 dl-7v02tc"
+[dl-e9rhvq]: ../../resident-reviewer/design/DES-101_resident_reviewer_design.md#312-自分の編集を戻す "313c59a65ac4 dl-e9rhvq"

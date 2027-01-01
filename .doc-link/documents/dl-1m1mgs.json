@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-1m1mgs",
-  "indexed_hash": "23319fd298a3d06a16d876dc0372594f79108894a634e416f7a5b068307f7368",
+  "indexed_hash": "885bf888ebc3d0534b091a508ea8a5572abcf9e57ebc302f8554c846ffd0df00",
   "last_check": {
     "result": "success"
   },
@@ -35,10 +35,28 @@
   ],
   "sections": [
     {
-      "content_hash": "0618609ad3c09f6d77274aa7364205b5bff1e8ed18cc2ee81cf227083bb3c9fd",
-      "heading": "S03 新しいレビュアーが、宛名を引き継ぐ",
-      "position": 9,
-      "section_id": "dl-e2mvpb"
+      "content_hash": "065b325b322541048a2fe0ce13192ab2f23218b8ea9b21b69eb217394e0a45ae",
+      "heading": "2.5 共有データ定義",
+      "position": 13,
+      "section_id": "dl-97jqz5"
+    },
+    {
+      "content_hash": "0aa9c470d5b68d5d6473e1177127d846a9d14c8142cb79fe8fb6c2d0e4a0de46",
+      "heading": "S01 レビューを始めて、報告するまで",
+      "position": 7,
+      "section_id": "dl-dzsn3y"
+    },
+    {
+      "content_hash": "11874b686083a0c5995ddc53f426e89e2559e51859bb0afc96962ef94fa398a0",
+      "heading": "2.3 クラス図",
+      "position": 5,
+      "section_id": "dl-wrynyw"
+    },
+    {
+      "content_hash": "14036bb52da3de489422eeacdb9c0fd1576ae889faaae82b509290af4e690e3a",
+      "heading": "2.1 シナリオ表",
+      "position": 3,
+      "section_id": "dl-ej711d"
     },
     {
       "content_hash": "17167b72c15cae1709d95851f6909d175f503e7572f90aa64453fc6708da8151",
@@ -47,46 +65,10 @@
       "section_id": "dl-5npwwp"
     },
     {
-      "content_hash": "2436f950183289a169fdb2b854d3a6c06c24d4b669150d950759e2bd0681a932",
-      "heading": "2.6 モジュール表",
-      "position": 14,
-      "section_id": "dl-pgps28"
-    },
-    {
-      "content_hash": "30f96a23f0df2b8e1733d40a8aa614ad68c9cdfb568aee7947e927ef866e0987",
-      "heading": "S01 レビューを始めて、報告するまで",
-      "position": 7,
-      "section_id": "dl-dzsn3y"
-    },
-    {
-      "content_hash": "3349af6584829f63cd97576c2d71ccb6bcb17d93e32a0f294c7e5f7cc88ec7e9",
-      "heading": "3.14 採否を聞くときに渡すもの",
-      "position": 29,
-      "section_id": "dl-bxh8bp"
-    },
-    {
-      "content_hash": "346841b7fc671df820b483d8eee12ce7462562744d8bb118867ed2fe8cfd5061",
-      "heading": "3.7 宛名と登録",
-      "position": 22,
-      "section_id": "dl-wwsbyw"
-    },
-    {
-      "content_hash": "363076430b5af5b5b5907379a4d19d48c2f23aeeca30e914a152d6855564ab42",
-      "heading": "3.9 合図を出して待つ",
-      "position": 24,
-      "section_id": "dl-8k296n"
-    },
-    {
-      "content_hash": "406262ed5357c393162556e1bdf5d5d6483441a2c98f60748cf1a13243e056ff",
-      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
-      "position": 0,
-      "section_id": "dl-t5fyrm"
-    },
-    {
-      "content_hash": "4382e89fb54e0f437ff3c2cd945e7f9078ceddb198a4bb4f0e4c777b7d891d44",
-      "heading": "3.11 変わったファイルを求める",
-      "position": 26,
-      "section_id": "dl-x6ktrv"
+      "content_hash": "313c59a65ac493862c658b24e3f6ed9c4019b632a5dc33cc32e8722e872ca6b0",
+      "heading": "3.12 自分の編集を戻す",
+      "position": 27,
+      "section_id": "dl-e9rhvq"
     },
     {
       "content_hash": "43d90569e8014d4afcfa199dd4dfbacc6005a60879b8ff9a9bf3536460746fb4",
@@ -95,100 +77,82 @@
       "section_id": "dl-3vqpq8"
     },
     {
-      "content_hash": "47cb2d7262daac228d8502c1a8a15fefcd855a80e4b2b3776d96f402b1ab6f8f",
-      "heading": "3.13 自分の編集を戻す",
+      "content_hash": "55841dcf333f4a0fda8371ce0fdf02ca28072312ea7e7317ac3d06fa560d61c2",
+      "heading": "3.13 採否を聞くときに渡すもの",
       "position": 28,
-      "section_id": "dl-e9rhvq"
+      "section_id": "dl-bxh8bp"
     },
     {
-      "content_hash": "487e79b9865085b1a9b24834b02f4a28017ba884e8de46be5e01edbed018d9b0",
-      "heading": "3. 詳細設計",
-      "position": 15,
-      "section_id": "dl-pd9gf1"
+      "content_hash": "585295c14503f175056256c053125db52dd3ed036a077d1099ceb5f8b289f899",
+      "heading": "3.14 終わらせる",
+      "position": 29,
+      "section_id": "dl-dak4sr"
     },
     {
-      "content_hash": "4bed9f3a68df191ca3b62991c581e6b374019f7f131e749bc66ae4a0bf804d20",
-      "heading": "3.17 ほかの規則・スキルとの境界",
-      "position": 32,
-      "section_id": "dl-aqz28v"
+      "content_hash": "6fec05855222c8ecc620b224d24647df9550f05f2f08f3fb5b6e283ec493f1c2",
+      "heading": "3.10 結果の形と検査",
+      "position": 25,
+      "section_id": "dl-xgxq7s"
     },
     {
-      "content_hash": "4cd54303438f3127a047fc3f3af5e547d2838d73acbd6930d4edeea664121738",
-      "heading": "3.1 手段の割り当て",
-      "position": 16,
-      "section_id": "dl-0w94z3"
+      "content_hash": "734b4876a4ceb3a9f539ba10b05d1d2f740bfbebc09e1c49d1a3c5b61f28df8e",
+      "heading": "3.9 合図を出して待つ",
+      "position": 24,
+      "section_id": "dl-8k296n"
     },
     {
-      "content_hash": "5037749de706590582a0c0eb0c5ff9b8c0bcb7b41124f156e6f65155f6602632",
-      "heading": "S04 所見を直して、もう一度見せる",
-      "position": 10,
-      "section_id": "dl-ypaywm"
-    },
-    {
-      "content_hash": "50915693be9e5ee5714340a7f24130fb0dc5dd2b25234d0e54aec026a68cbebc",
-      "heading": "2.5 共有データ定義",
-      "position": 13,
-      "section_id": "dl-97jqz5"
-    },
-    {
-      "content_hash": "5314d64d20202380a49c5d965724b2cc66f4e1bead28c1257d37daae45362dce",
-      "heading": "2.2 クラス定義",
-      "position": 4,
-      "section_id": "dl-m374pc"
-    },
-    {
-      "content_hash": "5d26ea88b69d4e83185594a96bdf7101e4d47f07ca9a465630d6f4fb61bd0cbd",
-      "heading": "2.1 シナリオ表",
-      "position": 3,
-      "section_id": "dl-ej711d"
-    },
-    {
-      "content_hash": "67ba9d953cda7102445129ea90daac284ccc3377f006b7d153c92a800f1a1d1d",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "dl-rm5wep"
-    },
-    {
-      "content_hash": "702cd69b1cca8cc567cb84ee5682674ae4d57fdc91454eef5a3c585a23a1596e",
-      "heading": "2.3 クラス図",
-      "position": 5,
-      "section_id": "dl-wrynyw"
-    },
-    {
-      "content_hash": "7a39fa4ac6cca8038998a132a2a9cd1d1f4ce038299405b9da7e64b94e65f482",
+      "content_hash": "74036d120b6c32406f60141b151006354a601dee471f00d947889973b867a102",
       "heading": "3.4 Claude Code の会話を確保する",
       "position": 19,
       "section_id": "dl-h9km28"
     },
     {
-      "content_hash": "7e9adb640b4f5b22c35606974425d867b8bd1be77caa24b05fb0d219021f8f12",
-      "heading": "3.3 作業フォルダと対象の一覧",
-      "position": 18,
-      "section_id": "dl-krhfa5"
+      "content_hash": "7b3eb902819c6f60238e7bfa92ba8ab111f371e9a970f221cc998416cda073c2",
+      "heading": "S02 動いているレビュアーを続けて使う",
+      "position": 8,
+      "section_id": "dl-h0r2kj"
     },
     {
-      "content_hash": "96111395430d29b84549efbe30e054b30415310824d61d78274f8fa5ea1cd5fa",
-      "heading": "3.8 依頼と合図の文",
-      "position": 23,
-      "section_id": "dl-c0g9wg"
+      "content_hash": "8049d3724a88f5fcf843affc7ac64104bb2df2d5b5405f4e96deeb6e21ef41ef",
+      "heading": "3.11 照合して直す",
+      "position": 26,
+      "section_id": "dl-7v02tc"
     },
     {
-      "content_hash": "9638c25a542d9b7f0ab2c49e445498303b973710d5d01c52526403f9fc0b1dca",
+      "content_hash": "80877707818cccdfc3bf8a4fb81e4c8e7f1e2c4e4181f6276ecf1af177e417e1",
+      "heading": "3.15 エラーの扱い",
+      "position": 30,
+      "section_id": "dl-td0z7k"
+    },
+    {
+      "content_hash": "84f6b86771a86c52f00a6e2b2254cfb53b6941816c61d10bb0c43079dcdd1b9f",
+      "heading": "3.6 常駐の記録",
+      "position": 21,
+      "section_id": "dl-kp4cac"
+    },
+    {
+      "content_hash": "9c51508d0d4bdef1a8dbcccf814416be57f4357bdc647a1b0b04605dfbc620b6",
       "heading": "3.5 Codex の会話を確保する",
       "position": 20,
       "section_id": "dl-e1yzzv"
     },
     {
-      "content_hash": "a35009b582020375417813ccaf3562327bb4bc4c1f7c2ecd86ec311afb4c8e57",
-      "heading": "3.12 照合して直す",
-      "position": 27,
-      "section_id": "dl-7v02tc"
+      "content_hash": "9e4b6a5ffd8fb939301eab72bd9d908a4ae627327dc09db5cc265aacc3264ea2",
+      "heading": "S04 所見を直して、もう一度見せる",
+      "position": 10,
+      "section_id": "dl-ypaywm"
     },
     {
-      "content_hash": "a5d8b74a7bee1486d209c9df750126f18235100341e90f874d0d2677276ca652",
-      "heading": "3.6 常駐の記録",
-      "position": 21,
-      "section_id": "dl-kp4cac"
+      "content_hash": "a4e901ca4cef69580e388d6c6616f60502fe87b16f02fe46a69c556719f368db",
+      "heading": "3.1 手段の割り当て",
+      "position": 16,
+      "section_id": "dl-0w94z3"
+    },
+    {
+      "content_hash": "a944e64d1579fc3165e471d3c9fb9966499f50c1845e8a13b1c25b5170a27899",
+      "heading": "2.4 シーケンス図",
+      "position": 6,
+      "section_id": "dl-1ech60"
     },
     {
       "content_hash": "ab4b1ae2cb51e13e2b560c8abfe643c8040de4664b81cc17c34407de3d4e4666",
@@ -197,46 +161,76 @@
       "section_id": "dl-0da51v"
     },
     {
-      "content_hash": "ae397512aaa60e934fb5865dca8a49fa74746cde14802d3091c74a068927f4a8",
+      "content_hash": "b79ae3a7c9f13eaceebe09cd2b093cb53d3d35a65ad51a7c86ed4b030b84d83f",
+      "heading": "S03 新しいレビュアーを起動する",
+      "position": 9,
+      "section_id": "dl-e2mvpb"
+    },
+    {
+      "content_hash": "baaf7099e8102e268be89f057237348097b6ce1645f5bc71651035fb1269ee2d",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "dl-rm5wep"
+    },
+    {
+      "content_hash": "bf0609668cbeab65f2c1ce6d70f0ca2f2376e432669bcd17a53782c136130638",
+      "heading": "4. テスト設計",
+      "position": 32,
+      "section_id": "dl-16haqf"
+    },
+    {
+      "content_hash": "c62f71610c9cc20dcb68115fad92a9eb27895e5fbf43f82e85340d06b01378e7",
+      "heading": "DES-101 常駐レビュアーによるレビュー 設計書",
+      "position": 0,
+      "section_id": "dl-t5fyrm"
+    },
+    {
+      "content_hash": "dfc06485cccf3a5ace7dd4043de8ced7e4d01b18d37ea55549a86b7bc7e55e39",
+      "heading": "3.7 依頼を作る",
+      "position": 22,
+      "section_id": "dl-wwsbyw"
+    },
+    {
+      "content_hash": "e0a1e0a4401bba9cad894656af67c919ff828954dec3d0a926de12df72220868",
+      "heading": "2.6 モジュール表",
+      "position": 14,
+      "section_id": "dl-pgps28"
+    },
+    {
+      "content_hash": "e11b0dd92a97d5cac836f504378d26c37be3c95cf3d10c1a54262ae47c65159c",
+      "heading": "2.2 クラス定義",
+      "position": 4,
+      "section_id": "dl-m374pc"
+    },
+    {
+      "content_hash": "eb61a21be3b86e11ca89b7e401f5c30a9be042025d55943aa9e345b9d733987f",
+      "heading": "3.16 ほかの規則・スキルとの境界",
+      "position": 31,
+      "section_id": "dl-aqz28v"
+    },
+    {
+      "content_hash": "f2685d3bf3890048186f589f6a8ddf2bdd3d6a9f13e426e06151ff6d84ed7258",
+      "heading": "3.8 固定の文書と合図",
+      "position": 23,
+      "section_id": "dl-c0g9wg"
+    },
+    {
+      "content_hash": "f4e412a79abd3fff01c22eae501db1d20413c006e0afab59f8cc6b3e8fd875a7",
+      "heading": "3.3 レビューの置き場",
+      "position": 18,
+      "section_id": "dl-krhfa5"
+    },
+    {
+      "content_hash": "f5a05b357efbc0aacc49d28602c61728729b052bc201cf99d077c340fbb241b3",
       "heading": "2. 基本設計",
       "position": 2,
       "section_id": "dl-vaxnfa"
     },
     {
-      "content_hash": "b4b504f581b8f9c62b946e3a469936231f1e03b57768b58f8a526283aef2c77e",
-      "heading": "3.15 終わらせる",
-      "position": 30,
-      "section_id": "dl-dak4sr"
-    },
-    {
-      "content_hash": "b5cab012ea5e8cacb84c198ec1f4f735ce2a811dfc5fd60033f5cc9fba37876c",
-      "heading": "3.16 エラーの扱い",
-      "position": 31,
-      "section_id": "dl-td0z7k"
-    },
-    {
-      "content_hash": "d70ff58195bdc03f356299753b3945a8c66f370ebeef86521a815e51aa9cd0f8",
-      "heading": "3.10 結果の形と検査",
-      "position": 25,
-      "section_id": "dl-xgxq7s"
-    },
-    {
-      "content_hash": "e6448c0770577bb655b66b7750e7643a56bbaadb627273d4cc683365c669dc39",
-      "heading": "2.4 シーケンス図",
-      "position": 6,
-      "section_id": "dl-1ech60"
-    },
-    {
-      "content_hash": "ea3e387f39b4790ce1e5212bf665893124fab704a43d4ec6be928da61781e7f9",
-      "heading": "S02 動いているレビュアーを続けて使う",
-      "position": 8,
-      "section_id": "dl-h0r2kj"
-    },
-    {
-      "content_hash": "f9d8f42f758b12c5adb3fcba80f655a933866eaf3e352415bf9f65b865e3ef1b",
-      "heading": "4. テスト設計",
-      "position": 33,
-      "section_id": "dl-16haqf"
+      "content_hash": "fdf87f794b82765bcccb012e0b5969f6430028976069219c5a5f11d1e3a5c890",
+      "heading": "3. 詳細設計",
+      "position": 15,
+      "section_id": "dl-pd9gf1"
     }
   ]
 }

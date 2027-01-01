@@ -1,33 +1,34 @@
 {
-  "applied_hash": "cf60488d774817dd728eda13a50fce19c190c131b6de3fe4fd11b8792be12188",
-  "content_hash": "cf60488d774817dd728eda13a50fce19c190c131b6de3fe4fd11b8792be12188",
+  "applied_hash": "ed81fd5b4ef41e4ef08b3cccca6146ab05ac29e2205e4e2d82068fee4c5e67a5",
+  "content_hash": "ed81fd5b4ef41e4ef08b3cccca6146ab05ac29e2205e4e2d82068fee4c5e67a5",
   "doc_link_id": "DLID-y2bsrqc7agea",
   "keywords": [
     "Figma",
     "Figma MCP",
+    "要件定義書",
     "デザイントークン",
     "デザインシステム",
-    "要件定義書",
     "画面要件",
-    "ASCII レイアウト図",
+    "ASCII 図",
     "アセット管理",
     "next-spec-id",
     "start-requirements"
   ],
-  "purpose": "Figma デザインファイルから要件を抽出し、デザイントークンと要件定義書を作成するワークフローの手順を定める。",
+  "purpose": "Figma デザインファイルから要件を抽出し、デザイントークンと要件定義書を作成するワークフローを定める。",
   "summary": [
-    "必須文書の読み込みと、Figma MCP の利用可否確認（利用不可ならエラーで終了し interactive または reverse-engineering モードを案内）",
-    "/forge:query-db-rules と /forge:query-db-specs によるルール文書・既存仕様の取得と、/forge:resolve-db-ids での読み込み",
-    "デザイントークン（原子的な値）とテーマ（意味的定義）の2層構造でのデザインシステム構築と、再利用可能コンポーネントの特定",
-    "next-spec-id による REQ の ID 採番と、画面要件・UI コンポーネント・機能要件の抽出（画面固有のパーツ名称と ASCII レイアウト図）",
-    "エラーハンドリングやローディング状態などデザインに表現されない要件の補完と、グロッサリー作成",
-    "静的アセット（アイコン・イラスト・ロゴ・背景画像）の扱いと管理方針の記載",
-    "デザイントークンと要件定義書の検証、/forge:review --auto による AI レビュー、/forge:update-db-specs、commit/push 確認、完了案内"
+    "開始前に Figma MCP の利用可否を確認し、利用できない場合は interactive または reverse-engineering モードを案内して終了する",
+    "/forge:query-db-rules と /forge:query-db-specs でルール文書と既存の要件定義書・設計書を取得する",
+    "デザインシステムを、デザイントークン（原子的な値）とテーマ（意味的定義）の 2 層構造で構築し、再利用可能コンポーネントを特定する",
+    "画面要件・UI コンポーネント・機能要件を抽出し、エラーハンドリングや空の状態などデザインにない要件を補完して、用語集を作る",
+    "要件定義書ごとに next-spec-id で REQ の ID を採番する。差分開発かどうかの判定は行わない",
+    "画像アセットの扱いを洗い出し、アセット管理方針を記載する",
+    "デザイントークンと要件定義書を検証し、/forge:review、/forge:update-db-specs、commit/push 確認、完了案内を行う"
   ],
   "tasks": [
-    "Figma デザインが存在する新規開発の要件定義書を作成する",
-    "Figma で作成した既存アプリのリデザインの要件定義書を作成する",
-    "デザインファーストの開発で Figma からデザイントークンを抽出する"
+    "Figma デザインファイルがある新規開発の要件定義書作成",
+    "Figma でリデザインした既存アプリの要件定義",
+    "Figma からのデザイントークン抽出とデザインシステム構築",
+    "デザインファーストの開発での画面要件の抽出"
   ],
   "title": "Figma 要件定義書作成ワークフロー"
 }

@@ -23,20 +23,20 @@ OWN = "${CLAUDE_SKILL_DIR}/scripts/"
 SHARED = "${CLAUDE_PLUGIN_ROOT}/scripts/review/"
 
 # 本体が呼ぶ script と操作。1 つにつき、呼び方は 1 通りだけ書かれる
+PUBLISH = SHARED + "publish_request.py"
 EXPECTED = {
     OWN + "resolve_review_backend.py",
-    OWN + "analyze_branch_point.py",
-    OWN + "review_work.py begin",
-    OWN + "resolve_targets.py | " + OWN + "review_work.py put-targets",
-    OWN + "review_work.py end",
+    OWN + "resolve_target.py",
+    PUBLISH,
     OWN + "capture_syntax_baseline.py",
     OWN + "verify_fix_safety.py",
     SHARED + "resident_reviewer.py ensure",
-    SHARED + "resident_reviewer.py note",
-    SHARED + "resident_reviewer.py changes",
     SHARED + "resident_reviewer.py wait",
     SHARED + "resident_reviewer.py signal",
     SHARED + "resident_reviewer.py finish",
+    SHARED + "body_resolve_findings.py",
+    SHARED + "advance_round.py",
+    SHARED + "delete_review.py",
 }
 
 
@@ -97,17 +97,10 @@ class ReviewSkillContractTest(unittest.TestCase):
         )
 
     def test_documented_calls_match_the_actual_arguments(self):
-        self.check_backend_and_targets()
+        self.check_backend_and_target()
         self.check_fix_safety()
         self.check_claude()
         self.check_codex()
-        work = self.root / ".temp/forge/review/work_session-1"
-        self.assertTrue(work.is_dir())
-        self.assertEqual(
-            self.call(OWN + "review_work.py end"),
-            {"removed": True},
-        )
-        self.assertFalse(work.exists())
 
         # 書かれている任意の引数を、残らず実行して確かめた
         documented = EXPECTED | {
@@ -117,50 +110,50 @@ class ReviewSkillContractTest(unittest.TestCase):
         }
         self.assertEqual(self.used, documented)
 
-    def check_backend_and_targets(self):
+    def check_backend_and_target(self):
         resolve = OWN + "resolve_review_backend.py"
         self.assertEqual(self.call(resolve)["source"], "default")
         self.assertEqual(
             self.call(resolve, {"name": "codex"}, ("--backend",)),
             {"backend": "codex", "source": "argument"},
         )
-        branches = self.call(OWN + "analyze_branch_point.py")
-        self.assertEqual(branches["candidates"][0]["branch"], "main")
-
-        begin = OWN + "review_work.py begin"
-        work_dir = self.call(begin)["work_dir"]
-        self.assertIn("errors", self.call(begin, expect=3))
-
-        put = OWN + "resolve_targets.py | " + OWN + "review_work.py put-targets"
-        (self.root / "new.py").write_text("n = 1\n", encoding="utf-8")
-        for mode, option, name, value, files in (
-            ("diff", None, None, None, ["new.py"]),
-            ("branch", "--base-branch", "base", "main", ["new.py"]),
-            ("dirs", "--dirs", "d1,d2,...", "docs/", ["docs/b.py"]),
-            ("files", "--files", "a,b,...", "a.py,docs/b.py", ["a.py", "docs/b.py"]),
+        (self.root / "a.py").write_text("a = 2\n", encoding="utf-8")
+        output = self.root / ".temp/t.txt"
+        for values, keep in (
+            ({}, ()),
+            ({}, ("--diff",)),
+            ({"base": "main"}, ("--branch",)),
         ):
-            with self.subTest(mode=mode):
-                values = {"diff|branch|files|dirs": mode}
-                if name:
-                    values[name] = value
-                payload = self.call(put, values, (option,) if option else ())
-                self.assertEqual(
-                    payload,
-                    {
-                        "targets_path": str(Path(work_dir) / "targets.json"),
-                        "count": len(files),
-                    },
-                )
-                written = json.loads(
-                    Path(payload["targets_path"]).read_text(encoding="utf-8")
-                )
-                self.assertEqual(written, {"files": files})
-        # 列挙の失敗は、つないだコマンドの終了コードに表れる
-        missing = {"diff|branch|files|dirs": "files", "a,b,...": "missing.py"}
-        self.assertIn("errors", self.call(put, missing, ("--files",), expect=1))
+            values = {"target_file": str(output), **values}
+            told = self.call(OWN + "resolve_target.py", values, keep)["target"]
+            self.assertEqual(output.read_text(encoding="utf-8"), told)
+        self.assertIn("`main`", told)
+
+    def publish(self, backend, values=(), keep=(), expect=0):
+        return self.call(PUBLISH, {"backend": backend, **dict(values)}, keep, expect)
+
+    def write(self, name, value):
+        path = self.root / ".temp" / name
+        path.parent.mkdir(exist_ok=True)
+        text = value if isinstance(value, str) else json.dumps(value)
+        path.write_text(text, encoding="utf-8")
+        return str(path)
+
+    def reply(self, request, count):
+        """常駐レビュアーとして、依頼に書かれたコマンドで結果を渡す。"""
+        names = ("problem", "scenario", "impact", "evidence", "fix")
+        finding = {"location": ["位置未確定"], **dict.fromkeys(names, "x")}
+        subprocess.run(
+            ["/bin/bash", "-c", request["submission"]["finish"]],
+            input=json.dumps({"findings": [finding] * count, "unverified": []}),
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        )
 
     def check_fix_safety(self):
         targets = json.dumps(["a.py"])
+        (self.root / "a.py").write_text("a = 1\n", encoding="utf-8")
         baseline = self.call(
             OWN + "capture_syntax_baseline.py", {"target_files": targets}
         )
@@ -185,27 +178,64 @@ class ReviewSkillContractTest(unittest.TestCase):
         (launched,) = [c for c in self.runner.calls("claude") if c[0] == "--bg"]
         self.assertEqual(launched[launched.index("--model") + 1], "model-x")
 
-        self.resident("note", {**claude, "address": "addr-1"}, ("--address",))
-        self.assertEqual(self.resident("changes", claude), {"known": False})
-        sent = {**claude, "thread": "5", "request": "16"}
-        self.resident("note", sent, ("--thread",))
-        self.assertTrue(self.resident("changes", claude)["known"])
+        given = {
+            "target_file": self.write("t.txt", "設計書"),
+            "level": "major",
+            "scope_file": self.write("s.txt", "ここまで"),
+            "focus_file": self.write("f.txt", "権限"),
+            "identifiers": "dl-abc123 dl-abc124",
+        }
+        options = ("--level", "--scope-file", "--focus-file", "--reference-ids")
+        first = self.publish("claude", given, ("--target-file", *options))
+        request = json.loads(Path(first["request_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(request["target"], "設計書")
+        self.assertEqual((request["scope"], request["focus"]), ("ここまで", "権限"))
+        self.assertEqual(request["reference_ids"], ["dl-abc123", "dl-abc124"])
+        # 使い終えた入力は残らない
+        self.assertFalse(Path(given["scope_file"]).exists())
 
+        place = {"review_id": first["review_id"], "round_number": "1"}
         for keep in ((), ("--after-approval",)):
             state = self.runner.state("claude")
             state["statuses"] = {session["conversation_id"]: ["busy", "idle"]}
             self.runner.set_state("claude", state)
-            self.assertTrue(self.resident("wait", keep=keep)["observed_busy"])
+            self.assertTrue(self.resident("wait", {}, keep)["observed_busy"])
 
+        receive = SHARED + "body_resolve_findings.py"
+        self.assertIn("errors", self.call(receive, place, expect=1))
+        self.reply(request, 4)
+        self.assertTrue(Path(self.call(receive, place)["path"]).is_file())
+
+        place["round_number"] = str(
+            self.call(SHARED + "advance_round.py", place)["round_number"]
+        )
+        handled = {
+            **place,
+            "fixed_ids": "1",
+            "left_ids": "2",
+            "rejected_file": self.write("r.json", [{"finding_id": 3, "reason": "r"}]),
+            "questions_file": self.write("q.json", [{"finding_id": 4, "reason": "q"}]),
+        }
+        again = ("--review-id", "--fixed", "--left", "--rejected-file")
+        second = self.publish("claude", handled, (*again, "--questions-file"))
+        request = json.loads(Path(second["request_path"]).read_text(encoding="utf-8"))
+        self.assertEqual(request["previous"]["fixed"], [1])
+
+        self.call(SHARED + "delete_review.py", place)
+        self.assertFalse(Path(first["review_dir"]).exists())
         self.assertTrue(self.resident("finish", claude)["stopped"])
 
     def check_codex(self):
         codex = {"backend": "codex"}
         self.assertEqual(self.resident("ensure", codex)["conversation_id"], "th-1")
-        message = self.root / "signal.txt"
-        message.write_text("合図", encoding="utf-8")
-        self.resident("signal", {"signal_file": str(message)})
-        self.assertEqual(self.runner.calls("codex")[-1][-1], "合図")
+        given = {"target_file": self.write("t.txt", "設計書")}
+        published = self.publish("codex", given, ("--target-file",))
+        place = {"review_id": published["review_id"], "round_number": "1"}
+        self.resident("signal", place)
+        signal = Path(published["signal_path"]).read_text(encoding="utf-8")
+        self.assertEqual(self.runner.calls("codex")[-1][-1], signal)
+        result = self.call(SHARED + "body_resolve_findings.py", place)
+        self.assertTrue(Path(result["path"]).is_file())
         self.resident("finish", codex)
 
 

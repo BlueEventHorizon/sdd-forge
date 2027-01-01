@@ -1,34 +1,33 @@
 {
-  "applied_hash": "d8ab83e1b14446505235bdc99fd0aaf4ffe214facccaeb4208ae33e4e48142f2",
-  "content_hash": "d8ab83e1b14446505235bdc99fd0aaf4ffe214facccaeb4208ae33e4e48142f2",
+  "applied_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
+  "content_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
-    "/forge:review",
-    "resolve_targets.py",
+    "resolve_target.py",
     "analyze_branch_point.py",
-    "対象の列挙",
-    "対象軸",
-    "--base-branch",
-    "起点のブランチ",
-    "merge-base",
-    "許可範囲",
-    ".git_information.yaml"
+    "レビュー対象",
+    "ベースブランチ",
+    "分岐点",
+    "--diff",
+    "--branch",
+    "--target",
+    ".git_information.yaml",
+    "forge:review"
   ],
-  "purpose": "`/forge:review` で利用者が指定した対象を、script がファイルへ列挙する部分の設計を定める。",
+  "purpose": "/forge:review で何をレビューするかを、レビュアーに伝える日本語の文にする部分の設計を定める",
   "summary": [
-    "`analyze_branch_point.py` と `resolve_targets.py` の責務分担と、review SKILL からの呼び出し構成",
-    "対象軸 `--diff`・`--branch`・`--files`・`--dirs` ごとの列挙の元。列挙は script が行い、AI は列挙しない",
-    "削除されたファイルと `.temp/` 配下の除外（`--files` で明示したパスは `.temp/` でも除かない）",
-    "出力の JSON の内容、`status` が `error` になる条件、修正の安全検証の許可範囲がこの一覧と同じであること",
-    "`--branch` の起点は候補を利用者に確認して確定し、`resolve_targets.py --base-branch` へ必ず渡すこと",
-    "`resolve_targets.py` と `analyze_branch_point.py` のテスト設計"
+    "review SKILL、resolve_target.py、analyze_branch_point.py の構成と責務、置き場",
+    "--diff、--branch、--target、指定なしの各場合の対象の文の内容と、文を書く者(script か AI か)",
+    "対象の文は --output に書き出して標準出力にも返し、利用者に示して返事を待たずに始める",
+    "変更が無い、ベースが見つからない、git が失敗した場合のエラーと、.temp/ の変更を数えない扱い",
+    "ベースのブランチは指定を優先し、指定が無ければ分岐点の解析で最も近いブランチを選び、その名前を必ず文に入れる",
+    "resolve_target.py と analyze_branch_point.py のテストの検証内容"
   ],
   "tasks": [
-    "`/forge:review` の対象の列挙を実装・修正する作業",
-    "`resolve_targets.py` を変更する作業",
-    "`analyze_branch_point.py` を変更する作業",
-    "`--branch` の起点の確定と受け渡しを検討する作業",
-    "対象の列挙に関するテストを追加・変更する作業"
+    "/forge:review の対象の指定方法や対象の文を変更する",
+    "resolve_target.py を実装・修正する",
+    "analyze_branch_point.py のベースブランチ判定を確認・修正する",
+    "レビュー対象の決定に関するテストを追加・修正する"
   ],
-  "title": "DES-066 `/forge:review` の対象の列挙 設計書"
+  "title": "DES-066 `/forge:review` の対象の決め方 設計書"
 }

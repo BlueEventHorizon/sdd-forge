@@ -2,8 +2,7 @@
 
 claude と codex は、一時ディレクトリに置いた偽のコマンドに差し替える。PATH にはその
 ディレクトリだけを入れ、実物を呼べないようにする。偽のコマンドの出力の形は、実機で観測した
-claude 2.1.358 と codex 0.180.0 の出力に合わせている。変わったファイルを求めるテストだけは、
-実物の git も PATH に加え、一時ディレクトリに作ったリポジトリで確かめる。
+claude 2.1.358 と codex 0.180.0 の出力に合わせている。
 """
 
 import ast
@@ -11,7 +10,6 @@ import importlib.util
 import io
 import json
 import os
-import shutil
 import signal
 import subprocess
 import sys
@@ -95,7 +93,8 @@ here = Path(__file__).resolve().parent
 args = sys.argv[1:]
 with open(here / "codex.calls", "a", encoding="utf-8") as fh:
     fh.write(json.dumps({"args": args, "cwd": os.getcwd(), "stdin": sys.stdin.read()}) + "\\n")
-state = json.loads((here / "codex.json").read_text(encoding="utf-8"))
+path = here / "codex.json"
+state = json.loads(path.read_text(encoding="utf-8"))
 print("not json", file=sys.stderr)
 if state.get("hang"):
     if state.get("ignore_term"):
@@ -111,13 +110,16 @@ if state.get("code"):
 if not state.get("no_thread"):
     print(json.dumps({"type": "thread.started", "thread_id": "th-1"}))
 print(json.dumps({"type": "turn.started"}))
+if "-o" in args:
+    replies = state.get("replies") or ['{"findings": [], "unverified": []}']
+    Path(args[args.index("-o") + 1]).write_text(replies[0], encoding="utf-8")
+    state["replies"] = replies[1:]
+    path.write_text(json.dumps(state), encoding="utf-8")
 print(json.dumps({"type": "item.completed", "item": {"type": "agent_message"}}))
 print(json.dumps({"type": "turn.completed", "usage": {}}))
 """
 
-REAL_GIT = shutil.which("git")
-
-STATE_KEYS = ("last_request", "snapshot", "pending")
+REQUEST = ("--review-id", "r1", "--round-number", "1")
 
 
 class ResidentCase(unittest.TestCase):
@@ -181,12 +183,6 @@ class ResidentCase(unittest.TestCase):
         path = path or self.record_file
         record = {
             "conversation_id": "aaaa1111",
-            "reviewer_name": "sample@claude:reviewer",
-            "reviewer_address": "addr-1",
-            "thread": 5,
-            "last_request": 16,
-            "snapshot": {"head": "h", "files": {}},
-            "pending": {"head": "p", "files": {}},
             "unknown": "keep",
             **changes,
         }
@@ -231,11 +227,7 @@ class ResidentCase(unittest.TestCase):
         return [call for call in self.calls() if call["args"][0] == first]
 
     def assert_conversation_cleared(self, record):
-        for key in ("conversation_id", *STATE_KEYS):
-            self.assertNotIn(key, record)
-        self.assertEqual(record["reviewer_name"], "sample@claude:reviewer")
-        self.assertEqual(record["reviewer_address"], "addr-1")
-        self.assertEqual(record["thread"], 5)
+        self.assertNotIn("conversation_id", record)
         self.assertEqual(record["unknown"], "keep")
 
 
@@ -252,7 +244,6 @@ class EnsureClaudeTest(ResidentCase):
                 "name": "forge-reviewer-sample",
                 "conversation_id": "aaaa1111",
                 "continued": True,
-                "reviewer_name": "sample@claude:reviewer",
             },
         )
         self.assertEqual(self.calls_of("--bg"), [])
@@ -270,10 +261,7 @@ class EnsureClaudeTest(ResidentCase):
                 self.assertEqual(self.calls_of("--bg"), [])
                 self.assertEqual(
                     self.read_record(),
-                    {
-                        "conversation_id": "aaaa1111",
-                        "reviewer_name": "sample@claude:reviewer",
-                    },
+                    {"conversation_id": "aaaa1111"},
                 )
 
     def test_found_conversation_does_not_inherit_the_state_of_another(self):
@@ -309,16 +297,6 @@ class EnsureClaudeTest(ResidentCase):
         )
         self.assertEqual(call["cwd"], str(self.root))
         message = call["args"][-1]
-        for word in (
-            "sample@claude:reviewer",
-            "addr-1",
-            "whoami",
-            "resume_agent",
-            "register_agent",
-            "unique: true",
-            "forge の review スキル",
-        ):
-            self.assertIn(word, message)
         self.assertNotIn("文書検索のスキル", message)
         record = self.read_record()
         self.assertEqual(record.pop("conversation_id"), "new00001")
@@ -469,7 +447,7 @@ class WaitTest(ResidentCase):
 
 
 class FinishClaudeTest(ResidentCase):
-    def test_stops_its_own_session_and_keeps_name_and_thread(self):
+    def test_stops_its_own_session(self):
         self.install_claude(
             [self.session(), self.session(id="bbbb2222")], stop_statuses=["busy", None]
         )
@@ -519,44 +497,54 @@ class FinishClaudeTest(ResidentCase):
 
 
 class CodexTest(ResidentCase):
-    APPROVAL = 'mcp_servers.crosstalk.default_tools_approval_mode="approve"'
+    RESULT = {
+        "findings": [
+            {
+                "location": ["/p/a.md:1"],
+                "problem": "p",
+                "scenario": "s",
+                "impact": "i",
+                "evidence": "e",
+                "fix": "f",
+            }
+        ],
+        "unverified": [],
+    }
 
     def setUp(self):
         super().setUp()
-        self.message_file = self.root / "signal.md"
-        self.message_file.write_text("合図\n2 行目", encoding="utf-8")
+        self.round = self.root / ".temp/forge/review/r1/1"
+        self.round.mkdir(parents=True)
+        (self.round / "signal.txt").write_text("合図\n2 行目", encoding="utf-8")
 
-    def signal(self):
-        return self.run_cli("signal", "codex", "--message-file", str(self.message_file))
+    def signal(self, *replies, **state):
+        self.install_codex(
+            replies=[r if isinstance(r, str) else json.dumps(r) for r in replies],
+            **state,
+        )
+        self.write_record(self.codex_record_file, conversation_id="th-1")
+        return self.run_cli("signal", "codex", *REQUEST)
 
-    def test_launches_read_only_with_crosstalk_approved(self):
+    def result(self):
+        path = self.round / "review_result.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    def test_launches_read_only(self):
         self.install_codex()
         code, payload = self.run_cli("ensure", "codex")
         self.assertEqual(code, 0)
         self.assertEqual(payload["conversation_id"], "th-1")
         self.assertFalse(payload["continued"])
-        self.assertEqual(payload["reviewer_name"], "sample@codex:reviewer")
         (call,) = self.calls("codex")
         self.assertEqual(
             call["args"][:-1],
-            [
-                "exec",
-                "--json",
-                "--sandbox",
-                "read-only",
-                "-c",
-                self.APPROVAL,
-                "-C",
-                str(self.root),
-            ],
+            ["exec", "--json", "--sandbox", "read-only", "-C", str(self.root)],
         )
         self.assertEqual(call["stdin"], "")
         self.assertIn("文書検索のスキルを使わず", call["args"][-1])
         self.assertEqual(
-            self.read_record(self.codex_record_file),
-            {"conversation_id": "th-1", "reviewer_name": "sample@codex:reviewer"},
+            self.read_record(self.codex_record_file), {"conversation_id": "th-1"}
         )
-
         self.assertTrue(self.run_cli("ensure", "codex")[1]["continued"])
         self.assertEqual(len(self.calls("codex")), 1)
 
@@ -575,62 +563,60 @@ class CodexTest(ResidentCase):
     def test_missing_command_is_reported(self):
         self.write_record(self.codex_record_file)
         self.assertEqual(self.run_cli("ensure", "codex")[0], 1)
-        self.assertEqual(self.signal()[0], 1)
+        self.assertEqual(self.run_cli("signal", "codex", *REQUEST)[0], 1)
 
-    def test_signal_resumes_read_only_with_crosstalk_approved(self):
-        self.install_codex()
-        self.write_record(self.codex_record_file, conversation_id="th-1")
-        self.assertEqual(self.signal()[0], 0)
-        (call,) = self.calls("codex")
-        self.assertEqual(
-            call["args"],
-            [
-                "exec",
-                "resume",
-                "--json",
-                "-c",
-                self.APPROVAL,
-                "-c",
-                'sandbox_mode="read-only"',
-                "th-1",
-                "合図\n2 行目",
-            ],
-        )
-        self.assertEqual((call["cwd"], call["stdin"]), (str(self.root), ""))
-        self.assertTrue(self.message_file.exists())
+    def test_the_last_reply_becomes_the_result(self):
+        for reply in (
+            self.RESULT,
+            "```json\n" + json.dumps(self.RESULT, indent=2) + "\n```\n",
+        ):
+            with self.subTest(reply=reply):
+                (self.round / "review_result.json").unlink(missing_ok=True)
+                (self.bin / "codex.calls").unlink(missing_ok=True)
+                self.assertEqual(self.signal(reply)[0], 0)
+                (found,) = self.result()["findings"]
+                self.assertEqual(found, {**self.RESULT["findings"][0], "finding_id": 1})
+                (call,) = self.calls("codex")
+                self.assertEqual(
+                    call["args"],
+                    [
+                        *("exec", "resume", "--json", "-o"),
+                        str(self.round / "reply.txt"),
+                        *("-c", 'sandbox_mode="read-only"', "th-1"),
+                        "合図\n2 行目",
+                    ],
+                )
+
+    def test_an_incomplete_reply_is_asked_for_once_more(self):
+        code, _ = self.signal("所見はありません", self.RESULT)
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.result()["findings"]), 1)
+        again = self.calls("codex")[1]["args"][-1]
+        self.assertIn("JSON として読めません", again)
+        self.assertIn("レビューはやり直さず", again)
+
+    def test_replies_that_stay_incomplete_are_not_no_findings(self):
+        code, payload = self.signal("x", {"findings": []})
+        self.assertEqual(code, 5)
+        self.assertIn("unverified", payload["errors"][0])
+        self.assertIsNone(self.result())
+        self.assertEqual(len(self.calls("codex")), 2)
+
+    def test_an_unreadable_target_is_recorded(self):
+        self.assertEqual(self.signal({"exit": "target_unreadable"})[0], 0)
+        self.assertEqual(self.result()["exit"], "target_unreadable")
 
     def test_signal_returns_3_when_the_conversation_cannot_continue(self):
-        self.install_codex(code=1)
-        self.assertEqual(self.signal()[0], 3)
-        self.assertEqual(self.calls("codex"), [])
-        self.write_record(self.codex_record_file)
-        code, payload = self.signal()
+        code, payload = self.signal(code=1)
         self.assertEqual(code, 3)
         self.assertIn("codex broke", payload["errors"][0])
-
-    def test_signal_with_an_unreadable_message_file_is_an_error(self):
-        self.install_codex()
-        self.write_record(self.codex_record_file)
-        self.message_file.unlink()
-        self.assertEqual(self.signal()[0], 1)
+        self.codex_record_file.unlink()
+        self.assertEqual(self.run_cli("signal", "codex", *REQUEST)[0], 3)
 
     def test_finish_only_clears_the_record(self):
-        self.write_record(
-            self.codex_record_file, reviewer_name="sample@claude:reviewer"
-        )
+        self.write_record(self.codex_record_file)
         self.assertEqual(self.run_cli("finish", "codex")[0], 0)
         self.assert_conversation_cleared(self.read_record(self.codex_record_file))
-
-
-class StartupMessageTest(ResidentCase):
-    def test_tells_the_reviewer_to_end_its_turn_instead_of_polling(self):
-        """受信を待つ操作を呼び続けると、起動のコマンドが終わらない（Codex の実機で起きた）。"""
-        for backend in resident.BACKENDS:
-            with self.subTest(backend=backend):
-                message = resident.startup_message(self.root, backend, {})
-                self.assertIn("応答を終えてください", message)
-                self.assertIn("wait_for_inbox などの受信を待つ操作を呼ばない", message)
-                self.assertNotIn("待ってください", message)
 
 
 class StopCodexTest(ResidentCase):
@@ -679,42 +665,33 @@ class StopCodexTest(ResidentCase):
 
     def test_stopping_signal_ends_codex_and_its_children(self):
         self.write_record(self.codex_record_file)
-        message = self.root / "signal.md"
-        message.write_text("合図", encoding="utf-8")
+        signal_file = self.root / ".temp/forge/review/r1/1/signal.txt"
+        signal_file.parent.mkdir(parents=True)
+        signal_file.write_text("合図", encoding="utf-8")
         for signum in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
             with self.subTest(signum=signum):
-                self.stop_running(signum, "signal", "--message-file", str(message))
+                self.stop_running(signum, "signal", *REQUEST)
 
     def test_codex_that_ignores_sigterm_is_killed(self):
         self.write_record(self.codex_record_file)
-        message = self.root / "signal.md"
-        message.write_text("合図", encoding="utf-8")
-        self.stop_running(
-            signal.SIGTERM, "signal", "--message-file", str(message), ignore_term=True
-        )
+        signal_file = self.root / ".temp/forge/review/r1/1/signal.txt"
+        signal_file.parent.mkdir(parents=True)
+        signal_file.write_text("合図", encoding="utf-8")
+        self.stop_running(signal.SIGTERM, "signal", *REQUEST, ignore_term=True)
 
     def test_stopping_ensure_ends_codex_and_records_nothing(self):
         self.stop_running(signal.SIGTERM, "ensure")
         self.assertFalse(self.codex_record_file.exists())
 
 
-class NoteAndArgumentsTest(ResidentCase):
-    def test_note_updates_only_the_given_values(self):
-        before = self.write_record()
-        self.assertEqual(self.run_cli("note", "claude", "--address", "addr-2")[0], 0)
-        self.assertEqual(self.read_record(), {**before, "reviewer_address": "addr-2"})
-        self.assertEqual(self.run_cli("note", "claude", "--thread", "9")[0], 0)
-        self.assertEqual(
-            self.read_record(), {**before, "reviewer_address": "addr-2", "thread": 9}
-        )
-
+class ArgumentsTest(ResidentCase):
     def test_invalid_arguments_exit_with_2(self):
         root = ["--project-root", str(self.root)]
         for argv in (
-            ["note", "--backend", "claude", *root],
             ["ensure", "--backend", "claude", *root],
             ["wait", "--backend", "codex", *root],
-            ["signal", "--backend", "claude", "--message-file", "x", *root],
+            ["signal", "--backend", "claude", *REQUEST, *root],
+            ["signal", "--backend", "codex", *root],
             ["finish", "--backend", "agent-review", *root],
         ):
             with self.subTest(argv=argv), redirect_stderr(io.StringIO()):
@@ -727,412 +704,6 @@ class NoteAndArgumentsTest(ResidentCase):
         self.assertEqual(self.run_cli("finish", "claude")[0], 1)
 
 
-class ChangesTest(ResidentCase):
-    UNKNOWN = {"known": False}
-
-    def setUp(self):
-        super().setUp()
-        git = self.bin / "git"
-        git.write_text(f'#!/bin/sh\nexec "{REAL_GIT}" "$@"\n', encoding="utf-8")
-        git.chmod(0o755)
-        # 利用者の git の設定に左右されないようにする
-        patcher = mock.patch.dict(
-            os.environ,
-            {
-                "GIT_CONFIG_GLOBAL": os.devnull,
-                "GIT_CONFIG_NOSYSTEM": "1",
-                "GIT_AUTHOR_NAME": "Test User",
-                "GIT_AUTHOR_EMAIL": "test@example.com",
-                "GIT_COMMITTER_NAME": "Test User",
-                "GIT_COMMITTER_EMAIL": "test@example.com",
-            },
-        )
-        patcher.start()
-        self.addCleanup(patcher.stop)
-        self.init(self.root)
-        for name in ("a.md", "b.md", "docs/c.md"):
-            self.write(name, f"{name}\n")
-        self.commit()
-
-    def git(self, *args, cwd=None):
-        return subprocess.run(
-            ["git", *args], cwd=cwd or self.root, capture_output=True, check=True
-        ).stdout
-
-    def git_id(self, *args):
-        return self.git(*args).decode("ascii").strip()
-
-    def init(self, path):
-        path.mkdir(exist_ok=True)
-        self.git("init", "-b", "main", cwd=path)
-
-    def commit(self, cwd=None):
-        self.git("add", "-A", cwd=cwd)
-        self.git("commit", "--allow-empty", "-m", "c", cwd=cwd)
-
-    def write(self, name, text="new\n"):
-        path = self.root / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-
-    def changes(self, backend="claude"):
-        with redirect_stderr(io.StringIO()):
-            code, payload = self.run_cli("changes", backend)
-        self.assertEqual(code, 0)
-        return payload
-
-    def note(self, number=1):
-        self.assertEqual(self.run_cli("note", "claude", "--request", str(number))[0], 0)
-
-    def send(self):
-        """差を求めて、依頼を送れたことにする。"""
-        self.changes()
-        self.note()
-
-    def assert_changes(self, changed=(), deleted=()):
-        self.assertEqual(
-            self.changes(),
-            {"known": True, "changed": sorted(changed), "deleted": sorted(deleted)},
-        )
-
-    def test_first_request_is_unknown_and_the_state_is_kept_as_pending(self):
-        self.write("a.md")
-        self.assertEqual(self.changes(), self.UNKNOWN)
-        self.assertEqual(
-            self.read_record(),
-            {
-                "pending": {
-                    "head": self.git_id("rev-parse", "HEAD"),
-                    "files": {"a.md": self.git_id("hash-object", "a.md")},
-                }
-            },
-        )
-
-    def test_nothing_changed(self):
-        self.send()
-        self.assert_changes()
-
-    def test_codex_uses_its_own_record(self):
-        self.assertEqual(self.changes("codex"), self.UNKNOWN)
-        self.assertEqual(self.run_cli("note", "codex", "--request", "3")[0], 0)
-        self.write("a.md")
-        self.assertEqual(self.changes("codex")["changed"], ["a.md"])
-        self.assertFalse(self.record_file.exists())
-
-    def test_changes_across_commits(self):
-        self.write("a.md", "first\n")
-        self.send()
-        self.commit()
-        # commit しただけで、中身は変わらない
-        self.assert_changes()
-        self.write("a.md", "second\n")
-        self.write("b.md", "second\n")
-        self.commit()
-        self.assert_changes(["a.md", "b.md"])
-        self.write("a.md", "first\n")
-        self.assert_changes(["b.md"])
-
-    def test_untracked_staged_and_deleted_files(self):
-        self.send()
-        self.write("new/untracked.md")
-        self.write("staged.md")
-        self.write("b.md")
-        self.git("add", "staged.md", "b.md")
-        (self.root / "a.md").unlink()
-        self.git("rm", "docs/c.md")
-        expected = (
-            ["new/untracked.md", "staged.md", "b.md"],
-            ["a.md", "docs/c.md"],
-        )
-        self.assert_changes(*expected)
-        self.commit()
-        self.assert_changes(*expected)
-        self.send()
-        self.assert_changes()
-
-    def test_deleted_file_is_reported_again_only_when_it_returns(self):
-        (self.root / "a.md").unlink()
-        self.send()
-        self.assert_changes()
-        self.write("a.md", "a.md\n")
-        self.assert_changes(["a.md"])
-
-    def test_untracked_file_that_disappears_is_deleted(self):
-        self.write("draft.md")
-        self.send()
-        (self.root / "draft.md").unlink()
-        self.assert_changes(deleted=["draft.md"])
-
-    def test_staged_file_that_is_gone_is_not_a_change(self):
-        self.send()
-        self.write("draft.md")
-        self.git("add", "draft.md")
-        (self.root / "draft.md").unlink()
-        self.assert_changes()
-
-    def test_reverted_changes_are_not_listed(self):
-        self.send()
-        self.write("a.md")
-        self.write("a.md", "a.md\n")
-        self.assert_changes()
-        # 控えた時点で変わっていたものを commit の内容に戻せば、変わっている
-        self.write("a.md")
-        self.send()
-        self.write("a.md", "a.md\n")
-        self.assert_changes(["a.md"])
-
-    def test_file_removed_only_from_the_index_is_not_a_change(self):
-        self.send()
-        self.git("rm", "--cached", "a.md")
-        self.assert_changes()
-
-    def test_missing_commit_is_unknown_but_the_state_is_kept(self):
-        self.send()
-        record = self.read_record()
-        record["snapshot"]["head"] = "0" * 40
-        self.write_record(**record)
-        self.assertEqual(self.changes(), self.UNKNOWN)
-        self.assertEqual(
-            self.read_record()["pending"]["head"], self.git_id("rev-parse", "HEAD")
-        )
-        self.note()
-        self.assert_changes()
-
-    def test_malformed_snapshot_is_unknown(self):
-        head = self.git_id("rev-parse", "HEAD")
-        for snapshot in (
-            None,
-            [],
-            {},
-            {"head": "HEAD", "files": {}},
-            {"head": head},
-            {"head": head, "files": {"a.md": 1}},
-        ):
-            with self.subTest(snapshot=snapshot):
-                self.write_record(snapshot=snapshot)
-                self.assertEqual(self.changes(), self.UNKNOWN)
-                self.assertEqual(self.read_record()["pending"]["head"], head)
-
-    def test_change_between_changes_and_note_appears_next_time(self):
-        self.send()
-        self.write("a.md", "first\n")
-        self.assert_changes(["a.md"])
-        self.write("a.md", "second\n")
-        self.write("b.md")
-        self.note()
-        self.assert_changes(["a.md", "b.md"])
-
-    def test_snapshot_is_kept_when_the_request_was_not_sent(self):
-        self.send()
-        snapshot = self.read_record()["snapshot"]
-        self.write("a.md")
-        self.assert_changes(["a.md"])
-        self.assertEqual(self.read_record()["snapshot"], snapshot)
-        self.assert_changes(["a.md"])
-
-    def test_note_request_confirms_the_pending_state(self):
-        before = self.write_record()
-        code, _ = self.run_cli("note", "claude", "--request", "17", "--thread", "9")
-        self.assertEqual(code, 0)
-        self.assertEqual(
-            self.read_record(),
-            {
-                **before,
-                "thread": 9,
-                "last_request": 17,
-                "snapshot": before["pending"],
-                "pending": None,
-            },
-        )
-
-    def test_note_request_without_a_pending_state_drops_the_snapshot(self):
-        self.send()
-        self.note(2)
-        self.assertEqual(self.read_record(), {"last_request": 2, "pending": None})
-        self.assertEqual(self.changes(), self.UNKNOWN)
-
-    def test_new_conversation_makes_the_changes_unknown(self):
-        self.install_claude([self.session()])
-        self.send()
-        self.assertEqual(self.ensure_claude()[0], 0)
-        self.assertNotIn("snapshot", self.read_record())
-        self.assertEqual(self.changes(), self.UNKNOWN)
-
-    def test_writes_nothing_to_git(self):
-        def contents():
-            return {
-                path: (path.stat().st_mtime_ns, path.read_bytes())
-                for path in (self.root / ".git").rglob("*")
-                if path.is_file()
-            }
-
-        self.send()
-        self.write("a.md")
-        self.write("untracked.md")
-        (self.root / "link").symlink_to("a.md")
-        # 中身は同じで時刻だけが違うと、git status は index を書き直そうとする
-        os.utime(self.root / "b.md", (1, 1))
-        before = contents()
-        self.assert_changes(["a.md", "link", "untracked.md"])
-        self.note()
-        self.assertEqual(contents(), before)
-
-    def test_special_names(self):
-        names = [
-            "with space.md",
-            "  lead.md",
-            "日本語.md",
-            "*.md",
-            "[a].md",
-            ":(top)x.md",
-            "-w",
-            '"quote".md',
-            "back\\slash.md",
-            "line\nbreak.md",
-        ]
-        self.send()
-        for name in names:
-            self.write(name)
-        self.assert_changes(names)
-        self.commit()
-        self.assert_changes(names)
-
-    def test_many_files_are_hashed_in_batches(self):
-        self.send()
-        names = [f"many/{number}.md" for number in range(7)]
-        for name in names:
-            self.write(name, name)
-        with mock.patch.object(resident, "PATHS_PER_CALL", 3):
-            self.assert_changes(names)
-        self.assertEqual(
-            self.read_record()["pending"]["files"],
-            {name: self.git_id("hash-object", name) for name in names},
-        )
-
-    def test_work_area_and_ignored_files_are_excluded(self):
-        self.write(".gitignore", "ignored.md\n")
-        self.write(".temp/committed.md")
-        self.commit()
-        self.send()
-        self.write("ignored.md")
-        self.write(".temp/committed.md", "changed\n")
-        self.write(".temp/untracked.md")
-        self.write(".temporary/kept.md")
-        self.write("docs/.temp/kept.md")
-        expected = [".temporary/kept.md", "docs/.temp/kept.md"]
-        self.assert_changes(expected)
-        self.commit()
-        self.assert_changes(expected)
-
-    def test_rename_is_a_deletion_and_an_addition(self):
-        self.send()
-        self.git("mv", "a.md", "renamed.md")
-        self.assert_changes(["renamed.md"], ["a.md"])
-        self.commit()
-        self.assert_changes(["renamed.md"], ["a.md"])
-
-    def test_symlink_is_compared_by_its_target_text(self):
-        link = self.root / "link"
-        link.symlink_to("missing-1")
-        self.send()
-        self.commit()
-        self.assert_changes()
-        link.unlink()
-        link.symlink_to("missing-2")
-        self.assert_changes(["link"])
-        link.unlink()
-        link.symlink_to("a.md")
-        self.send()
-        self.write("a.md")
-        self.assert_changes(["a.md"])
-
-    def test_directory_replaced_by_a_symlink(self):
-        self.send()
-        (self.root / "docs").rename(self.root / "moved")
-        (self.root / "docs").symlink_to("moved")
-        self.assert_changes(["docs", "moved/c.md"], ["docs/c.md"])
-
-    def test_file_replaced_by_a_directory(self):
-        self.send()
-        (self.root / "a.md").unlink()
-        self.write("a.md/inner.md")
-        self.assert_changes(["a.md/inner.md"], ["a.md"])
-
-    def test_nested_repository_is_always_changed_until_it_is_gone(self):
-        nested = self.root / "nested"
-        self.init(nested)
-        self.write("nested/x.md")
-        self.commit(cwd=nested)
-        self.send()
-        self.assertEqual(self.read_record()["snapshot"]["files"], {"nested": None})
-        self.assert_changes(["nested"])
-        shutil.rmtree(nested)
-        self.assert_changes(deleted=["nested"])
-        self.send()
-        self.assert_changes()
-
-    def test_submodule_with_changes_is_always_changed(self):
-        sub = self.root / "sub"
-        self.init(sub)
-        self.write("sub/x.md")
-        self.commit(cwd=sub)
-        self.commit()  # 入れ子のリポジトリが、サブモジュールとして commit に入る
-        self.send()
-        self.assert_changes()
-        self.write("sub/x.md", "dirty\n")
-        self.send()
-        self.assert_changes(["sub"])
-        shutil.rmtree(sub)
-        self.assert_changes(deleted=["sub"])
-
-    def assert_state_unavailable(self):
-        """今の状態を求められないとき、分からないと返し、控えは残す。"""
-        before = self.write_record()
-        self.assertEqual(self.changes(), self.UNKNOWN)
-        self.assertEqual(self.read_record(), {**before, "pending": None})
-
-    def test_outside_a_git_repository(self):
-        shutil.rmtree(self.root / ".git")
-        self.assert_state_unavailable()
-
-    def test_repository_without_a_commit(self):
-        shutil.rmtree(self.root / ".git")
-        self.init(self.root)
-        self.assert_state_unavailable()
-
-    def test_project_root_below_the_top_of_the_work_tree(self):
-        self.root = self.root / "docs"
-        self.record_file = self.root / ".temp/forge/review/resident_claude.json"
-        self.assert_state_unavailable()
-
-    def test_missing_git_command(self):
-        (self.bin / "git").unlink()
-        self.assert_state_unavailable()
-
-    @unittest.skipIf(os.geteuid() == 0, "root は、読めないファイルを作れない")
-    def test_unreadable_file(self):
-        self.write("secret.md")
-        (self.root / "secret.md").chmod(0)
-        self.assert_state_unavailable()
-
-    def test_path_that_is_not_utf8(self):
-        # ファイルシステムが受け付けないことがあるので、git の出力を差し替える
-        real = resident.run_git
-
-        def fake(root, *args, **options):
-            if args[0] == "status":
-                return b"?? \xff.md\0"
-            return real(root, *args, **options)
-
-        with mock.patch.object(resident, "run_git", fake):
-            self.assert_state_unavailable()
-
-    def test_record_that_cannot_be_written_is_an_error(self):
-        self.write(".temp", "file\n")
-        with redirect_stderr(io.StringIO()):
-            self.assertEqual(self.run_cli("changes", "claude")[0], 1)
-
-
 class SourceTest(unittest.TestCase):
     def test_imports_only_the_standard_library_and_the_common_script(self):
         modules = set()
@@ -1142,7 +713,10 @@ class SourceTest(unittest.TestCase):
             elif isinstance(node, ast.ImportFrom):
                 self.assertEqual(node.level, 0)
                 modules.add(node.module.split(".")[0])
-        self.assertEqual(modules - set(sys.stdlib_module_names), {"review_common"})
+        self.assertEqual(
+            modules - set(sys.stdlib_module_names),
+            {"review_common", "reviewer_abort", "reviewer_finish"},
+        )
 
 
 if __name__ == "__main__":

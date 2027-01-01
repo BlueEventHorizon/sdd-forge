@@ -9,14 +9,12 @@
 
 ## 準備
 
-どちらの AI でも、[CrossTalk](https://github.com/BlueEventHorizon/crosstalk-mcp)（MCP サーバー）が要る。導入と登録の手順は、CrossTalk の README を参照。登録する MCP サーバーの名前は `crosstalk` にする。
+使う AI のコマンドが要る。
 
-| 使う AI     | CrossTalk を登録する先 | 使えることが要るコマンド |
-| ----------- | ---------------------- | ------------------------ |
-| Claude Code | Claude Code            | `claude`                 |
-| Codex       | Claude Code と Codex   | `codex`                  |
-
-Codex を選ぶときも Claude Code に登録するのは、依頼する側が Claude Code だからである。
+| 使う AI     | コマンド                          |
+| ----------- | --------------------------------- |
+| Claude Code | `claude`                          |
+| Codex       | `codex`（ログインを済ませておく） |
 
 ## 選び方
 

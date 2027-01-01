@@ -9,14 +9,12 @@
 
 ## Setup
 
-Both need [CrossTalk](https://github.com/BlueEventHorizon/crosstalk-mcp), an MCP server. For how to install and register it, see the CrossTalk README. Register the MCP server under the name `crosstalk`.
+The command of the AI you use must be available.
 
-| AI          | Register CrossTalk with | Command that must be available |
-| ----------- | ----------------------- | ------------------------------ |
-| Claude Code | Claude Code             | `claude`                       |
-| Codex       | Claude Code and Codex   | `codex`                        |
-
-Codex also needs the Claude Code registration because Claude Code is the side that sends the request.
+| AI          | Command                     |
+| ----------- | --------------------------- |
+| Claude Code | `claude`                    |
+| Codex       | `codex` (log in beforehand) |
 
 ## How to Choose
 

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1585cw3yt8pa",
-  "indexed_hash": "4f6b365fcf4b9b28609c05070f2c53c10ac8c33f3fb2ef5e9e6488154dea9190",
+  "indexed_hash": "9db26e7f379bddeb0e8879bc29af2f72de3d9b02906c3a69d51a25fee6d52596",
   "last_check": {
     "result": "success"
   },
@@ -131,12 +131,6 @@
       "section_id": "DLID-fpja9extqv6d"
     },
     {
-      "content_hash": "582e1ca66acbe350b7978452050d7d312b6a3d73959a36b9180a8db9064cba2f",
-      "heading": "3. フェーズ詳細",
-      "position": 4,
-      "section_id": "DLID-ak08wk3hkraz"
-    },
-    {
       "content_hash": "59353443c68d5a6e8ea3fb59aeea2cd48c6016ed72e86c9a6944d93df7b0e5ee",
       "heading": "タスクは Agent 実行単位で分割 [MANDATORY]",
       "position": 13,
@@ -149,19 +143,13 @@
       "section_id": "DLID-6haar131n8qv"
     },
     {
-      "content_hash": "5ebcf03f25e298c103be8c604e03890c051173e50e7939ac48e96b34e88c65bc",
+      "content_hash": "a41684fb7c93d2857d22f6b98b55108ccc22ae68e939ccf768fbe6240c480413",
       "heading": "DES-019 forge 計画書作成ワークフロー 設計書",
       "position": 0,
       "section_id": "DLID-5jfwvf0xktz2"
     },
     {
-      "content_hash": "5ee047326b3ef46b4d8c5e11a46c865ce062d3c6cb136af9ade069b3077e9229",
-      "heading": "2. フローチャート",
-      "position": 3,
-      "section_id": "DLID-yk1afykxtqtw"
-    },
-    {
-      "content_hash": "80b13f0c4957b902c36aa89df0d195b2256ce975f780dd299e3ac8563a47ccfd",
+      "content_hash": "a4b1a746bf2e44862718676da76cd95fcee71b6dea7330a20b705caaabdd085f",
       "heading": "Phase 4: 計画書の作成・更新",
       "position": 9,
       "section_id": "DLID-9gebcqqx39a4"
@@ -203,6 +191,12 @@
       "section_id": "DLID-hj1350cj4mab"
     },
     {
+      "content_hash": "e7c5b4c8cfe3a42357689d20fbdf057fd20c7e8b38c6bc70642873946636df77",
+      "heading": "3. フェーズ詳細",
+      "position": 4,
+      "section_id": "DLID-ak08wk3hkraz"
+    },
+    {
       "content_hash": "f03247cc8739c3413762fb6ab76f15bc3b2d4b514e04ae5c557473bebf56bd45",
       "heading": "4. 設計原則",
       "position": 12,
@@ -213,6 +207,12 @@
       "heading": "5. 次ステップの案内",
       "position": 16,
       "section_id": "DLID-5w7dw564h4ar"
+    },
+    {
+      "content_hash": "fc4cdf6b64ae4325157a54ed7f2819767e07be265686849bcac480c80aa8adc3",
+      "heading": "2. フローチャート",
+      "position": 3,
+      "section_id": "DLID-yk1afykxtqtw"
     }
   ]
 }

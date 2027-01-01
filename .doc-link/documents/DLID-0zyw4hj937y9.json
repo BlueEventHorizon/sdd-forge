@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-0zyw4hj937y9",
-  "indexed_hash": "27abc2e6555cdf2e4baf1dc8bebaae308b7dc97c1be302fd4baee5d8f680a85f",
+  "indexed_hash": "06257386944dace1ff325c823c789cd0470fb8fe278ef78b709615b1c449847a",
   "last_check": {
     "result": "success"
   },
@@ -450,16 +450,16 @@
       "section_id": "DLID-m1g06w2rhhgp"
     },
     {
-      "content_hash": "83d9dfafccc60b8b0958761984ac3866654cd4983dc9ddef165e8014e27a7735",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-e7ps4egzqzbe"
-    },
-    {
-      "content_hash": "eaecae412ab36614dbae10ad34d6ac2f57bcd2a602018dbdd6892bdd12d2064e",
+      "content_hash": "9dbde31e0210f45556ff8e0c7e9ad8508860b5c2601db5f69364e974a31e200b",
       "heading": "design レビュー基準",
       "position": 0,
       "section_id": "DLID-nn6q8w6wjj17"
+    },
+    {
+      "content_hash": "fc4dde3801a8dc35a08f858a21853eee1d6580b4e7eadcd872cd31770ff203cf",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-e7ps4egzqzbe"
     }
   ]
 }

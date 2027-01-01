@@ -119,17 +119,21 @@ forge スキル一覧を表示し、選択したスキルの引数をガイド�
 ```
 利用可能な forge スキル:
 
-  review              : コード・文書をレビュー。重大度 🔴🟡🟢 で分類
-  consult             : 利用者との対話。分かりやすく伝えて判断を得る。論点ごとに要旨と推奨案
-  start-requirements  : 要件定義書の作成。3モード対応
-  start-design        : 設計書の作成。レビュー+自動修正→commit
-  start-plan          : 計画書の作成。レビュー+自動修正→commit
-  start-implement     : 計画書から実装・レビュー・計画更新
-  start-uxui-design    : デザイントークン・UI 視覚仕様を創造
+  review                           : コード・文書を別の AI に見せ、所見を確かめて直す
+  consult                          : 利用者との対話。分かりやすく伝えて判断を得る。論点ごとに要旨と推奨案
+  start-requirements               : 要件定義書の作成。3モード対応
+  start-design                     : 設計書の作成。レビュー+自動修正→commit
+  start-plan                       : 計画書の作成。レビュー+自動修正→commit
+  start-implement                  : 計画書から実装・レビュー・計画更新
+  start-uxui-design                : デザイントークン・UI 視覚仕様を創造
   create-requirements-from-plan-mode: plan mode の Markdown plan から要件定義書を作成
-  merge-specs          : 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消
-  setup-doc-structure : .doc_structure.yaml を対話的に生成
-  setup-version-config: .version-config.yaml を対話的に生成
-  update-version      : バージョンを一括更新。CHANGELOG 自動反映
-  query-forge-rules   : forge 内蔵知識ベースを ToC 検索
+  merge-specs                      : 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消
+  onboarding                       : forge の基盤文書を読み、規範ブロックを CLAUDE.md へ転記（承認のうえ）
+  query-db-rules                   : プロジェクトのルール文書を検索
+  query-db-specs                   : プロジェクトの仕様文書を検索
+  update-db-rules                  : ルール文書の索引を更新
+  update-db-specs                  : 仕様文書の索引を更新
+  setup-doc-structure              : .doc_structure.yaml を対話的に生成
+  setup-version-config             : .version-config.yaml を対話的に生成
+  update-version                   : バージョンを一括更新。CHANGELOG 自動反映
 ```

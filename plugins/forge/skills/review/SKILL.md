@@ -129,7 +129,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resident_reviewer.py" changes --ba
 
 `${CLAUDE_SKILL_DIR}/docs/request_guide.md` を Read し、その型で依頼を書く。規範や関連する文書を、依頼のために検索しない。探すのはレビュアーである。
 
-1. CrossTalk が送信の確認の画面を出すことがあると、利用者に知らせる
+1. CrossTalk が送信の確認の画面を出すことがあることと、5 分以内に承認しないと送られないことを、利用者に知らせる
 2. `list_threads` で、相手がこのレビュアーの、終了していないスレッドを探す。あれば `send_message`、無ければ `create_thread` で送る
 3. `sent` が偽なら、送られていない。合図を出さず、依頼が送られていないことを示して止まる
 4. 送れたかが分からないときは、`read_thread` で確かめてから、送り直すかを決める

@@ -320,7 +320,7 @@
       "task_id": "TASK-008",
       "title": "開発の規則と内蔵文書を、常駐レビュアーに合わせて直す",
       "priority": 60,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-aqz28v"
       ],
@@ -361,7 +361,7 @@
       "task_id": "TASK-009",
       "title": "利用者向けの文書と手動テストの手順を直し、両方の AI で通しの確認をする",
       "priority": 58,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-aqz28v",
         "dl-16haqf"

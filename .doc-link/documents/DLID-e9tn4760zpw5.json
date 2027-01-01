@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-e9tn4760zpw5",
-  "indexed_hash": "2c2844e1e1ca9493ce157dfcf76715345a1060efa93078cb9b1d4304c0f59743",
+  "indexed_hash": "00a7ab49d192c745f1a8520365f199a823a8d9684284a9a4fe135b288f2f65eb",
   "last_check": {
     "result": "success"
   },
@@ -145,19 +145,19 @@
       "section_id": "DLID-h91yy7cte039"
     },
     {
-      "content_hash": "30d46290be0dfa3b77962622c0ec570e516a792b4aac27ec3cb9bab907e35d8c",
-      "heading": "uxui レビュー基準",
-      "position": 0,
-      "section_id": "DLID-j336y8qdsy3k"
-    },
-    {
       "content_hash": "4af8f873cc0bfd2ef4f2b973c11e8acf9002cf2c869cb9d5eac047d5f7d48b45",
       "heading": "2. チェック順",
       "position": 2,
       "section_id": "DLID-vymdmf5grfz6"
     },
     {
-      "content_hash": "d4776197bab76cb49be4158dee77308c54885ea0dad8e1e94d9e230e30c941c1",
+      "content_hash": "8595a77fd3c88f31dca8bbfdcb5dbb2b78c124d99195b09c83a68fd14ba81972",
+      "heading": "uxui レビュー基準",
+      "position": 0,
+      "section_id": "DLID-j336y8qdsy3k"
+    },
+    {
+      "content_hash": "dd28219cfc73de2b580be8ec4d1ceaaf4a92cc9c8f3ef7f782e750328d607039",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-9vhfq2kspkkw"

@@ -1,33 +1,33 @@
 {
-  "applied_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
-  "content_hash": "eb4e2d5fcd69a386673a0746f3294a5f61706c7058b9146efee5b1475a19820b",
+  "applied_hash": "6829d11eb89bb594dc97d228668165d14d094eed694de3efe245d65bab46f9ac",
+  "content_hash": "6829d11eb89bb594dc97d228668165d14d094eed694de3efe245d65bab46f9ac",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
     "code レビュー基準",
     "コードレビュー",
-    "review_priorities_spec.md",
     "重大度カタログ",
-    "SSOT参照",
+    "severity",
+    "委譲先 principles",
     "query-db-rules",
-    "アンチパターン",
     "矛盾・齟齬",
     "不要な複雑化",
-    "fix_confident"
+    "アンチパターン",
+    "判定ルール"
   ],
-  "purpose": "コードレビューで照合する委譲先文書の一覧と優先順位、チェック順、所見の判定ルールを定める code レビュー基準",
+  "purpose": "コードレビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるレビュー基準。",
   "summary": [
-    "重大度判定とグレーゾーン許容範囲は委譲先 principles が持ち、本ファイルは判断を持たない",
-    "P1 の照合先は query-db-rules で解決するプロジェクト固有規約、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md、strategy_principles_spec.md で、複数文書間はプロジェクト固有を内蔵より優先する",
-    "P1 ルール合致では、新しく作るファイル・クラス・関数について同じ役割の実装が現行のコードに無いかも探す",
-    "P2 は設計書と target ファイル間の相反記述の突合で、不足・欠落は対象外",
-    "P3 は、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する不要な複雑化の判定",
-    "所見は valid か invalid で評価し、人間の判断が要る場合は valid として confidence と fix_confident を低い側で述べる"
+    "SoT は review_priorities_spec.md で、本ファイルは判断を持たず、severity は委譲先 principles の重大度カタログから取得する",
+    "P1 の委譲先として、query-db-rules で解決するプロジェクト固有の規約、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md、strategy_principles_spec.md を挙げる",
+    "複数の SoT 間の優先順位は「プロジェクト固有 > 内蔵」とし、委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
+    "P1 では対象コードを規約・設計書と照合し、新しく作るファイル・クラス・関数は同じ役割の実装が既にないかを探す",
+    "P2 は設計書と target ファイル間の相反記述を突き合わせ、不足・欠落は対象外とする",
+    "P3 はより少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する",
+    "判定ルールとして、規範違反、規定の無い実在の問題、false positive やグレーゾーン許容範囲内、判断が難しい指摘それぞれの扱いを定める"
   ],
   "tasks": [
-    "実装コードのレビュー",
-    "コードレビューの所見の妥当性と severity の判定",
-    "コードと関連設計書の矛盾の検出",
-    "同じ役割の実装の重複や不要な複雑化の確認"
+    "コードレビューを実施するとき",
+    "コードレビューで参照する規範文書とその順序を確認するとき",
+    "コードレビューの指摘を直すか利用者に示すか退けるかを判定するとき"
   ],
   "title": "code レビュー基準"
 }

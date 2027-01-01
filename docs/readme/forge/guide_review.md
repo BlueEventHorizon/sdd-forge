@@ -1,317 +1,181 @@
 # Review Guide
 
-Request a review of your code and documents; whatever runs the skill drives the evaluation, fixing, re-request, and completion decisions.
+Have another AI (the resident reviewer) look at your code, design documents, requirements, plans, and UI specs, then fix what it finds.
 
-**What you hand over** is the review target plus the perspectives that apply to it (the plugin-bundled criteria and your project's own rules and specifications). **What comes back** are the findings the reviewer wrote (location, body) and the evaluator's independent assessment of them (validity, severity, confidence).
+Findings are **observations, not instructions**. The AI running `/forge:review` checks each finding against the actual files and confirms that the problem is real before fixing it. The requesting side decides what to accept and what to reject; the reviewer does not.
 
-Findings are **observations, not instructions**. The requesting side decides what to take and what to drop; the reviewer holds no authority over that. Review quality therefore depends not on _who_ reviewed, but on **whether the input you handed over was right**.
+## Prerequisites
 
-The subject that actually performs the review is swappable (see "Review backends"). The criteria documents, the structure of the request and the results, the gating, and the fix-safety checks are the same whichever subject you pick.
+- **CrossTalk**: an MCP server that lets AIs exchange messages. It carries the requests and the findings. For installation, see the [CrossTalk README](https://github.com/BlueEventHorizon/crosstalk-mcp). Register it with the Claude Code that runs `/forge:review` and with the AI you use as the reviewer
+- **The reviewer AI's command**: `claude` for Claude Code, `codex` for Codex
+
+Skills that run `/forge:review` when they finish, such as `/forge:start-design`, need the same setup.
+
+Run `/forge:review` in a regular session with a screen. It does not work in a background session (`claude --bg`): such a session cannot edit files in the working tree, so the review stops partway.
+
+If something is missing, the skill tells you what and stops. It never carries on with a different AI.
 
 ## review
 
-```
-/forge:review [--diff | --branch | --files a.md,b.py,... | --dirs d1/,d2/,...] [--interactive | --auto] [--focus "<emphasis>"] [--scope "<target completeness>"] [--project-rules a.md,b.md] [--project-specs c.md] [--backend <name>]
+```text
+/forge:review [--diff | --branch | --files a.md,b.py,... | --dirs d1/,d2/,...] [--interactive | --auto] [--focus "<emphasis>"] [--scope "<goal and deliberate omissions>"] [--include-minor] [--project-rules <identifier>,...] [--project-specs <identifier>,...] [--backend claude|codex]
 ```
 
-| Argument          | Description                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `--diff`          | Uncommitted changes on the current branch (default)                                                                            |
-| `--branch`        | All changes since the base-branch divergence point                                                                             |
-| `--files`         | Explicit comma-separated file list                                                                                             |
-| `--dirs`          | Everything under the given directories (comma-separated; see below)                                                            |
-| `--interactive`   | Default. Nothing is fixed without asking; findings are presented one at a time. Accepted ones are fixed regardless of severity |
-| `--auto`          | **Fixes only what it is sure about; anything it is unsure about is presented for you to decide**                               |
-| `--focus`         | What to pay extra attention to this time (free text, optional)                                                                 |
-| `--scope`         | How complete this change is meant to be, plus deliberate omissions (multi-line, optional; see below)                           |
-| `--project-rules` | Rule documents to hand to the reviewer (comma-separated, optional; see below)                                                  |
-| `--project-specs` | Specification documents to hand to the reviewer (comma-separated, optional; see below)                                         |
-| `--backend`       | Which subject actually performs the review (optional; see "Review backends")                                                   |
+| Argument          | Description                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `--diff`          | Uncommitted changes, including new untracked files (default)                                        |
+| `--branch`        | Every change since the branch split from its base. You confirm the base before the review starts    |
+| `--files`         | The files you name (comma-separated)                                                                |
+| `--dirs`          | Everything under the directories you name (comma-separated)                                         |
+| `--interactive`   | Asks you about every finding that can be fixed (default)                                            |
+| `--auto`          | Fixes findings without asking when it is sure of the fix, and asks you about the rest               |
+| `--focus`         | What to pay extra attention to (free text)                                                          |
+| `--scope`         | How far this change is meant to go, and what was left out on purpose (free text, multiple lines OK) |
+| `--include-minor` | Returns minor problems in addition to critical findings                                             |
+| `--project-rules` | Document-search identifiers of rules to point the reviewer to (comma-separated)                     |
+| `--project-specs` | Document-search identifiers of specifications to point the reviewer to (comma-separated)            |
+| `--backend`       | The AI to use as the reviewer: `claude` or `codex`                                                  |
 
-> **There is no engine axis (`--codex` / `--claude`).** The performing subject is selected only via `--backend`. Passing these legacy flags logs a warning and continues with the default behavior (so existing callers migrated from the legacy pipeline keep working). **`--codex` is never reinterpreted as `--backend codex`.**
+Choose only one target (`--diff`, `--branch`, `--files`, or `--dirs`). Naming two or more is an error.
+
+`--codex` and `--claude` are not arguments; they are ignored with a warning. Use `--backend` to choose the AI.
 
 ### Examples
 
-The user types one of these to start:
-
 ```bash
-/forge:review                                             # Uncommitted diff (default)
-/forge:review --branch --auto                             # All branch changes, auto-fix critical+major
-/forge:review --files src/foo.py,src/bar.py --auto         # Explicit files
-/forge:review --files docs/specs/login_req.md              # Requirement doc
-/forge:review --files specs/login/design.md                # Design doc
-/forge:review --dirs docs/specs/forge/design/              # Every design doc under a directory
-/forge:review --files src/a.py --scope "Creating a.py only"  # State the target completeness of a staged change
+/forge:review                                                # Uncommitted changes
+/forge:review --branch --auto                                # The whole branch; fix without asking when sure
+/forge:review --files src/foo.py,src/bar.py --auto           # Specific files
+/forge:review --dirs docs/specs/foo/design/                  # Everything under a directory
+/forge:review --files docs/specs/foo/design/foo_design.md --include-minor  # Minor problems too
+/forge:review --branch --backend codex                       # Use Codex just this once
 ```
 
-### Directory scope (`--dirs`)
+### What Comes Back
 
-When documents are organized by directory (`docs/specs/*/design/` and the like), you can review a whole directory at once.
+By default, **only critical findings** come back. A finding is critical if leaving it alone causes one of these kinds of harm:
+
+- It leads to a wrong implementation or decision
+- Something breaks in normal use
+- Data is lost
+- Information leaks
+- A requirement is not met
+
+Zero findings is a valid result. Problems that testing or running the code would naturally expose and fix, and problems that are both unlikely and reversible, are not returned. With `--include-minor`, these come back as minor problems, marked separately from the critical ones. Matters of taste are never returned.
+
+### `--interactive` and `--auto`
+
+Whether a finding is fixed without asking depends on how sure the skill is of the fix.
+
+| Result of checking the finding against the files               | `--interactive`          | `--auto`                 |
+| -------------------------------------------------------------- | ------------------------ | ------------------------ |
+| Real, and the fix is certain                                   | Asks you                 | Fixes without asking     |
+| Real, but the fix is uncertain                                 | Asks you                 | Asks you                 |
+| The rule or spec itself is wrong, or the location is not known | Asks you                 | Asks you                 |
+| Not real                                                       | Rejects it with a reason | Rejects it with a reason |
+
+- If the skill cannot tell whether a finding is real, it goes back to the reviewer. If that does not settle it, it asks you
+- `--auto` may still ask you questions, so it does not guarantee an unattended run
+- You are asked about one finding at a time and can stop partway. The skill then fixes what you accepted, reports the rest, and ends
+
+### Reviewing Directories (`--dirs`)
 
 ```bash
-/forge:review --dirs docs/specs/forge/design/
-/forge:review --dirs docs/specs/forge/requirements/,docs/specs/review/requirements/
+/forge:review --dirs docs/specs/foo/design/,docs/specs/foo/requirements/
 ```
 
-- **You do not specify a type.** The type (and therefore which review criteria apply) is determined by the reviewer for each target.
-- **The reviewer receives the directories as given.** forge does not expand them into a file list. Expansion would turn any enumeration gap into a silent gap in review coverage; the reviewer determines the scope itself.
-- Enumeration for the internal allowlist respects `.gitignore`, and untracked new documents are included.
-- It is a target axis, so it cannot be combined with `--diff` / `--branch` / `--files` (specifying two is an error).
-- If a directory does not exist, or contains no reviewable files, the request is not published.
+- forge lists the files under the directories and hands that list to the reviewer. If the reviewer leaves files unread, the skill asks it to read the rest or tells you in the final report
+- Files excluded by `.gitignore` are left out. New untracked files are included
+- If a directory does not exist or contains no files to review, the skill stops without sending a request
 
 ### Emphasis (`--focus`)
 
-Pass "please pay extra attention to X this time" as free text. Stating it conversationally works the same way — the skill interprets the intent even without the flag:
-
 ```bash
-/forge:review --branch --focus "cross-document reference links written in the documents"
+/forge:review --branch --focus "references to other documents"
 ```
 
-Emphasis **does not replace the built-in criteria**. The review defined by the criteria and normative documents the reviewer reads for each target type still runs in full; the emphasis is added on top. It is not a way to narrow the review down to a single concern.
+You can also just say it in the conversation, for example "look closely at the reference links". Emphasis is **added** to the normal review; it does not narrow what the reviewer looks at.
 
-Emphasis also never raises severity. Findings that answer the emphasis are still rated 🔴 / 🟡 / 🟢 by the severity catalog in the normative documents.
+### Goal (`--scope`)
 
-> **Permanent perspectives live in the criteria.** Cross-document reference links (notation and dead links) are checked in design / requirement / plan / generic / uxui reviews without any `--focus`, because `document_style_guide.md` §5 is a P1 delegate of those criteria. `--focus` adjusts emphasis; it is not the only way to introduce a perspective. If a perspective should always be checked, fix the criteria instead.
-
-### Target completeness (`--scope`)
-
-Tells the reviewer how complete this change is meant to be, and which items were deliberately left out. Multiple lines are allowed:
+Tells the reviewer how far this change is meant to go and what you left out on purpose.
 
 ```bash
-/forge:review --files src/fm_to_pending.py --scope "Creating fm_to_pending.py and its tests only.
+/forge:review --files src/foo.py --scope "Create foo.py and its tests.
 
-The following are out of scope for this change.
+Not part of this change:
 
-- Adding _meta.extracted_by — TASK-011 (split off because the writer and the reader must change together, or the field is dead)"
+- Loading from the settings file (comes with the next change, together with writing it)"
 ```
 
-**This is a different axis from `--focus`.** `--focus` is what to look at **in addition to** the normal review; `--scope` is **which level of completeness to evaluate against**. Mixing them leaves the reviewer unable to tell "look here harder" apart from "judge against this bar".
+Use it when you build something in stages. Without it, the reviewer may report things you plan to build later as missing.
 
-You need it when an implementation is split into stages. Reviewing one stage in isolation makes the reviewer report items planned for later tasks as defects, and every review costs a round trip explaining "that belongs to a later task". `--scope` supplies that explanation up front.
+`--focus` is what to look at closely; `--scope` is how complete the change should be. It does not suppress findings outside the scope.
 
-**Omitting it means "the target is the final form"** — not "no information available". Even when nothing is out of scope, say so explicitly if you pass `--scope`, because the reviewer cannot tell an empty section from a deliberate one.
+### Pointing to Rules and Specs (`--project-rules` / `--project-specs`)
 
-**It is not a way to suppress out-of-scope findings.** If a declared omission contradicts what the design or specification documents state, the reviewer reports that divergence. Being "planned for a later task" does not excuse the fact that design and implementation currently disagree. In that case the fix may belong to the document rather than the code (for example, annotating the staging in the design doc).
-
-> `/forge:start-implement` builds this from the implementation plan and passes it automatically. When several tasks are reviewed as one group, it subtracts the items owned by the other members of that same group first — otherwise items just implemented would be declared "not implemented". You pass it by hand when you request a review directly from the conversation.
-
-### Bringing your own norms (`--project-rules` / `--project-specs`)
-
-Names the rule and specification documents to hand to the reviewer. For each axis you pass, the skill does not run `/forge:query-db-rules` / `/forge:query-db-specs` itself:
+The reviewer finds and reads the relevant rules and specifications on its own. Use these only when there is a document you want to be sure it knows about.
 
 ```bash
-/forge:review --files src/foo.py --project-rules docs/rules/plugin_implementation_guidelines.md
+/forge:review --files src/foo.py --project-rules <identifier>
 ```
 
-The main purpose is to avoid running the same search twice for one task when an upstream skill (such as `/forge:start-implement`) has already done it. If you pass only one axis, only the other one is queried.
+Pass document-search identifiers, not paths. A document's identifier is in `doc_link_id` in its frontmatter; a section's is at the end of its heading line. If you pass a path, the skill leaves it out of the request, tells you so, and carries on.
 
-An incomplete list does not silently degrade the review. For code and UI/UX, the reviewer reports the absence of applicable norms as a finding, so gaps surface as findings.
+### Choosing the AI (`--backend`)
 
-### Review backends (`--backend`)
+The AI is decided by `--backend`, then the settings file, then the default (`claude`). For the differences and the settings syntax, see [Choosing the AI for Reviews][review-backend].
 
-The review body is **independent of who performs the review**. It resolves targets, publishes the request, launches the reviewer and the evaluator, examines their findings and assessments, applies fixes, and decides completion. What a **review backend** provides is only the availability check before the review starts, and the declaration of whether the reviewer keeps its context across rounds.
-
-| Selection                                 | Behavior                                                                                          |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Nothing specified                         | Probe candidates in order and take the first available one (`agent-review` is the only candidate) |
-| `--backend <name>`                        | Run on that subject. If unavailable, **fail closed** — no substitute is chosen                    |
-| `review.backend` in `.claude/.forge.yaml` | Project-level explicit choice (same fail-closed treatment as `--backend`)                         |
-
-| Backend        | Who reviews                                      | External dependencies |
-| -------------- | ------------------------------------------------ | --------------------- |
-| `agent-review` | A read-only custom Agent shipped with the plugin | None                  |
-
-`agent-review` is currently the only backend, and it has no external dependencies: installing the plugin is enough to start reviewing. The selection and resolution machinery is kept for when more candidates exist.
-
-The candidate order itself lives on the design side (`DEFAULT_ORDER` and the design document). What configuration selects is only _which_ subject to use.
-
-An explicit choice never falls back, so "I picked one but another ran" cannot happen. **The chosen backend and how it was chosen (argument / setting / candidate order) are always printed in the argument-interpretation output**, because the origin of the findings must be visible.
-
-A failure of the reviewer or the evaluator is likewise never retried on a different backend. The failure is reported as final, and choosing another subject is the user's call.
-
-### Prerequisites
-
-Prerequisites differ per backend. **What is missing is likewise reported per backend.**
-
-#### `agent-review` (default)
-
-- The forge plugin installed
-- A host that can launch custom Agents
-
-No external tool, resident session, or database is required. It works as installed.
-
-#### When prerequisites cannot be met
-
-**No request is published at all.** Availability is probed before the backend is settled; when it cannot be satisfied, the skill reports **what is missing together with the remedy** and stops. You will not be kept waiting ten minutes only to be told it timed out.
-
-When resolving by candidate order (no `--backend`, no setting), the next candidate is tried; if every candidate is unavailable, the per-candidate gaps are reported together and the review fails. With an explicit choice, no substitute is chosen and it fails immediately.
-
-### When to Use
-
-| Scenario                        | Recommended mode                                       |
-| ------------------------------- | ------------------------------------------------------ |
-| Pre-PR final check              | `--auto` for bulk fix, then review the diff            |
-| Document quality review         | `--auto`, then check the disposition table for reasons |
-| CI-style quality gate           | `--auto` — only confident fixes are applied            |
-| Completion step of other skills | start-design etc. call `--auto` internally             |
-
-### How a Review Proceeds
-
-When you start `/forge:review`, the body resolves the targets, publishes the request, launches the reviewer and the evaluator, examines their findings and assessments, applies fixes, and decides completion. The reviewer and the evaluator receive only a `review_id` and a `round_number` from the body; scripts write the request, the findings, and the assessments as JSON, and the body reads the JSON at the paths the scripts return.
-
-**There is no way to resume an interrupted review.** The request, findings, and assessments are deleted when the review ends. Start a new review on the same target if you need to continue.
-
-### Execution Flow
+## How a Review Proceeds
 
 ```mermaid
 flowchart TD
-    START([User / other skill]) --> REQ
+    START(["User / other skill"]) --> READY{"Are the AI and CrossTalk ready?"}
+    READY -->|"No"| STOP["Say what is missing and stop"]
+    READY -->|"Yes"| ASK["Send a request to the resident reviewer<br/>and wait for the response"]
 
-    REQ["Resolve targets, collect rules, publish the request"] --> RV
+    ASK --> RESULT{"Did a usable result come back?"}
+    RESULT -->|"No"| RETRY["Ask again, once<br/>If that fails, stop and report"]
+    RESULT -->|"Yes"| MATCH["Check the findings against the files"]
 
-    RV["Launch the reviewer<br/>it writes the findings"] --> EV
+    MATCH --> DECIDE{"Any findings to ask you about?"}
+    DECIDE -->|"Yes"| CONSULT["Ask you about them one at a time"]
+    DECIDE -->|"No"| FIXABLE
+    CONSULT --> FIXABLE{"Any findings to fix?"}
 
-    EV["Launch the evaluator<br/>it writes an assessment per finding"] --> READ
-
-    READ{Could the findings and assessments be read?}
-    READ -->|"No"| FAIL["Report a definitive failure<br/>(no fallback)"]
-    READ -->|"Yes"| EXAM
-
-    EXAM["The body examines and sorts them<br/>valid / unnecessary / misread"] --> REMAIN
-
-    REMAIN{Anything left that needs action?}
-    REMAIN -->|"Nothing"| DONE["Done. Summary report"]
-    REMAIN -->|"Yes"| MODE
-
-    MODE{Intervention axis}
-    MODE -->|"--interactive (default)"| TRIAGE
-    MODE -->|"--auto"| SPLIT
-
-    SPLIT{"Is the finding ✅?<br/>(point correct AND fix certain)"}
-    SPLIT -->|"Yes"| CONFIRM
-    SPLIT -->|"No"| TRIAGE
-
-    TRIAGE["Decide which assessments to present"] --> STEP
-
-    STEP["Present one at a time → you decide<br/>(spans turns)"] --> CONFIRM
-
-    CONFIRM{Any fix to apply now?}
-    CONFIRM -->|No| DONE2["Ask you whether to end, then complete<br/>with unaddressed findings<br/>(reported distinctly from approval)"]
-    CONFIRM -->|Yes| FIX
-
-    FIX["Fix one at a time → verify → decide"] --> VERIFY
-
-    VERIFY["End-of-round independent check<br/>catches unreported edits"] --> NEXT
-
-    NEXT["Next round<br/>(same request, a fresh reviewer)"] --> RV
+    FIXABLE -->|"No"| REPORT["Report and finish"]
+    FIXABLE -->|"Yes"| FIX["Fix and verify one at a time"]
+    FIX --> AGAIN["Request another review<br/>and say which files changed"]
+    AGAIN --> ASK
 ```
 
-### The Requesting Side Evaluates the Findings
+### During a Review
 
-**Findings are observations, not instructions.** The requesting side decides what to take and what to drop; a finding that does not hold up is dropped with the reason recorded, and if none of them hold up, all of them are dropped. The severity the evaluator assigned only orders the presentation — it carries no authority over the decision.
+- **Send confirmation**: CrossTalk may ask you to confirm sending the request. Approve it within 5 minutes. After that, the request is not sent even if the screen is still showing, and you are asked again. If you decline, the request is not sent and the review stops
+- **Waiting for approval**: you are told when a Claude Code reviewer is waiting for approval. Open its approval screen with `claude attach <id>`
+- **Stop waiting**: while the reviewer is working, you can say that you want to stop waiting or stop the review
 
-The body examines each assessment against the **same** `review_criteria_<type>.md` and norm documents the reviewer and the evaluator read. It does not follow the assessment's values as they are: it understands the content and investigates before deciding to fix, drop, or end.
+Do not run two reviews at the same time in the same working tree.
 
-| Verdict             | Action                                                               |
-| ------------------- | -------------------------------------------------------------------- |
-| Valid finding       | Decide the fix after weighing blast radius and alternatives          |
-| Unnecessary finding | Drop it; record "determined not applicable" in the disposition table |
-| Based on a misread  | Drop it, or ask the reviewer to reconsider in the next round         |
+### Fix Safety
 
-Using the same criteria prevents both arbitrary rejection under a different standard and unconditional acceptance.
+- Findings are fixed one at a time. After each fix, the skill checks that the syntax is intact and that no file outside the target changed
+- When a fix has to be undone, only the edits made by the review are undone. Your uncommitted changes are never discarded. If the skill cannot confirm that an edit is its own, it leaves it in place and tells you
 
-The only lever for better review results is **getting the input right** — the criteria, rules, target, emphasis, and target completeness you hand over determine the outcome.
+### How It Ends
 
-### Fix Safety Boundaries
+The cycle of fixing and reviewing again continues until nothing is left that needs action, or until you decide to end it. There is no limit on the number of times. If a problem that was already fixed comes back, you are asked whether to continue.
 
-Fixes are not batched. Each finding goes through **apply → verify → decide → next**.
+The final report lists the findings that were fixed, those that were rejected and why, those left unaddressed, files that were not read, and anything the reviewer could not confirm. If findings were left unaddressed or the review could not be completed, the report says so first.
 
-- **Allowlist check**: detects edits outside the target files. If a ripple edit is judged legitimate, the change is kept and the reason is stated in the report (no silent scope creep)
-- **Syntax check**: compares against a pre-fix baseline to detect newly introduced syntax errors
-- **End-of-round independent check**: the above rely on self-reported edited paths, so they cannot catch an omission. The round's whole change set is re-checked without relying on self-reporting
+## The Resident Reviewer's Conversation
 
-The verification scripts **only detect**; they never roll back automatically. Deciding between an accidental deviation and a legitimate ripple edit is the job of whatever runs the skill.
+The reviewer's conversation stays open after a review and is used again for the next one. It carries over to a new Claude Code session as long as you are in the same working tree.
 
-### Convergence
+- From the second review on, the reviewer remembers what it has read and only needs to reread the files that changed, so it is faster. forge tells it which files changed
+- It ends when `/forge:start-plan` completes
+- A Claude Code conversation ends on its own after about 60 minutes without use
+- To end it yourself, find its id with `claude agents` and run `claude stop <id>`. Its name is `forge-reviewer-<working tree directory name>`. Codex exits after each response, so there is nothing to stop
+- If the conversation has ended, the next review starts a new one
 
-Re-requesting a review while findings remain unaddressed makes the reviewer report the same findings forever. Therefore, **if nothing can be fixed this round and nothing is queued for presentation, no re-review is requested; the skill asks you whether to end.** You decide when to end; the body never cuts the review off by itself. Interrupting the step-by-step presentation completes the review — after applying the fixes already accepted — regardless of how many they were.
-
-The skill also stops when the next round number would be 5 or more, instead of requesting a re-review. Findings that do not go away after four rounds usually mean the first response was headed in the wrong direction. It re-examines the essence, responsibility, and scope, and asks you whether to continue or end.
-
-That completion differs from completing by approval, and the summary distinguishes them:
-
-- **Completed by approval**: no assessment needing action remains (no valid point and no defect in the norm document)
-- **Completed with unaddressed findings**: assessments needing action remain, but none were in scope this round, or you decided to end
-
-In the latter case every unfixed finding is listed with its reason (you decided not to accept it / location undetermined / dropped during evaluation / reverted by the safety check). This distinction is mandatory so a human does not overlook it.
-
-### Review Types
-
-The type is not a value you specify. The reviewer determines it for each target and applies the matching criteria.
-
-| Type          | Target                   | Main perspectives                             |
-| ------------- | ------------------------ | --------------------------------------------- |
-| `code`        | Source code              | Correctness, robustness, maintainability      |
-| `requirement` | Requirements docs        | Completeness, consistency, testability        |
-| `design`      | Design docs              | Architecture, requirement coverage, viability |
-| `plan`        | Plan docs                | Task granularity, dependencies, traceability  |
-| `uxui`        | Design tokens & UI specs | HIG compliance, usability, visual consistency |
-
-> A request takes no type, because the target of one request can mix code, docs, and config (a diff especially); the reviewer determines the type for each target and applies the matching criteria (ADRs are treated as design). For files matching none of the rows above, the reviewer applies `review_criteria_generic.md` (structure, clarity, completeness). `generic` is **not a selectable type**.
-
-### Severity Levels
-
-| Level       | Meaning                                                     | Under auto modes |
-| ----------- | ----------------------------------------------------------- | ---------------- |
-| 🔴 Critical | Highest urgency. Bugs, security, data loss, spec violations | Presented first  |
-| 🟡 Major    | Should fix. Conventions, error handling, performance        | Presented next   |
-| 🟢 Minor    | Nice to have. Readability, refactoring suggestions          | Presented last   |
-
-Severity never decides whether a finding is fixed without asking — it only orders the presentation. That decision comes from two separate judgements forge makes per finding: whether the reviewer's point is correct (`☑️`), and whether the fix can be carried out responsibly (`✅`). Only `✅` findings are fixed without asking, and `✅` implies `☑️`. Both marks appear in the presentation under `--interactive` too, so you can say "just fix the `✅` ones".
-
-Findings whose location cannot be determined are never fixed automatically — there is no place to apply the fix — and are left to human review regardless of severity or confidence.
-
-### Review Criteria
-
-The reviewer and the evaluator read the type-specific criteria file themselves. The request carries the paths of the project documents relevant to the target.
-
-| Source                 | Content                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| **Plugin-bundled**     | `review_criteria_<type>.md` per type (always included)                          |
-| **Doc-search backend** | Project documents returned by `/forge:query-db-rules` / `/forge:query-db-specs` |
-
-### The Default `--interactive`: Step-by-Step Presentation
-
-**What may be fixed without asking is decided by confidence, not severity.** Confidence splits into two separate judgements, because they are about different things: whether the reviewer's point is correct, and whether the fix can be carried out responsibly.
-
-| Mark   | Meaning                                                             | Under `--auto`       |
-| ------ | ------------------------------------------------------------------- | -------------------- |
-| ✅     | The point is correct **and** the fix can be carried out responsibly | Fixed without asking |
-| ☑️     | The point is correct, but the fix itself is uncertain               | Presented to you     |
-| (none) | The point's own validity is uncertain                               | Presented to you     |
-
-`✅` implies `☑️`: a point that is not established as correct can never be fixed without asking.
-
-Severity says how bad the problem is, not how sure the fix is. A 🔴 critical is not fixed if the fix itself is uncertain; a 🟢 minor is fixed when it is certain. Using weight as a proxy for certainty lets **an unsure fix through just because the finding was severe**.
-
-Stopping where it is unsure is what makes `--auto` trustworthy — get that wrong once and `--auto` becomes "the thing that makes mistakes".
-
-Severity remains as presentation order. The only findings that cannot be fixed at all are those whose location is undetermined, because there is nothing to point the fix at.
-
-`--interactive` presents every fixable finding; `--auto` presents only the ones it is unsure about.
-
-Presentation goes from the highest severity down. For each finding the skill states what the finding is, why it is a problem, what the decision actually hinges on, its recommendation with a reason, `path:line`, and its confidence. **The skill decides what to take up next**, so all you have to do is stop it, skip an item, or reorder.
-
-Findings are presented as prose and your response is free-form. Whether to accept a finding is a matter of substance, and a choice-list UI has nowhere to put the background.
-
-Findings whose location is undetermined are not put to a decision even under `--interactive`. Accepting one would not pin down what to fix, so a human has to read the finding directly. That count is shown together with the list.
-
-To reduce human turns, pass `--auto` explicitly. Note that **`--auto` still asks about anything it is unsure of**, so it does not guarantee an unattended run.
-
-### How State Is Held
-
-An `--auto` round completes within a single turn — launching, reading, fixing, and replying — and holds no state beyond the round's JSON files.
-
-The request, findings, and assessments are written by scripts under `.temp/forge/review/<review_id>/` and deleted when the review ends, whichever way it ends. Only `--interactive` step-by-step presentation spans turns, because it waits on a human; that state (the list, the evaluations, the decisions) is held in the conversation only and is not persisted.
-
-**A review interrupted partway cannot be resumed.** Start a new review on the same target if you need to continue. Settled outcomes show up in the fixes themselves and in the reply table, so nothing is lost.
+[review-backend]: ../review-backend.md

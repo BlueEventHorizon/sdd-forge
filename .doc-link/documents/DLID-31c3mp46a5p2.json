@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-31c3mp46a5p2",
-  "indexed_hash": "dcd73598e45309638e62c147c5d1e99f8db00de92aac729cdec32150f86534bd",
+  "indexed_hash": "2cf7bcafc97f066d08ec9aec678dd5b6ff846a43dcc70a4cf4a9e59bf828f325",
   "last_check": {
     "result": "success"
   },
@@ -223,22 +223,22 @@
       "section_id": "DLID-a05t66c2p4ec"
     },
     {
+      "content_hash": "45115ddb5ecf03bb8b0754dfa1f159a4dabf27f9bee6fb1a8c7aa6155fff0a10",
+      "heading": "3. 判定ルール",
+      "position": 3,
+      "section_id": "DLID-8yw9833k97tn"
+    },
+    {
       "content_hash": "47960143a7fa00e0f61507a0f53c71c46b602f95929fc7d525585a01c8b197be",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-n3jvsdm4v0j1"
     },
     {
-      "content_hash": "b662b6359e280c6b53c49cd0fbcb00ac0f4631e7c43b91851296b516e2f3aa40",
+      "content_hash": "e25c1095ac9988785b03ad2d709ca878890ecbd38b2212c7053b50cc0b3d494a",
       "heading": "plan レビュー基準",
       "position": 0,
       "section_id": "DLID-yk277h9z9t3b"
-    },
-    {
-      "content_hash": "edffe8656da777ec32548619c967adb810b995ecc9264b69b157b9c7c2ad99f5",
-      "heading": "3. 判定ルール",
-      "position": 3,
-      "section_id": "DLID-8yw9833k97tn"
     }
   ]
 }

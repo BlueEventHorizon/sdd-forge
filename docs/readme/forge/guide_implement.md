@@ -60,7 +60,7 @@ flowchart TD
 
     P3["Phase 3: Implementation<br/>Delegate to executor agent, receive checked result"] --> P4
 
-    P4["Phase 4: Review<br/>/forge:review --diff --auto"] --> P5
+    P4["Phase 4: Review<br/>The orchestrator reviews and fixes the result itself"] --> P5
 
     P5["Phase 5: Final check<br/>Acceptance criteria against the result"] --> P7
 
@@ -132,13 +132,15 @@ Only a successfully implemented unit is reviewed.
 - A task outside a group is reviewed as soon as it is implemented
 - A task group is reviewed **once, after every member is implemented**. A group with a member that is not implemented yet is not reviewed
 
-`/forge:review --diff --auto` runs on the uncommitted changes (for a unit that ran in parallel, on its `files_modified`). Findings that are certain are fixed without asking; uncertain ones are shown to you.
+The AI running `/forge:start-implement` (the orchestrator) does the review itself. It starts neither `/forge:review` nor an agent for reviewing. The executor's result was produced in a separate context, so the side that receives it is the one that checks it.
 
-**The target completeness is handed to the reviewer.** The scope each task must reach, and the out-of-scope items owned by other tasks (with their task IDs), are derived by `derive_scope.py` from the plan and passed to both the executor and the reviewer. Reviewing a staged task in isolation makes the reviewer report items planned for later tasks as defects, costing a round trip on every review to explain the scope.
+The review covers every file the unit created or changed (including new untracked files; for a unit that ran in parallel, its `files_modified`). Findings that are correct and have a certain fix are fixed without asking; uncertain ones are shown to you to accept or reject. When a rule or specification itself appears to be wrong, it is not changed but shown to you.
 
-For a task group, items owned by **other members of the same group are subtracted** from the out-of-scope list. Without that, items just implemented in this batch would be declared deliberate omissions.
+**The result is checked against the goal and the norms.** The goal consists of the scope each task must reach and the out-of-scope items owned by other tasks, both written during preparation, plus the acceptance criteria. Out-of-scope items are included so that work planned for later tasks is not mistaken for a defect. The norms are the review criteria for each type of file, plus the rules, design documents, and requirements collected during preparation.
 
-> Implementation instructions, reference code, and verification requirements go to the executor but **not** to the reviewer. Passing the instructions degrades the review into checking conformance to them, so an error in the instructions themselves becomes undetectable; reference code invites "it matches the existing code, so it is fine"; and verification requirements (build/test skips) would excuse the legitimate finding that tests are missing.
+For a task group, items owned by **other members of the same group are subtracted** from the out-of-scope list. Without that, items just implemented in this batch would be treated as out of scope.
+
+> The orchestrator does not check the result against the implementation instructions it wrote. That would only confirm that the instructions were followed, and mistakes in the instructions themselves would go unnoticed.
 
 If the review ends without approval, the unresolved findings are reported and you choose: complete, review again, or give up. The orchestrator does not decide. If the review changed files, build and tests are run again before the final check.
 

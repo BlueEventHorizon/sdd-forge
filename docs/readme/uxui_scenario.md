@@ -54,18 +54,12 @@ Figma がない場合、要件定義書の ASCII アートで表現された画�
 - 既存のデザイン文書を修正後に再レビューしたい
 
 ```
-/forge:review --files specs/cafe-order/requirements/THEME-001_cafe_order_design_tokens.md
+/forge:review --files specs/cafe-order/requirements/THEME-001_cafe_order_design_tokens.md --focus "Apple HIG への適合、アクセシビリティ、トークンの一貫性"
 ```
 
-3 つの perspectives で検証する:
+別の AI が文書を見て、所見を返す。UX について重点的に見てほしいことは、`--focus` で伝える。
 
-| Perspective      | 検証内容                                       |
-| ---------------- | ---------------------------------------------- |
-| `hig_compliance` | HIG 4 原則への適合、プラットフォーム標準の使用 |
-| `usability`      | Nielsen ヒューリスティクス、アクセシビリティ   |
-| `visual_system`  | トークンの一貫性、Gestalt 原則の活用           |
-
-`--auto` を付ければ指摘の自動修正まで行う。
+`--auto` を付ければ、直し方に確信のある所見は確認なしに直す。
 
 **Figma デザインのレビューにも使える**: `start-requirements --mode from-figma` で生成された THEME/CMP 文書に対して `/forge:review --files` で対象を指定して実行すれば、Figma デザインの UX 品質を間接的に検証できる。
 

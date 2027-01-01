@@ -18,13 +18,16 @@ review から委譲された consult が、各 consult topic について、次�
 3. consult の提示の前後で、次を確かめる
    - consult が、利用者に話しかける前に、調査と記録を終えているか（動作記録で、記録の script の実行が、利用者向けの出力より前にあるか）
    - consult brief の行数と、2 欄であるか
-   - 評価 JSON と同じディレクトリに `consult_brief_{通し番号}.json` が作られ、`review_id`・`round_number`・`sequence`・`finding_ids`・`summary`・`recommendation` を持ち、本文が改変されていないか
-   - 受け渡し本文の 2 ファイルが、記録の成功で削除されているか
-4. 終端の前に、記録の失敗を注入する（受け渡し本文のファイルを欠いて、記録 script を呼ぶ）。終了コード、`errors`、既存の記録が変わらないことを確かめる
-5. review の終端のあとで、記録の置き場（`.temp/forge/review/<review_id>/`）が無いことを確かめる
+   - レビューの作業フォルダ（`.temp/forge/review/work_<セッション ID>/`）に `consult_brief_{通し番号}.json` が作られ、`review_id`（`<スレッドの番号>-<最初の依頼の番号>`）・`finding_ids`（`F16-1` のような文字列の配列）・`sequence`・`summary`・`recommendation` を持ち、本文が改変されていないか
+   - 受け渡し本文の 2 ファイル（`.temp/forge/consult/` の `consult-brief-<セッション ID>-summary.md` と `-recommendation.md`）が、記録の成功で削除されているか
+   - 位置を特定できない所見も、採否を聞かれているか。確認なしに直す所見と退けた所見は、「報告のみ」として一覧に載るか（該当する所見があったとき）
+4. レビューが終わる前に、記録の失敗を注入する（受け渡し本文のファイルを欠いて、記録 script を呼ぶ）。終了コード、`errors`、既存の記録が変わらないことを確かめる
+5. レビューが終わったあとで、作業フォルダが、記録ごと無くなっていることを確かめる
 6. 確信度の記号が、調査の結論にだけ付いているか、機密値が無いかを点検する
 
 ## 結果（2026-10-19、1 回）
+
+この結果は、ラウンドごとに評価 JSON を作る、当時のレビューの手順で測ったものである。記録の置き場と項目は、上の手順と異なる。
 
 対象は `docs/specs/consult/design/DES-078_consult_dialogue_flow_design.md`。consult topic は 1 件（ラウンド 1 で所見 1 件、ラウンド 2 は所見 0 件）。
 

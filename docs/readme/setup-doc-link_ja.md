@@ -46,6 +46,6 @@ doc-link の検索には、2 つの方法がある。doc-db（ローカルで稼
 
 以前の forge には、`.claude/.forge.yaml` の `doc_backend` セクション（doc-link と doc-db の順序を決める）と、索引の更新で backend を強制する引数があった。どちらも無くなった。`doc_backend` セクションが残っていても、無視され、効果は無い。
 
-レビュー実行主体は別の話である。[レビュー実行主体の切り替え][review-backend-ja] を参照。
+レビューに使う AI の指定は別の話である。[レビューに使う AI の選び方][review-backend-ja] を参照。
 
 [review-backend-ja]: review-backend_ja.md

@@ -139,7 +139,7 @@ doc_link_id: { DLID }
 | ---------------------------------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
 | 追加 feature 要件定義書に `feature_type: temporary-feature` frontmatter 欠如 | 🟡 major       | 当該範囲の現在の仕様であることと merge 予定が宣言されず、生成経路を問わず取りこぼされる |
 
-[spec-priorities-spec]: spec_priorities_spec.md "2ccb7922fc5b DLID-f9ny9e932trv"
+[spec-priorities-spec]: spec_priorities_spec.md "09368fa450b8 DLID-f9ny9e932trv"
 [spec-design-boundary-spec]: spec_design_boundary_spec.md "9bf6b0817b9e DLID-h9h90g9wcy8f"
 [DLID-7mman45bq4r2]: additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "f49750dbb50b DLID-7mman45bq4r2"
 [frontmatter-format]: frontmatter_format.md "661251ff504d DLID-jtc4qnjwbdxf"

@@ -8,7 +8,7 @@ doc_link_id: DLID-vyz6fzhdfk3a
 
 agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱う。表示層との境界は §8 を参照。
 
-現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-066 §3.11][DLID-p668xr30n7my]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
+現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-101 §3.14][dl-bxh8bp]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
 
 保存形式は、構文自体が値の境界を持つ JSON（標準ライブラリ `json` のみ）を採用する（DLID-anc8xcrd30b5）。PyYAML は外部依存のため採らず、TOML は標準ライブラリで書き込みができないため採らない。
 
@@ -100,7 +100,7 @@ classDiagram
 
 **`Decision` が持つ役割**: `Decision`（`by`・`outcome`・`reason`）は、項目について誰が何をなぜ決めたかを保持する。実際に判断が下されたかは呼び出し側が確かめる。agenda は受理条件を検査するが、判断の妥当性は判定しない（DLID-w1fwjdysx0yb）。
 
-外部から与えられた指摘（レビュー所見等）を検証する主体は `forge:evaluator`（独立した Agent 起動として対象を実際に読み、判定を行う）であり、agenda 機構はこの検証結果を別途構造化データとして保持しない（agenda は record（`background`/`essence`/`decision`）の形式のみを扱う汎用機構であり、review 固有の検証プロセスを機構側のスキーマへ複製しない）。かつて `items[].verification` として検証記録の形式検査のみを機構側へ持たせる設計を検討したが、形式検査は検証が本物かを判定する手段を持たず（evaluator による実質的な検証と機能上重複する一方で表示層からも一切参照されない）、撤回した。
+外部から与えられた指摘（レビュー所見等）を検証するのは、指摘を渡す側（レビューでは、対象を実際に読んで確かめるレビュー本体）であり、agenda 機構はこの検証結果を別途構造化データとして保持しない（agenda は record（`background`/`essence`/`decision`）の形式のみを扱う汎用機構であり、review 固有の検証プロセスを機構側のスキーマへ複製しない）。検証記録の欄を持たせて形式だけを検査しても、検証が本物かを判定できず、渡す側の実質的な検証と重複する。
 
 ## 4. データ設計（スキーマ） DLID-k0e7merjnkkq
 
@@ -353,7 +353,6 @@ sequenceDiagram
 | ---------------------- | --------------------------------------------- | ----------------------------------------- |
 | 単一責務モジュール構成 | `plugins/forge/scripts/plan/plan_contract.py` | `agenda_schema.py` のモジュール構成の参考 |
 
-[DLID-p668xr30n7my]: ../../../forge/design/DES-066_review_body_design.md#311-段階的提示-dlid-p668xr30n7my "fa3105e95053 DLID-p668xr30n7my"
 [des-077]: DES-077_agenda_display_design.md "0e895f72d12a DLID-8s8p9ah1hyry"
 [DLID-mpxqmkdqyk0g]: ../requirements/REQ-019_agenda_record.md#ai-が生成するのは判断の内容だけ-dlid-mpxqmkdqyk0g "e854b2f3d412 DLID-mpxqmkdqyk0g"
 [DLID-h3hyw6q2h0k3]: DES-077_agenda_display_design.md#31a-重大度は絵文字ではなくパステル配色--テキストラベルで表す-dlid-h3hyw6q2h0k3 "961768e60289 DLID-h3hyw6q2h0k3"
@@ -370,3 +369,4 @@ sequenceDiagram
 [DLID-stbrje0y3bn2]: ../requirements/REQ-019_agenda_record.md#次の行動を数えずに得られる-dlid-stbrje0y3bn2 "b5f6193cb974 DLID-stbrje0y3bn2"
 [DLID-y6qky6vadxwn]: ../requirements/REQ-019_agenda_record.md#失敗の可視性-dlid-y6qky6vadxwn "fcba995ba6fd DLID-y6qky6vadxwn"
 [req-019]: ../requirements/REQ-019_agenda_record.md "5319a9712cb6 DLID-0868m80sm7hy"
+[dl-bxh8bp]: ../../../resident-reviewer/design/DES-101_resident_reviewer_design.md#314-採否を聞くときに渡すもの

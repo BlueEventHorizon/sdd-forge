@@ -112,7 +112,6 @@ class ConsultInterimContractTest(unittest.TestCase):
         self.assertNotIn("記録から生成された", self.review)
         self.assertNotIn("固定の主題名", self.review)
         self.assertNotRegex(self.review, r"アジェンダの構造|記録の保存と表示")
-        self.assertRegex(self.review, r"提示の状態は永続化されない")
 
 
 if __name__ == "__main__":

@@ -1,37 +1,33 @@
 {
-  "applied_hash": "d88087d2cf223f44533f61ddcdeb2648c8f532769fc88cbc1bc8451a097546c8",
-  "content_hash": "d88087d2cf223f44533f61ddcdeb2648c8f532769fc88cbc1bc8451a097546c8",
+  "applied_hash": "765ad10ac7408fea0da7c4983f964738a5d53c9eb88d0d5895fe9bca7b662dff",
+  "content_hash": "765ad10ac7408fea0da7c4983f964738a5d53c9eb88d0d5895fe9bca7b662dff",
   "doc_link_id": "DLID-2ftdsh6ppjsj",
   "keywords": [
     "consult",
-    "dialogue revision",
-    "console display",
+    "対話による修正",
+    "consult brief",
+    "一覧",
+    "いまの論点",
+    "提示状態",
+    "コンソール",
     "HTML",
-    "topic list",
-    "current topic",
-    "presentation state",
-    "location path line",
-    "execution"
+    "推奨案"
   ],
-  "purpose": "Defines how the consult skill is used for dialogue-based revision, where decisions are applied on the spot, including console and HTML display, list format, current-topic format, recording, and execution.",
+  "purpose": "consult を対話による修正（対話で決まったことをその都度反映する対話、報告・質問への回答を含む）で使うときの、この用途に固有の扱いを定める。",
   "summary": [
-    "Input is the conversation context; consult extracts topics from it",
-    "Display roles split between console (overview) and HTML (details); the HTML script does not exist yet",
-    "Console list format with columns for number, topic, status, result, and pending issue",
-    "Current-topic format with decision point, gist, recommendation, and clickable path:line locations",
-    "Rules for markers: arrow for current row, updated and new suffixes, no importance column",
-    "Other console rules: tables for parallel items, no fine chapters, at most one extra table or code block",
-    "Single-topic case omits the list",
-    "Presentation state is held in conversation context",
-    "consult brief is not recorded",
-    "Topics decided by the user may be executed immediately; final list is the result"
+    "入力は会話の文脈（会話の流れ、渡された文書・コード）にあり、consult が論点を取り出す",
+    "表示はコンソールに概観、HTML に詳細を載せる役割分担で、HTML を作る script ができるまでは詳細もコンソールに述べる",
+    "一覧は番号・論点・状態・結果・課題・待っているものの表とし、現在の行と更新・新規の行に印を付ける",
+    "いまの論点は表にせず、決めること・要旨・推奨案・位置を箇条書きにして、上下にセパレータラインを入れる",
+    "論点が 1 つのときは一覧を出さず、決めることが無いときは要旨と位置だけを述べる",
+    "提示状態は会話コンテキストに持ち、再掲した最新の一覧を現在の状態とする",
+    "consult brief は記録せず、利用者が決めた論点だけを実行し、終えるときは最終の一覧を結果とする"
   ],
   "tasks": [
-    "Running consult for dialogue-based revision",
-    "Answering reports or questions through consult",
-    "Formatting consult console output",
-    "Deciding when to execute decided topics",
-    "Writing or revising consult display rules"
+    "consult で対話による修正を進める",
+    "consult で報告や質問への回答だけの対話を行う",
+    "対話による修正の一覧やいまの論点をコンソールに表示する",
+    "対話で決まった内容をその場で実行し、結果を利用者に返す"
   ],
   "title": "対話による修正の手順"
 }

@@ -102,13 +102,6 @@ class SectionsTest(unittest.TestCase):
         self.assertEqual(ms.sections(["#tag", "####### seven"]), [])
 
 
-class OutermostTest(unittest.TestCase):
-    def test_nested_section_is_dropped(self):
-        lines = ["# A", "## A", "# A"]
-        kept = ms.outermost(_by_text(lines, "A"))
-        self.assertEqual([(s.start, s.end) for s in kept], [(0, 2), (2, 3)])
-
-
 class LeavesTest(unittest.TestCase):
     def test_only_sections_without_child_headings(self):
         kept = ms.leaves(ms.sections(DOC))

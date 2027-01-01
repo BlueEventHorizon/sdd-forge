@@ -91,7 +91,7 @@
       "task_id": "TASK-003",
       "title": "使う AI の決定を claude・codex に改め、レビューの作業フォルダを扱う script を作る",
       "priority": 80,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-3vqpq8",
         "dl-krhfa5",
@@ -131,7 +131,7 @@
       "task_id": "TASK-004",
       "title": "/forge:consult が、常駐レビュアーの所見で採否を聞けるようにする",
       "priority": 78,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-bxh8bp",
         "dl-16haqf"
@@ -173,7 +173,7 @@
       "task_id": "TASK-005",
       "title": "/forge:review の手順を常駐レビュアーに書き直し、/forge:start-plan の完了でレビュアーを終わらせる",
       "priority": 76,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-0w94z3",
         "dl-wwsbyw",
@@ -232,7 +232,7 @@
       "task_id": "TASK-006",
       "title": "/forge:start-implement のレビューが読む観点の文書を、廃止する Agent に頼らない形に直す",
       "priority": 74,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-aqz28v"
       ],
@@ -273,7 +273,7 @@
       "task_id": "TASK-007",
       "title": "旧いレビューの仕組みを取り除き、新しいレビューを Claude Code で通す",
       "priority": 72,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-aqz28v",
         "dl-16haqf"

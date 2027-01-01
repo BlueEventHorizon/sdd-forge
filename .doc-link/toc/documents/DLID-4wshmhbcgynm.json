@@ -1,34 +1,33 @@
 {
-  "applied_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
-  "content_hash": "f87eca53b3413fcc02d3ea4274624d2f8a3406b8fd9b28c5404cf495d3251b45",
+  "applied_hash": "35c1c352457badba472d924a3e01230330f1ed9fed114be40d0f218fa14a1307",
+  "content_hash": "35c1c352457badba472d924a3e01230330f1ed9fed114be40d0f218fa14a1307",
   "doc_link_id": "DLID-4wshmhbcgynm",
   "keywords": [
-    "レビュー対象種別",
     "target 種別",
-    "reviewer",
-    "evaluator",
+    "レビュー対象の種別判定",
     "resolve_review_docs.py",
     "doc_type",
     ".doc_structure.yaml",
+    "/forge:start-implement",
     "レビュー観点",
     "内蔵規範",
-    "uxui"
+    "uxui",
+    "突き合わせ対象"
   ],
-  "purpose": "reviewer と evaluator が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための手順と対応表を定める",
+  "purpose": "/forge:start-implement のレビューで、対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選べるようにする。",
   "summary": [
     "target 種別は code / requirement / design / plan / uxui の 5 つで、ADR は design として扱う",
-    "対象の全件のパスを resolve_review_docs.py に 1 回で渡して設定から doc_type を引き、設定ファイル .doc_structure.yaml は自分で読まない",
-    "script の JSON に errors があるときは、種別を決めずにレビューを止める",
-    "返った doc_type と必要に応じたファイルの読解で種別を決め、UI を扱う requirement / design / adr は uxui、null でソースコードなら code とする",
-    "種別が決まらない対象は推測で寄せず、全種別に共通の文書だけで見る。決まらないことは所見にもエラーにもしない",
-    "全 target 種別に共通の文書は、汎用レビュー観点・重大度の判断基準・比例性の原則・エラーの定義と分類の 4 つ",
-    "code / requirement / design / plan / uxui ごとに、レビュー観点・内蔵規範・プロジェクト固有規約・突き合わせ対象を上乗せする"
+    "resolve_review_docs.py に対象の全件を 1 回で渡して設定から doc_type を引き、JSON の errors があるときはレビューを止める",
+    "返った doc_type に応じて種別を決め、UI を扱う文書は uxui、ソースコードは code とする。名前だけで種別を当てない",
+    "種別が決まらない対象は推測せず共通の文書だけで見て、所見にもエラーにもしない",
+    "全 target 種別に共通の文書は、汎用レビュー観点、重大度の判断基準、比例性の原則、エラーの定義・分類の 4 文書",
+    "code、requirement、design、plan、uxui の種別ごとに、レビュー観点・内蔵規範・プロジェクト固有の規約・突き合わせ対象を対応付ける"
   ],
   "tasks": [
-    "レビュー対象の target 種別を判定する作業",
-    "reviewer や evaluator が、レビューで読む観点文書と規範を選ぶ作業",
-    "コード・要件定義書・設計書・ADR・計画書・UI / UX 文書のレビューと指摘の評価",
-    "target 種別ごとの対応文書や判定手順を追加・変更する作業"
+    "/forge:start-implement のレビューで対象の target 種別を判定する",
+    "レビュー対象の種別に応じて読むレビュー観点・内蔵規範を選ぶ",
+    "種別が決まらない対象のレビューで読む文書を確認する",
+    "レビュー対象の種別と読む文書の対応を変更する"
   ],
   "title": "レビュー対象の種別と読む文書"
 }

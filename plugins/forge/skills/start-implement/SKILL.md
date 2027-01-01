@@ -363,9 +363,20 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/derive_scope.py" --review-text \
 
 ### 4.2 レビュー
 
-**観点を読む**（1 回の実行で 1 回でよい）。`${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md` を Read し、同文書が全対象に共通と定める文書と、対象の種別の観点文書を読む。観点文書が挙げる委譲先の規範も読む。
-
 **対象**は、タスク実行単位が作成・変更したすべてのファイルである。`git status` と `git diff` の読み取りで求める（未追跡の新規ファイルを含む）。並列に実行した組では、同じ作業ツリーに他のタスク実行単位の変更が同居するため、そのタスク実行単位の結果の `files_modified` を対象にする。差分だけでなく、判断に要る周りの記述と呼び出し元を読む。
+
+**観点を読む**。`${CLAUDE_PLUGIN_ROOT}/docs/criteria/review_target_types.md` を Read し、読む観点の文書を、対象の全件を 1 回で渡して script で求める。対象が変われば読む文書も変わりうるため、script はレビューのたびに実行する。本スキルの 1 回の実行の中ですでに読んだ文書は、読み直さなくてよい。
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py" "${CLAUDE_PROJECT_DIR}" --paths {対象のパス（空白区切り）}
+```
+
+- 終了コード 0: 標準出力の `read` の文書をすべて読む。次の対象があれば、`conditional` の文書も読む。見分け方は `review_target_types.md` の 1.2 に従う
+  - `items` の `kind` が `undetermined` の対象: ファイルを読んでソースコードか否かを見分け、ソースコードなら `conditional.code` の文書も読む
+  - `items` の `kind` が `requirement`・`design` の対象: UI を扱う文書なら、`conditional.uxui` の文書も読む
+- 終了コード 1: 観点の文書を決められない。`errors` を利用者へ報告し、エラーの扱いに従う
+
+観点文書が挙げる委譲先の規範も読む。
 
 **照らすもの**は次のとおりである。任せたときの実装の指示（2.6）には照らさない。
 

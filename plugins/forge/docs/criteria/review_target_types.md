@@ -4,7 +4,7 @@ doc_link_id: DLID-4wshmhbcgynm
 
 # レビュー対象の種別と読む文書 DLID-a3nc5ac2jq91
 
-reviewer と evaluator が、レビュー対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
+`/forge:start-implement` のレビューが、対象 1 件ごとに target 種別を判定し、種別に応じて読む文書を選ぶための文書である。持つのは判定の手順と、種別ごとの文書の対応だけである。規範の本文・レビュー観点の中身は各文書が持つので、ここへ写さない。観点文書から規範への委譲は観点文書の側が持つ。
 
 target 種別は **code / requirement / design / plan / uxui** の 5 つである。ADR は design として扱う。
 
@@ -14,7 +14,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ### 1.1 設定を引く DLID-fd8jqdv4tr8y
 
-対象の全件のパスを、`resolve_review_docs.py` に 1 回で渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は reviewer・evaluator の定義が持つ）。script は対象ごとに、設定が宣言する doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）を引き、下記 1.2 の表のとおりに種別と読む文書を返す。標準出力の JSON の `errors` があるときは設定を引けていないので、種別を決めずに、レビューを続けず止まる（値で区別しないエラーとして終える）。
+対象の全件のパスを、`resolve_review_docs.py` に 1 回で渡す（絶対パス、またはプロジェクトルートからの相対パス。呼び方は `/forge:start-implement` の SKILL.md が持つ）。script は対象ごとに、設定が宣言する doc_type（`plan` / `requirement` / `design` / `adr` のほか、`glossary` / `reference` / `api` 等）、または `null`（宣言に合わないパス）を引き、下記 1.2 の表のとおりに種別と読む文書を返す。標準出力の JSON の `errors` があるときは設定を引けていないので、種別を決めずに、レビューを続けず止まる。
 
 ### 1.2 返った値から種別を決める DLID-ntdb48nbbkf3
 
@@ -46,7 +46,7 @@ target 種別は **code / requirement / design / plan / uxui** の 5 つであ�
 
 ## 3. 種別ごとに上乗せする文書 DLID-y7ny461sst3j
 
-「プロジェクト固有」の欄は、依頼の `reference_ids` が DLID で運ぶ文書・セクションのうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
+「プロジェクト固有」の欄は、レビューする側が集めたプロジェクトの規範・仕様のうち、その種別で用いるものを示す。内蔵の文書はここに挙げたものを直接読む。
 
 ### 3.1 code（ソースコード） DLID-8vpdyxy3p22b
 

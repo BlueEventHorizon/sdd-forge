@@ -43,6 +43,50 @@ COMMON = [
     "error_classification_spec.md",
 ]
 
+# 種別ごとに上乗せする文書（観点文書と内蔵規範）
+PER_KIND = {
+    "code": {
+        "review_criteria_code.md",
+        "deterministic_generation_spec.md",
+        "forge_anti_patterns.md",
+    },
+    "requirement": {
+        "review_criteria_requirement.md",
+        "requirement_principles_spec.md",
+        "requirement_format.md",
+        "spec_design_boundary_spec.md",
+        "spec_priorities_spec.md",
+        "additive_development_spec.md",
+        "frontmatter_format.md",
+        "document_style_guide.md",
+    },
+    "design": {
+        "review_criteria_design.md",
+        "spec_design_boundary_spec.md",
+        "design_principles_spec.md",
+        "design_method.md",
+        "additive_development_spec.md",
+        "frontmatter_format.md",
+        "adr_format.md",
+        "adr_principles_spec.md",
+        "document_style_guide.md",
+        "deterministic_generation_spec.md",
+        "spec_priorities_spec.md",
+    },
+    "plan": {
+        "review_criteria_plan.md",
+        "plan_principles_spec.md",
+        "additive_development_spec.md",
+        "frontmatter_format.md",
+        "spec_priorities_spec.md",
+    },
+    "uxui": {
+        "review_criteria_uxui.md",
+        "document_style_guide.md",
+        "spec_priorities_spec.md",
+    },
+}
+
 
 def run(root, *paths):
     argv = [sys.executable, str(SCRIPT), str(root)]
@@ -89,6 +133,16 @@ class ResolveReviewDocsTest(unittest.TestCase):
         self.assertIn("design_principles_spec.md", docs[DESIGN.name])
         self.assertEqual(docs[PLAN.name][0], "review_criteria_plan.md")
         self.assertIn("plan_principles_spec.md", docs[PLAN.name])
+
+    def test_review_target_types_lists_every_document_of_each_kind(self):
+        """実物の一覧から、どの種別の文書も欠けていない（文書の実在は、読むときに確かめられる）。"""
+        path = resolve_review_docs.TARGET_TYPES
+        _, kinds = resolve_review_docs.parse_target_types(
+            path.read_text(encoding="utf-8"), path.parent
+        )
+        self.assertEqual(
+            {kind: set(names(docs)) for kind, docs in kinds.items()}, PER_KIND
+        )
 
     def test_read_is_the_union_of_common_and_item_documents_without_duplicates(self):
         code, payload = run(REPO_ROOT, REQUIREMENT, DESIGN, ADR)

@@ -314,6 +314,20 @@ Skill が失敗した場合は Phase 4.4 のチェック項目を手動で確認
 
 commit/push の確認フローを担うスキル（例: `anvil:commit`）が available-skills にあれば呼び出す。無ければ `git add` → `git commit` の手順を案内する。
 
+### レビュアーを終わらせる
+
+`/forge:review` が使った常駐レビュアーは、計画書が最後の対象なので、ここで終わらせる。使った AI によらず、次の両方を実行する（会話が無ければ何もしない）。
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resident_reviewer.py" finish --backend claude --project-root "${CLAUDE_PROJECT_DIR}"
+```
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resident_reviewer.py" finish --backend codex --project-root "${CLAUDE_PROJECT_DIR}"
+```
+
+終了コードが 1 でも止めない。計画書は完成している。`errors` と、残っている会話を `claude stop <id>` で止められることを利用者に知らせて、完了案内へ進む。
+
 ### 完了案内
 
 作成したファイルパスとともに次のステップを案内する:

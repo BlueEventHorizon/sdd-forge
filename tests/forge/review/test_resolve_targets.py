@@ -129,7 +129,7 @@ class DiffModeTest(unittest.TestCase):
     def test_work_area_is_excluded_when_not_gitignored(self):
         """`.temp/` を無視していないプロジェクトでも、作業置き場の一時物は対象に混ざらない。
 
-        本体が置く下書き・受け渡しファイルが対象に混ざると、網羅の検証が必ず漏れで止まる。
+        レビュー本体が置く対象の一覧や常駐の記録が対象に混ざると、利用者のファイルではないものをレビューさせる。
         """
         with tempfile.TemporaryDirectory() as tmpdir:
             project_root = Path(tmpdir)
@@ -138,8 +138,8 @@ class DiffModeTest(unittest.TestCase):
             _commit_all(project_root, "initial commit")
 
             _write(project_root, "base.txt", "changed\n")
-            _write(project_root, ".temp/forge/review/x/roster_draft.json", "{}\n")
-            _write(project_root, ".temp/forge/review/review_scope.txt", "scope\n")
+            _write(project_root, ".temp/forge/review/work_x/targets.json", "{}\n")
+            _write(project_root, ".temp/forge/review/resident_claude.json", "{}\n")
             # `.temp` で始まるだけの別の名前は、作業置き場ではない
             _write(project_root, ".temporary/keep.txt", "keep\n")
 
@@ -347,7 +347,7 @@ class BranchModeTargetsTest(unittest.TestCase):
             _write(project_root, "committed.py", "print(1)\n")
             _write(project_root, ".temp/committed.json", "{}\n")
             _commit_all(project_root, "add files on feature")
-            _write(project_root, ".temp/forge/review/review_scope.txt", "scope\n")
+            _write(project_root, ".temp/forge/review/resident_claude.json", "{}\n")
 
             result = resolve_targets_mod.resolve_targets("branch", project_root, None)
 
@@ -723,7 +723,7 @@ class DirsModeTest(unittest.TestCase):
             _init_repo(project_root)
             _write(project_root, "docs/a.md", "a\n")
             _commit_all(project_root, "initial commit")
-            _write(project_root, ".temp/forge/review/x/roster_draft.json", "{}\n")
+            _write(project_root, ".temp/forge/review/work_x/targets.json", "{}\n")
 
             result = resolve_targets_mod.resolve_targets(
                 "dirs", project_root, None, "docs,.temp"

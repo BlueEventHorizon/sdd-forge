@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file.
 
+## [forge 0.3.1] - 2027-01-03
+
+### forge
+
+- **変更**: 要件と設計の対応を、設計書の本文に書いた識別子ではなく、充足の宣言（設計の節が満たす要件の節を並べた、表示されない記述）で持つ。`/forge:start-design` が設計を書く時点で記録する。doc-link の充足の宣言の機能が要る（0.4.1 で確認）（#55）。
+- **変更**: 本文に要件の識別子を書いた設計書が残っていると、漏れの検査と計画の作成が止まる。`/forge:migrate-satisfies` で移す。
+- **変更**: `/forge:start-plan` は、要件が変わって見直していない設計があると、見直しが終わるまで計画を作らない。
+- **変更**: `/forge:review` の `--level` の既定を、致命的な問題だけから、重要な問題までに変えた。致命的なものだけでよいときは `--level critical` を指定する。
+- **変更**: `/forge:review` は、`--interactive` と `--auto` の同時指定を受け付けない。
+- **feat**: 既存の設計書を充足の宣言へ移し、対応の抜けを補う `/forge:migrate-satisfies` を追加した。
+- **feat**: `/forge:update-db-specs` が、要件が変わって見直しが要る設計を、最後に示す。
+- **feat**: `/forge:update-db-links` が、移動した文書への古いリンク先も直す（#48）。
+- **fix**: `/forge:start-plan` が、タスクグループの完了時に検査が通るかと、executor に任せられるかを確かめずに計画を作る不具合を直した。
+- **fix**: `/forge:consult` が、複数の項目を統合して示すときに、統合したことと理由を示すようにした。
+- **refactor**: 見出し・リンク・識別子の解釈と、参照の書き直しを doc-link に任せ、重複していた実装と内部用のスキル `resolve-db-ids` を廃止した。
+
+## [marketplace 0.3.1] - 2027-01-03
+
+### marketplace
+
+- **chore**: forge 0.3.1 のリリースに伴い marketplace バージョンをバンプ
+
 ## [forge 0.3.0] - 2027-01-02
 
 ### forge

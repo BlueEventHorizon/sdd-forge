@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-2fe99w",
-  "indexed_hash": "a58fdd91b1dca31cb61d084dd190daebdf4e21877510286a9824132502844b60",
+  "indexed_hash": "cbc7946fa503eb28360447733b2960925e16392a05cc42c6f70600288f5af7fb",
   "last_check": {
     "result": "success"
   },
@@ -151,28 +151,28 @@
       "section_id": "dl-vyzapv"
     },
     {
-      "content_hash": "042f14bcb9b0da40522ee14d3637a5e0b7296a14bf6b0f07f01bb856fa5d64bf",
-      "heading": "2. 手順",
-      "position": 2,
-      "section_id": "dl-gktwmw"
-    },
-    {
       "content_hash": "0d3032f32a9ab2bbb9710a059306ee370015489bc3943705ba76f9c0cfc61b18",
       "heading": "Step 6. プロジェクト固有のルールを適用する",
       "position": 14,
       "section_id": "dl-qrft3e"
     },
     {
-      "content_hash": "11d09e34f04dc7fb851e09b1b878184b910f811a0fa98f3715cc8688834e27ed",
-      "heading": "1. 入力",
-      "position": 1,
-      "section_id": "dl-bpyrm7"
-    },
-    {
       "content_hash": "19fae72d97b16ceba29ea981367f98384f03e0fc7ae95d8bba9e92aa6d1e0cba",
       "heading": "Step 5. フェーズに分ける",
       "position": 13,
       "section_id": "dl-c7dx7p"
+    },
+    {
+      "content_hash": "19fc88f6906a4ebea5aba89258db1cbc44041ac89a0cad227519a58c2348631d",
+      "heading": "2. 手順",
+      "position": 2,
+      "section_id": "dl-gktwmw"
+    },
+    {
+      "content_hash": "1e58df0b74725323ed2880073d56ea0d73359190e59055f97b92f7dd5094feec",
+      "heading": "1. 入力",
+      "position": 1,
+      "section_id": "dl-bpyrm7"
     },
     {
       "content_hash": "2bb3d0cba792eea37a76363e9a4b2065c308088579db1044ac98633e3d316922",
@@ -205,6 +205,18 @@
       "section_id": "dl-79tmh1"
     },
     {
+      "content_hash": "7d02a1b019143149540ea0cb66a4366f344b224bc7b4c9ef75b88f7922b654e1",
+      "heading": "Step 2. 既存実装との不一致を分析する",
+      "position": 7,
+      "section_id": "dl-4dszsk"
+    },
+    {
+      "content_hash": "8de0198f69243d8fd8d4142bb4fc64c7335b43825cdce85265fab164d7ad207d",
+      "heading": "旧実装を残す必要があるかの判定",
+      "position": 10,
+      "section_id": "dl-cc624f"
+    },
+    {
       "content_hash": "90634a874508096612433df82f80be3bd420c9a7a65834b061241d7b3ea10b77",
       "heading": "4. 戦略書の構成",
       "position": 16,
@@ -217,25 +229,13 @@
       "section_id": "dl-waep3j"
     },
     {
-      "content_hash": "aaf1d7bd27b53fbfd44bd55cdebb90726e845a8ea2833a553b606ba22f8dc8fc",
-      "heading": "旧実装を残す必要があるかの判定",
-      "position": 10,
-      "section_id": "dl-cc624f"
-    },
-    {
-      "content_hash": "bc99cba2d5e249e096928ae7998acb5483f995704ef565e158b525ec8167a9ae",
-      "heading": "Step 2. 既存実装との不一致を分析する",
-      "position": 7,
-      "section_id": "dl-4dszsk"
-    },
-    {
       "content_hash": "e40e68266670affd035c7f16417b56c88480194ac6809867f2af6bb6b4a46dbb",
       "heading": "不一致の洗い出し",
       "position": 8,
       "section_id": "dl-8h2ra9"
     },
     {
-      "content_hash": "f3effa27f0f7e57dd6472534dfd81b1e3d79af0127f9215b9ff788145d146336",
+      "content_hash": "e5dcf291b6dbd2ffcaf164cb12e8917053d5d508c33944c239588262c888e1fe",
       "heading": "実装戦略書の策定手順",
       "position": 0,
       "section_id": "dl-va5tqs"

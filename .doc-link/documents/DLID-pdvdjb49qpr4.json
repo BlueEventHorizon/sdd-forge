@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-pdvdjb49qpr4",
-  "indexed_hash": "3a9997495ff9b5b9c2129dbdd63450c9bc46c51bbcb9f1d6250c9d2bc8dc25f6",
+  "indexed_hash": "312a09443f74b4d5dcd1b3eb09d17b7a5d5996f210988114eb8a3f17da30c887",
   "last_check": {
     "result": "success"
   },
@@ -60,34 +60,22 @@
       "section_id": "DLID-3743tyhjjx53"
     },
     {
+      "content_hash": "10c8481a3fda9eb6462ed36ae8e42a8e8c5d1c83fe37e586dd67484b56567db0",
+      "heading": "設計手法",
+      "position": 0,
+      "section_id": "DLID-m5jc8yfneyk6"
+    },
+    {
       "content_hash": "24d030a7121fcc86dd6bccb034d003fc12adb60358b3f7dbfcb6fff607d45a7a",
       "heading": "1.6 入力・処理・出力を契約として明確化する理由",
       "position": 7,
       "section_id": "DLID-18gchftd1fcj"
     },
     {
-      "content_hash": "28bd779f91c1fe3f802c643830871fca5f6a052248a35cbafc966704849fe44d",
-      "heading": "2.5 基本要件と基本設計",
-      "position": 13,
-      "section_id": "dl-5xqw0w"
-    },
-    {
-      "content_hash": "2c6f48ad8b9a4b40c758ff5178e4ddfb355701fd7dd96c3e62efb37e66a635a2",
-      "heading": "2.4 要件の参照",
-      "position": 12,
-      "section_id": "dl-yrgrx8"
-    },
-    {
       "content_hash": "44a0b1379edd507208df5c63f6d02ef2bd1afc18a99b1b660f84daa9acadecf1",
       "heading": "Step 2. 責務を見つけ、クラスとして定義する（設計の起点）",
       "position": 17,
       "section_id": "DLID-zxnwnf0m3ckk"
-    },
-    {
-      "content_hash": "4e426ba9c9b22b08c77a90269bab2603148cb80dcd4ad24f2f275dff28de7204",
-      "heading": "3. 手順",
-      "position": 14,
-      "section_id": "DLID-3bf8qxycwmnk"
     },
     {
       "content_hash": "6423e1eff60792c730b4fe20941db12ae19b737b380e0a8e481c6b9ab7b1b3ff",
@@ -102,28 +90,34 @@
       "section_id": "DLID-3xm6xx08kdy2"
     },
     {
+      "content_hash": "6c80562ff4b2c46cb61f356b0768a13159e5a43bb8b24440b9e8f9a0e71f8d13",
+      "heading": "2.4 要件の参照",
+      "position": 12,
+      "section_id": "dl-yrgrx8"
+    },
+    {
       "content_hash": "7210afd258980de0e26be15f6781bcf5a3a1132c775f9443a9285f274c2048d0",
       "heading": "Step 4. 契約を書く（共有データ定義・モジュール表）",
       "position": 19,
       "section_id": "DLID-js6jjce3a70f"
     },
     {
-      "content_hash": "74c810989a5a80bea80bd3f82ff50cb80a5b42bfc1fc778574116949288aa364",
-      "heading": "4. 設計の範囲",
-      "position": 24,
-      "section_id": "DLID-6zgrrevpyemg"
-    },
-    {
-      "content_hash": "77deb93a2562ad6529b11ed473561406b9ce1d27683c056920f9304415214869",
-      "heading": "2.2 成果物",
-      "position": 10,
-      "section_id": "DLID-rg34vkq3gc7c"
+      "content_hash": "8abeee7a93cd51b667367fc3ade6a4c5a890a292560c1ec36b547d1957902dc9",
+      "heading": "2.5 基本要件と基本設計",
+      "position": 13,
+      "section_id": "dl-5xqw0w"
     },
     {
       "content_hash": "8bb14d04f29f58d33a0516b9f95f8640aff57d97e30f4ea8ac16b9db0feb4b68",
       "heading": "モジュール表",
       "position": 21,
       "section_id": "DLID-rvg40swxrz7w"
+    },
+    {
+      "content_hash": "8cbe6b948cb1c50e21fcad92a5afa90818e9d5ffccb7f99acc0f62dd5df85a23",
+      "heading": "2.3 基本設計と詳細設計",
+      "position": 11,
+      "section_id": "dl-csqnzz"
     },
     {
       "content_hash": "95f5cc06a43e5596d6a0651ec905373d6598dee0680148bb21f269c89131cf9b",
@@ -138,16 +132,16 @@
       "section_id": "DLID-e4qvjz1fede6"
     },
     {
-      "content_hash": "9c4a0c3f398556f9965e937706737ca8e55509192188b114618aaacba74ad7ba",
-      "heading": "2. 入力と成果物",
-      "position": 8,
-      "section_id": "DLID-3d7bb1b9mew2"
-    },
-    {
       "content_hash": "9cd66559bb9aaf2626b08801033267b484be67fd1f737b5e2c33d2d38a2f6f6e",
       "heading": "Step 3. 要件を演じる（シーケンス図）",
       "position": 18,
       "section_id": "DLID-dx3d11qdfxqe"
+    },
+    {
+      "content_hash": "a00fe740487cf0b5ae4d17504bbfee23095acacc39484864098fe8cc4fda7d98",
+      "heading": "3. 手順",
+      "position": 14,
+      "section_id": "DLID-3bf8qxycwmnk"
     },
     {
       "content_hash": "b44cd5822f2e80b26bc8ae12f2df12a5feea2d842413bd5b7062ba02053bfb71",
@@ -168,34 +162,40 @@
       "section_id": "DLID-wyfmjtgwcr78"
     },
     {
-      "content_hash": "c5dffc95e52f99a4ff3e14c46eac9e273b9b49658dc0b39a9cff4deca1573656",
-      "heading": "設計手法",
-      "position": 0,
-      "section_id": "DLID-m5jc8yfneyk6"
-    },
-    {
       "content_hash": "c701fa09831afc5361c78c53c57ed83c90970922cb0f7891eca9b580c7d75285",
       "heading": "2.1 入力（既にあるもの）",
       "position": 9,
       "section_id": "DLID-a1b6j1y0cqma"
     },
     {
-      "content_hash": "da1ca25e1d8f60bc8c99923b9e9b2f4cc083da930dad209494748adb0b8a092b",
-      "heading": "2.3 基本設計と詳細設計",
-      "position": 11,
-      "section_id": "dl-csqnzz"
+      "content_hash": "ec61377c2442f803930393726137ecb80f35bd2f916dfa5bbe531a4b6dc7e501",
+      "heading": "2. 入力と成果物",
+      "position": 8,
+      "section_id": "DLID-3d7bb1b9mew2"
     },
     {
-      "content_hash": "ef8e76f587ec5e68dad769838a027e9045ba1d83971716160f65ff5d9dde3a53",
+      "content_hash": "edf5fe5a3ba3749b6782cf9aa465594e5e8d75dd3641455df79558db98538c59",
       "heading": "Step 6. 整合性を確かめる",
       "position": 23,
       "section_id": "DLID-4zxhg4w3945v"
+    },
+    {
+      "content_hash": "f78866fce2a698d9fdd0391ba8c173e6d634b1cdbb8e90072ad46ae6aca8c95c",
+      "heading": "2.2 成果物",
+      "position": 10,
+      "section_id": "DLID-rg34vkq3gc7c"
     },
     {
       "content_hash": "fe9addb066216f6ae82c49ecd409a2fd5caafbb60234d4e270a69efeb9d0ba9c",
       "heading": "1.2 クラスに「保持データ」と「メソッド」を書く理由",
       "position": 3,
       "section_id": "DLID-hb0af5ybn7nk"
+    },
+    {
+      "content_hash": "ff137c0eba1598c77db115f2d5df2894e02b88253741a0924680fee66b36975f",
+      "heading": "4. 設計の範囲",
+      "position": 24,
+      "section_id": "DLID-6zgrrevpyemg"
     }
   ]
 }

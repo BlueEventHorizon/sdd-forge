@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-07e743",
-  "indexed_hash": "5face8132d9e3e8ead724206845bc0c23b3ae42b1c7ceda63783abcf4d7937a9",
+  "indexed_hash": "e95c0188f68336b019313b6c11512820a9ba200a62b05692e5be19700294f43d",
   "last_check": {
     "result": "success"
   },
@@ -8,16 +8,16 @@
   "references": [],
   "sections": [
     {
+      "content_hash": "2c57259925b7843c7dbe717a687babdacb47962c1b7c2b0f43089939ac41dbc1",
+      "heading": "前の所見の扱い",
+      "position": 6,
+      "section_id": "dl-rw19bz"
+    },
+    {
       "content_hash": "692118d8ba784b9cca5e4757ec8627e6e6cb9d8803f70813a091b5ca51fd294f",
       "heading": "なぜ頼むか",
       "position": 1,
       "section_id": "dl-rm03bh"
-    },
-    {
-      "content_hash": "8682232bb64ce209954f587cde6987fecb4122018033a184690dcf29af774576",
-      "heading": "常駐レビュアーへの頼み方",
-      "position": 0,
-      "section_id": "dl-4mh3dj"
     },
     {
       "content_hash": "89fa7a2364ec7b79b5703ae0a3c82646f18fc3fdbd84bd985232018d7e652f05",
@@ -32,7 +32,7 @@
       "section_id": "dl-n35qc4"
     },
     {
-      "content_hash": "ac12d95918f12181f56ef49c9d8839ae6dc4bd37c5339b4560accb145f03560f",
+      "content_hash": "a83353d0bf49b63e022709ebf1e5e18945f7c89dd62ffa16e27de3e049aa43dc",
       "heading": "見方",
       "position": 2,
       "section_id": "dl-3mfvf3"
@@ -50,10 +50,10 @@
       "section_id": "dl-ac57hj"
     },
     {
-      "content_hash": "f24ab16e9e621a518e36b15974b45b2b4af44d3e6aa2dbb5f12e37dd9b484d8e",
-      "heading": "前の所見の扱い",
-      "position": 6,
-      "section_id": "dl-rw19bz"
+      "content_hash": "f7f4b94466315981d5a8177cb81401c67529295ead7cd639861aff555ece7a70",
+      "heading": "常駐レビュアーへの頼み方",
+      "position": 0,
+      "section_id": "dl-4mh3dj"
     },
     {
       "content_hash": "ff89914134c487a80b6c7a5bac787f02b7ec67e12c60c5f3160b359cf32a558e",

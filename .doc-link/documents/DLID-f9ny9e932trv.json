@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-f9ny9e932trv",
-  "indexed_hash": "09368fa450b8a2fc030a789bd9c8c3a614f279799ed98b5c3731f94a00835f94",
+  "indexed_hash": "0c307fd0bf3ec11fc74b52530bea8726ae35a3386e9a9342e0a013056d193276",
   "last_check": {
     "result": "success"
   },
@@ -53,12 +53,6 @@
       "section_id": "DLID-hx44sczxqdw7"
     },
     {
-      "content_hash": "2766a265fae52e652332a9102988c4f61d3d9aec255baa093a5085a764cac38c",
-      "heading": "要件定義書・設計書で優先すること",
-      "position": 0,
-      "section_id": "DLID-03hk8vasbrh7"
-    },
-    {
       "content_hash": "3347a4a8e6c43202db0727391623ad69f223432ee8da274a6f67fb051be17eb1",
       "heading": "10. 非機能要件カテゴリ網羅性",
       "position": 15,
@@ -77,10 +71,10 @@
       "section_id": "DLID-zh4af8vpp7fv"
     },
     {
-      "content_hash": "4ccbd1a3b22ece6340f8a254f0eaf214d9f80d9cce69f42b135305f558c003d0",
-      "heading": "6. 定量目標そのものの要件/設計への振り分け",
-      "position": 11,
-      "section_id": "DLID-1tsfg2en7s15"
+      "content_hash": "521c7259d27751058a053c42a02da2fae7738df11ec8116631ae7197d7dee507",
+      "heading": "要件定義書・設計書で優先すること",
+      "position": 0,
+      "section_id": "DLID-03hk8vasbrh7"
     },
     {
       "content_hash": "551da1d43f8a513b987e27b01310b4eb9f530b7f399f1b445eb7adbd10fb16c3",
@@ -141,6 +135,12 @@
       "heading": "文書間の依存方向 (forge の文書生成自体に適用)",
       "position": 2,
       "section_id": "DLID-hqfw8we4xx08"
+    },
+    {
+      "content_hash": "f1d01984db9ae1c5470533c46ba592bc7e4e8c6f40fe2fecb81ea7f0aaeca84a",
+      "heading": "6. 定量目標そのものの要件/設計への振り分け",
+      "position": 11,
+      "section_id": "DLID-1tsfg2en7s15"
     }
   ]
 }

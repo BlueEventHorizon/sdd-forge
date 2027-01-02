@@ -1,6 +1,6 @@
 {
-  "applied_hash": "661251ff504d1a90f4d01ac1a09ec136de725236129f5d4e7b99f47fc0e3de07",
-  "content_hash": "661251ff504d1a90f4d01ac1a09ec136de725236129f5d4e7b99f47fc0e3de07",
+  "applied_hash": "caaa03178fd10e7d215a061470d40124c849905ad8c5b411e64bce92e24c5616",
+  "content_hash": "caaa03178fd10e7d215a061470d40124c849905ad8c5b411e64bce92e24c5616",
   "doc_link_id": "DLID-jtc4qnjwbdxf",
   "keywords": [
     "frontmatter",
@@ -8,27 +8,28 @@
     "temporary-feature",
     "feature_note",
     "doc_status",
-    "not_implemented",
     "spec_type",
-    "design_basic",
     "差分 feature",
-    "SoT"
+    "not_implemented",
+    "design_basic",
+    "基本の文書"
   ],
-  "purpose": "forge が要件定義書・設計書に付与する frontmatter キー（差分 feature 運用と文書の種別）の定義を集約する単一の真実源（SoT）を提供する。",
+  "purpose": "forge が要件定義書・設計書に付与する frontmatter キー（差分 feature 運用のキーと文書の種別のキー）の定義を、単一の真実源としてまとめる",
   "summary": [
-    "差分 feature の一時マーカー feature_type: temporary-feature と feature_note の文言の定義",
-    "計画書には frontmatter を付与せず、タスクが指す設計の節から feature_type を辿って種別を判定すること",
-    "文書のライフサイクル状態を示す doc_status の値（draft、not_implemented）、付与対象、記法、解除条件",
-    "他のツールのキーとの衝突を避けるためのキー名の選び方",
-    "基本と詳細に分けた文書に付ける spec_type の値（requirement_basic、requirement_detail、design_basic、design_detail）と付与対象・書く時点",
-    "同じ feature のディレクトリにある基本の文書との組の対応と、feature の外にある基本の文書の扱い"
+    "feature_type: temporary-feature と feature_note による差分 feature の一時マーカー。要件定義書と設計書で同じ文言を使う",
+    "計画書には frontmatter を付与せず、タスクが指す設計の節から feature_type を辿って追加 feature かを判定する",
+    "doc_status の値域 draft と not_implemented、付与対象、記法、解除条件",
+    "他のツールのキーとの衝突を避けるため、type や notes のような汎用の名前を使わない",
+    "spec_type の値域 requirement_basic・requirement_detail・design_basic・design_detail と基本・詳細の使い分け",
+    "spec_type を付ける対象と、文書を作る SKILL が作成時点で書くという時点の規定",
+    "同じ feature のディレクトリにある組になる基本の文書の扱いと、feature の外の基本の文書を必読にするかの判断"
   ],
   "tasks": [
-    "追加 feature の要件定義書・設計書に frontmatter を付与する",
-    "doc_status の付与や解除を判断する",
-    "要件定義書・設計書を基本と詳細に分けて spec_type を付ける",
-    "実装のタスクで組になる基本の文書を収集する",
-    "追加 feature の計画書かどうかを判定する"
+    "要件定義書・設計書の frontmatter を書く、または確認する",
+    "差分 feature の一時マーカーを付与するか判断して記述する",
+    "doc_status の付与や解除を行う",
+    "基本と詳細に分けた文書に spec_type を付ける",
+    "実装タスクや計画で組になる基本の文書を特定する"
   ],
   "title": "追加 feature frontmatter 定義"
 }

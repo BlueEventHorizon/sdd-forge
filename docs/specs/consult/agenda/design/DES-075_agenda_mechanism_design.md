@@ -8,7 +8,7 @@ doc_link_id: DLID-vyz6fzhdfk3a
 
 agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱う。表示層との境界は §8 を参照。
 
-現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-101 §3.13][dl-bxh8bp]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 §8][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
+現在の `review` は段階的提示を同じ会話で `consult` へ委譲し、提示状態は会話にだけ持つ（[DES-101 採否で渡すもの][dl-bxh8bp]）。`consult brief` の要旨・推奨案の記録は提示状態ではなく、agenda の記録でもない。対話の用途の HTML 生成設計も [DES-078 未確定事項][DLID-3px7cfx6a0ne] で未確定であり、本機構への接続は前提としない。
 
 保存形式は、構文自体が値の境界を持つ JSON（標準ライブラリ `json` のみ）を採用する（DLID-anc8xcrd30b5）。PyYAML は外部依存のため採らず、TOML は標準ライブラリで書き込みができないため採らない。
 
@@ -142,7 +142,7 @@ classDiagram
 | `content_version`             | `agenda_store.py` が書き込みごとにインクリメントする整数。比較が確実な整数を使う（タイムスタンプではない）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —            |
 | `config.identity`             | 記録の識別名。`agenda_store.py` が `path` の親ディレクトリ名から導出する。CLI の固定パスでは `review` になる（§7）。呼び出し側は `identity` を渡さない（DLID-w1fwjdysx0yb、DLID-9qsb2ca8mxkc）                                                                                                                                                                                                                                                                                                                                                                                                                          | —            |
 | `config.item_fields`          | 呼び出し側が `items[].fields` に含める属性キーの一覧（agenda 側は意味を解釈しない。DLID-w1fwjdysx0yb）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | —            |
-| `config.severity_field`       | 重大度を引くキー名。重大度バッジの表示と値の探索順は [DES-077 §3.1a][DLID-h3hyw6q2h0k3] が定める。値の意味は解釈しない（DLID-w1fwjdysx0yb）                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | —            |
+| `config.severity_field`       | 重大度を引くキー名。重大度バッジの表示と値の探索順は [DES-077 重大度の表し方][DLID-h3hyw6q2h0k3] が定める。値の意味は解釈しない（DLID-w1fwjdysx0yb）                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | —            |
 | `structural_judgment`         | 構造判定の結果。**個別項目の状態遷移が起きる前に、このフィールドが埋まっていなければならない**（DLID-5x3m6k1g1tct）。呼び出し側が専用の `record` 呼び出し（§6）で渡すのは `note` の 1 値だけであり、`recorded`（bool）は `agenda_store.py` がその非空値を受理したときに `true` として書き込む。`start` は構造判断を受け取らず、`recorded: false`・`note: null` で記録を開始する。新規項目追加の専用形は、追加後の集合に対する非空の構造判断を 1 値として受け取り、項目追加と一体で記録する（§5.1a）。`recorded_at` のような監査用タイムスタンプは、どのロジック・表示からも参照されない不要フィールドと判断し設計しない | —            |
 | `items[].problem`             | 論点（何が問題か・何を決めたいか）。任意の自由記述。`start` では `agenda_wrapper.py` が入力の `combined` 配列の各項目の `text` を `problem` にも置く。`record` で追記・修正でき、状態遷移の判定には関与しない                                                                                                                                                                                                                                                                                                                                                                                                           | —            |
 | `items[].recommendation`      | 推奨を記す任意の自由記述。`record` で渡す。状態遷移の判定には関与しない                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | —            |
@@ -197,7 +197,7 @@ classDiagram
 
 条件を満たさない `record` 呼び出しは拒否し、不足しているフィールド名を含む `{"ok": bool, "missing_fields": list[str]}` を返す。呼び出し側はこれを利用者へ提示できる。
 
-**決着は `decision` の 3 値がすべて空でないことをもって判定する**（`is_settled()`）。2 値までしか揃っていない項目は未決着である。**残件数はこの述語で未決着と判定される項目の件数として算出する**（DLID-stbrje0y3bn2）。`pending_item_ids()` はその `id` を返し、`handle_pending()` が件数を導出する。§7 の記録削除条件と [DES-077 §3.3][DLID-s0h8dynx7kf8] の表示も同じ決着条件に揃える。
+**決着は `decision` の 3 値がすべて空でないことをもって判定する**（`is_settled()`）。2 値までしか揃っていない項目は未決着である。**残件数はこの述語で未決着と判定される項目の件数として算出する**（DLID-stbrje0y3bn2）。`pending_item_ids()` はその `id` を返し、`handle_pending()` が件数を導出する。§7 の記録削除条件と [DES-077 状態欄の導出][DLID-s0h8dynx7kf8] の表示も同じ決着条件に揃える。
 
 ### 5.1a 新規項目の追加に伴う構造判定の再要求 DLID-jh4wwxwmr12b
 
@@ -316,7 +316,7 @@ sequenceDiagram
 
 ### 個数を 1 つに置く理由 DLID-7enywg1cby7d
 
-この CLI は記録の識別子を受け取らず、プロジェクト内の固定パスを操作する。1 つの記録を扱う範囲では、識別のための名前や列挙のための境界を持つ必要がない（DLID-9qsb2ca8mxkc）。`config.identity` はその記録の表示名の材料であり、HTML の見出しは `review`、タブのタイトルは `アジェンダ: review` となる（[DES-077 §3][DLID-gmcgrtf5m2js]）。
+この CLI は記録の識別子を受け取らず、プロジェクト内の固定パスを操作する。1 つの記録を扱う範囲では、識別のための名前や列挙のための境界を持つ必要がない（DLID-9qsb2ca8mxkc）。`config.identity` はその記録の表示名の材料であり、HTML の見出しは `review`、タブのタイトルは `アジェンダ: review` となる（[DES-077 テンプレート][DLID-gmcgrtf5m2js]）。
 
 ## 8. 表示生成設計 DLID-jqxg5zgkyk5y
 
@@ -327,7 +327,7 @@ sequenceDiagram
 **`agenda_store.py` の書き込み系関数（`start`・3 形の `record`）は、JSON への書き込みが成功した直後に `agenda_render.py` を呼び出し、表示を再生成する。** 呼び出し側が明示的に再描画を要求する CLI コマンド・引数は持たない（DLID-kr6q98nabe64）。
 
 - **理由**: 再描画の要否・タイミングを呼び出し側の記憶に委ねると、`record` の後に再描画を呼び忘れた場合、提示が記録（`agenda.json`）より古いまま取り残される。これは [REQ-021 提示と記録の一致][DLID-kr6q98nabe64]「提示の内容と記録の内容が食い違わないこと」が禁じる状態そのものであり、呼び忘れという人的な失敗経路を許すことになる。生成のトリガーを機構側（`agenda_store.py`）に持たせることで、記録が変わった時点で提示も必ず追従する構造にする
-- `start`・`record` はいずれも `content_version` を増やし、`agenda.html` と `agenda_state.js` を再生成する。開いているタブが更新を検知する仕組みは [DES-077 §4.2][DLID-s8t7ab2se581] が定める
+- `start`・`record` はいずれも `content_version` を増やし、`agenda.html` と `agenda_state.js` を再生成する。開いているタブが更新を検知する仕組みは [DES-077 世代番号の比較][DLID-s8t7ab2se581] が定める
 - **実装方針**: `agenda_store.py` は書き込み成功後、`agenda_render.py` の描画関数を呼び出す（同一プロセス内の関数呼び出し、または軽量なサブプロセス起動）。読み取り専用コマンド（`next`・`pending`）は記録を変更しないため再描画を伴わない
 - **失敗時の扱い**: 再描画に失敗した場合も、成功した JSON の更新は巻き戻さない。記録を正本とし、再描画の失敗は `status: partial` として呼び出し側に伝える
 
@@ -336,7 +336,7 @@ sequenceDiagram
 - **単体テスト対象**（DLID-0ez59rcybk15）:
   - `agenda_store.py`: `structural_judgment` 未記録時は種類を問わず項目への値追加が拒否されること（[REQ-019 個別処理の前に構造の妥当性を判定する][DLID-5x3m6k1g1tct]）、`decision.*` の各値は `background` / `essence` が非空なら 1 つずつ受理され、残りの `decision` 値を同じ呼び出しの必須条件にしないこと（§5.1）、JSON 読み書き失敗時に既定値で補わず明示エラーを返すこと（[REQ-019 失敗の可視性][DLID-y6qky6vadxwn]）、`next_item_id()` / `pending_item_ids()` が `decision.by`・`decision.outcome`・`decision.reason` の 3 値すべてが非空かという決着述語に基づき次項目・残件（`pending_item_ids()` の呼び出し元が `len()` で導出する）を正しく返すこと（[REQ-019 次の行動を数えずに得られる][DLID-stbrje0y3bn2]）、`start` / 3 形の `record` の書き込み成功後に `agenda_render.py` が自動的に呼ばれること・呼び出しが失敗しても記録側の状態遷移は成立したままであること（§8.1）、各書き込みで `content_version` が 1 増えること、`items[].last_changed_fields` がその呼び出しで加えた 1 つの名前と一致し、**同時に他の項目の `last_changed_fields` が空になること**（[REQ-019 変更情報の保持][DLID-xztk84b3dz1y]・上記「直前の更新の一意性」。別項目を続けて更新しても印が累積しないこと、構造判断・新規追加ではどの項目にも印が立たないこと、拒否された呼び出しでは印が変わらないこと）、`finish` が 3 値の揃わない項目を残したまま呼ばれても記録を削除せず、全項目で 3 値が揃った場合に削除すること
   - `agenda_schema.py`: 受理条件の判定（§5.1 の表と決着の述語。入力の形式検査は持たない）
-  - `agenda_render.py` の単体テストは [DES-077 §5][DLID-ps0be4pzpnf0] が持つ
+  - `agenda_render.py` の単体テストは [DES-077 テスト設計][DLID-ps0be4pzpnf0] が持つ
 - **統合テスト対象**: `start`（項目群を渡す） → 構造判断を記す `record` → 項目へ値を 1 つずつ加える `record` × N（背景・本質・決着の 3 値） → `next`/`pending` → `finish`の一連の呼び出しで、記録が意図通り遷移すること。あわせて、各書き込み操作の直後に表示が再生成され、内容が最新の`agenda.json`と一致すること（§8.1・[DES-077][des-077]）
 
 ## 10. AI 生成量の要件の充足の測定方法 DLID-as3acm82nvgv

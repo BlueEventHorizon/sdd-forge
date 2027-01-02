@@ -10,9 +10,9 @@ forge の create-\* スキルが使用するコンテキスト収集タスクの
 
 コンテキスト収集は 2 種類ある。文書検索は、オーケストレータが `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで直接呼ぶ。既存コードの探索は、各 SKILL.md（またはモード別ワークフロー文書）にインラインで定義した prompt で汎用 agent を Agent ツールで起動し、agent の **return value**（markdown bullet list）を main AI コンテキストに直接保持する。
 
-- 文書検索に Agent を挟まない（DLID-z95x19p40s6p。理由は [DES-010 §3.1][DLID-8k06jb24sm0m]）
+- 文書検索に Agent を挟まない（DLID-z95x19p40s6p。理由は [DES-010 概要][DLID-8k06jb24sm0m]）
 - 既存コードの探索結果は return value で受け取り、セッションディレクトリ・中間ファイルは使わない（DLID-1t4eyat3jpvp）
-- 文書検索が失敗したとき、または agent がエラー終了したときは、後続工程へ進まず、利用者に報告して指示を待つ（[DES-010 §3.5][DLID-ecx9m53ymvs3]）
+- 文書検索が失敗したとき、または agent がエラー終了したときは、後続工程へ進まず、利用者に報告して指示を待つ（[DES-010 失敗時の扱い][DLID-ecx9m53ymvs3]）
 
 ---
 
@@ -32,13 +32,13 @@ agent の bullet list の各行は `` `path` — 関連理由を 1 行 `` の形
 
 ## 3. スキル別タスク適用マトリクス DLID-r3707pgmaj3v
 
-start-design / start-plan / start-requirements の適用マトリクス・agent 構成は [DES-010 §3][DLID-594p7wtejzgg]〜[§4][DLID-jsc1res7bbed] を正本とする。`start-implement` はコンテキスト収集 agent を起動せず、本文書の対象外である（[DES-088][des-088]）。
+start-design / start-plan / start-requirements の適用マトリクス・agent 構成は [DES-010 コンテキスト収集][DLID-594p7wtejzgg]〜[スキル別設計][DLID-jsc1res7bbed] を正本とする。`start-implement` はコンテキスト収集 agent を起動せず、本文書の対象外である（[DES-088][des-088]）。
 
 ---
 
 ## 4. agent への指示 DLID-rq3pqqvfszw5
 
-既存コード収集 agent への指示は「検索目的・検索手段・出力契約」の3要素で構成する prompt テンプレートで渡す。テンプレートの形式は [DES-010 §3.3][DLID-xjfj833rxmmz] を正本とする。
+既存コード収集 agent への指示は「検索目的・検索手段・出力契約」の3要素で構成する prompt テンプレートで渡す。テンプレートの形式は [DES-010 既存コード収集][DLID-xjfj833rxmmz] を正本とする。
 
 セッションディレクトリや外部仕様書パスは渡さない。agent は prompt だけで自己完結して動作する（[REQ-001 参照文書の自己完結性][DLID-svjw8ytshy64]）。
 

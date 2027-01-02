@@ -14,7 +14,7 @@ doc_link_id: DLID-zehb6ge71vgb
 
 ### 1.1 対象システムの性質 DLID-x7vaf58m3c5w
 
-forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md §10.1][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
+forge プラグイン内部の文書運用であり、外部公開・本番運用・個人情報の保持を伴わない開発支援ツール相当のスコープである（[spec_priorities_spec.md 重大度の範囲][DLID-r645syjzxag1] の「上記いずれにも該当しない」に該当する）。
 
 ## 2. 前提条件 DLID-pe4jmfx4589a
 

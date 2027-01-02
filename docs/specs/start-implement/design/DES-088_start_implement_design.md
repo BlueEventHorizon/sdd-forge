@@ -13,7 +13,7 @@ doc_link_id: DLID-f8gem0wa3ac4
 - 計画書の作成とタスクの追加（`/forge:start-plan` の責務）
 - 計画書を作る側が検査を呼び出す組み込み（`/forge:start-plan` の設計の責務）。本設計は、検査の契約だけを定める（計画書検査）
 
-オーケストレータ・executor agent・タスクグループの定義は [REQ-034 §3][DLID-6ha5026bf0h3] に従う。加えて、本設計は**タスク実行単位**を使う。タスク実行単位とは、一緒に実装・レビューし、完了にするまとまりであり、タスクグループに属さないタスク 1 件、またはタスクグループ 1 つ（そのメンバー全員）である。並列に実行するのは、異なるタスク実行単位であり、タスクグループの中のメンバーは並列にしない。
+オーケストレータ・executor agent・タスクグループの定義は [REQ-034 用語][DLID-6ha5026bf0h3] に従う。加えて、本設計は**タスク実行単位**を使う。タスク実行単位とは、一緒に実装・レビューし、完了にするまとまりであり、タスクグループに属さないタスク 1 件、またはタスクグループ 1 つ（そのメンバー全員）である。並列に実行するのは、異なるタスク実行単位であり、タスクグループの中のメンバーは並列にしない。
 
 **入力で決まっている手段**
 
@@ -513,7 +513,7 @@ executor agent は一度に 1 タスクだけを実装し、検証が失敗し�
 
 ### 6.1 手段と配置 DLID-x9kmdwcnrtk1
 
-配置は [DES-024 §6.2][DLID-a7fnn8q6pm8m] の依存方向に従い、`SKILL.md → SKILL ローカル実体 → 共有低レベル script` の一方向とする。スクリプトは標準ライブラリだけで書く（外部依存は原則持たない。PyYAML も要らない）。
+配置は [DES-024][DLID-a7fnn8q6pm8m] の依存方向に従い、`SKILL.md → SKILL ローカル実体 → 共有低レベル script` の一方向とする。スクリプトは標準ライブラリだけで書く（外部依存は原則持たない。PyYAML も要らない）。
 
 | 責務             | 手段                                                                                            | 配置                                      | 既存の使用                                                                           |
 | ---------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -531,7 +531,7 @@ executor agent は一度に 1 タスクだけを実装し、検証が失敗し�
 | 観点文書の決定   | 設定の照合と文書の一覧は Script、ファイルを読んだ見分けはオーケストレータ（AI）                 | `scripts/review/resolve_review_docs.py`   | `resolve_doc_structure.py` の種別の照合                                              |
 
 - **executor agent をカスタム Agent にする理由**: 毎タスク、同じロールで起動する。親の context が肥大する（[plugin_claude_code_authoring_guide.md][plugin-claude-code-authoring-guide]）。手順は agent 定義が持つ
-- **状態遷移を 1 つの入口にする理由**: 5 つの遷移は、同じ計画書への順序付き位相であり、各場面の呼び出しが確定している（[DES-024 §2.2][DLID-kkp4fjbdb71x]）。モードは `--to in_progress|implemented|completed|failed|pending` とする
+- **状態遷移を 1 つの入口にする理由**: 5 つの遷移は、同じ計画書への順序付き位相であり、各場面の呼び出しが確定している（[DES-024 操作契約][DLID-kkp4fjbdb71x]）。モードは `--to in_progress|implemented|completed|failed|pending` とする
 - **script の共通の部品**: JSON の出力、失敗の返し方、一時ファイルを経由した公開は、`scripts/review/review_common.py` に 1 つだけ置き、各 script が import する。`/forge:review` の script も同じものを使う。script ごとに複製しない。置くのは使い手が確定した部品だけとし、必要になったときに足す
 - **新規 script の終了コード**: `0`（完了）・`1`（区別のないエラー）・`2`（引数）だけを返す。エラーの内容は、標準出力の `errors`（自然文の配列）に載せる（[plugin_script_error_output_rules.md][plugin-script-error-output-rules]）
 
@@ -543,7 +543,7 @@ executor agent は一度に 1 タスクだけを実装し、検証が失敗し�
 
 #### タスクコンテキスト DLID-8xh5hbmgewyg
 
-`TaskContext` は [REQ-034 §5.2][DLID-7wdbxtr8ge9j] のタスクコンテキスト形式に従う JSON で公開する（DLID-ge6xpw86prqk、DLID-7wdbxtr8ge9j）。次を定める。
+`TaskContext` は [REQ-034][DLID-7wdbxtr8ge9j] のタスクコンテキスト形式に従う JSON で公開する（DLID-ge6xpw86prqk、DLID-7wdbxtr8ge9j）。次を定める。
 
 - **識別値**: `context_id`。`{task_id}-{8 桁の 16 進}` とし、`文脈作成` が生成する。AI は組み立てない
 - **置き場**: 計画書と同じディレクトリの `tasks/{context_id}.json`。パスは計画書パスと識別値から script が決める。script が書き、読む側が script の返したパスを読む型の置き場である（[forge_agent_data_exchange_rules.md][forge-agent-data-exchange-rules]）。計画書の隣に置くのは、計画書・実装戦略書と同じライフサイクルで扱うためである。全タスク完了時の存廃の確認（O-08）で 3 つを一緒に残すか消すので、消す場所が 1 か所になり、途中で止まった実行の残骸もそこで消える。識別値を渡す側（オーケストレータ・executor agent）は、計画書パスも識別値として渡す
@@ -559,7 +559,7 @@ AI が候補入力（5.2 の `scope_in` / `scope_out` / `required_reading` / `im
 
 #### executor agent の結果 DLID-e5ns8gf34cgb
 
-executor agent は `TaskResult` を [REQ-034 §5.3][DLID-ysyzrz04rbrk] の結果形式で返す（DLID-ysyzrz04rbrk）。検査は 6.3 の「結果検査」で定める。
+executor agent は `TaskResult` を [REQ-034 executor の結果][DLID-ysyzrz04rbrk] の結果形式で返す（DLID-ysyzrz04rbrk）。検査は 6.3 の「結果検査」で定める。
 
 #### 選択結果 DLID-ga1nerfvy17e
 
@@ -697,7 +697,7 @@ stateDiagram-v2
    - 各設計の節の本文に直書きされた識別子（`markdown_sections.direct_identifiers`。数えない箇所は `trace_links.py` と同じ）と、本文が使うリンクのうち定義の title に識別子を持つものの識別子を集め、解決すべき識別子として返す（設計の節が実現する要件の節と、依拠する要件の節の候補）
 3. **3 回目**（2 回目の識別子の解決結果を受け取る）
    - 解決した文書のうち、パスの種別（`resolve_doc_structure.py`）が要件定義書であるものの節を、要件の節の位置（`requirement_sections`）とし、要件定義書のパスを加える。要件定義書でないもの（ルール・ADR 等）は加えない
-   - 加えた設計書・要件定義書ごとに、組になる基本の文書を加える。組は、同じ feature の同じ種類（要件定義書か設計書か）の置き場（`.doc_structure.yaml` の宣言から求める）にあり、frontmatter の `spec_type` がその種類の `_basic` である文書のすべてである（[frontmatter_format.md §4.3][dl-vdnfsc]）。組になる基本の文書が無くても問題にしない。feature の外にある基本の文書（プロジェクト全体の基本設計など）は、計画書のタスクの `required_documents` が指す
+   - 加えた設計書・要件定義書ごとに、組になる基本の文書を加える。組は、同じ feature の同じ種類（要件定義書か設計書か）の置き場（`.doc_structure.yaml` の宣言から求める）にあり、frontmatter の `spec_type` がその種類の `_basic` である文書のすべてである（[frontmatter_format.md 組の対応][dl-vdnfsc]）。組になる基本の文書が無くても問題にしない。feature の外にある基本の文書（プロジェクト全体の基本設計など）は、計画書のタスクの `required_documents` が指す
 4. 重複を除く。実在しないパスがあれば、その一覧を返す
 
 次のときは、その事実を返す。オーケストレータは、任せる前にエラーとして扱い、失敗にする。

@@ -70,7 +70,7 @@ flowchart TB
 
 #### Agent にする理由 DLID-c3rab2dbaja6
 
-ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス §1][DLID-xze5hwxba0p2] の不具合の記録）。
+ADR の判断を、設計と同じ context で行うと、設計の途中経過が判断に混ざる。継承型 SKILL は親の context を引き継ぐため、SKILL として新設するだけでは、この混ざりを除けない。`context: fork` は採用しない（[Claude Code リファレンス 起動経路][DLID-xze5hwxba0p2] の不具合の記録）。
 
 隔離が要る処理はカスタム Agent にする（[Claude Code 作成ガイド][authoring-guide]）。ADR ライターは、次の 2 つに当たる。
 
@@ -89,9 +89,9 @@ Agent は単独で起動できず、SKILL 経由になる（`reviewer`・`execut
 
 #### ADR の本文は Agent が直接書く DLID-vv2cn0yss8w4
 
-置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md §6][DLID-pehqhke91kkt]）。
+置き場・ファイル名・ID・判定の記録は、決定論的に作れるので script が担う。ADR の本文は、内容そのものの決定であり、AI が担う（[deterministic_generation_spec.md 適用しない場面][DLID-pehqhke91kkt]）。
 
-節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md §7][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
+節構成の検査（決定の節の番号、4 つの小節、旧書式の混入など）は、script の実行時検査に持たせない。受け取る側の形式検査は、検査点を増やし、落ちた理由を分からなくする（[deterministic_generation_spec.md 検査を置く場所][DLID-dcw6gexmdcpv]）。節構成は、lint（`lint/lint_adr.py`）と、レビュー観点（[review_criteria_design.md][review-criteria-design] の「ADR 運用」）が担う。
 
 #### 返すのは判定だけにする DLID-h20h4aefv57b
 

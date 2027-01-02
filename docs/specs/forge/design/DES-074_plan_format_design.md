@@ -27,7 +27,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 計画書には frontmatter を付与しない（DLID-38kgmvzsazpq、DLID-p6k9tmr74b91）。差分 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す設計の節を辿り、その節を持つ設計書、またはその節に直書きされた要件の節を持つ要件定義書のいずれかに、`feature_type: temporary-feature` があるかで判定する。
 
-要件への依拠リンクは実現関係ではなく、計画種別の判定には使わない。実装前の必読収集では、直書きと依拠リンクの両方を使う（[DES-088 §6.3][DLID-d84vr5bqpr5c]）。
+要件への依拠リンクは実現関係ではなく、計画種別の判定には使わない。実装前の必読収集では、直書きと依拠リンクの両方を使う（[DES-088 アルゴリズム][DLID-d84vr5bqpr5c]）。
 
 トップレベルキーは `tasks` のみ許容する（それ以外の追加は 🟡 major 違反）。
 
@@ -148,7 +148,7 @@ doc_link_id: DLID-42wh7646hjhq
 - 対象文書を読めない
 - 先頭の `---` に対応する終端の `---` が無い
 - `feature_type` が複数回現れ、値を一意に決められない
-- `feature_type` の値が `temporary-feature` 以外である（[frontmatter_format.md §1][DLID-64qm6d9a3mg5] は他の値を定義していない）
+- `feature_type` の値が `temporary-feature` 以外である（[frontmatter_format.md feature_type][DLID-64qm6d9a3mg5] は他の値を定義していない）
 
 **キーの順序で判定結果が変わってはならない。** `frontmatter_format.md` §2.3 は `feature_type` と `doc_status` の併記を許可し、キーの順序を制約していない。`feature_note` はリスト値を持つため後続行がインデントされるが、これも `feature_type` の抽出に影響してはならない。規約が許可している書式のいずれかで解析が失敗する実装は、この契約に違反する。
 
@@ -158,7 +158,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 並行状態を機械可読にするマーカー（DLID-p6k9tmr74b91）は、AI の Edit に任せない。位置・綴り・重複・既存の frontmatter（`doc_link_id` 等）との共存は決定論的に決まるため、共有 script（`plugins/forge/scripts/doc_structure/add_feature_marker.py`）が書く。`/forge:start-requirements`（要件定義書）と `/forge:start-design`（設計書）が、マーカーを付ける箇所でこの script を呼ぶ。
 
-- 付与する文言の正本は [frontmatter_format.md §1.1][DLID-k0zm5s43evq4] である。要件定義書と設計書で同じ文言を使うので、script は文書の種別を受け取らない。§1.1 の yaml ブロックを読んで書き込み、文言を複製しない
+- 付与する文言の正本は [frontmatter_format.md 要件・設計のマーカー][DLID-k0zm5s43evq4] である。要件定義書と設計書で同じ文言を使うので、script は文書の種別を受け取らない。§1.1 の yaml ブロックを読んで書き込み、文言を複製しない
 - 既存の frontmatter があればその内側へ足し、無ければ先頭に新設する。付与済みの文書には何もしない（冪等）
 - 書き込んだ後、上の判定（`feature_marker.py` の関数）でマーカーを読み取れることを検証する。読み取れなければ、書き込みを取り消して失敗にする
 - 付与前の文書が解析失敗のとき（綴りの誤り・終端の欠如等）は、書き換えずに失敗にする

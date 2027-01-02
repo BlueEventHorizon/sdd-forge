@@ -4,7 +4,7 @@ doc_link_id: DLID-z571pg6rda7f
 
 # 用語集 デフォルトフォーマット DLID-42d51easw9qm
 
-用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md §9][DLID-dgkks0jxv46c] に従う。
+用語集のファイルの構造・ID・命名を定める。用語の命名と本文での表記は [document_style_guide.md 用語][DLID-dgkks0jxv46c] に従う。
 
 ---
 
@@ -39,7 +39,7 @@ doc_link_id: DLID-z571pg6rda7f
 ```
 
 - 書くのは、その文書が使う用語集（プロジェクトの用語集と、その feature の用語集）の ID である。プロジェクトの用語集を先に書く
-- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md §5.1][DLID-8e3fnkg4dw54] の系統 (3)）。リンクの定義は文書末尾に置く
+- 用語集の ID は、文書を指す言及なので、リファレンスリンクで書く（[document_style_guide.md パス表記][DLID-8e3fnkg4dw54] の系統 (3)）。リンクの定義は文書末尾に置く
 - 用語集の ID は、リンクの表示名から取り出せる（`[REQ-039][req-039]` なら `REQ-039`）
 - 用語集が無い文書には、この行を書かない
 

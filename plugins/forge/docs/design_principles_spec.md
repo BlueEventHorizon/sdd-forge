@@ -16,7 +16,7 @@ doc_link_id: DLID-061pwjejh6yc
 - **責務**: 要件を実現する構造・モジュール・処理フロー。「How（どう作るか）」を記述する（「What（何を作るか）」は要件定義書の責務。振り分け判定は [spec_design_boundary_spec.md][spec-design-boundary-spec]）
 - **書かないもの**: 要件定義書に無い機能（承認を ADR に記録した場合を除く）／決定の理由の正式な記録（ADR の責務）／時間軸・順序（実装戦略書の責務）
 - **存在期間**: 恒久。ただし不変ではない
-- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md §2][DLID-rx6fnkscmxnf]・§3・§4）
+- **改訂**: 差分開発によって修正されうる。差分開発の期間中、その範囲の現在の設計は差分側の設計書であり、旧設計書の記述は既に置き換わっている。旧側は実装期間中は書き換えず、実装完了後の merge で改訂する（[additive_development_spec.md 旧仕様の置き換え][DLID-rx6fnkscmxnf]・§3・§4）
 
 ---
 
@@ -24,7 +24,7 @@ doc_link_id: DLID-061pwjejh6yc
 
 - ❌ ソースコード（説明用の小規模例・5〜10行程度は許容）
 - ❌ 技術選択の理由を記載しないままフレームワークを指定
-- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md §6][DLID-erf6ew4vws5y]）
+- ❌ 要件にない機能の追加（ユーザーの承認を得て ADR に記録した場合を除く。手続きは `/forge:start-design`、判定条件は [spec_design_boundary_spec.md トレーサビリティ][DLID-erf6ew4vws5y]）
 - ❌ 「本設計により X ms を切る」等、定量目標の達成を保証する記述
 - ❌ 実行後に人間が体感して決める値を、AI が数値例から推測した設計目標
 
@@ -45,7 +45,7 @@ doc_link_id: DLID-061pwjejh6yc
 定量目標の最終的な達成可否は、負荷試験・プロファイリング・本番計測・人間の受け入れ判断など、実行後の検証で確定する。
 
 構造品質（責務分割・境界・依存方向）の数値化禁止、および未確定定量値の捏造禁止は [spec_priorities_spec.md][spec-priorities-spec] に従う。
-要件定義書との振り分けは [spec_design_boundary_spec.md §3.1][DLID-w0t9mqnn3e2z] に従う。
+要件定義書との振り分けは [spec_design_boundary_spec.md 定量目標][DLID-w0t9mqnn3e2z] に従う。
 
 ---
 
@@ -272,7 +272,7 @@ Mermaid 構文リファレンス:
 
 ### 追加 feature 用 frontmatter DLID-tg0r1w833qbz
 
-判定（追加 feature か否か）は [`additive_development_spec.md` §1][DLID-7mman45bq4r2]（適用条件 / 対象外）に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md` §1.1][DLID-k0zm5s43evq4] を参照。
+判定（追加 feature か否か）は [`additive_development_spec.md` 適用条件・対象外][DLID-7mman45bq4r2]に従う。判定は変更の実質（分離管理価値・旧仕様との衝突リスク）で行い、既存仕様が存在しない初回立ち上げ、および分離して管理する価値のない軽微な追記・修正は対象外（false positive 防止）。frontmatter の定義は [`frontmatter_format.md` 要件・設計のマーカー][DLID-k0zm5s43evq4] を参照。
 
 | 違反パターン                                                             | 違反時の重大度 | 理由                                                                                    |
 | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------- |

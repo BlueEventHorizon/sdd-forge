@@ -4,7 +4,7 @@
       "task_id": "TASK-001",
       "title": "対応の漏れと見直しを、充足の宣言から求める",
       "priority": 95,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-vzassj",
         "dl-qgjtva",
@@ -12,7 +12,7 @@
         "dl-ppxwp2"
       ],
       "depends_on": [],
-      "group_id": "GROUP-001 (1/2)",
+      "group_id": "GROUP-001 (1/3)",
       "build_check": "skip",
       "description": "要件と設計の対応の検査を、設計書の本文の識別子からではなく、doc-link の結果ファイルから求めるようにする。\n- trace_links.py を、対象の文書を書き出す操作と、結果ファイルから判定する操作に改める。計画書との突き合わせの部分は今の実装を使い、作り直さない\n- start-design と start-plan と update-db-specs の SKILL.md を、新しい呼び方と、見直しを示す場面に合わせる。start-plan は、戦略を策定する前に検査して止まる\n- start-design の手順に、設計書を書いた直後に宣言をまとめて書くことと、今ある設計を直したときの記録の更新を入れる\n注意点:\n- markdown_sections.py と markdown_links.py は、ほかの script がまだ使うので、ここでは消さない\n- 満たす要件の書き方の決まりそのものは TASK-002 が書く。SKILL.md には決まりの本文を写さない\n- テストの入力は、doc-link の check-satisfies と list-sections が実際に返した結果の形に合わせる。形は、実装の指示に書かれたものを使う。製品の script から doc-link の script を呼ばない\n- start-implement は変えない",
       "acceptance_criteria": "- trace_links.py が、設計書と要件定義書の本文を読まない\n- 4 つの漏れのそれぞれについて、出る入力と出ない入力の単体テストが成功する\n- 本文の識別子が残る設計書があるとき、4 つの漏れを返さず、対象の設計書を返すテストが成功する\n- 設計「対応の検査」が挙げる、判定せずに終える条件のそれぞれについて、終了コード 1 と箇所を返すテストが成功する\n- start-plan の SKILL.md で、移行が要る設計書と見直しの検査が、戦略の策定より前にある",
@@ -33,7 +33,7 @@
       "task_id": "TASK-002",
       "title": "対応の書き方の決まりを、充足の宣言に改める",
       "priority": 90,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-3tnbgb",
         "dl-pk87bs"
@@ -41,10 +41,10 @@
       "depends_on": [
         "TASK-001"
       ],
-      "group_id": "GROUP-001 (2/2)",
-      "build_check": "on_group_complete",
+      "group_id": "GROUP-001 (2/3)",
+      "build_check": "skip",
       "description": "配布する文書が、設計書の本文に要件の識別子を書くよう定めている所を、充足の宣言に改める。\n- 決まりの本文は design_method.md の「要件の参照」だけに置く。ほかの文書は、そこを指すか、要旨だけを持つ\n- 対象は、戦略書の逆引きが挙げる配布文書と、CLAUDE.md へ転記する onboarding の copy_block.md、利用者向けの案内（日本語・英語）と、script の説明文である\n- 設計書のレビューの観点と、重大度の表を改める\n注意点:\n- 計画書が設計の節を識別子で指す書き方は変えない\n- このリポジトリの CLAUDE.md は書き換えない。onboarding が利用者の承認を得て更新する\n- executor.md と、必読の収集の script の説明は TASK-005 が直すので、ここでは触れない\n- 見出しの行末の識別子を変えない",
-      "acceptance_criteria": "- 配布物の中で、設計書の本文に要件の識別子を書くよう指示する記述が、TASK-005 が直す範囲を除いて残っていない（「直書き」「DLIDリンク」「本文に直接書く」で、生成物の検索索引 plugins/forge/toc/ を除いて検索し、残るものは計画書の指し方か、移行の説明だけである）\n- 設計のレビューの基準に、宣言の誤りと余分・抜け・要件の一部だけの充足の 3 つの観点がある\n- onboarding の転記する決まりが、要件と設計の対応は充足の宣言だけが持つと述べている\n- 全単体テスト・lint・書式の検査が成功する",
+      "acceptance_criteria": "- 配布物の中で、設計書の本文に要件の識別子を書くよう指示する記述が、TASK-005 が直す範囲を除いて残っていない（「直書き」「DLIDリンク」「本文に直接書く」で、生成物の検索索引 plugins/forge/toc/ を除いて検索し、残るものは計画書の指し方か、移行の説明だけである）\n- 設計のレビューの基準に、宣言の誤りと余分・抜け・要件の一部だけの充足の 3 つの観点がある\n- onboarding の転記する決まりが、要件と設計の対応は充足の宣言だけが持つと述べている",
       "required_documents": [
         "dl-xtpawf",
         "dl-7bx8xp",
@@ -58,7 +58,7 @@
       "task_id": "TASK-003",
       "title": "既存の設計書を充足の宣言へ移すスキルを作る",
       "priority": 80,
-      "status": "pending",
+      "status": "completed",
       "design_section_ids": [
         "dl-t7wp00",
         "dl-ygd90p",
@@ -68,8 +68,8 @@
       "depends_on": [
         "TASK-002"
       ],
-      "group_id": null,
-      "build_check": "per_task",
+      "group_id": "GROUP-001 (3/3)",
+      "build_check": "on_group_complete",
       "description": "本文に識別子を書いた既存の設計書を充足の宣言へ移し、抜けを補うスキル migrate-satisfies を新しく作る。利用者のほかのプロジェクトでも使う。\n- 書く対応を求める操作と、本文の識別子を除く操作を持つ script を作る\n- SKILL.md に、移す・文を直す・補う・報告するまでの手順を書く。利用者に続けるかを確かめる所と、確信の無い対応の承認を得る所を含む\n- README（日本語・英語）のスキル一覧と、help の案内に加える\n注意点:\n- 置き場と feature の解決、対応の検査は、今ある共通の script を使い、作り直さない\n- 読んでいない対応に、確認の記録を付ける操作を使わない\n- このタスクでは、実際の設計書を移行しない。リポジトリの設計書は変わらない",
       "acceptance_criteria": "- 今ある対応を一覧から落とさないこと、要件の節を指さない識別子が 1 件でもあればファイルを作らずに終了コード 1 を返すことのテストが成功する\n- 宣言に移っていない識別子が 1 つでもある設計書を変えないことのテストが成功する\n- 全角の括弧だけの形と、行だけの形が消え、文の途中の形は変えずに返すことのテストが成功する\n- 調べた後に文書が変わっていたとき、その文書を変えずに終了コード 1 を返すテストが成功する\n- docs/specs 配下の設計書に差分が無い\n- 全単体テスト・lint・書式の検査が成功する",
       "required_documents": [

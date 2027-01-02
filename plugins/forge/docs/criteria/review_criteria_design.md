@@ -34,7 +34,8 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 種別ごとに「どの委譲先文書から先に読むか」の順序。規範本体は再掲しない:
 
 1. **P1 ルール合致**: [spec_design_boundary_spec.md][spec-design-boundary-spec] (What/How 境界 / [§3][DLID-hfsjyr16jnhr] カテゴリ別ガイド) → [design_principles_spec.md][design-principles-spec] (設計原則 / 失敗パターン) → [design_method.md][design-method] (成果物) → [deterministic_generation_spec.md][deterministic-generation-spec] (対象が生成物の作り手・検査を設計しているとき) → プロジェクト固有アーキテクチャ規約 (`(query-db-rules: "設計レビューに関するプロジェクト固有のアーキテクチャ・設計規約")` のうち存在するもの) の順で対象設計書と照合する
-   - **基本要件と基本設計**: [design_method.md §2.5][dl-5xqw0w] に従い、対象設計書が基本要件を満たし、基本設計に従っているかを、DLIDリンクの有無にかかわらず照合する
+   - **基本要件と基本設計**: [design_method.md §2.5][dl-5xqw0w] に従い、対象設計書が基本要件を満たし、基本設計に従っているかを、充足の宣言の有無にかかわらず照合する
+   - **要件と設計の対応**: [design_method.md §2.4][dl-yrgrx8] に従い、対象設計書の充足の宣言を、要件の節と設計の節の両方を読んで照合する。宣言は表示されないコメントの行だが、設計書の原文には書かれているので、原文を読む。次の 3 つを見る。(1) 誤りと余分: 違う要件、または満たしていない要件を宣言していないか。(2) 抜け: 満たしているのに、宣言が抜けていないか。(3) 一部だけの充足: 要件の節の項目のうち、どの設計にも満たされていないものが無いか。宣言があることを、要件のすべてが満たされた証拠にしない。severity は [design_principles_spec.md の重大度カタログ（成果物）][DLID-agb0ykss1erj] に従う
    - **追加 feature 文書の frontmatter 必須**: 対象が追加 feature の設計書 (判定基準: [additive_development_spec.md §1][DLID-7mman45bq4r2]) の場合、[frontmatter_format.md §1.1][DLID-k0zm5s43evq4] が定義する `feature_type: temporary-feature` frontmatter が文書先頭に付与されているか照合する。欠如時の severity は [design_principles_spec.md の重大度カタログ（追加 feature 用 frontmatter）][DLID-tg0r1w833qbz] に従う (本ファイルは severity を宣言しない)
    - **文書参照・用語**: [document_style_guide.md §5][DLID-66d72jzybx1j]・[§8][DLID-01xd440jn190]・[§9][DLID-dgkks0jxv46c] と照合し、対象設計書が他文書へ張る参照の記法と、用語の表記を確認する。severity は、文書参照は [review_priorities_spec.md §2.3][DLID-dg3kght5a0w7]、用語は [review_priorities_spec.md §2.4][DLID-bqrt4frqaxj4] に従う
    - **ADR 運用**: target ファイルに ADR (`ADR-*.md`) が含まれる場合、[adr_format.md][adr-format] のファイルの構成と照合する。あわせて、否決された旧い決定の本文・誤った理由が残っていないか、別の ADR・失効の印・別のファイルで否決を扱っていないか、同じ feature の ADR が複数のファイルに分かれていないか、棄却理由に依拠する前提が書かれているかを確認する。また、対象設計書の変更が設計判断の転換 (選択肢 A → B) を含むのに、対応する ADR の新規作成・更新が伴わない場合も指摘する。severity はいずれも [adr_principles_spec.md の重大度カタログ][DLID-cnjkzn06efrj] に従う
@@ -60,6 +61,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [design-principles-spec]: ../design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [design-method]: ../design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
 [dl-5xqw0w]: ../design_method.md#25-基本要件と基本設計 "28bd779f91c1 dl-5xqw0w"
+[dl-yrgrx8]: ../design_method.md#24-要件の参照-dl-yrgrx8
 [additive-development-spec]: ../additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
 [DLID-rx6fnkscmxnf]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "8898b4c2a479 DLID-rx6fnkscmxnf"
 [DLID-7mman45bq4r2]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"

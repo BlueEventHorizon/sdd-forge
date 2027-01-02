@@ -145,6 +145,45 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" --paths 
 
 検索結果から、2.1 で読んだ当該 feature の文書を除いたものが、関連する既存の仕様書である。`yes` の文書は、返ったセクションを読む（セクションが返らなかった文書は、文書 ID で全体を読む）。`maybe` の文書は、返ったセクション（無ければ文書）を読んで、関係するかを自分で決める。読んだ範囲と、関係しないと決めて外した文書を控える（戦略書の「調査した範囲」に、`path` のファイル名で記録する）。失敗したとき・検索が行われなかったときの扱いは Phase 1 と同じである。
 
+### 2.4 設計の見直しが終わっているかの確認 [MANDATORY]
+
+戦略を策定する前に、計画の元になる設計が、今の要件を満たすと確かめられているかを調べる。`migration_required` と `reviews` がどちらも空になるまで、Phase 3 へ進まない。
+
+要件と設計の対応は、設計書の充足の宣言（設計の節が満たす要件の節を並べた、表示されない記述）だけが持つ。宣言には、対応ごとに、確認の記録（両方の節を読み、満たすことを確かめたという記録）が付く。
+
+1. 調べる文書を書き出す
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" documents \
+     --output ".temp/forge/start-plan/documents-${CLAUDE_SESSION_ID}.json"
+   ```
+
+2. Skill ツールで `/doc-link:check-satisfies --documents-file ".temp/forge/start-plan/documents-${CLAUDE_SESSION_ID}.json"` を呼ぶ
+3. Skill ツールで `/doc-link:list-sections --documents-file ".temp/forge/start-plan/documents-${CLAUDE_SESSION_ID}.json"` を呼ぶ
+4. 2 と 3 が返した `detail_path` を渡して判定する（計画書は渡さない）
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
+     --scope-paths {当該 feature の入力文書のパス…} \
+     --documents-file ".temp/forge/start-plan/documents-${CLAUDE_SESSION_ID}.json" \
+     --satisfies "{2 の detail_path}" --sections "{3 の detail_path}"
+   ```
+
+`--scope-paths` には、2.1 で計画の入力と確定した当該 feature の要件定義書・設計書のパスを渡す。2.3 の参照用の既存仕様は渡さない。パスから feature が分からない文書は、この指定で検査対象に加わる。渡した 3 つのファイルは、成功すると script が消し、失敗すると残る。
+
+- doc-link の SKILL を起動できないとき（ここで使うのは `doc-link:check-satisfies`・`doc-link:list-sections`・`doc-link:read-sections`・`doc-link:update-satisfies`）: 足りない SKILL の名前を示し、導入状態の確認を促して止まる。照会や書き込みが失敗したときは、返された内容を示して止まる。どちらも、ほかの手段で補わない
+- `report` の終了コードが 0 以外: `errors`（終了コード 2 では標準エラーの内容）を報告して止まる。ただし、見出しに識別子が無いという誤りだけなら、`/forge:update-db-specs` を実行して識別子を付けてから、1 からやり直す
+
+結果は、次の順に扱う。ここでは漏れの項目を使わない（4.3 で確かめる）。
+
+1. **`migration_required` がある**（要件の節の識別子が本文に直接書かれたまま残る設計書）: 対象の設計書と、先に `/forge:migrate-satisfies` での移行が要ることを示して止まる。対応がまだ宣言に無いので、`reviews` が空でも先へ進まない
+2. **`reviews` に `reason` が `unconfirmed` のものがある**（未確認の対応。宣言にあるが、確認の記録が無い）: 移行が終わっていない。設計の節と要件の節、`/forge:migrate-satisfies` を示して止まる
+3. **`reviews` に `reason` が `changed` のものがある**（確かめた後に要件が変わった対応）: 対応ごとに、両方の節を読んで確かめる
+   - Skill ツールで `/doc-link:read-sections --dlids {設計の節と要件の節の識別子…} --paths-only` を呼ぶ。`unresolved` が 1 件でもあれば、理由を示して止まる。返された `detail_path` のファイルの `items` が示す `path` の `start_line` から `end_line` までを、元の文書で読む。読み終えたら、`detail_path` のファイルを削除する
+   - 設計が今の要件を満たしていないものが 1 件でもあれば、変わった要件と、直す設計の節を示し、`/forge:start-design` で設計を直すよう案内して止まる
+   - 満たしていると確かめた対応だけを、確認の記録の更新に渡す。要素が `section`（設計の節の識別子）と `confirm`（確かめた要件の節の識別子の配列。同じ設計の節は 1 つの要素にまとめる）を持つ JSON 配列を、`Write` ツールで `.temp/forge/start-plan/confirm-${CLAUDE_SESSION_ID}.json` に書き、Skill ツールで `/doc-link:update-satisfies --requests-file ".temp/forge/start-plan/confirm-${CLAUDE_SESSION_ID}.json"` を呼ぶ。読んでいない対応を渡さない。成功したら、渡したファイルと、返された `detail_path` のファイルを削除する
+   - 更新したら、文書の書き出し（手順 1）から呼び直す。前の結果を使い回さない
+
 ---
 
 ## Phase 3: 実装戦略の策定
@@ -251,28 +290,29 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 
 **「やるべき内容」の記載原則・依存関係管理**: `plan_principles_spec.md`「『やるべき内容』の記載原則」「依存関係管理」節に従う（事前準備で読み込み済み）。依存関係は各タスクの `depends_on` 配列に落とし込み、計画書本体には依存関係マップを含めない。
 
-**設計の節の指し方**: `plan_principles_spec.md`「対応の持ち方」「設計の節の指し方」「必読のフィールドの仕様」に従う（事前準備で読み込み済み）。各タスクの `design_section_ids` に、そのタスクが実現する設計の節の識別子（見出しの行末にあるもの）を、文書に書かれたとおりに 1 個以上書く。計画書には要件を書かない（要件と設計の対応は設計書の直書きが持つ）。識別子が付いていない設計書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID・パス・見出しの名前で代えない。`design_section_ids` から求められる文書（設計の節・その節が直書き・リンクする要件の節・組になる基本の文書）を、`required_documents` に重ねて書かない。feature の外にある基本の文書（プロジェクト全体の基本設計など）は求められないので、タスクが読むべきかをタスクごとに判断し、読むべきなら `required_documents` に書く。
+**設計の節の指し方**: `plan_principles_spec.md`「対応の持ち方」「設計の節の指し方」「必読のフィールドの仕様」に従う（事前準備で読み込み済み）。各タスクの `design_section_ids` に、そのタスクが実現する設計の節の識別子（見出しの行末にあるもの）を、文書に書かれたとおりに 1 個以上書く。計画書には要件を書かない（要件と設計の対応は、設計書の充足の宣言が持つ）。識別子が付いていない設計書があるときは、`/forge:update-db-specs` を実行して識別子を付けてから、その文書を読み直す。識別子を自分で作らない・文書 ID・パス・見出しの名前で代えない。`design_section_ids` から求められる文書（設計の節・その節が満たすと宣言した要件の節・その節の本文のリンクが指すもの・組になる基本の文書）を、`required_documents` に重ねて書かない。feature の外にある基本の文書（プロジェクト全体の基本設計など）は求められないので、タスクが読むべきかをタスクごとに判断し、読むべきなら `required_documents` に書く。
 
 **候補 JSON の組み立てと書き込み**:
 
-1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書、または、その設計の節に識別子が直書きされた要件の節を持つ要件定義書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
+1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書、または、その設計の節が満たすと宣言した要件の節を持つ要件定義書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
 2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。返された `path` のファイルを Read し、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
 3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
-4. **漏れを確かめる**: 要件・設計・計画の対応を、節の識別子でたどって求める。
+4. **漏れを確かめる**: 要件・設計・計画の対応を、充足の宣言と、候補 JSON の `design_section_ids` から求める。2.4 の手順 1〜3（文書の書き出しと、2 つの照会）をもう一度行い、返された `detail_path` を渡す。
 
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/trace_links.py" report --feature "{feature}" \
-     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json" \
-     --scope-paths {当該 feature の入力文書のパス…}
+     --scope-paths {当該 feature の入力文書のパス…} \
+     --documents-file ".temp/forge/start-plan/documents-${CLAUDE_SESSION_ID}.json" \
+     --satisfies "{check-satisfies の detail_path}" --sections "{list-sections の detail_path}" \
+     --plan-path ".temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json"
    ```
 
-   `--scope-paths` には 2.1 で計画の入力と確定した当該 feature の要件定義書・設計書のパスを渡す。2.3 の参照用の既存仕様は渡さない。パスから feature が分からない文書は、この指定で検査対象に加わる。
+   `--scope-paths` に渡すもの・起動できないとき・失敗したときの扱いは、2.4 と同じである。候補 JSON は消されない。
 
-   - 終了コード 1 のときは、`errors` を報告して止まる
-   - `design_omissions`（どのタスクにも受けられていない設計の節。設計漏れの候補）と `plan_omissions`（直書きしている設計の節がどのタスクにも無い要件の節）があれば、設計書を読んで確かめる。実装で実現する設計の節と、`plan_omissions` の要件の節は、それを受けるタスクを候補 JSON に足し、手順 2 からやり直す。`plan_omissions` は候補ではなく、根拠を添えて片づけない。基本設計の全体像など、タスクが実現するものではない設計の節だけを、根拠を添えて利用者への報告に載せる。計画書の中で要件や実現すべき設計の節を外さない
-   - `requirement_omissions`（どの設計書にも直書きされていない、要件定義書の節。要件漏れの候補）と `unknown_identifiers`（設計書に直書きされた、要件定義書の節ではない識別子）があれば、要件定義書と設計書を読んで確かめる。概要・用語など要件でない節は、そう確かめて片づける。基本要件（`design_method.md` §2.5）は片づけず、直書きが無くても、設計全体が満たしていることを確かめる。設計に落ちていない要件や、誤った識別子があれば、計画書では直せないので、利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
-   - `unsupported_design_sections`（要件の識別子を直書きしていない設計の節。要件の無い設計の候補）は、設計の工程で確かめられているはずのものである。要件の無い設計だと判断したものがあれば、利用者へ報告して止まる
-   - `problems` があれば、漏れの判定を確かにできない事実として、利用者へ報告する
+   - `migration_required` か `reviews` が空でなければ、2.4 の後に仕様書が変わっている。2.4 のとおりに扱い、両方が空になってから、この手順をやり直す
+   - `design_omissions`（どのタスクにも受けられていない設計の節。設計漏れの候補）と `plan_omissions`（満たす設計の節が、どれもタスクに受けられていない要件の節。計画漏れ）があれば、設計書を読んで確かめる。実装で実現する設計の節と、`plan_omissions` の要件の節は、それを受けるタスクを候補 JSON に足し、手順 2 からやり直す。`plan_omissions` は候補ではなく、根拠を添えて片づけない。基本設計の全体像など、タスクが実現するものではない設計の節だけを、根拠を添えて利用者への報告に載せる。計画書の中で要件や実現すべき設計の節を外さない
+   - `requirement_omissions`（どの設計の節にも満たされていない、要件定義書の節。要件漏れの候補）があれば、要件定義書と設計書を読んで確かめる。概要・用語など要件でない節は、そう確かめて片づける。基本要件（`design_method.md` §2.5）は片づけず、宣言が無くても、設計全体が満たしていることを確かめる。設計に落ちていない要件や、宣言の抜けがあれば、計画書では直せないので、利用者へ報告して止まる（設計書を直すのは `/forge:start-design`）
+   - `unsupported_design_sections`（充足の宣言を持たない設計の節。要件の無い設計の候補）は、設計の工程で確かめられているはずのものである。要件の無い設計だと判断したものがあれば、利用者へ報告して止まる
 5. **分け方が承認のとおりかを確かめる**: 候補 JSON のタスクの数・分け方・グループを、4.2 で承認を得た内容と比べる。手順 4 でタスクを足したなど、変わった点があれば、変わった点と新しい見込みを示し、もう一度承認を得てから次へ進む
 6. **生成 script を 1 回実行する**。script が構造検証（`tasks` だけを持つこと・`tasks[]` 必須フィールド・enum 値等）と計画書の検査（依存の自己参照・存在しない先行・循環、`design_section_ids` の欠落）を行い、`{feature}_plan.json` へ書き出す。候補 JSON 側の入力ファイルは成否に関わらず script が自身で削除する:
 
@@ -301,8 +341,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 - [ ] どのタスクグループも（グループに属さないタスクは、そのタスクも）、完了した時点で、後のタスクが作るもの・既に消えたものを参照していないか（4.2 の 6）
 - [ ] executor の制約の中で終えられない作業・受け入れ基準を、executor に任せるタスクに入れていないか（4.2 の 7）
 - [ ] 設計の節を、文書 ID・パス・見出しの名前ではなく、節の文書検索のための識別子で指しているか（4.3 の 2 で、すべて節として解決できたか）
-- [ ] 4.3 の 4 で、設計漏れの候補をすべて確かめ、計画漏れを残さず、実装で実現する節がすべてタスクに受けられ、要件漏れの候補と要件の無い設計の候補をすべて確かめたか（`plan_principles_spec.md`「トレーサビリティ規範」）。基本設計だけで受ける要件は、その要件を直書きしている基本設計の節をタスクの `design_section_ids` に入れて受ける
-- [ ] 漏れの判定を確かにできない事実（`problems`）と、タスクが実現するものではないと判断した設計の節とその根拠を、利用者へ報告したか
+- [ ] 4.3 の 4 で、設計漏れの候補をすべて確かめ、計画漏れを残さず、実装で実現する節がすべてタスクに受けられ、要件漏れの候補と要件の無い設計の候補をすべて確かめたか（`plan_principles_spec.md`「トレーサビリティ規範」）。基本設計だけで受ける要件は、その要件を満たすと宣言した基本設計の節をタスクの `design_section_ids` に入れて受ける
+- [ ] 4.3 の 4 の結果で、`migration_required` と `reviews` がどちらも空だったか
+- [ ] タスクが実現するものではないと判断した設計の節とその根拠を、利用者へ報告したか
 
 ---
 

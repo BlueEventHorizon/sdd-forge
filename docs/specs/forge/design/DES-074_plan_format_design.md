@@ -117,7 +117,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 漏れの検出 dl-pq6kpx
 
-<!-- satisfies: DLID-psw6bs9prnas(73dc37) -->
+<!-- satisfies: DLID-psw6bs9prnas(73dc37) dl-cndd0w(cab5e6) dl-tpjbj0(8e4ac0) -->
 
 `plugins/forge/scripts/plan/trace_links.py` が、節の識別子をたどり、要件・設計・計画の漏れと、要件の無い設計を検出する。`start-design`（要件漏れ・要件の無い設計）と `start-plan`（すべて）が使う。`update-db-specs` は、見直す対応を調べるのに使う。
 

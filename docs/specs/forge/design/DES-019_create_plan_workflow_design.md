@@ -46,7 +46,7 @@ flowchart TD
         A2["ルールの検索"] --> RV_RULES["検索結果<br>（計画書ルール）"]
     end
 
-    CONTEXT --> READ["Phase 2: 文書読み込み<br>追加開発かどうかの判定<br>関連する既存の仕様書の検索"]
+    CONTEXT --> READ["Phase 2: 文書読み込み<br>追加開発かどうかの判定<br>関連する既存の仕様書の検索<br>設計の見直しの確認"]
 
     READ --> STRATEGY_PHASE
 
@@ -119,9 +119,10 @@ flowchart TD
 
 | Step | 内容                                                                                                                                                                                                                                                                                                                           | 実行者       |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| 2.1  | 検索結果の DLID を `/forge:resolve-db-ids` で文書のパスと行の範囲へ解決して読む。仕様書の検索結果 → 当該 feature の要件定義書・設計書は文書 ID で解決し、全文を Read（設計書が無ければ利用者に手動指定してもらう。指定できなければ中止）。計画書ルールの検索結果 → プロジェクト固有ルールを Read                               | orchestrator |
+| 2.1  | 検索結果の DLID の位置（文書のパスと行の範囲）を `doc-link:read-sections --paths-only` で得て読む。仕様書の検索結果 → 当該 feature の要件定義書・設計書は文書 ID で解決し、全文を Read（設計書が無ければ利用者に手動指定してもらう。指定できなければ中止）。計画書ルールの検索結果 → プロジェクト固有ルールを Read             | orchestrator |
 | 2.2  | 読み込んだ設計書・要件定義書の一時マーカー（`feature_type: temporary-feature`）を `feature_marker.py` で判定する。追加開発なら、追加開発の規範文書を Read する。引数では指定しない                                                                                                                                             | orchestrator |
 | 2.3  | `/forge:query-db-specs` で、関連する既存の仕様書（追加開発では旧仕様、型を問わず依存・接続する機能の仕様）を検索する。当該 feature の文書は除く。返ったセクションを読み、関連するかもしれないと返された文書は読んで要否を決める。失敗時・検索が行われなかったときは後続へ進まない（[DES-010 失敗時の扱い][DLID-ecx9m53ymvs3]） | orchestrator |
+| 2.4  | 計画の元になる設計が、今の要件を満たすと確かめられているかを `trace_links.py` で調べる。移行が要る設計書と見直す対応がどちらも無くなるまで、Phase 3 へ進まない（[DES-102 見直しを示す場面][dl-qgjtva]）                                                                                                                        | orchestrator |
 
 ### Phase 3: 実装戦略の策定 [MANDATORY] DLID-dnrsdv26yzjb
 
@@ -147,7 +148,7 @@ flowchart TD
 
 ### Phase 4: 計画書の作成・更新 DLID-9gebcqqx39a4
 
-<!-- satisfies: DLID-47mx8a943xcd(decc9d) DLID-8qjc3qxbgw1e(229691) DLID-nm82ax96h21w(10d50b) DLID-kzaq593wnrbw(841227) dl-z1nadh(603ddd) DLID-scen8h18by0s(45bda9) DLID-0k4wtqqzmj04(f14687) DLID-xbe5cg11v3b0(2246da) DLID-psw6bs9prnas(c41b2a) -->
+<!-- satisfies: DLID-47mx8a943xcd(decc9d) DLID-8qjc3qxbgw1e(229691) DLID-nm82ax96h21w(10d50b) DLID-kzaq593wnrbw(841227) dl-z1nadh(603ddd) DLID-scen8h18by0s(45bda9) DLID-0k4wtqqzmj04(f14687) DLID-xbe5cg11v3b0(2246da) DLID-psw6bs9prnas(73dc37) -->
 
 | Step | 内容                                                                                                                                             |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -210,11 +211,11 @@ AI レビューの後、次の順で進める。
 
 ### トレーサビリティの確保 DLID-n1z5h3gz1z56
 
-<!-- satisfies: DLID-psw6bs9prnas(c41b2a) -->
+<!-- satisfies: DLID-psw6bs9prnas(73dc37) -->
 
-計画書には対応表を持たせない。各タスクが実現する設計の節を `design_section_ids` で指し、要件と設計の対応は設計書に直書きした要件の節の識別子が持つ。
+計画書には対応表を持たせない。各タスクが実現する設計の節を `design_section_ids` で指し、要件と設計の対応は設計書の充足の宣言が持つ。
 
-- 書き出す前に、`design_section_ids` と `required_documents` の識別子を `/forge:resolve-db-ids` で解決し、種類（設計書の節か、文書か）を確かめる
+- 書き出す前に、`design_section_ids` と `required_documents` の識別子の位置を `doc-link:read-sections --paths-only` で得て、種類（設計書の節か、文書か）を確かめる
 - 書き出す前に、漏れを `trace_links.py` で求める（[DES-074][des-074]「漏れの検出」）。設計漏れの候補は AI が確かめ、実装で実現する節はタスクを足して解消し、タスクが実現するものではない節（基本設計の全体像など）は根拠を添えて報告する。計画漏れは候補ではなく、タスクを足して必ず解消する。要件漏れと要件の無い設計の候補は AI が確かめ、本物があれば設計に戻すため利用者へ報告して止まる
 
 ### 更新モードの既存資産確認 DLID-mv6wm17gsrvy
@@ -243,3 +244,4 @@ AI レビューの後、次の順で進める。
 [DLID-8k06jb24sm0m]: DES-010_create_skills_orchestrator_design.md#31-概要-dlid-8k06jb24sm0m "15ea1ef421b0 DLID-8k06jb24sm0m"
 [DLID-hx0y9yd753zt]: ../../../../plugins/forge/docs/additive_development_spec.md#3-実装期間中に書き換えないもの-dlid-hx0y9yd753zt "5750cbe3b027 DLID-hx0y9yd753zt"
 [DLID-ecx9m53ymvs3]: DES-010_create_skills_orchestrator_design.md#35-失敗時の扱いと表示-dlid-ecx9m53ymvs3 "569315f27b07 DLID-ecx9m53ymvs3"
+[dl-qgjtva]: ../../doc-link-dlid/design/DES-102_dlid_operation_design.md#見直しを示す場面 "0cd94767dc21 dl-qgjtva"

@@ -85,6 +85,6 @@ forge を利用する人は、移動した文書への古いパスと、同じ�
 
 現時点で未確定事項はない。
 
-[dl-s4ksjn]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#参照の-title-の記入-dl-s4ksjn "59657127dc4d dl-s4ksjn"
+[dl-s4ksjn]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#参照の書き直し-dl-s4ksjn "59657127dc4d dl-s4ksjn"
 [DLID-6nj2v200fmvv]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#前提条件-dlid-6nj2v200fmvv "812ab0f2aed6 DLID-6nj2v200fmvv"
 [DLID-s3tv2922rc2p]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#用語-dlid-s3tv2922rc2p "8045d6a4129d DLID-s3tv2922rc2p"

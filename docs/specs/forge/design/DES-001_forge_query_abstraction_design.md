@@ -21,9 +21,9 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-<!-- satisfies: DLID-7h6e81ef5108(596df0) DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) dl-yyhwf3(199b12) dl-s4ksjn(596571) -->
+<!-- satisfies: DLID-7h6e81ef5108(6fc8d6) DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) dl-yyhwf3(a997ce) dl-s4ksjn(c85d6a) -->
 
-文書検索・索引更新・参照の保守・識別子の解決を行う入口を次に示す。
+文書検索・索引更新・参照の保守を行う入口を次に示す。
 
 | Skill 名                 | 役割                                                             | category                       | user-invocable |
 | ------------------------ | ---------------------------------------------------------------- | ------------------------------ | -------------- |
@@ -31,15 +31,14 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 | `/forge:query-db-specs`  | 仕様文書を検索し、関連する文書とセクションを DLID で返す         | specs                          | true           |
 | `/forge:update-db-rules` | ルール文書の検索インデックスを最新化する                         | rules                          | true           |
 | `/forge:update-db-specs` | 仕様文書の検索インデックスを最新化する                           | specs                          | true           |
-| `/forge:update-db-links` | 参照を検査し、title の記入・アンカーと表示名の節番号の修正を行う | specs または rules（必須引数） | true           |
-| `/forge:resolve-db-ids`  | 文書検索のための識別子を、文書のパスと行の範囲へ解決する         | 指定しない                     | false          |
+| `/forge:update-db-links` | 参照の定義の title・パス・アンカーの書き直しを doc-link に任せる | specs または rules（必須引数） | true           |
 
 検索・索引更新の 4 SKILL は category を固定し、doc-link 呼び出しの ToC 識別キーに使う（[DES-057 呼び出し][DLID-50yw6mv11h2t]・[update の設計][DLID-k5s5ny1z97qm]）。
-`update-db-links` は category を固定せず、引数で受け取った category を参照検査の ToC 識別キーに使う（[DES-057 title の記入][dl-tetrc9]）。
-`resolve-db-ids` は category を引数に取らず、渡された識別子を category に関係なく解決する（[DES-057 識別子の解決][dl-0sxvn7]）。
+`update-db-links` は category を固定せず、引数で受け取った category を参照の書き直しの ToC 識別キーに使う（[DES-057 参照の書き直し][dl-tetrc9]）。
+識別子から文書と節の位置を得るには、使う側の SKILL が doc-link を直接呼ぶ（[DES-057 識別子の解決][dl-0sxvn7]）。
 
 検索・索引更新の 4 SKILL は `user-invocable: true`。ユーザーが直接 `/forge:query-db-rules` 等を起動する運用も許容しつつ、forge の他 SKILL（review / start-* /
-create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。`resolve-db-ids` は、計画書と設計書の識別子を解決するために start-plan・start-implement から呼ばれる専用の SKILL であり、`user-invocable: false` とする。
+create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ばれる。
 
 索引更新 2 SKILL の `scripts/` 配下にある索引入力準備 wrapper は、固定の category で共有 CLI を呼び、当該 SKILL が必要とする操作だけを
 公開する。検索 2 SKILL は、category に依存しない結果整形 CLI を直接呼ぶ（wrapper と共有 CLI の設計は [DES-057 モジュール一覧][DLID-nhftacn954zk]）。
@@ -50,7 +49,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 引数 DLID-pp87841fj7g2
 
-<!-- satisfies: DLID-0s750xdjzg2m(ba426d) -->
+<!-- satisfies: DLID-0s750xdjzg2m(e395b0) -->
 
 | 引数     | 必須 | 説明                             |
 | -------- | ---- | -------------------------------- |
@@ -60,7 +59,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 実行フロー DLID-zz92w9m4ase9
 
-<!-- satisfies: DLID-3twb17qrx0h3(da882d) DLID-0s750xdjzg2m(ba426d) DLID-dwmqgeyz4y0s(903b27) DLID-7h6e81ef5108(596df0) -->
+<!-- satisfies: DLID-3twb17qrx0h3(da882d) DLID-0s750xdjzg2m(e395b0) DLID-dwmqgeyz4y0s(903b27) DLID-7h6e81ef5108(6fc8d6) -->
 
 1. `doc-link:query-docs` を 1 回呼ぶ。検索基盤の選択、索引の鮮度の検査、古いときの再構築の確認は、
    doc-link が行う（[DES-057 呼び出し][DLID-50yw6mv11h2t]〜[応答の扱い][DLID-x2yyy7vdk5y6]）。
@@ -73,17 +72,17 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 出力契約 DLID-hd1qxqjh75zb
 
-<!-- satisfies: DLID-0s750xdjzg2m(ba426d) DLID-n8d8fqs0gzgd(d35862) -->
+<!-- satisfies: DLID-0s750xdjzg2m(e395b0) DLID-n8d8fqs0gzgd(d35862) -->
 
 応答の先頭は `Related documents:` 形式の一覧である。文書ごとに、文書 ID・関連の強さ・関連理由と、関連するセクションのセクション ID・見出しを持つ。文書のパスは持たない。この形式は script が構築し、
 SKILL は自分で組み立てない。
 この形式は検索基盤によらない。形式の詳細は [DES-057 出力形式への変換][DLID-hf2cgt2ddzbz] が定める。
 
-呼び出し側は、読みたい文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得る。SKILL は、関連の強さでもセクションの有無でも絞らない。
+呼び出し側は、読みたい文書 ID・セクション ID を doc-link に渡して、読む時点の文書のパスと行の範囲を得る。SKILL は、関連の強さでもセクションの有無でも絞らない。
 
 ### SKILL 契約 [MANDATORY] DLID-t4aqg7pynjpc
 
-<!-- satisfies: DLID-0s750xdjzg2m(ba426d) -->
+<!-- satisfies: DLID-0s750xdjzg2m(e395b0) -->
 
 `/forge:query-db-rules` / `/forge:query-db-specs` は **継承型検索 SKILL**
 （[Claude Code 作成方針][authoring-policy]「SKILL 実行モデル」に従い、`context: fork` を指定しない）。
@@ -100,13 +99,13 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 ### 実行フロー DLID-96j4qec7pz12
 
-<!-- satisfies: DLID-0yq52qcna3hd(68c955) DLID-0ahk58mz1602(d44dce) dl-s4ksjn(596571) -->
+<!-- satisfies: DLID-0yq52qcna3hd(8b6f78) DLID-0ahk58mz1602(d44dce) dl-s4ksjn(c85d6a) -->
 
 本節の索引更新 2 スキルは引数を受け付けない。
 
 1. 索引入力を準備する（dprint の適用と、`.doc_structure.yaml` からの対象指定の解決）。
 2. `doc-link:embed-dlid` で、対象文書に DLID を付与する。
-3. `/forge:update-db-links` に category を渡し、参照の title を書く（[DES-057 title の記入][dl-tetrc9]）。title は文書の中身なので、索引の構築より前に書く。
+3. `/forge:update-db-links` に category を渡し、参照の定義を書き直す（[DES-057 参照の書き直し][dl-tetrc9]）。定義は文書の中身なので、索引の構築より前に書く。
 4. `doc-link:index-docs` で、索引を構築する（[DES-057 update の設計][DLID-k5s5ny1z97qm]）。
 
 `allowed-tools: Read, Bash, Skill`。
@@ -156,7 +155,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 [des-061]: DES-061_forge_settings_file_design.md "f5bb0efd64a1 DLID-6m16v4qqxjf4"
 [DLID-50yw6mv11h2t]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#41-呼び出し-dlid-50yw6mv11h2t "1158318d54f4 DLID-50yw6mv11h2t"
 [DLID-k5s5ny1z97qm]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#5-update-処理設計-dlid-k5s5ny1z97qm "6d510d6c514a DLID-k5s5ny1z97qm"
-[dl-tetrc9]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9 "0dcff76e881c dl-tetrc9"
+[dl-tetrc9]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の書き直し-dl-tetrc9 "0dcff76e881c dl-tetrc9"
 [dl-0sxvn7]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#33-識別子の解決-dl-0sxvn7 "417f0d42774b dl-0sxvn7"
 [DLID-nhftacn954zk]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#32-モジュール一覧-dlid-nhftacn954zk "8fc9b8080973 DLID-nhftacn954zk"
 [DLID-hf2cgt2ddzbz]: ../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#45-出力形式への変換-dlid-hf2cgt2ddzbz "1bb8b17d96ae DLID-hf2cgt2ddzbz"

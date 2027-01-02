@@ -206,7 +206,7 @@ SKILL.md への参照・戻りは不要。
 
 ### 要件の識別の一貫性 DLID-fas5fps7jrk5
 
-<!-- satisfies: DLID-psw6bs9prnas(c41b2a) -->
+<!-- satisfies: DLID-psw6bs9prnas(73dc37) -->
 
 要件は、見出しの節の識別子（DLID）で識別する。見出しと識別子の書き方は [requirement_format.md][requirement-format] が定める。
 

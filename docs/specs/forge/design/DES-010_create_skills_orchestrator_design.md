@@ -67,7 +67,7 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（関連する文書とセクションを DLID で示す一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
 
-検索結果はパスを持たない。オーケストレータは、読む文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得て、その範囲を読む。関連するかもしれないと返された文書は、オーケストレータが読んで、要るものだけを使う。
+検索結果はパスを持たない。オーケストレータは、読む文書 ID・セクション ID を `doc-link:read-sections --paths-only` に渡して、読む時点の文書のパスと行の範囲を得て、その範囲を読む。関連するかもしれないと返された文書は、オーケストレータが読んで、要るものだけを使う。
 
 return value の形式（例）:
 

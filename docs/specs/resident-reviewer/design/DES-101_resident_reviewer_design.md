@@ -355,7 +355,7 @@ script は Python の標準ライブラリだけを使う。どの script も、
 
 ### 3.2 使う AI を決める<!-- dl-3vqpq8 -->
 
-<!-- satisfies: dl-gp2kfn -->
+<!-- satisfies: dl-gp2kfn(e10b73) -->
 
 `resolve_review_backend.py [--backend <値>] --project-root <パス>` が、次の順で最初にあるものを採る。
 
@@ -375,7 +375,7 @@ script は Python の標準ライブラリだけを使う。どの script も、
 
 ### 3.3 レビューの置き場<!-- dl-krhfa5 -->
 
-<!-- satisfies: dl-bkxb8e -->
+<!-- satisfies: dl-bkxb8e(adf88d) -->
 
 1 回のレビューの間だけ要るファイルを、`.temp/forge/review/<レビューの識別値>/<回>/` に置く。
 
@@ -399,7 +399,7 @@ script は Python の標準ライブラリだけを使う。どの script も、
 
 ### 3.4 Claude Code の会話を確保する<!-- dl-h9km28 -->
 
-<!-- satisfies: dl-ajnz2n dl-dv8jfz dl-ex5etv -->
+<!-- satisfies: dl-ajnz2n(5a84ac) dl-dv8jfz(3ad238) dl-ex5etv(747cc4) dl-4rtn4g(2f3039) -->
 
 `resident_reviewer.py ensure --backend claude --model <モデルの ID> --project-root <パス>` は、次を行う。
 
@@ -424,7 +424,7 @@ claude --bg --name "forge-reviewer-<作業ツリーのディレクトリ名>" --
 
 ### 3.5 Codex の会話を確保する<!-- dl-e1yzzv -->
 
-<!-- satisfies: dl-rfgza7 dl-dv8jfz dl-ex5etv -->
+<!-- satisfies: dl-rfgza7(6c01ac) dl-dv8jfz(3ad238) dl-ex5etv(747cc4) dl-4rtn4g(2f3039) -->
 
 `resident_reviewer.py ensure --backend codex --project-root <パス>` は、`codex` が見つからなければ終了コード 1 で返す。常駐の記録に `conversation_id` があれば続きとして返し、無ければ次で起動する。
 
@@ -440,6 +440,8 @@ codex exec --json --sandbox read-only \
 
 ### 3.6 常駐の記録<!-- dl-kp4cac -->
 
+<!-- satisfies: dl-4rtn4g(2f3039) -->
+
 `.temp/forge/review/resident_<claude か codex>.json` に置く。読み書きは `resident_reviewer.py` だけが行い、同じフォルダの一時ファイルに書いてから名前を置き換える。途中で止まっても、壊れた記録は残らない。
 
 ```json
@@ -453,7 +455,7 @@ codex exec --json --sandbox read-only \
 
 ### 3.7 依頼を作る<!-- dl-wwsbyw -->
 
-<!-- satisfies: dl-e1xcxn dl-tt9vj7 dl-bkxb8e -->
+<!-- satisfies: dl-e1xcxn(9789c9) dl-tt9vj7(625f30) dl-bkxb8e(adf88d) dl-xwzmpw(3dd9e9) dl-42t173(a74c79) DLID-xfyh1r4gprc1(340184) DLID-ae2bp46ra1hh(436a54) DLID-brb6j4xfwzr3(90229b) -->
 
 `publish_request.py` が、依頼を作って公開する。
 
@@ -488,7 +490,7 @@ publish_request.py <プロジェクトルート> --backend <claude か codex> --
 
 ### 3.8 固定の文書と合図<!-- dl-c0g9wg -->
 
-<!-- satisfies: dl-e1xcxn dl-tt9vj7 dl-xwzmpw dl-tttfpz -->
+<!-- satisfies: dl-e1xcxn(9789c9) dl-tt9vj7(625f30) dl-xwzmpw(3dd9e9) dl-tttfpz(984fa4) dl-bkxb8e(adf88d) -->
 
 `request_guide.md` は、常駐レビュアーが読む文書である。なぜ頼むか・見方・返すもの・対象・情報源・前の所見の扱い・守ること・返し方を、依頼の項目の意味と合わせて書く。
 
@@ -502,7 +504,7 @@ publish_request.py <プロジェクトルート> --backend <claude か codex> --
 
 ### 3.9 合図を出して待つ<!-- dl-8k296n -->
 
-<!-- satisfies: dl-bkxb8e dl-ajnz2n dl-rfgza7 -->
+<!-- satisfies: dl-bkxb8e(adf88d) dl-ajnz2n(5a84ac) dl-rfgza7(6c01ac) dl-ej2cyd(6143c7) -->
 
 **Claude Code**: レビュー本体が、セッション間のメッセージ（`SendMessage`）で、セッション名を宛先に `signal.txt` の全文を送る。続けて `resident_reviewer.py wait --backend claude` を、バックグラウンドの Bash で実行する。この script は、`claude agents --json` を 1 秒おきに読み、次で終わる。
 
@@ -538,7 +540,7 @@ codex exec resume --json -o "<置き場>/reply.txt" \
 
 ### 3.10 結果の形と検査<!-- dl-xgxq7s -->
 
-<!-- satisfies: dl-av42pk dl-psh2fn -->
+<!-- satisfies: dl-av42pk(274c99) dl-psh2fn(a4dcfb) dl-tt9vj7(625f30) dl-bkxb8e(adf88d) -->
 
 ```json
 {
@@ -570,7 +572,7 @@ codex exec resume --json -o "<置き場>/reply.txt" \
 
 ### 3.11 照合して直す<!-- dl-7v02tc -->
 
-<!-- satisfies: dl-373faf dl-4k2289 -->
+<!-- satisfies: dl-373faf(e7c80e) dl-4k2289(9e3669) dl-42t173(a74c79) DLID-xetkzas7c28z(fcdfb8) -->
 
 レビュー本体は、求めた程度かどうかによらず、返ったすべての所見について、指された箇所を今の内容で読み、次に分ける。どの程度の問題かも、自分で決める。
 
@@ -598,7 +600,7 @@ codex exec resume --json -o "<置き場>/reply.txt" \
 
 ### 3.12 自分の編集を戻す<!-- dl-e9rhvq -->
 
-<!-- satisfies: dl-dwh7nm -->
+<!-- satisfies: dl-dwh7nm(885bd3) -->
 
 `Edit` で、自分が書いた文字列を、元の文字列に置き換える。ファイル全体を前の内容に戻すことはしない。次の順で行う。
 
@@ -612,7 +614,7 @@ codex exec resume --json -o "<置き場>/reply.txt" \
 
 ### 3.13 採否を聞くときに渡すもの<!-- dl-bxh8bp -->
 
-<!-- satisfies: dl-pzgad5 -->
+<!-- satisfies: dl-pzgad5(f71915) -->
 
 `/forge:consult` は、レビュー本体と同じ会話の中で動く。採否を聞く所見の、識別子と内容、採否の見立てと理由、直し方に確信があるかを、会話に示してから起動する。退けた所見も、報告だけの項目として渡す。
 
@@ -634,7 +636,7 @@ record_review_brief.py <記録の置き場の絶対パス> --review-id <レビ�
 
 ### 3.14 終わらせる<!-- dl-dak4sr -->
 
-<!-- satisfies: dl-4rtn4g -->
+<!-- satisfies: dl-4rtn4g(2f3039) -->
 
 `/forge:start-plan` は、計画書のレビューと commit の確認を終え、完了を案内する前に、`resident_reviewer.py finish --backend claude --project-root <パス>` と、`--backend codex` の同じコマンドを実行する。
 
@@ -646,7 +648,7 @@ record_review_brief.py <記録の置き場の絶対パス> --review-id <レビ�
 
 ### 3.15 エラーの扱い<!-- dl-td0z7k -->
 
-<!-- satisfies: dl-ej2cyd -->
+<!-- satisfies: dl-ej2cyd(6143c7) -->
 
 | 起きたこと                                                                 | 扱い                                                                                |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -661,7 +663,7 @@ record_review_brief.py <記録の置き場の絶対パス> --review-id <レビ�
 
 ### 3.16 ほかの規則・スキルとの境界<!-- dl-aqz28v -->
 
-<!-- satisfies: dl-42t173 -->
+<!-- satisfies: dl-42t173(a74c79) dl-av42pk(274c99) -->
 
 - **agent とのデータ受け渡しのルール**（`docs/rules/forge_agent_data_exchange_rules.md`）: 決まった script の呼び方を定義に持つカスタム Agent とのやりとりに限る。常駐レビュアーは定義を持たないので、項目の意味は固定の文書が、渡し方は依頼が伝える
 - **観点文書**: `/forge:start-implement` のレビューが読む。`/forge:review` からは読ませない

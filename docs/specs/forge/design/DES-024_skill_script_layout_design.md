@@ -18,7 +18,7 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.1 固定文脈アダプタ DLID-cgteh9v523ve
 
-<!-- satisfies: DLID-n8d8fqs0gzgd DLID-hs0258njy1sb -->
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) -->
 
 共有低レベル CLI に必要な SKILL 固有値を束縛する。代表例は category `rules` / `specs`、文書種別、SKILL 名である。
 
@@ -29,7 +29,7 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.2 操作契約アダプタ DLID-kkp4fjbdb71x
 
-<!-- satisfies: DLID-hs0258njy1sb DLID-1x48xq4bt7ma -->
+<!-- satisfies: DLID-hs0258njy1sb(e71784) DLID-1x48xq4bt7ma(db92db) -->
 
 共有低レベル CLI の複数機能から、当該 SKILL が使う操作だけを公開する。低レベル引数を無条件に透過せず、許可する operation と入力の対応を明示する。
 
@@ -61,6 +61,8 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.5 ラッパー化判断基準 DLID-ntkk973pe0yk
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 **作る**（いずれかを満たす）:
 
 1. SKILL 固有値・固定方針を束縛する
@@ -77,7 +79,7 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.6 意図的な重複の設計意図 [MANDATORY] DLID-00vbhxbe2q55
 
-<!-- satisfies: DLID-hs0258njy1sb -->
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
 
 ラッパーの類似性や行数だけを理由に、削除または共有化してはならない。重複しているのは実体ロジックではなく、SKILL ごとに確定した共有 CLI の呼び出し契約である。
 
@@ -94,7 +96,7 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 3.1 script の配置 DLID-4e35kcws6dgt
 
-<!-- satisfies: DLID-hs0258njy1sb -->
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
 
 - **低レベル script**: `plugins/forge/scripts/{domain}/`
   複数 SKILL が再利用する汎用の実体ロジックを持つ。
@@ -103,9 +105,13 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 3.2 共有ラッパー層を作らない DLID-5aebdxr6kv4h
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 複数 SKILL から同じ operation を呼びたくなった場合、汎用の実体ロジックは低レベル script の責務である。中間に「共有ラッパー層」を作ると配置判断が複雑化し、二重実装の温床になる。SKILL 固有値を束縛する必要がある場合、各 SKILL はそれぞれローカルな操作入口で委譲する。§2.5 の「作る」基準に該当しない場合のみ、ラッパーなしで低レベルを直接呼ぶ。
 
 ### 3.3 公開契約を安定させる [MANDATORY] DLID-ak9x6fr0752w
+
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
 
 SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / stderr / exit code は公開契約であり、互換性を維持する。
 
@@ -127,7 +133,7 @@ SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / std
 
 ## 5. SKILL.md 側の記述ルール DLID-zs2n08bcxy43
 
-<!-- satisfies: DLID-1x48xq4bt7ma DLID-n8d8fqs0gzgd DLID-dw219hekkvt3 DLID-vwe1vj63kay7 DLID-hs0258njy1sb -->
+<!-- satisfies: DLID-1x48xq4bt7ma(db92db) DLID-n8d8fqs0gzgd(d35862) DLID-dw219hekkvt3(05d652) DLID-vwe1vj63kay7(58d514) DLID-hs0258njy1sb(e71784) -->
 
 - 各場面で呼び出し全体を一意に確定する
 - SKILL 固有値・固定方針を引数として AI に選ばせない
@@ -153,6 +159,8 @@ SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / std
 
 ### 6.2 依存方向 DLID-a7fnn8q6pm8m
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 依存は **SKILL.md → SKILL ローカル script → 共有低レベル script → 外部ファイル** の一方向。ローカルラッパー同士の呼び出し・低レベル → ローカル script の逆流・SKILL.md 間の直接参照はいずれも禁止。
 
 ```mermaid
@@ -171,6 +179,8 @@ flowchart LR
 
 ### 6.3 Yes/No 判定可能な性質 DLID-bzfx52xdyed5
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) DLID-2zs8fswzav7s(3746dc) -->
+
 - 低レベル script が wrapper / SKILL.md を import していない
 - wrapper が他 skill の wrapper を呼んでいない
 - 共有低レベル CLI の追加引数がローカル操作入口へ自動公開されない
@@ -179,6 +189,8 @@ flowchart LR
 ## 7. 実装テンプレート DLID-6j9q9vrr78nc
 
 ### 7.1 固定文脈アダプタ DLID-4b0r2kmq0v6x
+
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) -->
 
 実行時データを受け取らない形を基本テンプレートとする。固定文脈は位置引数に限定せず、低レベル CLI の契約に応じた名前付き引数でよい。
 
@@ -247,6 +259,8 @@ command = [sys.executable, str(LOW_LEVEL), *FIXED_ARGS, args[0]]
 上のテンプレートは低レベルの終了コードを透過する。透過する値域は、このラッパー自身の docstring に宣言する（[script のエラー出力][script-error-output]）。宣言しない場合、透過せず `0` と `1` に畳む。
 
 ### 7.2 順序付き位相を持つ操作入口 DLID-zehbnfj9v155
+
+<!-- satisfies: DLID-1x48xq4bt7ma(db92db) DLID-hs0258njy1sb(e71784) -->
 
 同一資源の位相を 1 つの入口で公開する場合、受理する形式を列挙し、それ以外を拒否する。
 
@@ -319,6 +333,8 @@ stderr 契約 (失敗時のみ stderr 先頭行に付与):
 - 固定文脈以外が同一のラッパーでも、SKILL ごとの束縛契約を別々に検証する
 
 ### 8.1 適合レビューの契機 DLID-6dhmmv0s1t7z
+
+<!-- satisfies: DLID-2zs8fswzav7s(3746dc) -->
 
 次の変更では、本設計への適合レビューを行う:
 

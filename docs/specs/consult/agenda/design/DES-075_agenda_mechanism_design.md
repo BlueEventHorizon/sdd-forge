@@ -6,7 +6,7 @@ doc_link_id: DLID-vyz6fzhdfk3a
 
 ## 1. 概要 DLID-asm2r76v348f
 
-<!-- satisfies: DLID-anc8xcrd30b5 -->
+<!-- satisfies: DLID-anc8xcrd30b5(01c72b) -->
 
 agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判定・表示生成**を担う。本文書はデータ保存層を扱う。表示層との境界は §8 を参照。
 
@@ -16,7 +16,7 @@ agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判�
 
 ## 2. アーキテクチャ概要 DLID-t0rx0x4p1spy
 
-<!-- satisfies: DLID-w1fwjdysx0yb -->
+<!-- satisfies: DLID-w1fwjdysx0yb(907b81) -->
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ flowchart TB
 
 ### 3.2 クラス図 DLID-c9ves6s5g96q
 
-<!-- satisfies: DLID-w1fwjdysx0yb -->
+<!-- satisfies: DLID-w1fwjdysx0yb(907b81) -->
 
 ```mermaid
 classDiagram
@@ -110,8 +110,6 @@ classDiagram
 
 ## 4. データ設計（スキーマ） DLID-k0e7merjnkkq
 
-<!-- satisfies: DLID-w1fwjdysx0yb DLID-9qsb2ca8mxkc DLID-5x3m6k1g1tct -->
-
 `agenda.json` のトップレベル構造。`fields`（呼び出し側固有の項目属性。例: `severity`）は agenda 側が意味を解釈しない値としてそのまま格納する（[REQ-019 呼び出し側からの受け取り方][DLID-w1fwjdysx0yb]）。
 
 §6.2 は agenda の呼び出し契約を示す。そこで受け取る値は、`consult brief` の記録のスキーマとは別である（§1）。
@@ -159,7 +157,7 @@ classDiagram
 
 ### 直前の更新の一意性（`last_changed_fields`） DLID-2zcdhf2gg9tx
 
-<!-- satisfies: DLID-xztk84b3dz1y DLID-8tpfwph5wzfj -->
+<!-- satisfies: DLID-xztk84b3dz1y(83a353) DLID-8tpfwph5wzfj(de39c1) -->
 
 `items[].last_changed_fields` が表すのは「**直前の**書き込みで変わった箇所」であり、記録全体で 1 回分しか存在しない。したがって書き込み系の操作はいずれも、全項目の `last_changed_fields` を空にしてから、その書き込みで実際に値を変えた項目にだけ立て直す。
 
@@ -176,7 +174,7 @@ classDiagram
 
 ### 状態の表現（独立した状態語彙を持たない） DLID-dqgzt9xagwxw
 
-<!-- satisfies: DLID-anc8xcrd30b5 -->
+<!-- satisfies: DLID-anc8xcrd30b5(01c72b) DLID-w1fwjdysx0yb(907b81) -->
 
 `status` フィールド・`config.status_vocabulary`/`terminal_statuses`/`active_statuses`は持たない。項目の状態は次の構造的事実だけで表す。
 
@@ -189,7 +187,7 @@ classDiagram
 
 ### 4.1 機密情報の扱い DLID-g086ebx0z4sr
 
-<!-- satisfies: DLID-stghnyntygh4 -->
+<!-- satisfies: DLID-stghnyntygh4(e75c6c) -->
 
 `agenda_store.py` / `agenda_render.py` は、渡された値に機密情報が含まれるかどうかを判定しない（[REQ-019 呼び出し側からの受け取り方][DLID-w1fwjdysx0yb]「内容の妥当性の判定は呼び出し側が行う」と同じ分担）。機密情報の検知・除外・マスキングは呼び出し側の責務であり、`agenda` 機構は呼び出し側が既にマスキング済みの値を受け取る前提で保存・表示する。
 
@@ -200,7 +198,7 @@ classDiagram
 
 ### 5.1 遷移の必要条件 DLID-58fjknx8x76s
 
-<!-- satisfies: DLID-5x3m6k1g1tct DLID-xa1ts5q4hkhq DLID-stbrje0y3bn2 -->
+<!-- satisfies: DLID-5x3m6k1g1tct(5d0873) DLID-xa1ts5q4hkhq(c58e5f) DLID-stbrje0y3bn2(b5f619) -->
 
 `agenda_schema.py` の `required_fields_for()`/`validate()` が、必須フィールドを宣言的に定義する（散文の禁止事項に依存しない）。`record` 呼び出しが渡した項目パッチのキー集合（`patch_keys`）を見て条件を決める——状態語彙は存在しないため、遷移先の値そのものを解釈しない。名前はドット区切りの入れ子表記（`decision.by` 等）で渡る。**必須フィールドの非空チェックは、今回のパッチだけではなく、既存項目へパッチを適用した後の項目全体に対して行う**——`background`/`essence`が前回以前の`record`呼び出しで既に保存済みの値であっても、今回`decision.*`を渡すタイミングで満たされていれば足りる。
 
@@ -217,7 +215,7 @@ classDiagram
 
 ### 5.1a 新規項目の追加に伴う構造判定の再要求 DLID-jh4wwxwmr12b
 
-<!-- satisfies: DLID-5x3m6k1g1tct -->
+<!-- satisfies: DLID-5x3m6k1g1tct(5d0873) -->
 
 `record` は 3 つの形を持ち、新規追加は専用の形（`record --new`）として区別する（§6）。項目の追加は、`structural_judgment.recorded` を「一度立てば立ちっぱなしの単一フラグ」として扱うと整合しない——`start` 時点で下した「集合全体に構造的な誤りがないか」という判断は、その後 `record` で項目が追加され集合そのものが変わった時点で古くなる。
 
@@ -232,13 +230,11 @@ classDiagram
 
 ### 5.2 構造判定の単位 DLID-a46n73dhbfp7
 
-<!-- satisfies: DLID-5x3m6k1g1tct -->
+<!-- satisfies: DLID-5x3m6k1g1tct(5d0873) -->
 
 構造判定の単位は `start` に渡された項目と、その記録に追加された項目の集合である。判定は記録全体に 1 つ置き、項目を追加するときは追加後の集合に対する判断を同時に記す（§5.1a）。現行の `review`・`consult` の会話の区切りから集合を組み立てる処理は、この CLI の責務ではない。
 
 ## 6. 入力インターフェース設計 DLID-qfhrzrrmv0w9
-
-<!-- satisfies: DLID-0ezzkxkzbdrz DLID-stbrje0y3bn2 DLID-kz9f21jfcs5e DLID-y6qky6vadxwn -->
 
 AI から agenda への入力は、**AI が渡し方そのもの（値の並べ方・書式）を組み立てない**ことを原則とする。**AI はファイルを書かず、JSON を組み立てない。** 入力境界は `agenda_wrapper.py` の CLI である。`start` は `combined` 配列を持つ JSON を、判断の記録は 1 回に 1 値を、標準入力から受け取る。入れ物（`config` / `items` / パッチ）を組み立てるのは `agenda_wrapper.py` であり、JSON への書き込みは常に `agenda_store.py` 自身が行う。
 
@@ -274,7 +270,7 @@ python3 agenda_wrapper.py --origin review finish
 
 ### 6.1 `record`のセマンティクス（1 回 1 値） DLID-vfmbeh1t5xvj
 
-<!-- satisfies: DLID-0ezzkxkzbdrz DLID-mpxqmkdqyk0g -->
+<!-- satisfies: DLID-0ezzkxkzbdrz(651cb2) DLID-mpxqmkdqyk0g(e854b2) DLID-w1fwjdysx0yb(907b81) -->
 
 `record` は**1 回の呼び出しで 1 つの値だけ**を受け取る。値の名前を引数で指定し、本文を標準入力から読む。渡された名前だけを既存項目へマージし、渡されなかったキーは変更しない。
 
@@ -288,6 +284,8 @@ python3 agenda_wrapper.py --origin review finish
 - **理由（AIが渡し方を組み立てない）**: 複数の値を 1 回で渡すには値を区切る書式が要り、その書式を AI が組み立てることになる。1 回 1 値にすれば区切りそのものが不要になる
 
 ### 6.2 正常系のコマンド・関数呼び出し順序 DLID-b5kphwpnwtty
+
+<!-- satisfies: DLID-stbrje0y3bn2(b5f619) DLID-kz9f21jfcs5e(d52cf8) -->
 
 本節は呼び出し側と `agenda_wrapper.py` の CLI、および wrapper と `agenda_store.py` の関数呼び出しを扱う。図の順は呼び出し例であり、`background` と `essence` の順序や `decision` 内の 3 値の順序は契約ではない。受理条件は §5.1 が定める。
 
@@ -340,7 +338,7 @@ sequenceDiagram
 
 ### 個数を 1 つに置く理由 DLID-7enywg1cby7d
 
-<!-- satisfies: DLID-9qsb2ca8mxkc -->
+<!-- satisfies: DLID-9qsb2ca8mxkc(bae954) -->
 
 この CLI は記録の識別子を受け取らず、プロジェクト内の固定パスを操作する。1 つの記録を扱う範囲では、識別のための名前や列挙のための境界を持つ必要がない。`config.identity` はその記録の表示名の材料であり、HTML の見出しは `review`、タブのタイトルは `アジェンダ: review` となる（[DES-077 テンプレート][DLID-gmcgrtf5m2js]）。
 
@@ -350,7 +348,7 @@ sequenceDiagram
 
 ### 8.1 再描画のトリガー（呼び出し側から独立させる） DLID-f8rj3w7wjrzr
 
-<!-- satisfies: DLID-kr6q98nabe64 -->
+<!-- satisfies: DLID-kr6q98nabe64(597bd8) DLID-y6qky6vadxwn(fcba99) -->
 
 **`agenda_store.py` の書き込み系関数（`start`・3 形の `record`）は、JSON への書き込みが成功した直後に `agenda_render.py` を呼び出し、表示を再生成する。** 呼び出し側が明示的に再描画を要求する CLI コマンド・引数は持たない。
 
@@ -361,7 +359,7 @@ sequenceDiagram
 
 ## 9. テスト設計 DLID-nv5b7c2xgds6
 
-<!-- satisfies: DLID-0ez59rcybk15 -->
+<!-- satisfies: DLID-0ez59rcybk15(b972be) -->
 
 - **単体テスト対象**:
   - `agenda_store.py`: `structural_judgment` 未記録時は種類を問わず項目への値追加が拒否されること（[REQ-019 個別処理の前に構造の妥当性を判定する][DLID-5x3m6k1g1tct]）、`decision.*` の各値は `background` / `essence` が非空なら 1 つずつ受理され、残りの `decision` 値を同じ呼び出しの必須条件にしないこと（§5.1）、JSON 読み書き失敗時に既定値で補わず明示エラーを返すこと（[REQ-019 失敗の可視性][DLID-y6qky6vadxwn]）、`next_item_id()` / `pending_item_ids()` が `decision.by`・`decision.outcome`・`decision.reason` の 3 値すべてが非空かという決着述語に基づき次項目・残件（`pending_item_ids()` の呼び出し元が `len()` で導出する）を正しく返すこと（[REQ-019 次の行動を数えずに得られる][DLID-stbrje0y3bn2]）、`start` / 3 形の `record` の書き込み成功後に `agenda_render.py` が自動的に呼ばれること・呼び出しが失敗しても記録側の状態遷移は成立したままであること（§8.1）、各書き込みで `content_version` が 1 増えること、`items[].last_changed_fields` がその呼び出しで加えた 1 つの名前と一致し、**同時に他の項目の `last_changed_fields` が空になること**（[REQ-019 変更情報の保持][DLID-xztk84b3dz1y]・上記「直前の更新の一意性」。別項目を続けて更新しても印が累積しないこと、構造判断・新規追加ではどの項目にも印が立たないこと、拒否された呼び出しでは印が変わらないこと）、`finish` が 3 値の揃わない項目を残したまま呼ばれても記録を削除せず、全項目で 3 値が揃った場合に削除すること

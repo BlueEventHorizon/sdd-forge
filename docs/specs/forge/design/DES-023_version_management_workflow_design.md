@@ -17,8 +17,6 @@ doc_link_id: DLID-hme4nqx9d5gs
 
 ### 設計原則 DLID-wgc08vmgm7m3
 
-<!-- satisfies: DLID-y9z5mmp2wq55 -->
-
 | 原則                                     | 説明                                                                                                                                       |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | **低レベルは非破壊・ラッパーが書き戻し** | 低レベル `update_version_files.py` は元ファイルを書き換えず stdout に出力する。I/O アダプタが stdout を capture して対象ファイルへ書き戻す |
@@ -173,6 +171,8 @@ prefix を持たない候補は target を区別しないため、マルチ targ
 
 #### 3.1.1 version_ref_files の検出アルゴリズム DLID-9c34h25aebg5
 
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) -->
+
 **目的**: バージョン参照を持つファイルを漏れなく発見する。事前登録リストに依存しない。
 
 **アルゴリズム**:
@@ -232,8 +232,6 @@ prefix を持たない候補は target を区別しないため、マルチ targ
 **`v` prefix の許容**: 入力の先頭 `v` / `V`（例: `v0.6.9`）を許容する。CHANGELOG を canonical version source とするケースで `v` 付き表記を扱えるようにするため。`v` は normalize して計算し、`current` / `new` ともに **数値 `X.Y.Z` 形式** で出力する（見出しへの `v` 再付与は update_version_files.py 側が担う）。
 
 ### 3.3 update_version_files.py DLID-csq79ek72y16
-
-<!-- satisfies: DLID-y9z5mmp2wq55 -->
 
 **責務**: ファイル内のバージョン文字列を置換し、更新後の内容を stdout に出力する。元ファイルは書き換えない。
 
@@ -353,8 +351,6 @@ _update_changelog_header(content, old_version, new_version)
 
 ### 4.1 setup-version-config ワークフロー DLID-k0dh70epjye1
 
-<!-- satisfies: DLID-dw219hekkvt3 DLID-n8d8fqs0gzgd -->
-
 プロジェクトのスキャンは script に任せ、スキャン結果から作った設定草案の採否は SKILL が利用者と確認する。
 
 ```
@@ -372,6 +368,8 @@ Step 6: 結果表示と次のステップ案内
 ```
 
 #### 設定草案の生成ルール DLID-t79zbxctb43b
+
+<!-- satisfies: DLID-dw219hekkvt3(05d652) DLID-n8d8fqs0gzgd(d35862) -->
 
 **targets**: 各 version_file を1つの target として定義する。
 
@@ -424,7 +422,7 @@ Step 10: git 操作（auto_commit/auto_tag が有効な場合。タグ名は §2
 
 #### Step 5: 変更内容の収集 DLID-w7rxt7pambsd
 
-<!-- satisfies: DLID-n8d8fqs0gzgd -->
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) -->
 
 前バージョンからのコミット履歴を取得し、CHANGELOG エントリを生成する:
 
@@ -437,7 +435,7 @@ AI がコミットメッセージを Conventional Commits 形式で分類し、�
 
 #### Step 6 の詳細 DLID-pq5y545fa42z
 
-<!-- satisfies: DLID-1x48xq4bt7ma DLID-dw219hekkvt3 DLID-n8d8fqs0gzgd DLID-y9z5mmp2wq55 -->
+<!-- satisfies: DLID-1x48xq4bt7ma(db92db) DLID-dw219hekkvt3(05d652) DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) -->
 
 version_file と各 sync_file に対して、下表で一意に決まる **I/O アダプタ** を呼び出す。I/O アダプタは内部で `update_version_files.py` を `capture_output` 付きで呼び、成功時 (`rc==0` かつ stdout 非空) に対象ファイルへ書き戻す責務を持つ。低レベル `update_version_files.py` は引き続き stdout-onlyで、本ワークフローから直接呼ばない。
 

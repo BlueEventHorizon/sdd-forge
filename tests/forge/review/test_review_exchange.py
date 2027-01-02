@@ -138,7 +138,7 @@ class ReviewExchangeTest(unittest.TestCase):
         self.assertEqual(
             request,
             {
-                "look_for": "致命的な問題を見つけてください。",
+                "look_for": "致命的な問題に加えて、重要な問題も見つけてください。",
                 "target": target,
                 "project_root": str(self.root),
                 "instruction_files": [f"{self.root}/CLAUDE.md"],

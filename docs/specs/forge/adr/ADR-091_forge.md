@@ -25,7 +25,7 @@ doc_link_id: DLID-9byg0qbksas5
 - 受け渡しは、検索 ID だけを運び、依頼と結果は script が JSON として書き、成否は結果に置かれた終了の値で表す（agent データ受け渡し規範に従う）
 - 書き込みの禁止は、物理的な許可ではなく、Role 制約と、受け渡し係の照合（渡せる文書を内蔵索引のパスに限る）が支える
 
-設計は [DES-090 §6][DLID-34vb5yrh9bj8]・[§8.3][DLID-pnx71va38ndg]・[§8.9][DLID-enxqx6yrwa65] にある。
+設計は [DES-090 防御の層][DLID-34vb5yrh9bj8]・[関連選定係][DLID-pnx71va38ndg]・[旧設計書との関係][DLID-enxqx6yrwa65] にある。
 
 ### 1.3 検討した代替案 DLID-kt22z81n4t27
 

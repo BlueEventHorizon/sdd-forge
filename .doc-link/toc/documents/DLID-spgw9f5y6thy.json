@@ -1,33 +1,34 @@
 {
-  "applied_hash": "6829d11eb89bb594dc97d228668165d14d094eed694de3efe245d65bab46f9ac",
-  "content_hash": "6829d11eb89bb594dc97d228668165d14d094eed694de3efe245d65bab46f9ac",
+  "applied_hash": "e9c8c4356b6bba05365343742b563d6439a8d3748a7a82c48d1fb56f5962215a",
+  "content_hash": "e9c8c4356b6bba05365343742b563d6439a8d3748a7a82c48d1fb56f5962215a",
   "doc_link_id": "DLID-spgw9f5y6thy",
   "keywords": [
     "code レビュー基準",
     "コードレビュー",
+    "review_priorities_spec.md",
     "重大度カタログ",
-    "severity",
-    "委譲先 principles",
     "query-db-rules",
-    "矛盾・齟齬",
+    "forge_anti_patterns.md",
+    "deterministic_generation_spec.md",
+    "strategy_principles_spec.md",
     "不要な複雑化",
-    "アンチパターン",
-    "判定ルール"
+    "矛盾検出"
   ],
-  "purpose": "コードレビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるレビュー基準。",
+  "purpose": "コードレビューで照合すべき委譲先文書、照合の順序、指摘の扱いを定める基準。判断そのものは持たず、重大度判定と許容範囲は委譲先の principles に任せる",
   "summary": [
-    "SoT は review_priorities_spec.md で、本ファイルは判断を持たず、severity は委譲先 principles の重大度カタログから取得する",
-    "P1 の委譲先として、query-db-rules で解決するプロジェクト固有の規約、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md、strategy_principles_spec.md を挙げる",
-    "複数の SoT 間の優先順位は「プロジェクト固有 > 内蔵」とし、委譲先ルールが未整備の場合は forge 内蔵ルールへフォールバックする",
-    "P1 では対象コードを規約・設計書と照合し、新しく作るファイル・クラス・関数は同じ役割の実装が既にないかを探す",
-    "P2 は設計書と target ファイル間の相反記述を突き合わせ、不足・欠落は対象外とする",
-    "P3 はより少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する",
-    "判定ルールとして、規範違反、規定の無い実在の問題、false positive やグレーゾーン許容範囲内、判断が難しい指摘それぞれの扱いを定める"
+    "review_priorities_spec.md を SoT とし、severity は委譲先 principles の重大度カタログから取得する",
+    "P1 の委譲先は、query-db-rules で解決するプロジェクト固有の規約、関連設計書、deterministic_generation_spec.md、forge_anti_patterns.md、strategy_principles_spec.md",
+    "P2 は関連設計書と target ファイル間の相反記述を突合する矛盾検出で、不足・欠落は対象外",
+    "P3 は review_priorities_spec.md の不要な複雑化を Yes/No で判定する",
+    "複数 SoT の優先順位はプロジェクト固有が内蔵より上で、委譲先ルールが未整備なら forge 内蔵ルールへフォールバックする",
+    "チェック順は P1 ルール合致、P2 矛盾・齟齬、P3 不要な複雑化で、新規のファイル・クラス・関数は同じ役割の実装が現行コードに無いかを探す",
+    "判定ルールは、規範違反、当たる規定が無い実在の問題、false positive、判断が難しいものの 4 通りで指摘の扱いを分ける"
   ],
   "tasks": [
-    "コードレビューを実施するとき",
-    "コードレビューで参照する規範文書とその順序を確認するとき",
-    "コードレビューの指摘を直すか利用者に示すか退けるかを判定するとき"
+    "コードのレビューを実施するとき",
+    "コードレビューで照合する委譲先文書と読む順序を確認するとき",
+    "コードレビューの指摘を直すか、退けるか、利用者に採否を得るかを決めるとき",
+    "code レビュー基準を変更するとき"
   ],
   "title": "code レビュー基準"
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-z571pg6rda7f",
-  "indexed_hash": "a09ef35131fa51792ce4760a24c285b055b728f75ecbe119907e1ead3069468f",
+  "indexed_hash": "de2a470be6b6547dd769e44ed2bf7a0ddded8e4ada2ff88a5ff95332328bcea5",
   "last_check": {
     "result": "success"
   },
@@ -61,22 +61,10 @@
   ],
   "sections": [
     {
-      "content_hash": "649e7c360a1a34745674e173cf42f3f04935d8ee30e2f5267947c1d40f6b6840",
-      "heading": "用語集 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-42d51easw9qm"
-    },
-    {
       "content_hash": "776dce790372c352d9da2c26e0d9f99e7fbc6442c010f3d043286abfdc42f5c7",
       "heading": "配置と ID",
       "position": 1,
       "section_id": "DLID-wc2vmnt3a0w3"
-    },
-    {
-      "content_hash": "89059d7f7a33ea44b3d5a48ad62c09babdfdd45bc2d4419760866e84f3ae24de",
-      "heading": "文書冒頭の用語集の行",
-      "position": 3,
-      "section_id": "DLID-e67dws213kme"
     },
     {
       "content_hash": "92250a363635a93e1e60be2c6e4045c4e29dc11f3c446ea56fed4b300b07574d",
@@ -89,6 +77,18 @@
       "heading": "用語の振り分け",
       "position": 2,
       "section_id": "dl-zrh54x"
+    },
+    {
+      "content_hash": "f3480079f09f9f278e5a0eca82107386be57f106ee8b1f21f50254a073e0dff0",
+      "heading": "文書冒頭の用語集の行",
+      "position": 3,
+      "section_id": "DLID-e67dws213kme"
+    },
+    {
+      "content_hash": "fbf6302d4835b6601239c0cbeee0037c1be80a9cf0a5021152e0f4bda7bcad1d",
+      "heading": "用語集 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-42d51easw9qm"
     }
   ]
 }

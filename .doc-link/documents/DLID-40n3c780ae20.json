@@ -1,12 +1,18 @@
 {
   "doc_link_id": "DLID-40n3c780ae20",
-  "indexed_hash": "8ffaa2db7a4fbb6025d62420f1ecd130cf501c6b45907c80988b1fae01eb14f1",
+  "indexed_hash": "1ae69054d604e4dad01931f569c164ff6480415b66bc5b278dd854b39e4660a0",
   "last_check": {
     "result": "success"
   },
   "path": "plugins/forge/docs/version_migration_spec.md",
   "references": [],
   "sections": [
+    {
+      "content_hash": "0f8eac86f6dabb8e877e5169626de1aa6879edeb3bf8f9f1edea90eed9ca99d4",
+      "heading": "テスト要件",
+      "position": 12,
+      "section_id": "DLID-efsbsbj6rwx1"
+    },
     {
       "content_hash": "17933ca7fb6dc51f66539070c2b1879359450c20d2578cdea3ae0ccd0638dd55",
       "heading": "実装パターン",
@@ -20,28 +26,22 @@
       "section_id": "DLID-5nv98cmd3dss"
     },
     {
-      "content_hash": "2eb67141026aa68abce8b5d00d64b0063135247718e6d709174291fb548cecf0",
-      "heading": "バージョンマイグレーション実装仕様",
-      "position": 0,
-      "section_id": "DLID-8r9zbf3bdtc3"
-    },
-    {
       "content_hash": "31e595ad05227672f79b81f95c982a20177dbef5345364082dfcb1a703ac5350",
       "heading": "エラーハンドリング",
       "position": 4,
       "section_id": "DLID-zgkbhw6v0ty8"
     },
     {
-      "content_hash": "3de8ad9f4b4cbc1efc7eafb551a81696bafe0079efc070acd8d6f39bf70cb5db",
-      "heading": "テスト要件",
-      "position": 12,
-      "section_id": "DLID-efsbsbj6rwx1"
-    },
-    {
       "content_hash": "56cdeea5a729d79f300cf7ef5c3ba082ed7ec6231bb0d8b7b547ee4aefded6aa",
       "heading": "テキスト操作の場合",
       "position": 9,
       "section_id": "DLID-jvneyw6as2ak"
+    },
+    {
+      "content_hash": "5fc8a195c6aac851b4d18f4e056931387501f05d247220e5843fdeba6b550d88",
+      "heading": "バージョンマイグレーション実装仕様",
+      "position": 0,
+      "section_id": "DLID-8r9zbf3bdtc3"
     },
     {
       "content_hash": "6041a2694678ae54b311e95a22cbcf988a79cb57355c48d98693ec12e4815a29",
@@ -56,16 +56,22 @@
       "section_id": "DLID-gsbag2863hg6"
     },
     {
-      "content_hash": "963d641fde967933cda25acd9f7eb5feff2147fcce033f3d2fcd085751b7dbe7",
-      "heading": "基本原則",
-      "position": 1,
-      "section_id": "DLID-ttpgw3tfxbpw"
+      "content_hash": "7bb35b3b90deb529172a78a68223884d1e0affd3d23a4c8ae287225f208327b4",
+      "heading": "マイグレーション関数の規約",
+      "position": 3,
+      "section_id": "DLID-qwhjxfedqz47"
     },
     {
       "content_hash": "a38ba62623647fad9fe22b7776c13db782ba37e9c88f5d15eb10d2dd3d5b7cea",
       "heading": "パイプライン原則",
       "position": 2,
       "section_id": "DLID-dr4naegzybrd"
+    },
+    {
+      "content_hash": "aaaa09db62e7197521a635e3cb3a54bc9035b6785b37bda961d0cbfc0dfcec84",
+      "heading": "基本原則",
+      "position": 1,
+      "section_id": "DLID-ttpgw3tfxbpw"
     },
     {
       "content_hash": "bc8039c1454b366950b165d96a869cc808517a94c332a2dbee32b3ccf41990bf",
@@ -84,12 +90,6 @@
       "heading": "新バージョン追加手順",
       "position": 11,
       "section_id": "DLID-0e0p9n8f3qn5"
-    },
-    {
-      "content_hash": "e399ede05d4419abc29e31a0be0401202b0cfbb8cc4ada19ec3d604c4367fe05",
-      "heading": "マイグレーション関数の規約",
-      "position": 3,
-      "section_id": "DLID-qwhjxfedqz47"
     }
   ]
 }

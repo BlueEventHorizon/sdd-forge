@@ -1,36 +1,36 @@
 {
-  "applied_hash": "fcdb7d38fdd27ea7fab000781ed73065c451592ad4b82c7420baa077fe82052d",
-  "content_hash": "fcdb7d38fdd27ea7fab000781ed73065c451592ad4b82c7420baa077fe82052d",
+  "applied_hash": "747b2a1a8f46fa857df14015edaf13b368cbb8f4b2489b5023cace718e1b48aa",
+  "content_hash": "747b2a1a8f46fa857df14015edaf13b368cbb8f4b2489b5023cace718e1b48aa",
   "doc_link_id": "DLID-ct64b13ee182",
   "keywords": [
-    "オーケストレータパターン",
+    "オーケストレータ",
     "God-Skill",
     "委譲",
     "並列実行",
     "return value",
-    "query スキル",
     "自己完結性",
+    "query スキル",
+    "文書フォーマット",
     "完了処理フロー",
-    "JSON と Markdown",
     "引数解釈"
   ],
-  "purpose": "forge の user-invocable スキルを、God-Skill 問題を避けるオーケストレータと委譲の構造にするための要件を定める",
+  "purpose": "forge の user-invocable スキルをオーケストレータとして設計し、詳細作業を委譲する構造・データの受け渡し・文書フォーマット・完了処理の要件を定める",
   "summary": [
-    "単一コンテキストで全工程を実行する God-Skill 問題（コンテキスト消費・追従精度の低下・並列処理の不可・圧縮による消失）の背景",
-    "オーケストレータは進行管理・判断分岐・ユーザー対話を担い、詳細な作業はスキルや Agent に委譲し、文書検索は query スキルを Skill ツールで直接呼ぶ",
-    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に配置する",
-    "独立工程は並列実行できる構造にし、結果は agent の return value で受け渡し、中間成果物用の永続領域は設けない（1 回の処理だけのデータは識別値を渡し JSON を読む例外）",
-    "計画書は JSON、要件定義書と設計書は Markdown とする文書フォーマットの選定基準",
-    "文書生成系オーケストレータの共通完了処理フロー（/forge:review、/forge:update-db-specs、/anvil:commit）",
-    "ユーザー入力の解釈は引数解析スクリプトではなく AI が行う",
-    "review・start-design・start-plan・start-requirements・start-implement ごとのオーケストレータ化状況とデータの受け渡し方法"
+    "God-Skill 問題（コンテキスト消費・追従精度低下・並列処理不可・圧縮による消失）という背景と適用対象スキル",
+    "オーケストレータは進行管理・判断分岐・ユーザー対話を担い、詳細作業は別のスキル・Agent に委譲し、文書検索は query スキルを直接呼ぶ",
+    "agent に渡す参照文書は自己完結型とし、plugins/forge/docs/ に配置する（特定スキル専用の観点定義は例外）",
+    "独立工程は並列実行可能にし、結果は return value で受け渡す。1 回の処理だけのデータは識別値を渡し script が書いた JSON を読む",
+    "文書フォーマットは性質で選び、計画書は JSON、要件定義書・設計書は Markdown とする",
+    "文書生成系オーケストレーターの共通完了処理（/forge:review、/forge:update-db-specs、/anvil:commit）",
+    "ユーザー入力の解釈は AI が直接行い、引数解析用スクリプトは作らない"
   ],
   "tasks": [
-    "forge の user-invocable スキルの設計・改修",
-    "スキルから Agent や別スキルへの委譲方法を決める作業",
-    "並列 agent の結果の受け渡し方式を設計する作業",
-    "文書生成系スキルの完了処理を実装・変更する作業",
-    "forge が生成する文書のフォーマットを選ぶ作業"
+    "forge の user-invocable スキルの新規作成・改修の設計",
+    "Agent やスキルへの委譲構造と並列実行の設計",
+    "agent とのデータ受け渡し方法の決定",
+    "文書生成系スキルの完了処理の実装",
+    "agent 向け参照文書の作成と配置先の決定",
+    "文書フォーマット（JSON か Markdown か）の選定"
   ],
   "title": "REQ-001 オーケストレータパターン要件"
 }

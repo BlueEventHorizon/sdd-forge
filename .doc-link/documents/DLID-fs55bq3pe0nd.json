@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-fs55bq3pe0nd",
-  "indexed_hash": "b728f0a18de4d24d69edbb8c50337a7bdc8acd79b0f1b4e17a51f2f9bf13095d",
+  "indexed_hash": "82dd4058262f4bc81d82320844b895c52f1bea354a9f422e7e9763cb0e2d322e",
   "last_check": {
     "result": "success"
   },
@@ -48,16 +48,22 @@
   ],
   "sections": [
     {
-      "content_hash": "114201a6a77118a2d8b80adbfb84514bba86ad8ededac297de3aa5a3b304ffc9",
-      "heading": "3.1 コンテキスト",
-      "position": 12,
-      "section_id": "dl-henc0w"
+      "content_hash": "124fa003a2ad9024e3b35ae84aa77b83d989b623c0d6537a06298586e8ca9d84",
+      "heading": "3.2 決定",
+      "position": 13,
+      "section_id": "dl-pej3hg"
     },
     {
       "content_hash": "14c019efe5ea01e967b6ff5a43e963fe9914deef8c82a496f04401ea0168f463",
       "heading": "1.2 決定",
       "position": 3,
       "section_id": "DLID-47kp2a5bfhp8"
+    },
+    {
+      "content_hash": "1a754f1c24329fabaf115b6bd9b09e6aec970dd123588bbec49002bfd8e12c0c",
+      "heading": "3. 検索結果を、パスではなく DLID（セクション単位）で返し、レビューに関連する文書はレビュアーに探させる",
+      "position": 11,
+      "section_id": "dl-sp7eca"
     },
     {
       "content_hash": "213b714564202a32b56487f202b2fa17e28f1923f5280b68f17b5948f718186c",
@@ -76,6 +82,12 @@
       "heading": "3.4 影響",
       "position": 15,
       "section_id": "dl-fbbx8h"
+    },
+    {
+      "content_hash": "5c19b14335ad58d50c3fc71bcbcd08b2053da9a4dd696b45bfc5cd7cdb1a429c",
+      "heading": "ADR-089 common の決定記録",
+      "position": 0,
+      "section_id": "DLID-nv2zmf60frbp"
     },
     {
       "content_hash": "624310adaa1d36d3d3ede1ce40bb6358e97bbfe31084eb446c147ebd1c8ae789",
@@ -108,16 +120,16 @@
       "section_id": "DLID-1rkmq4twnf1g"
     },
     {
-      "content_hash": "9514d1f0e41ab913883a99ba91d13da5614cecc45200aba444c49d0f762ee4cc",
-      "heading": "3.2 決定",
-      "position": 13,
-      "section_id": "dl-pej3hg"
-    },
-    {
       "content_hash": "96f60e5c98d24c922df20e3dc40c9092ffe5a4127a818a42fa10eecf3f28b3ec",
       "heading": "2.2 決定",
       "position": 8,
       "section_id": "DLID-1945g45w79dz"
+    },
+    {
+      "content_hash": "c13cbfc5ddce79a288a6a1ae292bd7ddfeb8e861ba73df95ac32f6b5ca4fad7e",
+      "heading": "3.1 コンテキスト",
+      "position": 12,
+      "section_id": "dl-henc0w"
     },
     {
       "content_hash": "c49cf6e9dae07a7f03d837aae1fbb172a7eda29a2cccae6457b3ecd0a9aded8c",
@@ -130,18 +142,6 @@
       "heading": "3.3 検討した代替案",
       "position": 14,
       "section_id": "dl-4mw2z7"
-    },
-    {
-      "content_hash": "e96d056c12a71dd0ed3b637057f049c0584878a3556e08de9bba4aa4b3c219d4",
-      "heading": "ADR-089 common の決定記録",
-      "position": 0,
-      "section_id": "DLID-nv2zmf60frbp"
-    },
-    {
-      "content_hash": "e977d8dd3aeca28f3e404e1dade063fa42b6a9d79a12a60c003ddcaaeb91dac9",
-      "heading": "3. 検索結果を、パスではなく DLID（セクション単位）で返し、レビューに関連する文書はレビュアーに探させる",
-      "position": 11,
-      "section_id": "dl-sp7eca"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-c59znr7b8f56",
-  "indexed_hash": "de48ae911e3b21e9c584e416d107fa1ab4faea9cc9b5ce119adbf512f81b9f57",
+  "indexed_hash": "1a9eccc3f4c035a123af929fca89e8deda7df67e6faf393ecae60aeaa1c548ec",
   "last_check": {
     "result": "success"
   },
@@ -67,16 +67,34 @@
       "section_id": "DLID-xtzwrbeh39b2"
     },
     {
+      "content_hash": "228520dfb99eff187b91e4710c9794d7def9a1f030178adb422fcec586deac5d",
+      "heading": "2. 見出しレベル",
+      "position": 4,
+      "section_id": "DLID-91nvkw8ns148"
+    },
+    {
       "content_hash": "280cac5b3104219c7aae37bf1a281dc66c14ee5fc8b1024bfd0bb2bfbc14adb8",
       "heading": "9. 用語",
       "position": 23,
       "section_id": "DLID-dgkks0jxv46c"
     },
     {
+      "content_hash": "2f422dff70c9684be42e086a276a3dbe8174773daebcbba05945bf6105c4b3bf",
+      "heading": "見出しの書き方",
+      "position": 5,
+      "section_id": "dl-xbxsg4"
+    },
+    {
       "content_hash": "3505aa591e3d33b4d250391598e4cea3d345f141bf1e29e91c0d298f93b27583",
       "heading": "3.1 強調フレーズ",
       "position": 7,
       "section_id": "DLID-j34am6fw96jb"
+    },
+    {
+      "content_hash": "364c9fc97ad045f63f729ea08f788ab2af3901d55d57ca932c15ff56ef3cc52f",
+      "heading": "文書スタイル指針",
+      "position": 0,
+      "section_id": "DLID-k579tbm0ny8c"
     },
     {
       "content_hash": "4234acf7962e45c4cd0f554c0d95c3edc44848c8f637199ef1c816adbb0f472d",
@@ -95,12 +113,6 @@
       "heading": "9.3 本文での表記",
       "position": 26,
       "section_id": "DLID-0gzkyaxt9ppf"
-    },
-    {
-      "content_hash": "6514f77c9cfd32da925b37b9814a4e285bec83414d80cdaba937b082a849265a",
-      "heading": "2. 見出しレベル",
-      "position": 4,
-      "section_id": "DLID-91nvkw8ns148"
     },
     {
       "content_hash": "68622fb774150bc5324371f7674069c31070e73c860a49c93df9f32a8ef1cbc9",
@@ -133,10 +145,16 @@
       "section_id": "DLID-3men7fms3r7s"
     },
     {
-      "content_hash": "9aa9a4092f87f313a94dc3c9008a118127378a55c3eb31ae138cb3f65b523ea8",
+      "content_hash": "91d34e320f0620a78c0382316e1a716ce2ccf49df5d5db18d5b9ef9533334eac",
       "heading": "5. 文書参照記法 [MANDATORY]",
       "position": 15,
       "section_id": "DLID-66d72jzybx1j"
+    },
+    {
+      "content_hash": "a2096e7d1f7b9dbd40a76dec481d30f83ecbb36d506c67d625eb68c3d4c1f6e4",
+      "heading": "5.3 文書の中の節・項目を指す参照",
+      "position": 18,
+      "section_id": "dl-81erxw"
     },
     {
       "content_hash": "a27a1eadf19227671c41229000de6fe9f3d6593a2d653e5ed87c5f3c8b642fc0",
@@ -155,12 +173,6 @@
       "heading": "5.1 パス表記",
       "position": 16,
       "section_id": "DLID-8e3fnkg4dw54"
-    },
-    {
-      "content_hash": "b5788bfadb48d7e91ec0aff520b5e6fbf961d76bfae6ecef933d05e95ecd79ad",
-      "heading": "5.3 文書の中の節・項目を指す参照",
-      "position": 18,
-      "section_id": "dl-81erxw"
     },
     {
       "content_hash": "b902a11c33cd5ab9604cd754e1b13b3c6b96dd411abac4432b4c5921c2656484",
@@ -193,12 +205,6 @@
       "section_id": "DLID-k2qwddmw27yy"
     },
     {
-      "content_hash": "e9a74346bd34b5af9b16184eacda4fcbce7e726832da1cb4bbd3ea7bc8770f8f",
-      "heading": "文書スタイル指針",
-      "position": 0,
-      "section_id": "DLID-k579tbm0ny8c"
-    },
-    {
       "content_hash": "ec1885bab7ac33239402392c53906e2b373a5c28e35ed00ea0988e5d78e44773",
       "heading": "4. 構造化要素",
       "position": 11,
@@ -209,12 +215,6 @@
       "heading": "3. 強調・表記",
       "position": 6,
       "section_id": "DLID-nae23ygjj1ae"
-    },
-    {
-      "content_hash": "f0e04ab74def12f4e01eaf2e5a7c76189ff7e659413234ecb2c5181ca2d69294",
-      "heading": "見出しの書き方",
-      "position": 5,
-      "section_id": "dl-xbxsg4"
     },
     {
       "content_hash": "f32a735be0871e7cda9d01a3c2ec94c8ccd79142e545cf64937510f0c400fd80",

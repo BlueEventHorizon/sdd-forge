@@ -32,6 +32,7 @@ forge スキルの使い方をガイドし、そのまま実行できる。
   start-uxui-design                : デザイントークン・UI 視覚仕様を創造
   create-requirements-from-plan-mode: plan mode の Markdown plan から要件定義書を作成
   merge-specs                      : 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消
+  migrate-satisfies                : 設計書の本文にある要件の識別子を充足の宣言へ移し、抜けを補う
   onboarding                       : forge の基盤文書を読み、規範ブロックを CLAUDE.md へ転記（承認のうえ）
   query-db-rules                   : プロジェクトのルール文書を検索
   query-db-specs                   : プロジェクトの仕様文書を検索
@@ -83,12 +84,12 @@ AskUserQuestion:
 
 ```
 どの程度の問題まで見つけてほしいですか:
-- 致命的な問題（放置すると実害が出るもの）
-- 重要な問題まで（放置すると手戻りや誤解を招くもの）
+- 重要な問題まで（放置すると手戻りや誤解を招くものと、実害が出るもの）
+- 致命的な問題だけ（放置すると実害が出るもの）
 - 軽微な問題まで
 ```
 
-2 番目は `--level major`、3 番目は `--level minor` を組み立てる。1 番目は既定なので、何も付けない。
+2 番目は `--level critical`、3 番目は `--level minor` を組み立てる。1 番目は既定なので、何も付けない。
 
 ---
 
@@ -191,6 +192,12 @@ AskUserQuestion:
 ### merge-specs
 
 引数: `[base] [additional]`（基本 DIR と追加 DIR の 2 つ。短縮名なら `.doc_structure.yaml` の spec ルート配下を自動探索）
+
+---
+
+### migrate-satisfies
+
+引数: `[feature | --all]`（feature を 1 つか、全体。省略時は対話で決定）
 
 ---
 

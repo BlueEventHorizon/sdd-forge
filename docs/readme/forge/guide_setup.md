@@ -128,6 +128,7 @@ Available forge skills:
   start-uxui-design                 : Create design tokens & UI visual specs
   create-requirements-from-plan-mode: Turn a plan-mode Markdown plan into a requirements document
   merge-specs                       : Resolve discrepancies between two spec directories (base / additional)
+  migrate-satisfies                 : Move requirement identifiers in design docs to satisfies declarations and fill in gaps
   onboarding                        : Read forge's foundation documents and copy the norm block into CLAUDE.md (with your approval)
   query-db-rules                    : Search the project's rule documents
   query-db-specs                    : Search the project's specification documents

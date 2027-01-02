@@ -1,37 +1,36 @@
 {
-  "applied_hash": "2ba7035f4108a6538267c30ca58e8c5bfbfc70d631f634474be969c9b04952cc",
-  "content_hash": "2ba7035f4108a6538267c30ca58e8c5bfbfc70d631f634474be969c9b04952cc",
+  "applied_hash": "e91fced2da76a27563f475951f1840f1183f1d3fd4daadf158fd572766a3253d",
+  "content_hash": "e91fced2da76a27563f475951f1840f1183f1d3fd4daadf158fd572766a3253d",
   "doc_link_id": "DLID-rx0jy7wbtg59",
   "keywords": [
     "UX/UI デザイン",
-    "start-uxui-design",
-    "Design Intent",
     "デザイントークン",
+    "Design Intent",
     "コンポーネント視覚設計",
+    "署名要素",
     "provocation",
-    "signature_required",
     "HIG",
     "UX 自己評価",
-    "design_philosophy.md"
+    "ブランドの緊張軸",
+    "start-uxui-design"
   ],
-  "purpose": "start-uxui-design が、要件定義書からデザイントークンとコンポーネント視覚仕様を創造し、UX を自己評価して文書化するまでの Phase 1-6 の手順と判断基準を定める。",
+  "purpose": "要件定義書の ASCII アート付き画面仕様から、デザイントークン・コンポーネント視覚仕様・UX 評価を創造する UX/UI デザインの手順を Phase 1-6 で定める",
   "summary": [
-    "位置づけと入出力：ASCII アート付きの要件定義書を入力に、デザイントークン・コンポーネント視覚仕様・UX 評価を出力する。Figma デザインがある場合は別経路へ進む",
-    "知識ベースの取得：design_philosophy.md を常駐させ、Phase 別に /forge:query-forge-rules で取得する",
-    "Phase 1-2.0：要件定義書と参考デザインの収集、Design Intent の取得とユーザー確認、その値による後続 Phase の分岐",
-    "Phase 2：性格分析、ブランドの緊張軸、参照文化の収集、provocation の発散、推奨案の選定と方向性の確定",
-    "Phase 3：カラー（Light / Dark）・タイポグラフィ・8pt グリッドのスペーシング・角丸・署名ルールのトークン化と品質検証",
-    "Phase 4：ASCII アートから HIG 準拠の視覚仕様への変換、コンポーネント命名、iOS / macOS の状態定義、UX ノート、署名要素の配置確認",
-    "Phase 5：Don Norman 3 層、Dieter Rams、HIG / Nielsen / Gestalt、Distinctiveness / Memorability による自己評価",
-    "Phase 6：文書ファイルの生成、/forge:review による AI レビュー、specs ToC 更新、commit/push 確認、完了案内",
-    "対話の基本原則（/forge:consult の新規作成に従う、根拠の明示、凡庸な既定値への後退禁止）とアンチパターン"
+    "start-requirements と start-design の間に位置づくスキルで、知識ベースは /forge:query-forge-rules で Phase 別に取得し、design_philosophy.md は常駐させる",
+    "Design Intent の取得優先順と構造を定め、distinctiveness.importance と signature_required の値で各 Phase の発動・SKIP を分岐する",
+    "アプリの性格分析、ブランドの緊張軸、参照文化の収集、provocation の生成を経てデザイン方向性を確定する",
+    "カラー、タイポグラフィ、8pt グリッドのスペーシング、角丸・シャドウ、署名ルールをデザイントークンとして設計し、品質を検証する",
+    "ASCII アートを HIG 準拠のコンポーネント視覚仕様へ変換し、命名・iOS/macOS 固有の状態・UX ノートを定義する",
+    "Don Norman 3 層、Dieter Rams、HIG / Nielsen / Gestalt、Distinctiveness / Memorability の観点で UX を自己評価する",
+    "デザイントークン文書・UI コンポーネント一覧文書・UX 評価サマリーを生成し、/forge:review、specs ToC 更新、commit/push 確認を行う",
+    "設計根拠の明示、発散から具体化への段階的な提示、凡庸な既定値への後退禁止などの対話原則とアンチパターンを示す"
   ],
   "tasks": [
-    "要件定義書からビジュアルデザインを創造する（/forge:start-uxui-design の実行）",
-    "Design Intent を確定してデザイン方向性を決定する",
-    "デザイントークン（色・タイポグラフィ・スペーシング・角丸・シャドウ）を設計する",
-    "UI コンポーネントの視覚仕様・状態・UX ノートを定義する",
-    "作成したデザインシステムの UX を自己評価し、デザイン文書を生成する"
+    "要件定義書からビジュアルデザインを創造する",
+    "デザイントークンを設計する",
+    "UI コンポーネントの視覚仕様を定義する",
+    "作成したデザインの UX を自己評価する",
+    "start-uxui-design スキルを実行・改修する"
   ],
   "title": "UX/UI デザイン創造ワークフロー"
 }

@@ -1,35 +1,36 @@
 {
-  "applied_hash": "4744fcbbc979beb87dd42a40bc913e49708aedccb8c59702dcd3d1721e5a6bae",
-  "content_hash": "4744fcbbc979beb87dd42a40bc913e49708aedccb8c59702dcd3d1721e5a6bae",
+  "applied_hash": "a6d65f57938b7b4bacb6e315d15c33bb0ff8a7498b9870c531c8a8f7f1db6150",
+  "content_hash": "a6d65f57938b7b4bacb6e315d15c33bb0ff8a7498b9870c531c8a8f7f1db6150",
   "doc_link_id": "DLID-0nfgax46wehg",
   "keywords": [
     "doc-link",
     "wrapper",
-    "query-db-specs",
+    "query-db-rules",
+    "update-db-specs",
     "update-db-links",
-    "resolve-db-ids",
     "DLID",
     "検索基盤",
     "索引の鮮度",
     "未整備",
-    "取りこぼし"
+    "Related documents"
   ],
-  "purpose": "forge の文書検索・索引更新・参照の保守・識別子の解決を行う wrapper が、backend を doc-link の 1 本として満たすべき要件を定める",
+  "purpose": "forge の文書検索・索引更新・参照の保守を担う wrapper（query-db-*・update-db-*）が、backend を doc-link に一本化して満たすべき要件を定める。",
   "summary": [
-    "6 つの wrapper（query-db-rules、query-db-specs、update-db-rules、update-db-specs、update-db-links、resolve-db-ids）は backend を doc-link に一本化し、検索基盤（doc-db か ToC）の選択は doc-link が所有する",
-    "query wrapper は検索のタスクを必須とし、Related documents: を先頭とする形式で文書 ID・セクション ID を返し、パスは返さず、結果を絞らず並べ替えず、grep で代替しない",
-    "update-db-* は対象文書に DLID を付与してから索引へ反映し、索引・管理状態・DLID の入った文書は利用者が git で追跡する",
-    "resolve-db-ids は DLID から現在の文書のパスと行の範囲を返し、update-db-links は参照の title の記入とアンカーの修正を行う",
-    "索引の未構築は障害ではなく未整備として扱い、利用者の承認を得て update-db-* に整備させてから検索する",
-    "索引の鮮度の検査は doc-link が所有し、wrapper は検索基盤の切り替え・鮮度・取りこぼしの可能性を利用者へそのまま伝える",
-    "実行経路の通知、失敗の扱いとエラーケース、後方互換性（.claude/.forge.yaml の doc_backend などの廃止）、可用性を規定する"
+    "検索基盤（doc-db か ToC）の選択と切替は doc-link が所有し、forge は選ばず、切り替えの設定も持たない",
+    "query-db-rules・query-db-specs は、関連する文書とセクションを DLID で Related documents: 形式で返し、パスは返さず、結果を絞らず並べ替えない",
+    "update-db-* は対象文書に DLID を付与してから索引へ反映し、書き込み前の承認は求めず、.doc-link/ と文書は利用者が同じコミットに入れる",
+    "update-db-links は、値が 1 つに決まる参照の定義だけを doc-link に書き直させ、書き直せない参照は理由とともに伝える",
+    "索引が未整備の場合は利用者の承認を得て update-db-* に整備させ、障害は未整備と区別して代替せず報告する",
+    "索引の鮮度の検査は doc-link が所有し、wrapper は検索基盤の切り替えや取りこぼしの可能性などをそのまま利用者へ伝える",
+    "検索結果は作業ツリーに実在する文書に限り、索引される文書の集合は doc-link が決め、forge は件数を自前で数えない",
+    "廃止する resolve-db-ids や doc_backend などの後方互換性と、エラーケースごとの回復の手段を定める"
   ],
   "tasks": [
-    "query-db-rules・query-db-specs の設計・実装・修正",
-    "update-db-rules・update-db-specs・update-db-links の設計・実装・修正",
-    "resolve-db-ids による DLID の解決処理の設計・実装",
-    "forge の他のスキルから文書検索・DLID 付与・索引構築・参照検査を呼び出す経路の確認",
-    "doc-link の未整備・障害・取りこぼしの扱いやエラー処理の設計とレビュー"
+    "query-db-rules・query-db-specs の設計・実装・改修",
+    "update-db-rules・update-db-specs・update-db-links の設計・実装・改修",
+    "forge の他のスキルから doc-link の SKILL や wrapper を呼ぶ経路を決める作業",
+    "索引の未整備・鮮度・取りこぼしや、検索・索引更新の失敗時の扱いを決める作業",
+    "検索基盤を ToC に固定する利用者向け案内を書く作業"
   ],
   "title": "REQ-014 doc-link 文書検索 wrapper 要件定義書"
 }

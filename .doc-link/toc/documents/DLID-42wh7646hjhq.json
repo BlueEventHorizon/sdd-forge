@@ -1,33 +1,34 @@
 {
-  "applied_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
-  "content_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
+  "applied_hash": "b8ed86cf348ba9ec25b76f06b3bb3b2458567b93531bb0b9a80bf934cadc22c0",
+  "content_hash": "b8ed86cf348ba9ec25b76f06b3bb3b2458567b93531bb0b9a80bf934cadc22c0",
   "doc_link_id": "DLID-42wh7646hjhq",
   "keywords": [
     "計画書",
     "plan_format",
-    "JSON スキーマ",
     "design_section_ids",
+    "JSON スキーマ",
     "status",
     "trace_links.py",
     "feature_marker.py",
     "add_feature_marker.py",
     "temporary-feature",
-    "漏れの検出"
+    "要件漏れ"
   ],
-  "purpose": "計画書のデフォルトの JSON 形式と、feature_marker.py の並行状態判定の契約、add_feature_marker.py の一時マーカー書き込みの契約を定義する開発文書",
+  "purpose": "計画書のデフォルトフォーマットと、feature_marker.py の並行状態判定および add_feature_marker.py の一時マーカー書き込みの契約を定義する開発文書",
   "summary": [
-    "計画書に JSON を採用する理由と、frontmatter を付けず design_section_ids から差分 feature かを判定する方式",
-    "{feature}_plan.json の JSON スキーマと tasks の各フィールド定義（型・必須・説明）",
-    "status の取り得る値と優先度 1-99 の目安",
-    "trace_links.py による要件漏れ・要件の無い設計・設計漏れ・計画漏れの検出条件と扱い",
-    "feature_marker.py が frontmatter の feature_type を解析し、並行状態にある・ない・解析失敗の 3 値で判定する契約",
-    "add_feature_marker.py による一時マーカーの冪等な書き込みと、書き込み後の検証・失敗時の取り消し"
+    "計画書に JSON を使う理由と、frontmatter を付与せず差分 feature かを設計の節から判定する方法",
+    "{feature}_plan.json の JSON スキーマと、tasks の各フィールド定義",
+    "status の値と遷移の参照先、優先度の目安",
+    "trace_links.py による要件漏れ・要件の無い設計・設計漏れ・計画漏れの検出の操作、呼び出し順、判定、エラー条件",
+    "feature_marker.py による frontmatter の feature_type の解析と、並行状態にある・ない・解析失敗の 3 値の判定",
+    "add_feature_marker.py による一時マーカーの冪等な書き込みと検証の契約"
   ],
   "tasks": [
-    "計画書の形式・JSON スキーマ・フィールドを確認または変更する作業",
-    "要件・設計・計画の漏れ検出（trace_links.py）を実装・修正する作業",
-    "feature_marker.py の並行状態判定を実装・修正・利用する作業",
-    "add_feature_marker.py による一時マーカーの書き込みを実装・修正する作業"
+    "計画書の作成・検証とタスクのフィールドの確認",
+    "start-implement が読む計画書の形式の実装・修正",
+    "trace_links.py による要件・設計・計画の漏れ検出の実装・利用",
+    "feature_marker.py の並行状態判定の実装・テスト",
+    "add_feature_marker.py の一時マーカー書き込みの実装・テスト"
   ],
   "title": "計画書 デフォルトフォーマット"
 }

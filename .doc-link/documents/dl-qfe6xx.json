@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-qfe6xx",
-  "indexed_hash": "2774df94d74a482410daa8f2b382cd72e9926476d5c8e3955423614ec0a13cde",
+  "indexed_hash": "162f488622b3404be5477cd967a7fe17f85c9d21fad4674999e4f4e66f428809",
   "last_check": {
     "result": "success"
   },
@@ -48,10 +48,16 @@
   ],
   "sections": [
     {
-      "content_hash": "06d84da25c6e450cde7a6130a92c2ea15bf60fcae466ffa095d17ab6609c58fd",
-      "heading": "1.1 コンテキスト",
-      "position": 2,
-      "section_id": "dl-qqnjew"
+      "content_hash": "0b179a0a63d9d2e209af757ac0e076d330121fc65c1255b1e7d06eebfce6d0ad",
+      "heading": "1. 大きな対象の review も、対象を分けず、1 つの常駐レビュアーに全体を任せる",
+      "position": 1,
+      "section_id": "dl-eptaeh"
+    },
+    {
+      "content_hash": "0f3d8a9e5ab7f4e6401377eb38289797da6b10c552e3c16cc5987de8cc5da382",
+      "heading": "2.4 影響",
+      "position": 10,
+      "section_id": "dl-9rkazc"
     },
     {
       "content_hash": "13ff14377820c548fdcbdf3a3433f1c7a554a90faeb4fcc9b0558bf92ab06cef",
@@ -60,28 +66,28 @@
       "section_id": "dl-x51eg7"
     },
     {
-      "content_hash": "3863f5b373017ea2335386efd7f58381ec6c7015f04cf32db44ed0564e0d3370",
-      "heading": "2.4 影響",
-      "position": 10,
-      "section_id": "dl-9rkazc"
+      "content_hash": "57c0c21adf70ba7ee99c686b4288e13844cce5c094f062c3f1c5d8c5e5cf2281",
+      "heading": "2.2 決定",
+      "position": 8,
+      "section_id": "dl-6cctqv"
     },
     {
-      "content_hash": "38f15817d68c9ed03ef473716f19df78ae931c4109a09ac02145f635039b06de",
-      "heading": "2.1 コンテキスト",
-      "position": 7,
-      "section_id": "dl-z9vjvh"
-    },
-    {
-      "content_hash": "540202f83784c86610bffb230d4bb457a3006c1714f670988427d68e8195d7d8",
+      "content_hash": "5fc83bf23fc87858c5a6a410b48085e61885a7c98e0e823a352edb8e24072cf4",
       "heading": "ADR-095 review-split-execution の決定記録",
       "position": 0,
       "section_id": "dl-k80f54"
     },
     {
-      "content_hash": "772ac8c6f32b220bc4c0374a62678afaaf35d96ffde4b724d490eb0b18efea7f",
-      "heading": "1.2 決定",
-      "position": 3,
-      "section_id": "dl-796wh7"
+      "content_hash": "7708062b73507414c229a0998b6fe4e73ccb85609a8de712b8102acdede523ed",
+      "heading": "2. レビュアーに規範を必ず読ませる仕組みを持たず、何を読むかを任せる",
+      "position": 6,
+      "section_id": "dl-eg09a6"
+    },
+    {
+      "content_hash": "77840d2532c03ee09c112c87c6929d8a6afa55b78c6cadf8ee69e4688a3708d2",
+      "heading": "2.1 コンテキスト",
+      "position": 7,
+      "section_id": "dl-z9vjvh"
     },
     {
       "content_hash": "8ad5da0f094811d02445d5af3f6887998a61fd82726d2ab05533ccc7bc478b58",
@@ -90,22 +96,16 @@
       "section_id": "dl-axfgpx"
     },
     {
-      "content_hash": "9a1abdd5941fa76762e61907330274c590d93aee8b3bca8dcd02bd80dbff70a0",
-      "heading": "1. 大きな対象の review も、対象を分けず、1 つの常駐レビュアーに全体を任せる",
-      "position": 1,
-      "section_id": "dl-eptaeh"
+      "content_hash": "91847bb1c03f8647b2ad6396bc8493534d89cd141a68af80aa58a08d68b7cd3b",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "dl-796wh7"
     },
     {
-      "content_hash": "ae5e4ba3c1dbee73435d453a36a81fd80be725b1da6914123c9e4045ed21f0b3",
-      "heading": "2.2 決定",
-      "position": 8,
-      "section_id": "dl-6cctqv"
-    },
-    {
-      "content_hash": "b22416807ed4f7f641da73506527f1484dce524482d01bb58a7075efe7ad2888",
-      "heading": "2. レビュアーに規範を必ず読ませる仕組みを持たず、何を読むかを任せる",
-      "position": 6,
-      "section_id": "dl-eg09a6"
+      "content_hash": "ab4c50a8182d0edba3bc660eb09ba0bd688516a7c7251da5a11e5f227258f159",
+      "heading": "1.1 コンテキスト",
+      "position": 2,
+      "section_id": "dl-qqnjew"
     },
     {
       "content_hash": "ee1dd101cc0d4dfc3037513ca2985defd94c863b34e80eebb876aef607dd39ed",

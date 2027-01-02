@@ -28,7 +28,9 @@ flowchart LR
 
 ### 3.1 対象の文を作る [CRITICAL] DLID-gqsp73zkpe1s
 
-対象（DLID-vqtmmp15h1py）は、日本語の文にする（DLID-gnajrnjxg8a2）。ファイルは並べない。
+<!-- satisfies: DLID-vqtmmp15h1py(fbb915) DLID-gnajrnjxg8a2(6c112a) DLID-fktvvgbgsrcx(9aeffa) -->
+
+対象は、日本語の文にする。ファイルは並べない。
 
 ```text
 resolve_target.py --project-root <パス> --output <パス> [--diff | --branch [<ベース>]]
@@ -48,7 +50,9 @@ resolve_target.py --project-root <パス> --output <パス> [--diff | --branch [
 
 ### 3.2 ベースのブランチを決める [CRITICAL] DLID-scgn267vyecg
 
-ベースは、指定があればそれを使う（DLID-gnajrnjxg8a2）。ローカルに無ければ `origin` のものを使い、どちらにも無ければエラーにする。別のブランチに替えない。
+<!-- satisfies: DLID-gnajrnjxg8a2(6c112a) -->
+
+ベースは、指定があればそれを使う。ローカルに無ければ `origin` のものを使い、どちらにも無ければエラーにする。別のブランチに替えない。
 
 指定が無ければ、`analyze_branch_point.py` の候補（近くで分かれた順）のうち、最初の統合先のブランチにする。統合先は、設定（`.git_information.yaml`）の値と、`develop`・`main`・`master`・`trunk` である。統合先が 1 つも無いときだけ、ほかの候補の先頭にし、今のブランチにだけある commit が無い候補は後に回す。
 

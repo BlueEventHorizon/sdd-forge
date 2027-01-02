@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-d9fpywv4txra",
-  "indexed_hash": "20bc5856705a24c867227f47fe2d2e62657e8cddd037a021a184aced49b4be90",
+  "indexed_hash": "fd494461001b8e15fed0ad448fc55c2b316f0c941f7613755c7967e676d8e335",
   "last_check": {
     "result": "success"
   },
@@ -131,7 +131,7 @@
       },
       "kind": "section",
       "position": 7,
-      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の-title-の記入-dl-tetrc9",
+      "recorded_path": "../../doc-db/design/DES-057_doc_link_search_wrapper_design.md#34-参照の書き直し-dl-tetrc9",
       "source_section_id": null,
       "target_doc_id": "DLID-5k6jt9qvf60d",
       "target_section_id": "dl-tetrc9"
@@ -191,16 +191,22 @@
   ],
   "sections": [
     {
-      "content_hash": "34db0fae4ca4856ffad86a7795fbc6d40329f3a2192721350746a8990b3a4b94",
-      "heading": "2. スキル一覧",
-      "position": 2,
-      "section_id": "DLID-pjt0tkpp21dn"
+      "content_hash": "098bc54247384cd33dfbb1a91b9b6a05d1e74e8a87559d48fe465bfd16357eca",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-ydzpz760snsr"
     },
     {
-      "content_hash": "419a25a33c53178b51acf6a0ae33e555ab25a2d5b2e84903713504c9c8c86776",
-      "heading": "4. update 系（update-db-rules / update-db-specs）",
-      "position": 8,
-      "section_id": "DLID-rss6sm014v22"
+      "content_hash": "09efa2ba7c2d988db4fa84d3a29dfe87ab1988c3fb30bec1349d3e23e88f27f1",
+      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
+      "position": 0,
+      "section_id": "DLID-7gy2qvdh449y"
+    },
+    {
+      "content_hash": "167dfa423c6832de503d290eb88ae579137255f5907acebfb7ee3987954086d1",
+      "heading": "desired-state",
+      "position": 10,
+      "section_id": "DLID-gxf4s9c3mwx4"
     },
     {
       "content_hash": "46310b45d7e91133ad6adc7479b112bfb9c175cb848411b37433ba645eb8385a",
@@ -209,10 +215,10 @@
       "section_id": "DLID-t4aqg7pynjpc"
     },
     {
-      "content_hash": "5b7eb076a39f023eece307404db4b4398a7dfd5873803c2e8207170b1fc21b92",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-ydzpz760snsr"
+      "content_hash": "525e5ad83d8a1a14c460409a0cf67aca2e367ffc36a38a3c140c63e305768c5e",
+      "heading": "4. update 系（update-db-rules / update-db-specs）",
+      "position": 8,
+      "section_id": "DLID-rss6sm014v22"
     },
     {
       "content_hash": "7720ab3f4f1412ae4e23da57fd306e522cd93d707c68c0d8054fdb309da4262b",
@@ -221,52 +227,46 @@
       "section_id": "DLID-4037xyweqrx7"
     },
     {
-      "content_hash": "922d331db1f60f29b9eee24d1d74cc980f9526e5d5bf6ff99f4ac5dbe43b9b74",
-      "heading": "実行フロー",
-      "position": 5,
-      "section_id": "DLID-zz92w9m4ase9"
-    },
-    {
-      "content_hash": "b284fda0fb71fc121823366a065e869b010cebab4747737d730659e6933116f3",
-      "heading": "5. 前提",
-      "position": 11,
-      "section_id": "DLID-ygc32kzymb13"
-    },
-    {
-      "content_hash": "b681b7c1c2756a7f120df6939c4088c2b35263ff8b3fc0c742c68298cfd2a132",
-      "heading": "DES-001 文書検索ラッパー（forge → doc-link）設計書",
-      "position": 0,
-      "section_id": "DLID-7gy2qvdh449y"
-    },
-    {
-      "content_hash": "c3865d0a3c1f4a304dcda0314b4375432f08e4805298d1a2cbca143562f38dae",
-      "heading": "3. query 系（query-db-rules / query-db-specs）",
-      "position": 3,
-      "section_id": "DLID-znnpebr7dff1"
-    },
-    {
-      "content_hash": "da2136de9477563ed4434cb683544f457130e03e9975eef417fba91e340e6dbc",
-      "heading": "出力契約",
-      "position": 6,
-      "section_id": "DLID-hd1qxqjh75zb"
-    },
-    {
-      "content_hash": "dc0a4c5ce70ba4c8bc7152e7ae0cbeb50cb30a010c27ec9704919fe3c56e2280",
+      "content_hash": "7fb99ef5588fe8ddb188fb1d367cef7544e37b87374ba604438a5af24f3e5f06",
       "heading": "実行フロー",
       "position": 9,
       "section_id": "DLID-96j4qec7pz12"
     },
     {
-      "content_hash": "dedfd81de28cfb140eaa1ac65380234c0c7cfde24145a62be9d0263104280f71",
-      "heading": "desired-state",
-      "position": 10,
-      "section_id": "DLID-gxf4s9c3mwx4"
+      "content_hash": "93398963d59a6897e8e990c4d76138acc4d7076d8321a650c199f0194d43c176",
+      "heading": "出力契約",
+      "position": 6,
+      "section_id": "DLID-hd1qxqjh75zb"
     },
     {
-      "content_hash": "e0ec9ff6eecf86f1cdced01755f0096e313cd9b6fc82a41ec87f833a71fea168",
+      "content_hash": "9a196960c4bb955ef9acb03136c6afd42f5b81abaf2f8432c8fa93adb780e2fb",
+      "heading": "5. 前提",
+      "position": 11,
+      "section_id": "DLID-ygc32kzymb13"
+    },
+    {
+      "content_hash": "d04e4efcc5cd4fef29cc235e2f4900ffa4bfe0613b8e521e6cae311fe8b950f6",
+      "heading": "3. query 系（query-db-rules / query-db-specs）",
+      "position": 3,
+      "section_id": "DLID-znnpebr7dff1"
+    },
+    {
+      "content_hash": "dfc30e7cb7ddd2bdcb2d8ffb34bbe612d9c6cc73e76c124c241e4d627bf5a0c5",
+      "heading": "実行フロー",
+      "position": 5,
+      "section_id": "DLID-zz92w9m4ase9"
+    },
+    {
+      "content_hash": "e48364433e0449352797a808025c5a7ba9dc73dff8e908f76d43c0cb6f9d7f70",
       "heading": "引数",
       "position": 4,
       "section_id": "DLID-pp87841fj7g2"
+    },
+    {
+      "content_hash": "f165b5980676f6f276143d54ebccb5147c46f75d36fa1238b717101f95aaaa16",
+      "heading": "2. スキル一覧",
+      "position": 2,
+      "section_id": "DLID-pjt0tkpp21dn"
     }
   ]
 }

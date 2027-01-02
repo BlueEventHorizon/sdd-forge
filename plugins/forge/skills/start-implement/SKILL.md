@@ -176,28 +176,49 @@ script がタスクの構造を拒否した場合は、状態を変更せずに�
 
 ### 2.2 必読文書の収集と補い
 
-土台を script で集める。計画書のタスクは、実現する設計の節と必読の文書を、文書検索のための識別子で指す。識別子から文書と節の位置を得るのは `/forge:resolve-db-ids` であるため、script と解決を交互に、最大 3 回呼ぶ（設計の節と必読の文書 → 設計の節が参照する文書 → 結果）。
+土台を script で集める。計画書のタスクは、実現する設計の節と必読の文書を、文書検索のための識別子で指す。識別子の位置、設計の節が満たすと宣言した要件（充足の宣言）、本文のリンクが指す先は、doc-link が文書の現物から読む。このため、script と doc-link を、次の順に交互に呼ぶ。
 
-1. script を呼ぶ。`--resolved-file` には、それまでに `/forge:resolve-db-ids` が返した `path`（解決結果のファイル）を、**すべて**並べる（1 回目は付けない）
+1. **1 回目の script**: 位置を調べる識別子（`ids_to_resolve`）と、調べる設計書の一覧を書いたファイル（`documents_file`）を得る
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/collect_required_reading.py" \
      --plan-path "{計画書パス}" --task-id "{task_id}" --project-root "${CLAUDE_PROJECT_DIR}" \
-     [--resolved-file "{1 つ目の path}" --resolved-file "{2 つ目の path}"]
+     --documents-file ".temp/forge/start-implement/documents-${CLAUDE_SESSION_ID}-{task_id}.json"
    ```
 
-   - 終了コード 0: 標準出力の `ids_to_resolve` が空でなければ 2 へ、空なら 3 へ進む
-   - 終了コード 1: `errors` に従い、エラーの扱いへ進む
+2. **調べる**: Skill ツールで、次の 3 つを 1 回ずつ呼び、それぞれが返した `detail_path` を控える。中身を読んで転記しない
+   - `/doc-link:read-sections --dlids {ids_to_resolve の値（空白区切り）} --paths-only`
+   - `/doc-link:check-satisfies --documents-file "{documents_file}"`
+   - `/doc-link:list-sections --documents-file "{documents_file}"`
+3. **2 回目の script**: 1 回目の引数に、2 の結果を加えて呼ぶ
 
-2. 識別子を解決する: Skill ツールで `/forge:resolve-db-ids` を、`ids_to_resolve` の値を空白区切りで並べた引数で 1 回起動する。返った `path` を控え、1 へ戻る。中身を読んで転記しない。明示エラーで終わったとき、または script を 3 回呼んでも `ids_to_resolve` が空にならないときは、エラーの扱いへ進む
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/collect_required_reading.py" \
+     --plan-path "{計画書パス}" --task-id "{task_id}" --project-root "${CLAUDE_PROJECT_DIR}" \
+     --documents-file "{documents_file}" \
+     --satisfies "{check-satisfies の detail_path}" --sections "{list-sections の detail_path}" \
+     --resolved-file "{read-sections の detail_path}"
+   ```
 
-3. 最後の出力から、`paths`（重複を除いた土台のパス。必読の文書とファイル、設計書、設計の節が参照する要件定義書、それらと組になる基本の文書）と、`design_sections`（設計の節の位置）・`requirement_sections`（要件の節の位置）を得る。解決結果のファイルは script が削除している
-   - `problems` が空でないとき（識別子を解決できない・位置を確かめられない、設計の節が設計書の節でない、実在しないパスがある）は、任せる前にエラーとして扱う。省略しない。識別子を解決できないときは、索引が古い可能性を添え、`/forge:update-db-specs` で索引を最新にしてから再実行するよう案内する。ファイル名や grep で文書を探して補わない
+   `ids_to_resolve` が空なら、これが結果である。5 へ進む
+4. **3 回目の script**: 空でなければ、`/doc-link:read-sections --dlids {ids_to_resolve の値} --paths-only` をもう一度呼び、2 回目の引数に、返された `detail_path` の `--resolved-file` を**加えて**（前のものも残して）呼ぶ
+5. **結果を得る**: 最後の出力から、次を得る。渡したファイルは script が削除している
+   - `paths`: 重複を除いた土台のパス。必読の文書とファイル、設計書、満たす要件の要件定義書、それらと組になる基本の文書
+   - `design_sections`: 設計の節の位置
+   - `requirement_sections`: 設計の節が満たすと宣言した要件の節の位置。タスクが満たすべき要件は、これだけである
+   - `referenced_sections`: 設計の節の本文のリンクが指す、ほかの節か文書の位置（文書の全体なら `heading` が `null`）。満たす対象ではなく、`paths` に入らない
+
+途中で先へ進めないときは、次のとおり扱う。どれも、ファイル名や grep で文書を探して補わない。
+
+- script の終了コードが 1: `errors` に従い、エラーの扱いへ進む
+- doc-link の SKILL を起動できない: 足りない SKILL の名前（`doc-link:read-sections`・`doc-link:check-satisfies`・`doc-link:list-sections`）を示し、導入状態の確認を促して、エラーの扱いへ進む。照会が失敗したときは、返された内容を示して、エラーの扱いへ進む
+- 3 回目の script でも `ids_to_resolve` が空にならない: エラーの扱いへ進む
+- 結果の `problems` が空でない（識別子の位置が定まらない、設計の節が設計書の節でない、宣言が要件定義書の節でないものを指している、設計書に識別子が直接書かれている、充足の宣言に誤りがある、実在しないパスがある 等）: 任せる前にエラーとして扱う。省略しない。設計書の本文に識別子が直接書かれているときは、先に `/forge:migrate-satisfies` での移行が要ることを案内する
 
 次に、**補い**（既存コードと、タスクに応じた実装ルール）を、AI が探す。
 
 - 実装ルールは、Skill ツールで `/forge:query-db-rules {feature} {タスクのタイトル}` を起動して得る。必要に応じて Skill ツールで `/forge:query-db-specs` も起動する
-- 検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。`yes` の文書と、`maybe` のうち読んで適用すると決めた文書を、補いにする。補いにする文書の文書 ID を空白区切りで並べ、Skill ツールで `/forge:resolve-db-ids` を `--inline` 付きで 1 回起動し、返った `items` の `path` を補いのパスにする。位置を確かめられなかった文書 ID は、ファイル名や grep で探して補わず、エラーの扱いに従う。補いにしたルール文書の文書 ID は、レビューの依頼（4.2）のために控える
+- 検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。`yes` の文書と、`maybe` のうち読んで適用すると決めた文書を、補いにする。補いにする文書の文書 ID を空白区切りで並べ、Skill ツールで `/doc-link:read-sections --dlids {文書 ID…} --paths-only` を 1 回呼び、返された `detail_path` のファイルの `items` の `path` を補いのパスにする。読み終えたら、そのファイルを削除する。`unresolved` が 1 件でもあるとき、または SKILL を起動できないときは、ファイル名や grep で探して補わず、上と同じくエラーの扱いへ進む。補いにしたルール文書の文書 ID は、レビューの依頼（4.2）のために控える
 - 既存コード（類似実装・参照コード）は、Grep・Glob で探す
 - 探した手段と語を、会話に残す。探していないことと、該当が無いことを区別するためである。該当が無ければ補いは空でよい。探していないときは、任せる前に探す
 
@@ -206,6 +227,8 @@ script がタスクの構造を拒否した場合は、状態を変更せずに�
 ### 2.3 内容の把握
 
 収集したパスの文書を、**全文**読む（見出しや一部で済ませない。参照コードは、量が多いときは直接関連する部分を優先してよい）。あわせて、計画書の該当タスクを Read し、説明・受け入れ基準・依存を確かめる。
+
+`referenced_sections` は、把握に要るものを、示された範囲で読む。満たす対象ではないので、全文を読む必要は無く、2.4 の種別分けにも入れない。
 
 把握するのは、タスクの説明、受け入れ基準、今回の範囲と範囲外、根拠の設計書と要件定義書である。読めない文書があるときは、任せずに、エラーの扱いに従う。把握しないまま次へ進まない。
 
@@ -247,13 +270,20 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/derive_scope.py" --candidates \
 
 2.3 で把握した内容と、2.5 の到達点・範囲外から、タスク固有の実装の指示（1 つの文字列）を書く。到達点・範囲外・受け入れ基準の各項目に触れる。把握した内容から作り、欠けた項目があるときは作り直す。
 
+指示が求める検証は、次に限る。
+
+- タスクグループの途中のタスク（`build_check` が `skip`）: そのタスクが追加・変更したものを確かめるテストだけを求める。全テスト・lint の全件の成功は求めない。途中では壊れていてよく、成功を求めると、ほかのメンバーを待つ所で必ず失敗する
+- タスクグループの最後のタスクと、グループに属さないタスク: プロジェクトが求める検査の全体を求めてよい
+
+指示に、executor の制約（`${CLAUDE_PLUGIN_ROOT}/agents/executor.md`「制約」）の中でできないことを書かない。タスクの内容がそれを求めているときは、任せずに、エラーの扱いに従う。
+
 あわせて、テストの要否（`required` / `optional` / `skipped`）を、タスクの内容から決める。`required` 以外のときは、理由を単一行で書く。ビルドの要否は、計画書の `build_check` から script が決めるため、決めない。
 
 ### 2.7 文脈作成
 
 executor agent に渡すタスクコンテキストを、script に作らせる。
 
-1. 候補入力を組み立てる。形は `${CLAUDE_SKILL_DIR}/templates/task_context_input.json` のとおりである（フィールドの集合が一致しなければ拒否される）。`scope_in` / `scope_out` は 2.5、`required_reading` は 2.4、`design_sections` と `requirement_sections` は 2.2 の土台の結果の同名の値（値を変えずにそのまま。要件の節が無いときは空配列）、`collected_paths` は収集したパスの一覧（種別分けの検査にだけ使われる）、`implementation_instructions` と `verification.tests` / `verification.tests_reason` は 2.6 の結果を、そのまま置く
+1. 候補入力を組み立てる。形は `${CLAUDE_SKILL_DIR}/templates/task_context_input.json` のとおりである（フィールドの集合が一致しなければ拒否される）。`scope_in` / `scope_out` は 2.5、`required_reading` は 2.4、`design_sections`・`requirement_sections`・`referenced_sections` は 2.2 の土台の結果の同名の値（値を変えずにそのまま。無いときは空配列）、`collected_paths` は収集したパスの一覧（種別分けの検査にだけ使われる）、`implementation_instructions` と `verification.tests` / `verification.tests_reason` は 2.6 の結果を、そのまま置く
 2. Write ツールで、`.temp/forge/start-implement/task-context-${CLAUDE_SESSION_ID}-{task_id}.candidate.json` へ書く（シェルコマンドへ埋め込まない）
 3. script を 1 回実行する。候補入力のファイルは、成否に関わらず script が削除する
 
@@ -381,7 +411,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/review/resolve_review_docs.py" "${CLAUDE_
 **照らすもの**は次のとおりである。任せたときの実装の指示（2.6）には照らさない。
 
 - 到達目標（4.1）
-- 2.2 で集めた規範（ルール文書、`design_sections` と `requirement_sections` の節）と、並行状態にある文書。並行状態にある文書は、次の script で求める。その文書が対象とする範囲では、旧仕様ではなくその文書が現在の仕様である
+- 2.2 で集めた規範（ルール文書、`design_sections` と `requirement_sections` の節）と、並行状態にある文書。`referenced_sections` は、判断に要るときに、示された範囲で読む。並行状態にある文書は、次の script で求める。その文書が対象とする範囲では、旧仕様ではなくその文書が現在の仕様である
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/doc_structure/feature_marker.py" \

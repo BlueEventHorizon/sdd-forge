@@ -92,7 +92,7 @@ graph TD
 開発ルール文書は `/forge:query-db-rules` Skill を使って特定する:
 
 - タスク内容: 対話型要件定義作成
-- 検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。読むものの DLID を空白区切りで並べ、Skill ツールで `/forge:resolve-db-ids` を `--inline` 付きで 1 回起動し、返った `items` の `path` の `start_line` から `end_line` までを読む（文書 ID は文書の全体、セクション ID はそのセクションの範囲になる）。位置を確かめられなかった DLID は、ファイル名や grep で探して補わず、利用者へ報告する。ルール文書は規範なので、`yes` の文書は文書 ID で全体を読む。`maybe` の文書は、返ったセクション（無ければ文書）を読んで、適用するかを自分で決める。
+- 検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。読むものの DLID を空白区切りで並べ、Skill ツールで `/doc-link:read-sections --dlids {DLID…} --paths-only` を 1 回呼ぶ。返された `detail_path` のファイルの `items` が示す `path` の `start_line` から `end_line` までを、元の文書で読む（文書 ID は文書の全体、セクション ID はそのセクションの範囲になる）。読み終えたら、`detail_path` のファイルを削除する。`unresolved` が 1 件でもあれば、理由を示して止まる。ファイル名や grep で探して補わない。SKILL を起動できないときは、足りない SKILL の名前（`doc-link:read-sections`）を示し、導入状態の確認を促して止まる。ルール文書は規範なので、`yes` の文書は文書 ID で全体を読む。`maybe` の文書は、返ったセクション（無ければ文書）を読んで、適用するかを自分で決める。
 
 ### 1.2 既存資産の確認（完全新規でない場合のみ） DLID-bb83ht7ta7zy
 

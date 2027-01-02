@@ -1,35 +1,37 @@
 {
-  "applied_hash": "60a65099bd3e6f7f9a1d9635588f3baf644c97c587ce34f0e688eeceb64f692e",
-  "content_hash": "60a65099bd3e6f7f9a1d9635588f3baf644c97c587ce34f0e688eeceb64f692e",
+  "applied_hash": "2d814b4d4fe521e80c65680ba85e8134d0b094ce8209fe9c1400cb0d9360cef6",
+  "content_hash": "2d814b4d4fe521e80c65680ba85e8134d0b094ce8209fe9c1400cb0d9360cef6",
   "doc_link_id": "DLID-f8gem0wa3ac4",
   "keywords": [
     "start-implement",
-    "executor agent",
     "オーケストレータ",
+    "executor agent",
     "タスクグループ",
-    "状態遷移",
+    "タスク実行単位",
     "タスクコンテキスト",
-    "計画書",
+    "状態遷移",
+    "必読収集",
     "最終確認",
-    "並列実行",
-    "必読収集"
+    "resolve_review_docs.py"
   ],
-  "purpose": "/forge:start-implement で、計画書のタスクを選んでから完了するまでの構造と振る舞い（責務・契約・データ構造・アルゴリズム）を定める設計書",
+  "purpose": "/forge:start-implement が、計画書のタスクを選んでから完了するまでの構造と振る舞い（責務・振る舞い・契約・詳細設計）を定める設計書である",
   "summary": [
-    "設計の範囲と前提、およびタスクの選択・実行・完了・エラー・再実行を扱うシナリオ表（SC-01〜SC-27）",
-    "オーケストレータ、起動確認、タスク選択、状態遷移、必読収集、範囲導出、文脈作成、executor agent、結果検査、並行文書判定などの責務分割とクラス図",
-    "起動と選択、準備と実装、完了とタスクグループの完了、エラーと再実行、完了後の流れ、計画書検査のシーケンス",
-    "共有データ定義（計画書・選択結果・タスクコンテキストなど）と、各モジュールの入出力・事前事後条件・失敗時の扱いを定める契約",
-    "タスクコンテキスト、SelectionResult、StartupState などのデータ構造と、状態の遷移、タスク選択、必読収集、範囲導出、結果検査のアルゴリズム",
-    "オーケストレータによるレビューと最終確認、並列実行の独立の確認、resolve_review_docs.py による読む文書の決定",
-    "手段と配置、AI 処理の出力スキーマ、動作の原理、利用ライブラリ、executor agent の編集範囲、テスト方針"
+    "設計の範囲と前提、およびシナリオ表（SC-01〜SC-27）による、きっかけと応答の定義",
+    "オーケストレータ・起動確認・タスク選択・状態遷移・文脈作成・executor agent・結果検査などの責務分割とクラス図",
+    "起動と選択、準備と実装、単独タスクとタスクグループの完了、エラーと再実行、完了後の流れを示すシーケンス図",
+    "共有データ定義とモジュール表（各処理の入力・出力・事前事後条件・失敗時）、AI で実現する処理の約束",
+    "TaskContext・SelectionResult・StartupState などのデータ構造と、タスクコンテキストの識別値と置き場",
+    "タスクの状態遷移、タスク選択の手順、必読収集の土台、範囲導出、結果検査のアルゴリズム",
+    "オーケストレータによるレビューと最終確認、resolve_review_docs.py と resolve_doc_structure.py --match-path による観点文書の決定",
+    "動作の原理、標準ライブラリだけを使う方針、executor agent の編集範囲、テスト方針"
   ],
   "tasks": [
-    "start-implement の SKILL.md、executor agent、関連する script の実装・修正",
-    "タスクの選択、状態遷移、結果検査、タスクコンテキスト作成の挙動の確認や変更",
-    "計画書検査の契約に基づく start-plan 側の組み込みの設計・実装",
-    "resolve_review_docs.py や resolve_doc_structure.py の --match-path の実装・テスト",
-    "start-implement の実装やテストが設計に合うかのレビュー"
+    "/forge:start-implement の SKILL.md や script の実装・修正",
+    "executor agent（agents/executor.md）の受け渡しや制約の変更",
+    "計画書のタスクの選択・状態遷移・依存の扱いの変更",
+    "タスクコンテキストや executor agent の結果の形式と検査の変更",
+    "実装成果のレビュー観点の決定と最終確認の手順の確認・変更",
+    "REQ-034 に対する設計の充足の確認とレビュー"
   ],
   "title": "DES-088 start-implement 設計書"
 }

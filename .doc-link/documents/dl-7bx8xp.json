@@ -1,0 +1,31 @@
+{
+  "doc_link_id": "dl-7bx8xp",
+  "indexed_hash": "f916cbf1d09f39d8bab45201dd84550af17525c04b4e8853f90cecf3bb97dd1b",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/doc-link-dlid/glossary/REQ-048_doc_link_dlid_glossary.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/glossary/REQ-036_sdd_forge_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xtpawf",
+      "target_section_id": null
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "68b7670c1aecffefe372e097a9cc62543d275c78ba0818b2b55461d86c94904c",
+      "heading": "REQ-048 doc-link の識別子の運用 用語集",
+      "position": 0,
+      "section_id": "dl-xs4vzp"
+    }
+  ]
+}

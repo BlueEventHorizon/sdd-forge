@@ -255,7 +255,7 @@ def build_parser():
     parser.add_argument("--backend", required=True, choices=("claude", "codex"))
     parser.add_argument("--guide", required=True)
     parser.add_argument("--target-file")
-    parser.add_argument("--level", choices=tuple(LOOK_FOR), default="critical")
+    parser.add_argument("--level", choices=tuple(LOOK_FOR), default="major")
     parser.add_argument("--reference-ids", nargs="+", action="extend")
     parser.add_argument("--focus-file")
     parser.add_argument("--scope-file")

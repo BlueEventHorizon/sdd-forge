@@ -1,33 +1,33 @@
 {
-  "applied_hash": "2cf7bcafc97f066d08ec9aec678dd5b6ff846a43dcc70a4cf4a9e59bf828f325",
-  "content_hash": "2cf7bcafc97f066d08ec9aec678dd5b6ff846a43dcc70a4cf4a9e59bf828f325",
+  "applied_hash": "ac47ca611cb75e10c9b7c7f0b786ea285a4d7b4cca66a5f634e9c1d7f9ad2101",
+  "content_hash": "ac47ca611cb75e10c9b7c7f0b786ea285a4d7b4cca66a5f634e9c1d7f9ad2101",
   "doc_link_id": "DLID-31c3mp46a5p2",
   "keywords": [
     "plan レビュー基準",
     "計画書レビュー",
     "plan.json",
-    "委譲先 principles",
-    "重大度カタログ",
-    "plan_principles_spec",
-    "strategy_principles_spec",
+    "plan_principles_spec.md",
+    "strategy_principles_spec.md",
     "追加 feature",
+    "矛盾検出",
     "不要な複雑化",
-    "query-db-rules"
+    "重大度カタログ",
+    "SSOT参照"
   ],
-  "purpose": "plan 種別のレビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるためのレビュー基準。",
+  "purpose": "計画書(plan)レビューで照合する委譲先文書と、読む順序、指摘の扱いを定める。重大度判定とグレーゾーン許容範囲は委譲先の principles 文書に任せ、本文書は判断を持たない。",
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たず、severity は委譲先 principles の重大度カタログから取得する",
-    "P1 の照合先は plan_principles_spec.md、strategy_principles_spec.md、additive_development_spec.md、プロジェクト固有の rules (query-db-rules で解決)、関連設計書・要件定義書",
-    "P1 では実装戦略書の記録と現行コードを読み、タスクが新しく作るものと同じ役割の実装が無いかを突き合わせる",
-    "P2 はタスク内容と要件・設計の矛盾や依存順序の矛盾を突き合わせ、追加 feature の計画書では旧仕様との相反を矛盾扱いしない",
-    "P3 は不要な複雑化と倒錯パターンの有無を Yes/No で判定し、タスクの過剰分割は P1 のタスクの粒度で照合する",
-    "判定ルールは、規範違反、当たる規定が無い実在の問題、許容範囲内の指摘、判断が難しい指摘の 4 つの扱いを定める"
+    "P1 で照合する委譲先文書: plan_principles_spec.md、strategy_principles_spec.md、additive_development_spec.md、プロジェクト固有の rules、関連設計書・要件定義書",
+    "複数の SoT の優先順位は「プロジェクト固有 > 内蔵」で、委譲先ルールが未整備なら forge 内蔵ルールへフォールバックする",
+    "P1 ルール合致では、タスクが新しく作るものについて、実装戦略書の記録と現行コードを読み、同じ役割の実装が無いかを確かめる",
+    "P2 矛盾・齟齬は、設計書・要件定義書と plan.json の相反記述を突き合わせる。追加 feature の計画書では、旧仕様との相反は矛盾扱いしない",
+    "P3 不要な複雑化は、より少ないタスク・依存・フェーズで同じ目的を達成できる代替案と倒錯パターンの有無を Yes/No で判定する",
+    "判定ルール: 規範違反や規定の無い実在の問題は指摘とし、許容範囲内は退け、判断が難しいものは利用者に採否を問う"
   ],
   "tasks": [
-    "計画書 (plan.json) のレビュー",
-    "計画書レビューで照合する委譲先文書と読む順序の確認",
-    "計画書レビューの指摘の扱い (直す・退ける・利用者に採否を得る) の判定",
-    "追加 feature の計画書をレビューする際の P2 矛盾除外の判断"
+    "計画書(plan.json)をレビューする",
+    "計画書レビューで照合する委譲先文書と読む順序を確認する",
+    "計画書レビューの指摘を直すか、退けるか、利用者に示すかを判定する",
+    "追加 feature の計画書で旧仕様との相反を矛盾として扱うかを判断する"
   ],
   "title": "plan レビュー基準"
 }

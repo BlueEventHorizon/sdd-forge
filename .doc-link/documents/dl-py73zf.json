@@ -1,0 +1,235 @@
+{
+  "doc_link_id": "dl-py73zf",
+  "indexed_hash": "4042547ad519b27e30e4d9fc1610b0638c06dfe875fe8604d4685b8d7aeca3a6",
+  "last_check": {
+    "result": "success"
+  },
+  "path": "docs/specs/doc-link-dlid/requirements/REQ-047_dlid_operation_spec.md",
+  "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 4,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#識別子の解決-dl-yyhwf3",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "dl-yyhwf3"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 5,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#参照の書き直し-dl-s4ksjn",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "dl-s4ksjn"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md",
+        "result": "match",
+        "scope": "docs/specs/doc-db/requirements"
+      },
+      "kind": "section",
+      "position": 6,
+      "recorded_path": "../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#前提条件-dlid-6nj2v200fmvv",
+      "source_section_id": null,
+      "target_doc_id": "DLID-0nfgax46wehg",
+      "target_section_id": "DLID-6nj2v200fmvv"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/doc-link-dlid/glossary/REQ-048_doc_link_dlid_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/doc-link-dlid/glossary"
+      },
+      "kind": "document",
+      "position": 0,
+      "recorded_path": "../glossary/REQ-048_doc_link_dlid_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-7bx8xp",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/forge/requirements/REQ-024_implementation_plan_spec.md",
+        "result": "match",
+        "scope": "docs/specs/forge/requirements"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../forge/requirements/REQ-024_implementation_plan_spec.md#トレーサビリティの保持-dlid-psw6bs9prnas",
+      "source_section_id": null,
+      "target_doc_id": "DLID-zehb6ge71vgb",
+      "target_section_id": "DLID-psw6bs9prnas"
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/glossary/REQ-036_sdd_forge_glossary.md",
+        "result": "match",
+        "scope": "docs/specs/glossary"
+      },
+      "kind": "document",
+      "position": 1,
+      "recorded_path": "../../glossary/REQ-036_sdd_forge_glossary.md",
+      "source_section_id": null,
+      "target_doc_id": "dl-xtpawf",
+      "target_section_id": null
+    },
+    {
+      "check": {
+        "found_path": "docs/specs/start-implement/requirements/REQ-034_start_implement_spec.md",
+        "result": "match",
+        "scope": "docs/specs/start-implement/requirements"
+      },
+      "kind": "section",
+      "position": 3,
+      "recorded_path": "../../start-implement/requirements/REQ-034_start_implement_spec.md#任せる前の把握と準備-dlid-427vdzxqknre",
+      "source_section_id": null,
+      "target_doc_id": "DLID-ypd7r1j5ga4n",
+      "target_section_id": "DLID-427vdzxqknre"
+    }
+  ],
+  "sections": [
+    {
+      "content_hash": "2129f873f11eca806a1d6d11434ec991df5b7115a349e8ce33baa69f2dea1062",
+      "heading": "概要",
+      "position": 1,
+      "section_id": "dl-qxyg1x"
+    },
+    {
+      "content_hash": "220c50b9eef99542d5d605cbb23616c039e246c158ffa0419c218a7cf26de708",
+      "heading": "直書きを一括で移す",
+      "position": 15,
+      "section_id": "dl-e5mb3c"
+    },
+    {
+      "content_hash": "2a628343e9b24546f429727348ce53a2d375af296869a8bd4d79305212c6f6ab",
+      "heading": "REQ-047 新しい文書検索の識別子の運用への対応 要件定義書",
+      "position": 0,
+      "section_id": "dl-5tamkc"
+    },
+    {
+      "content_hash": "3b963271a10bf98f071759c64ae42e82ac20de30ac9ef44b07c40a52c200249e",
+      "heading": "対応は充足の宣言だけが持つ",
+      "position": 7,
+      "section_id": "dl-8wka21"
+    },
+    {
+      "content_hash": "4178f7e8ec44babc9a2e2bf53c2af96a835894f84a6e336c665a224b4351b5d6",
+      "heading": "移行の結果を報告する",
+      "position": 17,
+      "section_id": "dl-zfmra0"
+    },
+    {
+      "content_hash": "4eac3e374216916fc92ffec76ddae9172f30a31e5b25ced63720c91d730bcffa",
+      "heading": "対応の利用",
+      "position": 11,
+      "section_id": "dl-cf5240"
+    },
+    {
+      "content_hash": "4ecee6aa119c03a6788e72dc8a60f7cdbb373554a8c8af95ae86ad7af0b37cd8",
+      "heading": "抜けを補い、対応を確かめる",
+      "position": 16,
+      "section_id": "dl-8qw8dd"
+    },
+    {
+      "content_hash": "500d86b70bc2c444400d205324231740a250ec59c445a7c0b69b1695504a979c",
+      "heading": "対応の書き方",
+      "position": 6,
+      "section_id": "dl-t5s0qs"
+    },
+    {
+      "content_hash": "507bab834b5f0c10f6cfc4c2c9a826db43e6a715dad72439d3486d3d5a82a3b9",
+      "heading": "doc-link が持つ機能を forge で実装しない",
+      "position": 19,
+      "section_id": "dl-07sr5d"
+    },
+    {
+      "content_hash": "540f2250f1eb4ee10ff9663714be4448e32d6293f8263870e82fe88495255224",
+      "heading": "未確定事項",
+      "position": 21,
+      "section_id": "dl-mp9p8y"
+    },
+    {
+      "content_hash": "561264ab7de56fde2184cb83ab479d0227eb45db88a522b85c381d92291c3a08",
+      "heading": "移行と補完",
+      "position": 14,
+      "section_id": "dl-xxaq0w"
+    },
+    {
+      "content_hash": "5f160507b89cda85c1041d69a13efe7a3e3a2064cfd0dc21d623569aa5a6f2a2",
+      "heading": "設計を書く時点で宣言する",
+      "position": 9,
+      "section_id": "dl-29s8sf"
+    },
+    {
+      "content_hash": "6aa82f14eaa8879832c288d74f41db6d0a3aa2bdaf71c0ecc94212e414a2b44f",
+      "heading": "スコープ",
+      "position": 2,
+      "section_id": "dl-gyp2eb"
+    },
+    {
+      "content_hash": "7178f40d56e0e29136272a7e7b62f804d076f96998bed50800db6ce95a0b1935",
+      "heading": "宣言する要件を選ぶ",
+      "position": 8,
+      "section_id": "dl-z5mr7m"
+    },
+    {
+      "content_hash": "8c3fc63df6ac99c0be91e2671dadb995a2613bc097f9491345746043f7d88494",
+      "heading": "エラーケース",
+      "position": 20,
+      "section_id": "dl-awga44"
+    },
+    {
+      "content_hash": "8e45c191f346e3316992c18e3ce48c39d8f9edb07c5ce7028e9f0f82b88038b1",
+      "heading": "設計のレビューで対応の正しさも見る",
+      "position": 10,
+      "section_id": "dl-wfpzwp"
+    },
+    {
+      "content_hash": "8e4ac0c77a1c07d4ae814d6c8bd45d92531451de6f3cff20b5f802d29a9ca219",
+      "heading": "要件の変更を設計の見直しにつなげる",
+      "position": 13,
+      "section_id": "dl-tpjbj0"
+    },
+    {
+      "content_hash": "ad31876e449693042fe1026ca7b580fbacc24526e64696f16882ae3b4f3716d0",
+      "heading": "対象",
+      "position": 3,
+      "section_id": "dl-xjezw0"
+    },
+    {
+      "content_hash": "c849f99138a40cede5c08d955b37ff6772cd340147ebe1c4a4eeeb052fad6be6",
+      "heading": "対象外",
+      "position": 4,
+      "section_id": "dl-xt9d92"
+    },
+    {
+      "content_hash": "cab5e692165ef0693fa1b024f5d28072a7e3c8010d2a04cc6a112d6415253421",
+      "heading": "漏れを検出する",
+      "position": 12,
+      "section_id": "dl-cndd0w"
+    },
+    {
+      "content_hash": "efe66e74b4681047f4e31c09d54e1074233d235494c527158b6f24270f21b2d2",
+      "heading": "doc-link との分担",
+      "position": 18,
+      "section_id": "dl-we93ca"
+    },
+    {
+      "content_hash": "f8682b7bfb560428324921a99362c6140635f25e60b2a45180ff6b352c1abec4",
+      "heading": "前提条件",
+      "position": 5,
+      "section_id": "dl-v1q5s5"
+    }
+  ]
+}

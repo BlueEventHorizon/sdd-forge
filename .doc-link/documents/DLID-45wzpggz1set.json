@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-45wzpggz1set",
-  "indexed_hash": "c980fa6e61cff4b3002a6317729b9793f4bef02e12f92ff810786a5e3b6aaa02",
+  "indexed_hash": "190784b8fc1d4a691902336c7f140ad1a412ff3fe37ed7fa9863b5ca557c0d5b",
   "last_check": {
     "result": "success"
   },
@@ -113,19 +113,13 @@
   ],
   "sections": [
     {
-      "content_hash": "0ab1d72fbb5e07074a09f0e9b760b5d3c1de113cb207df82161296215171576c",
-      "heading": "可変文書である",
-      "position": 6,
-      "section_id": "DLID-xtdmx1rvvkgq"
-    },
-    {
       "content_hash": "1f454f1dc5f0b77be3aa6de43f9a532c194aa686d7bed287722a95d1967f221c",
       "heading": "決定の否決：同じ節を書き直す",
       "position": 7,
       "section_id": "DLID-7sz8sjb88w6n"
     },
     {
-      "content_hash": "639df78b31e152a1ba019e9407359b21739b5d2f4007e805c9a1321a535811a1",
+      "content_hash": "64d5621260b7cff9638c4fc6dae8fd57cf5d626950dbc351de1a28f593441c83",
       "heading": "ADR の定義",
       "position": 1,
       "section_id": "DLID-fzs3bawx79d4"
@@ -149,16 +143,16 @@
       "section_id": "DLID-cnjkzn06efrj"
     },
     {
-      "content_hash": "a444797d924363e8641bb29e42299af181762923735275e66e24801ebd1e4329",
-      "heading": "書く対象・書かない対象",
-      "position": 3,
-      "section_id": "DLID-1yeq7vcn25rx"
-    },
-    {
       "content_hash": "c02bab79afcf1b64b56d8760b3acdc8c4099b6e03e560d16ee996711c977af8a",
       "heading": "配置と ID 採番",
       "position": 8,
       "section_id": "DLID-c9w270mp2fc7"
+    },
+    {
+      "content_hash": "c251c2b686dbc1e9aa9d822dee41bc04bc1418d5dbd3922b1357205613ec169c",
+      "heading": "書く対象・書かない対象",
+      "position": 3,
+      "section_id": "DLID-1yeq7vcn25rx"
     },
     {
       "content_hash": "d40fc30f444f5441f4786d5e812a42ea0a51d7ff8bb0d1f9ba42bf48aa223f83",
@@ -167,16 +161,22 @@
       "section_id": "DLID-vj0jcfec1668"
     },
     {
+      "content_hash": "e453d6c0093fe21f5b0f8b6102a77198413963b16e36638bfa1bd2938d63ff83",
+      "heading": "ADR（アーキテクチャ決定記録）運用原則",
+      "position": 0,
+      "section_id": "DLID-baw3nkzf4q55"
+    },
+    {
       "content_hash": "ec65baa21bae851671c217dca6fbfb8f8a6454716603e9570b155abe79438505",
       "heading": "吟味の基準",
       "position": 5,
       "section_id": "DLID-4czb12r136fb"
     },
     {
-      "content_hash": "ff28a260b16605e5fe1d1dda2d439024ff11e3133e4ab32af8ed174b760e9107",
-      "heading": "ADR（アーキテクチャ決定記録）運用原則",
-      "position": 0,
-      "section_id": "DLID-baw3nkzf4q55"
+      "content_hash": "f51b5bdd9a07781aa2f263bc556d38b8d705a1887512c76203ef9dfc9e55233d",
+      "heading": "可変文書である",
+      "position": 6,
+      "section_id": "DLID-xtdmx1rvvkgq"
     }
   ]
 }

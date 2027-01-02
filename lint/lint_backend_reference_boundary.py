@@ -2,12 +2,12 @@
 """必須の wrapper が担う文書検索 backend のスキルを、wrapper の外から参照していないことの静的検査。
 
 wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。検索・DLID の付与と索引の
-構築・参照の title の記入は、置き場の解決を要するので、必ず wrapper を通す。これらの操作を担う backend の
+構築・参照の書き直しは、置き場の解決を要するので、必ず wrapper を通す。これらの操作を担う backend の
 スキル（`BACKEND_SKILLS_BEHIND_WRAPPERS`）の名前が wrapper 以外の SKILL・agent の文面にあると、それを
 読んだ AI が wrapper を通らずに backend を直接呼ぶ。エラーにならず、置き場の解決が静かに抜けるため、
 名前の不在で構造的に検査する。
 
-置き場の解決を要しない backend のスキル（DLID の解決など）は、wrapper の外から参照してよい。backend の
+置き場の解決を要しない backend のスキル（節の位置を求めるものなど）は、wrapper の外から参照してよい。backend の
 名前（`doc-link`）そのものは検査しない。規約の本文は `docs/rules/forge_doc_access_principle.md`
 「文書検索 backend の必須の wrapper」が持つ。
 
@@ -38,7 +38,6 @@ WRAPPER_SKILLS = frozenset(
         "query-db-specs",
         "update-db-rules",
         "update-db-specs",
-        "resolve-db-ids",
         "update-db-links",
     )
 )
@@ -48,7 +47,7 @@ BACKEND_SKILLS_BEHIND_WRAPPERS = (
     "query-docs",
     "embed-dlid",
     "index-docs",
-    "check-links",
+    "update-links",
 )
 
 _PATTERN = re.compile(
@@ -106,7 +105,7 @@ class TestBackendSkillsBehindWrappersAreNotReferenced(unittest.TestCase):
             found,
             [],
             "wrapper 以外の SKILL・agent が、wrapper を通して使う backend のスキルを参照している。"
-            "検索・DLID の付与と索引の構築・参照の title の記入は、必須の wrapper を使う:\n"
+            "検索・DLID の付与と索引の構築・参照の書き直しは、必須の wrapper を使う:\n"
             + "\n".join(found),
         )
 

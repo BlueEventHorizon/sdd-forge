@@ -2,7 +2,7 @@
 
 Claude Code plugins for **Spec-Driven Development** — write specs first, then let AI implement and review with full context.
 
-**Marketplace version: 0.3.0**
+**Marketplace version: 0.3.1**
 
 The marketplace ships the **forge** plugin. forge's search skills use an external document-search plugin. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
@@ -19,7 +19,7 @@ Large projects accumulate rules, standards, and design documents that AI cannot 
 - **During implementation** — project-specific coding rules and related specs are collected before a single line is written.
 - **During review** — the reviewer finds and reads your project's rules and specs on its own, so reviews check against your actual standards, not generic best practices.
 
-forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` have the document-search plugin run the search and the index updates. `/forge:update-db-links` checks document references (links) and writes the target's record into links that have no title (the index updates also call it). The plugin decides how it searches. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
+forge's `/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs` have the document-search plugin run the search and the index updates. `/forge:update-db-links` has the same plugin rewrite document references (links): it writes the target's record into links that have no title, and fixes link targets that went stale when a document moved or a heading was renamed (the index updates also call it). The plugin decides how it searches. This eliminates context gaps: AI implements and reviews with the same knowledge a senior team member would have.
 
 For how to install it and set it up (including how to pin the search method), see [setup-doc-link.md][setup-doc-link]. To choose the AI that does the reviews (Claude Code or Codex), see [Choosing the AI for Reviews][review-backend].
 
@@ -38,7 +38,7 @@ flowchart LR
 
 | Plugin    | Version | Description                                                                                              |
 | --------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| **forge** | 0.3.0   | AI-powered document lifecycle tool. Create, review, and auto-fix requirements/design/plan docs and code. |
+| **forge** | 0.3.1   | AI-powered document lifecycle tool. Create, review, and auto-fix requirements/design/plan docs and code. |
 
 > **Document search is an external dependency**: it is not part of forge. For how to install and set it up, see [Document Search Setup][setup-doc-link].
 
@@ -105,6 +105,7 @@ If a plan from before forge 0.2.0 lacks `design_section_ids`, update it with `/f
 | [**start-uxui-design**][guide-uxui-design]       | Create design tokens & UI specs with UX evaluation                                                                                                                                                                                                                                                                                                                                                                 | `"UXUI design"`                         |
 | **create-requirements-from-plan-mode**           | Turn a Claude plan-mode Markdown plan into a requirements document, carrying over all of its content including detailed design (no design doc is created; forge's own `{feature}_plan.json` is out of scope)                                                                                                                                                                                                       | `"create requirements from plan mode"`  |
 | **merge-specs**                                  | Reconcile two spec DIRs (base / additional) at content granularity. Additional is canonical; base is updated; only same-scope new content moves (different scopes stay separate)                                                                                                                                                                                                                                   | `"merge spec"`                          |
+| **migrate-satisfies**                            | Move existing design docs that carry requirement identifiers in their body text to satisfies declarations (hidden notes listing the requirement sections a design section satisfies), then fill in missing links. Not needed in day-to-day work                                                                                                                                                                    | `"migrate satisfies"`                   |
 | [**setup-doc-structure**][guide-doc-structure-s] | Generate `.doc_structure.yaml` + scaffold directories                                                                                                                                                                                                                                                                                                                                                              | `"setup"`                               |
 | [**setup-version-config**][guide-setup-s]        | Generate/update `.version-config.yaml`                                                                                                                                                                                                                                                                                                                                                                             | `"version config"`                      |
 | [**update-version**][guide-setup-2]              | Bump version across files. patch/minor/major/direct                                                                                                                                                                                                                                                                                                                                                                | `/forge:update-version` (explicit only) |

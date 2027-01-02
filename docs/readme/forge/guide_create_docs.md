@@ -116,7 +116,7 @@ Create design documents from requirements. Builds the basic design from the requ
 4. Collect project design rules (`/forge:query-db-rules`)
 5. **Basic design** (from the requirements alone): the user approves the scenario table and the basic design
 6. **Matching against existing implementations and design patterns**, and redesign
-7. **Detailed design** and consistency check (requirement DLIDs written directly in the design)
+7. **Detailed design** and consistency check (each design section declares the requirements it satisfies)
 8. **Review** (self-review → `/forge:review --auto` → user review)
 9. Completion flow (search-index update → commit)
 
@@ -180,7 +180,7 @@ Extract tasks from design documents and create a JSON plan.
 ### Plan Structure
 
 The plan is a JSON file named `{feature}_plan.json`. **It is not Markdown.**
-It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds neither a list of requirements nor their status. A design section identifies the requirements it implements by writing their section DLIDs directly in the text. Plans carry no frontmatter. A plan belongs to an additive feature if an applicable design or requirements document carries the temporary feature marker: follow the task's design section IDs and the requirement section IDs written directly in those sections. Links to background material do not determine the plan type. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
+It is a list of tasks. Each task points at the design sections it implements by their DLIDs, not by a document ID such as `DES-001` or a path, which go stale when documents are merged or renamed. The plan holds neither a list of requirements nor their status. The requirements a design section satisfies are given by its satisfies declaration in the design document: a non-rendered line right after the section heading that lists the DLIDs of the requirement sections. Plans carry no frontmatter. A plan belongs to an additive feature if an applicable design or requirements document carries the temporary feature marker: follow the task's design section IDs and the requirement sections those design sections declare they satisfy. Links to background material do not determine the plan type. A script (`write_plan.py`, etc.) writes and validates the file, so neither you nor the AI writes the JSON by hand.
 
 ### Key Principles
 

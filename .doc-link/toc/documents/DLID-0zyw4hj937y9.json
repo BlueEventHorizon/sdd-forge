@@ -1,35 +1,37 @@
 {
-  "applied_hash": "06257386944dace1ff325c823c789cd0470fb8fe278ef78b709615b1c449847a",
-  "content_hash": "06257386944dace1ff325c823c789cd0470fb8fe278ef78b709615b1c449847a",
+  "applied_hash": "15558916aa469845d772c994314fa22ba56f7da9952df65e10de964c057af003",
+  "content_hash": "15558916aa469845d772c994314fa22ba56f7da9952df65e10de964c057af003",
   "doc_link_id": "DLID-0zyw4hj937y9",
   "keywords": [
     "design レビュー基準",
     "設計レビュー",
-    "重大度カタログ",
-    "What/How 境界",
-    "追加 feature",
+    "充足の宣言",
     "temporary-feature",
     "doc_status",
     "ADR 運用",
-    "矛盾・齟齬",
-    "不要な複雑化"
+    "What/How 境界",
+    "重大度カタログ",
+    "矛盾検出",
+    "design_principles_spec.md"
   ],
-  "purpose": "設計書レビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるレビュー基準。",
+  "purpose": "設計書レビューで照合すべき委譲先文書、照合の順序、指摘の扱いを定める基準。判断そのものは持たず、重大度判定と許容範囲は委譲先の principles に任せる",
   "summary": [
-    "SoT は review_priorities_spec.md で、severity は委譲先 principles の重大度カタログから取得し、本ファイルは判断を持たない",
-    "P1 の委譲先に、要件と設計の境界、設計原則、design_method.md、追加開発、frontmatter、ADR、文書スタイル、決定論的な生成物の各文書とプロジェクト固有の設計規約を挙げる",
-    "P1 では基本要件と基本設計を DLIDリンクの有無にかかわらず照合し、追加 feature の設計書は feature_type: temporary-feature の付与を確認する",
-    "ADR が含まれる場合は構成と否決の扱いを確認し、設計判断の転換に対応する ADR の作成・更新が無い場合も指摘する",
-    "P2 は target ファイル内部の相反記述と関連要件定義書との整合性を突き合わせ、不足・欠落は対象外とする",
-    "P2 には追加 feature と doc_status: not_implemented の除外規定があり、doc_status: draft は除外しない",
-    "P3 は spec_priorities_spec.md の主目的にしてはいけないものと倒錯パターンを参照し、より少ない要素で済む代替案の有無を Yes/No で判定する",
-    "判定ルールとして、規範違反、規定の無い実在の問題、false positive やグレーゾーン許容範囲内、判断が難しい指摘それぞれの扱いを定める"
+    "severity は委譲先 principles の重大度カタログから取得し、複数 SoT はプロジェクト固有を内蔵より優先する",
+    "P1 の委譲先は、要件と設計の境界、設計原則、設計の手順と成果物、追加開発ワークフロー、frontmatter、ADR、文書スタイル、決定論的生成の各文書とプロジェクト固有の規約",
+    "対象設計書が基本要件を満たし基本設計に従うかと、充足の宣言の誤りと余分・抜け・一部だけの充足を照合する",
+    "追加 feature の設計書は feature_type: temporary-feature frontmatter の付与を照合する",
+    "文書参照の記法と用語の表記、ADR の運用（否決された旧い決定の残存、設計判断の転換に対する ADR の欠如など）を確認する",
+    "P2 は設計書内部と関連要件定義書との矛盾検出で、追加 feature の旧仕様との相反や doc_status: not_implemented の未完了依存先には除外規定がある",
+    "P3 は spec_priorities_spec.md を参照し、より少ない要素で同じ目的を達成できる代替案の有無を Yes/No で判定する",
+    "判定ルールは、規範違反、当たる規定が無い実在の問題、false positive、判断が難しいものの扱いを定める"
   ],
   "tasks": [
-    "設計書をレビューするとき",
-    "追加 feature の設計書の frontmatter や旧仕様との相反記述の扱いを確認するとき",
-    "ADR を含む対象をレビューするとき",
-    "設計レビューで参照する規範文書とその順序を確認するとき"
+    "設計書のレビューを実施するとき",
+    "設計レビューで照合する委譲先文書と読む順序を確認するとき",
+    "要件と設計の対応（充足の宣言）を照合するとき",
+    "追加 feature の設計書をレビューするとき",
+    "ADR を含む対象や設計判断の転換を伴う変更をレビューするとき",
+    "design レビュー基準を変更するとき"
   ],
   "title": "design レビュー基準"
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-vfdedgq63evv",
-  "indexed_hash": "c7f54ef6789a807d3f68cff4b8d7428764a1bacee3c8f5f40236976f4daabeb8",
+  "indexed_hash": "4f999abb026e22392abb3309ef37c9c4a0008afd8b7454b31e47ece729c883e3",
   "last_check": {
     "result": "success"
   },
@@ -35,10 +35,10 @@
   ],
   "sections": [
     {
-      "content_hash": "010b3aa75f92d349b08569d491a90d11d2fc571437e201c5849e39cc52fd16b1",
-      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
-      "position": 0,
-      "section_id": "DLID-k4yt74q513zs"
+      "content_hash": "03160b4240c5c0efecb83cb759e2d39b32a395bca39411f846d2f0e280d4e7a2",
+      "heading": "マイグレーションスクリプト",
+      "position": 16,
+      "section_id": "DLID-wa9dw98yxv8z"
     },
     {
       "content_hash": "0514c4d14a5e766dccba6a37fa8c87f8bde9f8eb419d01a84e3b13277ac4f0bd",
@@ -47,28 +47,10 @@
       "section_id": "DLID-85y47efzs6d5"
     },
     {
-      "content_hash": "0ec22c917b9aa5f1c7a0b40141b8b59696dc2c269afc4857b516a7978a622707",
-      "heading": "MIGRATIONS レジストリ",
-      "position": 7,
-      "section_id": "DLID-7hfd7apr9759"
-    },
-    {
-      "content_hash": "127742253d4aa00d45e5befaa0cae0f64d548fced5377228ddb299e5bfad9230",
-      "heading": "マイグレーション追加手順",
-      "position": 9,
-      "section_id": "DLID-0xpfh4dyky1p"
-    },
-    {
       "content_hash": "1462eb0ecbf99652c413baa3608ad7876253a3428ac392399451edae0d5285e4",
       "heading": "概要",
       "position": 1,
       "section_id": "DLID-jsh7ymjq4ctb"
-    },
-    {
-      "content_hash": "15e767123b65eea83152fa317c524d7dea36d70ee2ed185ba3829c26ded58d33",
-      "heading": "CURRENT_VERSION 定数",
-      "position": 6,
-      "section_id": "DLID-yd1kh5vgjdpp"
     },
     {
       "content_hash": "26659493a0bd1260bdae14f68fa454a8696d526764789d323ea44520e27b65a3",
@@ -77,34 +59,40 @@
       "section_id": "DLID-ttpg4fg62d28"
     },
     {
+      "content_hash": "28eeb29d54e9697d63e1e83b3db87888da4cc5aa1141129440b4cf08efe96f3d",
+      "heading": "バージョン識別子",
+      "position": 2,
+      "section_id": "DLID-073rb28bwvev"
+    },
+    {
       "content_hash": "36b3f7df21d12e75506dd60fa26b9593ed37ed553da6120194b3a7c91f9d6c70",
       "heading": "setup-doc-structure からの呼び出しフロー",
       "position": 21,
       "section_id": "DLID-qybg2ntza657"
     },
     {
-      "content_hash": "386c920df701bf520d7eb92458bb28ab84d0b6e2702ca57db1cef73aa436613d",
-      "heading": "マイグレーションフロー",
-      "position": 5,
-      "section_id": "DLID-8hgbevz33jfr"
+      "content_hash": "3da735789a5553168476faa8b7de76423abfcc244cd1e686b4459b9fc5256a29",
+      "heading": "マイグレーション追加手順",
+      "position": 9,
+      "section_id": "DLID-0xpfh4dyky1p"
     },
     {
-      "content_hash": "427787906b00adcbea29ab38a54fe77248965cef1002a4d3b2c22444d6599994",
-      "heading": "バージョン識別子",
-      "position": 2,
-      "section_id": "DLID-073rb28bwvev"
-    },
-    {
-      "content_hash": "5d4e9d141591c64fb9e8abebab66edcbd7c9605df1fead994d4b17ee06f3e1ba",
-      "heading": "書き出しの責務分担",
-      "position": 20,
-      "section_id": "DLID-3pte09120gy1"
+      "content_hash": "5a064ef1d3e3aedbf06f6d8aa934e957800285c5a3564933d2045fcf2bf00f34",
+      "heading": "エラーハンドリング",
+      "position": 8,
+      "section_id": "DLID-n3q514qr4yqb"
     },
     {
       "content_hash": "60f2657984cb50f6663ef39cbec380a81853ba4c110e5c689c3a5ccdcfa840e1",
       "heading": "migrate_v1_to_v2 の変換仕様",
       "position": 14,
       "section_id": "DLID-5v5s8q90j07f"
+    },
+    {
+      "content_hash": "7505c4bb5099da43c86ba923faea117c9026255932399aaa733480086dc5192c",
+      "heading": "MIGRATIONS レジストリ",
+      "position": 7,
+      "section_id": "DLID-7hfd7apr9759"
     },
     {
       "content_hash": "7b2ffb0e4b1d411296526cdbd8e32ff6d874cafa338f5414f1aae8e02c11fe94",
@@ -119,10 +107,28 @@
       "section_id": "DLID-ywvqdyc08sjr"
     },
     {
+      "content_hash": "8dbd69f7b3d6e2c58770a5c5e9d89417395abf95bf7f53146607b6e2e1b0b4f2",
+      "heading": "マイグレーション方式",
+      "position": 4,
+      "section_id": "DLID-7rqkv2xxzyk8"
+    },
+    {
+      "content_hash": "8f8a335974a6ab9589f3af07723885eb0fb71e11759914daffed9cc69dbcaba3",
+      "heading": "CURRENT_VERSION 定数",
+      "position": 6,
+      "section_id": "DLID-yd1kh5vgjdpp"
+    },
+    {
       "content_hash": "97294a4556e51de68eabd915ee9a05ed6001399ab956036c6320d6ab50da317c",
       "heading": "出力仕様",
       "position": 19,
       "section_id": "DLID-r2mckrv3eqz3"
+    },
+    {
+      "content_hash": "9fe7a44d98ba907044f9c0675de9e9d955d0fdc0f97a0a11ca8438af8e00c415",
+      "heading": "実装上の設計判断",
+      "position": 10,
+      "section_id": "DLID-y0787g0dwmfh"
     },
     {
       "content_hash": "a468c0c4e047c096e3054e7f64666e2b7dda4448f8f9911800f17a0f5ec9ee55",
@@ -131,34 +137,28 @@
       "section_id": "DLID-6x6g57m5xw8y"
     },
     {
+      "content_hash": "b84581c2680b5ec642121817077ea873bca62e621bbe1dbf847108d2af23b75a",
+      "heading": "書き出しの責務分担",
+      "position": 20,
+      "section_id": "DLID-3pte09120gy1"
+    },
+    {
       "content_hash": "bc734d6e988156238005b69634a3d889e2deb0901b261ba5d049ed71c54483aa",
       "heading": "配置",
       "position": 17,
       "section_id": "DLID-jykgp085c2xq"
     },
     {
-      "content_hash": "c9fdb3e71708120c08c32c84a08a5fab48db0b1d0cbd78fe2dcaa49e01b8292d",
-      "heading": "マイグレーション方式",
-      "position": 4,
-      "section_id": "DLID-7rqkv2xxzyk8"
+      "content_hash": "bcbefe3f62f9d3c134bf034a63730e58b6f1aecce9c70ec9a9e16a00e7d99e74",
+      "heading": "DES-016 .doc_structure.yaml バージョン管理設計",
+      "position": 0,
+      "section_id": "DLID-k4yt74q513zs"
     },
     {
-      "content_hash": "ccf0844d9987eebe84ef585bd0dbdb42ead9aa34ed93011984a566e4861f512f",
-      "heading": "エラーハンドリング",
-      "position": 8,
-      "section_id": "DLID-n3q514qr4yqb"
-    },
-    {
-      "content_hash": "d8258a74e9d2dcdc443d3ef1e93ec64c3ba93ade177af72c621c3a4b91d09582",
-      "heading": "実装上の設計判断",
-      "position": 10,
-      "section_id": "DLID-y0787g0dwmfh"
-    },
-    {
-      "content_hash": "e40a50dbf712721198b2ad80ee8b688818407ff880f5f4a1a2a28d1cf17a06c4",
-      "heading": "マイグレーションスクリプト",
-      "position": 16,
-      "section_id": "DLID-wa9dw98yxv8z"
+      "content_hash": "bfa170c066d751d04071e0c49e764333b541a14f838c86140461f3058ae3b6c2",
+      "heading": "data の型: str（テキスト操作）",
+      "position": 11,
+      "section_id": "DLID-vyb83697bdvv"
     },
     {
       "content_hash": "eb39d9d28d78ba049a7505e623fd0aad76a023df9e2d9fcfda6fa101e1fc83e3",
@@ -167,16 +167,16 @@
       "section_id": "DLID-w2s47vk06a3m"
     },
     {
+      "content_hash": "efad2d2f4fc7297a3c4a30e8e1afb837630e5dd000685b53685833d2ee342a15",
+      "heading": "マイグレーションフロー",
+      "position": 5,
+      "section_id": "DLID-8hgbevz33jfr"
+    },
+    {
       "content_hash": "f070b907056a1cc7e5fac26d66f72e1eaea4fd075f6754a5340c0bc16e3c3248",
       "heading": "CLI インターフェース",
       "position": 18,
       "section_id": "DLID-n7p83kcr1743"
-    },
-    {
-      "content_hash": "f100bb16f9999428ad5f46a1e67c9df40faf297db9d7e79bc32d7a8a98513cd1",
-      "heading": "data の型: str（テキスト操作）",
-      "position": 11,
-      "section_id": "DLID-vyb83697bdvv"
     }
   ]
 }

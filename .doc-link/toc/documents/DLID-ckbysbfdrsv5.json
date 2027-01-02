@@ -1,40 +1,35 @@
 {
-  "applied_hash": "e0cc1659cb8732cbb461ac051fdd2587a238dd41f1393634cb51f1ae1472657a",
-  "content_hash": "e0cc1659cb8732cbb461ac051fdd2587a238dd41f1393634cb51f1ae1472657a",
+  "applied_hash": "ee9baa6f432e65a9fc232ff19e8490e7340085e5ed41bdf8c19a626f7c3ae090",
+  "content_hash": "ee9baa6f432e65a9fc232ff19e8490e7340085e5ed41bdf8c19a626f7c3ae090",
   "doc_link_id": "DLID-ckbysbfdrsv5",
   "keywords": [
-    "SKILL ローカル操作入口",
+    "SKILL.md",
+    "ローカル操作入口",
+    "低レベル script",
     "ラッパー",
     "固定文脈アダプタ",
-    "共有低レベル script",
     "依存方向",
     "公開契約",
-    "配置基準",
-    "命名規則",
-    "意図的な重複",
-    "適合レビュー"
+    "複合操作アダプタ",
+    "subprocess",
+    "plugins/forge/scripts/"
   ],
-  "purpose": "SKILL.md から SKILL ローカル操作入口、共有低レベル script、外部ファイルへ至る一方向依存を確立し、操作入口の判断基準・命名規則・配置原則・テスト原則を定める設計書。",
+  "purpose": "SKILL.md → SKILL ローカル操作入口 → 共有低レベル script → 外部ファイルの一方向依存を確立し、操作入口の判断基準・命名規則・配置原則を明文化する",
   "summary": [
-    "SKILL.md、SKILL ローカル操作入口、共有低レベル script、外部ファイルの一方向依存と各層の役割",
-    "固定文脈アダプタ・操作契約アダプタ・I/O アダプタ・複合操作アダプタの 4 類型",
-    "ラッパーを作る基準と作らない基準（§2.5）",
-    "ラッパーの意図的な重複を、削除や共有化してはならない理由（§2.6）",
-    "低レベル script と SKILL ローカル script の配置基準、共有ラッパー層を作らない方針、公開契約の安定性",
-    "operation 名（動詞主体）による命名規則",
-    "SKILL.md 側の記述ルール（呼び出しを一意に確定し、固定値を AI に選ばせない）",
-    "実装テンプレート（固定文脈、順序付き位相、複合操作の stage 識別子付き stderr）",
-    "テスト原則と、変更時の適合レビューの契機",
-    "非採用案（共通ラッパー層、共通 dispatcher、sys.argv の無条件透過など）とその理由"
+    "SKILL.md は意図解釈・進行管理・対話を、script は固定値の適用と決定論的処理を担い、境界の合否は AI に未決定の意味的選択が残るかで判定する",
+    "SKILL ローカル操作入口の型として、固定文脈アダプタ・操作契約アダプタ・I/O アダプタ・複合操作アダプタを定義する",
+    "ラッパーを作る・作らない判断基準と、SKILL ごとの意図的な重複を削除や共有化してはならない理由を定める",
+    "低レベル script は plugins/forge/scripts/{domain}/、SKILL ローカル script は plugins/forge/skills/{skill}/scripts/ に置き、共有ラッパー層は作らない",
+    "ローカル操作入口の path・引数仕様・stdout・stderr・exit code を公開契約として互換性を維持し、operation 名で命名する",
+    "固定文脈アダプタ、順序付き位相を持つ操作入口、複合操作アダプタの実装テンプレートと stderr の stage 識別子の契約を示す",
+    "固定値の束縛や不正な引数の拒否などのテスト原則、適合レビューの契機、非採用案を記録する"
   ],
   "tasks": [
-    "SKILL.md に script または外部 SKILL の呼び出しを追加・変更する作業",
-    "SKILL ローカル script を追加・削除・移動する作業",
-    "共有低レベル CLI の引数や operation を追加・変更する作業",
-    "ラッパー script の新設可否を判断する作業",
-    "ラッパー script のテストを書く作業",
-    "SKILL と script の配置・契約への適合レビュー",
-    "script の命名を決める作業"
+    "SKILL.md への script や外部 SKILL の呼び出しの追加・変更",
+    "SKILL ローカル script の追加・削除・共有領域への移動",
+    "共有低レベル CLI の引数や operation の追加・変更",
+    "ラッパー script を作るか低レベル script を直接呼ぶかの判断",
+    "ラッパー script のテストの作成と設計適合レビュー"
   ],
   "title": "DES-024 SKILL.md と script の配置・契約設計"
 }

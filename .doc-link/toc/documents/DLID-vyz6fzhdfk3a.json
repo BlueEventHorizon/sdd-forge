@@ -1,6 +1,6 @@
 {
-  "applied_hash": "c62c2d98b603e16185b3afd4fa7e15aea698b06d10ad347677a1ac764bdd7aef",
-  "content_hash": "c62c2d98b603e16185b3afd4fa7e15aea698b06d10ad347677a1ac764bdd7aef",
+  "applied_hash": "f47ed0de286b92be74f0aa6731cdebc2e2dc190e11066baaf535ee73e591b4c7",
+  "content_hash": "f47ed0de286b92be74f0aa6731cdebc2e2dc190e11066baaf535ee73e591b4c7",
   "doc_link_id": "DLID-vyz6fzhdfk3a",
   "keywords": [
     "agenda",
@@ -8,29 +8,30 @@
     "agenda_wrapper.py",
     "agenda.json",
     "状態遷移",
-    "structural_judgment",
     "decision",
-    "last_changed_fields",
+    "structural_judgment",
     "content_version",
-    "--origin review"
+    "last_changed_fields",
+    "record"
   ],
-  "purpose": "agenda 機構のデータ保存層の設計を定める。CLI で渡された議題項目の記録・状態遷移判定・表示生成の呼び出しについて、モジュール構成、スキーマ、入力インターフェース、記録の寿命を示す。",
+  "purpose": "agenda 機構のうち、議題項目の記録・状態遷移判定・表示生成の呼び出しを担うデータ保存層の設計を定める。",
   "summary": [
-    "agenda_wrapper.py・agenda_store.py・agenda_render.py・agenda_schema.py の責務と一方向の依存関係",
-    "agenda.json のスキーマ（config・structural_judgment・items・content_version）と直前の更新を示す last_changed_fields の扱い",
-    "独立した状態語彙を持たず、decision の by・outcome・reason の 3 値がすべて非空かで決着を判定する",
-    "状態遷移の必要条件（構造判定の記録、background と essence の記入）と新規項目追加時の構造判定の再要求",
-    "AI がファイルや JSON を組み立てず、record は 1 回に 1 値を標準入力で渡す start / record / pending / next / finish の CLI",
-    "記録は .temp/forge/review/agenda.json の固定パス 1 つに置き、全項目が決着していれば finish で削除する",
-    "書き込み成功後に agenda_store.py が表示を自動で再生成し、失敗時は status: partial を返す",
-    "単体テストと統合テストの対象、AI 生成量の要件の充足の測定方法"
+    "agenda_wrapper.py・agenda_store.py・agenda_render.py・agenda_schema.py のモジュール構成と一方向の依存関係",
+    "agenda.json のスキーマ。content_version、config、structural_judgment、items と、直前の更新だけを示す last_changed_fields",
+    "独立した状態語彙を持たず、decision の by・outcome・reason の 3 値がすべて非空なら決着済みとする状態の表現",
+    "状態遷移の必要条件（構造判断の記録、background・essence の記入）と、新規項目追加時の構造判定の再要求",
+    "agenda_wrapper.py の CLI（start / record / pending / next / finish）と、標準入力から 1 回に 1 値を受け取る record の契約",
+    ".temp/forge/review/agenda.json の固定パス 1 つという置き場・個数と、finish による削除の寿命",
+    "書き込み成功後に agenda_store.py が表示を自動で再生成する契約と、再描画失敗時の status: partial",
+    "機密情報の検知・マスキングは呼び出し側の責務とする分担",
+    "テスト設計と、AI 生成量の要件の充足の測定方法"
   ],
   "tasks": [
-    "agenda_store.py・agenda_wrapper.py・agenda_schema.py の実装や改修",
-    "agenda.json のスキーマや状態遷移の受理条件の確認・変更",
-    "agenda の CLI の呼び出し方と呼び出し順序の確認",
-    "agenda 機構の単体テスト・統合テストの作成",
-    "agenda の記録の置き場・削除条件と再描画トリガーの確認"
+    "agenda_store.py・agenda_wrapper.py・agenda_schema.py の実装・改修",
+    "agenda.json のスキーマや項目の状態遷移条件の確認・変更",
+    "agenda の CLI を呼び出す側の実装",
+    "agenda 機構のデータ保存層のテスト作成",
+    "agenda の記録の置き場・寿命・削除条件の確認"
   ],
   "title": "DES-075 agenda 機構 設計書"
 }

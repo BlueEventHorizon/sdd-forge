@@ -1,39 +1,36 @@
 {
-  "applied_hash": "885bf888ebc3d0534b091a508ea8a5572abcf9e57ebc302f8554c846ffd0df00",
-  "content_hash": "885bf888ebc3d0534b091a508ea8a5572abcf9e57ebc302f8554c846ffd0df00",
+  "applied_hash": "a8ddd7d12f84cb29faf6381a0900725971b1101d2a8051324fbdc57c5888069d",
+  "content_hash": "a8ddd7d12f84cb29faf6381a0900725971b1101d2a8051324fbdc57c5888069d",
   "doc_link_id": "dl-1m1mgs",
   "keywords": [
     "常駐レビュアー",
     "/forge:review",
+    "レビュー本体",
     "resident_reviewer.py",
     "publish_request.py",
+    "review_request.json",
     "review_result.json",
-    "reviewer_finish.py",
-    "resolve_review_backend.py",
-    "request_guide.md",
     "Codex",
-    "再レビュー"
+    "review.backend",
+    "所見の照合"
   ],
-  "purpose": "常駐レビュアーによる /forge:review の設計を定める。レビュー本体が全体を進め、依頼と結果をファイルで受け渡し、Claude Code か Codex の会話を続けて使う仕組みを示す。",
+  "purpose": "常駐レビュアーによるレビュー(/forge:review)の設計を定める。レビュー本体が全体を進め、依頼と結果はファイルで、合図は使う AI の機能で渡し、依頼の作成と結果の検査・保存は script が行う。",
   "summary": [
-    "シナリオ表・責務分担・クラス図・シーケンス図・共有データ定義・モジュール表による基本設計",
-    "使う AI の決定順（--backend、.claude/.forge.yaml の review.backend、既定の claude）と agent-review の廃止の扱い",
-    "Claude Code と Codex の会話の確保・常駐の記録・合図と待機の終了コード・終わらせ方",
-    "publish_request.py が作る依頼の項目と、固定の文書 request_guide.md と合図の内容",
-    "レビューの置き場 .temp/forge/review/ と、依頼・結果を上書きせずに公開する受け渡しの操作",
-    "結果 review_result.json の形と必須項目の検査、足りないときの直しの依頼",
-    "所見を実物と照合して直す判断（--auto と --interactive）、自分の編集の戻し方、/forge:consult への採否の確認",
-    "エラーの扱い、ほかの規則・スキルとの境界、偽のコマンドを使う単体テストと手動確認のテスト設計"
+    "シナリオ表・クラス定義・クラス図・シーケンス図・共有データ定義・モジュール表による基本設計",
+    "使う AI の決定(--backend、.claude/.forge.yaml の review.backend、既定の claude の順)と、agent-review の拒否",
+    "Claude Code と Codex の会話の確保・合図・待機・終了と、常駐の記録(resident_reviewer.py)",
+    "publish_request.py が作る依頼の項目、固定の文書 request_guide.md、合図 signal.txt、.temp/forge/review/ のレビューの置き場",
+    "結果 review_result.json の形と、reviewer_finish.py による検査と保存",
+    "所見を実物と照合して直す判断(--auto と --interactive の違い)、再レビュー、自分の編集の戻し方、/forge:consult への採否の確認",
+    "エラーの扱いと、単体テストおよび手動確認のテスト設計"
   ],
   "tasks": [
-    "/forge:review の常駐レビュアーによるレビューの流れを実装・修正する",
-    "resident_reviewer.py による Claude Code・Codex の会話の起動、合図、終了を変更する",
-    "依頼の組立や固定の文書 request_guide.md を変更する",
-    "レビュー結果の形と検査、レビューの置き場の受け渡しを変更する",
-    "レビュー用 backend の選択や .claude/.forge.yaml の設定の扱いを変更する",
-    "所見の照合・修正・採否の確認の手順を変更する",
-    "/forge:start-plan の完了時にレビュアーを終わらせる処理を変更する",
-    "tests/forge/review/ と tests/forge/consult/ のテストを追加・変更する"
+    "/forge:review の実装・修正と、その挙動の確認",
+    "常駐レビュアーの起動・合図・待機・終了(resident_reviewer.py)の変更",
+    "レビューの依頼や結果の形式、受け渡し script の変更",
+    "レビュー backend(Claude Code・Codex)の選択や追加の検討",
+    "所見の照合・修正・採否確認の流れの変更",
+    "レビュー関連の script の単体テスト作成"
   ],
   "title": "DES-101 常駐レビュアーによるレビュー 設計書"
 }

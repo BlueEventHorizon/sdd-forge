@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5k6jt9qvf60d",
-  "indexed_hash": "3dbce923f899489587630ade6ab184e42019195b1fc99c92c2a28125bf881d1a",
+  "indexed_hash": "a9057fb39c473d8cfa80291113b54879940f2334e7534fdfea9f71d9da87082a",
   "last_check": {
     "result": "success"
   },
@@ -74,52 +74,46 @@
   ],
   "sections": [
     {
+      "content_hash": "04d2f96bed5ef8c19493cb8945592dc6d55194e3deb429f3d42a1dd9c60bac69",
+      "heading": "2. 設計方針",
+      "position": 2,
+      "section_id": "DLID-g63kfqf53cbt"
+    },
+    {
+      "content_hash": "0b7dd727b2c471b7749169fe3755a8d18add1f08be3f94e2ddf13fab403c83a2",
+      "heading": "3.2 モジュール一覧",
+      "position": 10,
+      "section_id": "DLID-nhftacn954zk"
+    },
+    {
       "content_hash": "0d641e0ef2aab2ee541a74fdb5ecb7af49bc9ce9acfd17b1f23674fff0f3542f",
       "heading": "処理の順序",
       "position": 26,
       "section_id": "DLID-z5gmqnxxa141"
     },
     {
-      "content_hash": "0dcff76e881ca373ed3b51fbd90dc1349f9f18b997899797000e45e606ab5608",
-      "heading": "3.4 参照の title の記入",
-      "position": 12,
-      "section_id": "dl-tetrc9"
+      "content_hash": "0fc0fb9183113d1faaa78a6457b11caccc6e3e40c2b5287a46f795a581e9be3b",
+      "heading": "9.1 単体テスト",
+      "position": 34,
+      "section_id": "DLID-4tvqnx6kzkmm"
     },
     {
-      "content_hash": "1158318d54f4d7a587221f341ab9ee7d46610f5bb359bd4b272dfb4efe138303",
-      "heading": "4.1 呼び出し",
-      "position": 14,
-      "section_id": "DLID-50yw6mv11h2t"
+      "content_hash": "20a409c1e9a0184a9f302b455f7031f63012dce83b19e1f479d4cd5e9b8f03bf",
+      "heading": "6.2 update シーケンス",
+      "position": 30,
+      "section_id": "DLID-p34qhvk0s57r"
     },
     {
-      "content_hash": "1930fc2f4dba791843a027f07f0d0194a9c11ca005e16df3400e7a0346d9a15f",
-      "heading": "2. 設計方針",
-      "position": 2,
-      "section_id": "DLID-g63kfqf53cbt"
+      "content_hash": "22b0edce7b3d7d8918ed4db74ca2f92afa3a47642b95be2a8a1cbde6e6b29fbf",
+      "heading": "2.4 ToC への固定は、forge が書かず、案内する",
+      "position": 7,
+      "section_id": "DLID-yf6pp0pcdgsv"
     },
     {
-      "content_hash": "193ca9b8921f68911d1294a3bbffa40d181a9a6aa66c9f58539c53505cf05bb9",
-      "heading": "3.1 コンポーネント図",
-      "position": 9,
-      "section_id": "DLID-at8e7cfamfj3"
-    },
-    {
-      "content_hash": "1bb8b17d96aee4593781a2f1a131b18eb4b28a5ae5e96a2a8e6f426ad469c5df",
-      "heading": "4.5 出力形式への変換",
-      "position": 20,
-      "section_id": "DLID-hf2cgt2ddzbz"
-    },
-    {
-      "content_hash": "2979a2fbe79ff9a25e8d5b9ccfeb59eb82eabdc2f8721752e99f448699bdd958",
-      "heading": "DLID の付与",
-      "position": 25,
-      "section_id": "DLID-7mkyn86tb1j6"
-    },
-    {
-      "content_hash": "2b5b537289ea71677394cfbb793b6fc9feb06f59601c6c684c0ebc12af585983",
-      "heading": "4.6 母集団の件数を数えない [MANDATORY]",
-      "position": 21,
-      "section_id": "DLID-tc234ysj0x9k"
+      "content_hash": "318686dd5442a4090ea6d430e999dd4f99411b93ca77d037136afaf4012cf7c7",
+      "heading": "6. ユースケース設計",
+      "position": 28,
+      "section_id": "DLID-hnf88yv5srje"
     },
     {
       "content_hash": "346df861787ad8b09359b16124150e8117f2222b8af18ae2cf3a6e6c9445e29d",
@@ -128,34 +122,34 @@
       "section_id": "DLID-p2rkqd870064"
     },
     {
-      "content_hash": "356979b893cf19a50db5fbb1aea66e55b7c94a30492bfa3835784529b7e6b115",
-      "heading": "9. テスト設計",
-      "position": 33,
-      "section_id": "DLID-7950b1egeqdj"
+      "content_hash": "3b5dac7d486aec1607dbe3cd6683be168159a1722034c196960ea65f5814474f",
+      "heading": "3. アーキテクチャ",
+      "position": 8,
+      "section_id": "DLID-kwfzbrhnj8yd"
     },
     {
-      "content_hash": "417f0d42774b66bf6fd0b2d61ee9e342aed92fa12842dce998b773a038b52008",
-      "heading": "3.3 識別子の解決",
-      "position": 11,
-      "section_id": "dl-0sxvn7"
+      "content_hash": "3e3151db09809403d1517b83a6fcb283b11e1ed15fc4f70a3f42125622a4a51c",
+      "heading": "3.1 コンポーネント図",
+      "position": 9,
+      "section_id": "DLID-at8e7cfamfj3"
     },
     {
-      "content_hash": "46f0791a8f89f2affc35f6b411dcbfe8d722b5beac8b1213b7ac30251a9a5234",
-      "heading": "6. ユースケース設計",
-      "position": 28,
-      "section_id": "DLID-hnf88yv5srje"
-    },
-    {
-      "content_hash": "4f14477f0a3a217840ae4fc6eedabf6074e4110f625ec1c0fb0ddbf18f539608",
+      "content_hash": "4102ac00c7f8604cb4299befa6934dce83f68036b2027c7844f5e2b3397de638",
       "heading": "9.2 wrapper テスト",
       "position": 35,
       "section_id": "DLID-ax9hcb85vf31"
     },
     {
-      "content_hash": "5364ae18eefcd31987e8ad62c57b5e5e521759717139286918ee4b4393b43ceb",
-      "heading": "4.2 鮮度の検査は doc-link が行う",
-      "position": 15,
-      "section_id": "DLID-k0jbtzckvzn7"
+      "content_hash": "553dbf7cb35b6af66628aa9b4cd510ff2c6e45ee99621c270b0df63934e9bac6",
+      "heading": "2.2 doc-link の可用性は、起動できるかだけで決まる",
+      "position": 4,
+      "section_id": "DLID-yq768xtzc2j6"
+    },
+    {
+      "content_hash": "5675c5ee947ba7b1e14ef85a3dbbf460a7ee499ff357ed5173c2e056a638608e",
+      "heading": "4.4 未整備時の索引整備",
+      "position": 18,
+      "section_id": "DLID-3b5hjten57kb"
     },
     {
       "content_hash": "57545309f760b9f3d290f32e6b5d128034ba4eecc38dc0d0c9c4b48b6ca6d16c",
@@ -164,28 +158,10 @@
       "section_id": "DLID-v5knsbhqryrz"
     },
     {
-      "content_hash": "5e1514fcbc5ee96a52762dddec55d9ede3f008b81bf330e037874f13f7f0f04a",
-      "heading": "2.2 doc-link の可用性は、起動できるかだけで決まる",
-      "position": 4,
-      "section_id": "DLID-yq768xtzc2j6"
-    },
-    {
       "content_hash": "5f7841cbda203677a4f7d675363815b8f14469149154c4697247ea2a52b58c37",
       "heading": "8. 使用する既存コンポーネント",
       "position": 32,
       "section_id": "DLID-k6nd1ndm97v1"
-    },
-    {
-      "content_hash": "6559ce2748dd011ffc3072645d550d58c17fe83f81af5fd3a9cac2ea252759b9",
-      "heading": "2.3 設定の廃止",
-      "position": 6,
-      "section_id": "DLID-s1kgjnv5dn9t"
-    },
-    {
-      "content_hash": "6d510d6c514a1689ae55fb4b3d27a70a1e9f524fbac45384b2fa1d4b8da31660",
-      "heading": "5. update 処理設計",
-      "position": 22,
-      "section_id": "DLID-k5s5ny1z97qm"
     },
     {
       "content_hash": "75e306b42d2eb781c60c7d0907598b3792fcc7072f4cfb8b99583de4f9b36c04",
@@ -200,16 +176,28 @@
       "section_id": "dl-c5yt14"
     },
     {
+      "content_hash": "7d1bd31da263c4243b089ee8b97e00a258bb196aa698294d82da384e818c8f02",
+      "heading": "4.3 応答の扱い",
+      "position": 17,
+      "section_id": "DLID-x2yyy7vdk5y6"
+    },
+    {
       "content_hash": "7feaeee7ffe66e11878c0161217078c7a8459dd68801ae0f720605207564f9ea",
       "heading": "Agent / Bash を選べない理由",
       "position": 19,
       "section_id": "DLID-wkg96pvwhv6t"
     },
     {
-      "content_hash": "8fc9b8080973d2fddd4ad28cfe8ca610c93b812526938c4129182612d7def334",
-      "heading": "3.2 モジュール一覧",
-      "position": 10,
-      "section_id": "DLID-nhftacn954zk"
+      "content_hash": "82845a749644e2e2f5d528262aafe23d4fce2878c46fa0370aa7f2fc1367ea72",
+      "heading": "3.4 参照の書き直し",
+      "position": 12,
+      "section_id": "dl-tetrc9"
+    },
+    {
+      "content_hash": "82a42a2a817acc6c2f214f78a3e6692e202092906e1d748846a3729372375ff1",
+      "heading": "4.6 母集団の件数を数えない [MANDATORY]",
+      "position": 21,
+      "section_id": "DLID-tc234ysj0x9k"
     },
     {
       "content_hash": "8feb70321b1da6308736fe9b582a027fb40d26f655aca4c5bb1409d31f7b9ea1",
@@ -224,22 +212,16 @@
       "section_id": "DLID-qew19x68bd3r"
     },
     {
-      "content_hash": "9c3f57a40a56bffc43baa86fe5ce734bcec9ac1255a4db3d748cab4a1f625ad8",
-      "heading": "4.4 未整備時の索引整備",
-      "position": 18,
-      "section_id": "DLID-3b5hjten57kb"
+      "content_hash": "9980062460199f48a439d33b543ca22d5ff906c018769259ffa1f89b241741e8",
+      "heading": "9. テスト設計",
+      "position": 33,
+      "section_id": "DLID-7950b1egeqdj"
     },
     {
-      "content_hash": "9c9bf819d8e063ae28314428481d10f351793fac5fd935dc53baf7e483ca0da7",
-      "heading": "2.4 ToC への固定は、forge が書かず、案内する",
-      "position": 7,
-      "section_id": "DLID-yf6pp0pcdgsv"
-    },
-    {
-      "content_hash": "a7a71ec9f7c1814e0c6133754f2821d57e7182f6637b8116b3feed241c78da6a",
-      "heading": "4. query 処理設計",
-      "position": 13,
-      "section_id": "DLID-zgqk7b1h55he"
+      "content_hash": "a0b652b429b8da440aebb9e4b93bdb55f8126b86fe2684159090db7e5419fbcd",
+      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
+      "position": 0,
+      "section_id": "DLID-dc3wh98gayjp"
     },
     {
       "content_hash": "a9a41983cd7623b44adf857f086903ba3b2fe6a1bf768553a8d66c7281b5ec4f",
@@ -248,40 +230,52 @@
       "section_id": "DLID-8h8tp75jeqvd"
     },
     {
-      "content_hash": "baff52461814efc548c64d59b0513884dc0fc1af2ba46b7ed3582e90516e060b",
+      "content_hash": "b3726cc6a8b67f72c63a4ab7977ab971dfcc4d399b663f03e563e38772d855a4",
       "heading": "10. 完全性確認",
       "position": 37,
       "section_id": "DLID-j3aqsraf1arh"
     },
     {
-      "content_hash": "c11c1cda1a77cc429d700c25be4cd01e57cad9944043c7beda2700aeaa516960",
+      "content_hash": "b7cd687515909a75cb3f29010bfd4fe73f21646c921bf0ae9a29845369730c89",
+      "heading": "3.3 識別子の解決",
+      "position": 11,
+      "section_id": "dl-0sxvn7"
+    },
+    {
+      "content_hash": "bdbc3151906be51ece8becb63c80d4933962f9e833054c9494a16b8b607107b0",
+      "heading": "5. update 処理設計",
+      "position": 22,
+      "section_id": "DLID-k5s5ny1z97qm"
+    },
+    {
+      "content_hash": "be0a2ddbf71723bda5ae8ce8ebc25d71611081d1ec43cc13b9820d5accb02310",
+      "heading": "4.2 鮮度の検査は doc-link が行う",
+      "position": 15,
+      "section_id": "DLID-k0jbtzckvzn7"
+    },
+    {
+      "content_hash": "cad2376cc43d6b6e9c0df0f9a531790df7bf5ddaa4c55e52335012acfb3613a6",
       "heading": "7. エラーハンドリングと通知",
       "position": 31,
       "section_id": "DLID-0g8ysbjknq5p"
     },
     {
-      "content_hash": "c11f076d11ed4bde48e060abe0e5c85031ccc357b67a48fef1146dd25c7c6463",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-xmjtkac0qmmj"
+      "content_hash": "cfbfe59191056194134177885567c7602e4640db2b1cf3058faf4e4e86cee48c",
+      "heading": "2.3 設定の廃止",
+      "position": 6,
+      "section_id": "DLID-s1kgjnv5dn9t"
     },
     {
-      "content_hash": "cc8cb6871de6101310f20f54cc73206c31fbb7ea40b553366922814bc7c9c3dc",
-      "heading": "3. アーキテクチャ",
-      "position": 8,
-      "section_id": "DLID-kwfzbrhnj8yd"
+      "content_hash": "d1c85dcdcf9c783fe4f63ee0b5aac3b122ea006c4eb162c7a0581d157da3d6f9",
+      "heading": "4. query 処理設計",
+      "position": 13,
+      "section_id": "DLID-zgqk7b1h55he"
     },
     {
-      "content_hash": "d13ea7218435e234af89078d9d9e19b9d472a7cdf01e30d83b46e4dc4b05c44f",
-      "heading": "6.2 update シーケンス",
-      "position": 30,
-      "section_id": "DLID-p34qhvk0s57r"
-    },
-    {
-      "content_hash": "de49882e674782ecd533eac8e778a6ebeb1ece8d8c514dd086e7d8130b4a8fa0",
-      "heading": "9.1 単体テスト",
-      "position": 34,
-      "section_id": "DLID-4tvqnx6kzkmm"
+      "content_hash": "d2c5f98ae78a19aba737b54f0991f3225b48a55860d22584c31f222484f6fc58",
+      "heading": "4.1 呼び出し",
+      "position": 14,
+      "section_id": "DLID-50yw6mv11h2t"
     },
     {
       "content_hash": "e30a589d4e6eebe581324d463d48272cb31f22c4ba2e20134013748ef5332f85",
@@ -290,16 +284,22 @@
       "section_id": "DLID-4rjt23bwyejr"
     },
     {
-      "content_hash": "e8b5767985b150b74418a508e02ae4eb1dea2a3cbd843e15927115ff88d81bfd",
-      "heading": "4.3 応答の扱い",
-      "position": 17,
-      "section_id": "DLID-x2yyy7vdk5y6"
+      "content_hash": "f18047121970405a3543f228d4016ffe37b063d1f19035f54c61a04f1a86441d",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-xmjtkac0qmmj"
     },
     {
-      "content_hash": "eaf48a7f73774760d7ececbb147797b1d1de1be96eb62ea105fde8ce127c36f4",
-      "heading": "DES-057 doc-link 文書検索 wrapper 設計書",
-      "position": 0,
-      "section_id": "DLID-dc3wh98gayjp"
+      "content_hash": "f332c6e97a40e937d3a529293910b58ce413019d945e5b66beb6895080cb8ad5",
+      "heading": "DLID の付与",
+      "position": 25,
+      "section_id": "DLID-7mkyn86tb1j6"
+    },
+    {
+      "content_hash": "fbd4b12b5f5db3f8695e1fc70a2ad31be6258526ab01b6fd66c23297174d4651",
+      "heading": "4.5 出力形式への変換",
+      "position": 20,
+      "section_id": "DLID-hf2cgt2ddzbz"
     }
   ]
 }

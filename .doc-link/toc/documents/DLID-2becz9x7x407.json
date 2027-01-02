@@ -1,33 +1,33 @@
 {
-  "applied_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
-  "content_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
+  "applied_hash": "ec1c6c53bede6824856d2dc64fbf0327deb9df915fbb8635eec4661b95dc6c77",
+  "content_hash": "ec1c6c53bede6824856d2dc64fbf0327deb9df915fbb8635eec4661b95dc6c77",
   "doc_link_id": "DLID-2becz9x7x407",
   "keywords": [
+    "/forge:review",
     "resolve_target.py",
     "analyze_branch_point.py",
-    "レビュー対象",
-    "ベースブランチ",
+    "対象の文",
+    "ベースのブランチ",
     "分岐点",
     "--diff",
     "--branch",
     "--target",
-    ".git_information.yaml",
-    "forge:review"
+    ".git_information.yaml"
   ],
-  "purpose": "/forge:review で何をレビューするかを、レビュアーに伝える日本語の文にする部分の設計を定める",
+  "purpose": "/forge:review で何をレビューするかを、レビュアーに伝える日本語の対象の文にする部分の設計を定める",
   "summary": [
-    "review SKILL、resolve_target.py、analyze_branch_point.py の構成と責務、置き場",
-    "--diff、--branch、--target、指定なしの各場合の対象の文の内容と、文を書く者(script か AI か)",
-    "対象の文は --output に書き出して標準出力にも返し、利用者に示して返事を待たずに始める",
-    "変更が無い、ベースが見つからない、git が失敗した場合のエラーと、.temp/ の変更を数えない扱い",
-    "ベースのブランチは指定を優先し、指定が無ければ分岐点の解析で最も近いブランチを選び、その名前を必ず文に入れる",
-    "resolve_target.py と analyze_branch_point.py のテストの検証内容"
+    "対象はファイルを並べず日本語の文にし、依頼への載せ方は DES-101 に委ねる",
+    "resolve_target.py と analyze_branch_point.py の責務と、review SKILL との関係",
+    "--diff・--branch・--target・指定なしの各指定で、誰がどんな文を書くか",
+    "文は --output と標準出力の target で返し、変更が無い・ベースが無い・git 失敗は終了コード 1 と errors で返す",
+    "ベースのブランチの決め方。指定を優先し、指定が無ければ分岐点の解析の候補から統合先を選び、ベースの名前を必ず文に入れる",
+    "resolve_target.py と analyze_branch_point.py のテスト設計"
   ],
   "tasks": [
-    "/forge:review の対象の指定方法や対象の文を変更する",
-    "resolve_target.py を実装・修正する",
-    "analyze_branch_point.py のベースブランチ判定を確認・修正する",
-    "レビュー対象の決定に関するテストを追加・修正する"
+    "/forge:review の対象の指定と対象の文の生成の実装・修正",
+    "resolve_target.py の実装・テスト",
+    "analyze_branch_point.py によるベースのブランチの決定の実装・テスト",
+    "review SKILL が対象の文を利用者に示してレビューを始める流れの確認"
   ],
   "title": "DES-066 `/forge:review` の対象の決め方 設計書"
 }

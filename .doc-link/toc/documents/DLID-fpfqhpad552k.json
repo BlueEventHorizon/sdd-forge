@@ -1,35 +1,35 @@
 {
-  "applied_hash": "e9c9638bef22dbcdf52e256f9d556bbca540228be7fe6034e9e6636f3f41c64d",
-  "content_hash": "e9c9638bef22dbcdf52e256f9d556bbca540228be7fe6034e9e6636f3f41c64d",
+  "applied_hash": "736d65e04ada730cae20ec7f6136c98161cd9ebfad961d1568854483a3f2fcf8",
+  "content_hash": "736d65e04ada730cae20ec7f6136c98161cd9ebfad961d1568854483a3f2fcf8",
   "doc_link_id": "DLID-fpfqhpad552k",
   "keywords": [
+    "forge:review",
+    "安全ガードレール",
+    "allowlist",
+    "構文検証",
+    "baseline",
     "verify_fix_safety.py",
     "capture_syntax_baseline.py",
-    "allowlist",
-    "baseline",
-    "構文検証",
     "dprint",
     "syntax_unverified",
-    "所見",
-    "レビュー本体",
-    "ロールバック"
+    "所見"
   ],
-  "purpose": "/forge:review のレビュー本体が、採ると決めた所見を直すときの安全境界(逐次適用、allowlist、無関係な変更の禁止、構文検証)と、修正安全検証の仕組みを定める",
+  "purpose": "/forge:review のレビュー本体が、採ると決めた所見を直すときの安全境界を定める",
   "summary": [
-    "修正と安全検証はレビュー本体の責務であり、レビュアーは所見を返すだけで対象を変更しない",
-    "修正前に capture_syntax_baseline.py でフォーマット違反の baseline を取得し、既存違反と新規違反を区別する",
-    "所見を 1 件ずつ適用し、編集ファイルの記録と verify_fix_safety.py による検証を経て、問題があれば直すか自分の編集だけを戻す",
-    "allowlist 逸脱の検出と、dprint、ast.parse、bash -n による拡張子別の構文検証、省略や構文未検証の扱い",
-    "verify_fix_safety.py の出力 JSON の構造と、violations となる条件、逸脱や未検証に対する判断",
-    "レビュー本体、レビュアー、review scripts の責務境界と、script は検出と報告だけを行い書き換えない方針",
-    "test_capture_syntax_baseline.py と test_verify_fix_safety.py のテスト設計"
+    "安全境界は所見単位の逐次適用、所見が指すファイルの allowlist、無関係な変更の禁止、構文検証で構成する",
+    "修正を始める前に capture_syntax_baseline.py でフォーマット違反の baseline を取得し、既存違反と新規違反を区別する",
+    "所見を 1 件ずつ適用して verify_fix_safety.py で検証し、問題があれば直すか自分の編集だけを戻す",
+    "Markdown・JSON・YAML・TOML は dprint、Python は ast.parse、Shell は bash -n で検証し、検査できないものは syntax_unverified に記録する",
+    "検証 script は検出と報告だけを行い、自動ロールバックせず、戻すか維持するかはレビュー本体が判断する",
+    "レビュアーは所見の報告だけを担い、採否の決定・修正の適用と取り消しはレビュー本体が担う",
+    "baseline 取得と安全検証のテスト設計を定める"
   ],
   "tasks": [
-    "/forge:review の所見の修正フローを変更する",
-    "verify_fix_safety.py や capture_syntax_baseline.py を実装・修正する",
-    "修正後の構文検証や allowlist の扱いを確認する",
-    "レビュー本体とレビュアーの責務境界を確認する",
-    "修正安全検証のテストを追加・修正する"
+    "/forge:review の所見を修正する手順の実装・変更",
+    "capture_syntax_baseline.py や verify_fix_safety.py の実装・改修",
+    "修正後の検証結果の判断と構文未検証の報告の扱いの確認",
+    "レビュー本体・レビュアー・review script の責務分担の確認",
+    "修正安全ガードレールのテスト作成"
   ],
   "title": "DES-047 review 本体の修正安全ガードレール設計書"
 }

@@ -1,35 +1,34 @@
 {
-  "applied_hash": "f5bb0efd64a1fda70871d68f8dfd4403c034c161a1303e611c143db6c9336b84",
-  "content_hash": "f5bb0efd64a1fda70871d68f8dfd4403c034c161a1303e611c143db6c9336b84",
+  "applied_hash": "2fcf08593f6ff7d41262e54bef20dccf0dc4367bd4b5a57dfec53386635bba42",
+  "content_hash": "2fcf08593f6ff7d41262e54bef20dccf0dc4367bd4b5a57dfec53386635bba42",
   "doc_link_id": "DLID-6m16v4qqxjf4",
   "keywords": [
-    ".forge.yaml",
+    ".claude/.forge.yaml",
     "プロジェクト設定ファイル",
     "forge_settings.py",
     "SettingsError",
     "YAML サブセット",
     "セクション",
     "前方互換",
-    "既定動作",
     ".doc_structure.yaml",
-    "スキーマの所有"
+    "既定の挙動"
   ],
-  "purpose": "forge の挙動をプロジェクト単位で調整する汎用設定ファイル .claude/.forge.yaml について、配置・構造・読み取り・エラーの扱いという入れ物の規約を定める",
+  "purpose": "forge の挙動をプロジェクト単位で調整する汎用設定ファイル .claude/.forge.yaml の配置・構造・読み取り・エラーの扱いという入れ物の規約を定める",
   "summary": [
-    ".doc_structure.yaml と .version-config.yaml は構造の宣言として独立に維持し、挙動の調整は .claude/.forge.yaml のセクションに追加する",
-    "ファイルは任意の git 管理対象で、機能領域ごとのセクションを持ち、未知のセクションは無視する",
-    "各セクションのスキーマは所有する設計文書が定義し、設定が無い場合の既定の挙動を必ず定義する",
-    "読み取りは forge_settings.py に一元化し、標準ライブラリのみで制約付き YAML サブセットを解析する",
-    "公開 I/F は load と section の 2 つで、返す値の型の変換規則を定める",
-    "ファイル不在は正常、解析不能・読み取り不能・mapping でないセクションは SettingsError とし、値の検証は利用側の責務",
-    "ファイルは手書きで作成し、雛形を生成する setup SKILL は対象外",
-    "forge_settings.py のテスト設計"
+    ".doc_structure.yaml と .version-config.yaml は構造の宣言として維持し、挙動の調整は .claude/.forge.yaml のセクションに追加する",
+    "ファイルは任意で、機能領域ごとのセクションを持ち、未知のセクションは無視する",
+    "各セクションのスキーマと既定の挙動は所有する設計文書が定義し、書式の定義者は 1 文書に限る",
+    "読み取りは plugins/forge/scripts/forge_settings.py に一元化し、公開 I/F は load と section に限る",
+    "標準ライブラリのみの制約付き YAML サブセットパーサと、返す値の型の変換規則を定める",
+    "ファイル不在は正常とし、解析不能・読み取り不能・mapping でないセクションは SettingsError にし、値の検証は利用側の責務とする",
+    "ファイルは手書きで作成し、setup SKILL の提供は対象外とする",
+    "forge_settings.py のテスト設計を定める"
   ],
   "tasks": [
-    ".claude/.forge.yaml に新しいセクションを設計する",
-    "forge_settings.py の実装・修正",
-    "script から forge の設定を読み取る処理の実装",
-    "設定読み取りのエラー処理の設計",
+    ".claude/.forge.yaml に新しいセクションや設定項目を追加する設計",
+    "forge_settings.py の実装・改修",
+    "forge の script から設定値を読み取る実装",
+    "設定ファイルのエラー処理の確認",
     "forge_settings.py のテスト作成"
   ],
   "title": "DES-061 forge プロジェクト設定ファイル設計"

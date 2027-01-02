@@ -23,7 +23,7 @@
 - **実装時** — コードを書く前にプロジェクト固有の実装ルールと関連仕様を収集する。
 - **レビュー時** — レビュアーがプロジェクトのルールと仕様を自分で探して読み、汎用的なベストプラクティスではなくプロジェクトの実際の基準で見る。
 
-forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）を検査し、title の無いリンクに参照先の記録を書く（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
+forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）の書き直しを同じプラグインに実行させる。title の無いリンクに参照先の記録を書き、文書の移動や見出しの改名で古くなったリンク先を直す（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
 
 文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。レビューに使う AI（Claude Code か Codex）の指定は [レビューに使う AI の選び方][review-backend-ja] を参照。
 

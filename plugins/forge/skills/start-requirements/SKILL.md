@@ -6,7 +6,7 @@ description: |
   トリガー: "要件定義", "要件定義書作成", "ソースから要件抽出", "Figma から要件"
 user-invocable: true
 argument-hint: "[feature-name] [--mode interactive|reverse-engineering|from-figma]"
-allowed-tools: Skill
+allowed-tools: Skill, Read, Bash
 ---
 
 # /forge:start-requirements

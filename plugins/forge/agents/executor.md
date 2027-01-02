@@ -66,7 +66,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 | `scope_out`                   | 範囲外の項目の配列。各要素は `item`（項目）・`owner_task_id`（担当タスク）・`reason`（分離されている理由）。ここに挙がった項目には手を付けない            |
 | `required_reading`            | 種別ごとに分けた必読文書（下記）                                                                                                                          |
 | `design_sections`             | このタスクが実現する設計の節の位置の配列（下記）                                                                                                          |
-| `requirement_sections`        | `design_sections` の節が直書き・リンクする要件の節の位置の配列（下記）。無ければ空配列                                                                    |
+| `requirement_sections`        | `design_sections` の節が満たすと宣言した要件の節の位置の配列（下記）。このタスクが満たすべき要件である。無ければ空配列                                    |
+| `referenced_sections`         | `design_sections` の節の本文のリンクが指す、節か文書の位置の配列（下記）。満たす対象ではない。無ければ空配列                                              |
 | `implementation_instructions` | タスク固有の実装の指示                                                                                                                                    |
 | `verification`                | 検証の要否（下記）                                                                                                                                        |
 | `spec_authority`              | 並行状態にある文書（新旧 2 つの仕様が同時に存在し、その文書が新しい側であるもの）のパスの配列。**必ず存在する**。該当が無ければ空配列                     |
@@ -75,6 +76,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 `required_reading` の種別は、`design_docs`（設計書）・`requirement_docs`（要件定義書）・`strategy_doc`（実装戦略書。無ければ `null`）・`rule_docs`（実装ルール）・`reference_code`（参照する既存コード）・`additional`（上のどれにも当たらない文書）である。パスはプロジェクトルート相対である。
 
 `design_sections` と `requirement_sections` の各要素は、節 1 つの位置である。`id`（節の、文書検索の識別子）・`path`（節を持つ文書のパス。`required_reading` のいずれかの種別に含まれる）・`heading`（節の見出し）・`start_line` / `end_line`（1 始まりの行の範囲。`end_line` の行を含む）を持つ。どの記述がこのタスクの根拠かを示すだけであり、範囲だけを読めばよいという意味ではない。文書は全文を読む。
+
+`referenced_sections` の各要素も同じ項目を持つ。文書の全体を指すときは、`heading` が `null` である。`path` は `required_reading` に含まれるとは限らない。全文ではなく、設計を理解するのに要るものを、示された範囲で読む。そこに書かれた要件を、このタスクが満たすべきものとして扱わない。
 
 `verification` は次の 4 つを持つ。
 
@@ -93,7 +96,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 
 ### Step 1: タスクコンテキストを読む
 
-`resolve_task_context.py` でパスを得て、Read する。`task_id`・`description`・`acceptance_criteria`・`scope_in`・`scope_out`・`design_sections`・`requirement_sections`・`implementation_instructions`・`verification`・`spec_authority` を把握する。
+`resolve_task_context.py` でパスを得て、Read する。`task_id`・`description`・`acceptance_criteria`・`scope_in`・`scope_out`・`design_sections`・`requirement_sections`・`referenced_sections`・`implementation_instructions`・`verification`・`spec_authority` を把握する。
 
 ### Step 2: 必読文書を読む
 
@@ -105,6 +108,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/start-implement/scripts/resolve_task_conte
 4. `rule_docs`: 実装ルール・コーディング規約
 5. `reference_code`: 既存の関連コード。量が多いときは、実装に直接関連する部分を優先する
 6. `additional`: 上に分類されない必読文書
+
+`referenced_sections` は、必読文書とは別である。`design_sections` の範囲を理解するのに要るものだけを、示された範囲で読む。
 
 読めない文書があるとき、読まずに進めない。`FAILURE` を返す（`error` に、読めなかった文書と理由を書く）。
 

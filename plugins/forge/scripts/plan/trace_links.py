@@ -3,7 +3,8 @@
 
 `/forge:start-design`・`/forge:start-plan`・`/forge:update-db-specs` が使う。複数のスキルが同じ処理を
 使うため、プラグイン直下の `scripts/plan/` に置く（DES-102「対応の検査」）。文書の置き場と feature の解決、
-結果ファイルの読み込みと検査・後始末の関数は、`/forge:migrate-satisfies` の script も import して使う。
+一覧の書き出し、結果ファイルの読み込みと検査・後始末の関数は、`/forge:migrate-satisfies` と
+`/forge:start-implement` の script も import して使う。
 
 要件と設計の対応は、設計の節が持つ充足の宣言（その節が満たす要件の節の識別子の並び）だけが持つ。
 宣言・見出し・本文の識別子は doc-link が読む。本 CLI は、要件定義書と設計書の本文を読まず、doc-link が
@@ -416,15 +417,18 @@ def _omissions(requirements, designs, all_designs, plan):
     }
 
 
-def write_documents(project_root, output):
-    """調べる文書のパスの JSON 配列を `output` に書く。"""
+def write_documents(project_root, output, doc_types=(REQUIREMENT, DESIGN)):
+    """宣言された置き場の、`doc_types` の文書のパスの JSON 配列を `output` に書く。"""
     config = load_config(project_root)
     paths = [
-        *documents_of_type(config, project_root, REQUIREMENT),
-        *documents_of_type(config, project_root, DESIGN),
+        path
+        for doc_type in doc_types
+        for path in documents_of_type(config, project_root, doc_type)
     ]
     if not paths:
-        raise TraceError("宣言された置き場に、要件定義書も設計書もありません")
+        raise TraceError(
+            f"宣言された置き場に、調べる文書がありません（種別: {', '.join(doc_types)}）"
+        )
     target = Path(output)
     try:
         target.parent.mkdir(parents=True, exist_ok=True)

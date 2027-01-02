@@ -1,6 +1,6 @@
 # Setting Up doc-link for Document Search
 
-forge's document-search skills (`/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs`), the skill that writes reference titles (`/forge:update-db-links`, also called by the index updates), and the skill that resolves the DLIDs a plan uses to reference design sections and documents (`resolve-db-ids`, called by other skills) use doc-link. doc-link is not part of forge; install it separately.
+forge's document-search skills (`/forge:query-db-rules` / `query-db-specs` / `update-db-rules` / `update-db-specs`) and the skill that rewrites references — adding missing titles and fixing stale link targets — (`/forge:update-db-links`, also called by the index updates) use doc-link. forge's skills also ask doc-link directly for the location (document path and line range) of the DLIDs that plans and search results use to point to documents and sections. doc-link is not part of forge; install it separately.
 
 forge does not choose how doc-link searches (see [Pinning the Search Method to ToC](#pinning-the-search-method-to-toc)), and it has no setting for it.
 

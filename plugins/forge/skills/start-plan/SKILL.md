@@ -91,7 +91,7 @@ Phase 完了後は立ち止まらず次の Phase に自動で進む。不明点�
 
 **検索が失敗した場合、または検索が行われなかった場合**（索引が未整備で、整備が見送られたとき。検索スキルは失敗として返さない）: 後続の Phase へ進まず、その内容を利用者に報告して指示を待つ。0 件は失敗ではなく、正しい結果である。
 
-検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。読むものの DLID を空白区切りで並べ、Skill ツールで `/forge:resolve-db-ids` を `--inline` 付きで 1 回起動し、返った `items` の `path` の `start_line` から `end_line` までを読む（文書 ID は文書の全体、セクション ID はそのセクションの範囲になる）。位置を確かめられなかった DLID は、ファイル名や grep で探して補わず、利用者へ報告する。
+検索は、文書とセクションを DLID（文書 ID・セクション ID）で返す。パスは返らない。読むものの DLID を空白区切りで並べ、Skill ツールで `/doc-link:read-sections --dlids {DLID…} --paths-only` を 1 回呼ぶ。返された `detail_path` のファイルの `items` が示す `path` の `start_line` から `end_line` までを、元の文書で読む（文書 ID は文書の全体、セクション ID はそのセクションの範囲になる）。読み終えたら、`detail_path` のファイルを削除する。`unresolved` が 1 件でもあれば、理由を示して止まる。ファイル名や grep で探して補わない。SKILL を起動できないときは、足りない SKILL の名前（`doc-link:read-sections`）を示し、導入状態の確認を促して止まる。
 
 ### 1.1 要件定義書・設計書の収集
 
@@ -295,7 +295,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/plan/check_strategy_survey.py" \
 **候補 JSON の組み立てと書き込み**:
 
 1. **候補 JSON を組み立てる**: `tasks` だけを持つ object を組み立てる。計画書には frontmatter・予約キーを付与しない（追加 feature の計画書かは、`design_section_ids` が指す設計の節を持つ設計書、または、その設計の節が満たすと宣言した要件の節を持つ要件定義書の、いずれかの `feature_type: temporary-feature` を辿って判定できる）。更新モードでは既存計画書の `tasks` を引き継いで組み立てる。既存タスクの `task_id` は変更せず、新規タスクにのみ上記の採番ルールで新しい ID を割り当てる
-2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/forge:resolve-db-ids` を 1 回起動する。`all_located` が `true` でないときは、`problems` を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。索引が古いときは `/forge:update-db-specs` を実行してからやり直す。解決できない識別子を残したまま書き込まない。返された `path` のファイルを Read し、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
+2. **識別子を確かめる**: 全タスクの `design_section_ids` と `required_documents` の識別子を、重複を除いて空白区切りで並べた引数で、Skill ツールで `/doc-link:read-sections --dlids {識別子…} --paths-only` を 1 回呼ぶ。起動できないとき・失敗したときの扱いは、2.4 と同じである。返された `detail_path` のファイルを Read する。`unresolved` が空でないときは、理由（`message`）を読み、識別子の書き誤りなら候補 JSON を直してこの手順をやり直す。書き誤りでなければ、理由を示して止まる。ファイル名や grep で探して補わず、位置の定まらない識別子を残したまま書き込まない。続けて、`items` の `kind` と `path` で、`design_section_ids` に書いた識別子がすべて節（`kind` が `section`）であり、その `path` が設計書であること、`required_documents` に書いた識別子がすべて文書（`kind` が `document`）であることを確かめる。食い違えば候補 JSON を直してやり直す。確かめ終えたら、そのファイルを削除する
 3. **候補 JSON を一時ファイルへ書く**: `Write` ツールで `.temp/forge/start-plan/plan-${CLAUDE_SESSION_ID}-{feature}.candidate.json` へ書く
 4. **漏れを確かめる**: 要件・設計・計画の対応を、充足の宣言と、候補 JSON の `design_section_ids` から求める。2.4 の手順 1〜3（文書の書き出しと、2 つの照会）をもう一度行い、返された `detail_path` を渡す。
 

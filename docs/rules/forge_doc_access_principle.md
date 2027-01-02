@@ -32,19 +32,18 @@ forge プラグインの**開発ルール**。forge 内部 (SKILL / agent / scri
 
 ## 文書検索 backend の必須の wrapper [MANDATORY] DLID-mxfwahv3vq7d
 
-経路 B の wrapper は、`query-db-rules`・`query-db-specs`・`update-db-rules`・`update-db-specs`・`update-db-links`・`resolve-db-ids` の 6 スキルと、それらが使う `plugins/forge/scripts/doc_backend/` である。backend は、wrapper が呼び出す外部の文書検索の実装を指す。backend は doc-link の 1 本である。
+経路 B の wrapper は、`query-db-rules`・`query-db-specs`・`update-db-rules`・`update-db-specs`・`update-db-links` の 5 スキルと、それらが使う `plugins/forge/scripts/doc_backend/` である。backend は、wrapper が呼び出す外部の文書検索の実装を指す。backend は doc-link の 1 本である。
 
 wrapper は、文書の置き場（`.doc_structure.yaml`）の解決を隠すためにある。置き場の解決を要する操作は、**必ず wrapper を使う**。
 
-| 操作                                   | 必ず使う wrapper                     |
-| -------------------------------------- | ------------------------------------ |
-| 文書の検索                             | `query-db-rules`・`query-db-specs`   |
-| 識別子の付与と索引の構築               | `update-db-rules`・`update-db-specs` |
-| 参照の検査と、title の無い参照への記入 | `update-db-links`                    |
-| 計画書の識別子の解決と、行の範囲の取得 | `resolve-db-ids`                     |
+| 操作                     | 必ず使う wrapper                     |
+| ------------------------ | ------------------------------------ |
+| 文書の検索               | `query-db-rules`・`query-db-specs`   |
+| 識別子の付与と索引の構築 | `update-db-rules`・`update-db-specs` |
+| 参照の書き直し           | `update-db-links`                    |
 
-- wrapper 以外の SKILL.md・agent・SKILL が読む手順文書は、上の操作のために backend のスキルを直接呼ばない。上の操作を担う backend のスキル（検索・識別子の付与・索引の構築・参照の検査）の名前を書かない。backend の名前が文脈にあると、AI は wrapper を通らずに直接呼び、置き場の解決が静かに抜けるためである
-- 置き場の解決を要しない backend のスキル（識別子の解決・発行など）は、wrapper 以外からも参照し、直接呼んでよい。隠すものが無いからである
+- wrapper 以外の SKILL.md・agent・SKILL が読む手順文書は、上の操作のために backend のスキルを直接呼ばない。上の操作を担う backend のスキル（検索・識別子の付与・索引の構築・参照の書き直し）の名前を書かない。backend の名前が文脈にあると、AI は wrapper を通らずに直接呼び、置き場の解決が静かに抜けるためである
+- 置き場の解決を要しない backend のスキル（識別子から文書のパスと節の行の範囲を求める、充足の宣言を読み書きする、識別子を発行するなど）は、wrapper 以外からも参照し、直接呼んでよい。隠すものが無いからである
 - backend が索引のために文書へ機械的に書き込む値は、この決まりの対象外である。frontmatter の文書 ID のキーと値、見出しの行末の識別子、参照（リファレンスリンクの定義）の title がこれに当たる。配布物の内蔵文書にも書き込まれる。執筆者がこれらを本文で説明するときは「文書検索のための識別子」と書く
 - 文書が backend を説明する場所は、層ごとに次の 1 箇所とする。他の文書は backend の名前を書かず、必要ならその 1 箇所を指す
 

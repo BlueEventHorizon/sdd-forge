@@ -32,9 +32,11 @@
 要求する）。`collected_paths` は RD-01 が集めたパス（土台と補い）で、`required_reading` の
 種別分けの検査にだけ使い、タスクコンテキストへは書かない。`verification` は `tests` と
 `tests_reason` だけを持つ（`build` は計画書の `build_check` から決める）。
-`design_sections`・`requirement_sections` は、RD-01 が返した設計の節・要件の節の位置
+`design_sections`・`requirement_sections`・`referenced_sections` は、RD-01 が返した節の位置
 （`collect_required_reading.py` の同名の値）をそのまま置いたもので、タスクコンテキストへそのまま
-書く。設計の節が直書き・リンクする要件の節が無ければ、`requirement_sections` は空配列である。
+書く。`requirement_sections` は、設計の節が満たすと宣言した要件の節だけである。`referenced_sections` は、
+設計の節の本文のリンクが指す節か文書で、満たす対象ではない。文書の全体を指すものは `heading` が null で
+ある。どちらも、無ければ空配列である。
 
 ## 拒否（書かずに、標準出力の `errors` に自然文で返す）
 
@@ -42,9 +44,10 @@
 - `tests` が `required` 以外で `tests_reason` が空、`required` で理由がある
 - `required_reading` が `RequiredReading` の形でない
 - `collected_paths` のパスが、どの種別にも無い・複数の種別にある
-- `design_sections`・`requirement_sections` の要素の形が不正、またはそのパスが `required_reading` の
-  どの種別にも無い
-- `required_reading` のパスが実在しない
+- `design_sections`・`requirement_sections`・`referenced_sections` の要素の形が不正
+- `design_sections`・`requirement_sections` のパスが `required_reading` のどの種別にも無い
+  （`referenced_sections` には求めない。全文を読む文書ではないためである）
+- `required_reading`・`referenced_sections` のパスが実在しない
 - 並行状態を判定できない文書がある（`requirement_docs` / `design_docs` / `additional`）
 - 計画書・タスク・`build_check` が不正、`task_id` が一致しない、識別値・計画書パスが不正
 
@@ -206,7 +209,11 @@ def _check_required_reading(value, errors):
 
 #: 節の位置（`SectionLocation`）のフィールド
 _SECTION_FIELDS = {"id", "path", "heading", "start_line", "end_line"}
-_SECTION_LISTS = ("design_sections", "requirement_sections")
+#: 節を持つ文書を、全文を読む必読文書に求めるもの
+_READING_SECTION_LISTS = ("design_sections", "requirement_sections")
+#: 設計の節の本文のリンクが指すもの。文書の全体を指すときは、見出しが null である
+_REFERENCED = "referenced_sections"
+_SECTION_LISTS = (*_READING_SECTION_LISTS, _REFERENCED)
 
 
 def _is_line_number(value):
@@ -225,6 +232,8 @@ def _check_sections(name, value, errors):
         if entry_errors:
             continue
         for field in ("id", "path", "heading"):
+            if field == "heading" and name == _REFERENCED and entry[field] is None:
+                continue
             _check_nonempty_string(f"{label}.{field}", entry[field], errors)
         start, end = entry["start_line"], entry["end_line"]
         if not (_is_line_number(start) and _is_line_number(end) and start <= end):
@@ -236,7 +245,7 @@ def _check_sections(name, value, errors):
 def _check_sections_in_reading(candidate_raw, required_reading, errors):
     """節を持つ文書が、`required_reading` のいずれかの種別に入っているか検査する。"""
     paths = {path for _, path in _kind_paths(required_reading)}
-    for name in _SECTION_LISTS:
+    for name in _READING_SECTION_LISTS:
         for index, entry in enumerate(candidate_raw[name]):
             if entry["path"] not in paths:
                 errors.append(
@@ -294,10 +303,11 @@ def _exists(project_root, path):
     return (Path(project_root) / path).exists()
 
 
-def _check_paths_exist(project_root, required_reading, errors):
-    """`required_reading` のパスが実在するか検査する。実在しないパスの集合を返す。"""
+def _check_paths_exist(project_root, required_reading, referenced, errors):
+    """`required_reading` と `referenced` のパスが実在するか検査する。実在しないパスの集合を返す。"""
     missing = []
-    for _, path in _kind_paths(required_reading):
+    paths = [path for _, path in _kind_paths(required_reading)]
+    for path in paths + [entry["path"] for entry in referenced]:
         if path not in missing and not _exists(project_root, path):
             missing.append(path)
     if missing:
@@ -388,7 +398,9 @@ def build_task_context(project_root, plan_path, task_id, candidate_raw):
     reading = candidate_raw["required_reading"]
     _check_classification(reading, candidate_raw["collected_paths"], errors)
     _check_sections_in_reading(candidate_raw, reading, errors)
-    missing = _check_paths_exist(project_root, reading, errors)
+    missing = _check_paths_exist(
+        project_root, reading, candidate_raw[_REFERENCED], errors
+    )
     build = _decide_build(task)
     spec_authority, authority_errors = _resolve_spec_authority(
         project_root, reading, missing
@@ -416,6 +428,7 @@ def build_task_context(project_root, plan_path, task_id, candidate_raw):
             },
             "design_sections": candidate_raw["design_sections"],
             "requirement_sections": candidate_raw["requirement_sections"],
+            "referenced_sections": candidate_raw[_REFERENCED],
             "implementation_instructions": candidate_raw["implementation_instructions"],
             "verification": verification,
             "spec_authority": spec_authority,

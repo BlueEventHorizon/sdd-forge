@@ -16,7 +16,7 @@ agenda 機構は、CLI で渡された議題項目の**記録・状態遷移判�
 
 ## 2. アーキテクチャ概要 DLID-t0rx0x4p1spy
 
-<!-- satisfies: DLID-w1fwjdysx0yb(907b81) -->
+<!-- satisfies: DLID-w1fwjdysx0yb(ccf1da) -->
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ flowchart TB
 
 ### 3.2 クラス図 DLID-c9ves6s5g96q
 
-<!-- satisfies: DLID-w1fwjdysx0yb(907b81) -->
+<!-- satisfies: DLID-w1fwjdysx0yb(ccf1da) -->
 
 ```mermaid
 classDiagram
@@ -174,7 +174,7 @@ classDiagram
 
 ### 状態の表現（独立した状態語彙を持たない） DLID-dqgzt9xagwxw
 
-<!-- satisfies: DLID-anc8xcrd30b5(01c72b) DLID-w1fwjdysx0yb(907b81) -->
+<!-- satisfies: DLID-anc8xcrd30b5(01c72b) DLID-w1fwjdysx0yb(ccf1da) -->
 
 `status` フィールド・`config.status_vocabulary`/`terminal_statuses`/`active_statuses`は持たない。項目の状態は次の構造的事実だけで表す。
 
@@ -270,7 +270,7 @@ python3 agenda_wrapper.py --origin review finish
 
 ### 6.1 `record`のセマンティクス（1 回 1 値） DLID-vfmbeh1t5xvj
 
-<!-- satisfies: DLID-0ezzkxkzbdrz(651cb2) DLID-mpxqmkdqyk0g(e854b2) DLID-w1fwjdysx0yb(907b81) -->
+<!-- satisfies: DLID-0ezzkxkzbdrz(651cb2) DLID-mpxqmkdqyk0g(e854b2) DLID-w1fwjdysx0yb(ccf1da) -->
 
 `record` は**1 回の呼び出しで 1 つの値だけ**を受け取る。値の名前を引数で指定し、本文を標準入力から読む。渡された名前だけを既存項目へマージし、渡されなかったキーは変更しない。
 

@@ -12,7 +12,9 @@ doc_link_id: DLID-8s8p9ah1hyry
 
 ### 2.1 HTML の採用理由 DLID-ckyqfkz34eb2
 
-HTML を採用する。項目の一覧と詳細を同じページに置け、アンカーリンク `#item-01` で識別子から項目に直接到達できる（DLID-wfxec5hcjrpq）。
+<!-- satisfies: DLID-wfxec5hcjrpq -->
+
+HTML を採用する。項目の一覧と詳細を同じページに置け、アンカーリンク `#item-01` で識別子から項目に直接到達できる。
 
 ### 2.2 初回表示のトリガー（`open` コマンド） DLID-ybvr5jsha2k0
 
@@ -22,6 +24,8 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 - 初回に開いたタブは §4 の自動追従によって最新状態に追従するため、`record` のたびに開き直す必要はない
 
 ## 3. テンプレートの構造 DLID-gmcgrtf5m2js
+
+<!-- satisfies: DLID-ccxz0c24ryz8 DLID-kr6q98nabe64 DLID-esgfvdc3qqdb -->
 
 出力はアジェンダ表と項目カードからなる。`config.identity` が `review` の場合、本文の見出しは `review`（CSS が接頭ラベルを付ける）、タブのタイトルは `アジェンダ: review` とする。HTML は表示専用であり、状態の保存には使わない。
 
@@ -56,9 +60,9 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 </main>
 ```
 
-- アジェンダ表で項目全体と各項目の状態を示し、同じ提示内のカードで詳細を示す（DLID-ccxz0c24ryz8）
-- `agenda_render.py` は `agenda.json` の内容のみから HTML 文字列を組み立てる。AI が HTML を直接書く経路を持たない（DLID-kr6q98nabe64）
-- 生成元と生成時点を示す注記をヘッダに置く（DLID-esgfvdc3qqdb）
+- アジェンダ表で項目全体と各項目の状態を示し、同じ提示内のカードで詳細を示す
+- `agenda_render.py` は `agenda.json` の内容のみから HTML 文字列を組み立てる。AI が HTML を直接書く経路を持たない
+- 生成元と生成時点を示す注記をヘッダに置く
 - 出力値は `html.escape()` を通す（§6）
 
 ### 3.1 状態表示は背景全面ではなく「ガターのドット 1 点」に集約する DLID-yrbpcez5mcmf
@@ -88,7 +92,9 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 
 ### 3.1b 変更箇所は欄の粒度まで示す DLID-qb5db41da4ex
 
-§3.1 のドットは「**どの項目**が変わったか」を示す。加えて、その項目の「**どの欄**が変わったか」を欄そのものの見た目で示す（DLID-8tpfwph5wzfj）。
+<!-- satisfies: DLID-8tpfwph5wzfj -->
+
+§3.1 のドットは「**どの項目**が変わったか」を示す。加えて、その項目の「**どの欄**が変わったか」を欄そのものの見た目で示す。
 
 - [DES-075 の直前の更新][DLID-2zcdhf2gg9tx] が定める `last_changed_fields` の**フィールド名**を使う。表示層はこの配列が空かどうかだけでなく、中身の名前を見る
 - 名前は入れ子表記に対応させる。`decision.by` が変わったなら「決着」欄（`decision`）が変わったものとして扱う。表示上の 1 欄が記録上の複数フィールドに対応するのは決着欄だけである
@@ -118,7 +124,9 @@ HTML を採用する。項目の一覧と詳細を同じページに置け、ア
 
 ### 3.3 「状態」欄の導出（独立フィールドを持たない） DLID-s0h8dynx7kf8
 
-[DES-075 の状態の表現][DLID-dqgzt9xagwxw] の通り、項目は独立した状態フィールドを持たない。アジェンダ表（`#agenda-summary`）の「状態」欄は、`background`・`essence`・`decision` の記入有無から導出する（DLID-ccxz0c24ryz8）。
+<!-- satisfies: DLID-ccxz0c24ryz8 -->
+
+[DES-075 の状態の表現][DLID-dqgzt9xagwxw] の通り、項目は独立した状態フィールドを持たない。アジェンダ表（`#agenda-summary`）の「状態」欄は、`background`・`essence`・`decision` の記入有無から導出する。
 
 ```mermaid
 stateDiagram-v2

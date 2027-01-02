@@ -6,12 +6,14 @@ doc_link_id: DLID-1vfqj6r96sr4
 
 ## 1. 概要 DLID-d17p2rv2vwvs
 
+<!-- satisfies: DLID-z95x19p40s6p DLID-1t4eyat3jpvp -->
+
 forge の create-\* スキルが使用するコンテキスト収集タスクの仕様を定義する。
 
 コンテキスト収集は 2 種類ある。文書検索は、オーケストレータが `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで直接呼ぶ。既存コードの探索は、各 SKILL.md（またはモード別ワークフロー文書）にインラインで定義した prompt で汎用 agent を Agent ツールで起動し、agent の **return value**（markdown bullet list）を main AI コンテキストに直接保持する。
 
-- 文書検索に Agent を挟まない（DLID-z95x19p40s6p。理由は [DES-010 概要][DLID-8k06jb24sm0m]）
-- 既存コードの探索結果は return value で受け取り、セッションディレクトリ・中間ファイルは使わない（DLID-1t4eyat3jpvp）
+- 文書検索に Agent を挟まない（理由は [DES-010 概要][DLID-8k06jb24sm0m]）
+- 既存コードの探索結果は return value で受け取り、セッションディレクトリ・中間ファイルは使わない
 - 文書検索が失敗したとき、または agent がエラー終了したときは、後続工程へ進まず、利用者に報告して指示を待つ（[DES-010 失敗時の扱い][DLID-ecx9m53ymvs3]）
 
 ---

@@ -17,13 +17,15 @@ doc_link_id: DLID-hme4nqx9d5gs
 
 ### 設計原則 DLID-wgc08vmgm7m3
 
-| 原則                                     | 説明                                                                                                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **低レベルは非破壊・ラッパーが書き戻し** | 低レベル `update_version_files.py` は元ファイルを書き換えず stdout に出力する（DLID-y9z5mmp2wq55）。I/O アダプタが stdout を capture して対象ファイルへ書き戻す |
-| **テキストベース置換**                   | JSON/TOML の AST パースではなくテキスト操作で置換する。フォーマット（インデント・コメント）を保持するため                                                       |
-| **filter による安全な絞り込み**          | 同一ファイル内に複数 target のバージョンが存在する場合、filter で置換対象を限定する                                                                             |
-| **標準ライブラリのみ**                   | 外部依存なし（PyYAML 等不要）                                                                                                                                   |
-| **冪等性**                               | scan_version_targets は同一入力に対して同一出力を返す                                                                                                           |
+<!-- satisfies: DLID-y9z5mmp2wq55 -->
+
+| 原則                                     | 説明                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **低レベルは非破壊・ラッパーが書き戻し** | 低レベル `update_version_files.py` は元ファイルを書き換えず stdout に出力する。I/O アダプタが stdout を capture して対象ファイルへ書き戻す |
+| **テキストベース置換**                   | JSON/TOML の AST パースではなくテキスト操作で置換する。フォーマット（インデント・コメント）を保持するため                                  |
+| **filter による安全な絞り込み**          | 同一ファイル内に複数 target のバージョンが存在する場合、filter で置換対象を限定する                                                        |
+| **標準ライブラリのみ**                   | 外部依存なし（PyYAML 等不要）                                                                                                              |
+| **冪等性**                               | scan_version_targets は同一入力に対して同一出力を返す                                                                                      |
 
 ---
 
@@ -231,7 +233,9 @@ prefix を持たない候補は target を区別しないため、マルチ targ
 
 ### 3.3 update_version_files.py DLID-csq79ek72y16
 
-**責務**: ファイル内のバージョン文字列を置換し、更新後の内容を stdout に出力する。元ファイルは書き換えない（DLID-y9z5mmp2wq55）。
+<!-- satisfies: DLID-y9z5mmp2wq55 -->
+
+**責務**: ファイル内のバージョン文字列を置換し、更新後の内容を stdout に出力する。元ファイルは書き換えない。
 
 > **直接呼び出さない [MANDATORY]**: 本ワークフロー（Step 6）からは本スクリプトを直接呼ばず、必ず対応する **I/O アダプタ** (`update_main_version.py` / `update_required_dependent.py` / `update_optional_dependent.py` / `update_required_filtered.py` / `update_optional_filtered.py`) を経由する。I/O アダプタが stdout を capture して対象ファイルへ書き戻す責務を持つ。本スクリプトを単独で実行した場合、呼び出し側が stdout を必ずファイルへ書き戻す必要がある。
 
@@ -349,7 +353,9 @@ _update_changelog_header(content, old_version, new_version)
 
 ### 4.1 setup-version-config ワークフロー DLID-k0dh70epjye1
 
-プロジェクトのスキャンは script に任せ、スキャン結果から作った設定草案の採否は SKILL が利用者と確認する（DLID-dw219hekkvt3、DLID-n8d8fqs0gzgd）。
+<!-- satisfies: DLID-dw219hekkvt3 DLID-n8d8fqs0gzgd -->
+
+プロジェクトのスキャンは script に任せ、スキャン結果から作った設定草案の採否は SKILL が利用者と確認する。
 
 ```
 Step 1: 既存 .version-config.yaml の確認
@@ -418,6 +424,8 @@ Step 10: git 操作（auto_commit/auto_tag が有効な場合。タグ名は §2
 
 #### Step 5: 変更内容の収集 DLID-w7rxt7pambsd
 
+<!-- satisfies: DLID-n8d8fqs0gzgd -->
+
 前バージョンからのコミット履歴を取得し、CHANGELOG エントリを生成する:
 
 1. **タグ候補の検索**: `tag_format` から前バージョンのタグ名を生成し、§2.4 の 4 形式を `git tag --list` へ渡す。複数が実在する場合は §2.4 の優先順で採る
@@ -425,11 +433,13 @@ Step 10: git 操作（auto_commit/auto_tag が有効な場合。タグ名は §2
 3. **タグが存在しない場合**: CHANGELOG.md の前バージョンエントリ日付から `git log --after="{date}" --pretty=format:"%s" --no-merges`
 4. **いずれもない場合**: `git log --oneline -30 --no-merges` で直近のコミットを取得し、AskUserQuestion で範囲を確認
 
-AI がコミットメッセージを Conventional Commits 形式で分類し、意味のある単位でグループ化して CHANGELOG エントリを生成する（DLID-n8d8fqs0gzgd）。空テンプレート（`-` のみ）は禁止。
+AI がコミットメッセージを Conventional Commits 形式で分類し、意味のある単位でグループ化して CHANGELOG エントリを生成する。空テンプレート（`-` のみ）は禁止。
 
 #### Step 6 の詳細 DLID-pq5y545fa42z
 
-version_file と各 sync_file に対して、下表で一意に決まる **I/O アダプタ** を呼び出す（DLID-1x48xq4bt7ma）。I/O アダプタは内部で `update_version_files.py` を `capture_output` 付きで呼び、成功時 (`rc==0` かつ stdout 非空) に対象ファイルへ書き戻す責務を持つ（DLID-dw219hekkvt3、DLID-n8d8fqs0gzgd）。低レベル `update_version_files.py` は引き続き stdout-only（DLID-y9z5mmp2wq55）で、本ワークフローから直接呼ばない。
+<!-- satisfies: DLID-1x48xq4bt7ma DLID-dw219hekkvt3 DLID-n8d8fqs0gzgd DLID-y9z5mmp2wq55 -->
+
+version_file と各 sync_file に対して、下表で一意に決まる **I/O アダプタ** を呼び出す。I/O アダプタは内部で `update_version_files.py` を `capture_output` 付きで呼び、成功時 (`rc==0` かつ stdout 非空) に対象ファイルへ書き戻す責務を持つ。低レベル `update_version_files.py` は引き続き stdout-onlyで、本ワークフローから直接呼ばない。
 
 | 対象                                   | ラッパー                       | 低レベルへの追加引数             |
 | -------------------------------------- | ------------------------------ | -------------------------------- |

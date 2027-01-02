@@ -29,14 +29,16 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 2.2 責務分担 DLID-vw9r909jdsj7
 
-| 役割                 | 実行場所                                              | 責務                                                                                                                         |
-| -------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| オーケストレータ     | メインコンテキスト                                    | 前提確認、進行管理、ユーザー対話、判断分岐（DLID-z95x19p40s6p）                                                              |
-| 文書検索             | メインコンテキスト（Skill ツール）                    | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する                                       |
-| 既存コード収集 Agent | 汎用 Agent (general-purpose)                          | 既存コードの探索 → return value（markdown リスト）で返却                                                                     |
-| 文書作成             | メインコンテキスト                                    | 収集結果を参照し、ユーザーと対話しながら文書を作成                                                                           |
-| AIレビュー           | `/forge:review --target {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                                                            |
-| 後処理               | メインコンテキスト                                    | レビュー後、`/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内（DLID-cebcwgcfajye） |
+<!-- satisfies: DLID-z95x19p40s6p DLID-cebcwgcfajye -->
+
+| 役割                 | 実行場所                                              | 責務                                                                                                    |
+| -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| オーケストレータ     | メインコンテキスト                                    | 前提確認、進行管理、ユーザー対話、判断分岐                                                              |
+| 文書検索             | メインコンテキスト（Skill ツール）                    | `/forge:query-db-specs` / `/forge:query-db-rules` を直接呼び、仕様書・ルールを特定する                  |
+| 既存コード収集 Agent | 汎用 Agent (general-purpose)                          | 既存コードの探索 → return value（markdown リスト）で返却                                                |
+| 文書作成             | メインコンテキスト                                    | 収集結果を参照し、ユーザーと対話しながら文書を作成                                                      |
+| AIレビュー           | `/forge:review --target {差分ファイル} --auto` に委譲 | レビュー+自動修正（差分のみ対象）                                                                       |
+| 後処理               | メインコンテキスト                                    | レビュー後、`/forge:update-db-specs` による ToC 更新、`/anvil:commit` による commit/push 確認、完了案内 |
 
 > **設計判断**: 文書作成はメインコンテキストで実行する。理由: ユーザーとの対話（AskUserQuestion）が頻繁に発生し、Agent ツールで起動した隔離 context（汎用 Agent・カスタム Agent のいずれも）では対話ができないため。
 
@@ -46,6 +48,8 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 3.1 概要 DLID-8k06jb24sm0m
 
+<!-- satisfies: DLID-z95x19p40s6p -->
+
 3 スキルに共通する「参考文書の収集」処理を標準化する。収集は 2 種類ある。
 
 | 収集                       | 手段                                                                    | 実行場所           |
@@ -53,13 +57,15 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 | 文書検索（仕様書・ルール） | `/forge:query-db-specs` / `/forge:query-db-rules` を Skill ツールで呼ぶ | メインコンテキスト |
 | 既存コードの探索           | 汎用 Agent が `Grep` / `Glob` で探す                                    | 隔離 context       |
 
-文書検索に Agent を挟まない（DLID-z95x19p40s6p）。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである。
+文書検索に Agent を挟まない。検索の途中で利用者への確認（索引の更新など）が要ることがあり、Agent の中からは確認を出せないためである。
 
 どの収集を行うかはスキルごとに異なる（§4）。start-design は、要件定義書を置き場から決定論的に特定するため、検索で集めるのはプロジェクトのルールだけである。
 
 ### 3.2 収集結果の受け渡し DLID-x938ggdm1j1v
 
-create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（関連する文書とセクションを DLID で示す一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（DLID-1t4eyat3jpvp。agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
+<!-- satisfies: DLID-1t4eyat3jpvp -->
+
+create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（関連する文書とセクションを DLID で示す一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
 
 検索結果はパスを持たない。オーケストレータは、読む文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得て、その範囲を読む。関連するかもしれないと返された文書は、オーケストレータが読んで、要るものだけを使う。
 
@@ -74,7 +80,9 @@ return value の形式（例）:
 
 #### インライン prompt による自己完結性の確保 DLID-8hqa0500qbvd
 
-agent への指示は、SKILL.md（またはモード別ワークフロー文書）にインラインで記述した prompt テンプレートで渡す。テンプレートには以下を含め、agent は prompt だけで自己完結して動作する（DLID-svjw8ytshy64）:
+<!-- satisfies: DLID-svjw8ytshy64 -->
+
+agent への指示は、SKILL.md（またはモード別ワークフロー文書）にインラインで記述した prompt テンプレートで渡す。テンプレートには以下を含め、agent は prompt だけで自己完結して動作する:
 
 1. **検索目的**: 解析対象・作業種別を埋め込んだ目的文
 2. **検索手段**: `Grep` / `Glob` の探索手順

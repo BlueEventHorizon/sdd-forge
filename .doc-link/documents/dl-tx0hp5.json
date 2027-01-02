@@ -1,6 +1,6 @@
 {
   "doc_link_id": "dl-tx0hp5",
-  "indexed_hash": "75284bb5862b283701c96b304b25323286726c5e243e275384375fc0ccbb9f47",
+  "indexed_hash": "82c581e8fbcda1ef8fedea09c569e400dec1f9f8257e717670d9e4d0929eb0e5",
   "last_check": {
     "result": "success"
   },
@@ -126,6 +126,12 @@
   ],
   "sections": [
     {
+      "content_hash": "01ac6e0ef88375b3e77cb168932c16ad793406194cfaea43410441a44459435a",
+      "heading": "4. 依頼と結果をファイルで受け渡し、依頼の作成と結果の検査を script に任せる",
+      "position": 16,
+      "section_id": "dl-aqfvw2"
+    },
+    {
       "content_hash": "03d20c91a674861f61d98f7430f56cf174ff7ebc63f7d140de4c8bb02c590c54",
       "heading": "2.4 影響",
       "position": 10,
@@ -150,12 +156,6 @@
       "section_id": "dl-ek64s9"
     },
     {
-      "content_hash": "2663b2833bda8302139739383b7b6bd6420d124d0de1b6ba55fbdb17f15f4b7c",
-      "heading": "4. 依頼と結果をファイルで受け渡し、依頼の作成と結果の検査を script に任せる",
-      "position": 16,
-      "section_id": "dl-aqfvw2"
-    },
-    {
       "content_hash": "3153c4c6eca55577425e1735ec685dc75de8f2ab1ecbe3e48debcba2cffe8334",
       "heading": "2.1 コンテキスト",
       "position": 7,
@@ -168,16 +168,10 @@
       "section_id": "dl-5dmkb9"
     },
     {
-      "content_hash": "5760b6c21461e8f928a0f7499994bba505f7faceb8ce4353e80c038adb478577",
+      "content_hash": "50d6c50f1b26690674962d5505d7c213a4f27be0b54cfe375e098a42744649c9",
       "heading": "4.4 影響",
       "position": 20,
       "section_id": "dl-kfqa8v"
-    },
-    {
-      "content_hash": "579450ac4930a345d8f68ef8a8d71ba4ae030bdb0e89433548e1f4f9f3ba9029",
-      "heading": "4.1 コンテキスト",
-      "position": 17,
-      "section_id": "dl-k0e1bm"
     },
     {
       "content_hash": "59960a48c4ce407442afe18918b226f47b6375393c42f50e3a5a682141ba3a53",
@@ -186,7 +180,7 @@
       "section_id": "dl-q48r5q"
     },
     {
-      "content_hash": "6f081bfe51fb28dc37dd9c5c69b6878efab5e5b198b0817cb0ecff3bb9a3db3a",
+      "content_hash": "67540503b71221e13aaa7378a52ed5f2f3ceb1e5422a1c3c7f06a66f0e1c3b28",
       "heading": "1.2 決定",
       "position": 3,
       "section_id": "dl-1sqpks"
@@ -196,12 +190,6 @@
       "heading": "2. 常駐レビュアーの既定を、別の系統の AI ではなく Claude Code にする",
       "position": 6,
       "section_id": "dl-drdghr"
-    },
-    {
-      "content_hash": "7eb3c980e609d3d89043acae6e58480df2d967c062a2a8ad4e2fd9af98335aa6",
-      "heading": "ADR-100 resident-reviewer の決定記録",
-      "position": 0,
-      "section_id": "dl-v9g8q8"
     },
     {
       "content_hash": "85164f4284ea6edcd15db6d540b93c3a2615074fea857f2b2ffc62dad7320321",
@@ -216,10 +204,22 @@
       "section_id": "dl-xtf31r"
     },
     {
-      "content_hash": "b3960dcac20cb77341594ec5690f470783893611cbb96e8b674e9bc19744dc6f",
+      "content_hash": "bf3fd4d8b07980377041db837b10e1bcf0e9af374cd0a95a9fe205cb123f8f91",
       "heading": "1. レビューを、対象の分割と evaluator をやめて、文脈を保つ単独のレビュアーに任せる",
       "position": 1,
       "section_id": "dl-x4p9v8"
+    },
+    {
+      "content_hash": "cd6735614fe04613678e63e215d03b6242012269025988433288ec8825458954",
+      "heading": "4.1 コンテキスト",
+      "position": 17,
+      "section_id": "dl-k0e1bm"
+    },
+    {
+      "content_hash": "d1c5c05a2f66bb8570b43129435a946b5176ff43ed6c0fe24be60c651ec5c13f",
+      "heading": "ADR-100 resident-reviewer の決定記録",
+      "position": 0,
+      "section_id": "dl-v9g8q8"
     },
     {
       "content_hash": "d5dee80ee2162c460855501ceed5abf9ecac426d17df820aba7b562a148270ec",

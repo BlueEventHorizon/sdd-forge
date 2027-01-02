@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-2becz9x7x407",
-  "indexed_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
+  "indexed_hash": "bfaef02b706fe627df7ea57eef7614d6a7f949a19ef66baa3fad19269a93ef23",
   "last_check": {
     "result": "success"
   },
@@ -22,28 +22,16 @@
   ],
   "sections": [
     {
-      "content_hash": "11c5daad6c7b3b0e0f9831f4ba573ebb3668d56a1bc2f161e067dfb7457688d0",
-      "heading": "DES-066 `/forge:review` の対象の決め方 設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
-    },
-    {
       "content_hash": "339e6b14b40ed602478e2cb183c9a72eb5f8fd15eefd160dbbe7e45ee658003b",
       "heading": "3.1 対象の文を作る [CRITICAL]",
       "position": 4,
       "section_id": "DLID-gqsp73zkpe1s"
     },
     {
-      "content_hash": "595831f933a9007b4c19fe56bcd1ba4da5e3c2acdc6a9086bcd16b5a55451d0b",
+      "content_hash": "6ab31a1c4f798a0f216ab9e01b9f42b32b8d5c1231c0f2ee43b099eaa5d8784e",
       "heading": "3.2 ベースのブランチを決める [CRITICAL]",
       "position": 5,
       "section_id": "DLID-scgn267vyecg"
-    },
-    {
-      "content_hash": "5e5ac640bd1dcf14d564696fe5f91b447e3bfd62d72855e39833913897dcc320",
-      "heading": "3. モジュール設計",
-      "position": 3,
-      "section_id": "DLID-bfqf7jvptv5x"
     },
     {
       "content_hash": "7ae31e09477d2f7a85f8012beb4e5a11947d7032114828b6f2d35499ab0925fd",
@@ -58,10 +46,22 @@
       "section_id": "DLID-9pjrcgdmq9az"
     },
     {
-      "content_hash": "a5a705eabc6aec899ba8d39c68bd8b0bd9d1d3e0dfaf5eac1d65e3c577d54bee",
+      "content_hash": "a22e2d21155eb8431b9ccd4c05bdc6e66b59e8e632a6805016712567e115c1ed",
+      "heading": "3. モジュール設計",
+      "position": 3,
+      "section_id": "DLID-bfqf7jvptv5x"
+    },
+    {
+      "content_hash": "b668e7c99334dbb4a06ee06f3db4ef911c86f137effc7acd36cd3951716dda08",
       "heading": "4. テスト設計",
       "position": 6,
       "section_id": "DLID-6cwf3ek56baa"
+    },
+    {
+      "content_hash": "cece02568d17adbc373610942cd1e7bfead49cd84ef281013dc8eab7791b6fff",
+      "heading": "DES-066 `/forge:review` の対象の決め方 設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
     }
   ]
 }

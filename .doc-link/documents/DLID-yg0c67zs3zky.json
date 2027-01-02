@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-yg0c67zs3zky",
-  "indexed_hash": "9cae1eb56d11e150202f46f67c3f75118dc3951ab3e136598c7e27789264f5a1",
+  "indexed_hash": "e38dcf215a2d4b7d82a591d20d7a8876ec2cb164de4943502d584f21ce39631b",
   "last_check": {
     "result": "success"
   },
@@ -481,12 +481,6 @@
       "section_id": "DLID-9f72b9c2xprr"
     },
     {
-      "content_hash": "32108d6995e4c669b5d4837dc3b6f5c2bca243671fd81f18b19a350a202711ed",
-      "heading": "対象は、日本語の文で伝える [MANDATORY]",
-      "position": 10,
-      "section_id": "DLID-gnajrnjxg8a2"
-    },
-    {
       "content_hash": "3b216399629b6b4c4d82577a70a803ddaf155838b18e43210f9738e354676bf7",
       "heading": "forge 内蔵ルールのフォールバック",
       "position": 17,
@@ -523,10 +517,22 @@
       "section_id": "DLID-xfyh1r4gprc1"
     },
     {
+      "content_hash": "6c112a9eae027b5fc709cca67eccb89ee29595818de9baa4863fd62f502ee6c0",
+      "heading": "対象は、日本語の文で伝える [MANDATORY]",
+      "position": 10,
+      "section_id": "DLID-gnajrnjxg8a2"
+    },
+    {
       "content_hash": "758d5675a38332fa96204bb6d18f99be269b1118a42944273adadad00e532cb5",
       "heading": "3. 適用対象",
       "position": 23,
       "section_id": "DLID-wg15jjn9pgcq"
+    },
+    {
+      "content_hash": "7bf23002f2ee10e8dca99d948b58ca94b48a8b86d0b22c9f3ee690089f5b880b",
+      "heading": "REQ-013 レビューポリシー要件",
+      "position": 0,
+      "section_id": "DLID-g9zybdhxpjnd"
     },
     {
       "content_hash": "9151a7e5955e22460c3df087e82a54bde384b2114dd0339778207fe793d54203",
@@ -565,7 +571,7 @@
       "section_id": "DLID-ah9s3fxqrs21"
     },
     {
-      "content_hash": "d2b72d7d55f369abefffd67ce6bf93ea4b50a4999b692d3877834af931de0dda",
+      "content_hash": "ceb67e52c6c30a98564afac08be2551955f8e4423f4ad8c06ec8e375867e4238",
       "heading": "2. 要件",
       "position": 6,
       "section_id": "DLID-6watdvxznggt"
@@ -575,12 +581,6 @@
       "heading": "文書参照の恒久観点化",
       "position": 16,
       "section_id": "DLID-m83167k8pae9"
-    },
-    {
-      "content_hash": "da8676043ef36966650827db94ca0f30a976c8796e53ae4a384d747e2b292e68",
-      "heading": "REQ-013 レビューポリシー要件",
-      "position": 0,
-      "section_id": "DLID-g9zybdhxpjnd"
     },
     {
       "content_hash": "f0c2ce7478dc3de81bec2e97bee09649446a5bc4b323cbfb9b844427b0d8daaf",

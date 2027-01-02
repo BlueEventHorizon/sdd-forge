@@ -6,7 +6,7 @@ doc_link_id: DLID-d9fpywv4txra
 
 ## 1. 概要 DLID-ydzpz760snsr
 
-<!-- satisfies: DLID-5m3c34j2p6sv -->
+<!-- satisfies: DLID-5m3c34j2p6sv(93a61c) -->
 
 forge は文書検索（ルール・仕様の発見）と索引更新を、外部プラグイン doc-link
 （[BlueEventHorizon/doc-link](https://github.com/BlueEventHorizon/doc-link)）に委譲する。
@@ -21,7 +21,7 @@ doc-link との接し方と各経路の処理は [DES-057][des-057] が所有す
 
 ## 2. スキル一覧 DLID-pjt0tkpp21dn
 
-<!-- satisfies: DLID-7h6e81ef5108 DLID-n8d8fqs0gzgd DLID-hs0258njy1sb -->
+<!-- satisfies: DLID-7h6e81ef5108(596df0) DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) dl-yyhwf3(199b12) dl-s4ksjn(596571) -->
 
 文書検索・索引更新・参照の保守・識別子の解決を行う入口を次に示す。
 
@@ -50,7 +50,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 引数 DLID-pp87841fj7g2
 
-<!-- satisfies: DLID-0s750xdjzg2m -->
+<!-- satisfies: DLID-0s750xdjzg2m(ba426d) -->
 
 | 引数     | 必須 | 説明                             |
 | -------- | ---- | -------------------------------- |
@@ -60,7 +60,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 実行フロー DLID-zz92w9m4ase9
 
-<!-- satisfies: DLID-3twb17qrx0h3 DLID-0s750xdjzg2m DLID-dwmqgeyz4y0s DLID-7h6e81ef5108 -->
+<!-- satisfies: DLID-3twb17qrx0h3(da882d) DLID-0s750xdjzg2m(ba426d) DLID-dwmqgeyz4y0s(903b27) DLID-7h6e81ef5108(596df0) -->
 
 1. `doc-link:query-docs` を 1 回呼ぶ。検索基盤の選択、索引の鮮度の検査、古いときの再構築の確認は、
    doc-link が行う（[DES-057 呼び出し][DLID-50yw6mv11h2t]〜[応答の扱い][DLID-x2yyy7vdk5y6]）。
@@ -73,7 +73,7 @@ create-requirements-from-plan-mode 等）から `Skill` ツール経由で呼ば
 
 ### 出力契約 DLID-hd1qxqjh75zb
 
-<!-- satisfies: DLID-0s750xdjzg2m DLID-n8d8fqs0gzgd -->
+<!-- satisfies: DLID-0s750xdjzg2m(ba426d) DLID-n8d8fqs0gzgd(d35862) -->
 
 応答の先頭は `Related documents:` 形式の一覧である。文書ごとに、文書 ID・関連の強さ・関連理由と、関連するセクションのセクション ID・見出しを持つ。文書のパスは持たない。この形式は script が構築し、
 SKILL は自分で組み立てない。
@@ -82,6 +82,8 @@ SKILL は自分で組み立てない。
 呼び出し側は、読みたい文書 ID・セクション ID を `/forge:resolve-db-ids` に渡して、読む時点の文書のパスと行の範囲を得る。SKILL は、関連の強さでもセクションの有無でも絞らない。
 
 ### SKILL 契約 [MANDATORY] DLID-t4aqg7pynjpc
+
+<!-- satisfies: DLID-0s750xdjzg2m(ba426d) -->
 
 `/forge:query-db-rules` / `/forge:query-db-specs` は **継承型検索 SKILL**
 （[Claude Code 作成方針][authoring-policy]「SKILL 実行モデル」に従い、`context: fork` を指定しない）。
@@ -98,7 +100,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 ### 実行フロー DLID-96j4qec7pz12
 
-<!-- satisfies: DLID-0yq52qcna3hd DLID-0ahk58mz1602 dl-s4ksjn -->
+<!-- satisfies: DLID-0yq52qcna3hd(68c955) DLID-0ahk58mz1602(d44dce) dl-s4ksjn(596571) -->
 
 本節の索引更新 2 スキルは引数を受け付けない。
 
@@ -111,7 +113,7 @@ grep による代替検索は行わない）。書き込み・コミット・自
 
 ### desired-state DLID-gxf4s9c3mwx4
 
-<!-- satisfies: DLID-ahpj1cfwhn6g -->
+<!-- satisfies: DLID-ahpj1cfwhn6g(43e5b1) -->
 
 対象集合の正は `.doc_structure.yaml` である。渡した対象指定が当該の索引の完全な desired state であり、
 含まれないパスは索引から切り離される。
@@ -119,6 +121,8 @@ grep による代替検索は行わない）。書き込み・コミット・自
 ---
 
 ## 5. 前提 DLID-ygc32kzymb13
+
+<!-- satisfies: DLID-9zjt80f1secs(a003c4) -->
 
 - doc-link の SKILL を起動できること。可用性はバージョンではなく、起動できるかで判定する
   （[DES-057 可用性の判定][DLID-yq768xtzc2j6]・[REQ-014][req-014] 前提条件）。起動できないときは失敗する。

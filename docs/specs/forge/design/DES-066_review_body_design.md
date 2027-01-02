@@ -28,7 +28,7 @@ flowchart LR
 
 ### 3.1 対象の文を作る [CRITICAL] DLID-gqsp73zkpe1s
 
-<!-- satisfies: DLID-vqtmmp15h1py DLID-gnajrnjxg8a2 -->
+<!-- satisfies: DLID-vqtmmp15h1py(fbb915) DLID-gnajrnjxg8a2(6c112a) DLID-fktvvgbgsrcx(9aeffa) -->
 
 対象は、日本語の文にする。ファイルは並べない。
 
@@ -50,7 +50,7 @@ resolve_target.py --project-root <パス> --output <パス> [--diff | --branch [
 
 ### 3.2 ベースのブランチを決める [CRITICAL] DLID-scgn267vyecg
 
-<!-- satisfies: DLID-gnajrnjxg8a2 -->
+<!-- satisfies: DLID-gnajrnjxg8a2(6c112a) -->
 
 ベースは、指定があればそれを使う。ローカルに無ければ `origin` のものを使い、どちらにも無ければエラーにする。別のブランチに替えない。
 

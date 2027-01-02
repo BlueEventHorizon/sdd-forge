@@ -6,7 +6,7 @@ doc_link_id: DLID-1vfqj6r96sr4
 
 ## 1. 概要 DLID-d17p2rv2vwvs
 
-<!-- satisfies: DLID-z95x19p40s6p DLID-1t4eyat3jpvp -->
+<!-- satisfies: DLID-z95x19p40s6p(054c07) DLID-1t4eyat3jpvp(5026d7) -->
 
 forge の create-\* スキルが使用するコンテキスト収集タスクの仕様を定義する。
 
@@ -19,6 +19,8 @@ forge の create-\* スキルが使用するコンテキスト収集タスクの
 ---
 
 ## 2. タスク一覧 DLID-jh3wrycz00ap
+
+<!-- satisfies: DLID-z95x19p40s6p(054c07) DLID-1t4eyat3jpvp(5026d7) -->
 
 コンテキスト収集のタスクは以下の 3 種類:
 

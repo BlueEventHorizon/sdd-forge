@@ -36,6 +36,8 @@ Agent A と Agent B が同時に同一ファイルを更新すると、最後に
 
 ### 3.0 適用範囲 DLID-gh3xbgge1agm
 
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
+
 本契約が規定するのは**並列 agent の結果を orchestrator へ受け渡す経路**である。
 
 書き込み系 agent（start-implement の executor agent 等）が**担当範囲の成果物を編集すること自体は本契約の対象ではない**。その安全性は、担当範囲の分離・対象を絞った起動・指摘と無関係なリファクタリングの禁止・構文検証が担う（[Claude Code 作成ガイド][authoring-guide]「カスタム Agent」）。分離の方法は、当該スキルの要件が定める（[REQ-001 並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）。並列起動する場合も、担当範囲が分離されていれば複数 agent が同一リソースを触らないため、§2.1 の競合は成立しない。
@@ -44,7 +46,7 @@ Agent A と Agent B が同時に同一ファイルを更新すると、最後に
 
 ### 3.1 基本原則 DLID-vqfns5n02w3z
 
-<!-- satisfies: DLID-1t4eyat3jpvp -->
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 **agent は結果の受け渡しに共有リソースを使わない。結果は Agent ツールの return value として orchestrator へ返す。**
 
@@ -63,7 +65,7 @@ orchestrator
 
 ### 3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY] DLID-cbgtsrsztgb8
 
-<!-- satisfies: DLID-1t4eyat3jpvp -->
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 agent の結果を orchestrator へ渡すための**中間ファイル・セッションディレクトリを作らない**。
 
@@ -74,6 +76,8 @@ agent の結果を orchestrator へ渡すための**中間ファイル・セッ�
 
 ### 3.3 agent の責務 DLID-6hcgvv2gh3x1
 
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
+
 | 責務                       | 説明                                                 |
 | -------------------------- | ---------------------------------------------------- |
 | 結果を return value で返す | 結果の受け渡しに共有リソースも中間ファイルも使わない |
@@ -82,7 +86,7 @@ agent の結果を orchestrator へ渡すための**中間ファイル・セッ�
 
 ### 3.4 orchestrator の責務 DLID-t76fgnjg74rc
 
-<!-- satisfies: DLID-1t4eyat3jpvp -->
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 | 責務                  | 説明                                                                                                                                                 |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -29,7 +29,7 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 2.2 責務分担 DLID-vw9r909jdsj7
 
-<!-- satisfies: DLID-z95x19p40s6p DLID-cebcwgcfajye -->
+<!-- satisfies: DLID-z95x19p40s6p(054c07) DLID-cebcwgcfajye(c931e2) -->
 
 | 役割                 | 実行場所                                              | 責務                                                                                                    |
 | -------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 3.1 概要 DLID-8k06jb24sm0m
 
-<!-- satisfies: DLID-z95x19p40s6p -->
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
 
 3 スキルに共通する「参考文書の収集」処理を標準化する。収集は 2 種類ある。
 
@@ -63,7 +63,7 @@ start-design / start-plan / start-requirements の 3 スキルは、review ス�
 
 ### 3.2 収集結果の受け渡し DLID-x938ggdm1j1v
 
-<!-- satisfies: DLID-1t4eyat3jpvp -->
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 create-* スキルは**セッションディレクトリを使用しない**。文書検索の結果は検索スキルの出力（関連する文書とセクションを DLID で示す一覧）として、既存コード収集 agent の結果は **return value**（markdown bullet list）として、オーケストレータが main AI コンテキストに直接保持する（agent の return value は [DES-022][des-022] 並列 agent 出力契約に従う）。
 
@@ -80,7 +80,7 @@ return value の形式（例）:
 
 #### インライン prompt による自己完結性の確保 DLID-8hqa0500qbvd
 
-<!-- satisfies: DLID-svjw8ytshy64 -->
+<!-- satisfies: DLID-svjw8ytshy64(8d0e5f) -->
 
 agent への指示は、SKILL.md（またはモード別ワークフロー文書）にインラインで記述した prompt テンプレートで渡す。テンプレートには以下を含め、agent は prompt だけで自己完結して動作する:
 
@@ -89,6 +89,8 @@ agent への指示は、SKILL.md（またはモード別ワークフロー文書
 3. **出力契約**: return value の markdown 形式（見出し + bullet list、件数上限）
 
 ### 3.4 収集の順序と統合 DLID-qttrvs40e53e
+
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 ```mermaid
 sequenceDiagram
@@ -153,6 +155,8 @@ sequenceDiagram
 
 #### 入力の収集 DLID-8q9m48m16szv
 
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
+
 | 入力                 | 必須 | 取得方法                                                                                                        |
 | -------------------- | ---- | --------------------------------------------------------------------------------------------------------------- |
 | 要件定義書           | ○    | 会話の文脈から特定する（agent を使わない）。分からなければ利用者に尋ね、置き場に 1 件も無ければ案内して終了する |
@@ -165,6 +169,8 @@ sequenceDiagram
 ### 4.2 start-plan DLID-7r2d232cbg8r
 
 #### フェーズ構成 DLID-0n5y4yb2nym8
+
+<!-- satisfies: DLID-z95x19p40s6p(054c07) DLID-cebcwgcfajye(c931e2) -->
 
 ```
 事前準備 [MANDATORY]
@@ -201,6 +207,8 @@ Phase 5: AIレビュー [MANDATORY]（--auto モード）
 
 #### コンテキスト収集の適用マトリクス DLID-cmphr8kzpzj3
 
+<!-- satisfies: DLID-cf9v4hahqs5p(79593b) -->
+
 | 収集             | 必須 | 収集内容                                                                                                                       |
 | ---------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------ |
 | 仕様書の検索     | ○    | Phase 1: 要件定義書 + 設計書（対象 Feature）。Phase 2: 関連する既存の仕様書（対象 Feature の文書を除く。実装戦略の策定の入力） |
@@ -214,6 +222,8 @@ Phase 5: AIレビュー [MANDATORY]（--auto モード）
 フェーズ構成は [DES-017][des-017] を正本とする。コンテキスト収集は次のとおり。
 
 #### 既存コード収集 agent の適用マトリクス DLID-a7qcmtpn4jjb
+
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
 
 | agent | interactive | reverse-engineering | from-figma | 収集内容                           |
 | ----- | ----------- | ------------------- | ---------- | ---------------------------------- |
@@ -258,6 +268,8 @@ sequenceDiagram
 ---
 
 ## 6. セッション不使用の設計判断 DLID-jr9egq4jdkb5
+
+<!-- satisfies: DLID-1t4eyat3jpvp(5026d7) -->
 
 create-* スキルは**セッションディレクトリを使用しない**。理由:
 

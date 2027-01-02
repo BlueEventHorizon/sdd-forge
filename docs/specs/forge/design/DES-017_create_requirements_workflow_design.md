@@ -13,6 +13,8 @@ doc_link_id: DLID-vzcznbpypja0
 
 ### 設計方針 DLID-8anaeyyzaqtt
 
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
+
 - **SKILL.md はディスパッチャー**: フィーチャー概念の把握・モード選択・全モード共通の規則（要件定義書を書く直前の決定）・ワークフローへの委譲を担当
 - **ワークフローファイルは自己完結**: 各モードの全手順（コンテキスト収集〜完了処理）を包含
 - **interactive はドラフト駆動**: スキルの起動前の壁打ちで分かっていることを先に要件定義書のドラフトとして書き、議論して仕上げる。事前一括コンテキスト収集を行わず、対話で必要性が判明してから調査する
@@ -85,8 +87,6 @@ flowchart TD
 
 ## 4. SKILL.md（ディスパッチャー）の責務 DLID-e7pgg49m7f7f
 
-<!-- satisfies: DLID-z95x19p40s6p -->
-
 | Step | 内容                                   | 実行者       |
 | ---- | -------------------------------------- | ------------ |
 | 1    | モード選択                             | orchestrator |
@@ -115,7 +115,7 @@ reverse-engineering と from-figma が差分開発かどうかの判定を行わ
 
 ### interactive モード（対話型） DLID-hxa1da4n9evs
 
-<!-- satisfies: DLID-p6k9tmr74b91 -->
+<!-- satisfies: DLID-p6k9tmr74b91(97e738) -->
 
 要件定義書のドラフトを先に書き、ユーザーとの対話で仕上げる。**事前一括コンテキスト収集を行わない**。
 
@@ -142,7 +142,7 @@ reverse-engineering と from-figma が差分開発かどうかの判定を行わ
 
 ### reverse-engineering モード（ソース解析） DLID-6dy52vz8qty2
 
-<!-- satisfies: DLID-z95x19p40s6p -->
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
 
 既存アプリのソースコードから要件を逆算する。**事前にコンテキストを一括収集**する。
 
@@ -155,6 +155,8 @@ reverse-engineering と from-figma が差分開発かどうかの判定を行わ
 | 5     | 品質確認・完了処理                                                   | 完成した要件定義書                             |
 
 ### from-figma モード（Figma 取り込み） DLID-g5t25ywp037n
+
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
 
 Figma MCP 経由でデザインファイルから要件とデザイントークンを作成する。
 
@@ -188,7 +190,7 @@ Figma MCP 経由でデザインファイルから要件とデザイントーク�
 
 ### ワークフローの自己完結性 DLID-ytmg6ewt2ye5
 
-<!-- satisfies: DLID-cebcwgcfajye -->
+<!-- satisfies: DLID-cebcwgcfajye(c931e2) -->
 
 各ワークフローファイルは以下を全て包含する:
 
@@ -203,6 +205,8 @@ Figma MCP 経由でデザインファイルから要件とデザイントーク�
 SKILL.md への参照・戻りは不要。
 
 ### 要件の識別の一貫性 DLID-fas5fps7jrk5
+
+<!-- satisfies: DLID-psw6bs9prnas(c41b2a) -->
 
 要件は、見出しの節の識別子（DLID）で識別する。見出しと識別子の書き方は [requirement_format.md][requirement-format] が定める。
 

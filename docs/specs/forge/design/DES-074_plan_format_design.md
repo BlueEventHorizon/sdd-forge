@@ -12,6 +12,8 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## フォーマット選定理由 DLID-24jey4ez4zdd
 
+<!-- satisfies: DLID-47mx8a943xcd(decc9d) -->
+
 計画書は JSON を使用する。理由:
 
 - タスクID・優先度・依存関係・ステータス等、全てが構造化データ
@@ -25,7 +27,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 追加 feature の計画書（frontmatter を付与しない） DLID-bj51jfdsfh51
 
-<!-- satisfies: DLID-38kgmvzsazpq DLID-p6k9tmr74b91 -->
+<!-- satisfies: DLID-38kgmvzsazpq(cd9682) DLID-p6k9tmr74b91(97e738) -->
 
 計画書には frontmatter を付与しない。差分 feature に属する計画書かどうかは、タスクの `design_section_ids` が指す設計の節を辿り、その節を持つ設計書、またはその節に直書きされた要件の節を持つ要件定義書のいずれかに、`feature_type: temporary-feature` があるかで判定する。
 
@@ -39,7 +41,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## JSON スキーマ DLID-wpnav2v7qbqd
 
-<!-- satisfies: DLID-psw6bs9prnas -->
+<!-- satisfies: DLID-psw6bs9prnas(c41b2a) DLID-8qjc3qxbgw1e(229691) -->
 
 ファイル名: `{feature}_plan.json`
 
@@ -72,7 +74,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ### tasks DLID-90ptpxe2910n
 
-<!-- satisfies: DLID-nm82ax96h21w DLID-150tzdrybmq1 DLID-xbe5cg11v3b0 DLID-kzaq593wnrbw -->
+<!-- satisfies: DLID-nm82ax96h21w(10d50b) DLID-150tzdrybmq1(e465f7) DLID-xbe5cg11v3b0(2246da) DLID-kzaq593wnrbw(841227) DLID-psw6bs9prnas(c41b2a) DLID-8qjc3qxbgw1e(229691) -->
 
 タスクの識別・優先度・依存を `task_id`・`priority`・`depends_on` で表し、進行状態を `status` で表す。タスクグループとビルド確認の時点は `group_id`・`build_check` で表す。設計の節から求められない必読文書とファイルは `required_documents`・`required_files` で指す。
 
@@ -103,6 +105,8 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 優先度の目安 DLID-h1xnfsnj4tvj
 
+<!-- satisfies: DLID-nm82ax96h21w(10d50b) -->
+
 | 範囲  | 意味                                               |
 | ----- | -------------------------------------------------- |
 | 70-99 | 高: コアビジネスロジック・共通基盤・ブロッカー解消 |
@@ -113,7 +117,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ## 漏れの検出 dl-pq6kpx
 
-<!-- satisfies: DLID-psw6bs9prnas -->
+<!-- satisfies: DLID-psw6bs9prnas(c41b2a) -->
 
 `plugins/forge/scripts/plan/trace_links.py` が、feature を単位に節の識別子をたどり、要件・設計・計画の漏れと、要件の無い設計を検出する。`start-design`（要件漏れ・要件の無い設計）と `start-plan`（すべて）が使う。
 
@@ -141,7 +145,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ### frontmatter の解析 DLID-5yq8gcm2pq9m
 
-<!-- satisfies: DLID-p6k9tmr74b91 DLID-en3j2psrybjm -->
+<!-- satisfies: DLID-p6k9tmr74b91(97e738) DLID-en3j2psrybjm(5b6680) -->
 
 文書先頭の YAML frontmatter（`---` で囲まれたブロック）から `feature_type` の値を取り出す。標準ライブラリのみで実装する（PyYAML 禁止）。この解析は複数の SKILL が再利用する汎用処理のため、共有低レベル script（`plugins/forge/scripts/doc_structure/feature_marker.py`）に置く。`/forge:start-implement` は、必読文書とレビューの規範のうち並行状態にある文書を求めるために、`/forge:start-design` は、入力の要件定義書の一時マーカーの有無を判定するために、同じ script を使う。
 
@@ -166,7 +170,7 @@ doc_link_id: DLID-42wh7646hjhq
 
 ### 一時マーカーの書き込み dl-ke96gq
 
-<!-- satisfies: DLID-p6k9tmr74b91 -->
+<!-- satisfies: DLID-p6k9tmr74b91(97e738) -->
 
 並行状態を機械可読にするマーカーは、AI の Edit に任せない。位置・綴り・重複・既存の frontmatter（`doc_link_id` 等）との共存は決定論的に決まるため、共有 script（`plugins/forge/scripts/doc_structure/add_feature_marker.py`）が書く。`/forge:start-requirements`（要件定義書）と `/forge:start-design`（設計書）が、マーカーを付ける箇所でこの script を呼ぶ。
 

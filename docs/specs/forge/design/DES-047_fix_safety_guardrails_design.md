@@ -27,6 +27,8 @@ baseline は既存違反と今回の修正による新規違反を区別する�
 
 ### 2.2 所見単位の逐次適用 DLID-awr5bswac1ry
 
+<!-- satisfies: dl-dwh7nm(885bd3) -->
+
 採ると決めた所見を、次の順で 1 件ずつ処理する。
 
 1. 当該所見の修正だけを適用する
@@ -86,7 +88,7 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
 
 ## 4. 責務境界 DLID-w11w017gh44e
 
-<!-- satisfies: dl-373faf dl-dwh7nm -->
+<!-- satisfies: dl-373faf(e7c80e) -->
 
 レビュー本体が修正を決定・適用し、検証結果を受けて取り消すかを判断する。
 

@@ -11,7 +11,7 @@ doc_link_id: DLID-1585cw3yt8pa
 
 ### 委譲 DLID-97wpyk7t2vmk
 
-<!-- satisfies: DLID-z95x19p40s6p DLID-cf9v4hahqs5p -->
+<!-- satisfies: DLID-z95x19p40s6p(054c07) DLID-cf9v4hahqs5p(79593b) -->
 
 以下の工程を委譲する:
 
@@ -89,7 +89,7 @@ flowchart TD
 
 ### 前提確認フェーズ [MANDATORY] DLID-x1errzwrs1rq
 
-<!-- satisfies: DLID-tadfv5fhkz3d -->
+<!-- satisfies: DLID-tadfv5fhkz3d(c7e9b3) -->
 
 | Step | 内容                                        | 実行者       |
 | ---- | ------------------------------------------- | ------------ |
@@ -104,6 +104,8 @@ flowchart TD
 
 ### Phase 1: コンテキスト収集 [MANDATORY] DLID-hj1350cj4mab
 
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
+
 | 収集対象            | 手段                    | 出力                                   |
 | ------------------- | ----------------------- | -------------------------------------- |
 | 要件定義書 + 設計書 | `/forge:query-db-specs` | 検索結果（仕様書の DLID の一覧）       |
@@ -113,6 +115,8 @@ flowchart TD
 
 ### Phase 2: 文書の読み込み DLID-6haar131n8qv
 
+<!-- satisfies: DLID-z95x19p40s6p(054c07) -->
+
 | Step | 内容                                                                                                                                                                                                                                                                                                                           | 実行者       |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
 | 2.1  | 検索結果の DLID を `/forge:resolve-db-ids` で文書のパスと行の範囲へ解決して読む。仕様書の検索結果 → 当該 feature の要件定義書・設計書は文書 ID で解決し、全文を Read（設計書が無ければ利用者に手動指定してもらう。指定できなければ中止）。計画書ルールの検索結果 → プロジェクト固有ルールを Read                               | orchestrator |
@@ -120,6 +124,8 @@ flowchart TD
 | 2.3  | `/forge:query-db-specs` で、関連する既存の仕様書（追加開発では旧仕様、型を問わず依存・接続する機能の仕様）を検索する。当該 feature の文書は除く。返ったセクションを読み、関連するかもしれないと返された文書は読んで要否を決める。失敗時・検索が行われなかったときは後続へ進まない（[DES-010 失敗時の扱い][DLID-ecx9m53ymvs3]） | orchestrator |
 
 ### Phase 3: 実装戦略の策定 [MANDATORY] DLID-dnrsdv26yzjb
+
+<!-- satisfies: DLID-cf9v4hahqs5p(79593b) -->
 
 | Step | 内容                                                                                                                   | 実行者       |
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | ------------ |
@@ -141,7 +147,7 @@ flowchart TD
 
 ### Phase 4: 計画書の作成・更新 DLID-9gebcqqx39a4
 
-<!-- satisfies: DLID-47mx8a943xcd DLID-8qjc3qxbgw1e DLID-nm82ax96h21w DLID-kzaq593wnrbw dl-z1nadh DLID-scen8h18by0s DLID-0k4wtqqzmj04 DLID-xbe5cg11v3b0 -->
+<!-- satisfies: DLID-47mx8a943xcd(decc9d) DLID-8qjc3qxbgw1e(229691) DLID-nm82ax96h21w(10d50b) DLID-kzaq593wnrbw(841227) dl-z1nadh(603ddd) DLID-scen8h18by0s(45bda9) DLID-0k4wtqqzmj04(f14687) DLID-xbe5cg11v3b0(2246da) DLID-psw6bs9prnas(c41b2a) -->
 
 | Step | 内容                                                                                                                                             |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -174,13 +180,15 @@ flowchart TD
 
 ### Phase 5: AIレビュー DLID-fpja9extqv6d
 
+<!-- satisfies: DLID-cebcwgcfajye(c931e2) -->
+
 | Step | 内容                                                                | 実行者              |
 | ---- | ------------------------------------------------------------------- | ------------------- |
 | 5.1  | `/forge:review --target {作成ファイル} --auto` 実行（差分のみ対象） | review ワークフロー |
 
 ### 完了処理 DLID-xmhexjqw18ha
 
-<!-- satisfies: DLID-cebcwgcfajye -->
+<!-- satisfies: DLID-cebcwgcfajye(c931e2) -->
 
 AI レビューの後、次の順で進める。
 
@@ -195,14 +203,14 @@ AI レビューの後、次の順で進める。
 
 ### タスクは Agent 実行単位で分割 [MANDATORY] DLID-6p5tttv2ejmx
 
-<!-- satisfies: DLID-scen8h18by0s -->
+<!-- satisfies: DLID-scen8h18by0s(45bda9) DLID-xbe5cg11v3b0(2246da) -->
 
 1つのタスクは 1 Agent が単独で実行・完結できる粒度とする。
 タスク完了条件は「ビルド成功（コンパイル通過）」を最低基準とする。ただし、タスクグループの途中のタスクは対象外で、グループの最後のタスクの完了時点で確認する（`build_check` を、途中のタスクは `skip`、最後のタスクは `on_group_complete` とする）。
 
 ### トレーサビリティの確保 DLID-n1z5h3gz1z56
 
-<!-- satisfies: DLID-psw6bs9prnas -->
+<!-- satisfies: DLID-psw6bs9prnas(c41b2a) -->
 
 計画書には対応表を持たせない。各タスクが実現する設計の節を `design_section_ids` で指し、要件と設計の対応は設計書に直書きした要件の節の識別子が持つ。
 

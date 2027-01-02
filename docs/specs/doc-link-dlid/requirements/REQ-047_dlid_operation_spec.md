@@ -32,14 +32,14 @@ forge を使う人が、doc-link の新しい識別子の運用に沿った、�
 
 本書は、次の範囲の現在の仕様である。
 
-| 範囲                                                                                   | 本書での扱い                                               |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [REQ-024 トレーサビリティの保持][DLID-psw6bs9prnas]                                    | 対応の持ち方を変える。4 つの漏れを検出することは変わらない |
-| [REQ-034 の必読文書の集め方][DLID-427vdzxqknre]と[要件の節の渡し方][DLID-7wdbxtr8ge9j] | 満たす要件と、参照する文書を分ける                         |
-| [REQ-014 識別子の解決][dl-yyhwf3]                                                      | 行の範囲も doc-link から得る                               |
-| [REQ-014 参照の title の記入][dl-s4ksjn]と、[REQ-044][dl-9z3tyw]の全体                 | 参照の書き直しを doc-link に任せる                         |
-| [REQ-037][dl-5pcj77]・[REQ-038][dl-yncz43]・[REQ-039][dl-shz0w2]の全体（未実装）       | 「移行と補完」の要件に置き換える                           |
-| [REQ-036][dl-xtpawf] の「要件識別子の記載」と、それを使う語                            | 「充足の宣言」に置き換える                                 |
+| 範囲                                                                                                                                                                | 本書での扱い                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [REQ-024 トレーサビリティの保持][DLID-psw6bs9prnas]                                                                                                                 | 対応の持ち方を変える。4 つの漏れを検出することは変わらない                            |
+| [REQ-034 の必読文書の集め方][DLID-427vdzxqknre]と[要件の節の渡し方][DLID-7wdbxtr8ge9j]                                                                              | 満たす要件と、参照する文書を分ける                                                    |
+| [REQ-014 識別子の解決][dl-yyhwf3]と、[doc-link への一本化][DLID-7h6e81ef5108]・[query の実行][DLID-0s750xdjzg2m]・「wrapper」の定義のうち、識別子の解決に当たる部分 | 行の範囲も doc-link から得る。`resolve-db-ids` を無くし、使う側が doc-link を直接呼ぶ |
+| [REQ-014 参照の title の記入][dl-s4ksjn]と、[REQ-044][dl-9z3tyw]の全体                                                                                              | 参照の書き直しを doc-link に任せる                                                    |
+| [REQ-037][dl-5pcj77]・[REQ-038][dl-yncz43]・[REQ-039][dl-shz0w2]の全体（未実装）                                                                                    | 「移行と補完」の要件に置き換える                                                      |
+| [REQ-036][dl-xtpawf] の「要件識別子の記載」と、それを使う語                                                                                                         | 「充足の宣言」に置き換える                                                            |
 
 ### 対象外<!-- dl-xt9d92 -->
 
@@ -173,6 +173,8 @@ forge が持つのは、文書の置き場と種別の解決、計画書との�
 [DLID-427vdzxqknre]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#任せる前の把握と準備-dlid-427vdzxqknre "560b1c72e543 DLID-427vdzxqknre"
 [DLID-7wdbxtr8ge9j]: ../../start-implement/requirements/REQ-034_start_implement_spec.md#52-タスクコンテキスト-dlid-7wdbxtr8ge9j "aacfc66edeb1 DLID-7wdbxtr8ge9j"
 [dl-yyhwf3]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#識別子の解決-dl-yyhwf3 "199b1240c92d dl-yyhwf3"
+[DLID-7h6e81ef5108]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#doc-link-への一本化-dlid-7h6e81ef5108 "596df0fbcb25 DLID-7h6e81ef5108"
+[DLID-0s750xdjzg2m]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#query-の実行-dlid-0s750xdjzg2m "ba426dc270f7 DLID-0s750xdjzg2m"
 [dl-s4ksjn]: ../../doc-db/requirements/REQ-014_doc_link_search_wrapper_spec.md#参照の-title-の記入-dl-s4ksjn "59657127dc4d dl-s4ksjn"
 [dl-9z3tyw]: ../../use-update-links/requirements/REQ-044_use_update_links_spec.md "bb6c6e5166b1 dl-9z3tyw"
 [dl-5pcj77]: ../../link-requirements/requirements/REQ-037_link_requirements_overview_spec.md "55a157f3d1bc dl-5pcj77"

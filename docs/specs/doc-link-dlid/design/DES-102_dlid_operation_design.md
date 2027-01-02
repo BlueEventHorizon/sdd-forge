@@ -411,6 +411,11 @@ W1・W2 の規範である。配布物の `docs/design_method.md` の「要件�
 
 子を持たない節に限るのは、計画書のタスクが、子を持たない節を単位に設計を受けるためである。親の節に書くと、どのタスクが満たすのかが決まらない。
 
+節を指すだけでは足りない次の 2 つは、本文を書き換える。
+
+- `skills/onboarding/copy_block.md`（利用者の CLAUDE.md へ転記する規範）: 単独で読まれるので、要旨を持つ。「要件の識別子を設計書の本文に直接書く」を、「要件と設計の対応は、設計書の[充足の宣言]だけが持つ。宣言は doc-link で書き、本文に要件の識別子を直接書かない」に改める。連鎖の項目は、要件と設計を[充足の宣言]、設計と計画を計画書の識別子と、分けて書く。転記済みの CLAUDE.md は、`/forge:onboarding` が差分を示し、利用者の承認を得て更新する
+- `docs/document_management_spec.md` の連鎖の節: 同じく、要件と設計の指し方だけを[充足の宣言]に改める。計画書が設計の節を識別子で指す書き方は変えない
+
 `/forge:start-design` は、見出しに識別子を付けた設計書を書いた直後に、書く対応の一覧を 1 つのファイルにして、D1 を 1 回呼ぶ。節ごとには呼ばない。要件の変更に合わせて今ある設計を直したときは、続けて、読んで確かめた今ある対応を D3 に渡す。D1 は、既にある記録を、要件が変わっていても更新しないためである。
 
 ### 設計のレビューの観点<!-- dl-pk87bs -->
@@ -431,18 +436,18 @@ W1・W2 の規範である。配布物の `docs/design_method.md` の「要件�
 
 <!-- satisfies: dl-v1q5s5(c32346) dl-07sr5d(507bab) dl-emr9yw(4cfd0d) -->
 
-| 契約 | 使う SKILL と引数                                                                               |
-| ---- | ----------------------------------------------------------------------------------------------- |
-| D1   | `doc-link:update-satisfies --requests-file`（要素は `section` と `satisfies`）                  |
-| D2   | 同上（要素は `section` と `unconfirmed`）                                                       |
-| D3   | 同上（要素は `section` と `confirm`）                                                           |
-| D4   | `doc-link:check-satisfies --documents-file`                                                     |
-| D5   | `doc-link:list-sections --documents-file`                                                       |
-| D6   | `doc-link:read-sections --dlids` か `--dlids-file`。script に渡すときは `--paths-only` を付ける |
-| D7   | `doc-link:update-links --key` と対象の範囲                                                      |
+| 契約 | 使う SKILL と引数                                                                  |
+| ---- | ---------------------------------------------------------------------------------- |
+| D1   | `doc-link:update-satisfies --requests-file`（要素は `section` と `satisfies`）     |
+| D2   | 同上（要素は `section` と `unconfirmed`）                                          |
+| D3   | 同上（要素は `section` と `confirm`）                                              |
+| D4   | `doc-link:check-satisfies --documents-file`                                        |
+| D5   | `doc-link:list-sections --documents-file`                                          |
+| D6   | `doc-link:read-sections --dlids` か `--dlids-file`。いつも `--paths-only` を付ける |
+| D7   | `doc-link:update-links --key` と対象の範囲                                         |
 
-- D1〜D6 は文書の置き場の解決を要しないので、使う側の SKILL が直接呼ぶ。D7 は置き場の解決を要するので、`update-db-links` だけが呼ぶ。この区別は、wrapper の外での参照を調べる lint にも加える
-- 識別子の位置は D6 が返すので、間に立つ `resolve-db-ids` を置かない。使っている SKILL は D6 を直接呼ぶ。その場で読む主体は、結果ファイルの原文をそのまま読む
+- D1〜D6 は文書の置き場の解決を要しないので、使う側の SKILL が直接呼ぶ。D7 は置き場の解決を要するので、`update-db-links` だけが呼ぶ。この区別は、wrapper の外での参照を調べる lint と、ルール文書 `docs/rules/forge_doc_access_principle.md` の必須の wrapper の一覧にも反映する。一覧からは `resolve-db-ids` を外し、節の位置を求めることは、置き場の解決を要しないので直接呼んでよい操作とする
+- 識別子の位置は D6 が返すので、間に立つ `resolve-db-ids` を置かない。使っている SKILL は D6 を直接呼ぶ。その場で読む主体も、`--paths-only` で位置だけを得て、元の文書の、示された行の範囲を読む。結果ファイルの原文は 1 行の文字列になり、長い文書を分けて読めないためである
 - 位置は節の識別子で定まり、見出しの文字列を使わない。`unresolved` が 1 件でもあれば、理由を示して止まる
 - D1〜D3 は、設計書が索引の範囲にあることを求める。範囲に無いという誤りが返ったら、`/forge:update-db-specs` の実行を促して止まる
 - 必要な機能があるかは、版を調べず、起動できるかどうかで決まる
@@ -488,9 +493,11 @@ AI は、`documents` → D4 → D5 → `report` の順に呼ぶ。D4 と D5 と 
 | 場面                                     | 呼び方             | すること                                                                             |
 | ---------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
 | `/forge:update-db-specs` の最後          | `report --all`     | `reviews` と `migration_required` を利用者に伝える。索引の更新の成否には影響させない |
-| `/forge:start-plan` の、戦略を策定する前 | `report --feature` | `reviews` が空になるまで、先へ進まない                                               |
+| `/forge:start-plan` の、戦略を策定する前 | `report --feature` | `migration_required` と `reviews` がどちらも空になるまで、先へ進まない               |
 
 `update-db-specs` に置くのは、仕様書を変えた後に必ず実行すると定めた操作であり、要件がどの手段で変わっても通るためである。
+
+`migration_required` があれば、対象の設計書と `/forge:migrate-satisfies` を示して止まる。[直書き]が残る設計書では、対応がまだ宣言に無く、`reviews` が空になるので、`reviews` だけでは見落とす。
 
 `start-plan` は、`reviews` の対応ごとに次を行う。
 
@@ -591,10 +598,10 @@ L1・L2 の手段は、移行のスキルの script `migrate_satisfies.py` と�
 
 次の順に行う。漏れの検査の切り替えと移行は、同じリリースに入れる。切り替えだけを先に出すと、移行していない設計書で検査が止まるためである。
 
-1. 設計書 1 件で移行のスキルを最後まで試し、結果を確かめる
-2. `--all` で、すべての設計書を移す
-3. 設計書ごとに補う
-4. 参照の表示名から節番号を除く。対象は 200 か所ほどで、1 度しか行わないので、配布しない使い捨ての script で行い、差分を読んで確かめる
+1. 参照の表示名から節番号を除く。対象は 200 か所ほどで、1 度しか行わないので、配布しない使い捨ての script で行い、差分を読んで確かめる。表示名は節の内容に含まれ、[確認の記録]を付けた後に変えると見直しの対象に戻るので、最初に行う
+2. 設計書 1 件で移行のスキルを最後まで試し、結果を確かめる
+3. `--all` で、すべての設計書を移す
+4. 設計書ごとに補う
 5. `report --all` で、`migration_required` と `reviews` が空で、漏れの候補がすべて片づいていることを確かめる
 
 ### 失敗の扱い<!-- dl-4t3qr2 -->

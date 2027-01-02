@@ -1,11 +1,24 @@
 {
   "doc_link_id": "DLID-zfh5q9h29c8y",
-  "indexed_hash": "4f04d6b3cb0ee5adc9222fc199389373c18273c23cdba4f3c6f3c8137b2bc373",
+  "indexed_hash": "3b7cbb8d7b52dbec6acf6903232426609afcc7cf9b0e404def1af0f6c335a0d2",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/design/DES-018_create_design_workflow_design.md",
   "references": [
+    {
+      "check": {
+        "found_path": "docs/specs/doc-link-dlid/design/DES-102_dlid_operation_design.md",
+        "result": "match",
+        "scope": "docs/specs/doc-link-dlid/design"
+      },
+      "kind": "section",
+      "position": 2,
+      "recorded_path": "../../doc-link-dlid/design/DES-102_dlid_operation_design.md#対応の書き方の規範",
+      "source_section_id": null,
+      "target_doc_id": "dl-a4tw0c",
+      "target_section_id": "dl-3tnbgb"
+    },
     {
       "check": {
         "found_path": "docs/specs/forge/design/DES-010_create_skills_orchestrator_design.md",
@@ -35,16 +48,22 @@
   ],
   "sections": [
     {
-      "content_hash": "04e8ac73027a8586440f939791035ab63e3386bf564332730f63d37a66a93952",
+      "content_hash": "073401041844bb41149af07d39f0de67f0aeebb6413a87f665bbe52cee44d0e9",
+      "heading": "Phase 4: 詳細設計",
+      "position": 8,
+      "section_id": "DLID-skyfbcp2hcf4"
+    },
+    {
+      "content_hash": "272144f7ac47d448a143f82fbcaf90c81f36baf2c10ff428627a88ab90f577d1",
+      "heading": "4. 設計原則",
+      "position": 13,
+      "section_id": "DLID-cpaed3xhcpp7"
+    },
+    {
+      "content_hash": "3224dafa1dc39f8d2107eceed22bdde81554d549b331d6a450d9d3bd55cc549e",
       "heading": "DES-018 forge 設計書作成ワークフロー 設計書",
       "position": 0,
       "section_id": "DLID-p687k8559rm5"
-    },
-    {
-      "content_hash": "0c2abc16b759ff09cab656381a82f7d4b5500b1c73245337ab653bf394a591fb",
-      "heading": "Phase 2: 基本設計（要件だけで）",
-      "position": 6,
-      "section_id": "DLID-m69z230xjq0m"
     },
     {
       "content_hash": "4233bd00f0028a2b4530ecb3853811e0221fd22a60e8a82880f23411875b2d50",
@@ -53,28 +72,22 @@
       "section_id": "DLID-m62s7zaxsvmh"
     },
     {
-      "content_hash": "4493a48da6397773be565c51936a738ec48d50acc8f4b4976cbdc4d965da4fde",
-      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
-      "position": 7,
-      "section_id": "DLID-s04c2xfmj5wg"
+      "content_hash": "43bb9bf1f94ebf27f1105f2bdfbe4a931f5cf026398535c815510b43278edfda",
+      "heading": "Phase 1: 入力の収集",
+      "position": 5,
+      "section_id": "DLID-f0z1e8ngeqnj"
     },
     {
-      "content_hash": "4cf36e43da208b1941a10ea1aa209135637b88aa85ff819aba6826c7d4936677",
-      "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
-      "position": 11,
-      "section_id": "DLID-ja755kw1rp0x"
+      "content_hash": "44e098becffbf57bf4002fa538494b996941fa34b559828eef570f016eaf31a2",
+      "heading": "完了処理",
+      "position": 12,
+      "section_id": "DLID-75bswzd73q1q"
     },
     {
-      "content_hash": "54fe606dbcd8454899410e7cf8a968aef9cc87c0ddb660901b3fc7452e516576",
-      "heading": "3. フェーズ詳細",
-      "position": 3,
-      "section_id": "DLID-9gr40fe33k3q"
-    },
-    {
-      "content_hash": "5992d23f5e259555e3ec7a87e9eb126dc50d1fa100f2a1f311d3c28c70d115f0",
-      "heading": "4. 設計原則",
-      "position": 13,
-      "section_id": "DLID-cpaed3xhcpp7"
+      "content_hash": "50656376f315f9aa1f2b32bbe9c3ac21fb9e94f9d42ca6fea5673cd4715f3a6a",
+      "heading": "要件定義書の全件反映",
+      "position": 16,
+      "section_id": "DLID-g8vxzay95hab"
     },
     {
       "content_hash": "5c5c5bf41ab6b9323bc8d7083b4ff3e9b5a7599aab19885eb9ee725f1887e9de",
@@ -83,10 +96,22 @@
       "section_id": "DLID-ymwb51h4fgs7"
     },
     {
+      "content_hash": "647190f233cae83871fa1f0358c4592eb39fa28338b754e4bb6783649bbe4339",
+      "heading": "3. フェーズ詳細",
+      "position": 3,
+      "section_id": "DLID-9gr40fe33k3q"
+    },
+    {
       "content_hash": "7406cda4c68352e36c02b7e8bea31adba4db05a8174dc21ccc86ccd2eeb63d3f",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-cscqnnsf7aaq"
+    },
+    {
+      "content_hash": "7c54abb4a57806fcd1131b701ea43b1851a32e2939e0748d2872178bd241b9d1",
+      "heading": "Phase 5: 整合性の確認",
+      "position": 9,
+      "section_id": "DLID-15encjhkfnbk"
     },
     {
       "content_hash": "7edd65310f308ecd223f8bc6ee5143d96f27e4b917406541dc9751329f98973b",
@@ -95,22 +120,28 @@
       "section_id": "DLID-8kpc3embk43n"
     },
     {
-      "content_hash": "a9de8fee03f991a4080c809b79427bc8147e0e7bd7362abcfb8439170bc02743",
+      "content_hash": "8cf2cb6b71bae069376c076f46a23466e6edd2ec3e819a143a788575dabb47e3",
+      "heading": "Phase 2: 基本設計（要件だけで）",
+      "position": 6,
+      "section_id": "DLID-m69z230xjq0m"
+    },
+    {
+      "content_hash": "9f074916c3082e701eb2353fc09ce579effcdcc631faf7ac6b5b8e2489c27099",
       "heading": "事前準備 [MANDATORY]",
       "position": 4,
       "section_id": "DLID-pzrr8hvm8rzf"
     },
     {
-      "content_hash": "ae7be14d428d88bfbc86af05b31c11f527890eb156ed7e3643e16e5403fdad64",
-      "heading": "Phase 4: 詳細設計",
-      "position": 8,
-      "section_id": "DLID-skyfbcp2hcf4"
+      "content_hash": "bc54e5dd19b6ae137d7215e0685f6afd1893d7f240d8dff2022b32def0feb201",
+      "heading": "Phase 3: 既存の実装・設計パターンとの照合と再設計",
+      "position": 7,
+      "section_id": "DLID-s04c2xfmj5wg"
     },
     {
-      "content_hash": "b4959dda3ea4328492b70eaa1d4b26cd083fd9d13f7c932962e6cb9812043835",
-      "heading": "要件定義書の全件反映",
-      "position": 16,
-      "section_id": "DLID-g8vxzay95hab"
+      "content_hash": "c20e84dae5a0d29097e69a2d9b280b2d10782304451d1f19739ca3a2c1e48fab",
+      "heading": "要件定義書に無い設計が必要になった場合（全 Phase 共通）",
+      "position": 11,
+      "section_id": "DLID-ja755kw1rp0x"
     },
     {
       "content_hash": "c997d6e436e9d24af2faac5170837b097ed3674b7820ef8a1df935d9743d28ac",
@@ -131,25 +162,7 @@
       "section_id": "DLID-0yks7kkbwzw2"
     },
     {
-      "content_hash": "dd3b1304c7c062ccdcd9e8b94647d31c4fae4159a51047d22a6505a03a072615",
-      "heading": "Phase 1: 入力の収集",
-      "position": 5,
-      "section_id": "DLID-f0z1e8ngeqnj"
-    },
-    {
-      "content_hash": "dee167b6dc7a378535093dd715459750ff18868fac004bc9063eb878ad4c68b6",
-      "heading": "完了処理",
-      "position": 12,
-      "section_id": "DLID-75bswzd73q1q"
-    },
-    {
-      "content_hash": "fe478563a2b049a882c6ff20bb4529323939f9434137248cc04e72a42d448886",
-      "heading": "Phase 5: 整合性の確認",
-      "position": 9,
-      "section_id": "DLID-15encjhkfnbk"
-    },
-    {
-      "content_hash": "ff97b392b4d5a15f766587aeed2a1c1d083867374b319ce245f810473ed439b9",
+      "content_hash": "e614352d407e8d8e6f8439b03e91b79d86f53c5d31672a55f18abff01bdb685a",
       "heading": "Phase 6: AI レビューとユーザーレビュー",
       "position": 10,
       "section_id": "DLID-ne34jaxpqn0q"

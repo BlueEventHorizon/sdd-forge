@@ -1,0 +1,38 @@
+{
+  "applied_hash": "59d7e29c5f3282d07c9f1f3f7a55fc80af834f4e917f014582994a0503e4209d",
+  "content_hash": "59d7e29c5f3282d07c9f1f3f7a55fc80af834f4e917f014582994a0503e4209d",
+  "doc_link_id": "dl-a4tw0c",
+  "keywords": [
+    "充足の宣言",
+    "確認の記録",
+    "未確認の対応",
+    "直書き",
+    "doc-link",
+    "update-satisfies",
+    "check-satisfies",
+    "migrate-satisfies",
+    "漏れの検出",
+    "必読収集"
+  ],
+  "purpose": "要件と設計の対応を充足の宣言だけに持たせ、その読み書きと見出し・リンク・識別子の解釈を doc-link に任せる、新しい文書検索の識別子の運用を設計する",
+  "summary": [
+    "forge は対象文書の決定と、doc-link の結果の突き合わせ・判断を担い、AI が doc-link の SKILL を呼んで結果ファイルを forge の script へ渡す",
+    "節の記述、漏れの調査、タスクの委任、見直し、移行、補完などのシナリオと、異常時に代わりの処理をせず止まる方針",
+    "対応記載係・工程進行係・対応検査係・必読収集係・移行進行係・移行計画係の責務、振る舞いのシーケンス図、共有データ定義、モジュール表",
+    "対応の書き方の規範（子を持たない設計の節に宣言し、子を持たない要件の節を指す）と設計レビューの観点・重大度",
+    "doc-link:update-satisfies・check-satisfies・list-sections・read-sections の呼び出し方と使い分け",
+    "/forge:update-db-specs と /forge:start-plan で見直しを示す場面と、確認の記録の更新または停止の扱い",
+    "移行スキル /forge:migrate-satisfies の手順（直書きを未確認の対応として宣言へ移し、文を直し、抜けや誤りを補う）",
+    "移行の script migrate_satisfies.py の requests・remove 操作、終了コードと失敗の扱い、テストで確かめること"
+  ],
+  "tasks": [
+    "設計書に充足の宣言を書く・直すときの規範の確認",
+    "要件と設計、設計と計画の漏れを調べる処理の実装・変更",
+    "タスクを実装者に任せる際の必読収集の実装・変更",
+    "要件変更後の見直しを促す流れ（update-db-specs・start-plan）の実装・変更",
+    "migrate-satisfies スキルと migrate_satisfies.py の実装・テスト・利用",
+    "doc-link の呼び出し契約と失敗時の扱いの確認",
+    "設計書レビューで要件との対応を確かめる"
+  ],
+  "title": "DES-102 新しい文書検索の識別子の運用 設計書"
+}

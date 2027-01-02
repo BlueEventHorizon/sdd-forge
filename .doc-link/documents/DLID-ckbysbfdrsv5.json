@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-ckbysbfdrsv5",
-  "indexed_hash": "e0cc1659cb8732cbb461ac051fdd2587a238dd41f1393634cb51f1ae1472657a",
+  "indexed_hash": "ee9baa6f432e65a9fc232ff19e8490e7340085e5ed41bdf8c19a626f7c3ae090",
   "last_check": {
     "result": "success"
   },
@@ -73,28 +73,16 @@
       "section_id": "DLID-6dhmmv0s1t7z"
     },
     {
-      "content_hash": "1844d1b949d6986850190c615388bb2ea1d55b42c39ce4fe4119790cea95d8ec",
+      "content_hash": "2b34b7a697dbc621abaa0fc8849942c0d18cf1ee878f6625cf9822ea68daa0fe",
       "heading": "2.6 意図的な重複の設計意図 [MANDATORY]",
       "position": 8,
       "section_id": "DLID-00vbhxbe2q55"
     },
     {
-      "content_hash": "2391ca13be66d522770fd531895810e22c564a174dcf583730733ac6161d280a",
+      "content_hash": "2f874f432b4259d2a6c818af9e1d3154dffd2ab0ea65a798f865d835205b2dce",
       "heading": "2. SKILL ローカル操作入口の型",
       "position": 2,
       "section_id": "DLID-2tjek8814kq6"
-    },
-    {
-      "content_hash": "276d99c218ce2f4d9923ee91d5352dc35db23622b76ef2d231c64bcf4b56412b",
-      "heading": "2.1 固定文脈アダプタ",
-      "position": 3,
-      "section_id": "DLID-cgteh9v523ve"
-    },
-    {
-      "content_hash": "33d447cf345e38d791fe9aa124882ad90d6e5d81a06ff4a5bef57786d3f7e9c2",
-      "heading": "5. SKILL.md 側の記述ルール",
-      "position": 14,
-      "section_id": "DLID-zs2n08bcxy43"
     },
     {
       "content_hash": "4872ec1d8d4fac481a902fdf4dc86ce6eea7e22db023d8e2f52fddcae3b0725a",
@@ -103,7 +91,13 @@
       "section_id": "DLID-1h7bv6sywsb8"
     },
     {
-      "content_hash": "670d6481af83afcc5d5ae36f2178c4c76a1ad551f13bd52cf89301aa0d8da45f",
+      "content_hash": "490c3d15d81f36f5143c4736b6d0bee82bca4d15d61d578c8647c4b13dcf5d5b",
+      "heading": "3. 配置基準",
+      "position": 9,
+      "section_id": "DLID-nv2mw41tdbhm"
+    },
+    {
+      "content_hash": "5e190a61aa4412128d690710b65825a311e6d4ba765b686b069f998ed3638609",
       "heading": "3.1 script の配置",
       "position": 10,
       "section_id": "DLID-4e35kcws6dgt"
@@ -113,6 +107,12 @@
       "heading": "9. 非採用案",
       "position": 25,
       "section_id": "DLID-xq3c5wwxnjnn"
+    },
+    {
+      "content_hash": "768c4f22818a7c78c160ecd1ac6f7cb471133cc0252f9bd46282f20bed0f0b16",
+      "heading": "2.2 操作契約アダプタ",
+      "position": 4,
+      "section_id": "DLID-kkp4fjbdb71x"
     },
     {
       "content_hash": "7e7d80c66dd96020292048c5141b49d3edd8ea36527d885a0eedfa09785fd785",
@@ -151,18 +151,6 @@
       "section_id": "DLID-5aebdxr6kv4h"
     },
     {
-      "content_hash": "9ded9182ba90e4a6c4469c3dedd58d8e3b25287972c7f0b4abf661a08bfdaac5",
-      "heading": "2.2 操作契約アダプタ",
-      "position": 4,
-      "section_id": "DLID-kkp4fjbdb71x"
-    },
-    {
-      "content_hash": "aa4f3c0d7c79bb869e8ed8d6f94c3ae0f6f583fef03d3fd279a6b4c224ca792a",
-      "heading": "3. 配置基準",
-      "position": 9,
-      "section_id": "DLID-nv2mw41tdbhm"
-    },
-    {
       "content_hash": "b0ea646d988c88e187c2e81d557dc9e7ba69860933c1e375f37fab707e1ac086",
       "heading": "6.1 層構造",
       "position": 16,
@@ -193,12 +181,6 @@
       "section_id": "DLID-ak9x6fr0752w"
     },
     {
-      "content_hash": "e000cfc66f1d53f41b1379ad67d3a0606c2b6118a3a18e80132008e08ffc734c",
-      "heading": "DES-024 SKILL.md と script の配置・契約設計",
-      "position": 0,
-      "section_id": "DLID-8apgjbg4ne1q"
-    },
-    {
       "content_hash": "e065af7ab8540b19f52b76d12e856e4bcdf7e015353f2b3ca9c38f4258d38d8d",
       "heading": "7.2 順序付き位相を持つ操作入口",
       "position": 21,
@@ -211,10 +193,28 @@
       "section_id": "DLID-wza8svy73scd"
     },
     {
+      "content_hash": "f32b094f57cdb7e28533ba9db0a226c0ef7140684183139250d0a8928d99b6a2",
+      "heading": "DES-024 SKILL.md と script の配置・契約設計",
+      "position": 0,
+      "section_id": "DLID-8apgjbg4ne1q"
+    },
+    {
+      "content_hash": "f341eaea658c73295aad52fae38cf081cb110ebd6144b6b73116453f6e4511a8",
+      "heading": "5. SKILL.md 側の記述ルール",
+      "position": 14,
+      "section_id": "DLID-zs2n08bcxy43"
+    },
+    {
       "content_hash": "f588bcc8f2ee159293ab14b793363ba0cc98f7cbb147f63f3049bb9e93fa4536",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-q7n29w40cw5f"
+    },
+    {
+      "content_hash": "ffa11da86d043828f8ba8feae0bd57bd9b836cb621124290e2026432b8af38f7",
+      "heading": "2.1 固定文脈アダプタ",
+      "position": 3,
+      "section_id": "DLID-cgteh9v523ve"
     }
   ]
 }

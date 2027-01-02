@@ -105,7 +105,7 @@ Markdown は表現力が高いが、AI によるパースが不確実（テー�
 
 | スキル                                         | オーケストレータ化 | データの受け渡し方法（[並列実行可能な構造とデータの受け渡し][DLID-1t4eyat3jpvp]）                                                       |
 | ---------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| review                                         | 済み               | 依頼と結果を、script が書く JSON のファイルで渡す（[REQ-045 §6.1][dl-bkxb8e]）                                                          |
+| review                                         | 済み               | 依頼と結果を、script が書く JSON のファイルで渡す（[REQ-045 ファイルでの受け渡し][dl-bkxb8e]）                                          |
 | start-design / start-plan / start-requirements | 済み               | 文書検索は query スキルの検索結果（関連する文書とセクションの DLID の一覧）。agent を起動する工程は agent の return value               |
 | start-implement                                | 済み               | タスクコンテキストは識別値で渡し（script が書いた JSON を executor agent が読む）、結果は executor agent が return value の JSON で返す |
 

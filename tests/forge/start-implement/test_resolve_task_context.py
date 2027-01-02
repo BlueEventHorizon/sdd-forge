@@ -91,6 +91,7 @@ class ResolveCase(unittest.TestCase):
             },
             "design_sections": [],
             "requirement_sections": [],
+            "referenced_sections": [],
             "collected_paths": ["docs/des.md", "docs/req.md", "docs/rule.md"],
             "implementation_instructions": SECRET,
             "verification": {"tests": "required", "tests_reason": None},

@@ -18,6 +18,7 @@
   },
   "design_sections": [],
   "requirement_sections": [],
+  "referenced_sections": [],
   "collected_paths": [],
   "implementation_instructions": "<タスク固有の実装指示>",
   "verification": {

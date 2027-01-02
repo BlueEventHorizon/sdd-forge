@@ -1,35 +1,34 @@
 {
-  "applied_hash": "ecfb895640f04a193377791c612df2b509ef4c5dbbe44baeb4601654a3b53b30",
-  "content_hash": "ecfb895640f04a193377791c612df2b509ef4c5dbbe44baeb4601654a3b53b30",
+  "applied_hash": "2148dc9787bec218e2968b47886c5e88962265bd44b10d2e171c91682c8b3f13",
+  "content_hash": "2148dc9787bec218e2968b47886c5e88962265bd44b10d2e171c91682c8b3f13",
   "doc_link_id": "DLID-4zxqtf2m3x6t",
   "keywords": [
     "requirement レビュー基準",
     "要件定義書レビュー",
+    "requirement_principles_spec.md",
+    "spec_design_boundary_spec.md",
     "What/How 境界",
-    "requirement_format",
-    "requirement_principles_spec",
-    "temporary-feature",
+    "feature_type: temporary-feature",
     "doc_status",
-    "重大度カタログ",
+    "矛盾検出",
     "非機能要件",
-    "倒錯パターン"
+    "重大度カタログ"
   ],
-  "purpose": "requirement 種別 (要件定義書) のレビューで照合する委譲先文書、チェック順、指摘の扱いを定め、重大度やグレーゾーンの判断は委譲先の principles に任せるためのレビュー基準。",
+  "purpose": "要件定義書(requirement)レビューで照合する委譲先文書と、読む順序、指摘の扱いを定める。重大度判定とグレーゾーン許容範囲は委譲先の principles 文書に任せ、本文書は判断を持たない。",
   "summary": [
-    "SoT は review_priorities_spec.md であり、本ファイルは判断を持たず、severity は委譲先 principles の重大度カタログから取得する",
-    "P1 の照合先は requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、spec_priorities_spec.md などの内蔵文書と、query-db-rules で解決するプロジェクト固有の規約",
-    "P1 は責務の逸脱、What/How 境界、フォーマットと必須項目、非機能要件カテゴリ網羅性、文書参照と用語の表記を順に照合する",
-    "追加 feature の要件定義書では feature_type: temporary-feature の frontmatter の付与を照合する",
-    "P2 は要件間と関連設計書との相反記述を突き合わせ、追加 feature と doc_status: not_implemented には除外規定がある",
+    "P1 で照合する委譲先文書: requirement_principles_spec.md、spec_design_boundary_spec.md、requirement_format.md、spec_priorities_spec.md、frontmatter_format.md、document_style_guide.md、プロジェクト固有の rules など",
+    "P1 は要件定義書の責務、What/How 境界、フォーマット、非機能要件の網羅性、プロジェクト固有規約の順で照合する",
+    "追加 feature の要件定義書には feature_type: temporary-feature の frontmatter が付与されているかを照合し、他文書への参照の記法と用語の表記も確認する",
+    "P2 は要件間や関連設計書との相反記述を突き合わせる。追加 feature の旧仕様との相反と、doc_status: not_implemented が宣言する未完了の依存先との齟齬は除外する",
     "P3 は構造品質の直接数値化やストーリー先行などの倒錯パターンと、より少ない要件で足りる代替案の有無を Yes/No で判定する",
-    "判定ルールは、規範違反、当たる規定が無い実在の問題、許容範囲内の指摘、判断が難しい指摘の 4 つの扱いを定める"
+    "判定ルール: 規範違反や規定の無い実在の問題は指摘とし、許容範囲内は退け、判断が難しいものは利用者に採否を問う"
   ],
   "tasks": [
-    "要件定義書のレビュー",
-    "要件定義書レビューで照合する委譲先文書と読む順序の確認",
-    "要件定義書レビューの指摘の扱い (直す・退ける・利用者に採否を得る) の判定",
-    "追加 feature の要件定義書の frontmatter と P2 矛盾除外の確認",
-    "doc_status を持つ要件定義書のレビュー"
+    "要件定義書をレビューする",
+    "要件レビューで照合する委譲先文書と読む順序を確認する",
+    "追加 feature の要件定義書の frontmatter と P2 矛盾の除外範囲を確認する",
+    "doc_status を持つ要件定義書の矛盾の扱いを判断する",
+    "要件レビューの指摘を直すか、退けるか、利用者に示すかを判定する"
   ],
   "title": "requirement レビュー基準"
 }

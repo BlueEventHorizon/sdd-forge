@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5ykqs19cdbks",
-  "indexed_hash": "1682df41eccc0c2a48e42939b28342a5bbc4e34cfe1ac6d3bb38ee5f91c537c4",
+  "indexed_hash": "879749d758c4b2f2fcf67aaba904b77a435bcb2239d645fd50a9b30d75321c38",
   "last_check": {
     "result": "success"
   },
@@ -28,12 +28,6 @@
       "section_id": "DLID-6xpqvaspw0tv"
     },
     {
-      "content_hash": "1107e9dc2a175918526feb4b5a2a9fed26c138534ed53e6ef184bc2f7d2c0840",
-      "heading": "4. 原因",
-      "position": 6,
-      "section_id": "DLID-y2v68yz00rhw"
-    },
-    {
       "content_hash": "631c905a8086aaf9a39ff1e5bbb94a7d121aec1279032585c23c1badc6057972",
       "heading": "6. 重大度カタログ",
       "position": 8,
@@ -44,12 +38,6 @@
       "heading": "1. 目的",
       "position": 1,
       "section_id": "DLID-ryzrg0r8bhah"
-    },
-    {
-      "content_hash": "9e7595bf385bd7b61b84adeb5a0a76939879bea8b72f53f97a3d043ff7bcece8",
-      "heading": "エラーの定義・分類・原因",
-      "position": 0,
-      "section_id": "DLID-xgwskmwyrwc8"
     },
     {
       "content_hash": "c5e8f59f025de14d2090a9200979f442f85a79e4f93b2fe017d5deb6e145c6be",
@@ -74,6 +62,18 @@
       "heading": "3.1 回復の手段",
       "position": 5,
       "section_id": "DLID-sj5h69q7936w"
+    },
+    {
+      "content_hash": "dff1542e8dc598ae2f45c305e8957d45ee87bec4b7c5ef2e91e9b703bc7aa554",
+      "heading": "4. 原因",
+      "position": 6,
+      "section_id": "DLID-y2v68yz00rhw"
+    },
+    {
+      "content_hash": "eef84efe2dd88a646fba4d9e6c6b90e00431c8051f44bbbd4c46474a6306d9ae",
+      "heading": "エラーの定義・分類・原因",
+      "position": 0,
+      "section_id": "DLID-xgwskmwyrwc8"
     }
   ]
 }

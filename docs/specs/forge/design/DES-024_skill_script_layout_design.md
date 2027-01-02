@@ -18,7 +18,9 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.1 固定文脈アダプタ DLID-cgteh9v523ve
 
-共有低レベル CLI に必要な SKILL 固有値を束縛する（DLID-n8d8fqs0gzgd、DLID-hs0258njy1sb）。代表例は category `rules` / `specs`、文書種別、SKILL 名である。
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) -->
+
+共有低レベル CLI に必要な SKILL 固有値を束縛する。代表例は category `rules` / `specs`、文書種別、SKILL 名である。
 
 - 固定値を AI から受け取らない
 - 低レベル CLI の配置を SKILL.md へ公開しない
@@ -27,9 +29,11 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.2 操作契約アダプタ DLID-kkp4fjbdb71x
 
-共有低レベル CLI の複数機能から、当該 SKILL が使う操作だけを公開する。低レベル引数を無条件に透過せず、許可する operation と入力の対応を明示する（DLID-hs0258njy1sb）。
+<!-- satisfies: DLID-hs0258njy1sb(e71784) DLID-1x48xq4bt7ma(db92db) -->
 
-同一場面で競合する意味的 operation は別入口へ分ける。同一資源の順序付き位相は、SKILL の現在状態から呼び出しが一意に決まる場合、同じ入口の明示モードとしてよい（DLID-1x48xq4bt7ma）。
+共有低レベル CLI の複数機能から、当該 SKILL が使う操作だけを公開する。低レベル引数を無条件に透過せず、許可する operation と入力の対応を明示する。
+
+同一場面で競合する意味的 operation は別入口へ分ける。同一資源の順序付き位相は、SKILL の現在状態から呼び出しが一意に決まる場合、同じ入口の明示モードとしてよい。
 
 例: `adr_exchange.py open` と `adr_exchange.py check` は同一の ADR の依頼の「公開→判定の取得」という順序付き位相である。各場面の呼び出しは確定済みであり、AI が方針を自由選択する構造ではないため、同じ入口に保つ。
 
@@ -57,6 +61,8 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.5 ラッパー化判断基準 DLID-ntkk973pe0yk
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 **作る**（いずれかを満たす）:
 
 1. SKILL 固有値・固定方針を束縛する
@@ -73,7 +79,9 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 2.6 意図的な重複の設計意図 [MANDATORY] DLID-00vbhxbe2q55
 
-ラッパーの類似性や行数だけを理由に、削除または共有化してはならない。重複しているのは実体ロジックではなく、SKILL ごとに確定した共有 CLI の呼び出し契約である（DLID-hs0258njy1sb）。
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
+ラッパーの類似性や行数だけを理由に、削除または共有化してはならない。重複しているのは実体ロジックではなく、SKILL ごとに確定した共有 CLI の呼び出し契約である。
 
 - **AI の判断領域を減らす**: SKILL.md に固定値を記載しても、自然言語を実行する AI はパス・flag・値を組み立てる必要がある。固定値をローカル入口で束縛し、省略・取り違え・別 SKILL との混同を構造的に除く
 - **SKILL のローカル操作面を保つ**: 各 SKILL は他 SKILL のラッパーや固定値を知らず、自身のディレクトリにある操作入口だけを呼ぶ。ここでいう独立性は低レベル実装の複製ではなく、呼び出し契約の局所性を指す
@@ -88,16 +96,22 @@ SKILL.md はユーザー意図の解釈、進行管理、現在状態に基づ�
 
 ### 3.1 script の配置 DLID-4e35kcws6dgt
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 - **低レベル script**: `plugins/forge/scripts/{domain}/`
-  複数 SKILL が再利用する汎用の実体ロジックを持つ（DLID-hs0258njy1sb）。
+  複数 SKILL が再利用する汎用の実体ロジックを持つ。
 - **SKILL ローカル script**: `plugins/forge/skills/{skill}/scripts/`
   単一 SKILL が所有する操作入口または決定論的な実体ロジックを持つ。共有低レベル script を委譲する場合に限り、本設計のラッパー契約を適用する。
 
 ### 3.2 共有ラッパー層を作らない DLID-5aebdxr6kv4h
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
+
 複数 SKILL から同じ operation を呼びたくなった場合、汎用の実体ロジックは低レベル script の責務である。中間に「共有ラッパー層」を作ると配置判断が複雑化し、二重実装の温床になる。SKILL 固有値を束縛する必要がある場合、各 SKILL はそれぞれローカルな操作入口で委譲する。§2.5 の「作る」基準に該当しない場合のみ、ラッパーなしで低レベルを直接呼ぶ。
 
 ### 3.3 公開契約を安定させる [MANDATORY] DLID-ak9x6fr0752w
+
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
 
 SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / stderr / exit code は公開契約であり、互換性を維持する。
 
@@ -119,15 +133,17 @@ SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / std
 
 ## 5. SKILL.md 側の記述ルール DLID-zs2n08bcxy43
 
-- 各場面で呼び出し全体を一意に確定する（DLID-1x48xq4bt7ma）
-- SKILL 固有値・固定方針を引数として AI に選ばせない（DLID-n8d8fqs0gzgd）
-- 前段結果やユーザー入力として自然に得られる実行時データは、意味が明確になる形式で渡す（DLID-n8d8fqs0gzgd）
-- 同一資源の順序付き位相は、現在状態から一意に決まる明示モードとして記述してよい
-- script が返す進捗・診断情報を利用者へ届ける必要がある場合、必要な field の読み取りと報告を記述してよい（DLID-dw219hekkvt3）
-- 禁止警告は書かない（DLID-vwe1vj63kay7）
-- 同一場面で競合する script / mode / flag 候補を提示しない（DLID-1x48xq4bt7ma）
+<!-- satisfies: DLID-1x48xq4bt7ma(db92db) DLID-n8d8fqs0gzgd(d35862) DLID-dw219hekkvt3(05d652) DLID-vwe1vj63kay7(58d514) DLID-hs0258njy1sb(e71784) -->
 
-継承型 SKILL の `Skill` ツール起動は subprocess ではなく、Python ラッパーから実行する API も無い。この経路では、呼び出し元 SKILL.md 自体がローカル操作入口となる。`key` や category 等の固定値は、外部 SKILL の各起動箇所へ完全なリテラルとして記述し、AI が選ぶ候補や置換対象として示さない。異なる外部 SKILL の起動箇所が同じ固定値を必要とする場合も、それぞれの起動契約を自己完結させる。固定値の重複だけを理由に、実行不能な script ラッパーや共通 dispatcher を設けない（DLID-hs0258njy1sb）。
+- 各場面で呼び出し全体を一意に確定する
+- SKILL 固有値・固定方針を引数として AI に選ばせない
+- 前段結果やユーザー入力として自然に得られる実行時データは、意味が明確になる形式で渡す
+- 同一資源の順序付き位相は、現在状態から一意に決まる明示モードとして記述してよい
+- script が返す進捗・診断情報を利用者へ届ける必要がある場合、必要な field の読み取りと報告を記述してよい
+- 禁止警告は書かない
+- 同一場面で競合する script / mode / flag 候補を提示しない
+
+継承型 SKILL の `Skill` ツール起動は subprocess ではなく、Python ラッパーから実行する API も無い。この経路では、呼び出し元 SKILL.md 自体がローカル操作入口となる。`key` や category 等の固定値は、外部 SKILL の各起動箇所へ完全なリテラルとして記述し、AI が選ぶ候補や置換対象として示さない。異なる外部 SKILL の起動箇所が同じ固定値を必要とする場合も、それぞれの起動契約を自己完結させる。固定値の重複だけを理由に、実行不能な script ラッパーや共通 dispatcher を設けない。
 
 ## 6. モジュール一覧と依存方向 DLID-wza8svy73scd
 
@@ -142,6 +158,8 @@ SKILL.md が呼ぶローカル操作入口の path / 引数仕様 / stdout / std
 | 外部ファイル           | `.doc_structure.yaml` 等                              | 永続状態・設定・成果物                                     |
 
 ### 6.2 依存方向 DLID-a7fnn8q6pm8m
+
+<!-- satisfies: DLID-hs0258njy1sb(e71784) -->
 
 依存は **SKILL.md → SKILL ローカル script → 共有低レベル script → 外部ファイル** の一方向。ローカルラッパー同士の呼び出し・低レベル → ローカル script の逆流・SKILL.md 間の直接参照はいずれも禁止。
 
@@ -161,6 +179,8 @@ flowchart LR
 
 ### 6.3 Yes/No 判定可能な性質 DLID-bzfx52xdyed5
 
+<!-- satisfies: DLID-hs0258njy1sb(e71784) DLID-2zs8fswzav7s(3746dc) -->
+
 - 低レベル script が wrapper / SKILL.md を import していない
 - wrapper が他 skill の wrapper を呼んでいない
 - 共有低レベル CLI の追加引数がローカル操作入口へ自動公開されない
@@ -169,6 +189,8 @@ flowchart LR
 ## 7. 実装テンプレート DLID-6j9q9vrr78nc
 
 ### 7.1 固定文脈アダプタ DLID-4b0r2kmq0v6x
+
+<!-- satisfies: DLID-n8d8fqs0gzgd(d35862) DLID-hs0258njy1sb(e71784) -->
 
 実行時データを受け取らない形を基本テンプレートとする。固定文脈は位置引数に限定せず、低レベル CLI の契約に応じた名前付き引数でよい。
 
@@ -237,6 +259,8 @@ command = [sys.executable, str(LOW_LEVEL), *FIXED_ARGS, args[0]]
 上のテンプレートは低レベルの終了コードを透過する。透過する値域は、このラッパー自身の docstring に宣言する（[script のエラー出力][script-error-output]）。宣言しない場合、透過せず `0` と `1` に畳む。
 
 ### 7.2 順序付き位相を持つ操作入口 DLID-zehbnfj9v155
+
+<!-- satisfies: DLID-1x48xq4bt7ma(db92db) DLID-hs0258njy1sb(e71784) -->
 
 同一資源の位相を 1 つの入口で公開する場合、受理する形式を列挙し、それ以外を拒否する。
 
@@ -309,6 +333,8 @@ stderr 契約 (失敗時のみ stderr 先頭行に付与):
 - 固定文脈以外が同一のラッパーでも、SKILL ごとの束縛契約を別々に検証する
 
 ### 8.1 適合レビューの契機 DLID-6dhmmv0s1t7z
+
+<!-- satisfies: DLID-2zs8fswzav7s(3746dc) -->
 
 次の変更では、本設計への適合レビューを行う:
 

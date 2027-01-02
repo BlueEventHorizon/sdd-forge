@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5c0nw4er6es2",
-  "indexed_hash": "a3c260ad832c70c49020300d18600d67783b9ec68e0ec91518467157d5024a52",
+  "indexed_hash": "9dd4f733bde9d28eb6d226d653e48d838066edd347d6b5e3424d8d7daac17f47",
   "last_check": {
     "result": "success"
   },
@@ -120,6 +120,12 @@
       "heading": "システム的 feature の場合: 探索順を厳守",
       "position": 24,
       "section_id": "DLID-pcsskvz2vnr9"
+    },
+    {
+      "content_hash": "5409302357d7eabb7e3484447122df58ffae36560844c706f9e5194aa26cac33",
+      "heading": "Phase 1: ルール・既存資産の取得",
+      "position": 7,
+      "section_id": "DLID-b77n03b8e93v"
     },
     {
       "content_hash": "635b22ffd867b351fe0c32653e82676137290a9f343742fda3075593bb8f6263",
@@ -248,22 +254,10 @@
       "section_id": "DLID-y3r3w0p2x4xr"
     },
     {
-      "content_hash": "c4b38d7a9c5067c5409e206fbf308bf07d512695798f1595b5bc8f0a44c5ecc3",
-      "heading": "対話型要件定義ワークフロー",
-      "position": 0,
-      "section_id": "DLID-msjbaxge7bb9"
-    },
-    {
       "content_hash": "c8ad2f4a400ec7e1c9ebad80e2efbf8a725035e1243cf45160e8c1b7acf7f736",
       "heading": "Phase 5: 統合・品質確認・完了処理",
       "position": 30,
       "section_id": "DLID-aywafe8zghjm"
-    },
-    {
-      "content_hash": "ca41faef20d6cf3687dfecf701735067c93c08d646aa74a873f2988f4f550fe5",
-      "heading": "Phase 1: ルール・既存資産の取得",
-      "position": 7,
-      "section_id": "DLID-b77n03b8e93v"
     },
     {
       "content_hash": "cd546653178d5fcfbf266dd6d7926273e2389cb19450024596e5d2d3e8ae9cc6",
@@ -294,12 +288,6 @@
       "heading": "5.3 AI レビュー実施",
       "position": 33,
       "section_id": "DLID-gh2xhsyzw9w7"
-    },
-    {
-      "content_hash": "e01740115359f651275b98ac069bf286c180f843110a53a2de5e620297637286",
-      "heading": "1.1 ルール文書の特定（共通）",
-      "position": 8,
-      "section_id": "DLID-xb7et5drwwam"
     },
     {
       "content_hash": "e408f145882046a56dff15c9799f7a45a14e9fecd880d76cad7f776451e2cf58",
@@ -336,6 +324,18 @@
       "heading": "ID 採番",
       "position": 15,
       "section_id": "DLID-m3cf6hs7k9aw"
+    },
+    {
+      "content_hash": "fa6adbd605cb596b1465af844eaee5a455163621676cf7e96f5e078c0407a3b8",
+      "heading": "対話型要件定義ワークフロー",
+      "position": 0,
+      "section_id": "DLID-msjbaxge7bb9"
+    },
+    {
+      "content_hash": "fd21ca399f3e407ceb21ba71fe5fabe4f6a80b565854123a2e729535b9d35f50",
+      "heading": "1.1 ルール文書の特定（共通）",
+      "position": 8,
+      "section_id": "DLID-xb7et5drwwam"
     }
   ]
 }

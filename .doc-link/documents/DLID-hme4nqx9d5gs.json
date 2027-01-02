@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-hme4nqx9d5gs",
-  "indexed_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
+  "indexed_hash": "daf0ee4d781b06d0a782f937ac04c265bcc0421655b9cfe5983569c26a9523a7",
   "last_check": {
     "result": "success"
   },
@@ -8,10 +8,10 @@
   "references": [],
   "sections": [
     {
-      "content_hash": "0a050f75a4f7708a97f6fc04c1e32455f9db0292c88b21e6fe6aa570009efafb",
-      "heading": "DES-023 バージョン管理ワークフロー設計書",
-      "position": 0,
-      "section_id": "DLID-g3n4wfswtwa0"
+      "content_hash": "03ec348d16f7b190f86bb93ceb0e548d924d4f94191f2afa296be49f644914d3",
+      "heading": "3. スクリプト設計",
+      "position": 11,
+      "section_id": "DLID-j1abkjkv93qs"
     },
     {
       "content_hash": "11ceb6d7119922e43698d3767154ddf2cecbd9b5e36ad03d21332b5311815538",
@@ -32,34 +32,28 @@
       "section_id": "DLID-n68xx6m686vp"
     },
     {
+      "content_hash": "2a1caa8d1dff36a59189a868784908150e5a95a487a7372284688fcf7e2bd395",
+      "heading": "4.1 setup-version-config ワークフロー",
+      "position": 23,
+      "section_id": "DLID-k0dh70epjye1"
+    },
+    {
       "content_hash": "2f2f7b540f87dda5cc45a0e82191395ed823b5a31b28ab727423237807dc7aa9",
       "heading": "2.1 全体構造",
       "position": 5,
       "section_id": "DLID-cn4d07dw5yr5"
     },
     {
-      "content_hash": "350ef16824f69b7b336b01a608d39b857c6b0b0b30596f1c745b944f7b462419",
-      "heading": "3. スクリプト設計",
-      "position": 11,
-      "section_id": "DLID-j1abkjkv93qs"
-    },
-    {
-      "content_hash": "35866562d02b46b366da3c05822ac5755b087226109fb6dd7e664486eea9d0fc",
-      "heading": "Step 5: 変更内容の収集",
-      "position": 26,
-      "section_id": "DLID-w7rxt7pambsd"
+      "content_hash": "33e36c6eaede249ab9a14059ea24fd31d81ddbb75dfc6fa8c20d81e92c250712",
+      "heading": "設計原則",
+      "position": 3,
+      "section_id": "DLID-wgc08vmgm7m3"
     },
     {
       "content_hash": "3854c99a82e5a7b3047ddc362823e9d3bc90faa450d23f2b4742cca0fb8be66e",
       "heading": "2.3 changelog",
       "position": 9,
       "section_id": "DLID-t4ea2wg38cp2"
-    },
-    {
-      "content_hash": "3d2a3a629cc18d7e80af0fe82dc9cc94a49ccb16efd52b8abf34e35cefe948b1",
-      "heading": "3.3 update_version_files.py",
-      "position": 15,
-      "section_id": "DLID-csq79ek72y16"
     },
     {
       "content_hash": "3d79132393de9c5af290c90e1d02c1aaa7d3985a93ff3b974741c372f0db07d8",
@@ -74,10 +68,10 @@
       "section_id": "DLID-4gjc9chzfjxc"
     },
     {
-      "content_hash": "4a0d78ac56b7aec80ebf199b2c78825defcece677b22c7e090aa252edf4cf583",
-      "heading": "1. 概要",
-      "position": 1,
-      "section_id": "DLID-bqzmhp0gw1cc"
+      "content_hash": "47dd7e040914c2229530045ba3119a125f385ed1fc0cc9e88b4782f69638d654",
+      "heading": "4. ワークフロー",
+      "position": 22,
+      "section_id": "DLID-92cdbh3ec6gm"
     },
     {
       "content_hash": "4af5e8a1d55d9f81ce72a980ed2c09338ab31c7fe7aa058022fdb44289a7c107",
@@ -110,6 +104,12 @@
       "section_id": "DLID-zr34x2m00p1w"
     },
     {
+      "content_hash": "6ad6b200675445b6cd40aa87a8b27dda4c488bb3496d878c093ba4d4672e253b",
+      "heading": "3.3 update_version_files.py",
+      "position": 15,
+      "section_id": "DLID-csq79ek72y16"
+    },
+    {
       "content_hash": "6f9432b2944d73b5b316794900f1e55ade172d3ec6b3d0b423f18b4a2b52a3b6",
       "heading": "path モードの動作",
       "position": 19,
@@ -122,10 +122,22 @@
       "section_id": "DLID-pjsrw8psmap7"
     },
     {
+      "content_hash": "7f6d23b3e14d92ffda6ab7da19a334700704989afff35bd5006cae211ad0a5f3",
+      "heading": "Step 6 の詳細",
+      "position": 27,
+      "section_id": "DLID-pq5y545fa42z"
+    },
+    {
       "content_hash": "9061b189267382b88244f2179ead5df673008ff0af01195b574a70a9c12ec321",
       "heading": "3.2 calculate_version.py",
       "position": 14,
       "section_id": "DLID-2bmmsccg5eb2"
+    },
+    {
+      "content_hash": "9cb6de75f53985e961e59f7f9645577c9ad8d8b720b6e3d47456297f73a89400",
+      "heading": "DES-023 バージョン管理ワークフロー設計書",
+      "position": 0,
+      "section_id": "DLID-g3n4wfswtwa0"
     },
     {
       "content_hash": "9dbd18c1d53f4df71bfe5353b121ce1d7f0f143ec2d5cdff8d5477356c718212",
@@ -146,12 +158,6 @@
       "section_id": "DLID-555j3xdw87s9"
     },
     {
-      "content_hash": "a76599cf320008de4ff02ba94c4ae26e5f9914f4a36ebf1ed92f89254ca0f033",
-      "heading": "4.1 setup-version-config ワークフロー",
-      "position": 23,
-      "section_id": "DLID-k0dh70epjye1"
-    },
-    {
       "content_hash": "a808305e73b86daccaf7cbb39e7c60f1c3f28cb44d8a1cdbffd8032a24194fef",
       "heading": "設定草案の生成ルール",
       "position": 24,
@@ -170,28 +176,16 @@
       "section_id": "DLID-bat93ynk4m49"
     },
     {
-      "content_hash": "bae0c281c78c5361bc8c2f19bd587b5a6c9b2e6ab0f4afb1100cfc039f82b5c1",
-      "heading": "4.2 update-version ワークフロー",
-      "position": 25,
-      "section_id": "DLID-bzpvbc1jezp4"
-    },
-    {
       "content_hash": "c24150aa5eee8c2841b97109a22d425e8095c93dae666650a7d62be3a8c96363",
       "heading": "2.4 git",
       "position": 10,
       "section_id": "DLID-va9z2hv4bw7d"
     },
     {
-      "content_hash": "c245ac9150af3eaba87d0efa8a01931081015f4e129ed7c0d152f2d53977f325",
-      "heading": "設計原則",
-      "position": 3,
-      "section_id": "DLID-wgc08vmgm7m3"
-    },
-    {
-      "content_hash": "c761154d5275b1484af96984c328a056c181060a174281d5dbe922af575bb1d1",
-      "heading": "Step 6 の詳細",
-      "position": 27,
-      "section_id": "DLID-pq5y545fa42z"
+      "content_hash": "d11bf31dee2d88f40dd2aa11fea7481c38a941d9fadf74b0207051adb7d79ac4",
+      "heading": "4.2 update-version ワークフロー",
+      "position": 25,
+      "section_id": "DLID-bzpvbc1jezp4"
     },
     {
       "content_hash": "d8ab6674fd1b537faeffa4a0ee53a70ab1c86b3f5203452e90c27350b717047d",
@@ -218,10 +212,16 @@
       "section_id": "DLID-prmkhwzhx8nt"
     },
     {
-      "content_hash": "e148d0a4ab507f428a01dd748da40f7aa7726ea207111751b88ef4dd21c634ef",
-      "heading": "4. ワークフロー",
-      "position": 22,
-      "section_id": "DLID-92cdbh3ec6gm"
+      "content_hash": "e29425bf8f45919995bbbe8be217aa4ab0c566022f88c865fa1980cf83849322",
+      "heading": "1. 概要",
+      "position": 1,
+      "section_id": "DLID-bqzmhp0gw1cc"
+    },
+    {
+      "content_hash": "ecc5150d4b00a3d566392e8fdb22caaf71aaf21c00e4fe54e516104011ca2dce",
+      "heading": "Step 5: 変更内容の収集",
+      "position": 26,
+      "section_id": "DLID-w7rxt7pambsd"
     },
     {
       "content_hash": "eeaac7e37c518fb9bc9d2b98ec86965c036531f7863658abce2ac3f65fe09935",

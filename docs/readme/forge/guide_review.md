@@ -29,7 +29,7 @@ If something is missing, the skill tells you what and stops. It never carries on
 | `--auto`          | Never stops to ask. Fixes only the findings it is sure how to fix, and reports the rest at the end                                                                   |
 | `--focus`         | What to pay extra attention to (free text)                                                                                                                           |
 | `--scope`         | How far this change is meant to go, and what was left out on purpose (free text, multiple lines OK)                                                                  |
-| `--level`         | How serious the problems to look for should be: `critical` (default), `major` (major and above), or `minor` (everything)                                             |
+| `--level`         | How serious the problems to look for should be: `critical` (critical only), `major` (major and above, default), or `minor` (everything)                              |
 | `--project-rules` | Document-search identifiers of rules to point the reviewer to (comma-separated)                                                                                      |
 | `--project-specs` | Document-search identifiers of specifications to point the reviewer to (comma-separated)                                                                             |
 | `--backend`       | The AI to use as the reviewer: `claude` or `codex`                                                                                                                   |
@@ -58,11 +58,11 @@ You can also ask in plain words, for example "review my uncommitted changes" or 
 
 `--level` tells the reviewer how serious the problems to look for should be. Whatever you choose, problems at the levels above it are always included.
 
-| Value      | Level              | Meaning                                                             |
-| ---------- | ------------------ | ------------------------------------------------------------------- |
-| `critical` | Critical (default) | Causes real harm if left alone                                      |
-| `major`    | Major              | Not critical, but leads to rework or misunderstanding if left alone |
-| `minor`    | Minor              | Rarely causes trouble, but is worth fixing                          |
+| Value      | Level           | Meaning                                                             |
+| ---------- | --------------- | ------------------------------------------------------------------- |
+| `critical` | Critical        | Causes real harm if left alone                                      |
+| `major`    | Major (default) | Not critical, but leads to rework or misunderstanding if left alone |
+| `minor`    | Minor           | Rarely causes trouble, but is worth fixing                          |
 
 Real harm means a wrong implementation or decision, something breaking in normal use, lost data, leaked information, or an unmet requirement.
 

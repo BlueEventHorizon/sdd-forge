@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-1t0vpykg6nq6",
-  "indexed_hash": "defe6156ff8900ccd3b0cdf456f594cfca559fabccc36b564d3b4b7384bf038e",
+  "indexed_hash": "56e1e2f603936303864a509a6010a65bed3d58e1e8b65cff7a0392f3341a1920",
   "last_check": {
     "result": "success"
   },
@@ -28,22 +28,16 @@
       "section_id": "DLID-e7nh82xy2fe0"
     },
     {
-      "content_hash": "49274522f7e97ac516cd0d1884edefc3b3c105b54b8d70e871250ce148ce7905",
-      "heading": "文書検索 backend の必須の wrapper [MANDATORY]",
-      "position": 4,
-      "section_id": "DLID-mxfwahv3vq7d"
+      "content_hash": "26fb383c42dd62f545713128722bbc7c011cb180ad935344d6aac34d0b7b34bd",
+      "heading": "forge ドキュメントアクセス原則",
+      "position": 0,
+      "section_id": "DLID-8he86zf07kes"
     },
     {
       "content_hash": "902d515d014aa81e077d206376fc908d024e97e74126caa62eb7cce576a17bc4",
       "heading": "2 つの経路のみ",
       "position": 1,
       "section_id": "DLID-929mb459h5rq"
-    },
-    {
-      "content_hash": "bfd1c1baf585dff82d8d676807c6a4bd54e4fc8e751b930ed3aebc5832ad3ef7",
-      "heading": "forge ドキュメントアクセス原則",
-      "position": 0,
-      "section_id": "DLID-8he86zf07kes"
     },
     {
       "content_hash": "cd28ee3a57365ce6d74db701bb09e6b2c7b94fb341b8e10566ae1809391770ce",
@@ -56,6 +50,12 @@
       "heading": "なぜこの 2 経路だけか",
       "position": 2,
       "section_id": "DLID-pr0xgvwqs1d2"
+    },
+    {
+      "content_hash": "f727ef92cfefd67190e3729b12f16ff2bd9347a32740feee71da5ba0c126271e",
+      "heading": "文書検索 backend の必須の wrapper [MANDATORY]",
+      "position": 4,
+      "section_id": "DLID-mxfwahv3vq7d"
     }
   ]
 }

@@ -1,39 +1,34 @@
 {
-  "applied_hash": "7f377b4e5238ed6728d0ac7111073a14bc87b43f0b56442fddee3fe49a87d34a",
-  "content_hash": "7f377b4e5238ed6728d0ac7111073a14bc87b43f0b56442fddee3fe49a87d34a",
+  "applied_hash": "22043d26a55f43be2f4116ffd857147fed490819df3741980b14017165856a0b",
+  "content_hash": "22043d26a55f43be2f4116ffd857147fed490819df3741980b14017165856a0b",
   "doc_link_id": "DLID-n5fcf1vc0fks",
   "keywords": [
-    "ADR-093",
     "doc-link",
     "doc-db",
     "ToC",
-    "backend",
+    "検索 backend",
+    "文書検索 wrapper",
     "doc_backend",
     "doc-link:config-backend",
-    "文書検索 wrapper",
+    ".doc-link/config.json",
     "取りこぼし",
-    "DES-057"
+    "ADR-093"
   ],
-  "purpose": "forge の文書検索 wrapper が持っていた backend 選択機構を廃止し、検索と索引更新の backend を doc-link の 1 本にする決定の背景・内容・棄却した代替案・影響を記録する ADR。",
+  "purpose": "forge の文書検索の backend を doc-link の 1 本にする決定を、背景・棄却した代替案・影響とともに記録する",
   "summary": [
-    "コンテキスト: forge が doc-db と doc-link を順序リストで選ぶ作りで、doc-link 0.2.0 の切り替えと二重になる",
-    "doc-db 検索は結果が上位の件数に限られ関連度が maybe 固定で、取りこぼしを出さない規約を満たさない",
-    "要件へ戻さず設計書で扱う理由: 検索基盤を誰が選ぶかは手段（How）であり、REQ-014 は結果の形を定める",
-    "決定: wrapper の backend を doc-link の 1 本とし、forge は検索基盤を選ばず、選択と切り替えは doc-link が所有する",
-    "forge は backend の順序・doc_backend 設定・backend 指定引数・doc-db の可用性判定と直接通信を持たない",
-    "検索基盤の ToC への固定は、利用者が doc-link:config-backend で行い、forge は設定ファイルを書かず案内で手順を示す",
-    "代替案 1: 現状維持。同じ役割のものが並び、取りこぼしを出さない規約も満たせないため棄却",
-    "代替案 2: forge が .doc-link/config.json を直接書く案。書式の持ち主は doc-link なので棄却",
-    "影響: 固定の設定が無く doc-db が使われると取りこぼしうるため、forge は doc-link の事実を結果とともに利用者へ伝える",
-    "影響: .claude/.forge.yaml に残る doc_backend は無視され、サブセット外の構文があれば設定全体の解析が失敗する"
+    "forge の文書検索 wrapper が doc-db と doc-link を順序リストで選んでいた旧構成と、doc-link 0.2.0 で検索基盤の切り替えが二重になった経緯",
+    "doc-db を使った検索は結果が上位の件数に限られ関連度が固定されるため、取りこぼしを出さない規約を満たさないという判断",
+    "検索と索引更新の backend を doc-link の 1 本とし、検索基盤の選択と切り替えは doc-link が所有するという決定",
+    "forge は backend の順序・優先指定 doc_backend・指定引数・doc-db の可用性判定と直接通信を持たない",
+    "利用者が doc-link:config-backend で検索基盤を ToC に固定し、forge は設定ファイルを書かず手順を案内する",
+    "代替案の現状維持と、forge が .doc-link/config.json を直接書く案を棄却した理由",
+    "ToC 固定が無く doc-db が使われると取りこぼしうること、残った doc_backend の指定は効果を持たないことなどの影響"
   ],
   "tasks": [
-    "文書検索 wrapper（query-db-rules / query-db-specs / update-db-rules / update-db-specs）の設計・実装の変更",
-    "doc-link の検索基盤（doc-db / ToC）の扱いを判断する作業",
-    "backend 選択機構の復活や doc_backend 設定の再導入を提案するときの棄却理由の確認",
-    "利用者向けに ToC への固定手順（doc-link:config-backend）を案内する文書の作成",
-    "DES-057 や REQ-014 のレビュー・改訂",
-    ".claude/.forge.yaml の設定解析の変更"
+    "forge の文書検索 wrapper（query-db-rules・query-db-specs・update-db-rules・update-db-specs）の設計や実装を変更する",
+    "検索 backend の選択機構や優先指定を forge に戻すかどうかを検討する",
+    "検索基盤を ToC に固定する利用者向けの案内や設定手順を見直す",
+    "doc-link や doc-db の仕様変更を受けて、棄却理由の前提が今も成立するかを確かめる"
   ],
   "title": "ADR-093 remove-doc-backend-switching の決定記録"
 }

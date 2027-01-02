@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-5h7wqxcknyha",
-  "indexed_hash": "0aa46b42f1fd9a11ec3c3d4a47b2d11fd2bd5d2309369f6986eba13d26994399",
+  "indexed_hash": "772ffa63628682e7fa047e31fb662e6ac348f6be96589c7d96f8cc4b09f5a6a8",
   "last_check": {
     "result": "success"
   },
@@ -86,7 +86,7 @@
       "section_id": "DLID-jxjwdg9a5ba8"
     },
     {
-      "content_hash": "10678a162febfb4c03394468efd03abba5edc82ac82fea1ebc55b371c0ebdbb5",
+      "content_hash": "071db2ea36665bab865e9a4916d4c7b7bf44f402bde4a5d30dc72b6f1bc9536b",
       "heading": "3.4 orchestrator の責務",
       "position": 10,
       "section_id": "DLID-t76fgnjg74rc"
@@ -110,34 +110,40 @@
       "section_id": "DLID-c9cvqtnbfsrh"
     },
     {
+      "content_hash": "2b75ce0a9164c24efcbe94e34792e424b31eb0938b44aecb5ab002ddc0e5bb4f",
+      "heading": "3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY]",
+      "position": 8,
+      "section_id": "DLID-cbgtsrsztgb8"
+    },
+    {
       "content_hash": "47359e333d0f36ca7c5da14ecb5661e630e306f14a7bd8efaf75ba181efaab8c",
       "heading": "5.2 agent 内での Read-Modify-Write",
       "position": 15,
       "section_id": "DLID-2s5kacka2gyp"
     },
     {
-      "content_hash": "4f0000801b76c06318afb69011108a0591bc8714c14b6815235e85f80a85e81a",
-      "heading": "4. 適用例",
-      "position": 11,
-      "section_id": "DLID-w2n511gwsg50"
+      "content_hash": "49760de79dd66ced645dd847c2bc49119658cd997dc74fe985572d94b2d1589a",
+      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
+      "position": 0,
+      "section_id": "DLID-wca6306e5f7v"
     },
     {
-      "content_hash": "6b0ada343aba3b40948c68c18d15ac9a108ea85612d77e0a4314764b0c6ae08f",
+      "content_hash": "4ac6e2f1dd5dd207b4be45e8701ab6ecd776f0a8f07523ad48336da3da9d0569",
       "heading": "4.1 既存コードの収集（start-requirements の reverse-engineering）",
       "position": 12,
       "section_id": "DLID-fserqd5yahdj"
+    },
+    {
+      "content_hash": "650f90f6e03ce0237ac7a0c94008509e8344437c82f58e0dc40b476fcd016045",
+      "heading": "3. 出力契約 [MANDATORY]",
+      "position": 5,
+      "section_id": "DLID-cxm356kf6bpe"
     },
     {
       "content_hash": "6cf6c9581a78679f3df964131a72fa81357022fc9ca7e9042ae83068f8db5af1",
       "heading": "5.1 共有ファイルへの直接書き込み [MANDATORY]",
       "position": 14,
       "section_id": "DLID-2xjdh8ghyp3g"
-    },
-    {
-      "content_hash": "6f7d3b3cdd2efb7025a2f15e1c29c49002d77ff3ac4fae88d18c5e58dfaf9c05",
-      "heading": "3.1 基本原則",
-      "position": 7,
-      "section_id": "DLID-vqfns5n02w3z"
     },
     {
       "content_hash": "7bad4b5384cf6bbcfa7f6667f82f32ee96dc59b99f9fcbce7970e78c53d4e7f4",
@@ -158,34 +164,28 @@
       "section_id": "DLID-a03ccdh394em"
     },
     {
-      "content_hash": "93c092dabf1f0f9966098e81174a57433fd4c08934b037bc11fe2e631a164f73",
-      "heading": "DES-022 並列 agent 出力契約パターン 設計書",
-      "position": 0,
-      "section_id": "DLID-wca6306e5f7v"
-    },
-    {
-      "content_hash": "9fabdce6e968607df55095f3fcb594fc8d029af1150331352a67931dda6cfabf",
-      "heading": "3.2 結果受け渡しのための中間ファイルを作らない [MANDATORY]",
-      "position": 8,
-      "section_id": "DLID-cbgtsrsztgb8"
-    },
-    {
       "content_hash": "bbb161fe09c2d0ad4232d7d129c8393a8462eb52de78f43bb7593694b9fb935f",
       "heading": "3.0 適用範囲",
       "position": 6,
       "section_id": "DLID-gh3xbgge1agm"
     },
     {
-      "content_hash": "d00abe14082a838722f7065962757ee56ea693c5812312d5e7ab61ea74f007ad",
-      "heading": "3. 出力契約 [MANDATORY]",
-      "position": 5,
-      "section_id": "DLID-cxm356kf6bpe"
+      "content_hash": "d123ea4db387bf742a16d4eebf75bfa5e1a3de439a8ac1de4e47b8427fc06f17",
+      "heading": "4. 適用例",
+      "position": 11,
+      "section_id": "DLID-w2n511gwsg50"
     },
     {
       "content_hash": "d618549d81e2b30939cf90defcb2a6da833767048349db7b857d884d243ec528",
       "heading": "3.3 agent の責務",
       "position": 9,
       "section_id": "DLID-6hcgvv2gh3x1"
+    },
+    {
+      "content_hash": "e68e645d17630862cfe77c0ab41c73897690adce485b18f2cf404b403e994e0a",
+      "heading": "3.1 基本原則",
+      "position": 7,
+      "section_id": "DLID-vqfns5n02w3z"
     }
   ]
 }

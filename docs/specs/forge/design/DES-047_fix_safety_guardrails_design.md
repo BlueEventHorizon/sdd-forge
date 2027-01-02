@@ -10,7 +10,7 @@ doc_link_id: DLID-fpfqhpad552k
 レビュアーは所見を返すだけで、対象を変更しない。
 
 安全境界は、所見単位の逐次適用、所見が指すファイルの allowlist、無関係な変更の禁止、構文検証で構成する。
-所見の採否の決め方と、編集の戻し方は、[DES-101 §3.11][dl-7v02tc]・[§3.12][dl-e9rhvq] が定める。
+所見の採否の決め方と、編集の戻し方は、[DES-101 照合して直す][dl-7v02tc]・[編集を戻す][dl-e9rhvq] が定める。
 
 ## 2. 修正フロー DLID-4frcfzcyfqs5
 
@@ -26,6 +26,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/capture_syntax_baseline.py" \
 baseline は既存違反と今回の修正による新規違反を区別するために使う。
 
 ### 2.2 所見単位の逐次適用 DLID-awr5bswac1ry
+
+<!-- satisfies: dl-dwh7nm(885bd3) -->
 
 採ると決めた所見を、次の順で 1 件ずつ処理する。
 
@@ -86,7 +88,9 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/verify_fix_safety.py" \
 
 ## 4. 責務境界 DLID-w11w017gh44e
 
-レビュー本体が修正を決定・適用し、検証結果を受けて取り消すかを判断する（dl-373faf、dl-dwh7nm）。
+<!-- satisfies: dl-373faf(e7c80e) -->
+
+レビュー本体が修正を決定・適用し、検証結果を受けて取り消すかを判断する。
 
 | 責務                                    | 所在           |
 | --------------------------------------- | -------------- |

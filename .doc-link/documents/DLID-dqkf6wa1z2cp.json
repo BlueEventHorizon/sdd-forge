@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-dqkf6wa1z2cp",
-  "indexed_hash": "34fc83b7b3f2c4b277689997c255007cd8ae4d9cf2d63747bd11265190b14dbe",
+  "indexed_hash": "172588165125626d3eaa38ad979b6ca6c771c5ef37422b920dba34e80bbd29ea",
   "last_check": {
     "result": "success"
   },
@@ -20,10 +20,16 @@
       "section_id": "DLID-frf6wff13ap4"
     },
     {
-      "content_hash": "35ac92f35a8578c33a717532ba4a81e4f3da9599552849ed3cdea1550cc2c53d",
-      "heading": "機能要件",
-      "position": 4,
-      "section_id": "DLID-f2m70sar6yk4"
+      "content_hash": "10daff129a1f1e7cf7697e908b5b7dedd9fe61ee161c7fdb459f6ab1f669d054",
+      "heading": "REQ-041: 段階的バージョンマイグレーション要件定義書",
+      "position": 0,
+      "section_id": "DLID-a3pps2f0840y"
+    },
+    {
+      "content_hash": "1261cf375749b50feda83d27b82c9e6c2c37710c50eebd45a6284305fdbf9c59",
+      "heading": "FR-03: マイグレーション関数の規約",
+      "position": 7,
+      "section_id": "DLID-mz7np712088p"
     },
     {
       "content_hash": "39ea2741f3c9e34ad1d8595a4c014585ad52c7ff03808c1a6fc01cde5afc7953",
@@ -56,22 +62,10 @@
       "section_id": "DLID-h45cmdjeqtqj"
     },
     {
-      "content_hash": "a70647f970e767368f38140a7a7ad2b8f1e7c0fa62e63580b8cbb87ceb294ce9",
-      "heading": "REQ-041: 段階的バージョンマイグレーション要件定義書",
-      "position": 0,
-      "section_id": "DLID-a3pps2f0840y"
-    },
-    {
       "content_hash": "bf58061cbdcbb27e36811736c175c96ac7b79579d652a11f18813584d495adf8",
       "heading": "FR-01: バージョン検出",
       "position": 5,
       "section_id": "DLID-4fh04dme24qb"
-    },
-    {
-      "content_hash": "c6ae2f42441b0c3cc1bc1dc89f2a87a6dc7c491616aec7b041653e8ebbf5241a",
-      "heading": "FR-03: マイグレーション関数の規約",
-      "position": 7,
-      "section_id": "DLID-mz7np712088p"
     },
     {
       "content_hash": "c75a58887b513e0d94f1d3f554c72cfc91c5e743d11a97314d361b42d8673086",
@@ -90,6 +84,12 @@
       "heading": "適用例",
       "position": 3,
       "section_id": "DLID-tvjgnm415wg7"
+    },
+    {
+      "content_hash": "fdaeb0689a203438c2810f2963b41bb199c8b56b5255f6eb76a1655a1e1fbe36",
+      "heading": "機能要件",
+      "position": 4,
+      "section_id": "DLID-f2m70sar6yk4"
     }
   ]
 }

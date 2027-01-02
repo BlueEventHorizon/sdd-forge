@@ -1,36 +1,36 @@
 {
-  "applied_hash": "defe6156ff8900ccd3b0cdf456f594cfca559fabccc36b564d3b4b7384bf038e",
-  "content_hash": "defe6156ff8900ccd3b0cdf456f594cfca559fabccc36b564d3b4b7384bf038e",
+  "applied_hash": "56e1e2f603936303864a509a6010a65bed3d58e1e8b65cff7a0392f3341a1920",
+  "content_hash": "56e1e2f603936303864a509a6010a65bed3d58e1e8b65cff7a0392f3341a1920",
   "doc_link_id": "DLID-1t0vpykg6nq6",
   "keywords": [
     "ドキュメントアクセス原則",
     "直接参照",
-    "クエリ",
-    "wrapper",
-    "backend",
-    "doc-link",
-    "doc_backend",
-    ".doc_structure.yaml",
     "query-db-rules",
-    "CLAUDE_PLUGIN_ROOT"
+    "query-db-specs",
+    "update-db-links",
+    "wrapper",
+    "doc-link",
+    "backend",
+    "CLAUDE_PLUGIN_ROOT",
+    "アンチパターン"
   ],
-  "purpose": "forge 内部（SKILL・agent・scripts）から文書へ到達する方法を定める開発ルールとして、この repo の開発者が守る設計原則を示す",
+  "purpose": "forge 内部の SKILL・agent・scripts がドキュメントにどう到達するかを定め、forge の開発者が守る設計原則を示す",
   "summary": [
-    "文書への経路は、forge 内蔵 docs をパスで読む直接参照と、プロジェクト固有の spec・rules を /forge:query-db-specs・/forge:query-db-rules で探すクエリの 2 つのみ",
-    "他 skill の docs/* は直接参照せず、複数 skill が必要とする文書は plugins/forge/docs/* へ昇格する",
-    "内蔵 docs はリリースで参照箇所と一緒に更新できるため直接参照し、プロジェクトの spec・rules は増減・改廃が頻繁なためクエリで発見する",
-    "アンチパターンとして、内蔵 docs のクエリ検索、内部ロジックの内蔵 doc 化、session_dir 経由のファイルでの結果受け渡しなどを挙げる",
-    "文書の置き場の解決を要する操作（検索、識別子の付与と索引の構築、参照の検査、計画書の識別子の解決など）は必ず wrapper を使う",
-    "wrapper 以外は上の操作を担う backend（doc-link）のスキルを直接呼ばず、そのスキル名も書かない。置き場の解決を要しない backend のスキルは直接呼んでよい",
+    "経路は直接参照（forge 内蔵 docs）とクエリ（プロジェクト固有の spec / rules）の 2 つのみで、session_dir / refs/*.yaml を介した受け渡しは採用しない",
+    "他の skill の docs/* の直接参照は禁止し、複数の skill が必要とする文書は plugins/forge/docs/* へ昇格する",
+    "内蔵 docs はリリースで参照箇所と一緒に更新できるため直接参照し、プロジェクト spec/rules は固定パスが腐るためクエリで動的に発見する",
+    "内蔵 docs のクエリ検索、配布物からのプロジェクト文書参照、session_dir を介したファイル受け渡しなどのアンチパターンを挙げる",
+    "置き場の解決を要する検索・識別子の付与と索引の構築・参照の書き直しは、query-db-rules・query-db-specs・update-db-rules・update-db-specs・update-db-links の wrapper を必ず使う",
+    "置き場の解決を要しない backend（doc-link）のスキルは、wrapper 以外から直接呼んでよい",
     "backend を説明する場所は、配布物・利用者向けの文書・仕様・CLAUDE.md の層ごとに 1 箇所とする",
-    "利用者が forge 内蔵 docs を読むための /forge:query-forge-rules は、本原則の対象外"
+    "利用者が forge 内蔵 docs を読む入口は /forge:query-forge-rules で、本原則の対象外である"
   ],
   "tasks": [
-    "forge の SKILL・agent・scripts から文書を参照する経路の設計・実装",
-    "文書の検索・識別子の付与・索引の構築・参照の検査を行うスキルや手順文書の作成・改訂",
-    "複数の skill で使う文書の配置の決定",
-    "文書検索 backend の名前や説明をどこに書くかの判断",
-    "forge の文書アクセスに関するレビュー"
+    "forge の SKILL・agent・scripts から文書を参照する処理を設計・実装する",
+    "forge 内蔵 docs やプラグイン共有 docs の配置と参照パスを決める",
+    "文書の検索・索引の構築・参照の書き直しを行う手順を SKILL.md や agent に書く",
+    "文書検索 backend の名前や説明をどこに書くかを判断する",
+    "ドキュメントアクセスの原則への違反をレビューする"
   ],
   "title": "forge ドキュメントアクセス原則"
 }

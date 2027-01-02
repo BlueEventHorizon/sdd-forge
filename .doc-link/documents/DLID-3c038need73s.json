@@ -1,12 +1,18 @@
 {
   "doc_link_id": "DLID-3c038need73s",
-  "indexed_hash": "d6aeaea5911b0490f2fe36282437f0b179d39261168744ba238458e36a86e364",
+  "indexed_hash": "aa5f69360c71fcdbbc49e81e6f0cf49d53b9d78e40684d60bd522fa2cdb411ba",
   "last_check": {
     "result": "success"
   },
   "path": "docs/specs/forge/requirements/REQ-028_document_system.md",
   "references": [],
   "sections": [
+    {
+      "content_hash": "0c55b1d7069f8fee96dff6d625af0951a81acdff727c75ff82deb56852a27a78",
+      "heading": "REQ-028 文書体系 要件定義書",
+      "position": 0,
+      "section_id": "DLID-dvawqe4s1g87"
+    },
     {
       "content_hash": "1398ed41f520dcb298d0e01a888177d3f4d1c0f3a05dd1b478afcfa74131fe8e",
       "heading": "2. 前提条件",
@@ -18,6 +24,12 @@
       "heading": "識別子の採番",
       "position": 7,
       "section_id": "DLID-fvz7rvqb0sac"
+    },
+    {
+      "content_hash": "2c23028311dfbdcbc6afd047fe1de5065ee99c838ce2fce9abf3396d491efc7d",
+      "heading": "文書識別子",
+      "position": 5,
+      "section_id": "DLID-enjjhqzg4xdq"
     },
     {
       "content_hash": "3aceb4588b755221f6bf847121f9115b0d66807d7397b0c7cce308e074772f6d",
@@ -38,7 +50,7 @@
       "section_id": "DLID-71nad8shfq0h"
     },
     {
-      "content_hash": "71c319b20f785f5e361b4e51b56ce17ab50fa6bdbd78b99d95fdf6a443d7206f",
+      "content_hash": "68c52d4fa6c362b90b4896a027e0cc63e176ceb0debfeea7c26bcd7eae4bac13",
       "heading": "3. 機能要件",
       "position": 4,
       "section_id": "DLID-eb2r31mf04h3"
@@ -48,18 +60,6 @@
       "heading": "4. 未確定事項",
       "position": 8,
       "section_id": "DLID-5rbge5sv006h"
-    },
-    {
-      "content_hash": "f270e788b127fc922aee0054a75eb5b0013d1ea4dd9c28746d0932ed8cb2166e",
-      "heading": "REQ-028 文書体系 要件定義書",
-      "position": 0,
-      "section_id": "DLID-dvawqe4s1g87"
-    },
-    {
-      "content_hash": "fdd845a67a157c7d360fa3deccac629e9493aa65a655555f034d652ff19befa6",
-      "heading": "文書識別子",
-      "position": 5,
-      "section_id": "DLID-enjjhqzg4xdq"
     }
   ]
 }

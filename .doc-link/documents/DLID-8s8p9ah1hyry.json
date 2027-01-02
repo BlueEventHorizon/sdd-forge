@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-8s8p9ah1hyry",
-  "indexed_hash": "0e895f72d12afe7b7bc8efd324c1d6bc68703448e581788875be048cb2ce7881",
+  "indexed_hash": "a50f40a0cef366398368bc278747c895cc7f72a97fa202faa74cac6a39c1293b",
   "last_check": {
     "result": "success"
   },
@@ -139,22 +139,22 @@
   ],
   "sections": [
     {
-      "content_hash": "159cc4d0f2a9a064b9ce9d7768dab0b5295b61180b06b378a36680756d849706",
-      "heading": "3.3 「状態」欄の導出（独立フィールドを持たない）",
-      "position": 10,
-      "section_id": "DLID-s0h8dynx7kf8"
+      "content_hash": "0cd012b07e5e0f86721f32501e308292f9bb58c84c8cb1ad65025212e90f3d96",
+      "heading": "3.1b 変更箇所は欄の粒度まで示す",
+      "position": 8,
+      "section_id": "DLID-qb5db41da4ex"
     },
     {
-      "content_hash": "1c2ab5e9f6c177b63c4cad2e48dee3867e66c60ddc9fd203352ac6df2fb41547",
-      "heading": "4. 表示の更新方式（自動追従）",
-      "position": 11,
-      "section_id": "DLID-x0zexe72k996"
-    },
-    {
-      "content_hash": "2ed8bf1bebbde420387affadd7960c357e3fbbea215734b1306868632600857f",
+      "content_hash": "0d24aa854406cb1ce540cd860aa8fc08f893c7fe3c4e9cb192e86f977b69f931",
       "heading": "DES-077 agenda 表示層設計書",
       "position": 0,
       "section_id": "DLID-e7xf3zm4rsdg"
+    },
+    {
+      "content_hash": "11d541030d44d06b39a60f228d0564bf613f2626c63a3719e9964b25d3259b69",
+      "heading": "2. 生成形式と初回表示",
+      "position": 2,
+      "section_id": "DLID-gsa241gvajgp"
     },
     {
       "content_hash": "39f5eb28ebb66e27fcf75d5c27285a71c397c9e8dc4a23cbdc9f29f8a675408d",
@@ -163,16 +163,22 @@
       "section_id": "DLID-ybvr5jsha2k0"
     },
     {
-      "content_hash": "4b85917fff2f3a8b848daac6936190648e369aa7a933848f2bcefe39457a53d4",
-      "heading": "3.1b 変更箇所は欄の粒度まで示す",
-      "position": 8,
-      "section_id": "DLID-qb5db41da4ex"
+      "content_hash": "455c599f04c65fb70e19b527b468266dea9881e5202f1843b6419b603b7177e6",
+      "heading": "3.3 「状態」欄の導出（独立フィールドを持たない）",
+      "position": 10,
+      "section_id": "DLID-s0h8dynx7kf8"
     },
     {
-      "content_hash": "6617c7f6e9a94e0a6d9dbbc0fe08d6841cf844b866f105c1ae5a6e7a9a683352",
-      "heading": "4.2 採用方式: 世代番号の比較による全体再読み込み",
-      "position": 13,
-      "section_id": "DLID-s8t7ab2se581"
+      "content_hash": "4b236d429f805449c3acf261de8a708e949507bbb2ff9d943430fb0ede91cc37",
+      "heading": "3.1a 重大度は絵文字ではなく「パステル配色 + テキストラベル」で表す",
+      "position": 7,
+      "section_id": "DLID-h3hyw6q2h0k3"
+    },
+    {
+      "content_hash": "522dba6ed91dbefcbd46b51184d3832e51ce3cb3c5f563756cd0defc45e5584b",
+      "heading": "3. テンプレートの構造",
+      "position": 5,
+      "section_id": "DLID-gmcgrtf5m2js"
     },
     {
       "content_hash": "66b8ccd16966ce969c2aad2e620058b94ccad6e508d6fe27beee94fd73296ce4",
@@ -187,16 +193,10 @@
       "section_id": "DLID-5dwyjme6s6kw"
     },
     {
-      "content_hash": "7db53f6fea16566a62de223b11255c198b6e3328e1954a333663d82bf3af81d4",
-      "heading": "2.1 HTML の採用理由",
-      "position": 3,
-      "section_id": "DLID-ckyqfkz34eb2"
-    },
-    {
-      "content_hash": "961768e602891402ac6255ee49ed4b463b02461f285ed9b590be2bb726ba9a15",
-      "heading": "3.1a 重大度は絵文字ではなく「パステル配色 + テキストラベル」で表す",
-      "position": 7,
-      "section_id": "DLID-h3hyw6q2h0k3"
+      "content_hash": "94d55a5ff078e2b7225482c76aed8e500c4453433f091c1ee86ce3d534c23626",
+      "heading": "4.2 採用方式: 世代番号の比較による全体再読み込み",
+      "position": 13,
+      "section_id": "DLID-s8t7ab2se581"
     },
     {
       "content_hash": "ada1e17edc239e545fe6f42ce122204f8e40248d1d8776887127d7113ba21e2a",
@@ -205,16 +205,16 @@
       "section_id": "DLID-yrbpcez5mcmf"
     },
     {
+      "content_hash": "b6cd83f25dd7d17cc5b1a87cfdc56ffc7303fbd524890e2b4268d3e3760a563e",
+      "heading": "4. 表示の更新方式（自動追従）",
+      "position": 11,
+      "section_id": "DLID-x0zexe72k996"
+    },
+    {
       "content_hash": "ba82fd2ff17e22a25d8fe5e47029227a31efe1adcb6821047584faaa1239960b",
       "heading": "3.2 CSS の適用対象（値は実装時に決定）",
       "position": 9,
       "section_id": "DLID-wda6nrx4kkk3"
-    },
-    {
-      "content_hash": "bf81ec5195871f0642585ea19138e4db7facea8d018bea29804cdefe34d76fae",
-      "heading": "3. テンプレートの構造",
-      "position": 5,
-      "section_id": "DLID-gmcgrtf5m2js"
     },
     {
       "content_hash": "c3c8f58b8ec2135e8b078b7a2f600d6c5ef91b94c196e5c970ce8bf294b20695",
@@ -235,10 +235,10 @@
       "section_id": "DLID-j5ckxcbfs60h"
     },
     {
-      "content_hash": "e85e6757b7c602f1ab45940e6c077e004a40e7ab65193a8cfaccc7cca722b412",
-      "heading": "2. 生成形式と初回表示",
-      "position": 2,
-      "section_id": "DLID-gsa241gvajgp"
+      "content_hash": "fde0c45f513c35f6076195b4050e214ac04b9e5cdc02ea3d7d973e1cdae55375",
+      "heading": "2.1 HTML の採用理由",
+      "position": 3,
+      "section_id": "DLID-ckyqfkz34eb2"
     }
   ]
 }

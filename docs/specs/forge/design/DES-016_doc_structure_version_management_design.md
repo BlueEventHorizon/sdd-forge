@@ -12,7 +12,7 @@ Python スクリプトによる機械的なマイグレーションを行う。
 
 ## バージョン識別子 DLID-073rb28bwvev
 
-YAML コメント行でバージョンを記録する。マイグレーションの検出にはメジャーバージョンを使う（DLID-4fh04dme24qb）。
+YAML コメント行でバージョンを記録する。マイグレーションの検出にはメジャーバージョンを使う。
 
 ```yaml
 # doc_structure_version: 3.0
@@ -33,7 +33,9 @@ YAML コメント行でバージョンを記録する。マイグレーション
 
 ### マイグレーションフロー DLID-8hgbevz33jfr
 
-検出したメジャーバージョンから現行バージョンまで、変換を段階的に適用する（DLID-7xe692mnxxvj）。
+<!-- satisfies: DLID-7xe692mnxxvj(951c23) DLID-y9z5mmp2wq55(733b68) -->
+
+検出したメジャーバージョンから現行バージョンまで、変換を段階的に適用する。
 
 ```text
 1. .doc_structure.yaml を読み込み
@@ -44,13 +46,17 @@ YAML コメント行でバージョンを記録する。マイグレーション
 
 ### CURRENT_VERSION 定数 DLID-yd1kh5vgjdpp
 
+<!-- satisfies: DLID-7xe692mnxxvj(951c23) -->
+
 ```python
 CURRENT_VERSION = 3
 ```
 
-現行メジャーバージョンは定数で管理する（DLID-7xe692mnxxvj）。
+現行メジャーバージョンは定数で管理する。
 
 ### MIGRATIONS レジストリ DLID-7hfd7apr9759
+
+<!-- satisfies: DLID-7xe692mnxxvj(951c23) DLID-mz7np712088p(1261cf) -->
 
 メジャーバージョン変更時に、構造変換関数を登録する:
 
@@ -61,20 +67,24 @@ MIGRATIONS = {
 }
 ```
 
-- キー: ターゲットバージョン番号（DLID-7xe692mnxxvj）
-- 値: 変換関数 `fn(content: str) -> str`（DLID-mz7np712088p）
-- 段階的適用: `detected_version < v <= CURRENT_VERSION` の範囲を昇順に実行し、各関数は前段の出力を入力として受け取る（DLID-7xe692mnxxvj）
-- 各関数は冪等であり、副作用を持たない（DLID-mz7np712088p）
+- キー: ターゲットバージョン番号
+- 値: 変換関数 `fn(content: str) -> str`
+- 段階的適用: `detected_version < v <= CURRENT_VERSION` の範囲を昇順に実行し、各関数は前段の出力を入力として受け取る
+- 各関数は冪等であり、副作用を持たない
 
 ### エラーハンドリング DLID-n3q514qr4yqb
 
-- マイグレーション関数は純粋関数であり、例外はコードバグとして伝播させる。サイレントフォールバックで不具合を隠蔽しない（DLID-qdg2kesfp4tw、DLID-5kkfwz0ah2kq、DLID-b45vs0dhdp44）
-- 検出バージョンが CURRENT_VERSION より大きい場合、マイグレーションをスキップしそのまま使用する（DLID-qdg2kesfp4tw）
-- バージョン検出に失敗した場合は v1 として扱う（DLID-qdg2kesfp4tw、DLID-4fh04dme24qb）
+<!-- satisfies: DLID-qdg2kesfp4tw(c75a58) DLID-5kkfwz0ah2kq(ea0b85) DLID-b45vs0dhdp44(c006af) DLID-4fh04dme24qb(bf5806) -->
+
+- マイグレーション関数は純粋関数であり、例外はコードバグとして伝播させる。サイレントフォールバックで不具合を隠蔽しない
+- 検出バージョンが CURRENT_VERSION より大きい場合、マイグレーションをスキップしそのまま使用する
+- バージョン検出に失敗した場合は v1 として扱う
 
 ### マイグレーション追加手順 DLID-0xpfh4dyky1p
 
-既存の変換関数は変更せず、次の手順で追加する（DLID-h45cmdjeqtqj、DLID-rb80k21gqzka）。
+<!-- satisfies: DLID-h45cmdjeqtqj(9682a3) DLID-rb80k21gqzka(cf0e42) -->
+
+既存の変換関数は変更せず、次の手順で追加する。
 
 1. `migrate_vN_to_vN1(content: str) -> str` を実装する
 2. `MIGRATIONS[N+1] = migrate_vN_to_vN1` を登録する
@@ -84,13 +94,15 @@ MIGRATIONS = {
 
 ### data の型: str（テキスト操作） DLID-vyb83697bdvv
 
-外部ライブラリを使わず、マイグレーション関数はテキスト操作で実装する（DLID-y9z5mmp2wq55）。
+<!-- satisfies: DLID-y9z5mmp2wq55(733b68) DLID-mz7np712088p(1261cf) -->
+
+外部ライブラリを使わず、マイグレーション関数はテキスト操作で実装する。
 
 - 入力: `str`（`.doc_structure.yaml` の生テキスト）
 - 出力: `str`（マイグレーション後のテキスト）
 - バージョンマーカー（`# doc_structure_version: X.0`）はコメント行なので dict 変換すると消える。テキスト操作ならコメント行を自然に保持できる
 
-[REQ-041 の設計パターン][DLID-frf6wff13ap4]は `data` を dict として描いているが、本適用では `str` とする。前バージョンの形式を受け取ってターゲットバージョンの形式を返す契約は `str` でも満たせる（DLID-mz7np712088p）。
+[REQ-041 の設計パターン][DLID-frf6wff13ap4]は `data` を dict として描いているが、本適用では `str` とする。前バージョンの形式を受け取ってターゲットバージョンの形式を返す契約は `str` でも満たせる。
 
 ```python
 MIGRATIONS = {
@@ -100,6 +112,8 @@ MIGRATIONS = {
 ```
 
 ### バージョン検出の再利用方法 DLID-w2s47vk06a3m
+
+<!-- satisfies: DLID-4fh04dme24qb(bf5806) -->
 
 `resolve_doc_structure.py` の `get_version()` / `get_major_version()` はテキストベースの正規表現マッチであり、`migrate_doc_structure.py` から再利用可能。
 
@@ -146,6 +160,8 @@ rules:
 
 ### migrate_v1_to_v2 の変換仕様 DLID-5v5s8q90j07f
 
+<!-- satisfies: DLID-mz7np712088p(1261cf) -->
+
 v1 → v2 変換:
 
 1. `version: "1.0"` 行を削除
@@ -155,6 +171,8 @@ v1 → v2 変換:
 5. `patterns`, `toc_file`, `checksums_file`, `work_dir`, `output`, `common` を追加（v2 形式のデフォルト値）
 
 ### migrate_v2_to_v3 の変換仕様 DLID-3rr35vwh9r0j
+
+<!-- satisfies: DLID-mz7np712088p(1261cf) -->
 
 v2 → v3 変換:
 
@@ -177,6 +195,8 @@ plugins/forge/scripts/doc_structure/migrate_doc_structure.py
 forge プラグインのスクリプトとして配置する。
 
 ### CLI インターフェース DLID-n7p83kcr1743
+
+<!-- satisfies: DLID-y9z5mmp2wq55(733b68) -->
 
 ```bash
 # マイグレーション実行（結果を stdout に出力。元ファイルは書き換えない）
@@ -216,7 +236,9 @@ python3 migrate_doc_structure.py .doc_structure.yaml > .doc_structure.yaml.new &
 
 ### 書き出しの責務分担 DLID-3pte09120gy1
 
-スクリプトは変換結果を stdout に出力するのみで、元データには書き込まない（DLID-y9z5mmp2wq55）。ファイルへの書き出しは呼び出し元（`setup-doc-structure` SKILL.md または手動）が、変換に成功した場合にだけ行う。
+<!-- satisfies: DLID-y9z5mmp2wq55(733b68) -->
+
+スクリプトは変換結果を stdout に出力するのみで、元データには書き込まない。ファイルへの書き出しは呼び出し元（`setup-doc-structure` SKILL.md または手動）が、変換に成功した場合にだけ行う。
 
 ### setup-doc-structure からの呼び出しフロー DLID-qybg2ntza657
 
@@ -260,6 +282,8 @@ SKILL は、出力で 3 つに分岐する。
 > **Note**: `output.*`, `common.*`, `toc_file`, `checksums_file`, `work_dir` は、文書検索 backend の内部フィールドであり、v3 で `.doc_structure.yaml` から除去された。これらは backend が自分で管理する。v2 のファイルにこれらが残っていれば、`migrate_v2_to_v3` が削除する。保持の対象にはならない。
 
 ## バージョン検出 API DLID-6x6g57m5xw8y
+
+<!-- satisfies: DLID-4fh04dme24qb(bf5806) -->
 
 `resolve_doc_structure.py` が提供する:
 

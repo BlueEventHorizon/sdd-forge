@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-42wh7646hjhq",
-  "indexed_hash": "dbdc7d0b6c0d5c40297622cffc9b79fc8865da5efb80a5a695a0f2aad7e3607a",
+  "indexed_hash": "b8ed86cf348ba9ec25b76f06b3bb3b2458567b93531bb0b9a80bf934cadc22c0",
   "last_check": {
     "result": "success"
   },
@@ -100,10 +100,22 @@
   ],
   "sections": [
     {
-      "content_hash": "1314e8cc1ce59a677c8c36f4904eb540af593c0c61deeefdcac4cc43f8274d9b",
-      "heading": "tasks",
-      "position": 5,
-      "section_id": "DLID-90ptpxe2910n"
+      "content_hash": "0b844fe11373f5e49d3429ceb6bc49ba24ce7e1f425d23d8ed5373d57e8c67a4",
+      "heading": "frontmatter の解析",
+      "position": 10,
+      "section_id": "DLID-5yq8gcm2pq9m"
+    },
+    {
+      "content_hash": "14d2f693312e76e543f822db27cf91701a36f7d5af74e37737fbef326b247d73",
+      "heading": "漏れの検出",
+      "position": 8,
+      "section_id": "dl-pq6kpx"
+    },
+    {
+      "content_hash": "3cd9611d32e4c9660de574fecc9e8c3c0cfeda9bba7e9c33a3d6e8941b044041",
+      "heading": "JSON スキーマ",
+      "position": 3,
+      "section_id": "DLID-wpnav2v7qbqd"
     },
     {
       "content_hash": "4bce50bf549f293961d33346844e773a3fa17e0048312def7e6ff9360290ae67",
@@ -112,28 +124,34 @@
       "section_id": "DLID-42csqzcr792e"
     },
     {
-      "content_hash": "83557456d27580162283ced717c7ed2469a22f5487ac12aac511bc232eff0445",
-      "heading": "計画書 デフォルトフォーマット",
-      "position": 0,
-      "section_id": "DLID-89nwcbbnh6wz"
+      "content_hash": "4f225e4a3cbc87c139c2dcfd07eea213a14cd718dc001c3dfd25b23da2176e44",
+      "heading": "追加 feature の計画書（frontmatter を付与しない）",
+      "position": 2,
+      "section_id": "DLID-bj51jfdsfh51"
     },
     {
-      "content_hash": "8af92b3f17e9237b8f041e2b0f15a4975a20ac4cdf3479f9888befbde3674bf7",
-      "heading": "漏れの検出",
-      "position": 8,
-      "section_id": "dl-pq6kpx"
-    },
-    {
-      "content_hash": "98eecf902122990fd9b7fac490f39e2f42a02d2b3ceced89905351ea22f5ea9b",
+      "content_hash": "69339e7adf410a21bf53d4ca237ac159620f5c03c998cdafd6b00c22ccae4abd",
       "heading": "一時マーカーの書き込み",
       "position": 11,
       "section_id": "dl-ke96gq"
     },
     {
-      "content_hash": "b6fc66b5aefe86c484d966cb3fa71cc9d91de804b3b56e9a4c26e074208c7023",
-      "heading": "JSON スキーマ",
-      "position": 3,
-      "section_id": "DLID-wpnav2v7qbqd"
+      "content_hash": "a9a29388346ab85fc2b5c6cb9acde566319c8bf6b7b364e2e76b2be07f7c6ee9",
+      "heading": "tasks",
+      "position": 5,
+      "section_id": "DLID-90ptpxe2910n"
+    },
+    {
+      "content_hash": "bdbff31fb3c680768e94c41ae60f3c61c8bf3894e07f9766b7e392b87d72ab18",
+      "heading": "計画書 デフォルトフォーマット",
+      "position": 0,
+      "section_id": "DLID-89nwcbbnh6wz"
+    },
+    {
+      "content_hash": "c2bacfac886801cb99a73d99d3440b44a1f2d7233f22378d820fa532b96a7e93",
+      "heading": "フィールド定義",
+      "position": 4,
+      "section_id": "DLID-azv7wrdbxj39"
     },
     {
       "content_hash": "c779a4d821c470fd6806b1866fada256d087253980d0ba9a802ed607587277ca",
@@ -142,13 +160,7 @@
       "section_id": "DLID-h1xnfsnj4tvj"
     },
     {
-      "content_hash": "c85bb51de0e9a93d7c4cb1001f0eb70402eecd0f22c73a8aacf791116a0a44c6",
-      "heading": "フィールド定義",
-      "position": 4,
-      "section_id": "DLID-azv7wrdbxj39"
-    },
-    {
-      "content_hash": "d8f7fa4307af595cffe37a572d399ca70b33dc9eb12799cc6bb2c64654bab5a9",
+      "content_hash": "cb16080ab8b10d0ddea736ac3834c4f95756e7a91f8dfd2e2047facfca59e0cf",
       "heading": "`feature_marker.py` の並行状態判定の契約",
       "position": 9,
       "section_id": "DLID-59s7z6h118sr"
@@ -158,18 +170,6 @@
       "heading": "フォーマット選定理由",
       "position": 1,
       "section_id": "DLID-24jey4ez4zdd"
-    },
-    {
-      "content_hash": "eec0ce64b2a530e55a0cdc7544d52e98ec04b7569cca09efb3b3038cda1dfd7b",
-      "heading": "追加 feature の計画書（frontmatter を付与しない）",
-      "position": 2,
-      "section_id": "DLID-bj51jfdsfh51"
-    },
-    {
-      "content_hash": "f3541ca8feab566ed620445a255fbc02f638034b102f2a70608066d5ff14ea8b",
-      "heading": "frontmatter の解析",
-      "position": 10,
-      "section_id": "DLID-5yq8gcm2pq9m"
     }
   ]
 }

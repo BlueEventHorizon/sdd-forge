@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-vjef3sn14bg0",
-  "indexed_hash": "4780cbb7a9cba30a4739985b632badfe38b4732e4db3c822c470e2ad28ff8e50",
+  "indexed_hash": "64087c34bf8a429eec809a014c0c9bff160e29bd484fa1135d49f8ff3e0507ca",
   "last_check": {
     "result": "success"
   },
@@ -38,6 +38,12 @@
       "section_id": "DLID-1fghx1f2h9qg"
     },
     {
+      "content_hash": "1a9c29b852e53d6e5dfa1436a4054396d691ee0801b7c70627ee850b27deb3d4",
+      "heading": "1.2 ルール文書・既存仕様の取得",
+      "position": 6,
+      "section_id": "DLID-ppw83kk2wfa3"
+    },
+    {
       "content_hash": "1b6f38fefc3e2628911c8051957fe2abacfb9df8d47ef35be44d8cac4e5788e6",
       "heading": "4.1 置き場の決定と ID 採番",
       "position": 22,
@@ -50,7 +56,7 @@
       "section_id": "DLID-676f289jefvv"
     },
     {
-      "content_hash": "315d0ece18b8a4a39668b49f908bf2d6fd39116227100c70bf13ef15e09fa2ad",
+      "content_hash": "2c2a6565cd497339da9be14553642c68d758f6c5d063bb57e062af9ec85cc2e4",
       "heading": "要件定義書作成ワークフロー（既存アプリ解析版）",
       "position": 0,
       "section_id": "DLID-9ht6x2qngyt3"
@@ -134,12 +140,6 @@
       "section_id": "DLID-bm6v3f5n2kk7"
     },
     {
-      "content_hash": "9abc1dad8fba07688d40d9e4506474a48ea687689375eb40606d6f9f87faad7d",
-      "heading": "1.2 ルール文書・既存仕様の取得",
-      "position": 6,
-      "section_id": "DLID-ppw83kk2wfa3"
-    },
-    {
       "content_hash": "a2ab960db634599ab70ba21b850ea062a3a4110f1af940b2edbda4bb16285d66",
       "heading": "5.1 品質チェック",
       "position": 27,
@@ -182,12 +182,6 @@
       "section_id": "DLID-mh9j0pm2330q"
     },
     {
-      "content_hash": "e36a4b8ef05dbefd5db2dcb17a95ff445e5b756cd3094724a1aa65ddf40d423e",
-      "heading": "Phase 1: 事前準備",
-      "position": 4,
-      "section_id": "DLID-ryp40jq7yszm"
-    },
-    {
       "content_hash": "ee7b5a4c29ccdf1ba73bd60af7cdf4f2924f99b350d88aba0798c04c6d9591ea",
       "heading": "実行フロー概要",
       "position": 3,
@@ -198,6 +192,12 @@
       "heading": "5.5 完了案内",
       "position": 31,
       "section_id": "DLID-prjjwpcgwwfx"
+    },
+    {
+      "content_hash": "fa7fe39a02a38ece58604a5c78d0d8fb195072a7865e5929f82adabdc6088113",
+      "heading": "Phase 1: 事前準備",
+      "position": 4,
+      "section_id": "DLID-ryp40jq7yszm"
     }
   ]
 }

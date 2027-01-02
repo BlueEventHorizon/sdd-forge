@@ -75,6 +75,7 @@ def valid_candidate(**overrides):
             valid_section(id="dl-des001", path=DES, heading="Foo の処理 dl-des001")
         ],
         "requirement_sections": [valid_section()],
+        "referenced_sections": [],
         "collected_paths": [DES, REQ, STRATEGY, RULE, CODE],
         "implementation_instructions": "fm_to_pending.py を新規作成し、\n既存パターンに倣う",
         "verification": {"tests": "required", "tests_reason": None},
@@ -329,7 +330,7 @@ class ValidateCandidateTest(unittest.TestCase):
         )
 
     def test_sections_shape(self):
-        for name in ("design_sections", "requirement_sections"):
+        for name in ("design_sections", "requirement_sections", "referenced_sections"):
             for bad, fragment in (
                 ("x", f"{name} は配列"),
                 ([{"id": "dl-a"}], "必須フィールド"),
@@ -337,13 +338,25 @@ class ValidateCandidateTest(unittest.TestCase):
                 ([valid_section(label="REQ-001")], "未知フィールド"),
                 ([valid_section(id="")], ".id"),
                 ([valid_section(path="")], ".path"),
-                ([valid_section(heading=None)], "heading"),
+                ([valid_section(heading="")], "heading"),
                 ([valid_section(start_line=0)], "start_line"),
                 ([valid_section(start_line=10, end_line=9)], "start_line"),
                 ([valid_section(end_line=True)], "start_line"),
             ):
                 with self.subTest(name=name, bad=bad):
                     self.assert_rejected(valid_candidate(**{name: bad}), fragment)
+
+    def test_only_referenced_sections_may_point_to_a_whole_document(self):
+        whole = [valid_section(heading=None)]
+        self.assertEqual(
+            validate_candidate(valid_candidate(referenced_sections=whole), "TASK-001"),
+            [],
+        )
+        for name in ("design_sections", "requirement_sections"):
+            with self.subTest(name=name):
+                self.assert_rejected(
+                    valid_candidate(**{name: whole}), f"{name}[0].heading"
+                )
 
 
 class CreateContextTest(ProjectCase):
@@ -359,7 +372,7 @@ class CreateContextTest(ProjectCase):
         )
         context, errors = self.build()
         self.assertEqual(errors, [])
-        # Task の全フィールド + 加えた 8 つ（required_documents・required_files は
+        # Task の全フィールド + 加えた 9 つ（required_documents・required_files は
         # required_reading に置き換わる）
         self.assertEqual(
             list(context),
@@ -379,6 +392,7 @@ class CreateContextTest(ProjectCase):
                 "required_reading",
                 "design_sections",
                 "requirement_sections",
+                "referenced_sections",
                 "implementation_instructions",
                 "verification",
                 "spec_authority",
@@ -407,6 +421,21 @@ class CreateContextTest(ProjectCase):
         context, errors = self.build(valid_candidate(requirement_sections=[]))
         self.assertEqual(errors, [])
         self.assertEqual(context["requirement_sections"], [])
+
+    def test_referenced_sections_need_not_be_in_required_reading(self):
+        path = write_file(self.root, "docs/adr/ADR-001.md")
+        referenced = [valid_section(path=path, heading=None)]
+        context, errors = self.build(valid_candidate(referenced_sections=referenced))
+        self.assertEqual(errors, [])
+        self.assertEqual(context["referenced_sections"], referenced)
+
+    def test_referenced_path_must_exist(self):
+        referenced = [valid_section(path="docs/adr/ADR-999.md")]
+        context, errors = self.build(valid_candidate(referenced_sections=referenced))
+        self.assertIsNone(context)
+        self.assertTrue(
+            any("実在しないパス" in e and "ADR-999" in e for e in errors), errors
+        )
 
     def test_section_must_be_in_required_reading(self):
         for name in ("design_sections", "requirement_sections"):

@@ -1,37 +1,35 @@
 {
-  "applied_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
-  "content_hash": "e3b96af998af03584db38e213f1b9057723d2321d8da4169c468529fb534da5c",
+  "applied_hash": "daf0ee4d781b06d0a782f937ac04c265bcc0421655b9cfe5983569c26a9523a7",
+  "content_hash": "daf0ee4d781b06d0a782f937ac04c265bcc0421655b9cfe5983569c26a9523a7",
   "doc_link_id": "DLID-hme4nqx9d5gs",
   "keywords": [
+    "バージョン管理",
     ".version-config.yaml",
     "update-version",
     "setup-version-config",
     "sync_files",
-    "filter",
-    "scope",
-    "CHANGELOG",
+    "update_version_files.py",
     "get_version_status.py",
     "VersionDriftError",
+    "CHANGELOG",
     "tag_format"
   ],
-  "purpose": "散在するバージョン番号を .version-config.yaml を中心に一括更新する仕組み（setup-version-config / update-version スキルとその script）の設計を定める。",
+  "purpose": "マルチプラグインリポジトリで複数ファイルに散在するバージョン番号を、.version-config.yaml を中心に一括更新する仕組みの設計を定める。",
   "summary": [
-    "スキル構成（setup-version-config, update-version）と設計原則（非破壊の低レベル、テキスト置換、filter、標準ライブラリのみ、冪等性）",
-    ".version-config.yaml のスキーマ（targets, scope, exclude, sync_files, changelog, git）とタグ検索規則",
-    "scan_version_targets.py の設計と version_ref_files の検出アルゴリズム",
-    "calculate_version.py のバージョン計算（patch / minor / major / X.Y.Z、v prefix の許容）",
-    "update_version_files.py の置換モード（filter / changelog_header / path / simple）とドリフト検出",
-    "get_version_status.py による base ブランチとの比較と scope による変更検出",
-    "setup-version-config と update-version のワークフロー（Step 1〜10）、I/O アダプタ経由の更新",
-    "CHANGELOG 挿入規則、エラーハンドリング、テスト、影響範囲"
+    "setup-version-config と update-version の2スキルの構成と、非破壊の低レベル処理・テキスト置換・filter による絞り込みなどの設計原則",
+    ".version-config.yaml の targets、sync_files、changelog、git のスキーマと、tag_format の扱いおよびタグ検索候補の順序",
+    "scan_version_targets.py の検出対象と version_ref_files の検出アルゴリズム、calculate_version.py の新バージョン計算",
+    "update_version_files.py の filter・changelog_header・path・simple の置換モードと、FilterNotFoundError と VersionDriftError の区別",
+    "get_version_status.py による base ブランチとの比較と、scope による変更検出と needs_bump・scope_missing の出力",
+    "setup-version-config と update-version のワークフロー、I/O アダプタ経由のファイル更新、変更内容の収集と CHANGELOG 挿入",
+    "各スキルのエラーハンドリング、テストファイルと主要テストケース、影響範囲のファイル一覧"
   ],
   "tasks": [
-    "バージョン一括更新スキルの設計・改修",
-    ".version-config.yaml の設定・スキーマ変更",
-    "update_version_files.py や I/O アダプタの修正",
-    "CHANGELOG 挿入・タグ検索規則の変更",
-    "リリース時のバージョン更新の確認",
-    "バージョン管理 script のテスト追加"
+    "setup-version-config スキルの実装・修正",
+    "update-version スキルやバージョン置換スクリプトの実装・修正",
+    ".version-config.yaml の記述や sync_files・filter の設定",
+    "バージョン更新の失敗やドリフト検出の原因調査",
+    "CHANGELOG エントリ生成とタグ検索の挙動の確認"
   ],
   "title": "DES-023 バージョン管理ワークフロー設計書"
 }

@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-4zxqtf2m3x6t",
-  "indexed_hash": "ecfb895640f04a193377791c612df2b509ef4c5dbbe44baeb4601654a3b53b30",
+  "indexed_hash": "2148dc9787bec218e2968b47886c5e88962265bd44b10d2e171c91682c8b3f13",
   "last_check": {
     "result": "success"
   },
@@ -360,28 +360,28 @@
   ],
   "sections": [
     {
-      "content_hash": "286eb2a5da0141fee0eb70a1323b78427d51d54b3a9b8f2dc5d8b285d0c3516b",
+      "content_hash": "4528754e04ea12a9693fdb2f86fd975e292a49d0819466a90c2b38d58a75c951",
       "heading": "requirement レビュー基準",
       "position": 0,
       "section_id": "DLID-xc41w976xdae"
     },
     {
-      "content_hash": "e02c6767461441f76e66b7af24da281c347ff2f743fbac7501e20db53a6529b9",
+      "content_hash": "4777e72f6504981eecc1b755d33b090623168059128d16f4b3a2cf7670f93a09",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-ng6dkkh60wr1"
+    },
+    {
+      "content_hash": "d71212e352248c782b6bbb91672b9b89df5e6e6d8004e87358f6471e76e79bcf",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-rq073b3srn5w"
     },
     {
-      "content_hash": "e8d39d50e8aa946dc0754712a2620c817b0be5c88ea477875edf03a8192b5180",
+      "content_hash": "fd2b31950458847cfd6f754251badb5a8d64f1e2a651e70b39feccf365d0c89d",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-9m3kxp12y06x"
-    },
-    {
-      "content_hash": "f6ceec353087b5f0397a50e61298355d5a2c9300ab368ed508b519a3672496d3",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-ng6dkkh60wr1"
     }
   ]
 }

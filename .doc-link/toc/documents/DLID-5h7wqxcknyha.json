@@ -1,6 +1,6 @@
 {
-  "applied_hash": "0aa46b42f1fd9a11ec3c3d4a47b2d11fd2bd5d2309369f6986eba13d26994399",
-  "content_hash": "0aa46b42f1fd9a11ec3c3d4a47b2d11fd2bd5d2309369f6986eba13d26994399",
+  "applied_hash": "772ffa63628682e7fa047e31fb662e6ac348f6be96589c7d96f8cc4b09f5a6a8",
+  "content_hash": "772ffa63628682e7fa047e31fb662e6ac348f6be96589c7d96f8cc4b09f5a6a8",
   "doc_link_id": "DLID-5h7wqxcknyha",
   "keywords": [
     "並列 agent",
@@ -8,29 +8,26 @@
     "race condition",
     "return value",
     "orchestrator",
-    "書き込み競合",
     "中間ファイル",
+    "書き込み競合",
     "Read-Modify-Write",
-    "ファイルロック",
-    "Agent ツール"
+    "ファイルロック"
   ],
-  "purpose": "Agent ツールで複数の Agent を並列起動する際の共有リソースへの書き込み競合を、agent に共有リソースを書かせないことで発生させない出力契約を定義する",
+  "purpose": "Agent ツールで複数の Agent を並列起動する際の共有リソースへの書き込み競合を、発生させない出力契約として定義する。",
   "summary": [
-    "Agent ツールには OS プロセスレベルの排他制御が無く、並列 Agent が同一ファイルに Write すると後勝ちで結果が消失する問題",
-    "出力契約の適用範囲は並列 agent の結果を orchestrator へ渡す経路で、書き込み系 agent の担当成果物の編集や一時的な入力データは対象外",
-    "agent は結果を Agent ツールの return value で返し、orchestrator が main context で統合して成果物を書く基本原則",
-    "結果受け渡し用の中間ファイルやセッションディレクトリを作らない規定とその理由",
-    "agent と orchestrator の責務（完了待機、return value の統合、部分失敗の扱いなど）",
+    "並列 Agent が同一ファイルに書くと後勝ちで結果が消失する race condition と、ファイルロックが無いなど Claude Code 環境の制約",
+    "適用範囲は並列 agent の結果を orchestrator へ受け渡す経路で、担当範囲の成果物の編集や1回の処理の間だけ存在する入力データは対象外",
+    "agent は結果を共有リソースに書かず return value で返し、受け渡し用の中間ファイルやセッションディレクトリを作らない原則",
+    "agent の責務と、orchestrator の責務（完了待機、統合、成果物への書き込み、部分失敗の扱い）",
     "適用例として start-requirements の reverse-engineering における既存コード収集 agent",
-    "アンチパターン（共有ファイルへの直接書き込み、agent 内の Read-Modify-Write、ファイルロック、中間ファイル）",
+    "アンチパターン（共有ファイルへの直接書き込み、agent 内の Read-Modify-Write、ファイルロックによる排他、中間ファイル）",
     "新しい並列 agent を設計する際のチェックリスト"
   ],
   "tasks": [
-    "複数の Agent を並列起動する処理の設計",
-    "並列 agent の結果を orchestrator へ受け渡す方式の決定",
-    "並列 agent を使うスキルのレビュー",
-    "agent と orchestrator の書き込み責務の切り分け",
-    "並列実行時の部分失敗の扱いの設計"
+    "複数の Agent を並列起動するスキルの設計",
+    "並列 agent の結果の受け渡し方法の決定やレビュー",
+    "orchestrator による結果の統合と部分失敗時の扱いの設計",
+    "agent の共有ファイル書き込みによる競合の調査と修正"
   ],
   "title": "DES-022 並列 agent 出力契約パターン 設計書"
 }

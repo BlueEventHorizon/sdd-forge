@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-2becz9x7x407",
-  "indexed_hash": "8523e55c0f4e0ae43f83db9a9d6da6f5e3164068eeec35153015b54465018bcf",
+  "indexed_hash": "ec1c6c53bede6824856d2dc64fbf0327deb9df915fbb8635eec4661b95dc6c77",
   "last_check": {
     "result": "success"
   },
@@ -22,34 +22,16 @@
   ],
   "sections": [
     {
-      "content_hash": "11c5daad6c7b3b0e0f9831f4ba573ebb3668d56a1bc2f161e067dfb7457688d0",
-      "heading": "DES-066 `/forge:review` の対象の決め方 設計書",
-      "position": 0,
-      "section_id": "DLID-6ptq8wszkzc1"
-    },
-    {
-      "content_hash": "339e6b14b40ed602478e2cb183c9a72eb5f8fd15eefd160dbbe7e45ee658003b",
-      "heading": "3.1 対象の文を作る [CRITICAL]",
-      "position": 4,
-      "section_id": "DLID-gqsp73zkpe1s"
-    },
-    {
-      "content_hash": "595831f933a9007b4c19fe56bcd1ba4da5e3c2acdc6a9086bcd16b5a55451d0b",
-      "heading": "3.2 ベースのブランチを決める [CRITICAL]",
-      "position": 5,
-      "section_id": "DLID-scgn267vyecg"
-    },
-    {
-      "content_hash": "5e5ac640bd1dcf14d564696fe5f91b447e3bfd62d72855e39833913897dcc320",
-      "heading": "3. モジュール設計",
-      "position": 3,
-      "section_id": "DLID-bfqf7jvptv5x"
-    },
-    {
       "content_hash": "7ae31e09477d2f7a85f8012beb4e5a11947d7032114828b6f2d35499ab0925fd",
       "heading": "2. 構成",
       "position": 2,
       "section_id": "DLID-4315gh92dj84"
+    },
+    {
+      "content_hash": "7f1eb3ca7fe2c83677435744b41d01b06d966d39387e2993304f07118642bdf5",
+      "heading": "3.2 ベースのブランチを決める [CRITICAL]",
+      "position": 5,
+      "section_id": "DLID-scgn267vyecg"
     },
     {
       "content_hash": "a1d51b4f42d2b89708b0d1a1fdf62d824b3eb0920e7df2f73f103dd20af75d6a",
@@ -58,10 +40,28 @@
       "section_id": "DLID-9pjrcgdmq9az"
     },
     {
-      "content_hash": "a5a705eabc6aec899ba8d39c68bd8b0bd9d1d3e0dfaf5eac1d65e3c577d54bee",
+      "content_hash": "b668e7c99334dbb4a06ee06f3db4ef911c86f137effc7acd36cd3951716dda08",
       "heading": "4. テスト設計",
       "position": 6,
       "section_id": "DLID-6cwf3ek56baa"
+    },
+    {
+      "content_hash": "b6d8e9498b5bf9bb930eec61e8585b7677a705fbc50e8cae3ab95b3eaa8d7e7d",
+      "heading": "3.1 対象の文を作る [CRITICAL]",
+      "position": 4,
+      "section_id": "DLID-gqsp73zkpe1s"
+    },
+    {
+      "content_hash": "d9b2266841c26015a5a555fc3d653470061c151a9f702df75354caf54bdb5bfd",
+      "heading": "3. モジュール設計",
+      "position": 3,
+      "section_id": "DLID-bfqf7jvptv5x"
+    },
+    {
+      "content_hash": "df69b8c9e54839394dc3c43bfac4a9886c4b56414c15631b7c791d6a783676ab",
+      "heading": "DES-066 `/forge:review` の対象の決め方 設計書",
+      "position": 0,
+      "section_id": "DLID-6ptq8wszkzc1"
     }
   ]
 }

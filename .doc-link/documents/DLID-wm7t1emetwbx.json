@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-wm7t1emetwbx",
-  "indexed_hash": "be4b6c77343aa55c996617e890dfefaa1377649c09751975e70ca3a8bd50e066",
+  "indexed_hash": "5aff15c6d65b89de0851c75af7ba03c701796a70e1ac7e2861534d7aaa73e490",
   "last_check": {
     "result": "success"
   },
@@ -191,28 +191,28 @@
   ],
   "sections": [
     {
-      "content_hash": "20e70d63e7d7be3700dd9f5ffef3555bbbfde2ffc6e17e49a4ccc76883a3c993",
+      "content_hash": "192bc2bcfdcb8c2dafde953c2d0352017d9edbcbb55942f591056c045d878791",
+      "heading": "2. チェック順",
+      "position": 2,
+      "section_id": "DLID-wn2atcngzmcv"
+    },
+    {
+      "content_hash": "24773861a3c1b543fea36bc171eb2d2cea6c6f0065ef3f96c8c03654876945d7",
       "heading": "3. 判定ルール",
       "position": 3,
       "section_id": "DLID-ygkp2zrfehc0"
     },
     {
-      "content_hash": "255ef52d469336c6e4d45d3474deddec2927229670643d47fe53fca5abbb6186",
-      "heading": "generic レビュー基準",
-      "position": 0,
-      "section_id": "DLID-1d22mabn3k7z"
-    },
-    {
-      "content_hash": "2a3b7ba40a78c1188019bb1b02d1c186c2224acfc68abc53643f1cc2dd64e198",
+      "content_hash": "9dd0a352f1415a05dec93b99b42647c9e443ad7a400338b56164c43416c36c99",
       "heading": "1. SSOT参照",
       "position": 1,
       "section_id": "DLID-63wpw8s262ay"
     },
     {
-      "content_hash": "ee14de3deb4d0d296b1b99f2e1750fae57343b7e211b71b3e3b637e811b9c83a",
-      "heading": "2. チェック順",
-      "position": 2,
-      "section_id": "DLID-wn2atcngzmcv"
+      "content_hash": "ad03e13403785e4db72708fa2b14f3d6cd172061d21c85554efb4cd6a3d37168",
+      "heading": "generic レビュー基準",
+      "position": 0,
+      "section_id": "DLID-1d22mabn3k7z"
     }
   ]
 }

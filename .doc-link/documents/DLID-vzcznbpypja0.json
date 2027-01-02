@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-vzcznbpypja0",
-  "indexed_hash": "3b1c8b13699adb30f3b4e16883990d79c498cdf52ed397ad61f6604be6717d65",
+  "indexed_hash": "d142d81bea659113efcc641370df1f631f7359893596f566dacb241762a5441c",
   "last_check": {
     "result": "success"
   },
@@ -28,16 +28,16 @@
       "section_id": "DLID-h5g67a7v5s41"
     },
     {
-      "content_hash": "0f709db38d15a641f4b750f6c416fd5a36d2728f1227f7f37259e832d9fdd8eb",
+      "content_hash": "089beca2caf33167a121a59d5639553c354d788f133502cf6485137964630cb6",
       "heading": "reverse-engineering モード（ソース解析）",
       "position": 9,
       "section_id": "DLID-6dy52vz8qty2"
     },
     {
-      "content_hash": "2506d102be0b5b58e48b8758933c0c4186f2bc43ee86b7d048cf3bb2edb3b6e4",
-      "heading": "5. モード別ワークフロー",
-      "position": 7,
-      "section_id": "DLID-2egtpemde2xx"
+      "content_hash": "173d174ad82cf2c720427a81da946261189472f2abea82e8caacf81a24cd1be6",
+      "heading": "6. 設計原則",
+      "position": 11,
+      "section_id": "DLID-zzx8h40tmksr"
     },
     {
       "content_hash": "2b145e917b793aa28e587fd20c4883d7e6a1d9ec5765ae75355f496264952048",
@@ -46,10 +46,10 @@
       "section_id": "DLID-fas5fps7jrk5"
     },
     {
-      "content_hash": "2d37a29aa9604036bbe4e633963937195b89ee00da89600d1c9916a6daabbefc",
-      "heading": "interactive モード（対話型）",
-      "position": 8,
-      "section_id": "DLID-hxa1da4n9evs"
+      "content_hash": "34ffc03f72cb16f4fe00a62cf6d4768ff3e61248c9adfd90dbaf26704334a5cd",
+      "heading": "5. モード別ワークフロー",
+      "position": 7,
+      "section_id": "DLID-2egtpemde2xx"
     },
     {
       "content_hash": "47d927aa99575e689b447c531ec0c19610ae7a8350e3bae50f22ea3807b88e06",
@@ -58,10 +58,10 @@
       "section_id": "DLID-qny8c0ssq28r"
     },
     {
-      "content_hash": "4ae1ad8c912663e4828431613eb34d413d9dfbdbf66f30fb9a1ca21ac1547daa",
-      "heading": "4. SKILL.md（ディスパッチャー）の責務",
-      "position": 5,
-      "section_id": "DLID-e7pgg49m7f7f"
+      "content_hash": "5329e314c2a37a2937e3b4e93040c6e1be314fbc83daf130c014e199d16ac0c9",
+      "heading": "ワークフローの自己完結性",
+      "position": 14,
+      "section_id": "DLID-ytmg6ewt2ye5"
     },
     {
       "content_hash": "53b33c7bb84e6a361530cf02ff141bc3186547f5aeb7512c361413cf91a7ef51",
@@ -94,34 +94,34 @@
       "section_id": "DLID-bqpawv5raw0d"
     },
     {
-      "content_hash": "84285c9cb93bfd897cbe79499535efe736508d35971d6790fd59cb599d792079",
-      "heading": "DES-017 forge 要件定義書作成ワークフロー 設計書",
-      "position": 0,
-      "section_id": "DLID-pnpgkrxav1r0"
-    },
-    {
       "content_hash": "9c3ad78df5cf14f5ded4eddb89d7948c384c382d59cef16088b35cad4ef18ba7",
       "heading": "1. 概要",
       "position": 1,
       "section_id": "DLID-4kazj857n6p2"
     },
     {
-      "content_hash": "d33f8718e169b20e62f1cc15013b3809dbf1d72c439290dcbe8ea097be67dcba",
-      "heading": "6. 設計原則",
-      "position": 11,
-      "section_id": "DLID-zzx8h40tmksr"
+      "content_hash": "c5ee2857897bc8a862e85fc2feaa282fd889e1b735762b2091aae3a014fd5acf",
+      "heading": "4. SKILL.md（ディスパッチャー）の責務",
+      "position": 5,
+      "section_id": "DLID-e7pgg49m7f7f"
     },
     {
-      "content_hash": "e8328a724b7b24c09f156aa9e1f415287240d00f6a909416fb0739e92c5a8a6d",
-      "heading": "ワークフローの自己完結性",
-      "position": 14,
-      "section_id": "DLID-ytmg6ewt2ye5"
+      "content_hash": "de23c09f5e5952e2719bcf680edb737ffb464f8bdab937c6979d3a2ec6c41adf",
+      "heading": "interactive モード（対話型）",
+      "position": 8,
+      "section_id": "DLID-hxa1da4n9evs"
     },
     {
       "content_hash": "e8ac90210c3298646e7e0e3cddad6a43b2ac762a35a1332e9c5ce12d059a2bb3",
       "heading": "from-figma モード（Figma 取り込み）",
       "position": 10,
       "section_id": "DLID-g5t25ywp037n"
+    },
+    {
+      "content_hash": "f2c311586b976dc25293b778b60974453aff2178fe20a9bdbf2fc6fe5941797c",
+      "heading": "DES-017 forge 要件定義書作成ワークフロー 設計書",
+      "position": 0,
+      "section_id": "DLID-pnpgkrxav1r0"
     }
   ]
 }

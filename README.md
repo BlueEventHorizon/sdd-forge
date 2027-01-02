@@ -23,7 +23,7 @@
 - **実装時** — コードを書く前にプロジェクト固有の実装ルールと関連仕様を収集する。
 - **レビュー時** — レビュアーがプロジェクトのルールと仕様を自分で探して読み、汎用的なベストプラクティスではなくプロジェクトの実際の基準で見る。
 
-forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）を検査し、title の無いリンクに参照先の記録を書く（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
+forge の `/forge:query-db-rules` / `/forge:query-db-specs` / `/forge:update-db-rules` / `/forge:update-db-specs` は、文書検索のプラグインに検索・索引更新を実行させる。`/forge:update-db-links` は、文書の参照（リンク）の書き直しを同じプラグインに実行させる。title の無いリンクに参照先の記録を書き、文書の移動や見出しの改名で古くなったリンク先を直す（索引の更新からも呼ばれる）。検索の方法は、そのプラグインが決める。これによりコンテキストの欠損がなくなる — AI がシニアメンバーと同じ知識で実装・レビューできるようになる。
 
 文書検索の導入方法と設定（検索方法を固定する手順を含む）は [setup-doc-link_ja.md][setup-doc-link-ja] を参照。レビューに使う AI（Claude Code か Codex）の指定は [レビューに使う AI の選び方][review-backend-ja] を参照。
 
@@ -110,6 +110,7 @@ forge 0.2.0 より前の計画書に `design_section_ids` がない場合は、`
 | [**start-uxui-design**][guide-uxui-design-ja]       | 要件定義書からデザイントークン・UI 仕様を UX 評価付きで創造                                                                                                                                                                                                             | `"UXUIデザイン"`                    |
 | **create-requirements-from-plan-mode**              | Claude plan mode の Markdown plan から要件定義書を作成。plan の内容は詳細設計も含めて取り込む（設計書は作らない。forge 実装計画書 `{feature}_plan.json` は対象外）                                                                                                      | `"plan mode から要件作成"`          |
 | **merge-specs**                                     | 2 つの仕様 DIR（基本 / 追加）の齟齬を内容単位で解消。追加側を正として基本側を更新し、同一スコープの新規分のみ移す（別スコープは分離維持）                                                                                                                               | `"spec をマージ"`                   |
+| **migrate-satisfies**                               | 本文に要件の識別子を書いた既存の設計書を、充足の宣言（設計の節が満たす要件の節を並べた、表示されない記述）へ移し、対応の抜けを補う。通常の運用では使わない                                                                                                              | `"設計書を充足の宣言へ移す"`        |
 | [**setup-doc-structure**][guide-doc-structure-ja-s] | `.doc_structure.yaml` 生成 + ディレクトリ scaffold                                                                                                                                                                                                                      | `"初期設定"`                        |
 | [**setup-version-config**][guide-setup-ja-s]        | `.version-config.yaml` 生成・更新                                                                                                                                                                                                                                       | `"バージョン設定"`                  |
 | [**update-version**][guide-setup-ja-2]              | バージョン一括更新。patch/minor/major/直接指定                                                                                                                                                                                                                          | `/forge:update-version`（手動のみ） |

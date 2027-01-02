@@ -1,36 +1,35 @@
 {
-  "applied_hash": "42078ad3dfb8dcf979e247acb0e38f18b018ca07c270d224550efd2c108de901",
-  "content_hash": "42078ad3dfb8dcf979e247acb0e38f18b018ca07c270d224550efd2c108de901",
+  "applied_hash": "2181ccf5963d18b8b8867f236f5decfe1012eb8f587c8ecccc505fc795e9187f",
+  "content_hash": "2181ccf5963d18b8b8867f236f5decfe1012eb8f587c8ecccc505fc795e9187f",
   "doc_link_id": "DLID-m0zzg6nfe1sf",
   "keywords": [
     "内蔵ドキュメント検索",
     "query-forge-rules",
-    "rules-query-worker",
     "query_exchange.py",
-    "内蔵索引",
+    "rules-query-worker",
     "rules_toc.yaml",
+    "Required documents",
     "検索 ID",
     "関連選定係",
-    "Required documents:",
+    "受け渡し係",
     "REQ-035"
   ],
-  "purpose": "forge の内蔵ドキュメント検索を、検索窓口・関連選定係・受け渡し係の 3 つの責務で実現する設計を定める。",
+  "purpose": "forge の内蔵ドキュメント検索を、検索窓口・関連選定係・受け渡し係の 3 つの責務で実現する設計を定める",
   "summary": [
-    "検索窓口・関連選定係・受け渡し係の責務と、検索 ID だけを運ぶデータ受け渡し",
-    "REQ-035 を読み解いたシナリオ S1 から S9（正常、該当なし、索引が無い、未完了、空の記述など）",
-    "検索依頼・検索結果・内蔵索引などの共有データと、処理 M-01 から M-07 の契約",
-    "検索以外の作業を行わないための防御の層（Agent 境界・Role 制約・allowlist）",
-    "受け渡し係 `query_exchange.py` の操作 `open`・`request-path`・`finish`・`check`、終了コード、置き場と動作の原理",
-    "関連選定係のカスタム Agent `rules-query-worker` の frontmatter・制約・手順・AI の出力の契約",
-    "検索窓口の継承型 SKILL `query-forge-rules` の手順と `allowed-tools`",
-    "内蔵索引 `rules_toc.yaml` の利用、標準ライブラリのみの使用、テストと lint"
+    "3 つの責務の構成と、Required documents: とパスの一覧を返す出力形式",
+    "REQ-035 を読み解いたシナリオ S1 から S9 と、責務・クラス図・シーケンス図",
+    "検索 ID・検索依頼・検索結果・内蔵索引・一覧の共有データ定義と、処理 M-01 から M-07 の契約",
+    "検索以外の作業を行わないための、Agent 境界・Role 制約・allowlist の防御の層",
+    "query_exchange.py の open・request-path・finish・check の操作、終了コード、データの構造、処理の手順",
+    "カスタム Agent rules-query-worker の定義と、検索窓口の SKILL query-forge-rules の手順",
+    "内蔵索引 rules_toc.yaml の利用、テストと検査、旧設計書 DES-001 との関係"
   ],
   "tasks": [
-    "`query-forge-rules` SKILL を実装・修正する作業",
-    "`query_exchange.py` を実装・修正する作業",
-    "`rules-query-worker` の Agent 定義を変更する作業",
-    "内蔵ドキュメント検索のテストや lint を追加・変更する作業",
-    "検索 ID による依頼と結果の受け渡しを設計・確認する作業"
+    "query-forge-rules の内蔵ドキュメント検索の実装・修正",
+    "query_exchange.py の実装・テスト",
+    "rules-query-worker の Agent 定義の作成・修正",
+    "検索窓口の SKILL の手順と allowed-tools の確認",
+    "agent とのデータ受け渡しによる検索の設計・レビュー"
   ],
   "title": "DES-090 forge 内蔵ドキュメント検索 設計書"
 }

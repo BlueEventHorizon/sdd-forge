@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-540ak6kxrsxp",
-  "indexed_hash": "59c627bfbc25158e1082db239755863a0988689295dad767871f1ab352f62359",
+  "indexed_hash": "82d5ce16e187ae2f0f690a95f73c7d9f78c96be077e8f8c694fe050424ecbc0f",
   "last_check": {
     "result": "success"
   },
@@ -87,6 +87,12 @@
   ],
   "sections": [
     {
+      "content_hash": "1871d316b969a1af128fc1e0c0d15bf361faac697b73b3c8336afee26e3979a4",
+      "heading": "対象は実装であって旧仕様の文書ではない",
+      "position": 6,
+      "section_id": "DLID-0g84f9zw6dkw"
+    },
+    {
       "content_hash": "1bad6db5169c516c422eb30edfd0896040f99e451bd2c1169f532a72bc8b3e70",
       "heading": "追加開発ワークフローとの関係",
       "position": 7,
@@ -99,16 +105,10 @@
       "section_id": "dl-33xp9c"
     },
     {
-      "content_hash": "21303e7658f3941c6f9c2cbef23ac4b0d32ff8b4757708a726dfb82403c830b4",
+      "content_hash": "373a2dce5edaa026963b312bfdde846cef18ad786b6b27a35b5d8d169ad9b724",
       "heading": "計画と実装は現行の実装を起点にする",
       "position": 2,
       "section_id": "dl-1g1pfy"
-    },
-    {
-      "content_hash": "3e20c51dabce7b16b382afcbe75fcf3624d1d588b41a0dc2801e3b03cbd8a689",
-      "heading": "差分開発で最も難しいこと",
-      "position": 4,
-      "section_id": "DLID-jzfkn19jkack"
     },
     {
       "content_hash": "55c1a47f526f387de8dd90092c9b8bff238d0008ba642392db5e2461abd8eb03",
@@ -123,19 +123,19 @@
       "section_id": "DLID-xqv8kaw9twzn"
     },
     {
+      "content_hash": "9827eb54632557464562db0ac06efb9a42dd0427068b38fb4f23b8146e730484",
+      "heading": "差分開発で最も難しいこと",
+      "position": 4,
+      "section_id": "DLID-jzfkn19jkack"
+    },
+    {
       "content_hash": "e654ffe295515ec1deb017bf61528ab9b2e6b621a41e1b6b9b10aa70674a0ea6",
       "heading": "計画書との線引き",
       "position": 3,
       "section_id": "DLID-9vrrxypvrb4q"
     },
     {
-      "content_hash": "eab1fc08386b8a057d3976b6999c097bb5cd0ab97194ec25f9e90b5506fcf04d",
-      "heading": "対象は実装であって旧仕様の文書ではない",
-      "position": 6,
-      "section_id": "DLID-0g84f9zw6dkw"
-    },
-    {
-      "content_hash": "ed7800cb26da4ee1134d0998b4ae52c50b84b67555453a9158b4a31d04866eec",
+      "content_hash": "eac1ee1a659bd989ea8671f6727db1f0295341f782c2b5756a9b824368872e10",
       "heading": "実装戦略書 作成原則",
       "position": 0,
       "section_id": "DLID-fwyy5a0yrjzb"

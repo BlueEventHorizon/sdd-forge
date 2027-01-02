@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-s1ds8dcyfn7p",
-  "indexed_hash": "f6286d4e4a71e26db6014b32c90bb1083e1daa5eb720ca1d8496a150fb060ad5",
+  "indexed_hash": "3f04fa272a673debbf2f3a44166d45ba8e5df1c2150c49a6002ab98fb5ae33e9",
   "last_check": {
     "result": "success"
   },
@@ -74,10 +74,10 @@
   ],
   "sections": [
     {
-      "content_hash": "15ea1ef421b053ec0e2392bda682e5a268f946db862f58aa975606cbd657bdb0",
-      "heading": "3.1 概要",
-      "position": 6,
-      "section_id": "DLID-8k06jb24sm0m"
+      "content_hash": "0589c7a4f7ad2f042ddb5ea272647ebccb03d4d2c47607d32541cb005305b342",
+      "heading": "3. 共通コンテキスト収集フレームワーク",
+      "position": 5,
+      "section_id": "DLID-594p7wtejzgg"
     },
     {
       "content_hash": "1b1754affc1919db5bc97fe23df7ee3e9118b89a2c4335c6676ab62d32e7206f",
@@ -104,16 +104,16 @@
       "section_id": "DLID-5t4zehyzcgv3"
     },
     {
-      "content_hash": "37147952296914a99ead5743d42c4e298da8846a23317dbc2ef0cb1bb216cc29",
-      "heading": "インライン prompt による自己完結性の確保",
-      "position": 9,
-      "section_id": "DLID-8hqa0500qbvd"
+      "content_hash": "3cf4ec427281abcafe102f633c3a8b17f8cf258c3950ca82ab74cd042dd245e8",
+      "heading": "3.3 既存コード収集 agent の指示方式",
+      "position": 8,
+      "section_id": "DLID-xjfj833rxmmz"
     },
     {
-      "content_hash": "40db91297f008645d8a62f09eb86d3aad5de319d2e0f84820e295a9d082e07cd",
-      "heading": "2.2 責務分担",
-      "position": 4,
-      "section_id": "DLID-vw9r909jdsj7"
+      "content_hash": "414636c864153b3b91485c0a8ee9c078f6038c6e5e8fb521e7b564316f3d8e14",
+      "heading": "3.1 概要",
+      "position": 6,
+      "section_id": "DLID-8k06jb24sm0m"
     },
     {
       "content_hash": "45ae81ff21441e792cac1a3e3641151dc72f54eee8a3586df169050c3826e35a",
@@ -146,12 +146,6 @@
       "section_id": "DLID-jsc1res7bbed"
     },
     {
-      "content_hash": "6d3325a08582ff03e5742a72f1fa8960bc07a93e93a77b46c11a9a9a03321d99",
-      "heading": "3.2 収集結果の受け渡し",
-      "position": 7,
-      "section_id": "DLID-x938ggdm1j1v"
-    },
-    {
       "content_hash": "6f1f55c1a50b05ed790da9ded951b5054f2f6309135485e75670c3dfe61af734",
       "heading": "3.4 収集の順序と統合",
       "position": 10,
@@ -170,10 +164,10 @@
       "section_id": "DLID-cmphr8kzpzj3"
     },
     {
-      "content_hash": "8c1e28f38add585b1abc1460e4596b47fbad72efea8df627fad4cecdf4c0ad2f",
-      "heading": "3.3 既存コード収集 agent の指示方式",
-      "position": 8,
-      "section_id": "DLID-xjfj833rxmmz"
+      "content_hash": "7a74588c1d3e21cf2688e419cde7c4d47b6e9d40176188fdb086d696ad76f89d",
+      "heading": "インライン prompt による自己完結性の確保",
+      "position": 9,
+      "section_id": "DLID-8hqa0500qbvd"
     },
     {
       "content_hash": "a1baffdd11afc12a67cffed455d6e1674888527a233379617fc2b4b8dfa7067f",
@@ -182,7 +176,7 @@
       "section_id": "DLID-nrgfa8zy309t"
     },
     {
-      "content_hash": "aed62df4d68f73409da4db98033d55b06fe100d814ab612edabdb3341f46bef5",
+      "content_hash": "a8fff22fa9a16c08109adf7998e24426fefee08a5fc87e18f6836c7b96f6e1a3",
       "heading": "2. アーキテクチャ概要",
       "position": 2,
       "section_id": "DLID-bt8tcf4e4pbr"
@@ -194,22 +188,28 @@
       "section_id": "DLID-8q9m48m16szv"
     },
     {
-      "content_hash": "d4daf9fe233f65b097043aaf204213fd445ebc3b8be02c16ca5891e1e5e5c97a",
-      "heading": "3. 共通コンテキスト収集フレームワーク",
-      "position": 5,
-      "section_id": "DLID-594p7wtejzgg"
-    },
-    {
-      "content_hash": "d9f43f2b8625b50121c0bfddaa8c42022c015112a8eb834fb4c0e0f2a01804aa",
+      "content_hash": "cba47381295586ba140ffdfa1bf9d9426e02a6bc088f6eeca230e5b8e0a6a5cd",
       "heading": "DES-010 create-* スキル オーケストレータ化設計書",
       "position": 0,
       "section_id": "DLID-dr1pscmyyp6b"
+    },
+    {
+      "content_hash": "e5dd27ee432ead40da3e74725aa3eda3a889f62f982858c5541d8e52652d7994",
+      "heading": "3.2 収集結果の受け渡し",
+      "position": 7,
+      "section_id": "DLID-x938ggdm1j1v"
     },
     {
       "content_hash": "e9b723bc628266f35a6deff2e6718f56fe9bdb84b5800a3ec9fabb934573d70b",
       "heading": "4.2 start-plan",
       "position": 15,
       "section_id": "DLID-7r2d232cbg8r"
+    },
+    {
+      "content_hash": "f35b9ca3fb0bd5c38d399b919ee18d8f6ad98f3252d44a95471dfe487b058a3b",
+      "heading": "2.2 責務分担",
+      "position": 4,
+      "section_id": "DLID-vw9r909jdsj7"
     }
   ]
 }

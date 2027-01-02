@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-jtc4qnjwbdxf",
-  "indexed_hash": "661251ff504d1a90f4d01ac1a09ec136de725236129f5d4e7b99f47fc0e3de07",
+  "indexed_hash": "caaa03178fd10e7d215a061470d40124c849905ad8c5b411e64bce92e24c5616",
   "last_check": {
     "result": "success"
   },
@@ -80,10 +80,10 @@
       "section_id": "DLID-zbs6pkr4ph7r"
     },
     {
-      "content_hash": "3533a69d10b193f0283ef7415555a78aae0408c0ce5083384ce6115651afc4f0",
-      "heading": "追加 feature frontmatter 定義",
-      "position": 0,
-      "section_id": "DLID-mtbb2d3xdgax"
+      "content_hash": "19d4c353533c96e74b4fdd04bb0e6f97c42187f6a89dfcad1b726afd682d48b7",
+      "heading": "1. feature_type（差分 feature の一時マーカー）",
+      "position": 1,
+      "section_id": "DLID-64qm6d9a3mg5"
     },
     {
       "content_hash": "42b8926f1b3445be339a7b424e82626e142fb7dbd4dad21b1fc96b243c678fb9",
@@ -104,12 +104,6 @@
       "section_id": "dl-rr8076"
     },
     {
-      "content_hash": "9c559e823e39b0ca8ea8a88854d1d6a248561127fd7d0a3b6bf3c05ae808787b",
-      "heading": "1. feature_type（差分 feature の一時マーカー）",
-      "position": 1,
-      "section_id": "DLID-64qm6d9a3mg5"
-    },
-    {
       "content_hash": "a250b8bc490935507054190ec4899f392e933be3aed1a620c017444b37aa7325",
       "heading": "1.1 要件定義書・設計書（Markdown）",
       "position": 2,
@@ -120,6 +114,12 @@
       "heading": "3. 他のツールのキーとの衝突回避",
       "position": 9,
       "section_id": "DLID-bj3cgenw0m2f"
+    },
+    {
+      "content_hash": "a67fb8d128cf4285ed2b031f323629b031346fecab0489a0793802af148d166c",
+      "heading": "追加 feature frontmatter 定義",
+      "position": 0,
+      "section_id": "DLID-mtbb2d3xdgax"
     },
     {
       "content_hash": "aaae920fa6acb956a5da1c5a8d9189baf285f31cebfe5b27f67e25bba8fbd7aa",

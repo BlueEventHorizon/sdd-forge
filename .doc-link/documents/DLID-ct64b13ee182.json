@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-ct64b13ee182",
-  "indexed_hash": "fcdb7d38fdd27ea7fab000781ed73065c451592ad4b82c7420baa077fe82052d",
+  "indexed_hash": "747b2a1a8f46fa857df14015edaf13b368cbb8f4b2489b5023cace718e1b48aa",
   "last_check": {
     "result": "success"
   },
@@ -106,6 +106,12 @@
       "section_id": "DLID-z95x19p40s6p"
     },
     {
+      "content_hash": "160469e7baedabc513a8db156cbdf2d499d1e3c7345bacf5a94e3a531a434d16",
+      "heading": "3. 適用対象",
+      "position": 10,
+      "section_id": "DLID-0wz5a4q3pg07"
+    },
+    {
       "content_hash": "23dc2fe0cd636d180230d9d721f48d95b2999fab14bbd5820506e29e1cce8523",
       "heading": "2. 要件",
       "position": 3,
@@ -118,16 +124,16 @@
       "section_id": "DLID-6wbsjebtgzdz"
     },
     {
+      "content_hash": "3d6f77e8e237c21b5cc70ecaeeef5f76bdf026817db9c058c9c4a37822bc6233",
+      "heading": "REQ-001 オーケストレータパターン要件",
+      "position": 0,
+      "section_id": "DLID-199njmm1vmsn"
+    },
+    {
       "content_hash": "5026d793247bc8468200521aa603d968874fd63bb51b9a021375b60aab37c90e",
       "heading": "並列実行可能な構造とデータの受け渡し",
       "position": 6,
       "section_id": "DLID-1t4eyat3jpvp"
-    },
-    {
-      "content_hash": "7096ade88127f950dced24f481d991526f6628ce5e65cb8e1cfc45d06faffe4e",
-      "heading": "REQ-001 オーケストレータパターン要件",
-      "position": 0,
-      "section_id": "DLID-199njmm1vmsn"
     },
     {
       "content_hash": "79593bed74915b15ff3aa0c00e0c363d3e2a3682448f71201e047e0da3c7cede",
@@ -146,12 +152,6 @@
       "heading": "ユーザー入力の解釈は AI が行う",
       "position": 9,
       "section_id": "DLID-tadfv5fhkz3d"
-    },
-    {
-      "content_hash": "c7f789e4208f181ff3aeee5d400e9eebc44a8a120c67dd44098621b7af19f526",
-      "heading": "3. 適用対象",
-      "position": 10,
-      "section_id": "DLID-0wz5a4q3pg07"
     },
     {
       "content_hash": "c931e2e7b7483fafb27ef3330df083c319e57988fe50fb8a3b91117ea5836000",

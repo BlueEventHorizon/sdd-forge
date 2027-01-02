@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-9byg0qbksas5",
-  "indexed_hash": "2d3cd2d023c387039b8d2a0d105b3ba7b4aaa6c0fa8d333a21ebe3ef57789bc2",
+  "indexed_hash": "75595abb9317f332c187590b5af8a111ff2f34d6dc15a99964561aa3ad038b52",
   "last_check": {
     "result": "success"
   },
@@ -165,12 +165,6 @@
   ],
   "sections": [
     {
-      "content_hash": "0af6e6729b46995ca5d3fe3c9a028b743e428d0833162ea98ad987966965009b",
-      "heading": "1.2 決定",
-      "position": 3,
-      "section_id": "DLID-xpjcrcmwf6aj"
-    },
-    {
       "content_hash": "22c1ff8238b387e989864d18bb3bb8ab672a12d84163c93df70297b25812c9b5",
       "heading": "2.1 コンテキスト",
       "position": 7,
@@ -207,22 +201,28 @@
       "section_id": "DLID-kt22z81n4t27"
     },
     {
+      "content_hash": "a30d4209df37b03fe6dcc6ab2c81204287e4de99ee265576b87664a157009ee4",
+      "heading": "1. 内蔵ドキュメント検索の関連選定係を、Bash を持ち script 経由で結果を渡す構成にする",
+      "position": 1,
+      "section_id": "DLID-wjpj3mxgggen"
+    },
+    {
       "content_hash": "a565a176d743be0bb94b5c7076c57fb26fd5a29314c4301e69dc63e3e2cc86f8",
       "heading": "2.4 影響",
       "position": 10,
       "section_id": "dl-mtg7ma"
     },
     {
-      "content_hash": "ba454f0be0f37a32fd091a781e3496be45be4f69ef241713bf627120f4ca6743",
+      "content_hash": "c5ed1d75c486b996c4fc44bd935d74bcc79bacb745af2c328b7b0a7168e73dbd",
       "heading": "ADR-091 forge の決定記録",
       "position": 0,
       "section_id": "DLID-nw62e7j4zbar"
     },
     {
-      "content_hash": "e4d8f09b5d3ab5f718129fcf9f2466bde248e03d6691bc2f00625da6f00dfe3f",
-      "heading": "1. 内蔵ドキュメント検索の関連選定係を、Bash を持ち script 経由で結果を渡す構成にする",
-      "position": 1,
-      "section_id": "DLID-wjpj3mxgggen"
+      "content_hash": "e7f666150d91ff19fa3ed781547de88b8883c7223827108a46a94cfa437c7200",
+      "heading": "1.2 決定",
+      "position": 3,
+      "section_id": "DLID-xpjcrcmwf6aj"
     },
     {
       "content_hash": "ef319a7e714b5b94a2bce322e00846bdd4e1babf1463ed38c2b721b1abda4718",

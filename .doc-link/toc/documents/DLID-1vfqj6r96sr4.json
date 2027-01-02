@@ -1,6 +1,6 @@
 {
-  "applied_hash": "1b18e4849ad2e90800e62fcb81e8558817723fc7854130136c5548d6076be0c9",
-  "content_hash": "1b18e4849ad2e90800e62fcb81e8558817723fc7854130136c5548d6076be0c9",
+  "applied_hash": "c353d27970e8c06358c30dc327246ab5f5e9434b25c9c62958324e49e3e0e233",
+  "content_hash": "c353d27970e8c06358c30dc327246ab5f5e9434b25c9c62958324e49e3e0e233",
   "doc_link_id": "DLID-1vfqj6r96sr4",
   "keywords": [
     "コンテキスト収集",
@@ -11,22 +11,23 @@
     "return value",
     "query-db-specs",
     "query-db-rules",
-    "prompt テンプレート",
-    "create-*"
+    "create-* スキル",
+    "prompt テンプレート"
   ],
-  "purpose": "forge の create-* スキルが使うコンテキスト収集タスク（仕様書調査・実装ルール調査・既存コード調査）の仕様を定義する。",
+  "purpose": "forge の create-* スキルが使うコンテキスト収集タスク（仕様書調査・実装ルール調査・既存コード調査）の仕様を定める",
   "summary": [
-    "収集は文書検索と既存コード探索の 2 種類で、文書検索はオーケストレータが query-db-specs / query-db-rules を直接呼ぶ",
-    "既存コード探索は汎用 agent が行い、return value を直接保持して中間ファイルは使わない",
-    "3 タスクの実行主体・出力・検索手段の一覧と、agent の bullet list の行形式",
-    "スキル別の適用マトリクスは DES-010 を正本とし、start-implement は対象外",
-    "agent への指示は検索目的・検索手段・出力契約の 3 要素の prompt テンプレートで渡し、自己完結させる"
+    "文書検索はオーケストレータが /forge:query-db-specs・/forge:query-db-rules を直接呼び、Agent を挟まない",
+    "既存コード調査はインライン定義の prompt で汎用 agent を起動し、Grep / Glob で探索する",
+    "agent の結果は return value（markdown bullet list）で受け取り、セッションディレクトリや中間ファイルは使わない",
+    "タスクごとの実行主体・出力・検索手段の一覧と、bullet list の各行の形式を定義する",
+    "検索の失敗や agent のエラー終了では後続工程へ進まず、利用者に報告して指示を待つ",
+    "スキル別の適用マトリクスは DES-010 を正本とし、start-implement は対象外とする",
+    "agent への指示は検索目的・検索手段・出力契約の 3 要素で構成し、prompt だけで自己完結させる"
   ],
   "tasks": [
-    "create-* スキルのコンテキスト収集タスクを追加・変更する",
-    "既存コード収集 agent の prompt テンプレートを作成・修正する",
-    "収集 agent の出力形式を確認する",
-    "文書検索や agent の失敗時の扱いを確認する"
+    "create-* スキルのコンテキスト収集タスクを実装・変更する",
+    "既存コード収集 agent の prompt テンプレートと出力形式を作成する",
+    "仕様書調査・実装ルール調査の実行方法を確認する"
   ],
   "title": "DES-013 コンテキスト収集タスク仕様"
 }

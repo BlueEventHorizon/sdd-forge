@@ -1,6 +1,6 @@
 {
   "doc_link_id": "DLID-y2bsrqc7agea",
-  "indexed_hash": "ed81fd5b4ef41e4ef08b3cccca6146ab05ac29e2205e4e2d82068fee4c5e67a5",
+  "indexed_hash": "fc0fc86af6ce853cab36cd53989c213cf81b0fbb49232309d5cb893b34e49a05",
   "last_check": {
     "result": "success"
   },
@@ -32,6 +32,12 @@
       "section_id": "DLID-sg422vfhpt74"
     },
     {
+      "content_hash": "18bfcd7de4ffc3ae4ea07052e57524d217de26ab196832596b4c03e745572e07",
+      "heading": "Figma 要件定義書作成ワークフロー",
+      "position": 0,
+      "section_id": "DLID-78kh6rsk7vwc"
+    },
+    {
       "content_hash": "233d366c56b9d1fee74def0daccda1e60bb4cd38b72b45d33020903bc3bf4d22",
       "heading": "2.3 デザイントークン抽出手順",
       "position": 13,
@@ -42,6 +48,12 @@
       "heading": "Phase 2: デザインシステム構築",
       "position": 8,
       "section_id": "DLID-r27q7xy0esp2"
+    },
+    {
+      "content_hash": "2be2e9dbedebe3e16f7b8ffe09b1ce91464570faea9fa33ec1abf00418158e01",
+      "heading": "1.3 ルール文書・既存仕様の取得",
+      "position": 7,
+      "section_id": "DLID-wh7b94yz3q14"
     },
     {
       "content_hash": "2d02963c17387982edec7b4e203643163b9847f6aceb88f5607a9bec7e1d90d6",
@@ -78,12 +90,6 @@
       "heading": "3.5 グロッサリー作成",
       "position": 20,
       "section_id": "DLID-7brb6aec23dt"
-    },
-    {
-      "content_hash": "3a173d416da5fcaf4f0a68e80c0f417708bb8596cb09d2b3ac5741715c45f627",
-      "heading": "Phase 1: 事前準備",
-      "position": 4,
-      "section_id": "DLID-wkcv7z52j0g9"
     },
     {
       "content_hash": "3db569e599317b8478da14a1ffda427f8dcba1e81c7baee23ce7313a2dc9a9df",
@@ -140,12 +146,6 @@
       "section_id": "DLID-egj04rw5qs2z"
     },
     {
-      "content_hash": "9f4f123b58a4508d8db0dd4c6bd5afc4ed96c7e0ebd20d789c9ec87ce7223bfe",
-      "heading": "1.3 ルール文書・既存仕様の取得",
-      "position": 7,
-      "section_id": "DLID-wh7b94yz3q14"
-    },
-    {
       "content_hash": "b8dfc6fe79e21621a8d1fb0cb717b22897138424ac07b0c9b03b498e499f624a",
       "heading": "4.1 画像アセットの洗い出し",
       "position": 22,
@@ -170,16 +170,16 @@
       "section_id": "DLID-stsseyt9d18c"
     },
     {
+      "content_hash": "d55e1fcba37fa782013b3d24656b145f990b9277f72b4ad51ec53cc0169c755c",
+      "heading": "Phase 1: 事前準備",
+      "position": 4,
+      "section_id": "DLID-wkcv7z52j0g9"
+    },
+    {
       "content_hash": "dd0c6c69f5b75ca2840950e551b80da70647cdc0991bc755a8f38785f4f5b949",
       "heading": "5.5 commit/push 確認",
       "position": 29,
       "section_id": "DLID-apk7wqb0zy6g"
-    },
-    {
-      "content_hash": "e63b79c9673c1efed76909a6a28640d3215390a280f6ee330262a3a829a33d33",
-      "heading": "Figma 要件定義書作成ワークフロー",
-      "position": 0,
-      "section_id": "DLID-78kh6rsk7vwc"
     },
     {
       "content_hash": "e644187fe20244725b6f734940c7ba5617c49cf8872dafd5f7bf2f5091f7740d",

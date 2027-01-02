@@ -61,7 +61,7 @@ P1 で照合すべき委譲先文書一覧。各文書は「規範本体 + 重�
 [design-principles-spec]: ../design_principles_spec.md "b882944182e7 DLID-061pwjejh6yc"
 [design-method]: ../design_method.md "3a9997495ff9 DLID-pdvdjb49qpr4"
 [dl-5xqw0w]: ../design_method.md#25-基本要件と基本設計 "28bd779f91c1 dl-5xqw0w"
-[dl-yrgrx8]: ../design_method.md#24-要件の参照-dl-yrgrx8
+[dl-yrgrx8]: ../design_method.md#24-要件の参照-dl-yrgrx8 "6c80562ff4b2 dl-yrgrx8"
 [additive-development-spec]: ../additive_development_spec.md "755fb7f9f467 DLID-cyrk9xr8vcap"
 [DLID-rx6fnkscmxnf]: ../additive_development_spec.md#2-実装期間中の旧仕様の置き換え-dlid-rx6fnkscmxnf "8898b4c2a479 DLID-rx6fnkscmxnf"
 [DLID-7mman45bq4r2]: ../additive_development_spec.md#1-適用条件いつ差分開発として-feature-を使うか-dlid-7mman45bq4r2 "e5d44d66e500 DLID-7mman45bq4r2"

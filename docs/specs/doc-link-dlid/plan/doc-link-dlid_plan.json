@@ -147,7 +147,7 @@
       "task_id": "TASK-006",
       "title": "このプロジェクトの仕様書を移行する（executor に任せない）",
       "priority": 40,
-      "status": "in_progress",
+      "status": "completed",
       "design_section_ids": [
         "dl-gt66hd"
       ],
